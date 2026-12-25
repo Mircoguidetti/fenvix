@@ -91,17 +91,20 @@ class OneFpga(verify_program.Check):
 
 
 def check(doc, words, data, parts, first, every):
-    """`parts`: the `fronte.Fpga`, None where an FPGA is empty; `first`: {register: first value}. -> (errors, counts)"""
+    """`parts`: the `fronte.Fpga`, one at a time, None where an FPGA is empty; `first`: {register: first value}. -> (errors, counts)"""
     errors, counts = {}, collections.Counter()
-    owners = collections.Counter(s['nome'] for q in parts if q for s in q.W.stato.values())
+    owners, outputs = collections.Counter(), collections.Counter()
+    for q in parts:
+        if q:
+            owners.update(s['nome'] for s in q.W.stato.values())
+            outputs.update(n for n, _w, _x in q.W.uscite)
     twice = [n for n, k in owners.items() if k > 1]
     if twice or set(owners) != set(doc['registri']):
         errors['registers without one owner'] = [*twice, *sorted(set(owners) ^ set(doc['registri']))][:verify_program.SHOWN]
-    outputs = collections.Counter(n for q in parts if q for n, _w, _x in q.W.uscite)
     if any(k > 1 for k in outputs.values()) or set(outputs) != set(doc['uscite']):
         errors['outputs without one owner'] = sorted(set(outputs) ^ set(doc['uscite']))[:verify_program.SHOWN]
     whole = dict(doc, first=first)
-    for q in filter(None, parts):
+    for q in filter(None, iter(parts)):
         e, n = OneFpga(whole, words, data, q, every).run()
         errors.update({(q.p, what): where for what, where in e.items()})
         counts.update(n)

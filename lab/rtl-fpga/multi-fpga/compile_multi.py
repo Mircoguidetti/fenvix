@@ -13,6 +13,7 @@ needs two exchanges more: `cycles_reactive` (ISA-v4.md §5.5).
 """
 import argparse
 import concurrent.futures as cf
+import hashlib
 import json
 import multiprocessing
 import os
@@ -35,7 +36,7 @@ import registri4
 import verify_multi
 from calendario import ErroreCalendario
 from dividi import ErroreDividi
-from lane import compile_lane, emit_v5, lane_registers
+from lane import compile_lane, emit_v5, lane_registers, paths
 from legalizza import ErroreLegalizza
 from multi_graph import Behind, MultiGraph
 
@@ -160,33 +161,54 @@ class First:
 
 
 # ---------------------------------------------------------------------------------------------------- all of them
+class Parts:
+    """the FPGAs of a chip, in memory or in files that are read when they are needed (big chips: one FPGA at a time)"""
+
+    def __init__(self, parts):
+        self.parts = parts                                  # for each FPGA: a `fronte.Fpga`, the name of its file, or None when it is empty
+
+    def __getitem__(self, p):
+        return _read(self.parts[p])
+
+    def __iter__(self):
+        return (self[p] for p in range(len(self.parts)))
+
+    def live(self):
+        return [p for p, q in enumerate(self.parts) if q]
+
+
+def _read(part):
+    if not isinstance(part, str):
+        return part
+    with open(part, 'rb') as f:
+        return pickle.load(f)
+
+
+def _write(name, x):
+    with open(name + '.tmp', 'wb') as f:
+        pickle.dump(x, f, protocol=4)
+    os.replace(name + '.tmp', name)
+
+
 def _call(a):
     f, part, rest = a
-    if isinstance(part, str):
-        with open(part, 'rb') as h:
-            part = pickle.load(h)
-    return f(part, *rest)
+    return f(_read(part), *rest)
 
 
 class Team:
-    """runs a function on several FPGAs: here, or each one in a process of its own that reads the FPGA from a file (big chips: the graph of one takes a gigabyte)"""
+    """runs a function on several FPGAs: here, or each one in a process of its own (the graph of an FPGA of a big chip takes gigabytes)"""
 
-    def __init__(self, parts, processes, folder=None):
-        self.parts, self.processes = {q.p: q for q in parts if q}, processes
-        if processes > 1:
-            for p, q in self.parts.items():
-                name = os.path.join(folder, f'part{p}.pkl')
-                with open(name, 'wb') as h:
-                    pickle.dump(q, h, protocol=4)
-                self.parts[p] = name
+    def __init__(self, parts, processes):
+        self.parts, self.processes = parts.parts, processes
 
     def run(self, f, jobs):
-        """jobs: [(FPGA, arguments)] -> the answers, in order"""
+        """jobs: [(FPGA, arguments)] -> the answers, in order, as they come"""
         calls = [(f, self.parts[p], rest) for p, rest in jobs]
         if self.processes == 1:
-            return [_call(c) for c in calls]
+            yield from map(_call, calls)
+            return
         with cf.ProcessPoolExecutor(self.processes, mp_context=multiprocessing.get_context('spawn'), max_tasks_per_child=1) as pool:
-            return list(pool.map(_call, calls))
+            yield from pool.map(_call, calls)
 
 
 def choose_deadlines(team, o, placed):
@@ -201,7 +223,7 @@ def choose_deadlines(team, o, placed):
         if key in seen:
             return
         seen.add(key)
-        cycles = team.run(length, [(p, (o, placed[p], deadline)) for p in live])
+        cycles = list(team.run(length, [(p, (o, placed[p], deadline)) for p in live]))
         worst = None if None in cycles else max(cycles)
         tried.append(dict(what, cycles=worst, per_fpga=cycles))
         if worst is not None and (best is None or worst < best[1]):
@@ -258,31 +280,94 @@ def assemble(parts, F, deadline, o):
     return doc, words, data, p, facts
 
 
-class Program:
-    """`doc`, `words`, `data`: the program; `machine`: as the reference machine reads it; `front`: the chip in parts; `report`: numbers for people"""
+class Front:
+    """the chip after the front end: `parts`, `first` {register: first value}, `removed` (state that no output needs), and what the first contents of the memories want"""
 
 
-def compile_chip(f, F, o, keep_dead_state=False, partition=None, processes=1, folder=None, tell=lambda *_: None):
-    t0 = time.time()
+def front_end(f, F, o, keep_dead_state=False, partition=None, folder=None, processes=1, tell=lambda *_: None):
+    """`f`: the FNX-IR, or the name of its file. With a `folder` the FPGAs go there"""
+    if isinstance(f, str):
+        with open(f, encoding='utf-8') as h:
+            f = fnx.leggi_testo(h.read(), images=True)
+    if isinstance(partition, str):
+        partition = fronte.divisione_da_file(partition, F)
     f, images = f.take_images()
-    removed = []
+    out = Front()
+    out.removed = []
     try:
         if not keep_dead_state:
-            f, removed = morti.togli(f)
-        images = {n: x for n, x in images.items() if n not in set(removed)}
-        fr = fronte.prepara(f.with_images(images) if images else f, F, partition, detto=tell, images=True,
+            f, out.removed = morti.togli(f)
+        images = {n: x for n, x in images.items() if n not in set(out.removed)}
+        fr = fronte.prepara(f.with_images(images) if images else f, F, partition, cartella=folder, processi=processes, detto=tell, images=True,
                             fits=lambda words, limit=None: dividi4.memories_fit(words, o.NX * o.NY, o.every, limit))
     except morti.ErroreMorti:
         raise CompileError('no output depends on a register or a memory: use --keep-dead-state') from None
     except (ErroreLegalizza, fronte.ErroreFronte) as e:
         raise CompileError(str(e)) from None
-    first = First({n: init for n, (_w, init, _p) in fr.stati.items()})
-    live = [q.p for q in fr.fpga if q]
-    team = Team(fr.fpga, processes, folder)
-    tell(f'front end: words between the FPGAs {fr.info["lette"]}; {time.time() - t0:.0f} s')
-    jobs = [(p, (o, s)) for s in o.seeds for p in live]
+    out.first, out.exchanged = {n: init for n, (_w, init, _p) in fr.stati.items()}, fr.info['lette']
+    out.images, out.derived, out.reads, out.chip = fr.images, fr.derivati, fr.letture, fr.di if fr.images else None
+    out.parts = Parts(fr.fpga)
+    if folder:
+        names = [q and os.path.join(folder, f'part{q.p}.pkl') for q in fr.fpga]
+        for name, q in zip(names, fr.fpga):
+            if q:
+                _write(name, q)
+        out.parts = Parts(names)
+    return out
+
+
+def _sha(*names):
+    h = hashlib.sha256()
+    for n in names:
+        with open(n, 'rb') as f:
+            h.update(hashlib.file_digest(f, 'sha256').digest())
+    return h.hexdigest()[:16]
+
+
+def _sources(*folders):
+    return sorted(os.path.join(d, x) for d in folders for x in os.listdir(d) if x.endswith(('.py', '.cpp')))
+
+
+def saved_front(chip, F, o, keep_dead_state, partition, folder, processes):
+    """`front_end` in a process of its own, which gives its memory back; or what an earlier compilation of the same chip left in the folder"""
+    own = [] if partition else [o.NX * o.NY, o.every]       # only the search of a partition looks at the cores
+    key = [_sha(chip, *([partition] if partition else []), *_sources(paths.LAB + '/compilatore-v4', paths.LAB + '/fase1', paths.LAB + '/fase3/modello')), F, keep_dead_state, *own]
+    name = os.path.join(folder, 'front.pkl')
+    if os.path.exists(name):
+        old, front = _read(name)
+        if old == key:
+            return front
+    with cf.ProcessPoolExecutor(1, mp_context=multiprocessing.get_context('spawn')) as pool:
+        front = pool.submit(front_end, chip, F, o, keep_dead_state, partition, folder, processes).result()
+    _write(name, (key, front))
+    return front
+
+
+def saved_place(part, o, seed, folder):
+    """`place`, or what it answered before: the exchange and the deadlines do not count here"""
+    key = _sha(os.path.join(folder, f'part{part.p}.pkl'), *_sources(lane.HERE, lane.LANE, paths.LAB + '/compilatore-v4'))
+    name = os.path.join(folder, f'placed{part.p}-{o.NX}x{o.NY}-{o.every}-{o.L}-{o.Lf}-{o.Sc}-{int(o.lane)}-{seed}-{key}.pkl')
+    if not os.path.exists(name):
+        _write(name, place(part, o, seed))
+    out = _read(name)
+    if not isinstance(out, str):
+        out.behind.X = o.exchange
+    return out
+
+
+class Program:
+    """`doc`, `words`, `data`: the program; `machine`: as the reference machine reads it; `front`: the chip in parts; `report`: numbers for people"""
+
+
+def compile_chip(f, F, o, keep_dead_state=False, partition=None, processes=1, folder=None, tell=lambda *_: None):
+    """`f`: the FNX-IR; with a `folder`, where the front end and the splits between the cores stay for the next time, `f` and `partition` are names of files"""
+    t0 = time.time()
+    fr = saved_front(f, F, o, keep_dead_state, partition, folder, processes) if folder else front_end(f, F, o, keep_dead_state, partition, tell=tell)
+    first, live, team = First(fr.first), fr.parts.live(), Team(fr.parts, processes)
+    tell(f'front end: words between the FPGAs {fr.exchanged}; {time.time() - t0:.0f} s')
+    jobs = [(p, (o, s, folder) if folder else (o, s)) for s in o.seeds for p in live]
     made, refused = {p: [] for p in live}, []
-    for (p, _a), x in zip(jobs, team.run(place, jobs)):
+    for (p, _a), x in zip(jobs, team.run(saved_place if folder else place, jobs)):
         (refused if isinstance(x, str) else made[p]).append(x)
         tell(f'FPGA {p}: ' + (x if isinstance(x, str) else f'seed {x.seed}, {x.computation} cycles without the exchange, {len(x.fast)} instructions in the lane') +
              f'; {time.time() - t0:.0f} s')
@@ -294,7 +379,7 @@ def compile_chip(f, F, o, keep_dead_state=False, partition=None, processes=1, fo
         placed = {p: made[p][0] for p in live}
         deadline, cycles, tried = choose_deadlines(team, o, placed)
         tell(f'deadlines: {[(t.get("share"), t["cycles"]) for t in tried]}; {time.time() - t0:.0f} s')
-        parts = team.run(finish, [(p, (o, placed[p], deadline, first)) for p in live])
+        parts = list(team.run(finish, [(p, (o, placed[p], deadline, first)) for p in live]))
         failed = [p for p, x in zip(live, parts) if isinstance(x, str)]
         if not failed:
             break
@@ -306,24 +391,24 @@ def compile_chip(f, F, o, keep_dead_state=False, partition=None, processes=1, fo
                 if not made[p]:
                     raise CompileError(f'FPGA {p}: no seed fits: {refused}')
     out = Program()
-    out.front, out.removed, out.first = fr, removed, first.values
+    out.front, out.removed, out.first = fr, fr.removed, fr.first
     out.doc, out.words, out.data, out.machine, facts = assemble(parts, F, deadline, o)
     if not out.machine.reattivo:
         raise CheckFailed('a test bench that answers to the outputs would block the machine')
-    errors, counts = verify_multi.check(out.doc, out.words, out.data, fr.fpga, first.values, o.every)
+    errors, counts = verify_multi.check(out.doc, out.words, out.data, fr.parts, fr.first, o.every)
     if errors:
         raise CheckFailed(f'the program does not compute the chip: {errors}')
     if fr.images:
-        out.doc = program_images.attach(out.doc, fr.images, fr.derivati)
+        out.doc = program_images.attach(out.doc, fr.images, fr.derived)
         try:
-            program_images.check(out.doc, fr.di, fr.images, fr.letture)
+            program_images.check(out.doc, fr.chip, fr.images, fr.reads)
             out.machine = modello_v5.Programma(out.doc, out.words, out.data, images=True) if out.doc['isa'] == 105 else lane.MODEL4.Programma(out.doc, out.words, images=True)
         except (program_images.ImagesError, lane.MODEL4.ErroreV4, modello_v5.ErroreV4, modello_v5.Errore) as e:
             raise CheckFailed(f'first contents of the memories: {e}') from None
     out.deadline, out.placed, out.every, out.delayed = deadline, placed, o.every, sum(q.delayed for q in parts)
     out.report = dict(isa=out.doc['isa'], fpgas=F, **facts, seeds={p: x.seed for p, x in placed.items()}, computation={p: x.computation for p, x in placed.items()},
-                      tried=tried, refused=refused, counts=counts, words_between_fpgas=fr.info['lette'], early_reads=len(fr.letture),
-                      dead_state_removed=len(removed), torus=[o.NX, o.NY], memories_every=o.every, latencies=dict(L=o.L, Lf=o.Lf, Sc=o.Sc), stop_word=False,
+                      tried=tried, refused=refused, counts=counts, words_between_fpgas=fr.exchanged, early_reads=len(fr.reads),
+                      dead_state_removed=len(fr.removed), torus=[o.NX, o.NY], memories_every=o.every, latencies=dict(L=o.L, Lf=o.Lf, Sc=o.Sc), stop_word=False,
                       seconds=round(time.time() - t0, 1))
     return out
 
@@ -342,6 +427,7 @@ def main(argv=None):
     a.add_argument('--keep-dead-state', action='store_true')
     a.add_argument('--partition', help='split between the FPGAs already made (NAME.lavoro/divisione.json of the compiler v4)')
     a.add_argument('--processes', type=int, default=1)
+    a.add_argument('--work', metavar='FOLDER', help='where the front end and the splits between the cores stay, to be used again (without it: a folder that is removed at the end)')
     a.add_argument('--out', required=True, metavar='NAME')
     x = a.parse_args(argv)
     try:
@@ -353,12 +439,13 @@ def main(argv=None):
         if not 1 <= x.fpgas <= 8:
             raise CompileError(f'{x.fpgas} FPGAs: from 1 to 8')
         o = Options(NX, NY, x.memories_every, x.seeds, x.exchange, x.L, lane=x.lane, transport=x.transport)
-        with open(x.chip, encoding='utf-8') as f:
-            chip = fnx.leggi_testo(f.read(), images=True)
-        with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(x.out))) as folder:
-            p = compile_chip(chip, x.fpgas, o, x.keep_dead_state, fronte.divisione_da_file(x.partition, x.fpgas) if x.partition else None,
-                             x.processes, folder, lambda s: print(s, flush=True))
+        with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(x.out))) as own:
+            if x.work:
+                os.makedirs(x.work, exist_ok=True)
+            p = compile_chip(x.chip, x.fpgas, o, x.keep_dead_state, x.partition, x.processes, x.work or own, lambda s: print(s, flush=True))
         compile_lane.write_files(x.out, p)
+        with open(x.out + '.removed.txt', 'w', encoding='utf-8') as f:            # the state that no output depends on: `run_chip.py` wants its names
+            f.write('\n'.join(p.removed))
     except (CompileError, CheckFailed, lane.search.BrokenCarry, fnx.ErroreFnx, fronte.ErroreFronte, OSError, UnicodeDecodeError) as e:
         print(f'{type(e).__name__}: {e}', file=sys.stderr)
         return 1

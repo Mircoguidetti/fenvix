@@ -1,18 +1,21 @@
 """Proofs of docs/rtl-fpga/multi-fpga/PIANO.md §4.
 
-    python tests.py random|spoiled|circuit|rules|same [--count N] [--from SEED] [--processes 2]
+    python tests.py random|spoiled|circuit|rules|files|same [--count N] [--from SEED] [--processes 2]
 
 random   M1 and M2: random circuits on 1-8 FPGAs, in the reference machine of the contract against the FNX-IR interpreter
 spoiled  M3: the same programs with one thing wrong between the FPGAs: seen by a check, or the values are still right
 circuit  M4: programs without the lane on the real circuit of the core v4 (Verilator), against its model and the interpreter
 rules    the deadlines against a search among all of them, and the work behind each word against a plain walk of the graph
+files    the command line, its files and `run_chip.py` against the same compilation in memory
 same     with every head 0 the schedule is the one of the lane compiler; with others, nobody starts before its own
 Exit code 1 when a proof does not pass, or when one of the situations that it has to cover never happened (NEEDS).
 """
 import argparse
 import collections
+import concurrent.futures as cf
 import copy
 import itertools
+import json
 import multiprocessing
 import random
 import re
@@ -294,7 +297,7 @@ def spoiled_case(seed):
         if (doc, words) == (p.doc, p.words):
             continue
         seen['spoiled programs'] += 1
-        errors, _n = verify_multi.check(doc, words, p.data, p.front.fpga, p.first, p.every)
+        errors, _n = verify_multi.check(doc, words, p.data, p.front.parts, p.first, p.every)
         try:
             q = types.SimpleNamespace(doc=doc, machine=C.load(doc, words, p.data)[0])
         except (C.CheckFailed, C.CompileError) as e:
@@ -316,6 +319,9 @@ def spoiled_case(seed):
 
 
 # ---------------------------------------------------------------------------------------------------- rules
+FULL = {3: (9014, 5), 4: (9022, 4), 5: (9021, 3)}           # case of `rules`: circuit, registers of the network
+
+
 def rules_case(seed):
     """`deadlines` against all the possible answers on small cases; `Behind` against a plain walk; the report against what was tried"""
     r, seen = random.Random(f'rules {seed}'), collections.Counter()
@@ -352,6 +358,16 @@ def rules_case(seed):
     if n > 1 and any(new[w] != top for w in d if d[w] == top):
         raise Different(f'levels: the latest deadline is lost: {d} -> {new}')
 
+    if seed in FULL:                                        # a network too small for the first schedule: with SENDs that leave later it fits
+        r, network = random.Random(f'delay {FULL[seed][0]}'), FULL[seed][1]
+        o = options(r, FULL[seed][0] % 2 == 1)
+        o.network = network
+        f = circuits.circuit(FULL[seed][0])
+        p = C.compile_chip(f, 2, o, keep_dead_state=True)
+        if not p.delayed:
+            raise Different('nobody waits for the registers of the network')
+        compare(f, p, seed, machine_of(p, seed, ritardo=(1, 40)), (3, 5))
+        seen['cores with SENDs that wait for a register'] += p.delayed
     if seed % 10:
         return seen
     f, o = circuits.circuit(seed), options(r, seed % 20 == 10)
@@ -360,7 +376,7 @@ def rules_case(seed):
     except C.CompileError:
         return seen
     for at, x in p.placed.items():
-        part = p.front.fpga[at]
+        part = p.front.parts[at]
         graph = C.Search(part, C.compila4.senza_non_lette(part), x.div, o, o.exchange, p.deadline).graph(x.fast)
         far = {}
 
@@ -484,14 +500,62 @@ def same_case(seed):
     return seen | {'schedules with a first cycle': 1}
 
 
-CASES = {'random': (random_case, 2000), 'spoiled': (spoiled_case, 400), 'rules': (rules_case, 3000), 'same': (same_case, 300), 'circuit': (circuit_case, 200)}
+def files_case(seed):
+    """the command line with files, two processes and a folder used twice, against the same compilation in memory; then `run_chip.py`"""
+    import contextlib
+    import io
+    import os
+    import subprocess
+    import tempfile
+    r, f = random.Random(f'files {seed}'), circuits.circuit(seed)
+    F, with_lane = r.choice([2, 3]), seed % 2 == 1
+    if f.take_images()[1]:
+        return {'memories with a first content': 1}
+    with tempfile.TemporaryDirectory() as d:
+        chip, name = os.path.join(d, 'chip.fnx'), os.path.join(d, 'out')
+        with open(chip, 'w', encoding='utf-8') as h:
+            h.write(f.testo())
+        seen, reports = collections.Counter(), []
+        for X, new in ((30, True), (30, False), (90, False)):
+            args = [chip, '--fpgas', str(F), '--torus', '2x2', '--memories-every', '1', '--seeds', '1', '2', '--exchange', str(X), '--L', '6', '--processes', '2',
+                    '--work', os.path.join(d, 'work'), '--out', name, *(['--lane'] if with_lane else [])]
+            before = {x.name: x.stat().st_mtime_ns for x in os.scandir(os.path.join(d, 'work'))} if not new else {}
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+                code = C.main(args)
+            if code:
+                try:
+                    C.compile_chip(f, F, C.Options(2, 2, 1, (1, 2), X, 6, lane=with_lane))
+                except C.CompileError:
+                    return {'refused with files and without': 1}
+                raise Different(said.getvalue()[-300:])
+            after = {x.name: x.stat().st_mtime_ns for x in os.scandir(os.path.join(d, 'work'))}
+            if not new:
+                same('files made again', {n for n in after if after[n] != before.get(n)}, set())
+            p = C.compile_chip(f, F, C.Options(2, 2, 1, (1, 2), X, 6, lane=with_lane))
+            with open(name + '.report.json', encoding='utf-8') as h:
+                reports.append(json.load(h))
+            same('cycles', reports[-1]['cycles'], p.report['cycles'])
+            m, ours = fast_multi.Machine.from_files(name), fast_multi.Machine(p.doc, p.words, p.data)
+            for a, b in zip(m.programs, ours.programs, strict=True):
+                same('instructions', a.tolist(), b.tolist())
+        run = subprocess.run([sys.executable, '-B', os.path.join(lane.HERE, 'run_chip.py'), chip, name, '--cycles', '12', '--every', '5'], capture_output=True, text=True)
+        if run.returncode and 'non cambia niente' not in run.stderr and 'letture anticipate' not in run.stderr and not reports[-1]['early_reads']:
+            raise Different(f'run_chip.py: {(run.stdout + run.stderr)[-300:]}')
+        seen['programs that run_chip.py says equal'] += not run.returncode
+        seen['compilations with files'] += 3
+    return seen
+
+
+CASES = {'files': (files_case, 12), 'random': (random_case, 2000), 'spoiled': (spoiled_case, 400), 'rules': (rules_case, 3000), 'same': (same_case, 300), 'circuit': (circuit_case, 200)}
 NEEDS = {'random': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
                     'the lane sends to another FPGA', 'a word of another FPGA enters the lane', 'programs with the lane', 'programs without the lane',
                     'no pause with the transport as long as X', 'pauses with a slower transport', '8 FPGAs', 'one cycle more than the latest makes a pause',
                     'cores with SENDs that wait for a register', 'a test bench that answers to the outputs', 'a test bench that answers takes just the cycles said'),
          'spoiled': ('spoiled programs', *(f'{k}: seen by the check' for k in KINDS)),
+         'files': ('programs that run_chip.py says equal', 'compilations with files'),
          'same': ('the same', 'schedules with a first cycle'),
-         'rules': ('deadlines that fit', 'deadlines that do not fit', 'words that arrive', 'deadlines make the program shorter'),
+         'rules': ('deadlines that fit', 'deadlines that do not fit', 'words that arrive', 'deadlines make the program shorter', 'cores with SENDs that wait for a register'),
          'circuit': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
                      'no pause after the first Vcycle')}
 
@@ -515,13 +579,15 @@ def main():
     x = a.parse_args()
     t0, seen, wrong = time.time(), collections.Counter(), []
     count = x.count or CASES[x.proof][1]
-    with multiprocessing.get_context('spawn').Pool(x.processes, maxtasksperchild=50) as pool:
-        for seed, s, error in pool.imap_unordered(_guarded, [(x.proof, s) for s in range(x.first, x.first + count)]):
+    with cf.ProcessPoolExecutor(x.processes, mp_context=multiprocessing.get_context('spawn'), max_tasks_per_child=50) as pool:
+        for done in cf.as_completed([pool.submit(_guarded, (x.proof, s)) for s in range(x.first, x.first + count)]):
+            seed, s, error = done.result()
             seen.update(s)
             if error:
                 wrong.append((seed, error))
                 print(f'seed {seed}: {error}', flush=True)
                 if x.first_only:
+                    pool.shutdown(wait=False, cancel_futures=True)
                     return 1
     for k in sorted(seen):
         print(f'{seen[k]:7d}  {k}')
