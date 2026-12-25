@@ -28,6 +28,14 @@ exchange, turning on before `stopped`
 exchange, lines for a participant that is off
 exchange, credits for a participant that is off
 exchange, error 6 never
+core, NOP oltre la fine del periodo non segnalato
+core, host: errore y muto
+core, host: due arrivi muto
+core, host: coda vuota muto
+core, host: coda piena muto
+core, host: raccolta a vuoto muto
+core, host: lotto oltre Q muto
+core, host: errori della prima riga di core muti
 
 [halfway] acts only when the exchange or the cores are stopped with something on its way: the replay stops when nothing moves, and loads the cores again
 exchange, `idle` in the middle of a lot
@@ -56,15 +64,11 @@ exchange, one credit more than 16
 exchange, more than 8 polls
 exchange, writes in flight without a limit
 exchange, outgoing buffer without margin
-exchange, queue of the lots without margin
 exchange, queue towards itself without margin
 exchange, queue towards the delivery that overflows
-exchange, read with an ID still in flight
-exchange, read without room in the buffer
 core, agenda: due periodi avanti
 core, raccolta: copie oltre Q
 core, raccolta: una copia sola
-core, raccolta: fila dei lotti corta
 core, uscita: riga persa se la porta non è pronta
 
 [only slower] the values and the order stay right: only the times or the counters change
@@ -89,6 +93,8 @@ exchange, WLAST out of place
 exchange, address of the bell aligned to 64 bytes
 
 [a coincidence] goes wrong only when two things fall in the same cycle, and in these programs they do not
+core, host: fermo un ciclo prima dei core
+core, copie: attivo un ciclo dopo
 core, apertura prima del tempo
 core, consegna: decide coi confronti di prima (j)
 core, consegna: decide coi confronti di prima (j, ingressi)
@@ -103,10 +109,14 @@ core, consegna: k senza giro
 # here `replay_tests.py far` shows it with 200 rounds
 ours, 16 bits of the position in the ring
 
-[not used] the replay never uses or never reads it: still inputs; the register with the stop word, that the host already has from its lot; a signal that is always 1 with this core
+[not used] the replay never uses or never reads it: still inputs; four registers that the host can read back and the replay does not; the register with the stop word, that the host already has from its lot; a signal that is always 1 with this core
 core, ingressi fermi aspettati
 core, parola della fermata non tenuta
 exchange, `rx_pronto` ignored at the output
+core, host: ciclo riletto sbagliato
+core, host: ingressi fermi riletti sbagliati
+core, host: maschera riletta sbagliata
+core, core senza memoria che dice di averla
 
 [outside our pages] writes where no page of ours is: on a real machine nobody looks there (RISULTATI.md §5)
 exchange, bells repeated also to who is not there

@@ -1,11 +1,11 @@
 # lab/rtl-fpga/f2-exchange-prep. huge-pages: one FPGA with the exchange and 1-7 fakes on real huge pages; it reserves pages and mounts a hugetlbfs,
 # which the development container cannot do. aws: the long tests of the AWS commands, in parts that run together; the AWS is a fake one, there are no
-# keys and nothing is created anywhere; they run only when a file of aws/ has changed. circuit: 301 faults
+# keys and nothing is created anywhere; they run only when a file of aws/ has changed. circuit: 304 faults
 # put in the real circuit, one at a time: does the replay see them? It wants Verilator, built by lab/rtl-fpga/installa.sh and kept in the cache. Free standard runners, no artifacts, no secrets: the result is in the printed lines.
 name: f2-exchange-prep
 on:
   push:
-    branches: [claude/agenti]
+    branches: [claude/agenti, claude/project-thread-4odp16]
     paths:
       - lab/rtl-fpga/f2-exchange-prep/host/**
       - lab/rtl-fpga/f2-exchange-prep/aws/**
@@ -98,7 +98,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 4                        # the 20 machines of the account are shared by all the jobs of two projects
       matrix:
         part: [moved, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
@@ -122,4 +122,4 @@ jobs:
         run: |
           . "$HOME/strumenti/ambiente.sh"
           cd lab/rtl-fpga/f2-exchange-prep/tests; export AWS_FPGA="$RUNNER_TEMP/aws-fpga"
-          if [ ${{ matrix.part }} = moved ]; then python3 moved.py --processes 3; else python3 circuit_faults.py --processes 3 --part ${{ matrix.part }}/20; fi
+          if [ ${{ matrix.part }} = moved ]; then python3 moved.py --processes 4; else python3 circuit_faults.py --processes 4 --part ${{ matrix.part }}/20; fi

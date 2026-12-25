@@ -188,14 +188,14 @@ class Recorded:
         m = self.m = real_cores.machine(doc, code, c, seed if bus is None else bus)               # bus: other times of the bus
         self.car, self.n = m.car, m.p.F
         index = lambda x: -1 if x == 'host' else x                             # noqa: E731
-        self.sizes = dict(fpgas=m.p.F, vcycles=0, period=m.p.vcpl, lines=max((len(x['voci']) + 31) // 32 for x in m.p.lotti), copies=m.p.Q,
+        self.sizes = dict(fpgas=m.p.F, vcycles=0, period=m.p.vcpl, lines=max((len(x['voci']) + 31) // 32 for x in m.p.lotti), copies=m.p.Q, lots=len(m.p.lotti), words=max((len(x) % 4096 for x in code.values()), default=0),        # 4,096 words, the most, leave bits 0-11 of the length at 0
                           received=max(sum(index(x['a']) == f for x in m.p.lotti) for f in range(m.p.F)), sent=max(sum(index(x['da']) == f for x in m.p.lotti) for f in range(m.p.F)))
         self.mask = 0xFFFF if kind == 'stop' else r.choice([0, 0, 0xFFFF]) if m.p.ferma else 0
         m.v.v_longer(2 * m.p.vcpl * vcycles if m.p.vcpl > 20000 else 0)         # core-v4 stops waiting after 40,000 cycles for each Vcycle
         m.corsa(vcycles, ingressi=prove4.ingressi(m, seed), maschera=self.mask)
         m.svuota()
         self.asked, self.done = vcycles, m.fatti
-        self.sizes.update(vcycles=m.fatti, stopped_after=m.fatti if m.fatti < vcycles else 0, delivery=max(map(len, m.car.consegna.values()), default=0), collection=max(map(len, m.car.raccolta.values()), default=0),
+        self.sizes.update(vcycles=m.fatti, stopped_after=m.fatti if m.fatti < vcycles else 0, by_number=m.fatti if m.fatti == vcycles else 0, delivery=max(map(len, m.car.consegna.values()), default=0), collection=max(map(len, m.car.raccolta.values()), default=0),
                           lines_in=max(sum(x.righe * m.p.Q for x in m.car.arrivi[f]) for f in range(m.p.F)), lines_out=max(sum(x.righe * m.p.Q for x in m.car.partenze[f]) for f in range(m.p.F)))
         self.busy = [f for f in range(self.n) if m.car.arrivi[f] or m.car.partenze[f]]          # the others have nothing to exchange: they cannot be the real one
         self.path = os.path.join(folder, f'{kind}-{seed}-{n}.fnxr')

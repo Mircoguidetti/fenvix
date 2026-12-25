@@ -17,7 +17,7 @@ Nothing here has run on AWS or on a real FPGA yet. The commands in `aws/` spend 
 | `host/replay.{h,c}` | a recorded run played again around the real FPGA, as many times as one likes, every word compared |
 | `bench/`, `tests/` | the benches (Verilator) and the tests; `tests/record_replay.py` makes a recording |
 | `tests/programs.py` | the programs to be recorded: written by hand, and those with which core-v4 tries its own limits |
-| `tests/circuit_faults.py` | 301 faults, the lists of the core and of the exchange and ours, put in the real circuit: does the replay see them? (on GitHub). `not_shown.txt`: those that no program shows |
+| `tests/circuit_faults.py` | 304 faults, the lists of the core and of the exchange and ours, put in the real circuit: does the replay see them? (on GitHub). `not_shown.txt`: those that no program shows |
 | `tests/moved.py` | which bits of the real circuit do the replays never move? The simulator writes them in `not_moved.txt` |
 | `run_tests.py`, `run_faults.py` | every test, and one fault at a time in our files; results in `results/` |
 

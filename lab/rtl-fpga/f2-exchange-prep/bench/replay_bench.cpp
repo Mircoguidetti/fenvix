@@ -40,6 +40,10 @@ struct RealCores {                         // the name that cores_sdk.h expects
     x->rst = x->rst_core = 1; x->h_req = x->h_we = 0; ocl_quiet(*x);
     for (int i = 0; i < 4; i++) step();
     x->rst = x->rst_core = 0; step();
+#ifdef F2X_MOVED
+    for (int i = 0; i < 64; i++) step();
+    VerilatedCov::zero();                    // the jump from the random value of the power-up is not a move
+#endif
     char name[] = "/tmp/replay-XXXXXX"; if (!mkdtemp(name)) bad("mkdtemp");
     dir = name; std::string d = dir + "/0000:34:00.0"; mkdir(d.c_str(), 0700);
     uint8_t c[64] = {0}; FILE *o = fopen((d + "/config").c_str(), "w"); if (!o || fwrite(c, 1, 64, o) != 64 || fclose(o)) bad("config");
