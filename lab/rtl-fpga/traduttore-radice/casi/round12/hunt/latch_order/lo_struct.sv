@@ -1,0 +1,1 @@
+module lo_struct(input clk, input e, f, input [7:0] d, output logic [7:0] y); struct packed {logic en; logic [7:0] v;} s; assign s.en = e & f; always_latch if (s.en) s.v = d; assign y = s.v; endmodule

@@ -1,0 +1,1 @@
+module dw_mem_and_latch(input clk, input [7:0] d, input [1:0] a, input e, output logic [7:0] q); logic [7:0] m[4]; logic [7:0] l; always_latch if (e) l = m[a] ^ d; always_ff @(posedge clk) begin m[a] <= l; q <= l + m[~a]; end endmodule

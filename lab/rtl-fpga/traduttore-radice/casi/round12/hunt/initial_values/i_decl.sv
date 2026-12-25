@@ -1,0 +1,1 @@
+module i_decl(input clk, input [7:0] d, output logic [7:0] q = 8'h5a, output logic [7:0] r); logic [7:0] a = 8'd3, b = a + 8'd4; always_ff @(posedge clk) begin q <= q + d; b <= b ^ a; end assign r = b; endmodule

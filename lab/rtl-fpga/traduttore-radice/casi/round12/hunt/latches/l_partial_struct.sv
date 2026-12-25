@@ -1,0 +1,1 @@
+module l_partial_struct(input clk, input e, f, input [7:0] d, output logic [7:0] o); typedef struct packed { logic [3:0] h, l; } t; t s; always_latch begin if (e) s.h = d[7:4]; if (f) s.l = d[3:0] ^ d[7:4]; end assign o = s; endmodule

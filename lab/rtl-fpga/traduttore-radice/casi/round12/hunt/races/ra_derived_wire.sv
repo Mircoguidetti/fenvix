@@ -1,0 +1,1 @@
+module ra_derived_wire(input clk, input [7:0] a, output logic [7:0] q, r); logic [1:0] n; wire c = n[1]; wire [7:0] w = q + n; always @(posedge clk) begin n <= n + 1; q <= a; end always @(posedge c) r <= w; endmodule

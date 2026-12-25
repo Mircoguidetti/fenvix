@@ -1,0 +1,1 @@
+module dw_queue_2d(input clk, input [71:0] x, input [7:0] d, input [2:0] a, b, output logic [7:0] q); logic [7:0] m[9][8]; always_ff @(posedge clk) begin for (int i = 0; i < 72; i++) if (x[i]) m[i / 8][i % 8] <= d ^ i; m[a][b] <= m[b][a] + 1; q <= m[8][a] ^ m[a][b]; end endmodule

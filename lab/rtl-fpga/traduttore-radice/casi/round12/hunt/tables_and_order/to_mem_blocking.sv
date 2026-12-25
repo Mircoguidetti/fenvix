@@ -1,0 +1,1 @@
+module to_mem_blocking(input clk, input [1:0] i, j, input [7:0] a, output logic [7:0] q, r); logic [7:0] m [0:3]; always_ff @(posedge clk) begin m[i] = a; m[j] = m[i] + 1; q <= m[i]; m[i][1:0] = m[j][7:6]; r <= m[0] + m[j]; end endmodule

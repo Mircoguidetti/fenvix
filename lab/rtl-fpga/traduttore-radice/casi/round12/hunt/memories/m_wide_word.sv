@@ -1,0 +1,1 @@
+module m_wide_word(input clk, input we, input [2:0] a, b, input [127:0] d, input [3:0] s, output [7:0] q, output logic [127:0] r); logic [127:0] m [0:7]; always_ff @(posedge clk) begin if (we) m[a] <= d; r <= m[b]; end assign q = m[b][8*s +: 8]; endmodule

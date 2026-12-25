@@ -1,0 +1,1 @@
+module to_loop_queue_same(input clk, input [99:0] x, input [2:0] a, input [7:0] d, output logic [7:0] q); logic [7:0] m [0:7]; always_ff @(posedge clk) begin for (int i = 0; i < 100; i++) if (x[i]) m[i[2:0]] <= m[i[2:0]] + i; q <= m[a]; end endmodule

@@ -1,0 +1,1 @@
+module cv_case_over_const(input clk, input [2:0] a, output logic p, q, r, s); wire [7:0] k = {5'b0, a}; assign p = k == 8'h23; assign q = k < 8'h40; assign r = k >= 8'd9; assign s = k != 8'h07; endmodule

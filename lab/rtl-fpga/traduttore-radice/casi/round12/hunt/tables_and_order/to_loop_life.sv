@@ -1,0 +1,1 @@
+module to_loop_life(input clk, input [99:0] x, output logic [7:0] n, z, w); always_comb begin n = 0; z = 8'hff; w = 0; for (int i = 0; i < 100; i++) begin if (x[i]) n = n + 1; if (n == 3 && z == 8'hff) z = i; w = n ^ w; if (w == 77) break; end end endmodule

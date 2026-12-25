@@ -1,0 +1,1 @@
+module ko_extend(input clk, input m, output logic signed [39:0] q, r, output logic [79:0] w); logic signed [7:0] n; logic [7:0] u; always_comb begin n = -8'sd2; u = 8'hfe; q = 0; r = 0; w = 0; if (m) begin q = n; r = $signed(u); w = {n, 64'(n), 8'(n >>> 1)}; end end endmodule

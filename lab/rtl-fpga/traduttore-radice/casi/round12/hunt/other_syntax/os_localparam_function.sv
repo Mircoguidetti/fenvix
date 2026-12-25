@@ -1,0 +1,1 @@
+module os_localparam_function(input clk, input [7:0] a, output logic [31:0] y); function automatic int f(int n); int s = 0; for (int i = 0; i < n; i++) s = s * 3 + i; return s; endfunction localparam int K = f(25); assign y = K + a; endmodule

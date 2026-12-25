@@ -1,0 +1,1 @@
+module lo_array_enable_wire(input clk, input w0, w1, input [1:0] a, input [7:0] d, input [1:0] i, output logic [7:0] y); logic [7:0] m[4]; logic we; always_comb begin y = m[i]; we = w0 & w1; if (we) y = y ^ 8'h80; end always_latch if (we) m[a] = d; endmodule

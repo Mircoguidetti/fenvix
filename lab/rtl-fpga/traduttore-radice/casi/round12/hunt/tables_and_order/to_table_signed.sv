@@ -1,0 +1,1 @@
+module to_table_signed(input clk, input signed [2:0] a, b, output logic signed [5:0] y); always_comb begin y = 0; if (a < b) y = a * b; else if (a == b) y = a >>> 1; else begin y = a - b; if (y > 3) y = -y; if (y < -2) y = y / 2; end y = y ^ {5'b0, a[0]}; end endmodule

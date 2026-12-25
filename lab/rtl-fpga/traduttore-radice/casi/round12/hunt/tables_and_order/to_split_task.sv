@@ -1,0 +1,1 @@
+module to_split_task(input clk, input [1:0] c, input [7:0] a, output logic [7:0] q, r); logic [7:0] t; task p(input [7:0] x); t = t + x; q <= t; endtask always_ff @(posedge clk) begin t = a; if (c[0]) p(3); r <= t; if (c[1]) p(r); t = 0; end endmodule

@@ -1,0 +1,1 @@
+module to_case_side(input clk, input [2:0] a, output logic [7:0] y); always_ff @(posedge clk) begin automatic logic [2:0] t = a; case (t) 0: t = 1; 1: begin t = 2; y <= 8'h10; end 2: t = 7; default: t = t - 1; endcase if (t == 1) y <= y + t; else y[2:0] <= t; end endmodule

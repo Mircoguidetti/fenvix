@@ -1,0 +1,1 @@
+module dw_queue_partial(input clk, input [79:0] x, input [7:0] d, input [2:0] a, output logic [15:0] q); logic [15:0] m[8]; always_ff @(posedge clk) begin for (int i = 0; i < 80; i++) if (x[i]) m[i % 8][i / 8 +: 4] <= d[3:0] ^ i; m[a][15:12] <= d[7:4]; q <= m[a + 1]; end endmodule

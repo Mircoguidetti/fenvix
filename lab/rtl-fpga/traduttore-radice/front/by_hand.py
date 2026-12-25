@@ -31,7 +31,7 @@ def cat(*parts):
     return out
 
 
-# inputs, then the registers m and n as they are before the edge (or now, for an output)
+# inputs, then the registers that have the name of the other arguments, as they are before the edge (or now, for an output)
 def case_268502200(x, m, n):
     a, b, i, j, e = (x[k] for k in "abije")
     second = (m[j] if a < b else e >> 3 & 1) if not n[j] else int(a < b) if m[i] == m[j] else M if a < b else 0
@@ -90,17 +90,33 @@ def g_inst_706001135(x, m, n):   # the instance i2: 32 bits, two rounds, b = 3
     return (p - d * q if q else 0) & M if c & 4 else d & M
 
 
+def case_277004923(x, m, n):
+    a, b, e = (x[k] for k in "abe")
+    return cat((b & 15, 4), (neg(int(a > 77)), 32), (e & 15, 4), (neg(int(a == b)), 32)) >> 17
+
+
+def case_278500208(x, m, n): return int(x["i"] == 0)   # a comparison has no sign: 0xfffffffe or 0xffffffff, moved to the right without a sign, divided by 0xfffffffd
+
+
+def u_base(x): return inv(int(x["a"] < 3)) >> (x["a"] & 31) >> x["i"]
+
+
+def cv_div_if(x, r): return 0x80000000 if x["m"] else r[0]   # the smallest number divided by -1: on 32 bits it is the smallest again
+
+
 CASES = {"round12/run12/case_268502200.sv": (case_268502200, "output", "o1"), "round12/run12/case_268500427.sv": (case_268500427, "register", "o1"),
          "round12/run12/case_268502029.sv": (case_268502029, "register", "o0"), "round12/run13/case_271003368.sv": (case_271003368, "register", "o2"),
          "round12/run12/case_267101557.sv": (case_267101557, "output", "y1"),
          "round12/run14/case_274004442.sv": (case_274004442, "register", "o2"), "round12/run14/case_274003210.sv": (case_274003210, "output", "o1"),
          "round12/run14/case_274001654.sv": (case_274001654, "output", "o2"), "round12/run14/case_274004817.sv": (case_274004817, "register", "o0"),
-         "round12/run14/case_274800339.sv": (case_274800339, "output", "y4"), "round12/pass11/reviewer_a/g_inst_706001135.sv": (g_inst_706001135, "register", "i2.y1")}
+         "round12/run14/case_274800339.sv": (case_274800339, "output", "y4"), "round12/pass11/reviewer_a/g_inst_706001135.sv": (g_inst_706001135, "register", "i2.y1"),
+         "round12/run15/case_277004923.sv": (case_277004923, "output", "o2"), "round12/run15/case_278500208.sv": (case_278500208, "output", "y1"), "round12/hunt/corner_values/cv_div_if.sv": (cv_div_if, "register", "r"),
+         **{f"round12/pass12/reviewer_b/findings/b6/{f}.sv": (u_base, kind, at) for f, kind, at in (("u_base", "output", "x"), ("u_ffs", "register", "x"), ("u_mem", "output", "z"))}}
 
 
 def different(name):
     """(how many times the value has been worked out, how many of our values are not that one, how many of those of Verilator without optimizations)"""
-    work, kind, wanted = CASES[name]; path = os.path.abspath(os.path.join(HERE, "..", "casi", name)); top = os.path.splitext(os.path.basename(name))[0]
+    work, kind, wanted = CASES[name]; names = work.__code__.co_varnames[:work.__code__.co_argcount]; path = os.path.abspath(os.path.join(HERE, "..", "casi", name)); top = os.path.splitext(os.path.basename(name))[0]
     folders = [tempfile.mkdtemp(prefix="hand_") for _ in range(2)]
     try:
         tree.verilator([path], top, folders[0]); t = tree.load(folders[0], ([path], top, ())); clocks = check.periods(netlist.clocks_of(t)[0])[0]; fnx, net = netlist.translate(t, clocks)
@@ -111,7 +127,7 @@ def different(name):
             busy[0] = True; x = read(); busy[0] = False; return x
 
         def right():
-            s = state(); return work(ref.now, *(list(s[where[k]]) if k in where else None for k in "mn"))
+            s = {**state(), **({where[wanted]: [value[0]]} if kind == "register" else {})}; return work(ref.now, *(list(s[where[k]]) if k in where else None for k in names[1:]))
 
         def sending(**given):
             edge = given.get("clk") == 1 and not ref.now.get("clk")

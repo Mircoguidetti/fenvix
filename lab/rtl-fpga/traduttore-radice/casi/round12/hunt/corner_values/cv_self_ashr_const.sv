@@ -1,0 +1,1 @@
+module cv_self_ashr_const(input clk, input signed [7:0] a, output logic signed [7:0] x); wire signed [7:0] t; wire signed [7:0] s = t >>> 3; assign t = {a[7], a[6] ^ s[7], a[5] ^ s[6], a[4] ^ s[5], a[3] ^ s[4], a[2] ^ s[3], a[1:0]}; assign x = t; endmodule

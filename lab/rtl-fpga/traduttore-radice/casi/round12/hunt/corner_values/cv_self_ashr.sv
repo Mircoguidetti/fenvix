@@ -1,0 +1,1 @@
+module cv_self_ashr(input clk, input signed [7:0] a, output logic signed [7:0] x, y); wire signed [7:0] t; assign t = {a[7:4], t[7:4]} ; assign x = t >>> 2; wire signed [7:0] u = {a[0], u[7:1] >>> 0} ; assign y = u; endmodule

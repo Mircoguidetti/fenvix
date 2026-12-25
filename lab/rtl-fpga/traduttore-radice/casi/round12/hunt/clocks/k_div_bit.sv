@@ -1,0 +1,1 @@
+module k_div_bit(input clk, input [7:0] d, output logic [2:0] c, output logic [7:0] r, s); always_ff @(posedge clk) c <= c + 1; always_ff @(posedge c[2]) r <= d + r; always_ff @(negedge c[1]) s <= r ^ d; endmodule

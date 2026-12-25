@@ -1,0 +1,1 @@
+module c_unique_nodef(input clk, input [2:0] a, output logic [2:0] o, output logic [2:0] p); always_comb begin o = 1; unique case (a) 1: o = 3; 2: o = 5; endcase end always_comb begin p = '0; unique0 case (1'b1) a[0]: p = 1; a[1]: p = 2; endcase end endmodule

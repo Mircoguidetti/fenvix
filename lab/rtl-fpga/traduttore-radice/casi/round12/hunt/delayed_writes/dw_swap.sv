@@ -1,0 +1,1 @@
+module dw_swap(input clk, input [7:0] d, input [1:0] a, b, input we, output logic [7:0] q); logic [7:0] m[4]; always_ff @(posedge clk) begin if (we) m[a] <= d; else begin m[a] <= m[b]; m[b] <= m[a]; end q <= m[0] + m[3]; end endmodule

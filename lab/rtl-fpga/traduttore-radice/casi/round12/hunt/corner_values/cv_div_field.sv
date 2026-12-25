@@ -1,0 +1,1 @@
+module cv_div_field(input clk, input [31:0] a, output logic signed [31:0] q, output logic signed [63:0] w); typedef struct packed {logic signed [31:0] n; logic signed [31:0] d;} t; t v; assign v.n = 32'sh8000_0000; assign v.d = -1; assign q = (v.n / v.d) ^ a; logic signed [63:0] m[2]; assign m[0] = 64'sh8000_0000_0000_0000; assign m[1] = -1; assign w = m[0] / m[1]; endmodule

@@ -1,0 +1,1 @@
+module m_rmw_two(input clk, input [3:0] a, b, input [7:0] d, output logic [7:0] q); logic [7:0] m [0:15]; always_ff @(posedge clk) begin m[a] <= m[b] + d; m[b] <= m[a]; q <= m[a] ^ m[b]; end endmodule

@@ -1,0 +1,1 @@
+module nn_edge_t0(input clk, input a, output logic [3:0] q, r); logic s = 1, n = 0; initial begin q = 0; r = 0; end always @(posedge s) q <= q + 1; always @(negedge n) r <= r + 1; always_ff @(posedge clk) begin s <= a; n <= ~a; end endmodule

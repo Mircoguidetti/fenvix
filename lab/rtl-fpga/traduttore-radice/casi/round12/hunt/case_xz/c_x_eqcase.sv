@@ -1,0 +1,1 @@
+module c_x_eqcase(input clk, input [3:0] d, output [5:0] q); assign q[0] = d === 4'b1x01; assign q[1] = d !== 4'bzzzz; assign q[2] = d === 4'd3; assign q[3] = $isunknown(d); assign q[4] = (d ^ d) === 4'b0; assign q[5] = d[0] === 1'bx ? d[1] : d[2]; endmodule

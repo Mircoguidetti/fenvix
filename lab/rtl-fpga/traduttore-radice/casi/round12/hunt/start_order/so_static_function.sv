@@ -1,0 +1,1 @@
+module so_static_function(input clk, input [7:0] a, output logic [7:0] q, r); function static [7:0] f(input [7:0] k); static logic [7:0] n = 1; n = n + k; return n; endfunction always @(posedge clk) begin q <= f(a); r <= f(1); end endmodule

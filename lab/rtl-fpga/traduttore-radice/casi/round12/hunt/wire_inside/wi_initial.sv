@@ -1,0 +1,1 @@
+module wi_initial(input clk, input [7:0] a, output logic [7:0] q, r); logic [7:0] x = 5; wire [7:0] w = x + 1; initial begin q = 0; r = x; end always @(posedge clk) begin q <= w; x = x + a; r <= x; end endmodule

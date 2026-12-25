@@ -1,0 +1,1 @@
+module cv_div_cond_same(input clk, input m, output logic signed [31:0] q, r, output logic signed [63:0] w); wire signed [31:0] x = m ? 32'sh8000_0000 : 32'sd77, y = m ? -32'sd1 : 32'sd3; assign q = x / y; assign r = x % y; assign w = (m ? 64'sh8000_0000_0000_0000 : 64'sd5) / (m ? -64'sd1 : 64'sd2); endmodule

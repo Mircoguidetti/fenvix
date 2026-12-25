@@ -1,0 +1,1 @@
+module dw_function_loop(input clk, input [79:0] x, input [7:0] d, output logic [7:0] q); logic [7:0] m[80]; task automatic w(input int i, input [7:0] v); if (x[i]) m[i] <= v; endtask always_ff @(posedge clk) begin for (int i = 0; i < 80; i++) w(i, d ^ i); q <= m[d % 80]; end endmodule

@@ -1,0 +1,1 @@
+module lo_shared_block2(input clk, input e, f, input [7:0] a, d, output logic [7:0] y, output logic [7:0] l); logic en; always_comb begin en = e ^ f; y = a ^ l; if (en) y = y * 3; end always_latch if (en) l = d; endmodule

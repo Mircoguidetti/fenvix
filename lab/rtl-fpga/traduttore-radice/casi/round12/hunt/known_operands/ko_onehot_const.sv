@@ -1,0 +1,1 @@
+module ko_onehot_const(input clk, input m, output logic [7:0] q, output logic [5:0] n); logic [39:0] a; logic [39:0] z; always_comb begin a = 40'h80_0000_0001; z = 0; q = 0; n = 0; if (m) begin q = {$onehot(a), $onehot0(a), $onehot(z), $onehot0(z), ^a, &a, |a, $onehot(a[39:1])}; n = $countones(a) + $clog2(a[39:0]); end end endmodule

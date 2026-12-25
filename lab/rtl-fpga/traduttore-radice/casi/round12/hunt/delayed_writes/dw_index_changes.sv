@@ -1,0 +1,1 @@
+module dw_index_changes(input clk, input [7:0] d, input we, output logic [7:0] q); logic [2:0] i; logic [7:0] m[8]; always_ff @(posedge clk) begin i <= i + 1; m[i] <= d; if (we) m[i + 1] <= d + 1; q <= m[i + 2]; end endmodule

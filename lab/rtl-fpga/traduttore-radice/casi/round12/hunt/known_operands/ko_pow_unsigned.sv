@@ -1,0 +1,1 @@
+module ko_pow_unsigned(input clk, input m, output logic [31:0] q, r, output logic [63:0] w, output logic [79:0] x); logic [31:0] a, b; logic [63:0] c; logic [79:0] d; always_comb begin a = 3; b = 32'hffff_fffd; c = 7; d = 11; q = 1; r = 1; w = 1; x = 1; if (m) begin q = a ** b; r = b ** a; w = c ** 8'd41; x = d ** 8'd33; end end endmodule

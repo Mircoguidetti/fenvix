@@ -1,0 +1,1 @@
+module nn_shadow(input clk, input [3:0] a, output logic [3:0] q, r); logic [3:0] t; always_comb t = ~a; always_comb begin : b logic [3:0] t; t = a + 1; begin : c logic [3:0] t; t = a - 1; q = t; end r = t ^ q; end endmodule

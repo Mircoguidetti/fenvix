@@ -1,0 +1,1 @@
+module cv_div_cond_const(input clk, input m, n, output logic signed [31:0] q, r); wire signed [31:0] x = m ? 32'sh8000_0000 : 32'sd77; assign q = x / -32'sd1; assign r = 32'sh8000_0000 / (n ? -32'sd1 : 32'sd9); endmodule

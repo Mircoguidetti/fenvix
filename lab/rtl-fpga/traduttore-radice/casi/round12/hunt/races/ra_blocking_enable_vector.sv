@@ -1,0 +1,1 @@
+module ra_blocking_enable_vector(input clk, input [7:0] a, output logic [7:0] q); logic [7:0] s; wire f = s[7:4] == s[3:0]; always @(posedge clk) begin s = {s[6:0], a[0]}; q <= {q[6:0], f}; end endmodule

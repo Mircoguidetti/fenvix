@@ -1,0 +1,1 @@
+module c_unique(input clk, input [2:0] a, output logic [2:0] o, p, q); always_comb begin unique case (a) 1: o = 3; 2: o = 5; 4: o = 6; default: o = 0; endcase priority case (1'b1) a[2]: p = 1; a[1]: p = 2; a[0]: p = 3; default: p = 4; endcase unique if (a == 1) q = 1; else if (a == 2) q = 2; else q = 7; end endmodule

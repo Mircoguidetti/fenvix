@@ -1,0 +1,1 @@
+module r_gen(input clk, rst_n, input [3:0] d, output logic [3:0] q, output logic s); logic a; always_ff @(posedge clk or negedge rst_n) if (!rst_n) {s, a} <= 0; else {s, a} <= {a, 1'b1}; always_ff @(posedge clk or negedge s) if (!s) q <= 4'h3; else q <= q + d; endmodule

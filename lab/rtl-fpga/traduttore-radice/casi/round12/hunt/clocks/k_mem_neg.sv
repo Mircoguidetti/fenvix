@@ -1,0 +1,1 @@
+module k_mem_neg(input clk, input w, input [2:0] a, b, input [7:0] d, output logic [7:0] q, output [7:0] o); logic [7:0] m [0:7]; always_ff @(posedge clk) if (w) m[a] <= d; always_ff @(negedge clk) q <= m[b]; assign o = m[a] ^ q; endmodule

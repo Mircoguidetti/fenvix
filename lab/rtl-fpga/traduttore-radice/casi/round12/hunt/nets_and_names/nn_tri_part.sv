@@ -1,0 +1,1 @@
+module nn_tri_part(input clk, input e, input [7:0] a, output [7:0] q); wire [7:0] w; assign w[3:0] = e ? a[3:0] : 4'hz; assign w[3:0] = e ? 4'hz : a[7:4]; assign w[7:4] = a[3:0] + 1; assign q = w; endmodule

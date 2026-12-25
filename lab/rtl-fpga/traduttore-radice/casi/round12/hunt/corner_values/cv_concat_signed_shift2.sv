@@ -1,0 +1,1 @@
+module cv_concat_signed_shift2(input clk, input signed [6:0] a, b, input [3:0] n, output logic [69:0] q, r); logic signed [6:0] m[2]; always_ff @(posedge clk) begin m[0] <= a; m[1] <= b; q <= {10{m[0] >>> n}}; r <= {m[1] >>> n, m[0] >>> 2, 49'b0, m[0] >>> n}; end endmodule

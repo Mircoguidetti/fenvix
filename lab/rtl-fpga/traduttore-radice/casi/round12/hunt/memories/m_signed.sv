@@ -1,0 +1,1 @@
+module m_signed(input clk, input we, input [1:0] a, b, input signed [7:0] d, output signed [15:0] q, output lt, output [15:0] s); logic signed [7:0] m [0:3]; always_ff @(posedge clk) if (we) m[a] <= d; assign q = m[a] * m[b]; assign lt = m[a] < m[b]; assign s = m[a] >>> 2; endmodule

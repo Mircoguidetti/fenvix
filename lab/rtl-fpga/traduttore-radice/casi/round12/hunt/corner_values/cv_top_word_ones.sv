@@ -1,0 +1,1 @@
+module cv_top_word_ones(input clk, input [6:0] i, input e, input [69:0] a, output logic [69:0] q, output logic z, output logic [95:0] w); always_ff @(posedge clk) begin q <= a; if (e) q[i % 67 +: 3] <= 3'b111; z <= &q; w <= {26'b0, q} + 96'd1; end endmodule

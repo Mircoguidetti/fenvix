@@ -1,0 +1,1 @@
+module ra_reset_value_wire(input clk, rst_n, input [7:0] a, output logic [7:0] q); wire [7:0] w = a ^ {8{rst_n}}; always_ff @(posedge clk or negedge rst_n) if (!rst_n) q <= w; else q <= q + 1; endmodule

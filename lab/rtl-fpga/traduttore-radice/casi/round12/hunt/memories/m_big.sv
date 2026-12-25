@@ -1,0 +1,1 @@
+module m_big(input clk, input we, input [11:0] a, input [31:0] d, output logic [31:0] q); logic [31:0] m [0:4095]; always_ff @(posedge clk) begin if (we) m[{8'b0, a[3:0]}] <= d; q <= m[{8'b0, a[7:4]}]; end endmodule

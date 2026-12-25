@@ -1,0 +1,1 @@
+module m_addr_glitch(input clk, input [2:0] a, input [7:0] d, output logic [7:0] q); logic [7:0] m [0:7]; logic [2:0] p; always_ff @(posedge clk) begin p = a + 1; m[p] <= d; p = p ^ 3'd5; q <= m[p]; p = 0; end endmodule

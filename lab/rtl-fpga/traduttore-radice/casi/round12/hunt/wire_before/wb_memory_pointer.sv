@@ -1,0 +1,1 @@
+module wb_memory_pointer(input clk, input [7:0] d, output logic [7:0] q); logic [7:0] m[8]; logic [2:0] p = 0; wire [7:0] rd = m[p]; always @(posedge clk) begin q <= rd; m[p] <= d; p = p + 3; end endmodule

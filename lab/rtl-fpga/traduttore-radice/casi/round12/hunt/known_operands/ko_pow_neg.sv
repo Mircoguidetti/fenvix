@@ -1,0 +1,1 @@
+module ko_pow_neg(input clk, input m, output logic signed [31:0] q, r, s, t, u, v); logic signed [31:0] a, b, c, z; always_comb begin a = -1; b = -3; c = 5; z = 0; {q, r, s, t, u, v} = '1; if (m) begin q = a ** b; r = c ** b; s = z ** b; t = z ** z; u = a ** (b + 1); v = (-c) ** 3; end end endmodule

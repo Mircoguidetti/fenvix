@@ -1,0 +1,1 @@
+module ko_part_over(input clk, input m, input [15:0] a, output logic [7:0] q, r, output logic [15:0] w); logic [4:0] i; logic signed [4:0] n; always_comb begin i = 5'd12; n = -5'sd3; q = 0; r = 0; w = a; if (m) begin q = a[i +: 8]; r = a[n +: 8]; w[i +: 8] = 8'hff; w[n +: 8] = 8'h00; end end endmodule

@@ -1,0 +1,1 @@
+module m_five_ports(input clk, input [4:0] we, input [2:0] a, input [7:0] d, output [7:0] q); logic [7:0] m [0:7]; always_ff @(posedge clk) begin for (int i = 0; i < 5; i++) if (we[i]) m[a + 3'(i * i)] <= d + 8'(i); end assign q = m[a]; endmodule

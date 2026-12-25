@@ -1,0 +1,1 @@
+module to_mem_wide(input clk, input [2:0] i, j, input [69:0] d, input [1:0] e, output logic [69:0] q); logic [69:0] m [0:7]; always_ff @(posedge clk) begin if (e[0]) m[i][40:20] <= d[40:20]; if (e[1]) m[j][69:35] <= d[34:0]; m[i ^ j][0] <= d[0]; q <= m[i]; end endmodule

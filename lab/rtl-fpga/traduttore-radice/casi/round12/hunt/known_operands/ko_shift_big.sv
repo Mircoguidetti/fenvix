@@ -1,0 +1,1 @@
+module ko_shift_big(input clk, input m, input signed [31:0] a, output logic signed [31:0] q, r, s, output logic signed [79:0] w); logic [39:0] n; logic [5:0] k; logic signed [79:0] c; always_comb begin n = 40'd32; k = 6'd40; c = {{48{a[31]}}, a}; q = a; r = a; s = a; w = c; if (m) begin q = a << n; r = a >>> k; s = a >> n; w = c >>> 7'd100; end end endmodule

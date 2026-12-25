@@ -1,0 +1,1 @@
+module dw_value_blocking(input clk, input [79:0] d, input we, output logic [79:0] q, r); logic [79:0] t; always @(posedge clk) begin t = d + 1; q <= t; t = t ^ q; if (we) r <= t; t = '0; end endmodule

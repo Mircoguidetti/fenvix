@@ -1,0 +1,1 @@
+module dw_same_twice(input clk, input [7:0] d, input [2:0] a, b, input we, output logic [7:0] q); logic [7:0] m[8]; always_ff @(posedge clk) begin m[a] <= d; m[b] <= ~d; if (we) m[a][3:0] <= 4'h7; m[b][7] <= we; q <= m[a] ^ m[b]; end endmodule

@@ -1,0 +1,1 @@
+module rf_nested_mux_lhs(input clk, input [7:0] a, input [1:0] i, output logic [15:0] q); always_ff @(posedge clk) begin q[{i, 2'b0} +: 4] <= a[3:0]; q[{~i, 2'b0} +: 4] <= a[7:4]; q[i] <= 1'b1; end endmodule

@@ -1,0 +1,1 @@
+module so_reset_inside(input clk, input [7:0] a, output logic [7:0] q); logic [2:0] n = 0; wire rst_n = n == 7; always @(posedge clk) if (n != 7) n <= n + 1; always @(posedge clk or negedge rst_n) if (!rst_n) q <= 8'h10; else q <= q + a; endmodule

@@ -1,0 +1,1 @@
+module to_split_chain(input clk, input c, input [7:0] a, output logic [7:0] q, r, s); logic [7:0] t, u; always_ff @(posedge clk) begin if (c) u = a; t = u; q <= t; u = q + 1; r <= u; if (t[0]) u = r; s <= u ^ t; end endmodule

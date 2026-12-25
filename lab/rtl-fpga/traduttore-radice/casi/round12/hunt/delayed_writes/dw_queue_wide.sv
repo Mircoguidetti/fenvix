@@ -1,0 +1,1 @@
+module dw_queue_wide(input clk, input [79:0] x, input [7:0] d, input [1:0] a, output logic [99:0] q); logic [99:0] m[4]; always_ff @(posedge clk) begin for (int i = 0; i < 80; i++) if (x[i]) m[i % 4][i +: 11] <= {d, 3'b101} ^ i; m[a][99:60] <= m[a ^ 1][39:0]; q <= m[a ^ 2]; end endmodule

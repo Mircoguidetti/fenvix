@@ -1,0 +1,1 @@
+module r_sync_async_mix(input clk, rst_n, input [7:0] d, output logic [7:0] a, b, output logic [7:0] c); always_ff @(posedge clk or negedge rst_n) if (!rst_n) a <= 1; else a <= d ^ b; always_ff @(posedge clk) if (!rst_n) b <= 2; else b <= a; always_ff @(negedge clk or negedge rst_n) if (!rst_n) c <= 3; else c <= a + b; endmodule

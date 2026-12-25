@@ -1,0 +1,1 @@
+module sd_array(input clk, input [7:0] a, output [7:0] y); wire [7:0] x [0:7]; assign x[0] = a; for (genvar i = 1; i < 8; i++) assign x[i] = {x[i-1][6:0], x[i-1][7] ^ x[i-1][i-1]}; assign y = x[7]; endmodule

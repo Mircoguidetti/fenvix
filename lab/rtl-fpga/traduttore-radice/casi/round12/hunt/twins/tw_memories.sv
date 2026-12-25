@@ -1,0 +1,1 @@
+module tw_memories(input clk, input we, input [1:0] a, b, input [7:0] d, output [7:0] p, q); logic [7:0] m[4] = '{1, 2, 3, 4}, n[4] = '{5, 6, 7, 8}; always_ff @(posedge clk) if (we) m[a] <= d; always_ff @(posedge clk) if (we) n[a] <= d; assign p = m[b]; assign q = n[b]; endmodule

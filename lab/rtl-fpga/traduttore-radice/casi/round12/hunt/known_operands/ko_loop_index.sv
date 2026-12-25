@@ -1,0 +1,1 @@
+module ko_loop_index(input clk, input [7:0] a, output logic [9:0] q, output logic [11:0] w); always_comb begin w = 0; for (int i = 0; i < 10; i++) begin q[i] = a[i % 8] ^ (i > 7); if (i < 9) w[i + 4] = a[i[2:0]]; end end endmodule

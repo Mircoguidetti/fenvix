@@ -1,0 +1,1 @@
+module os_display_effect(input clk, input [7:0] a, output logic [7:0] n); function automatic [7:0] f(input [7:0] k); f = k + 1; endfunction initial n = 0; always @(posedge clk) begin if (a == 8'hff) $display("%d", f(a)); n <= f(n); end endmodule

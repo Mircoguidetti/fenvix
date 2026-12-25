@@ -1,0 +1,1 @@
+module wb_function(input clk, input [7:0] s, output logic [7:0] y); logic [7:0] x = 0; wire [7:0] w = x + 1; function [7:0] f(input [7:0] k); return k ^ w; endfunction always @(posedge clk) begin y <= f(s); x = x + s; end endmodule

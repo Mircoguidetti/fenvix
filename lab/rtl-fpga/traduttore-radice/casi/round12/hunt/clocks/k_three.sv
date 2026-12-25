@@ -1,0 +1,1 @@
+module k_three(input clk, clk2, clk3, input [7:0] d, output logic [7:0] a, b, c); always_ff @(posedge clk) a <= d ^ c; always_ff @(posedge clk2) b <= a + c; always_ff @(negedge clk3) c <= b + 1; endmodule

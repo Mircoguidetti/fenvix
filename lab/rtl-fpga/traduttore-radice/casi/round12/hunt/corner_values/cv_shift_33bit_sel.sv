@@ -1,0 +1,1 @@
+module cv_shift_33bit_sel(input clk, input [31:0] a, output logic [7:0] l, r); logic [39:0] k[2]; assign k[0] = 40'h1_0000_0002; assign k[1] = 40'h1_0000_0003; assign l = a[19:12] << k[0]; assign r = a[23:16] >> k[1]; endmodule

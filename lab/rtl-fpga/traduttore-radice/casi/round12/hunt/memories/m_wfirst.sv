@@ -1,0 +1,1 @@
+module m_wfirst(input clk, input we, input [3:0] a, input [7:0] d, output logic [7:0] q); logic [7:0] m [0:15]; always_ff @(posedge clk) begin if (we) begin m[a] <= d; q <= d; end else q <= m[a]; end endmodule

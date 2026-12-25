@@ -1,0 +1,1 @@
+module cv_top_word_ones_comb(input clk, input [6:0] i, input [69:0] a, output logic z, o, output logic [6:0] n); logic [69:0] t; always_comb begin t = a; t[i % 63 +: 7] = '1; z = t == {70{1'b1}}; o = |t[69:64]; n = $countones(t); end endmodule

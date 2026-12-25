@@ -1,0 +1,1 @@
+module ko_div_zero_wide(input clk, input m, input [79:0] c, output logic [79:0] q, r, output logic signed [79:0] s, t); logic [79:0] a, b; always_comb begin a = 80'h77_0000_0000_0000; b = 0; q = c; r = c; s = c; t = c; if (m) begin q = a / b; r = a % b; s = $signed(a) / $signed(b); t = $signed(a) % $signed(b); end end endmodule

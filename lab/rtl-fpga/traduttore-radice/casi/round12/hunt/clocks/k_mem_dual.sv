@@ -1,0 +1,1 @@
+module k_mem_dual(input clk, clk2, input wa, wb, input [2:0] a, b, input [7:0] d, e, output logic [7:0] qa, qb); logic [7:0] m [0:7]; always_ff @(posedge clk) begin if (wa) m[a] <= d; qa <= m[a]; end always_ff @(posedge clk2) begin if (wb) m[b] <= e; qb <= m[b]; end endmodule

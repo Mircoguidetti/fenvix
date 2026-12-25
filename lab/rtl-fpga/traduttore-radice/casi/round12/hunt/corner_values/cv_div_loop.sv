@@ -1,0 +1,1 @@
+module cv_div_loop(input clk, input [3:0] s, output logic signed [31:0] q); logic signed [31:0] t[16]; always_comb for (int i = 0; i < 16; i++) t[i] = (32'sh8000_0000 + i) / (i - 1); assign q = t[s]; endmodule

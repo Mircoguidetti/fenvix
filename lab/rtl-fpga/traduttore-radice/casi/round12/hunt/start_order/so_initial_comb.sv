@@ -1,0 +1,1 @@
+module so_initial_comb(input clk, input [7:0] a, output logic [7:0] q, y); logic [7:0] x; always_comb y = x ^ 8'hff; initial begin x = 3; q = y; end always @(posedge clk) begin x <= a; q <= q + y; end endmodule

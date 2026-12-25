@@ -1,0 +1,1 @@
+module cv_xor_mask(input clk, input [15:0] a, b, output logic p, q, output logic [15:0] r); assign p = |((a ^ 16'h1234) & 16'hff0f); assign q = |(a ^ b); assign r = 16'h0ff0 & (16'h5a5a ^ a); endmodule

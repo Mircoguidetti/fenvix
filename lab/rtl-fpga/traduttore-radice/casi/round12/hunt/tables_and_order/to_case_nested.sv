@@ -1,0 +1,1 @@
+module to_case_nested(input clk, input [2:0] a, b, output logic [3:0] y); function automatic [3:0] f(input [2:0] p, q); case (p) 0, 1: case (q) 1: return 9; 2, 5: f = 3; default: f = 4; endcase 2: return p + q; 3: f = q; default: case (q) 7: f = 1; default: return 14; endcase endcase f = f + 1; endfunction assign y = f(a, b) ^ f(b, a); endmodule

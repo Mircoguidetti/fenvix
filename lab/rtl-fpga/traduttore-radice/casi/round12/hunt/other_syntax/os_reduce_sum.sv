@@ -1,0 +1,1 @@
+module os_reduce_sum(input clk, input [7:0] a, output logic [31:0] s, output logic [7:0] p, x); logic [7:0] m[4]; always_comb begin foreach (m[i]) m[i] = a + 8'(i * 77); s = m.sum(); p = m.product(); x = m.xor(); end endmodule

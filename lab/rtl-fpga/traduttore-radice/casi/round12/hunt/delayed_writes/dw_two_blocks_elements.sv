@@ -1,0 +1,1 @@
+module dw_two_blocks_elements(input clk, input [7:0] d, e, input a, output logic [7:0] q); logic [7:0] m[4]; always_ff @(posedge clk) begin m[0] <= d; m[1] <= m[2] + 1; end always_ff @(posedge clk) begin m[2] <= m[0] ^ e; m[3] <= m[1]; end assign q = a ? m[3] : m[2]; endmodule

@@ -1,0 +1,1 @@
+module tw_clock_gates(input clk, input en, input [7:0] d, output logic [7:0] p, q); logic l, m; always_latch if (!clk) l = en; always_latch if (!clk) m = en; wire g = clk & l, h = clk & m; always_ff @(posedge g) p <= d; always_ff @(posedge h) q <= p; endmodule

@@ -1,0 +1,1 @@
+module wi_edge_loop(input clk, input [7:0] a, output logic [15:0] q); logic [7:0] x; wire [7:0] w = x * 3; always @(posedge clk) begin for (int i = 0; i < 4; i++) begin x = x + a; q[i * 4 +: 4] <= w[3:0]; end end endmodule

@@ -1,0 +1,1 @@
+module lo_function(input clk, input e, f, input [7:0] a, d, output logic [7:0] y, l); logic en; task automatic t(output logic en, output logic [7:0] y); en = e & f; y = l ^ a; if (en) y = y + 1; endtask always_comb t(en, y); always_latch if (en) l = d; endmodule

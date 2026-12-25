@@ -33,6 +33,7 @@ class Step:
 
 class Schedule:
     def __init__(self, folder):
+        self.names, self.twins, self.writers, self.families, self.placed, self.known = {}, set(), {}, {}, {}, {}   # placed: (name, place in the source) -> steps; name -> steps that write it; name of the source -> names of the C++ that take part in writing it with <=
         self.cuts, self.steps, self.act, functions, found = set(), [], 0, {}, glob.glob(os.path.join(folder, "Vt_*_sched.tree.json"))
         if len(found) != 1: return
         with open(found[0]) as h: root = json.load(h)
@@ -46,7 +47,6 @@ class Schedule:
             if n["type"] == "SENITEM" and n.get("edgeType") == "HYBRID": self.cuts |= {self.names.get(x.get("varScopep"), x["name"]) for x in walk(n) if x["type"] == "VARREF"}
         if "act" in bodies: self.follow(bodies["act"].get("stmtsp", []), functions); self.act = len(self.steps)   # the steps of the region `act`, that come before the others
         if "nba" in bodies: self.follow(bodies["nba"].get("stmtsp", []), functions)
-        self.writers, self.families, self.placed, self.known = {}, {}, {}, {}   # placed: (name, place in the source) -> steps; name -> steps that write it; name of the source -> names of the C++ that take part in writing it with <=
         for k, s in enumerate(self.steps):
             for x in s.writes: self.writers.setdefault(x, []).append(k)
             for x in s.assigned: self.placed.setdefault(x, set()).add(k)

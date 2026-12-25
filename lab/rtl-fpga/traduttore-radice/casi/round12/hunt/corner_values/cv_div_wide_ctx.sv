@@ -1,0 +1,1 @@
+module cv_div_wide_ctx(input clk, input m, input signed [31:0] a, output logic signed [32:0] q, output logic signed [63:0] w, output logic signed [79:0] v); wire signed [31:0] x = m ? 32'sh8000_0000 : a, y = m ? -1 : 3; assign q = x / y; assign w = x / y; assign v = x / y; endmodule

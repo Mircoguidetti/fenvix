@@ -1,0 +1,1 @@
+module ko_div_by_one(input clk, input signed [31:0] a, input [31:0] u, output logic signed [31:0] q, r, s, output logic [31:0] v, w); logic signed [31:0] o, n, e; always_comb begin o = 1; n = -1; e = 8; q = a / o; r = a / n; s = a / e; v = u / $unsigned(e); w = u % $unsigned(e); end endmodule

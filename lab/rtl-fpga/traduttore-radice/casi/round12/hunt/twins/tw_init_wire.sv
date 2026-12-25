@@ -1,0 +1,1 @@
+module tw_init_wire(input clk, input en, input [7:0] d, output [7:0] o, r); logic [7:0] p = 1, q = 2; wire [7:0] a = p + 1, b = q + 1; always_ff @(posedge clk) if (en) p <= d; always_ff @(posedge clk) if (en) q <= d; assign o = a; assign r = b; endmodule

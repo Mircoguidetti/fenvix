@@ -1,0 +1,1 @@
+module cv_div_min80(input clk, input m, n, input signed [79:0] a, output logic signed [79:0] q, r); wire signed [79:0] x = m ? 80'sh8000_0000_0000_0000_0000 : a, y = n ? -80'sd1 : 80'sd5; assign q = x / y; assign r = x % y; endmodule

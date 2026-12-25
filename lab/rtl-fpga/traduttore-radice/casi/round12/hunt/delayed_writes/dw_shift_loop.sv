@@ -1,0 +1,1 @@
+module dw_shift_loop(input clk, input [7:0] d, input e, input [6:0] a, output logic [7:0] q); logic [7:0] m[100]; always_ff @(posedge clk) if (e) begin m[0] <= d; for (int i = 1; i < 100; i++) m[i] <= m[i - 1]; q <= m[a % 100]; end endmodule

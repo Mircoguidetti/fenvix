@@ -1,0 +1,1 @@
+module tw_width(input clk, input en, input [7:0] d, output logic [7:0] p = 0, output logic [9:0] q = 10'h300); always_ff @(posedge clk) if (en) p <= d; always_ff @(posedge clk) if (en) q <= d; endmodule

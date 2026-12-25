@@ -1,0 +1,1 @@
+module to_loop_mem_blocking(input clk, input [7:0] d, input [6:0] a, output logic [7:0] q); logic [7:0] m [0:99]; always_ff @(posedge clk) begin automatic logic [7:0] c = d; for (int i = 0; i < 100; i++) begin automatic logic [7:0] t = m[i]; m[i] = c; c = t + 1; end q <= c ^ (a < 100 ? m[a] : 8'h0); end endmodule

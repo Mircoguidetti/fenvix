@@ -1,0 +1,1 @@
+module cv_shift_33bit_var_wide(input clk, input h, input [6:0] n, input [99:0] a, output logic [99:0] l, r, output logic signed [99:0] s, output logic [39:0] m); wire [32:0] k = {h, 25'b0, n}; assign l = a << k; assign r = a >> k; assign s = $signed(a) >>> k; assign m = a[39:0] << k; endmodule

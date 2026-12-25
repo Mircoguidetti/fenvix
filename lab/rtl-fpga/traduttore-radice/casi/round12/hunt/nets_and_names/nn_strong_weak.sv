@@ -1,0 +1,1 @@
+module nn_strong_weak(input clk, input a, b, output q, r); wire w, v; assign (strong0, strong1) w = a; assign (weak0, weak1) w = b; assign (weak0, strong1) v = a; assign (strong0, weak1) v = b; assign q = w; assign r = v; endmodule

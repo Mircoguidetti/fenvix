@@ -1,0 +1,1 @@
+module bo_write_from_two(input clk, input we, input [3:0] i, input [2:0] k, input [7:0] d, output [7:0] o); logic [7:0] m [2:9]; always_ff @(posedge clk) if (we) m[i] <= d; assign o = m[4'(k) + 4'd2]; endmodule

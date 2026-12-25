@@ -1,0 +1,1 @@
+module so_edge_initial_write(input clk, input [7:0] a, output logic [7:0] q); logic p; initial begin q = 1; p = 0; p = 1; end always @(posedge p) q <= q + 3; always @(posedge clk) p <= a[0]; endmodule

@@ -1,0 +1,1 @@
+module g_multi_clk_gen(input clk, clk2, input [3:0] a, output logic [3:0] q); wire [1:0] ck = {clk2, clk}; for (genvar i = 0; i < 4; i++) always_ff @(posedge ck[i % 2]) q[i] <= a[i] ^ q[(i + 1) % 4]; endmodule

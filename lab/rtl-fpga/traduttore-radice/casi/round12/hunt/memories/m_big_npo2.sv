@@ -1,0 +1,1 @@
+module m_big_npo2(input clk, input we, input [11:0] a, input [31:0] d, output logic [31:0] q); logic [31:0] m [0:2999]; always_ff @(posedge clk) begin if (we) m[a ^ 12'hbb0] <= d; q <= m[a ^ 12'hbb4]; end endmodule

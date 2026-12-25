@@ -1,0 +1,1 @@
+module to_case_const(input clk, input [3:0] a, output logic [6:0] y); always_comb case (a) 0: y = 7'h3f; 1: y = 7'h06; 2: y = 7'h5b; 3: y = 7'h4f; 4: y = 7'h66; 5: y = 7'h6d; 6: y = 7'h7d; 7: y = 7'h07; 8: y = 7'h7f; 9: y = 7'h6f; 12: y = 7'h39; default: y = 7'h40; endcase endmodule

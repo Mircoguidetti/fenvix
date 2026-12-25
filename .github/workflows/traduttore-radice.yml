@@ -3,7 +3,7 @@
 name: traduttore-radice
 on:
   push:
-    branches: [claude/agenti, claude/project-thread-onealv]
+    branches: [claude/agenti, claude/project-thread-onealv, claude/project-thread-txxx7j]
     paths:
       - lab/rtl-fpga/traduttore-radice/github/corsa.txt
       - lab/rtl-fpga/traduttore-radice/github/parti.json
@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 4   # the free machines are shared with the other works of the project
       matrix:
         parte: ${{ fromJSON(needs.parti.outputs.elenco) }}
     steps:

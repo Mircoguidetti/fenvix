@@ -1,0 +1,1 @@
+module to_case_overlap(input clk, input [5:0] a, output logic [3:0] y); always_comb casez (a) 6'b1?????: y = 1; 6'b?1???0: y = 2; 6'b01????: y = 3; 6'b???11?: y = 4; 6'b00???1: y = 5; 6'b0001??: y = 6; 6'b0: y = 7; default: y = 8; endcase endmodule

@@ -1,0 +1,1 @@
+module c_x_assign(input clk, input [1:0] a, input [3:0] d, output logic [3:0] o, output [3:0] p, output q, output [3:0] r); always_comb case (a) 0: o = d; 1: o = 4'bx; 2: o = 4'b1xx0; default: o = 4'bz01x; endcase assign p = a[0] ? d : 4'bzzzz; assign q = d == 4'b1x0x; assign r = d + 4'bx; endmodule

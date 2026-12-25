@@ -1,0 +1,1 @@
+module to_case_mem(input clk, input [2:0] a, input [7:0] d, output logic [7:0] y); logic [7:0] m [0:3]; always_ff @(posedge clk) case (a) 0: m[0] <= d; 1: m[1] <= d; 2: m[2] <= m[0]; 3: m[3] <= 8'h33; 4: begin m[0] <= m[1]; m[1] <= m[0]; end 5: m[d[1:0]] <= 1; 6: y <= m[d[1:0]]; default: y <= m[3]; endcase endmodule

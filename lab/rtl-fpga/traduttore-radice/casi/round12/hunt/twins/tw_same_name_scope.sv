@@ -1,0 +1,1 @@
+module tw_same_name_scope(input clk, input en, input [7:0] d, output logic [7:0] o); if (1) begin : g logic [7:0] p = 1; always_ff @(posedge clk) if (en) p <= d; end if (1) begin : h logic [7:0] p = 2; always_ff @(posedge clk) if (en) p <= d; end assign o = g.p ^ h.p; endmodule

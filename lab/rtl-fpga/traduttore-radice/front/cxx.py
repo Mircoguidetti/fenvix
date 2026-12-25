@@ -17,35 +17,51 @@ TRUTH = ORDER | {"NEQ", "NEQCASE", "GTS", "GTES", "LTS", "LTES"}   # of more tha
 PASSES = {"AND", "OR", "XOR", "NOT", "ADD", "SUB", "MUL", "NEGATE", "SHIFTL", "COND"}   # what is past the width of an operand gets no lower in the result
 LOGIC = {"LOGAND", "LOGOR", "LOGEQ", "LOGIF", "LOGNOT"}
 SIGN = "a negative `int` in the C++ of Verilator, that brings its ones along"
+LARGE = "a calculation on small numbers that does not fit in an `int` of the C++ of Verilator: C++ does not say what it is worth, and it may change with the options of the compiler"
 SHORT = "an operation on 32 bits in the C++ of Verilator, where 64 are needed"
 PAST = "bits past the width of a calculation of more than 64 bits, that the C++ of Verilator does not take away"
 DIRTY = "a word of a vector that is read before it is written: Verilator leaves there whatever was in memory"
 
 
 class Reader:
-    """the forms found in one tree: {(line, what): names of the variables that they go into}"""
+    """the forms found in one tree: {(line, what): variables that they go into}, each one (name, place of its declaration), or None. `copies`: the same for the variables that get the wrong value later, because
+    Verilator has worked out two equal calculations only once and reads the result of the first (`y = x`). A variable may have the same name as others, so inside of this class it is its address"""
 
     def __init__(self, tree):
-        self.tree, self.bad, self.target, self.types, self.readers = tree, {}, None, {}, {}   # readers: {variable that Verilator has made: {(place of a statement that reads it, what it goes into)}}
+        self.tree, self.bad, self.target, self.types, self.readers = tree, {}, None, {}, {}   # readers: {variable: {(place of a statement that reads it, what it goes into)}}
         for f in (n for n in tree.at.values() if n["type"] == "CFUNC"):
             self.dirty = {}   # (local vector, word) -> its bits that still hold what was in memory
             self.stale = set()   # vectors of Verilator's own that nothing clears (`noReset`), written a piece at a time: what is past their width is what was in memory
             self.past = {}    # local vector -> the bits of its last word that are right, when what is above them may be anything
             self.locals = {x["addr"] for x in T.walk(f) if x["type"] == "VAR" and x.get("direction", "NONE") == "NONE" and self.kind(x)[0] == "w"}
             for s in f.get("stmtsp", []): self.run(s)
-        todo = [(x, v) for x, names in self.bad.items() for v in names if v]   # a value that Verilator has put aside in a variable of its own: it is wrong also where that variable is read
+        own = lambda v: "__V" in tree.at[v]["name"]; todo = [(x, v) for x, names in self.bad.items() for v in names if v]   # noqa: E731   a value that Verilator has put aside in a variable of its own: it is wrong also where that variable is read
         while todo:
             (line, what), v = todo.pop()
-            for at, name in self.readers.get(v, ()):
+            for at, name in self.readers.get(self.key(v), ()) if own(v) else ():
                 names = self.bad.setdefault((at, what), set())
                 if name not in names: names.add(name); todo.append(((at, what), name))
+        self.copies = {}
+        for x, names in self.bad.items():
+            seen, todo = set(), [v for v in names if v]
+            while todo:
+                for _, v in self.readers.get(self.key(todo.pop()), ()):
+                    if v and v not in seen and v not in names: seen.add(v); todo.append(v)
+            self.copies[x] = {self.name(v) for v in seen}
+        self.bad = {x: {v and self.name(v) for v in names} for x, names in self.bad.items()}
+
+    def key(self, v):
+        """a variable of Verilator's own is passed from one C function to another, where it is declared again with the same name"""
+        name = self.tree.at[v]["name"]; return name if "__V" in name else v
+
+    def name(self, v): return self.tree.at[v]["name"], self.tree.at[v].get("loc")
 
     def reads(self, n, x):
         """statement n reads what is inside of x"""
         parts = {id(y["fromp"][0]) for y in T.walk(x) if y["type"] == "SEL"}   # they take their own bits only
         for y in T.walk(x):
             if y["type"] == "VARREF" and y.get("varp") in self.stale and id(y) not in parts: self.report(n, DIRTY)
-            if y["type"] == "VARREF" and "__V" in y["name"]: self.readers.setdefault(y["name"], set()).add((T.place(n), self.target))
+            if y["type"] == "VARREF": self.readers.setdefault(self.key(y["varp"]), set()).add((T.place(n), self.target))
 
     def width(self, n):
         d = n.get("dtypep")
@@ -60,7 +76,7 @@ class Reader:
 
     def report(self, n, what):
         """target: the variable that is given a value here, None if there is none (a call, a print), or the statement whose condition this is: then it goes into all that is written inside"""
-        found = {self.target} if not isinstance(self.target, dict) else {next((z["name"] for z in T.walk(y["lhsp"][0]) if z["type"] == "VARREF"), None) for y in T.walk(self.target) if y["type"].startswith("ASSIGN") and "lhsp" in y} or {None}
+        found = {self.target} if not isinstance(self.target, dict) else {next((z["varp"] for z in T.walk(y["lhsp"][0]) if z["type"] == "VARREF"), None) for y in T.walk(self.target) if y["type"].startswith("ASSIGN") and "lhsp" in y} or {None}
         self.bad.setdefault((T.place(n), what), set()).update(found)
 
     def to(self, v, kind):
@@ -79,6 +95,7 @@ class Reader:
         a, b = FULL[kind]
         if low < a or high > b:
             if self.width(n) > 32 and kind != "q": self.report(n, SHORT)
+            elif kind == "i" and n["type"] in ("ADD", "SUB", "MUL"): self.report(n, LARGE)
             low, high = a, b
         return kind, low, high, min(right, 32) if kind == "i" and low < 0 else right
 
@@ -224,7 +241,7 @@ class Reader:
     def run(self, n, again=False):
         t = n["type"]; self.spilled = False   # one of the values of this statement has something past its width
         if t.startswith("ASSIGN") and "rhsp" in n:
-            left, right = n["lhsp"][0], n["rhsp"][0]; self.target = next((x["name"] for x in T.walk(left) if x["type"] == "VARREF"), None); self.reads(n, right); v = self.value(right)
+            left, right = n["lhsp"][0], n["rhsp"][0]; self.target = next((x["varp"] for x in T.walk(left) if x["type"] == "VARREF"), None); self.reads(n, right); v = self.value(right)
             if left["type"] in ("WORDSEL", "ARRAYSEL"): self.need(left, self.value(left["bitp"][0]), 32, True)
             size = self.kind(self.tree.at[left["varp"]]) if left["type"] == "VARREF" else self.element(left) if left["type"] == "ARRAYSEL" else self.kind(left); bits = {"i": 8 if size[2] < 256 else 16, "u": 32, "q": 64, "w": 0}[size[0]]
             w, own = self.word(left), left["varp"] if left["type"] == "VARREF" else left["fromp"][0].get("varp") if left["type"] == "WORDSEL" else None; end = self.end(own)
@@ -256,7 +273,7 @@ class Reader:
                 if x.get("dtypep") and x["type"] not in ("VAR",) and not x["type"].startswith("ASSIGN"):
                     self.target = whole if k == "condp" else None; r = self.value(x); decides = self.target
                     if k == "condp":
-                        for y in T.walk(whole) if any(z["type"] == "VARREF" and "__V" in z["name"] for z in T.walk(x)) else ():
-                            if y["type"].startswith("ASSIGN") and "lhsp" in y: self.target = next((z["name"] for z in T.walk(y["lhsp"][0]) if z["type"] == "VARREF"), None); self.reads(y, x)
+                        for y in T.walk(whole) if any(z["type"] == "VARREF" for z in T.walk(x)) else ():
+                            if y["type"].startswith("ASSIGN") and "lhsp" in y: self.target = next((z["varp"] for z in T.walk(y["lhsp"][0]) if z["type"] == "VARREF"), None); self.reads(y, x)
                         self.target = decides; self.need(x, r, 32)
                 else: self.run(x)

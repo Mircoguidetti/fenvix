@@ -1,0 +1,2 @@
+module tp #(parameter type T = logic [3:0], parameter T INIT = T'(-1))(input clk, input [15:0] d, output T q, output T c); always_ff @(posedge clk) q <= T'(d) + INIT; assign c = INIT >>> 1; endmodule
+module g_type_param(input clk, input [15:0] d, output [3:0] a, a2, output signed [8:0] b, b2, output [15:0] e, e2); tp u(clk, d, a, a2); tp #(.T(logic signed [8:0])) v(clk, d, b, b2); tp #(.T(logic [15:0]), .INIT(7)) w(clk, d, e, e2); endmodule

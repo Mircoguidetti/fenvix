@@ -1,0 +1,1 @@
+module to_loop_queue(input clk, input [99:0] x, input [6:0] a, input [69:0] d, output logic [69:0] q); logic [69:0] m [0:99]; always_ff @(posedge clk) begin for (int i = 0; i < 100; i++) begin if (x[i]) m[i][50:10] <= d[40:0] + i; if (x[99 - i]) m[(i + 1) % 100][33:30] <= i; end if (a < 100) m[a] <= d; q <= a < 100 ? m[a] : 0; end endmodule

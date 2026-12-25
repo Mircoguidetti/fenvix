@@ -1,0 +1,1 @@
+module c_case_widths(input clk, input [3:0] a, input signed [3:0] s, output logic [2:0] o, p, q); always_comb begin case (a) 5'd17: o = 1; 3'd7: o = 2; -1: o = 3; 15: o = 4; default: o = 0; endcase case (s) -4'sd1: p = 1; -2: p = 2; 4'd13: p = 3; default: p = 0; endcase case (s) -1: q = 1; 4'sd3: q = 2; -8: q = 3; default: q = 0; endcase end endmodule

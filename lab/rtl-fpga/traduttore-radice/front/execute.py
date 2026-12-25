@@ -5,6 +5,7 @@ import heapq
 import re
 from math import gcd
 
+import standard
 from graph import ones
 from tree import Stop, number, place, walk
 
@@ -103,14 +104,16 @@ class Runner:
         self.conditional, self.covered, self.samples = 0, {}, False   # samples: it has a $sampled (also $past, $rose, $fell, $stable, $changed)
         self.clean = {}       # {variable: the nodes where `read` has already found that its old value is not there}
         self.loops, self.turning = [], {}   # the loops that are running: (label, place); {place of a loop: (variables read inside, variables written inside with <=)}
-        self.after = {}       # {variable read here: {those that had already been written with = at that moment: self.steps then}}
-        self.steps, self.last = 0, {}   # how many times this process has written; {variable: self.steps at its last =}
+        self.after = {}       # {variable read here: {those that had already been written with = at that moment: self.moves then}}
+        self.moves, self.last = 0, {}   # how many times this process has written (not self.steps, that has a limit); {variable: self.moves at its last =}
         self.placed = set()   # arrays with an element written with <= at a position that changes: the rest of the element is the one of that moment
         self.jumped, self.halfway = set(), set()   # halfway: variables read when only some paths had written them
         self.elsewhere = set()   # read here, and written before in the text, but on another path
         self.partly, self.pieces = set(), set()   # partly: those that combinational logic has read as a whole when it had written only some of their bits; pieces: the nodes read only for a constant part of them
         self.common = set()   # variables that other processes write too
         self.lost = set()     # variables that only one side of an `if` had written with =, when the two sides came together
+        self.against = {}     # {where Verilator, and we with it, do not do what the standard says: places}: see standard.py
+        self.rewritten = set()   # variables written with = again after the same path had already written them
         self.odd = set()      # forms where the C++ of Verilator may give another value: Netlist.notes
         self.logic = False    # it runs a combinational process
         self.leaving = {}     # `if` -> it has a jump out of itself
@@ -343,12 +346,15 @@ class Runner:
 
     def seen(self, var):
         self.reads.add(var)
-        if not isinstance(var, Local): was = self.after.setdefault(var, {}); was.update((v, self.steps) for v, k in self.kinds.items() if v not in was and "=" in k and not isinstance(v, Local))
+        if not isinstance(var, Local): was = self.after.setdefault(var, {}); was.update((v, self.moves) for v, k in self.kinds.items() if v not in was and "=" in k and not isinstance(v, Local))
 
     def array(self, n, st, writing=False):
         """(variable, address of the element) of an ARRAYSEL, whatever the number of dimensions"""
         g, index = self.g, []
-        while n["type"] == "ARRAYSEL": index.append(self.expr(n["bitp"][0], st)); n = n["fromp"][0]
+        while n["type"] == "ARRAYSEL":
+            index.append(self.expr(n["bitp"][0], st))
+            if writing: self.wraps(n["bitp"][0], st)
+            n = n["fromp"][0]
         if n["type"] == "SAMPLED": n = n["exprp"][0]
         if n["type"] != "VARREF": raise Stop(f"{place(n)}: element of a {n['type']}")
         var = self.variable(n); s = self.shape(var); index = index[::-1]
@@ -362,6 +368,16 @@ class Runner:
         w = s.words().bit_length() + 1; address = g.const(0, w)
         for i, d in zip(index, s.dims): address = g.op("add", w, [g.op("mul", w, [address, g.const(d, w)]), g.fit(self.shorter(i, d), w)])
         return var, address
+
+    def wraps(self, n, st):
+        """n: the index of something that is written. Verilator takes only the bits that the array needs, so a write past the end goes to another place; for the standard it does nothing"""
+        found = standard.wraps(self.tree, n) if n["type"] == "SEL" else None
+        if not found: return
+        x, low, high = found; g = self.g
+        if not any(y["type"] in ("CCALL", "EXPRSTMT", "SAMPLED") for y in walk(x)):   # these would be run twice
+            a = self.expr(x, st); high = min(high or g.width(a), g.width(a))
+            if high <= low or g.never(g.both(st.path, g.true(g.extract(a, low, high - low)))): return
+        self.against.setdefault("an index with more bits than it needs: a write past the end goes to another element for Verilator and here, for the standard it does nothing", set()).add(place(n))
 
     def shorter(self, i, size):
         """an index without the zeros that a wider type puts in front"""
@@ -566,16 +582,17 @@ class Runner:
                     *(Write(other[1], y[a].address, 0, y[a].data, n[a]) for a in y if a not in x)]) if x.keys() & y.keys() else None
 
     def note(self, var, low, w, later):
-        self.steps += 1
-        if not later: self.last[var] = self.steps
+        self.moves += 1
+        if not later: self.last[var] = self.moves
         self.writes.setdefault(var, set()).add((low, w)); self.kinds.setdefault(var, set()).add("<=" if later else "=")
 
     def assign(self, n, value, st, later):
         t, g = n["type"], self.g
         low, w, at = 0, g.width(value), None   # at: the position in the variable or in the element, when it is only a part. Verilator joins a part of a part
-        if t == "SEL": at = self.expr(n["lsbp"][0], st); n = n["fromp"][0]; t = n["type"]
+        if t == "SEL": at = self.expr(n["lsbp"][0], st); self.wraps(n["lsbp"][0], st); n = n["fromp"][0]; t = n["type"]
         if t == "VARREF":
             var = self.variable(n); s = self.shape(var)
+            if not later and var in st.now: self.rewritten.add(var)
             if s.dims: raise Stop(f"{place(n)}: whole array {n['name']} written at once")
             old = (st.later if later else st.now).get(var)
             if old is None: old = self.before(var, later) if at is not None or not isinstance(var, Local) else value

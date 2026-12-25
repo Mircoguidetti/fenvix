@@ -1,0 +1,1 @@
+module k_nba_chain_delta(input clk, input d, output logic a, b, c, input [3:0] x, output logic [3:0] y); always_ff @(posedge clk) a <= d; always_ff @(posedge a) b <= ~b; always_ff @(posedge b) begin c <= ~c; y <= x; end endmodule

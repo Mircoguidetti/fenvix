@@ -1,0 +1,1 @@
+module cv_shift_33bit_concat(input clk, input [7:0] a, b, output logic [15:0] l, r); logic [39:0] k[2]; assign k[0] = 40'h1_0000_0004; assign k[1] = 40'h1_0000_0008; assign l = {a, b} << k[0]; assign r = {a, b} >> k[1]; endmodule

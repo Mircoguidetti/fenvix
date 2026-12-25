@@ -1,0 +1,1 @@
+module to_reorder(input clk, input [1:0] c, input [7:0] a, b, output logic [7:0] q, r, s); logic [7:0] x, y; always_comb begin x = a; if (c[0]) x = b; y = x + 1; x = y ^ a; if (c[1]) y = x; q = x; r = y; x = r - q; s = x; end endmodule

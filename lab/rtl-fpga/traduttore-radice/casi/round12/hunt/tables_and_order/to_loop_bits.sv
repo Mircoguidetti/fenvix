@@ -1,0 +1,1 @@
+module to_loop_bits(input clk, input [99:0] x, input [7:0] d, output logic [99:0] q, output logic [7:0] r); always_ff @(posedge clk) begin for (int i = 0; i < 100; i++) begin if (x[i]) q[i] <= ^d; else if (i > 3) q[i - 3] <= q[i]; if (q[i]) r <= r ^ i; end end endmodule

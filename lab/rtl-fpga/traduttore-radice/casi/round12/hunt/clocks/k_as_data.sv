@@ -1,0 +1,1 @@
+module k_as_data(input clk, clk2, input [7:0] d, output logic [7:0] r, output logic x, output o); always_ff @(posedge clk) begin r <= clk2 ? d : r; x <= clk2 ^ clk; end assign o = clk2 & d[0]; endmodule

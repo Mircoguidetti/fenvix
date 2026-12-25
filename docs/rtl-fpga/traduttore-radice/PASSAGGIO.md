@@ -1,5 +1,7 @@
 # Passaggio del lavoro "errori silenziosi del traduttore" (25/12/2026)
 
+> **Aggiornamento, 25/12/2026, 11:00 UTC: i 12 rilievi qui sotto sono corretti**, sul ramo `claude/project-thread-txxx7j`, insieme a quelli della ricerca a parte. Il foglio resta com'era quando il lavoro è cambiato di mano. A che punto è ogni cosa: `CONSEGNA.md`.
+
 Per la sessione di Claude che riprende da qui e che vede solo il repository. Ramo **`claude/project-thread-onealv`**, codice del traduttore fermo al commit **`2f3b5b1d`**: il commit che aggiunge questo file aggiunge solo documenti, circuiti e
 programmi di aiuto, non cambia `front/`. `claude/agenti` non ha ancora niente dei giri 11 e 12.
 

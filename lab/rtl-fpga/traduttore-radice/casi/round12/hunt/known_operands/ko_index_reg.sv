@@ -1,0 +1,1 @@
+module ko_index_reg(input clk, input m, input [7:0] a, output logic [7:0] q, r); logic [7:0] t[5]; always_ff @(posedge clk) begin automatic logic [2:0] i = 3'd7; t[a[1:0]] <= a; if (m) begin t[i] <= 8'h55; q <= t[i]; end else q <= t[4] ^ t[a[1:0]]; r <= t[4]; end endmodule

@@ -1,0 +1,1 @@
+module m_be(input clk, input [3:0] be, input [3:0] a, input [31:0] d, output logic [31:0] q); logic [31:0] m [0:15]; always_ff @(posedge clk) begin if (be[0]) m[a][7:0] <= d[7:0]; if (be[1]) m[a][15:8] <= d[15:8]; if (be[2]) m[a][23:16] <= d[23:16]; if (be[3]) m[a][31:24] <= d[31:24]; q <= m[a]; end endmodule

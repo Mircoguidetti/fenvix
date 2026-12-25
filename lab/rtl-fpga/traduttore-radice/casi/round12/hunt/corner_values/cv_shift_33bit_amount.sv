@@ -1,0 +1,1 @@
+module cv_shift_33bit_amount(input clk, input [7:0] a, output logic [7:0] l, r, output logic signed [7:0] s); assign l = a << 40'h1_0000_0001; assign r = a >> 40'h1_0000_0002; assign s = $signed(a) >>> 40'h1_0000_0003; endmodule

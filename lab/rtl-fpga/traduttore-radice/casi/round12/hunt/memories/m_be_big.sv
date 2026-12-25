@@ -1,0 +1,1 @@
+module m_be_big(input clk, input [3:0] be, input [11:0] a, input [31:0] d, output logic [31:0] q); logic [3:0][7:0] m [0:4095]; always_ff @(posedge clk) begin for (int i = 0; i < 4; i++) if (be[i]) m[a & 12'h803][i] <= d[8*i +: 8]; q <= m[a & 12'h803]; end endmodule

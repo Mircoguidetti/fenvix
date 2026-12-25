@@ -1,0 +1,1 @@
+module m_oob_big(input clk, input we, input [2:0] a, b, input [15:0] d, output logic [15:0] q); logic [15:0] m [0:4499]; always_ff @(posedge clk) begin if (we) m[13'd4496 + a] <= d; q <= m[13'd4496 + b]; end endmodule

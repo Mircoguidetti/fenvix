@@ -1,0 +1,1 @@
+module i_always_static_auto(input clk, input [7:0] d, output logic [7:0] q); always_ff @(posedge clk) begin automatic logic [7:0] n = d; for (int i = 0; i < 3; i++) begin automatic logic [7:0] k = n >> i; n = n + k; end q <= n; end endmodule

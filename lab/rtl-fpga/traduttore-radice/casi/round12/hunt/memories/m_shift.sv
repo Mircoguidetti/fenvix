@@ -1,0 +1,1 @@
+module m_shift(input clk, input [7:0] d, input [2:0] i, output [7:0] q); logic [7:0] m [0:7]; always_ff @(posedge clk) begin for (int k = 1; k < 8; k++) m[k] <= m[k-1]; m[0] <= d; end assign q = m[i]; endmodule

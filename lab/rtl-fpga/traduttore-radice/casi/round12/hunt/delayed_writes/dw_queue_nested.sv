@@ -1,0 +1,1 @@
+module dw_queue_nested(input clk, input [79:0] x, input [7:0] d, input [2:0] a, output logic [7:0] q); logic [7:0] m[8]; always_ff @(posedge clk) begin for (int i = 0; i < 80; i++) for (int j = 0; j < 80; j += 40) if (x[(i + j) % 80]) m[i % 8] <= m[j % 8] + d + i; q <= m[a]; end endmodule

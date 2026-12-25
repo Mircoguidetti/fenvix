@@ -1,0 +1,1 @@
+module dw_enable_chain(input clk, input [7:0] d, input [3:0] e, output logic [7:0] q[4]); always_ff @(posedge clk) begin if (e[0]) q[0] <= d; if (e[1]) q[1] <= q[0]; if (e[0]) q[2] <= q[1]; if (e[1] & e[0]) q[3] <= q[2]; if (e[0]) q[1][0] <= 1; end endmodule

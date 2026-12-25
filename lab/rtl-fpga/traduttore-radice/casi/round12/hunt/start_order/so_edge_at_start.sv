@@ -1,0 +1,1 @@
+module so_edge_at_start(input clk, input [7:0] a, output logic [7:0] q, r); logic p = 1; wire n = ~p; initial begin q = 0; r = 0; end always @(posedge p) q <= q + 1; always @(negedge n) r <= r + 1; always @(posedge clk) p <= a[0]; endmodule

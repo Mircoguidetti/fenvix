@@ -1,0 +1,1 @@
+module c_case_z_plain(input clk, input [2:0] a, output logic [1:0] o, p); always_comb begin case (a) 3'b1zz: o = 1; 3'b0x1: o = 2; 3'b010: o = 3; default: o = 0; endcase case (a) 3'b11x: p = 1; 3'b111: p = 2; default: p = 0; endcase end endmodule

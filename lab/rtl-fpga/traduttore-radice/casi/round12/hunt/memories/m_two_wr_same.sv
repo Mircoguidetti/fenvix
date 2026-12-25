@@ -1,0 +1,1 @@
+module m_two_wr_same(input clk, input wa, wb, input [2:0] a, b, input [7:0] d, e, output [7:0] q); logic [7:0] m [0:7]; always_ff @(posedge clk) begin if (wa) m[a] <= d; if (wb) m[b] <= e; end assign q = m[a]; endmodule

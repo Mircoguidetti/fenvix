@@ -1,0 +1,1 @@
+module r_mem(input clk, rst_n, input we, input [2:0] a, b, input [7:0] d, output [7:0] o); logic [7:0] m [0:7]; always_ff @(posedge clk or negedge rst_n) if (!rst_n) for (int i = 0; i < 8; i++) m[i] <= 8'(i * 3); else if (we) m[a] <= d; assign o = m[b]; endmodule

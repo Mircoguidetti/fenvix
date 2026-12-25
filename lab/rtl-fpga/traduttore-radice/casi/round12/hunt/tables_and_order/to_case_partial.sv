@@ -1,0 +1,1 @@
+module to_case_partial(input clk, input [3:0] a, output logic [11:0] y); always_comb begin y = 12'habc; case (a) 0: y[3:0] = 1; 1: y[7:4] = 2; 2: y[11:8] = 3; 3: y[0] = 1; 4: y = 0; 5: y[9:2] = 8'h5a; 6: y[3:0] = 9; 7: y[5:1] = 0; 11: y[11:4] = 7; default: ; endcase end endmodule

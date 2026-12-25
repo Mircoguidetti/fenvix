@@ -1,0 +1,1 @@
+module wb_always_comb(input clk, input [7:0] s, output logic [7:0] y); logic [7:0] x = 0, w; always_comb begin w = x; if (x[0]) w = ~x; end always @(posedge clk) begin y <= w; x = x + s; end endmodule

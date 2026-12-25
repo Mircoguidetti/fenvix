@@ -1,0 +1,1 @@
+module r_data_as_reset(input clk, input [3:0] d, input l, output logic [3:0] q, output logic t); always @(posedge clk or posedge l) if (l) q <= d; else q <= q + 1; always @(posedge l) t <= ~t; endmodule

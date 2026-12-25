@@ -1,0 +1,1 @@
+module r_clk_in_body(input clk, rst_n, input [3:0] d, output logic [3:0] q, output logic p); always @(posedge clk or negedge rst_n) begin p <= clk; if (!rst_n) q <= 0; else q <= d + {3'b0, clk}; end endmodule

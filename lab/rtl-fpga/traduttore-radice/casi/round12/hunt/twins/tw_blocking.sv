@@ -1,0 +1,1 @@
+module tw_blocking(input clk, input en, input [7:0] d, output logic [7:0] o); logic [7:0] p = 1, q = 2; always @(posedge clk) if (en) p = d; always @(posedge clk) if (en) q = d; assign o = p - q; endmodule

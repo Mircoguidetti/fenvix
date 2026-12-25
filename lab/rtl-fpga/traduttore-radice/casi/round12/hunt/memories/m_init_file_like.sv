@@ -1,0 +1,1 @@
+module m_init_file_like(input clk, input [3:0] a, input we, input [7:0] d, output logic [7:0] q); logic [7:0] m [0:15]; integer i; initial begin for (i = 0; i < 16; i = i + 1) m[i] = i * 17; m[3] = 8'haa; m[4][3:0] = 4'h1; end always_ff @(posedge clk) begin if (we) m[a] <= d; q <= m[a]; end endmodule

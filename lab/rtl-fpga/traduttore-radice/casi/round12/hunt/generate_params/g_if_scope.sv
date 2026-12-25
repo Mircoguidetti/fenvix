@@ -1,0 +1,1 @@
+module g_if_scope(input clk, input [3:0] a, output [3:0] o); parameter X = 2; if (X == 1) begin : s logic [3:0] w; assign w = a; end else if (X == 2) begin : s logic [3:0] w; assign w = ~a; end assign o = s.w; endmodule

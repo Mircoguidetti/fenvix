@@ -1,0 +1,1 @@
+module rf_concat_lhs(input clk, input [7:0] a, b, output logic [7:0] q, output logic [3:0] r, output logic c); always_ff @(posedge clk) begin {c, q[3:0], r[0], q[7:4]} <= a * b; {r[3:2], r[1]} <= a[2:0] + r[3:1]; end endmodule

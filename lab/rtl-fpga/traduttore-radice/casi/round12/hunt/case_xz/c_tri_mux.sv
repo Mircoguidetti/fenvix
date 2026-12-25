@@ -1,0 +1,1 @@
+module c_tri_mux(input clk, input [2:0] en, input [7:0] a, b, c, output [7:0] y, output [7:0] w); tri [7:0] bus; assign bus = en[0] ? a : 8'bz; assign bus = en[1] ? b : 8'bz; assign bus = en[2] ? c : 8'bz; assign y = bus; wand [7:0] wa; assign wa = a; assign wa = b; assign w = wa; endmodule

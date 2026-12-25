@@ -1,0 +1,1 @@
+module g_string_param #(parameter MODE = "FAST", parameter [31:0] TAG = "ab")(input clk, input [7:0] a, output [7:0] o, output [31:0] t); generate if (MODE == "FAST") assign o = a + 1; else assign o = a; endgenerate assign t = TAG + {24'b0, a}; endmodule

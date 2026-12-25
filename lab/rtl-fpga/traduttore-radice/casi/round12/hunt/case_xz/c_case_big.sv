@@ -1,0 +1,1 @@
+module c_case_big(input clk, input [69:0] a, output logic [2:0] o); always_comb casez (a) 70'h1: o = 1; {1'b1, 69'bz}: o = 2; {5'b0, 65'h1_0000_0000_0000_0000}: o = 3; {2'b01, {68{1'bz}}}: o = 4; default: o = {a[0], a[69], a[35]}; endcase endmodule

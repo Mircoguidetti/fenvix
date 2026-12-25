@@ -1,0 +1,1 @@
+module cv_mul_min(input clk, input m, n, input signed [31:0] a, output logic signed [31:0] q, output logic signed [63:0] w); wire signed [31:0] x = m ? 32'sh8000_0000 : a, y = n ? -1 : a; assign q = x * y; assign w = x * y; endmodule

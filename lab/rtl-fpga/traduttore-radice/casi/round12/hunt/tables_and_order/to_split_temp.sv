@@ -1,0 +1,1 @@
+module to_split_temp(input clk, input c, input [7:0] a, b, output logic [7:0] q, r, s); logic [7:0] t; always_ff @(posedge clk) begin t = a; q <= t + 1; if (c) t = b; r <= t ^ q; if (!c) begin t = t + r; s <= t; end else s <= s + t; end endmodule

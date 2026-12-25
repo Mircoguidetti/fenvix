@@ -1,0 +1,1 @@
+module to_loop_return(input clk, input [99:0] x, input [6:0] k, output logic [7:0] y); function automatic [7:0] f(input [99:0] v, input [6:0] k); logic [6:0] c; c = 0; for (int i = 0; i < 100; i++) begin if (v[i]) c = c + 1; if (c == k) return i; end return 8'hee; endfunction assign y = f(x, k) + f(~x, 3); endmodule

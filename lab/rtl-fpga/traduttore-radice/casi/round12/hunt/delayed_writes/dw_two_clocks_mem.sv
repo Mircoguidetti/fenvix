@@ -1,0 +1,1 @@
+module dw_two_clocks_mem(input clk, ck2, input we, wf, input [7:0] d, e, input [2:0] a, b, output logic [7:0] q); logic [7:0] m[8]; always @(posedge clk) begin if (we) m[a] <= d; q <= m[b]; end always @(posedge ck2) if (wf) m[{1'b1, b[1:0]}] <= e; endmodule

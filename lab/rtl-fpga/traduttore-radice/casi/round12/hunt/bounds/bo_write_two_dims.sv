@@ -1,0 +1,1 @@
+module bo_write_two_dims(input clk, input we, input [2:0] i, j, input [1:0] k, l, input [7:0] d, output [7:0] o); logic [7:0] m [0:3][0:3]; always_ff @(posedge clk) if (we) m[i][j] <= d; assign o = m[k][l]; endmodule

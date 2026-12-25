@@ -1,0 +1,1 @@
+module i_function_state(input clk, input d, output logic [7:0] s, output logic [7:0] u); function [7:0] nxt(input dummy); reg [7:0] l; begin l = l * 5 + 3; nxt = l; end endfunction initial begin s = nxt(0); s = s ^ nxt(0); u = nxt(1); end always_ff @(posedge clk) begin s <= nxt(d); u <= u + d; end endmodule

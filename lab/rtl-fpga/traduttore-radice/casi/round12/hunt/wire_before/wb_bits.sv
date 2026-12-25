@@ -1,0 +1,1 @@
+module wb_bits(input clk, input [7:0] s, output logic [7:0] y); logic [7:0] x = 0; wire [3:0] w = x[7:4]; always @(posedge clk) begin y[3:0] <= w; x[7:4] = s[7:4]; y[7:4] <= x[3:0]; x[3:0] = s[3:0]; end endmodule

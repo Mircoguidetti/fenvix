@@ -1,0 +1,1 @@
+module lo_two_latches(input clk, input e, f, input [7:0] a, d, output logic [7:0] y, l, k); logic en, em; always_comb begin y = l ^ k; en = e & f; em = e ^ f; if (en) y = y + a; if (em) y = y * 5; end always_latch if (en) l = d; always_latch if (em) k = a; endmodule

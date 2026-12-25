@@ -1,0 +1,1 @@
+module ko_index_over(input clk, input m, input [7:0] a, output logic [7:0] q, r, output logic b); logic [7:0] t[5]; logic [2:0] i; logic [4:0] v; logic [3:0] j; always_comb begin for (int k = 0; k < 5; k++) t[k] = a + k; v = a[4:0]; i = 3'd6; j = 4'd9; q = 1; r = 2; b = 0; if (m) begin q = t[i]; b = v[j]; t[i] = 8'hff; r = t[4] ^ t[0]; end end endmodule

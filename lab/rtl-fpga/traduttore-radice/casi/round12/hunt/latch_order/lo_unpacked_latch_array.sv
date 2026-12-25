@@ -1,0 +1,1 @@
+module lo_unpacked_latch_array(input clk, input [3:0] e, input [7:0] d, input [1:0] i, output logic [7:0] y); logic [7:0] m[4]; always_latch for (int k = 0; k < 4; k++) if (e[k]) m[k] = d + k; assign y = m[i]; endmodule

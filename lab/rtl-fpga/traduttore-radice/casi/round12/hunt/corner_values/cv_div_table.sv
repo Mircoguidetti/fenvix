@@ -1,0 +1,1 @@
+module cv_div_table(input clk, input [2:0] s, output logic signed [31:0] q); logic signed [31:0] x; always_comb begin case (s) 0: x = 5; 1: x = 32'sh8000_0000; 2: x = -7; 3: x = 32'sh7fff_ffff; default: x = 1; endcase q = x / -1; end endmodule

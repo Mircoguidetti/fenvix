@@ -1,0 +1,1 @@
+module lo_clock_gate_block(input clk, input e, input [7:0] d, output logic [7:0] q, output logic o); logic l, g; always_latch if (!clk) l = e; always_comb begin g = clk & l; o = l ^ e; if (g) o = ~o; end always_ff @(posedge g) q <= q + d; endmodule

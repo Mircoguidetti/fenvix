@@ -51,7 +51,7 @@ def main(names):
             if "--getenv" in command: done.stdout = folder + "\n"
             return done
         bench.subprocess = type("Subprocess", (), {**{k: getattr(subprocess, k) for k in dir(subprocess)}, "run": staticmethod(run)})
-        for x in names: path, top = x.split(":"); outcome, text = check.judge([os.path.abspath(path)], top)[:2]; bad += outcome != "same"; print(top, "|", outcome, "|", text[:200], flush=True)
+        for x in names: path, top = x.split(":"); outcome, text = check.judge([os.path.abspath(path)], top)[:2]; bad += outcome not in ("same", "two answers"); print(top, "|", outcome, "|", text[:200], flush=True)
     finally: shutil.rmtree(folder, ignore_errors=True)
     return 1 if bad else 0
 

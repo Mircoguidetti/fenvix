@@ -1,0 +1,1 @@
+module ko_mod_min(input clk, input m, output logic signed [31:0] q, output logic signed [63:0] w); logic signed [31:0] a, b; logic signed [63:0] c, d; always_comb begin a = 32'sh8000_0000; b = -1; c = 64'sh8000_0000_0000_0000; d = -1; q = 5; w = 6; if (m) begin q = a % b; w = c % d; end end endmodule

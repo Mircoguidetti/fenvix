@@ -1,0 +1,1 @@
+module lo_loop_block(input clk, input [79:0] x, input e, input [7:0] d, output logic [7:0] y, l); logic en; always_comb begin en = e; y = l; for (int i = 0; i < 80; i++) if (x[i]) begin y = y + i; en = ~en; end end always_latch if (en) l = d; endmodule

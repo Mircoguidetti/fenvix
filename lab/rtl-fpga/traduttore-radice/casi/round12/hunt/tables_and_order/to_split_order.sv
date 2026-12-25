@@ -1,0 +1,1 @@
+module to_split_order(input clk, input [1:0] c, input [7:0] a, output logic [7:0] q, r); always_ff @(posedge clk) begin q <= a; r <= q; if (c[0]) q <= r; if (c[1]) begin r <= a; q <= q + 1; end if (&c) {q, r} <= {r, q}; end endmodule

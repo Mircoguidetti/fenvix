@@ -1,0 +1,1 @@
+module lo_chain_block(input clk, input e, f, input [7:0] a, d, output logic [7:0] l, k); logic g; always_latch if (g) l = d; always_latch begin if (f) k = l + a; end always_comb begin g = e; if (k[0]) g = 0; end endmodule

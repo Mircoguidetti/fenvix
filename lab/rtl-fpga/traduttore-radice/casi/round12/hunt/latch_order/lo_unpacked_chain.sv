@@ -1,0 +1,1 @@
+module lo_unpacked_chain(input clk, input e, f, input [7:0] d, output logic [7:0] y); logic [7:0] m[4]; assign m[3] = {7'b0, e} + 1; assign m[2] = m[3] ^ {7'b0, f}; always_latch if (m[2][0]) m[0] = d; assign m[1] = m[0] + 1; assign y = m[1] ^ m[2]; endmodule

@@ -60,7 +60,7 @@ def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUN
         ports = {n.strip() for n, d in t.variables.values() if d.get("isPrimaryIO") and d.get("direction") == "INPUT"}; wrong = {*tried[0], *(resets or ())} - ports
         if wrong and clock is not None: return "stop", f"{', '.join(sorted(wrong))}: not an input of {top}"   # with a wrong name another translation would be tried
         for given in tried:
-            results.append(compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil))
+            EARLIER[:] = results; results.append(compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil))
             if len(tried) > 1: results[-1] = results[-1][0], f"[{','.join(f'{n}={p}@{f}' for n, (p, f) in given.items())}] {results[-1][1]}"
             if results[-1][0] == "different": break
         return min(results, key=lambda x: ORDER.index(x[0]))   # the worst one
@@ -125,18 +125,23 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         for k, kind, n, ours, theirs, _ in found: lines.setdefault(n, f"DIFFERENZA tick {k}: {kind} {n}: ours {ours:#x}, Verilator {theirs:#x}")
         return lines, (f"{mistake}|" if spoil else "") + " / ".join(list(lines.values())[:6]) + f" ({len(found)} in all{note})"
 
-    def without(options):
-        """the differences of a model without public variables, that nobody can look inside of. It may be the only one that never ends or stops the program: then this is what the circuit gets"""
+    def outcome(found):
+        """what these differences with other models are, if nothing else comes after them"""
+        return "two answers" if net.notes() and all(net.explained(names & {x[2] for x in found}, model) for model, names in where) else "unwarned"
+
+    def without(options, known=()):
+        """the differences of a model without public variables, that nobody can look inside of. It may be the only one that never ends or stops the program: then this is what the circuit gets, together with what the models before it have shown (known)"""
         warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
-        if options: so_far("partial" if ref.missing else "same", f"0 differenze, but the model of Verilator without optimizations never ends, or stops the program{note}")
-        else: so_far("two answers" if warned and net.explained({n for n, _ in fnx.uscite if not n.startswith("view~")}, CUSTOMER) else "unwarned", f"the model of Verilator that a customer has never ends, or stops the program, and the one with public variables does not{note}")
+        if options and known: so_far(outcome(known), f"{differences(known)[1]}; the model of Verilator without optimizations never ends, or stops the program{note}")
+        elif options: so_far("partial" if ref.missing else "same", f"0 differenze, but the model of Verilator without optimizations never ends, or stops the program{note}")
+        else: so_far("two answers" if warned and outcome(known) == "two answers" and net.explained({n for n, _ in fnx.uscite if not n.startswith("view~")}, CUSTOMER) else "unwarned", f"the model of Verilator that a customer has never ends, or stops the program, and the one with public variables does not{': ' + differences(known)[1] if known else ''}{note}")
         found = outputs_only(options, None); model = PLAINEST if options else CUSTOMER; where.append((model, {x[2] for x in found}))
         if found and undefined and clean and not compare(ref, runs=[(9, False, False)])[0]: same = {(x[0], x[2], x[4]) for x in outputs_of(folder, True)}; found = [x for x in found if (x[0], x[2], x[4]) not in same]   # the value of the first model, that comes from one that is not defined: there our state followed its own, and nothing else was different
-        if found: lines, text = differences(found, note); so_far("two answers" if warned and net.explained(lines, model) else "unwarned", text)
+        if found: lines, text = differences([*found, *known], note); so_far("two answers" if warned and net.explained(lines, model) and outcome(known) == "two answers" else "unwarned", text)
         return found, shared(found)
     found, undefined = compare(ref); again = found; clean = not found; where.append((PUBLIC, {x[2] for x in found}))   # clean: the first model has nothing else, also with the other seed of `outputs_of`, that `without` looks at
     if spoil and not found: return "same", f"{mistake}|"
-    if found: so_far("different", differences(found)[1])   # nothing that another model does may lose it
+    if found: so_far("different", differences(found, "".join(f"; NOTE {x}" for x in net.notes()))[1])   # nothing that another model does may lose it
     alone, left = {x[2] for x in found if not x[-1]}, {x[2] for x in found}   # what is different also without states chosen at random; what no other model has explained yet
     if found:   # does Verilator give our values without its optimizations, or when its variables are not all public? Then they have no value of their own. What else that model has in its own way does not matter
         for options, public in ((["-O0"], True), ([], False), (["-fno-dfg"], True)):
@@ -158,7 +163,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         except tree.NoReference: pass
     elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
     for options, wanted in (([], PLAIN or ref.cleaned), (["-O0"], WITHOUT)):   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register. Also when there are differences already: the reason of one does not explain another
-        if wanted and not again: more, again = without(options); known = {x[2] for x in found}; found, again = [x for x in more if x[2] not in known] + found, [x for x in again if x[2] not in known]   # those that are known have been explained above
+        if wanted and not again: more, again = without(options, found); known = {x[2] for x in found}; found, again = [x for x in more if x[2] not in known] + found, [x for x in again if x[2] not in known]   # those that are known have been explained above
     warned = net.notes(); note = "".join(f"; NOTE {x}" for x in warned)
     if undefined: note = f"; {undefined} values that the C++ of Verilator does not define, or gets wrong (Runner.junk){note}"   # first: the lists of results keep only the beginning of a long text
     if net.clock_outputs: note += f"; {len(net.clock_outputs)} outputs that follow a clock, compared only at the level that it has before its edge"
@@ -176,7 +181,10 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
 
 def so_far(outcome, details):
     """what the circuit gets if the process ends here: the C++ of another model may stop it at any moment"""
-    if SAY: SAY((outcome, details))
+    if SAY: SAY(min([*EARLIER, (outcome, details)], key=lambda x: ORDER.index(x[0])))
+
+
+EARLIER = []   # the outcomes of the same circuit with other clocks: a worse one is not lost if the process ends now
 
 
 SAY = None   # only in the process of one circuit

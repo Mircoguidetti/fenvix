@@ -1,0 +1,1 @@
+module ko_clog2(input clk, input m, input [7:0] a, output logic [31:0] q, r, s); logic [31:0] z, o, b; always_comb begin z = 0; o = 1; b = 32'hffff_ffff; q = 9; r = 9; if (m) begin q = $clog2(z) + $clog2(b); r = $clog2(o) + $clog2(33); end s = $clog2(a); end endmodule

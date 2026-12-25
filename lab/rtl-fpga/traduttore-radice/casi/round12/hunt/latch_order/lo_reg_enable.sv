@@ -1,0 +1,1 @@
+module lo_reg_enable(input clk, input e, input [7:0] a, d, output logic [7:0] y, l); logic en, r; always_ff @(posedge clk) r <= e; always_comb begin y = l + a; en = r & ~a[0]; if (en) y = ~y; end always_latch if (en) l = d; endmodule

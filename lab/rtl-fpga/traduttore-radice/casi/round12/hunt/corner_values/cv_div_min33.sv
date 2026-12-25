@@ -1,0 +1,1 @@
+module cv_div_min33(input clk, input m, n, input signed [32:0] a, output logic signed [32:0] q, r); wire signed [32:0] x = m ? 33'sh1_0000_0000 : a, y = n ? -33'sd1 : 33'sd5; assign q = x / y; assign r = x % y; endmodule

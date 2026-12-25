@@ -1,0 +1,1 @@
+module r_both_edges_rst(input clk, rst, input [3:0] d, output logic [3:0] q, output logic [3:0] n); always @(posedge clk or edge rst) if (rst) q <= 1; else q <= q + d; always @(edge rst) n <= n + 1; endmodule

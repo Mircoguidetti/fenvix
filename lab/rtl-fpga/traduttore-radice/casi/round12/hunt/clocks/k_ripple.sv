@@ -1,0 +1,1 @@
+module k_ripple(input clk, output logic [3:0] c, input d, output logic [3:0] e); always @(negedge clk) c[0] <= ~c[0]; always @(negedge c[0]) c[1] <= ~c[1]; always @(negedge c[1]) c[2] <= ~c[2] ^ d; always @(negedge c[2]) c[3] <= ~c[3]; always @(posedge clk) e <= c; endmodule

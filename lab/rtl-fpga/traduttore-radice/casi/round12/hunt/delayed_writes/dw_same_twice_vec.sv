@@ -1,0 +1,1 @@
+module dw_same_twice_vec(input clk, input [7:0] d, input [2:0] a, b, input we, output logic [71:0] q); always_ff @(posedge clk) begin q[a * 8 +: 8] <= d; q[b * 8 +: 16] <= {~d, d}; if (we) q[a * 4 +: 4] <= 4'h7; q[b] <= we; q[71] <= q[a]; end endmodule

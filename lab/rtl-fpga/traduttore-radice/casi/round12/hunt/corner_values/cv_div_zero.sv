@@ -1,0 +1,1 @@
+module cv_div_zero(input clk, input z, input signed [31:0] a, b, output logic signed [31:0] q, r); wire signed [31:0] y = z ? 0 : b; assign q = y == 0 ? 32'sd5 : a / y; assign r = y == 0 ? a : a % y; endmodule

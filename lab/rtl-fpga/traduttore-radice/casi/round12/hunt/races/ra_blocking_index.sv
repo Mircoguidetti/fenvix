@@ -1,0 +1,1 @@
+module ra_blocking_index(input clk, input [7:0] a, output logic [7:0] q); logic [1:0] i; logic [7:0] m[4]; wire [7:0] w = m[i]; always @(posedge clk) begin m[a[1:0]] <= a; i = i + 1; q <= w; end endmodule

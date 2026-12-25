@@ -1,0 +1,1 @@
+module c_nested_case_reg(input clk, input [3:0] a, output logic [3:0] s); always_ff @(posedge clk) case (s[1:0]) 0: case (a[1:0]) 0: s <= 1; 1: s <= s + 1; endcase 1: if (a[3]) s <= 4'd6; 2: casez ({a, s}) 8'b1???_??1?: s <= 4'd9; default: s <= a; endcase default: begin s[3:2] <= a[1:0]; s[0] <= ^a; end endcase endmodule

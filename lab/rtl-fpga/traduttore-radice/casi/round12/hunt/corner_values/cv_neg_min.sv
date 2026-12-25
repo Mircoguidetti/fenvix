@@ -1,0 +1,1 @@
+module cv_neg_min(input clk, input m, input signed [31:0] a, output logic signed [31:0] q, output logic signed [63:0] w, output logic z); wire signed [31:0] x = m ? 32'sh8000_0000 : a; assign q = -x; assign w = -x; assign z = -x < 0; endmodule

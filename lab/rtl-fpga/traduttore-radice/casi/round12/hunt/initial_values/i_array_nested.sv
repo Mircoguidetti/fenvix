@@ -1,0 +1,1 @@
+module i_array_nested(input clk, input [1:0] a, input b, input w, output [3:0] o); logic [3:0] m [0:2][0:1] = '{'{1, 2}, '{3, 4}, '{5, 6}}; always_ff @(posedge clk) if (w) m[a][b] <= m[a][b] + 7; assign o = m[a][b]; endmodule

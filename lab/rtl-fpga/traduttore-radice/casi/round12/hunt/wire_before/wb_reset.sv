@@ -1,0 +1,1 @@
+module wb_reset(input clk, rst_n, input [7:0] s, output logic [7:0] y); logic [7:0] x; wire [7:0] w = x + 1; always @(posedge clk or negedge rst_n) if (!rst_n) begin x = 0; y <= 0; end else begin y <= w; x = x + s; end endmodule

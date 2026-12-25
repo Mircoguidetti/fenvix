@@ -1,0 +1,1 @@
+module dw_index_blocking(input clk, input [7:0] d, input we, output logic [7:0] q); logic [2:0] i; logic [7:0] m[8]; always @(posedge clk) begin i = d[2:0]; m[i] <= d; i = i + 1; m[i] <= d + 1; i = i + 3; if (we) m[i] <= d + 2; q <= m[i]; end endmodule

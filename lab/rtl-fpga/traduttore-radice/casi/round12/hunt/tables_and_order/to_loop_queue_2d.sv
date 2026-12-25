@@ -1,0 +1,1 @@
+module to_loop_queue_2d(input clk, input [99:0] x, input [3:0] a, input [7:0] d, output logic [7:0] q); logic [7:0] m [0:3][0:3]; always_ff @(posedge clk) begin for (int i = 0; i < 100; i++) if (x[i]) m[i[1:0]][i[3:2]][i[6:4]] <= d[i[2:0]] ^ m[i[3:2]][i[1:0]][0]; q <= m[a[3:2]][a[1:0]]; end endmodule

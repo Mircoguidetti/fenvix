@@ -1,0 +1,1 @@
+module dw_struct(input clk, input [7:0] d, input [1:0] a, b, input we, output logic [11:0] q); typedef struct packed {logic [3:0] h; logic [7:0] l;} t; t m[4]; always_ff @(posedge clk) begin m[a].l <= d; if (we) m[b].h <= d[3:0]; if (d[0]) m[b] <= '{h: m[a].l[3:0], l: m[a].h}; q <= m[a]; end endmodule

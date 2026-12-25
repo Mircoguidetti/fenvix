@@ -1,0 +1,1 @@
+module bo_write_byte_of_word(input clk, input we, input [3:0] i, input [1:0] k, input [2:0] b, input [7:0] d, output [31:0] o); logic [31:0] m [0:3]; always_ff @(posedge clk) if (we) m[i[1:0]][b * 8 +: 8] <= d; assign o = m[k]; endmodule

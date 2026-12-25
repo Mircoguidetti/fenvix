@@ -1,0 +1,1 @@
+module wb_next_state(input clk, input go, output logic [1:0] s, output logic done); logic [1:0] n; always_comb case (s) 0: n = go ? 1 : 0; 1: n = 2; 2: n = 3; default: n = 0; endcase always @(posedge clk) begin done <= n == 3; s = n; end endmodule

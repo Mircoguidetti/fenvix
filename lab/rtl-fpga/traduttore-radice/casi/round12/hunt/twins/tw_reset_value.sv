@@ -1,0 +1,1 @@
+module tw_reset_value(input clk, rst_n, input en, input [7:0] d, output logic [7:0] p, q); always_ff @(posedge clk or negedge rst_n) if (!rst_n) p <= 1; else if (en) p <= d; always_ff @(posedge clk or negedge rst_n) if (!rst_n) q <= 2; else if (en) q <= d; endmodule

@@ -1,0 +1,1 @@
+module sn_star_task(input clk, input [7:0] a, b, output logic [7:0] y); logic [7:0] g; always_ff @(posedge clk) g <= g + b; function [7:0] f(input [7:0] x); f = x ^ g; endfunction always @* y = f(a); endmodule

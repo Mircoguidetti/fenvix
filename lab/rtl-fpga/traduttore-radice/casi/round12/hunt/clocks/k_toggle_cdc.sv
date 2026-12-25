@@ -1,0 +1,1 @@
+module k_toggle_cdc(input clk, clk2, input go, input [3:0] d, output logic [3:0] q); logic t; logic [3:0] h; logic [2:0] s; always_ff @(posedge clk) if (go) begin t <= ~t; h <= d; end always_ff @(posedge clk2) begin s <= {s[1:0], t}; if (s[2] ^ s[1]) q <= h; end endmodule

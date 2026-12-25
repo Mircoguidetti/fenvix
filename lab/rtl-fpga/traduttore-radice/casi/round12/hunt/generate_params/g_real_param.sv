@@ -1,0 +1,1 @@
+module g_real_param(input clk, input [9:0] a, output [15:0] o, p); localparam real R = 2.5; localparam int I = R; localparam int J = $rtoi(R * 3.0); localparam int K = int'(-0.5); localparam W = $ceil(4.2); assign o = a * I + J; assign p = a + K + 16'($floor(R)) + 16'(int'(W)); endmodule

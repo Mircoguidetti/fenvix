@@ -1,0 +1,1 @@
+module bo_write_minus(input clk, input we, input [2:0] i, k, input [7:0] d, output [7:0] o); logic [7:0] m [0:7]; int n; always_comb n = int'(i) - 1; always_ff @(posedge clk) if (we) m[n] <= d; assign o = m[k]; endmodule

@@ -1,0 +1,1 @@
+module ko_mul_signed(input clk, input m, output logic signed [31:0] q, output logic signed [63:0] w, output logic signed [79:0] x); logic signed [31:0] a, b; always_comb begin a = 32'sh8000_0000; b = -1; q = 0; w = 0; x = 0; if (m) begin q = a * b; w = a * b; x = a * b * 3; end end endmodule

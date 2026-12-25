@@ -1,0 +1,1 @@
+module bo_write_comb(input clk, input [4:0] i, input [2:0] k, input [7:0] d, output logic [7:0] o); logic [7:0] m [0:7]; always_comb begin for (int n = 0; n < 8; n++) m[n] = 8'(n); m[i] = d; o = m[k]; end endmodule

@@ -1,0 +1,1 @@
+module to_case_true(input clk, input [7:0] r, output logic [3:0] g); always_comb case (1'b1) r[0] & r[1]: g = 0; r[1]: g = 1; r[2], r[3]: g = 2; !r[4]: g = 3; r[5] ^ r[6]: g = 4; default: g = 5; endcase endmodule

@@ -1,0 +1,1 @@
+module rf_past(input clk, input [3:0] a, output logic [3:0] q, output logic r, s, t); always_ff @(posedge clk) begin q <= $past(a); r <= $rose(a[0]); s <= $stable(a); t <= $changed(a[1]); end endmodule

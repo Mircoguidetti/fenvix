@@ -1,0 +1,1 @@
+module m_addr_reg(input clk, input we, input [3:0] a, input [7:0] d, output [7:0] q); logic [7:0] m [0:15]; logic [3:0] r; always_ff @(posedge clk) begin if (we) m[a] <= d; r <= a; end assign q = m[r]; endmodule

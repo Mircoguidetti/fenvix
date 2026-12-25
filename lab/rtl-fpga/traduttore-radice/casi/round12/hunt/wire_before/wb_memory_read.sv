@@ -1,0 +1,1 @@
+module wb_memory_read(input clk, input we, input [2:0] ra, wa, input [7:0] d, output logic [7:0] q); logic [7:0] m[8]; wire [7:0] rd = m[ra]; always @(posedge clk) begin q <= rd; if (we) m[wa] = d; end endmodule

@@ -1,0 +1,1 @@
+module so_initial_function(input clk, input [2:0] a, output logic [7:0] q); logic [7:0] m[8]; function [7:0] f(input [2:0] i); f = {i, 2'b10, i} ; endfunction initial for (int i = 0; i < 8; i++) m[i] = f(i) + (i > 0 ? m[i - 1] : 8'd1); always @(posedge clk) begin q <= m[a]; m[a] <= q; end endmodule

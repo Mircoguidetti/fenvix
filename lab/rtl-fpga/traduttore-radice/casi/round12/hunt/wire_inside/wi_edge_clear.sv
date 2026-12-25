@@ -1,0 +1,1 @@
+module wi_edge_clear(input clk, input [7:0] a, input c, output logic [7:0] q, n); logic [7:0] x; wire z = x == 0; always @(posedge clk) begin if (c) x = 0; else x = x + a; n <= z ? 8'h1 : n + 1; if (z) q <= a; end endmodule

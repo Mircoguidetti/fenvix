@@ -1,0 +1,1 @@
+module nn_gen_names(input clk, input [7:0] a, output logic [7:0] q, r); for (genvar i = 0; i < 3; i++) begin : g logic [7:0] x; always_ff @(posedge clk) x <= a + i; if (i == 1) begin : h assign q = g[0].x ^ g[2].x; end end logic [7:0] g_x; assign g_x = a; assign r = g[1].x + g_x; endmodule

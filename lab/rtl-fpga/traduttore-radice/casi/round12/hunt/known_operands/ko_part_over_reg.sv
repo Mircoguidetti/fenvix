@@ -1,0 +1,1 @@
+module ko_part_over_reg(input clk, input m, input [15:0] a, output logic [7:0] q, output logic [15:0] w); always_ff @(posedge clk) begin automatic logic [4:0] i = 5'd12; w <= a; if (m) begin q <= a[i +: 8]; w[i +: 8] <= 8'hff; end end endmodule

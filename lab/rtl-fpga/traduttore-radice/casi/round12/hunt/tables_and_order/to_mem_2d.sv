@@ -1,0 +1,1 @@
+module to_mem_2d(input clk, input [1:0] i, j, input [7:0] a, input e, output logic [7:0] q); logic [7:0] m [0:3][0:3]; always_ff @(posedge clk) begin m[i][j] <= a; if (e) m[j][i][3:0] <= m[i][j][7:4]; q <= m[j][j] ^ m[~i][i]; end endmodule

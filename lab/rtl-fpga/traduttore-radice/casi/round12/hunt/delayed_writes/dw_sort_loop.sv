@@ -1,0 +1,1 @@
+module dw_sort_loop(input clk, input [7:0] d, input e, output logic [7:0] q, r); logic [7:0] m[70]; always_ff @(posedge clk) begin if (e) m[0] <= d; for (int i = 1; i < 70; i++) if (m[i - 1] > m[i]) begin m[i] <= m[i - 1]; m[i - 1] <= m[i]; end q <= m[69]; r <= m[1]; end endmodule

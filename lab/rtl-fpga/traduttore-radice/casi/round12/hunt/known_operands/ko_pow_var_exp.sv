@@ -1,0 +1,1 @@
+module ko_pow_var_exp(input clk, input signed [3:0] e, output logic signed [31:0] q, r, s, t); logic signed [31:0] a, b, z, o; always_comb begin a = -1; b = 2; z = 0; o = 1; q = a ** e; r = b ** e; s = z ** e; t = o ** e; end endmodule

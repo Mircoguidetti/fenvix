@@ -1,0 +1,1 @@
+module nn_wor_bits(input clk, input [3:0] a, b, c, output [3:0] q, r); wor [3:0] w; wand [3:0] v; assign w[1:0] = a[1:0]; assign w[2:1] = b[1:0]; assign w = c; assign v[3:2] = a[1:0]; assign v[2:0] = b[2:0]; assign v = {4{c[0]}} | 4'h6; assign q = w; assign r = v; endmodule

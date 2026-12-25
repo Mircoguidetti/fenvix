@@ -1,0 +1,1 @@
+module dw_two_clocks_vec(input clk, ck2, input we, input [7:0] d, e, output logic [15:0] q); always @(posedge clk) if (we) q[7:0] <= d + q[15:8]; always @(posedge ck2) q[15:8] <= e ^ q[7:0]; endmodule

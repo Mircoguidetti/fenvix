@@ -1,0 +1,1 @@
+module dw_queue_partial_mix(input clk, input [79:0] x, input [7:0] d, input [2:0] a, output logic [15:0] q); logic [15:0] m[8]; always_ff @(posedge clk) begin for (int i = 0; i < 80; i++) begin if (x[i]) m[i % 8][i / 8 +: 4] <= d[3:0] ^ i; if (i == 70 && d[0]) m[a] <= {2{d}}; if (i == 75 && x[i]) m[a][7] <= m[a + 1][3]; end q <= m[a + 1]; end endmodule

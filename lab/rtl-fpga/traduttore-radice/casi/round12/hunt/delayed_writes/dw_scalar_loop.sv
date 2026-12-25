@@ -1,0 +1,1 @@
+module dw_scalar_loop(input clk, input [79:0] x, input [7:0] d, output logic [6:0] n, output logic f, output logic [79:0] y); always_ff @(posedge clk) begin f <= 0; for (int i = 0; i < 80; i++) begin if (x[i]) begin n <= i; f <= 1; end y[79 - i] <= x[i] ^ d[i % 8]; end end endmodule

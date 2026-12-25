@@ -1,0 +1,1 @@
+module ko_replicate(input clk, input m, output logic [95:0] q, output logic [6:0] r); logic [2:0] n; logic b; always_comb begin n = 3'b101; b = 1; q = 0; r = 0; if (m) begin q = {32{n}}; r = {7{b}} & {n, 4'b1010}; end end endmodule

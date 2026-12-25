@@ -1,0 +1,1 @@
+module to_case_hold(input clk, input [3:0] a, output logic [6:0] y, output logic [79:0] w); always_ff @(posedge clk) case (a) 0: begin y <= 7'h3f; w <= 5; end 1: y <= 7'h06; 2: begin y <= 7'h5b; w <= '1; end 3: y <= 7'h4f; 4: w <= 80'h1234_5678_9abc_def0_1111; 5: y <= 7'h6d; 6: begin w <= 0; y <= 1; end 9: y <= 7'h6f; endcase endmodule

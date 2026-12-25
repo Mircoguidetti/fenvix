@@ -1,0 +1,1 @@
+module k_pulse(input clk, input go, input [3:0] d, output logic t, output logic [3:0] n); always_ff @(posedge clk) t <= t ^ go; logic u; always_ff @(posedge clk) u <= t; wire p = t ^ u; always_ff @(posedge p) n <= n + d; endmodule

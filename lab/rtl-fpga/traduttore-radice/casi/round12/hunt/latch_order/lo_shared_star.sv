@@ -1,0 +1,1 @@
+module lo_shared_star(input clk, input e, f, input [7:0] a, d, output logic [7:0] y, output logic [7:0] l); logic en; always @* begin en = e ^ f; y = l; if (a[0]) begin y = l + 1; en = e; end end always_latch if (en) l = d; endmodule

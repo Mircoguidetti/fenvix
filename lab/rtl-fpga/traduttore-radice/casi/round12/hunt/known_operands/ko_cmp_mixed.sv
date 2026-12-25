@@ -1,0 +1,1 @@
+module ko_cmp_mixed(input clk, input m, input signed [7:0] a, output logic [7:0] q); logic signed [7:0] n; logic [7:0] u; always_comb begin n = -8'sd1; u = 8'd1; q = 0; if (m) q = {n < u, $signed(n) < $signed(u), n < a, a < u, n > 0, n == 8'hff, $signed(u) > n, 16'(n) == 16'hffff}; end endmodule

@@ -1,0 +1,1 @@
+module sd_ext(input clk, input signed [3:0] a, output signed [15:0] y); wire signed [15:0] x; assign x[3:0] = a; assign x[15:4] = 12'($signed(x[3:0])) ^ {8'b0, x[7:4]} & 12'h00f; assign y = x; endmodule

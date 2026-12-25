@@ -1,0 +1,1 @@
+module wi_comb_if(input clk, input [7:0] a, b, input c, output logic [7:0] y, z); logic [7:0] x; wire [7:0] w = {x[3:0], x[7:4]}; always_comb begin x = a; if (c) y = w; else y = b; if (b[0]) x = x + b; end assign z = x; endmodule

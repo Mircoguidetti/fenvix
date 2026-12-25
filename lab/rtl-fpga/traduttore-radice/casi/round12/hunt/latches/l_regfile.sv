@@ -1,0 +1,1 @@
+module l_regfile(input clk, input we, input [1:0] a, b, input [7:0] d, output [7:0] o); logic [7:0] m [0:3]; logic [7:0] dq; logic [3:0] en; always_ff @(posedge clk) dq <= d; always_latch if (!clk) for (int i = 0; i < 4; i++) en[i] = we && a == 2'(i); always_latch for (int i = 0; i < 4; i++) if (clk && en[i]) m[i] = dq; assign o = m[b]; endmodule

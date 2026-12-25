@@ -1,0 +1,1 @@
+module k_gate_mem(input clk, input en, input [1:0] a, b, input [7:0] d, output [7:0] o); logic l; always_latch if (!clk) l = en; wire g = clk & l; logic [7:0] m [0:3]; always_ff @(posedge g) m[a] <= d + m[b]; assign o = m[b]; endmodule

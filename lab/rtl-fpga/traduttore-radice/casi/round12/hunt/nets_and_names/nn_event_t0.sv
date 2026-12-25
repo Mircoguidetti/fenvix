@@ -1,0 +1,1 @@
+module nn_event_t0(input clk, input [3:0] a, output logic [3:0] q, r); logic s = 1; logic [3:0] t = 4'd3; always @(s) q = q + 1; always @(t) r = r + 1; initial begin q = 0; r = 0; end always_ff @(posedge clk) begin s <= a[0]; t <= a; end endmodule

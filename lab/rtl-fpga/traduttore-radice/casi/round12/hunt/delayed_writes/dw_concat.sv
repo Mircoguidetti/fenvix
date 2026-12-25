@@ -1,0 +1,1 @@
+module dw_concat(input clk, input [7:0] d, input [1:0] a, b, input we, output logic [7:0] q, r); logic [7:0] m[4]; always_ff @(posedge clk) begin {m[a], m[b][3:0], q[0]} <= {d, d[4:0]}; {q[7:4], q[3:1]} <= m[b][6:0]; {r[3:0], r[7:4]} <= {r[6:0], we}; end endmodule

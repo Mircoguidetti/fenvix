@@ -1,0 +1,1 @@
+module ra_toggle_event(input clk, input [7:0] a, output logic [7:0] q, r); logic t; always @(posedge clk) if (a[0]) t <= ~t; always @(t) r = r + 1; always @(posedge t or negedge t) q <= q + 1; endmodule

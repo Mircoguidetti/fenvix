@@ -1,0 +1,1 @@
+module tw_never(input clk, input [7:0] d, output logic [7:0] p = 1, q = 2, r); wire z = d[0] & ~d[0]; always_ff @(posedge clk) if (z) p <= d; always_ff @(posedge clk) if (z) q <= d; always_ff @(posedge clk) r <= p + q; endmodule

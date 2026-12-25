@@ -1,0 +1,1 @@
+module os_pattern_default(input clk, input [7:0] a, output logic [31:0] y); typedef struct packed { logic [3:0] k; logic [7:0] d; logic v; } t; t s; always_comb begin s = '{v: a[0], default: a[4:1]}; y = 32'(s); end endmodule

@@ -1,0 +1,1 @@
+module i_function(input clk, input [2:0] a, output [7:0] q); logic [7:0] m [0:7]; function automatic [7:0] crc(input [7:0] x); crc = x; for (int i = 0; i < 8; i++) crc = crc[7] ? (crc << 1) ^ 8'h07 : crc << 1; endfunction initial for (int i = 0; i < 8; i++) m[i] = crc(8'(i)); assign q = m[a]; endmodule

@@ -1,7 +1,7 @@
 """The divisions that Verilator has already taken away when its tree is read (after the pass `active`). It writes 1 for x / x as soon as its own simplifications make the two sides equal, also for x = 0; with
 -O0 it does not, and there 0 / 0 is 0. The translator never sees such a division, so it is looked for in the tree of the source, process by process: the same line of the source may be many circuits, one for
 each instance of its module, and in some of them the division may still be there."""
-from tree import children, dumped, walk
+from tree import children, walk
 
 DIVISIONS = ("DIV", "DIVS")
 
@@ -9,7 +9,7 @@ DIVISIONS = ("DIV", "DIVS")
 
 def early(t):
     """an Early, None if the source has no divisions"""
-    return Early(t) if any(x["type"] in DIVISIONS for x in walk(dumped(t.folder, "linkwith"))) else None
+    return Early(t) if any(x["type"] in DIVISIONS for x in walk(t.written())) else None
 
 
 class Part:
@@ -19,7 +19,7 @@ class Part:
 
 class Early:
     def __init__(self, t):
-        root = dumped(t.folder, "linkwith"); self.parts = []; self.names = {}; self.called = {}; self.own, steady = set(), set()   # own: arguments and variables of functions
+        root = t.written(); self.parts = []; self.names = {}; self.called = {}; self.own, steady = set(), set()   # own: arguments and variables of functions
         for x in walk(root):
             if x["type"] == "VAR":
                 self.names[x["addr"]] = x["name"]

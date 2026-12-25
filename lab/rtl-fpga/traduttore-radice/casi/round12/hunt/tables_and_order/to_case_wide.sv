@@ -1,0 +1,1 @@
+module to_case_wide(input clk, input [2:0] s, input [9:0] n, output logic [3:0] y); wire [99:0] a = {87'b0, n, s} << (s * 11); always_comb case (a) 100'd1 << 11: y = 1; 100'h9: y = 2; {87'b0, 10'd0, 3'd0}: y = 3; {n, 90'd2}: y = 4; default: y = a[50] ? 5 : 6; endcase endmodule

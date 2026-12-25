@@ -1,0 +1,1 @@
+module dw_queue_order(input clk, input [79:0] x, input [7:0] d, input [6:0] a, output logic [7:0] q); logic [7:0] m[80]; always_ff @(posedge clk) begin m[a % 80] <= 8'hee; for (int i = 0; i < 80; i++) if (x[i]) m[(a + i % 5) % 80] <= d + i; if (d[0]) m[a % 80] <= 8'h11; q <= m[a % 80]; end endmodule

@@ -1,0 +1,1 @@
+module nn_strong_const(input clk, input a, output q, r, s); wire w, v, u; assign (strong0, strong1) w = 1'b1; assign (weak0, weak1) w = a; assign (weak0, weak1) v = 1'b0; assign (strong0, strong1) v = a; assign (supply0, supply1) u = 1'b0; assign (strong0, strong1) u = a; assign q = w; assign r = v; assign s = u; endmodule

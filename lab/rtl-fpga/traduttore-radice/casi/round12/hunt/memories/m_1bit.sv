@@ -1,0 +1,1 @@
+module m_1bit(input clk, input we, input [4:0] a, b, input d, output logic q, output o); logic m [0:31]; always_ff @(posedge clk) begin if (we) m[a] <= d; q <= m[b]; end assign o = m[a] ^ m[b]; endmodule

@@ -30,7 +30,7 @@ def verilator(files, top, folder, defines=(), options=(), passes=("V3LinkWith", 
     """runs Verilator once: C++ of the reference model and tree of the pass "active" of the same run. public: every variable can be read and written from outside, which also
     turns off some of the ways in which Verilator puts the wires in order. passes: the source files of Verilator whose tree is written (all of them if it is empty: many GB for a large circuit; no tree if it is None).
     public None: the options that somebody who only wants a fast model would give"""
-    dumps = [x for p in (*passes, "V3Global") for x in (f"--dumpi-{p}", "6" if p == "V3LinkWith" else "3")] if passes else [] if passes is None else ["--dumpi-tree-json", "9"]
+    dumps = [x for p in (*passes, "V3Global") for x in (f"--dumpi-{p}", "6" if p == "V3LinkWith" else "9" if p == "V3Global" and "V3LinkWith" in passes else "3")] if passes else [] if passes is None else ["--dumpi-tree-json", "9"]
     cmd = [os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator"), "--cc", *(OPTIONS if public else OPTIONS[1:] if public is False else OPTIONS[1:-1]), *options, *dumps, "--top-module", top, "--prefix", "Vt",
            "-Mdir", folder, *(f"-I{d}" for d in sorted({os.path.dirname(os.path.abspath(f)) for f in files})), *(f"-D{d}" for d in defines), *files]
     r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
@@ -42,13 +42,13 @@ def verilator(files, top, folder, defines=(), options=(), passes=("V3LinkWith", 
 
 
 def customer(files, top, defines=(), options=(), unrolled=True):
-    """(places of the loops, tree) of a model without public variables. unrolled: the loops too, whose tree is large. They are those that are still loops after the pass `unroll`: V3Unroll.cpp has rules of its own (rounds, nodes, what comes before the loop,
+    """(places of the loops, tree) of a model without public variables. unrolled: the loops too, whose tree is large; without them, in their place, the tree after the pass `active`. They are those that are still loops after the pass `unroll`: V3Unroll.cpp has rules of its own (rounds, nodes, what comes before the loop,
     comments in the source). With --public-flat-rw no loop is unrolled, not even a plain `for (int i...)`, and `life-post` is wrong on all of them: section 3 of the plan says it once for all.
     The tree is the one after the last pass, from which the C++ comes: see cxx.py"""
     folder = tempfile.mkdtemp(prefix="front_")
     try:
-        verilator(files, top, folder, defines, options, ("V3Unroll", "V3Cast") if unrolled else ("V3Cast",), None)
-        return {x["loc"] for x in walk(dumped(folder, "unroll")) if x["type"] == "LOOP"} if unrolled else None, last(folder)
+        verilator(files, top, folder, defines, options, ("V3Unroll", "V3Cast") if unrolled else ("V3Active", "V3Cast"), None)
+        return {x["loc"] for x in walk(dumped(folder, "unroll")) if x["type"] == "LOOP"} if unrolled else Tree(dumped(folder, "active")), last(folder)
     finally: shutil.rmtree(folder, ignore_errors=True)
 
 
@@ -78,7 +78,7 @@ def forgotten(t, n):
     """the variables that process n reads and that are not in its list of signals, `always @(a or b)`, as it is in the source: Verilator starts from the list, but it may already know that some of
     these variables never change, and then it makes plain logic of the process. None if it has no list"""
     if t.forgotten is None:
-        t.forgotten = {}; early = dumped(t.folder, "linkwith")
+        t.forgotten = {}; early = t.written()
         fixed = {x["addr"] for x in walk(early) if x["type"] == "VAR" and (x.get("isParam") or x.get("varType") == "GENVAR")}
         called = {x["addr"]: x for x in walk(early) if x["type"] in ("FUNC", "TASK")}
 
@@ -129,7 +129,7 @@ class Shape:
 
 
 class Tree:
-    forgotten = left = source = unsure = narrow = after = None   # what is worked out only when it is needed
+    forgotten = left = source = unsure = narrow = after = plain = text = selects = None   # what is worked out only when it is needed
 
     def __init__(self, root, last=False):
         """last: the tree after the last pass, where other things are together with the processes, and nobody runs them"""
@@ -152,19 +152,27 @@ class Tree:
                     for b in scope.get("blocksp", []):
                         if not last and b["type"] not in ("ACTIVE", "CFUNC"): raise Stop(f"{b['type']} at {place(b)}: not supported")
 
+    def written(self):
+        """the tree of the source, before Verilator has changed anything (pass `linkwith`)"""
+        if self.text is None: self.text = dumped(self.folder, "linkwith")
+        return self.text
+
+    def dumped(self, name): return dumped(self.folder, name)
+
     def loops(self):
         """the places of the loops that the Verilator of a customer leaves as loops; None if the source is not known"""
         self.doubts(); return self.left
 
     def doubts(self):
-        """{(line, what): (models, names)}: where the C++ of Verilator is not worth what its tree says (cxx.py), in the model of a customer, in the same one without optimizations and in the one with public variables"""
+        """{(line, what): (models, variables, others that Verilator makes from these)}, each variable as in cxx.Reader: where the C++ of Verilator is not worth what its tree says (cxx.py), in the model of a customer, in the same one without optimizations and in the one with public variables"""
         if self.unsure is None:
             self.unsure, self.after = {}, {}
             if not self.source: return self.unsure
-            with ThreadPoolExecutor(2) as pool: other = pool.submit(customer, *self.source, ["-O0"], False); self.left, t = customer(*self.source); plainest = other.result()[1]
+            with ThreadPoolExecutor(2) as pool: other = pool.submit(customer, *self.source, ["-O0"], False); self.left, t = customer(*self.source); self.plain, plainest = other.result(); self.plain.text = self.written()
             for model, t in (("", t), ("only with public variables", last(self.folder)), ("only with -O0", plainest)):
                 self.after[model] = {x["loc"] for x in t.at.values() if x["type"] in ("DIV", "DIVS")}, any(x["type"] == "VARREF" and x["name"].startswith("CONSARRAY_") for x in t.at.values())
-                for x, names in cxx.Reader(t).bad.items(): models, found = self.unsure.setdefault(x, ([], set())); models.append(model); found |= names
+                reader = cxx.Reader(t)
+                for x, names in reader.bad.items(): models, found, copies = self.unsure.setdefault(x, ([], set(), set())); models.append(model); found |= names; copies |= reader.copies[x]
         return self.unsure
 
     def gone(self, place, table=False):

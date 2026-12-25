@@ -1,0 +1,1 @@
+module to_case_signed(input clk, input signed [3:0] a, input [5:0] b, output logic [2:0] y, z); always_comb begin case (a) -4'sd1: y = 1; -4'sd8: y = 2; 4'sd3: y = 3; 5'sd15: y = 4; default: y = 0; endcase case (a) 6'd63: z = 1; 6'd15: z = 2; b: z = 3; default: z = 4; endcase end endmodule

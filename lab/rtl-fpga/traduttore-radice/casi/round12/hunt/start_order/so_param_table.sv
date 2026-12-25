@@ -1,0 +1,1 @@
+module so_param_table(input clk, input [1:0] a, output logic [7:0] q); localparam logic [7:0] T[4] = '{8'h11, 8'h22, 8'h33, 8'h44}; logic [7:0] m[4] = T; always @(posedge clk) begin q <= m[a]; m[a] <= T[a ^ 1]; end endmodule

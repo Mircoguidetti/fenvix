@@ -1,0 +1,1 @@
+module wi_edge_two_blocks(input clk, input [7:0] a, output logic [7:0] q, r); logic [7:0] x; wire [7:0] w = x + r; always @(posedge clk) begin x = a; r <= w; end always @(posedge clk) q <= w; endmodule

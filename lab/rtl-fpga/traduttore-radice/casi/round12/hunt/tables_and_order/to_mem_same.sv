@@ -1,0 +1,1 @@
+module to_mem_same(input clk, input [1:0] i, j, input [7:0] a, b, input [1:0] e, output logic [7:0] q, r); logic [7:0] m [0:3]; always_ff @(posedge clk) begin m[i] <= a; if (e[0]) m[j] <= b; if (e[1]) m[0] <= m[i] + m[j]; q <= m[j]; end assign r = m[i]; endmodule

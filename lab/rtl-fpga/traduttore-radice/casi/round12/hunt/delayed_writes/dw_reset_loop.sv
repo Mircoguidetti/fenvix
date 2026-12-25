@@ -1,0 +1,1 @@
+module dw_reset_loop(input clk, rst_n, input [7:0] d, input [6:0] a, output logic [7:0] q); logic [7:0] m[100]; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin for (int i = 0; i < 100; i++) m[i] <= i; q <= 0; end else begin m[a % 100] <= d; q <= m[(a + 1) % 100]; end endmodule

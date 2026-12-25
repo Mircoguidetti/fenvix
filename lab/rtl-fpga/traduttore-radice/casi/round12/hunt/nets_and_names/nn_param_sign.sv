@@ -1,0 +1,2 @@
+module ps #(parameter P = 0, parameter signed [7:0] S = 0, parameter [7:0] U = 0)(input signed [7:0] a, output [15:0] y, output l, m, n); assign y = a + P; assign l = a < P; assign m = a < S; assign n = a < U; endmodule
+module nn_param_sign(input clk, input signed [7:0] a, output [15:0] q, r, output [5:0] c); ps #(.P(4'd9), .S(8'hf0), .U(-3)) u(a, q, c[0], c[1], c[2]); ps #(.P(-4'sd3), .S(-1), .U(8'sd100)) v(a, r, c[3], c[4], c[5]); endmodule

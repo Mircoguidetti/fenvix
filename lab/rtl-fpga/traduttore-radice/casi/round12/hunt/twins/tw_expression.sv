@@ -1,0 +1,1 @@
+module tw_expression(input clk, input [7:0] a, b, input s, output [8:0] o, output [7:0] p); wire signed [7:0] x = a + b; wire [7:0] y = a + b; assign o = $signed(x) + (s ? 9'(signed'(y)) : {1'b0, y}); assign p = x >>> 1 ^ y >>> 1; endmodule
