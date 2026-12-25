@@ -10,7 +10,7 @@ Parole: **guasto** = un'istruzione del programma compilato cambiata apposta; **s
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato leggendo i file:** il confronto di oggi guarda ogni registro, uscita e memoria dopo ogni ciclo. Se i registri si rimettono a caso a ogni ciclo, ogni ciclo è una prova a sé: un guasto sfugge solo se in nessuno degli stati provati cambia il risultato di quel ciclo. Quindi contano due cose: **quanti** stati si provano e **come** sono fatti.
-- **Verificato nei log:** l'interprete Python è il freno: su lr10 300 stati chiedono 921 s, più 990 s del modello (`lr10-states-long.txt`).
+- **Verificato nei log:** l'interprete Python e il modello lanciato da Python sono il freno: su lr10 300 stati chiedono 921 s e 990 s (`lr10-states-long.txt`).
 - **NON verificato, lo dicono le prove:** quanti stati al secondo fa il programma nuovo, quanti guasti nuovi si vedono, se il chip arriva agli stati dei guasti mai visti.
 
 ## 1. I guasti
@@ -20,19 +20,20 @@ Parole: **guasto** = un'istruzione del programma compilato cambiata apposta; **s
 | di allenamento | 21, 22, 23, 24 | 50 l'uno | guardare perché sfuggono e scegliere gli stati |
 | **di esame** | **11, 12, 13, 14** | **50 l'uno, 200** | **il traguardo del 90 %** |
 
-- Stesse regole di `lr10-program/faults.py` (AND↔OR, XOR→OR, ADD↔SUB, SEQ→SLTU, lati di MUX scambiati, altra tabella di LUT). Dal sorteggio nuovo si tolgono prima le copie: AND, OR e MUX con i due ingressi uguali. Si tolgono anche i guasti già presenti in un altro gruppo.
+- Stesse regole di `lr10-program/faults.py` (AND↔OR, XOR→OR, ADD↔SUB, SEQ→SLTU, lati di MUX scambiati, altra tabella di LUT). Dal sorteggio nuovo si tolgono prima le copie: AND, OR e MUX con i due ingressi uguali. Un guasto presente in due gruppi si toglie dall'allenamento, così l'esame resta di 200.
 - **I guasti di esame si guardano una volta sola**, quando gli stati e il loro numero sono decisi e salvati in un commit. Se dopo si cambia qualcosa nelle prove, servono altri guasti di esame con semi nuovi (15, 16, 17, 18), e si scrivono tutti e due i risultati.
-- **Conto:** visti diviso (visti + cambiano qualcosa ma mai visti + senza risposta). **Traguardo: almeno 90 %**, contando tutte le prove (i due programmi e gli stati). Si scrive a parte il numero dei soli stati, che è quello che vale di più per lr10, e quanti dei guasti di esame vedevano le prove vecchie.
+- **Conto:** visti diviso (visti + cambiano qualcosa ma mai visti + senza risposta). **Traguardo: almeno 90 %**, contando tutte le prove (i due programmi e gli stati). Lo contano due programmi scritti separatamente. Si scrive a parte il numero dei soli stati, che è quello che vale di più per lr10, e quanti dei guasti di esame vedevano le prove vecchie.
 - Un guasto visto non può mai risultare "non cambia niente": se succede ci si ferma.
+- Si guarda anche perché sfuggono i 19 vecchi: l'istruzione non dà mai un valore diverso, oppure lo dà e si perde per strada. Il traguardo resta sui guasti nuovi.
 
 ## 2. Due strade per dire "non cambia niente"
-1. **`fault_effect.py`**: la prova veloce copiata qui, con z3. In più: una lettura o scrittura fuori dalla memoria conta come differenza, perché lì il motore si ferma; scrive lo stato trovato, con le memorie a zero.
+1. **`fault_effect.py`**: la prova veloce copiata qui, con z3. In più contano come differenza i due casi in cui il motore si ferma: un indirizzo fuori dalla memoria, e la lettura di una parola con una scrittura ancora in viaggio.
 2. **`fault_effect_2.py`**: scritta da capo, senza guardare la prima, da `isa.csv` e `motore.cpp`. Lavora sui singoli bit e usa un risolutore di un'altra famiglia (CaDiCaL).
 
-"Non cambia niente" solo se lo dicono tutte e due. "Cambia" solo se lo stato trovato, dato al motore vero, fa differenza. Per ogni strada: guasti facili messi apposta di cui si sa la risposta, e una formula sbagliata apposta che la prova deve scoprire.
+"Non cambia niente" solo se lo dicono tutte e due, e sempre **con le memorie piene di qualunque valore**: qualche guasto (il 16 del seme 2) si vede solo così. "Cambia" solo se lo stato trovato, dato al motore vero, fa differenza. Se non la fa, è sbagliata la formula: ci si ferma e si corregge. Per ogni strada: guasti facili messi apposta di cui si sa la risposta, e una formula sbagliata apposta che la prova deve scoprire.
 
 ## 3. Lo stato trovato nel motore vero
-`witness_states.py` scrive lo stato del risolutore nel formato di `states.py`, con la risposta dell'interprete Python; lo legge `run_states` di `lr10-all-cores`, **senza cambiarlo**. Programma buono: uguale. Programma guasto: diverso.
+`witness_states.py` scrive lo stato del risolutore nel formato di `states.py`, con la risposta dell'interprete Python; lo legge `run_states` di `lr10-all-cores`, **senza cambiarlo**. Programma buono: uguale. Programma guasto: diverso. Si cerca prima uno stato con le memorie a zero, che `run_states` sa caricare; se non c'è, uno con le memorie piene, che si carica con `hard_states --load`.
 
 ## 4. Il chip ci arriva?
 Per i guasti vecchi mai visti che cambiano qualcosa (19). Al massimo un giorno.
@@ -52,7 +53,9 @@ Modi di fare gli stati, dal più semplice; si tengono solo quelli che servono, m
 Le regole si scrivono in generale, guardando il chip e mai il nome di un guasto.
 
 ## 6. lr10
-Lo stesso comando su lr10 compilato (impronte uguali a quelle salvate), senza guasti: **0 differenze**. Quanti stati: almeno quanti ne servono sul 3x3 per il risultato dell'esame, se stanno in 5 ore per macchina. Una differenza vera si riduce al caso più piccolo e si scrive subito a Mirco. Prova contraria: un'istruzione di lr10 cambiata apposta si deve vedere. Resta un comando solo per lr10 nella forma finale (L1).
+Si confronta con il chip **dato** al compilatore (`10x10/chip.fnx`, con l'elenco dei registri tolti), non con quello che il compilatore riscrive: così si provano anche le sue riscritture. Sul 3x3 il chip dato ha 132 registri in meno, quindi lì si usa quello riscritto, e la riscrittura la provano solo i programmi.
+
+Lo stesso comando su lr10 compilato (impronte uguali a quelle salvate), senza guasti: **0 differenze**. Quanti stati: almeno quanti ne servono sul 3x3 per il risultato dell'esame, se stanno in 5 ore per macchina; se sono di meno si scrive accanto la percentuale dei guasti di esame vista con quel numero. Una differenza vera si riduce al caso più piccolo e si scrive subito a Mirco. Prova contraria: 20 istruzioni di lr10 cambiate apposta, scelte con il seme 31: si scrive quante se ne vedono, e con zero la prova non vale. Resta un comando solo per lr10 nella forma finale (L1).
 
 ## 7. `compile.sh` (prova 6 di C)
 Si aggiunge `docs/rtl-fpga/contratti` alla riga che prende i file da git. Prova in due cartelle nuove e vuote: con la riga di prima si ferma, con quella nuova le impronte del 3x3 sono le stesse.
@@ -67,3 +70,8 @@ In questo container, un lavoro pesante alla volta. GitHub Actions (`unseen-fault
 | Gli stati finiscono per vedere solo i guasti di allenamento | esame a parte, guardato una volta |
 | Sotto il 90 % | si scrive quanto manca e che cosa servirebbe |
 | Il risolutore non finisce | più tempo, poi l'altra strada; se resta senza risposta conta come "cambia qualcosa" |
+
+## 10. Revisioni del piano
+| Giro | gstack `plan-eng-review` | Revisore esterno | Dopo |
+| --- | --- | --- | --- |
+| 1 | 0 critici, 0 alti, 1 medio, 4 bassi: **PULITO** (`gstack/01-plan-eng-review.md`) | 0, 0, 3, 2: **PULITO** (`gstack/02-revisore-esterno.md`) | corretti tutti, qui sopra |
