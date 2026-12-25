@@ -48,6 +48,7 @@ card() {                                                                      # 
   local i; for ((i = 0; i < CARD_S * 2; i++)); do compgen -G "$DEV/xdma*_h2c_0" > /dev/null && compgen -G "$DEV/xdma*_c2h_0" > /dev/null && return 0; sleep 0.5; done
   echo "no $DEV/xdma*_h2c_0: the driver has not taken the card"; return 1
 }
+machine() { local x; for x in lscpu "uname -a" "gcc --version" lsmod "modinfo xdma" "lspci -vvd 1d0f:" "ls -l $DEV/" dmesg; do echo "== $x"; timeout 20 $x 2>&1 | tail -n 500; done > "$P/machine.txt"; }
 step() { # step <name> <command...>: its output in prepare/<name>.log; not 0: the preparation ends here
   local name=$1 since; shift; since=$(date +%s)
   ( "$@" ) > "$P/$name.log" 2>&1; local rc=$?
@@ -63,7 +64,7 @@ short_test() { limit $SHORT_MIN "$RUN" short "$REC" --out "$P" "${OPTIONS[@]}" -
 [ -z "${FNX_SMALL_TEST:-}" ] || . "$FNX_SMALL_TEST"                           # tests only
 case "${1:-}" in
   prepare)
-    mkdir -p "$P"
+    mkdir -p "$P"; trap machine EXIT                                          # also when a step fails: this machine will not be there any more
     [[ "${FNX_AGFI:-}" =~ ^agfi-[0-9a-f]+$ ]] || { say "ERRORE|manca FNX_AGFI, la nostra immagine"; exit 1; }
     step files unpack
     step pages pages                                                          # first: later the memory may be in pieces
@@ -75,7 +76,6 @@ case "${1:-}" in
     step card card
     step memory memory_test
     step short short_test
-    (lscpu; uname -a; gcc --version; lspci -vvs "$(basename "$(readlink -f /sys/class/xdma/xdma0_control/device 2>/dev/null)")"; modinfo xdma) > "$P/machine.txt" 2>&1
     grep -h '^SMALL|' "$P/summary.txt" | sed 's/^SMALL|//' | while read -r l; do say "SMALL|$l"; done;;
   run)
     . "$FILES/limits.sh"; [ -z "${FNX_LIMITS:-}" ] || . "$FNX_LIMITS"

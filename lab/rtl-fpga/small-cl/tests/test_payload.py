@@ -114,6 +114,7 @@ def stops_in_prepare(case, step, says):
         w.small(case, 'END|ERRORE preparazione: code 1|salvato')
         assert f'FNX|prepare|{step}|codice=' in w.lines and says in w.lines and 'FNX|run|' not in w.lines, w.lines
         assert not w.processes_of_ours(), w.processes_of_ours()
+        assert '== lspci -vvd 1d0f:' in w.text('prepare/machine.txt') and '== dmesg' in w.text('prepare/machine.txt'), 'what the machine was like is lost with it'
     return test
 
 

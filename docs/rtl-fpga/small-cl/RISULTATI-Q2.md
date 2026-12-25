@@ -3,7 +3,7 @@
 La prova (Q2 in `../tabella-di-marcia/QUOTA-AWS.md`): una sintesi, un'immagine FPGA nostra, 20 ore su una f2.6xlarge. **Niente è stato lanciato.** Serve un sì di Mirco, e i comandi li dà il coordinatore.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato in simulazione:** le due strade del programma (`small_run` sul circuito intero; `small_payload.sh` dentro `on_machine.sh` com'è, con AWS e scheda finti). Ogni messaggio citato qui sotto è stato visto uscire almeno una volta in una prova, tranne quelli segnati (*).
+- **Verificato in simulazione:** le due strade del programma (`small_run` sul circuito intero; `small_payload.sh` dentro `on_machine.sh` com'è, con AWS e scheda finti). Ogni messaggio citato qui sotto è stato visto uscire almeno una volta in una prova, tranne quelli segnati (*): lì il messaggio è di `small_run`, che si è visto, ma non dentro la preparazione.
 - **Verificato sul 21/12/2026, su una F2 vera:** i tempi di una chiamata DMA e di una lettura, e che il driver XDMA si installa (con l'immagine pubblica, numero PCI `0xf001`; il nostro è `0xf010`).
 - **NON verificato:** tutto quello che la prova serve a sapere. I giri nelle 20 ore e i costi sono STIMATI.
 
@@ -36,15 +36,15 @@ Accanto al risultato si scrivono sempre: giri, parole confrontate, righe, messag
 | Sintesi | `tempi violati`, o `limiti fra i due clock` | a 210 MHz il circuito non ci sta | niente immagine: non si può forzare. Si guarda il percorso più lento; una frequenza più bassa vuole un'altra sintesi e un altro sì | sintesi |
 | Immagine | `AWS NON HA FATTO L'IMMAGINE` | AWS non prende il file in chiaro, o altro: lo dicono i log | si prova la copia cifrata, già salvata: 0 €. Se rifiuta anche quella serve una sintesi con i sorgenti cifrati: un altro sì | 0 € |
 | Preparazione | `prepare\|image` | l'immagine non si carica, o ha un altro numero PCI | si legge `prepare/image.log`; è gratis rifare l'immagine | circa 2,50 € |
-| | `prepare\|driver`, `prepare\|card` | il driver non si compila o non prende la scheda | si legge il log. È il passo meno provato: il numero `0xf010` non è mai stato su una macchina vera | circa 2,50 € |
+| | `prepare\|driver`, `prepare\|card` | il driver non si compila o non prende la scheda | si leggono il log e `prepare/machine.txt` (scheda, driver, messaggi del sistema). È il passo meno provato: il numero `0xf010` non è mai stato su una macchina vera | circa 2,50 € |
 | | `prepare\|memory` | una parola della memoria torna diversa | se è sempre lo stesso bit o indirizzo è il circuito (URAM o indirizzi); se cambia ogni volta sono i tempi o la porta DMA | circa 2,50 € |
-| | `prepare\|short` | il circuito sbaglia subito | come qui sotto. È il caso buono fra i cattivi: si è speso poco | circa 2,50 € |
+| | `prepare\|short` (*) | il circuito sbaglia subito | come qui sotto. È il caso buono fra i cattivi: si è speso poco | circa 2,50 € |
 | Corsa | una parola di un lotto diversa, o `state at the end` | il core o lo scambio ha dato un valore sbagliato | si guarda in `results.jsonl` se torna sulla stessa registrazione e nello stesso giro. **Sempre lì:** differenza fra sintesi e simulazione, si cerca con quella registrazione, gratis. **Sparso:** tempi, clock o alimentazione, e la frequenza va abbassata | ore |
 | | `nothing moves` | un messaggio perso, o il circuito aspetta per sempre | il testo dice chi aspetta che cosa: si rifà in simulazione con lo stesso ritardo | ore |
 | | `errors 0x.. of the CL`, `of the machine`, `register 4 of the real FPGA` | un controllo interno del circuito è scattato | il bit dice quale (`../contratti/CL.md`, `../scambio-pcim/SCAMBIO.md`) | ore |
 | | `the clock of the cores has been lost` | il generatore del clock ha perso l'aggancio | il programma ricarica l'immagine e va avanti, al massimo 5 volte. Anche una sola volta la prova non è passata | ore |
 | | `the FPGA does not answer` | la scheda è sparita | come sopra; se torna, si chiede ad AWS con l'ora scritta | ore |
-| | `the exchange does not stop` | lo scambio non si spegne | grave: a scambio acceso la scheda può scrivere nella memoria del computer. L'immagine si ricarica prima di tutto il resto | ore |
+| | `do not stop, load their AFI again` | lo scambio non si spegne | grave: a scambio acceso la scheda può scrivere nella memoria del computer. L'immagine si ricarica prima di tutto il resto | ore |
 | | `STOPPED BEFORE THE END` senza errori | il tempo è finito prima dei 24 bit | **non è passata e non è fallita**: non si dice né l'uno né l'altro. Con questi conti non deve succedere | ore |
 | Macchina | `ferma da 20 minuti`, `tempo massimo` | il nostro programma è fermo | i risultati salvati ogni ora ci sono; la macchina si spegne da sola | ore |
 
