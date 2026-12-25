@@ -18,8 +18,7 @@ Codice, in inglese: `lab/rtl-fpga/f2-short-run/` (si parte da `README.md`). Pian
 - se sul disco dell'immagine di AWS c'è il comando `aws`, e se tutto si compila con il gcc di Rocky 8: li dice la corsa;
 - se la seconda macchina è un computer diverso da quello del 21/12: AWS non lo dice;
 - quanto costa la barriera su due processori: la f2.6xlarge ne ha uno, quindi il numero è un minimo per la macchina da 8 FPGA;
-- se queste ore bastano ad AWS per concedere le 192 vCPU della macchina grande;
-- i 19,9 kHz di Verilator: li ha detti Mirco il 25/12, la misura non è ancora sul ramo comune.
+- se queste ore bastano ad AWS per concedere le 192 vCPU della macchina grande.
 
 ## 1. Che cosa fa la corsa
 1. `launch.sh` scrive il costo, accende una f2.6xlarge, mette l'allarme e aspetta la partenza. Poi scrive l'ora entro cui raccogliere.
@@ -58,7 +57,7 @@ In più:
 - le prove hanno trovato 4 errori veri nei comandi, corretti. Il più serio: `collect.sh` cancellava l'allarme di una macchina appena accesa, che AWS non elencava ancora.
 
 ## 4. Che cosa cambia con la nuova velocità di Verilator
-Con 19,9 kHz, 5,5 volte vuol dire un ciclo ogni 9,14 µs. Il motore di oggi ne usa 10,43 per il solo calcolo, a 250 MHz: per lo scambio non resta tempo. `compare.py` lo scrive nel risultato. **La corsa serve lo stesso:** i tempi del PCIe, la barriera, l'allarme e il comando `aws` non dipendono dal motore.
+Verilator misurato fa 19,96 kHz (`../verilator-lr10/RISULTATI-MISURA.md`): 5,5 volte vuol dire un ciclo ogni 9,11 µs. Il motore di oggi ne usa 10,43 per il solo calcolo, a 250 MHz: per lo scambio non resta tempo. `compare.py` lo scrive nel risultato. **La corsa serve lo stesso:** i tempi del PCIe, la barriera, l'allarme e il comando `aws` non dipendono dal motore.
 
 ## 5. Revisioni del codice
 @@REVISIONI@@

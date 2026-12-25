@@ -16,7 +16,7 @@ OLD = os.path.join(LAB, 'fase3a', 'risultati', 'corsa-21-12.txt')
 DEV = os.path.join(LAB, 'fase3a', 'risultati', 'barriera-sviluppo-21-12.txt')
 OTTO = os.path.join(LAB, 'fase3a', 'conto', 'otto.py')
 LR10 = os.path.join(LAB, 'lr10-fnxir', 'risultati', 'compila-10x10-senza-morti-k320.txt')
-KHZ = 19.9                                                                    # Verilator on lr10, 64 cores on AWS, 2026-12-25 (said by Mirco; the paper of before said 9.27)
+KHZ = 19.96                                                                   # Verilator on lr10, measured: docs/rtl-fpga/verilator-lr10/RISULTATI-MISURA.md (the paper of before said 9.27)
 CLOCKS = (250, 229.9)
 
 

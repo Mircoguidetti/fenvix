@@ -747,7 +747,7 @@ def test_compare():
         'slow barrier': (re.sub(r'(tipo=attiva.*barriera=)\d+', r'\g<1>6000', good), 0, ['pesante): basta solo nel caso leggero', '4.42 us (pesante): NON basta']),
         'four threads': (good.replace('attiva|thread=8', 'attiva|thread=4'), 0, ['BARRIERA VELOCE, 8 thread: NON MISURATA']),
         'slow link': (re.sub(r'(M[12]\|beat=1\|.*p50=)(\d+)', lambda m: m[1] + str(int(m[2]) * 3), good), 1, ['NON CI STA'])}
-    cases['the speed of today'] = good, 0, ['per 5,5 volte Verilator a 19.9 kHz, un ciclo deve durare 9.14 us', 'per lo scambio non resta tempo']
+    cases['the speed of today'] = good, 0, ['per 5,5 volte Verilator a 19.96 kHz, un ciclo deve durare 9.11 us', 'per lo scambio non resta tempo']
     for name, (text, rc, wants) in cases.items():
         with tempfile.NamedTemporaryFile('w', suffix='.txt') as f:
             f.write(text)
