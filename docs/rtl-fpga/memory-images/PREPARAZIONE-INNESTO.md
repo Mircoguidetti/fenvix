@@ -1,6 +1,6 @@
 # Memorie riempite da file: la preparazione dell'innesto (25/12/2026)
 
-**Aggiornamento, stesso giorno:** l'innesto A è fatto, vedi [INNESTO-A.md](INNESTO-A.md). Questa nota racconta com'erano le cose prima; per gli innesti B e C vale [PASSAGGIO.md](PASSAGGIO.md).
+**Aggiornamento, stesso giorno:** gli innesti A e B sono fatti, vedi [INNESTO-A.md](INNESTO-A.md) e [INNESTO-B.md](INNESTO-B.md). Questa nota racconta com'erano le cose prima; per l'innesto C vale [PASSAGGIO.md](PASSAGGIO.md).
 
 **In breve.** Le sette modifiche sono pronte per i file di oggi, in copia. **Nei file veri non è ancora entrato niente.** La modifica 2 (compilatore) è riscritta a mano sul compilatore con i lotti, compresa la sua versione di stamattina. Le prove che passavano anche con un innesto rotto adesso si fermano. L'innesto A aspetta una cosa sola: che i lotti del compilatore entrino nel ramo comune.
 
