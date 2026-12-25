@@ -1,0 +1,1 @@
+module t(input clk, input [1023:0] a, input [1023:0] k, output logic [1023:0] o); logic [1023:0] r; always_comb begin r=a; for (int i=0;i<16;i++) if (k[i]) r=(r<<(1<<(i%8)))|(r>>(1024-(1<<(i%8)))); end always_ff @(posedge clk) o<=r^o; endmodule

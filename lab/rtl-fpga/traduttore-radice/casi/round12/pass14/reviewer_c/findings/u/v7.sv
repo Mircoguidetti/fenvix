@@ -1,0 +1,1 @@
+module v7(input clk, c, input [7:0] a, b, output [7:0] o); typedef struct packed {logic [31:0] x; logic [67:0] y;} s; s q; initial q <= 3; always_ff @(posedge clk) for (int i = 0; i < 68; i++) q.y[i] <= a[i%8]; assign o = q.y[60 +: 8]; endmodule

@@ -1,0 +1,1 @@
+module t(input clk,input we,input [$clog2(32)-1:0] i,j,input [15:0] d,output logic [15:0] o); typedef struct packed {logic v; logic [15:0] x; logic [3:0] c;} e; e q[32]; always_ff @(posedge clk) begin for(int k=0;k<32;k++) begin if(q[k].v) q[k].c<=q[k].c+1; if(q[k].c==15) q[k].v<=0; end if(we) begin q[i].v<=1; q[i].x<=d; q[i].c<=0; end o<=q[j].x; end endmodule

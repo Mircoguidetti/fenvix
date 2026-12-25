@@ -1,0 +1,1 @@
+module qi(input clk, c, input [7:0] a, b, output [7:0] o); logic signed [7:0] r [2]; int d; always @(posedge clk) begin r[0] <= a; r[1] <= b; end logic [7:0] q = 0; wire [32:0] z = {c, 32'(r[0] - r[1])}; always @(posedge clk) if (z[31]) begin if (c) q <= a; else if (a[0]) q <= b; end assign o = q; endmodule

@@ -1,0 +1,1 @@
+module z5(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] q = 0; logic s, t; always_comb begin s = 0; t = 0; if ((64'(2 ** a[5:0])) >> 32 != 0) s = 1; if (s) t = c; else if (b[0]) t = 1; end always @(posedge clk) if (t) for (int i = 0; i < 8; i++) if (a[i]) q[i] <= b[i]; assign o = q; endmodule

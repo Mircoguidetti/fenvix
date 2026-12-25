@@ -1,0 +1,1 @@
+module t(input clk,input [$clog2(128)-1:0] wa,ra,input we,input [31:0] d,output logic [31:0] o); logic [31:0] m[128]; for(genvar i=0;i<128;i++) begin:x logic e; always_latch if(!clk) e=we&&wa==i; wire gc=clk&e; always_latch if(gc) m[i]=d; end always_ff @(posedge clk) o<=m[ra]; endmodule

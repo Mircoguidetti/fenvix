@@ -1,0 +1,1 @@
+module t(input clk, input [127:0] a,b, output logic [128:0] s, output logic [127:0] m, output logic c); always_ff @(posedge clk) begin s <= a + b; m <= a * b; c <= $signed(a) < $signed(b); end endmodule

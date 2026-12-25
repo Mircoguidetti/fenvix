@@ -1,0 +1,1 @@
+module t(input clk,input [63:0] r,output logic [63:0] g); logic [$clog2(64)-1:0] p; logic [63:0] c; logic f; always_comb begin c=0; f=0; for(int i=0;i<64;i++) if(!f && r[(i+p)%64]) begin c[(i+p)%64]=1; f=1; end end always_ff @(posedge clk) begin g<=c; p<=p+1; end endmodule

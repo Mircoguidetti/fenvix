@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [7:0] a, output logic [7:0] o); logic [1:0][7:0] m[2][3]; always_ff @(posedge clk) if (rst) m <= '{default:'0}; else m[a[0]][a[2:1]][a[3]] <= a; assign o = m[1][2][0]; endmodule

@@ -60,4 +60,4 @@ def make(name, r):
         text = what(k)
         if r.random() < .3: inner.append(f"module {name}_i{k}(input clk, c, input [{n-1}:0] a, b, output [{n-1}:0] o); {text} assign o = q{k}; endmodule"); text = f"wire [{n-1}:0] q{k}; {name}_i{k} i{k}(.clk(clk), .c(c), .a(a), .b(b), .o(q{k}));"
         top.append(" " + text); outs.append(f"q{k}")
-    return "\n".join(inner + [f"module {name}(input clk, c, input [{n-1}:0] a, b, output [{len(outs)*n-1}:0] o, output [{n-1}:0] z);", *top, f" assign o = {{{', '.join(outs)}}}; assign z = {outs[-1]} {r.choice('+^&')} a;", "endmodule"]) + "\n"
+    return "\n".join(inner + [f"module {name}(input clk, c, input [{n-1}:0] a, b, output [{n-1}:0] {', '.join('o' + x for x in outs)}, z);", *top, f" {' '.join(f'assign o{x} = {x};' for x in outs)} assign z = {outs[-1]} {r.choice('+^&')} a;", "endmodule"]) + "\n"

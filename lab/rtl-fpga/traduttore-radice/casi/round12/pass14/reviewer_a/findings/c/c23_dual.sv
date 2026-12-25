@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] q); wire a; assign a = 1'b1; logic [7:0] m[4]; initial begin foreach (m[i]) m[i] = a ? i : 0; end always_ff @(posedge clk) q <= m[d[1:0]]; endmodule

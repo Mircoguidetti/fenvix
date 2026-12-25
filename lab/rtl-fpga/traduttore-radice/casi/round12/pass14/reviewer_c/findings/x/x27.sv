@@ -1,0 +1,1 @@
+module x27(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] m [16]; assign o = m[b[3:0]]; function automatic [7:0] f(input [7:0] x); f = x + 1; endfunction always_ff @(posedge clk) m[f(a)] <= b; endmodule

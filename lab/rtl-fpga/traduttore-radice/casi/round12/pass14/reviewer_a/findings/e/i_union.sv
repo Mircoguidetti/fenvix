@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] a, input [7:0] d, output logic o); union packed {logic [31:0] w; logic [3:0][7:0] b;} m; always_ff @(posedge clk) begin m.b[a[1:0]+1] <= d; end assign o = ^m; endmodule

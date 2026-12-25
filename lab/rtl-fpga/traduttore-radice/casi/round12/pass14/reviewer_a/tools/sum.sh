@@ -1,0 +1,1 @@
+grep -oE "(\| 0 diff|FERMATO.{0,110}|VERILATOR HA DUE|SENZA RIF.{0,110}|DUE RISPOSTE SENZA|GUASTO.{0,100}|NESSUN|sv DIFF|sv \| DIFF)" $1 | sed -E 's/line [0-9]+/line/; s/[0-9]+:[0-9]+/N/g;s/g702[0-9]*//' | sort | uniq -c | sort -rn | head -30

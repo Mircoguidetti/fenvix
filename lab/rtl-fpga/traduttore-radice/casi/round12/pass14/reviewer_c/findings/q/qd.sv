@@ -1,0 +1,1 @@
+module qd(input clk, c, input [7:0] a, b, output [7:0] o); function automatic logic f(input [7:0] x); f = 0; if (|x) f = 1; endfunction wire e = f(a); logic [7:0] n = 0; always @(posedge e) n <= n + 1; assign o = n; endmodule

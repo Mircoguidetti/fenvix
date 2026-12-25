@@ -1,0 +1,1 @@
+module t(input clk,input rst_n,input [63:0] a,input [7:0] d,output [799:0] o); for(genvar i=0;i<100;i++) begin:x logic r1,r2; always_ff @(posedge clk or negedge rst_n) if(!rst_n) {r2,r1}<=0; else {r2,r1}<={r1,1'b1}; logic [7:0] q; always_ff @(posedge clk or negedge r2) if(!r2) q<=0; else q<=q+d+a[i%64]; assign o[8*i+:8]=q; end endmodule

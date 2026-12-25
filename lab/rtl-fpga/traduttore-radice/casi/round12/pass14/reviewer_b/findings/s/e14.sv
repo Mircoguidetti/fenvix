@@ -1,0 +1,1 @@
+module t_e14(input [3:0] oe_n, output [3:0] y); wire [3:0] p; assign (weak0, weak1) p = 4'b1111; genvar i; generate for (i = 0; i < 4; i = i + 1) assign p[i] = oe_n[i] ? 1'bz : 1'b0; endgenerate assign y = p; endmodule

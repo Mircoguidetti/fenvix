@@ -1,0 +1,1 @@
+module t(input clk, input [255:0] di, input [63:0] sel, output logic [255:0] do_); for(genvar i=0;i<8;i++) begin:x always_ff @(posedge clk) begin do_[i*32+:32]<=0; for(int j=0;j<8;j++) if (sel[i*8+:8]==j) do_[i*32+:32]<=di[j*32+:32]; end end endmodule

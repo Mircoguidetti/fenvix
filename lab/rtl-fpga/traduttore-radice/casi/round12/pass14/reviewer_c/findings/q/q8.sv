@@ -1,0 +1,1 @@
+module q8(input clk, c, input [7:0] a, b, output [7:0] o); wire r = 1; logic [7:0] q; always @(posedge r or posedge clk) if (r) q <= 7; else q <= a; wire [7:0] w = q + 1; logic [7:0] z = 0; always_ff @(posedge clk) z <= w; assign o = z; endmodule

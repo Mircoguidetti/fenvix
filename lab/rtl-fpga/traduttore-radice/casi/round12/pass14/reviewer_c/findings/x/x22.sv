@@ -1,0 +1,1 @@
+module x22(input clk, c, input [7:0] a, b, output [7:0] o); typedef struct packed {logic [3:0] x; logic [3:0] y;} s; s m [16]; assign o = m[b[3:0]]; always_ff @(posedge clk) m[a[3:0] + 1].x <= b[3:0]; endmodule

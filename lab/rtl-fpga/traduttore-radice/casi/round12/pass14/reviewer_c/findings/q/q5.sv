@@ -1,0 +1,1 @@
+module q5(input clk, c, input [7:0] a, b, output [7:0] o); localparam K = 1; logic [7:0] q; logic r; assign r = K; always_comb q = r ? a : b; logic [7:0] z; initial z = r + 3; always_ff @(posedge clk) z <= z ^ q; assign o = z; endmodule

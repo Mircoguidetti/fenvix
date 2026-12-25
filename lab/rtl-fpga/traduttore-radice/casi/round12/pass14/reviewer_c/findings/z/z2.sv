@@ -1,0 +1,1 @@
+module z2(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] r [2]; always @(posedge clk) begin r[0] <= a; r[1] <= b; end logic [7:0] q = 0; logic f; always_comb begin f = 0; if ({c, r[0] - r[1] > 5} == 2) f = 1; end always @(posedge clk) if (f) q <= q + 1; assign o = q; endmodule

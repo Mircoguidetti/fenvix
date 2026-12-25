@@ -1,0 +1,1 @@
+module na(input clk, c, input [7:0] a, b, output [7:0] o); wire w = 1; function automatic [7:0] f(); f = w ? 8 : 9; endfunction logic [7:0] q; initial q = f(); always @(posedge clk) q <= q + a; assign o = q; endmodule

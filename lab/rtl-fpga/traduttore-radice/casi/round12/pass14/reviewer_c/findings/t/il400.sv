@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] a, input [7:0] d, output [3199:0] o); for (genvar i = 0; i < 400; i++) begin : x logic [79:0] q; initial q <= 0; always_ff @(posedge clk) for (int k = 0; k < 80; k++) q[k] <= k > 0 ? q[k-1] : a[i%64]; assign o[8*i +: 8] = q[79:72]; end endmodule

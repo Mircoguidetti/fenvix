@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] d, output logic [2:0] q, output logic [2:0] c); typedef enum logic [2:0] {A=1,B=3,C=5,D=6} e; e s; always_ff @(posedge clk) begin case (s) A: s <= d[0]?B:A; B: s <= C; C: s <= s.next(); D: s <= e'(1); default: s <= A; endcase end assign q = s; assign c = s.num(); endmodule

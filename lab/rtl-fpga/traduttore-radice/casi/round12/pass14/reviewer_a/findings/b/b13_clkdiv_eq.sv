@@ -1,0 +1,1 @@
+module t(input clk, input rst_n, input [7:0] d, output logic [7:0] q); logic c; always_ff @(posedge clk or negedge rst_n) if(!rst_n) c=0; else c=~c; always_ff @(posedge c) q<=q+d; logic [7:0] z; always_ff @(posedge clk) z<=q; endmodule

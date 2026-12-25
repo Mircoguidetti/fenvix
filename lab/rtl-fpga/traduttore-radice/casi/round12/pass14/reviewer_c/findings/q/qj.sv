@@ -1,0 +1,1 @@
+module qj(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] r [2]; always @(posedge clk) begin r[0] <= a; r[1] <= b; end logic [7:0] q = 0; always_comb begin if ({1'b0, 32'(r[0] - r[1])} > 33'h0ffff0000) q = a; else if (c) q = b; else q = 3; end assign o = q; endmodule

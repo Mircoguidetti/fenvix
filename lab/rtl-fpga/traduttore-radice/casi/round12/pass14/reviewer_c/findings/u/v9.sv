@@ -1,0 +1,1 @@
+module v9(input clk, c, input [7:0] a, b, output [7:0] o); logic [99:0] q; initial q <= 3; always_ff @(posedge clk) for (int i = 0; i < 100; i++) q <= {q[98:0], a[i%8]}; assign o = q[a[2:0] +: 8]; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] q); wire [3:0] a = 5; wire [3:0] b = a + 1; initial begin q = 0; for (int i=0;i<b;i++) q = q + 1; end always_ff @(posedge clk) q <= q+d; endmodule

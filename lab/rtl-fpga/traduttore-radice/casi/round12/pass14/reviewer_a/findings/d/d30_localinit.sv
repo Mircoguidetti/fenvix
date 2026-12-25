@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [7:0] o); always_comb begin logic [7:0] x; x = 0; for (int i=0;i<8;i+=2) begin automatic logic [7:0] y = a >> i; x += y[1:0]; if (x > 6) continue; x = x << 1; end o = x; end endmodule

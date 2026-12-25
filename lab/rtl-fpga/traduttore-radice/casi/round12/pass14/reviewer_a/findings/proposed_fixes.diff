@@ -1,0 +1,68 @@
+--- repo/lab/rtl-fpga/traduttore-radice/front/netlist.py	2026-12-25 12:16:42.894035596 +0000
++++ fix/lab/rtl-fpga/traduttore-radice/front/netlist.py	2026-12-25 13:15:39.376590707 +0000
+@@ -1429,23 +1429,31 @@
+                     key = v, low, g.width(i)
+                     if v in self.by_variable and key not in still:
+                         if key not in made: made[key] = self.definition(*key)
+-                        still[key] = False; more.append(made[key])   # False also for one that is made from itself
++                        still[key] = 0 if v in self.latches or self.mine(v, made[key]) else None; more.append(made[key])   # False also for one that is made from itself
+                         order.append((key, made[key]))
+                 if more: stack += more
+                 else: stack.pop()
+-            while order: key, x = order.pop(); still[key] = fixed(x)
++            for key, x in reversed(order): still[key] = fixed(x) if still[key] is None else still[key]
++            bad = True
++            while bad:   # a latch that was taken for 0 has to come out as 0
++                bad = [key for key, x in order if still[key] is not None and fixed(x) != still[key]]
++                for key in bad: still[key] = None
++            order.clear()
+             return fixed(node)
+ 
+         def low(i):
+-            """this leaf is surely 0: an input, a variable that starts from 0 in every way, or such a wire"""
++            """the value of this leaf, if it is surely one: 0 for an input or a variable that starts from 0 in every way"""
+             op, w, _, numbers = g.nodes[i]
+-            if op not in ("ref", "aref"): return True
+-            return op == "ref" and (still.get((*numbers, w), False) if numbers[0] in self.by_variable else not self.shape(numbers[0]).dims and not self.declared.get(numbers[0]) and not self.init.get(numbers[0]))
++            if op not in ("ref", "aref"): return 0
++            if op == "aref": return None
++            if numbers[0] in self.by_variable: return still.get((*numbers, w))
++            return None if self.shape(numbers[0]).dims or self.declared.get(numbers[0]) or self.init.get(numbers[0]) else 0
+ 
+-        def fixed(x): return g.value(g.replace(x, {i: g.const(0, g.width(i)) for i in g.support(x) if low(i)})) == 0
++        def fixed(x): return g.value(g.replace(x, {i: g.const(k, g.width(i)) for i in g.support(x) if (k := low(i)) is not None}))
+         order = []
+         for s in self.senses.values():
+-            if zero(s.node): yield {s: g.const(0, g.width(s.node))}; continue
++            if zero(s.node) == 0: yield {s: g.const(0, g.width(s.node))}; continue
++            if g.width(s.node) == 1 and g.nodes[s.node][0] == 'ref' and g.nodes[s.node][3][0] in self.by_variable and zero(s.node) == 1: yield {s: g.const(0, 1)}; yield {s: g.const(1, 1)}; continue   # a wire: 0 while it is still empty, then 1
+             names.clear(); through.clear(); found = {value(s.node, {None: 0})}
+             if names: found |= {value(s.node, {None: k}) for k in (1, 2)}
+             for ks in itertools.islice(itertools.product(last, repeat=len(names)), MAX_BEGINNINGS) if names else (): found.add(value(s.node, {None: 0, **dict(zip(tuple(names), ks))}))
+@@ -1455,6 +1463,8 @@
+                 empty.update(some); found |= {value(s.node, {None: k}) for k in ((0, 1, 2) if names else (0,))}; empty.clear()
+             for x in found: yield {s: g.const(x, g.width(s.node))}
+ 
++    def mine(self, v, x): return any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == v for i in self.g.support(x))
++
+     def value_before(self, i):
+         """value of a leaf before the first evaluation"""
+         op, w, args, numbers = self.g.nodes[i]; v = numbers[0]; s = self.shape(v); low = numbers[1] if op == "ref" else self.g.compute(args[0], {}, self.value_before) * w
+--- repo/lab/rtl-fpga/traduttore-radice/front/execute.py	2026-12-25 12:16:42.894035596 +0000
++++ fix/lab/rtl-fpga/traduttore-radice/front/execute.py	2026-12-25 13:17:19.489862929 +0000
+@@ -376,10 +376,13 @@
+         if place(n) in places: return
+         if index["type"] == "SEL" and not any(y["type"] in ("CCALL", "EXPRSTMT", "SAMPLED") for y in walk(index)): here = index["fromp"][0]   # those would be run twice
+ 
++        seen = {y["loc"]: g.value(self.expr(y, st)) for y in walk(index) if y["type"] == "VARREF" and not self.shape(self.variable(y)).dims}; key = n["loc"], tuple(sorted((k, v) for k, v in seen.items() if v is not None))
++        if self.tree.__dict__.setdefault("fitting", {}).get(key): return
++
+         def leaf(x, w, signed):
+-            """a variable that has only one value here, as the one that counts the rounds of a loop"""
+-            y = next((y for y in walk(index) if y["type"] == "VARREF" and y["loc"] == x["loc"]), None); v = g.value(self.expr(y, st)) if y else None
++            v = seen.get(x["loc"])
+             return None if v is None else (v - (v >> w - 1 << w),) * 2 if signed else (v, v)
++        if all(low >= 0 and high < 1 << w for x, w in standard.cuts(self.tree).get(n["loc"], ()) for low, high in (standard.span(self.tree.wide, x, leaf),)): self.tree.fitting[key] = True; return
+         for x, w in standard.cuts(self.tree).get(n["loc"], ()):
+             low, high = standard.span(self.tree.wide, x, leaf)
+             if low >= 0 and high < 1 << w: continue

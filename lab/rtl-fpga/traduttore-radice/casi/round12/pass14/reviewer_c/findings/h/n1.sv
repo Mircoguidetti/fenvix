@@ -1,0 +1,1 @@
+module n1(input clk, c, input [7:0] a, b, output [7:0] o); logic [3:0] m [8]; initial m[0] <= 5; always @(posedge clk) for (int i = 0; i < 8; i++) if (a[i]) m[i] <= b[3:0]; assign o = m[a[2:0]]; endmodule

@@ -15,7 +15,7 @@ import check  # noqa: E402
 import netlist  # noqa: E402
 import tree  # noqa: E402
 
-LIMIT, LEAST = 3.2, 3
+LIMIT, LEAST = 3.2, 5
 J = "\n".join
 REG = "module r(input clk, en, input [7:0] d, output logic [7:0] q); always_ff @(posedge clk) if (en) q <= d; endmodule\n"
 GATE = "module g(input clk, en, input [7:0] d, output logic [7:0] q); logic l; always_latch if (!clk) l = en; wire c = clk & l; always_ff @(posedge c) q <= d; endmodule\n"
@@ -29,11 +29,21 @@ def many(inside, n, before=""):
 def flat(body, n, out=8): return f"module t(input clk, input [63:0] a, input [31:0] s, input [7:0] d, output logic [{out-1}:0] o);\n{body}\nendmodule\n"
 
 
+
+def behind(n, open_, clock, edge):
+    """n signals that start a register, each one behind the same 20 n gates"""
+    deep, last = 20 * n, range(20 * n); start = lambda i: f"if (c{i}) o[{i}] <= 0; else " if "or" in edge else ""   # noqa: E731
+    return flat(J([" logic [63:0] s0; always_ff @(posedge clk) s0 <= a;", *(f" wire w{i} = {f'w{i-3}' if i > 9 else f's0[{i}]'} {'&|^'[i % 3]} ~{f'w{i-7}' if i > 9 else f's0[{i + 9}]'};" for i in last),
+                   *(f" logic l{i}; always_latch {open_} l{i} = w{deep - 1 - i}; wire c{i} = {clock.format(i=i, j=deep - 1 - i)}; always_ff @({edge} c{i}) {start(i)}o[{i}] <= d[{i % 8}];" for i in range(n))]), n, n)
+
+
 FAMILIES = {   # name: (first size, text of the circuit of this size)
     "registers": (1000, lambda n: many("r u(clk, a[i%64], d + 8'(i), o[8*i +: 8]);", n, REG)),
     "gated clocks": (200, lambda n: many("g u(clk, a[i%64], d + 8'(i), o[8*i +: 8]);", n, GATE)),
-    "gates behind logic": (40, lambda n: flat(J([" logic [63:0] s0; always_ff @(posedge clk) s0 <= a;", *(f" wire w{i} = {f'w{i-3}' if i > 9 else f's0[{i}]'} {'&|^'[i % 3]} ~{f'w{i-7}' if i > 9 else f's0[{i + 9}]'};" for i in range(20 * n)),
-                                                 *(f" logic l{i}; always_latch if (!clk) l{i} = w{20 * n - 1 - i}; wire c{i} = clk & l{i}; always_ff @(posedge c{i}) o[{i}] <= d[{i % 8}];" for i in range(n))]), n, n)),
+    "gates behind logic": (40, lambda n: behind(n, "if (!clk)", "clk & l{i}", "posedge")),
+    "gates that rest high": (40, lambda n: behind(n, "if (clk)", "clk | l{i}", "posedge")),
+    "gates that turn the clock": (40, lambda n: behind(n, "if (!clk)", "~(clk & l{i})", "negedge")),
+    "resets behind logic": (40, lambda n: behind(n, "if (!clk)", "~a[0] | w{j}", "posedge clk or posedge")),
     "clocks behind wires": (40, lambda n: flat(J([" wire k0 = clk;", *(f" wire k{i} = k{i-1};" for i in range(1, 4 * n)), *(f" always_ff @(posedge k{4 * i}) o[{i}] <= d[{i % 8}];" for i in range(n))]), n, n)),
     "else if": (200, lambda n: flat(f" always_ff @(posedge clk) {' else '.join(f'if (s == {7 * i}) o <= d + {i % 9}' + ';' for i in range(n))} else o <= 0;", n)),
     "case": (200, lambda n: flat(f" logic [7:0] x, y; always_comb begin x = 0; y = d; casez (s) {' '.join(f'32{chr(39)}b{i:016b}????????????????: begin x = d + {i % 9}; y = {i % 200}; end' for i in range(n))} default: x = 1; endcase end always_ff @(posedge clk) o <= x ^ y;", n)),
@@ -44,6 +54,9 @@ FAMILIES = {   # name: (first size, text of the circuit of this size)
     "adders of one bit": (200, lambda n: flat(f" wire [{n}:0] c; assign c[0] = 0; for (genvar i = 0; i < {n}; i++) begin : x wire p = a[i%64] ^ s[i%32]; assign c[i+1] = p ? c[i] : a[i%64]; always_ff @(posedge clk) o[i] <= p ^ c[i]; end", n, n)),
     "lanes with a stall": (100, lambda n: flat(f" logic [7:0] q [{n}]; logic [{n-1}:0] full; wire stall = &full; for (genvar i = 0; i < {n}; i++) begin : x always_ff @(posedge clk) begin if (!stall) q[i] <= q[i] + d; full[i] <= q[i] > a[7:0]; end end assign o = q[0] ^ q[{n-1}];", n)),
     "register file": (32, lambda n: flat(f" logic [31:0] m [{n}]; always_ff @(posedge clk) for (int i = 0; i < {n}; i++) if (s[$clog2({n})-1:0] == i) m[i] <= a[31:0]; assign o = m[a[$clog2({n})-1:0]][7:0];", n)),
+    "a loop in each copy": (32, lambda n: f"module t(input clk, input [{n-1}:0] we, input [31:0] d, input [3:0] be, output logic [{32*n-1}:0] q); for (genvar i = 0; i < {n}; i++) for (genvar b = 0; b < 4; b++) always_ff @(posedge clk) if (we[i] & be[b]) for (int k = 0; k < 8; k++) q[i*32+b*8+k] <= d[b*8+k]; endmodule\n"),
+    "a memory in each copy": (100, lambda n: many("logic [7:0] m [16]; initial for (int k = 0; k < 16; k++) m[k] = k * 3; always_ff @(posedge clk) if (a[i%64]) m[d[3:0] + 1] <= d; assign o[8*i +: 8] = m[a[3:0]];", n)),
+    "a reset in each copy": (64, lambda n: many("logic [7:0] m [32]; always_ff @(posedge clk) if (a[63]) for (int k = 0; k < 32; k++) m[k] <= 0; else if (a[i%64]) m[d[4:0]] <= d; assign o[8*i +: 8] = m[a[4:0]];", n)),
     "byte enables": (64, lambda n: f"module t(input clk, input [{8*n-1}:0] d, input [{n-1}:0] be, input [3:0] a, output logic [{8*n-1}:0] o); logic [{8*n-1}:0] m [16]; always_ff @(posedge clk) begin for (int i = 0; i < {n}; i++) if (be[i]) m[a][8*i +: 8] <= d[8*i +: 8]; o <= m[a]; end endmodule\n"),
     "values set and changed": (100, lambda n: flat(J([" logic [7:0] " + ", ".join(f"v{i}" for i in range(n)) + ";", " always_comb begin " + " ".join(f"v{i} = {f'v{i-1}' if i else 'd'}; if (a[{i % 64}]) v{i} = v{i} + 1;" for i in range(n)) + " end", f" always_ff @(posedge clk) o <= v{n-1};"]), n)),
     "writes with = that wires read": (100, lambda n: flat(J(f" logic [7:0] x{i} = 0, y{i}; wire [7:0] w{i} = x{i} + {f'w{i-1}' if i else 'd'}; always @(posedge clk) begin y{i} = w{i}; x{i} = x{i} + d; end" for i in range(n)) + f" assign o = y{n-1};", n)),

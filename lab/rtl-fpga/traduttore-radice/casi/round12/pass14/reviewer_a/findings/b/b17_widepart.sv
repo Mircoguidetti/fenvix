@@ -1,0 +1,1 @@
+module t(input clk, input [255:0] a, input [2:0] n, output logic [255:0] s, output logic [31:0] r); always_ff @(posedge clk) begin s[n*32 +: 32] <= a[(7-n)*32 +: 32]; r <= s[{n,5'b0} +: 32]; end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [4095:0] di, output logic [4095:0] q); logic [4095:0] z; for (genvar i=0;i<64;i++) for(genvar j=0;j<64;j++) assign z[i*64+j]=di[j*64+i]; always_ff @(posedge clk) q<=z; endmodule

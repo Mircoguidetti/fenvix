@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, input [3:0] n, output logic [15:0] o, output logic [3:0] p); always_ff @(posedge clk) begin o <= {a << n, a >> n}; p <= (a + 8'hff) >> 8; o[0] <= ((a + a) >> 8) != 0; end endmodule

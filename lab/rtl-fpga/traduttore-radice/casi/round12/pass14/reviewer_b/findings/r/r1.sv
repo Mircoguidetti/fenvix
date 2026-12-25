@@ -1,0 +1,31 @@
+package fp; typedef struct packed {logic s; logic [7:0] e; logic [22:0] m;} f_t; function automatic logic [4:0] lz(input logic [27:0] x); lz = 28; for (int i = 0; i < 28; i++) if (x[i]) lz = 27 - i; endfunction
+function automatic f_t add(input f_t a, b); f_t x, y; logic [27:0] p, q, t; logic [7:0] d; logic [4:0] n; {x, y} = a[30:0] > b[30:0] ? {a, b} : {b, a}; d = x.e - y.e; p = {|x.e, x.m, 3'b0} ; q = d > 27 ? '0 : {|y.e, y.m, 3'b0} >> d; t = x.s == y.s ? {1'b0, p[26:0]} + q : p - q; n = lz(t); add.s = x.s; if (t == 0) add = '0; else begin t = t << n; add.e = x.e + 1 - n; add.m = t[26:4] + (t[3] & (t[4] | |t[2:0])); end endfunction endpackage
+module t_fpadd import fp::*; (input clk, input f_t a, b, output f_t q, output logic [7:0] e); //CLK clk=2
+always_ff @(posedge clk) begin q <= add(a, b); e <= add(a, a).e; end endmodule
+module t_sha(input clk, input go, input [31:0] w, output logic [255:0] h, output logic [5:0] n); //CLK clk=2
+localparam logic [31:0] K [8] = '{32'h428a2f98, 32'h71374491, 32'hb5c0fbcf, 32'he9b5dba5, 32'h3956c25b, 32'h59f111f1, 32'h923f82a4, 32'hab1c5ed5};
+logic [31:0] s [8]; logic [31:0] W [16]; function automatic [31:0] rr(input [31:0] x, input int k); return (x >> k) | (x << (32 - k)); endfunction
+logic [31:0] t1, t2, nw; always_comb begin t1 = s[7] + (rr(s[4], 6) ^ rr(s[4], 11) ^ rr(s[4], 25)) + ((s[4] & s[5]) ^ (~s[4] & s[6])) + K[n[2:0]] + W[0]; t2 = (rr(s[0], 2) ^ rr(s[0], 13) ^ rr(s[0], 22)) + ((s[0] & s[1]) ^ (s[0] & s[2]) ^ (s[1] & s[2])); nw = (rr(W[14], 17) ^ rr(W[14], 19) ^ (W[14] >> 10)) + W[9] + (rr(W[1], 7) ^ rr(W[1], 18) ^ (W[1] >> 3)) + W[0]; end
+always_ff @(posedge clk) if (go) begin n <= 0; for (int i = 0; i < 8; i++) s[i] <= K[i] ^ w; for (int i = 0; i < 16; i++) W[i] <= w + i; end else begin n <= n + 1; for (int i = 0; i < 15; i++) W[i] <= W[i+1]; W[15] <= nw; {s[7], s[6], s[5]} <= {s[6], s[5], s[4]}; s[4] <= s[3] + t1; s[3] <= s[2]; s[2] <= s[1]; s[1] <= s[0]; s[0] <= t1 + t2; end
+assign h = {s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7]}; endmodule
+module t_cordic(input clk, input signed [15:0] ang, output logic signed [15:0] c, s); //CLK clk=2
+localparam logic signed [15:0] A [0:11] = '{16'sd8192, 16'sd4836, 16'sd2555, 16'sd1297, 16'sd651, 16'sd326, 16'sd163, 16'sd81, 16'sd41, 16'sd20, 16'sd10, 16'sd5}; logic signed [15:0] x [0:12], y [0:12], z [0:12];
+always_ff @(posedge clk) begin x[0] <= 16'sd9949; y[0] <= 0; z[0] <= ang; end for (genvar i = 0; i < 12; i++) always_ff @(posedge clk) if (z[i] >= 0) begin x[i+1] <= x[i] - (y[i] >>> i); y[i+1] <= y[i] + (x[i] >>> i); z[i+1] <= z[i] - A[i]; end else begin x[i+1] <= x[i] + (y[i] >>> i); y[i+1] <= y[i] - (x[i] >>> i); z[i+1] <= z[i] + A[i]; end assign c = x[12]; assign s = y[12]; endmodule
+module t_plru(input clk, input v, input [2:0] w, output logic [2:0] vic, output logic [6:0] tr); //CLK clk=2
+always_ff @(posedge clk) if (v) begin automatic int k = 0; for (int l = 2; l >= 0; l--) begin tr[k] <= ~w[l]; k = 2 * k + 1 + w[l]; end end always_comb begin automatic int k = 0; vic = 0; for (int l = 2; l >= 0; l--) begin vic[l] = tr[k]; k = 2 * k + 1 + tr[k]; end end endmodule
+module t_tdp(input ca, cb, input wa, wb, input [3:0] aa, ab, input [7:0] da, db, output logic [7:0] qa, qb); //CLK ca=2,cb=6@1
+logic [7:0] m [16]; always_ff @(posedge ca) begin if (wa) m[aa] <= da; qa <= m[aa]; end always_ff @(posedge cb) begin if (wb) m[ab] <= db; qb <= wb ? db : m[ab]; end endmodule
+module t_asym(input clk, input we, input [3:0] wa, input [7:0] d, input [1:0] ra, output logic [31:0] q); //CLK clk=2
+logic [3:0][7:0] m [4]; always_ff @(posedge clk) begin if (we) m[wa[3:2]][wa[1:0]] <= d; q <= m[ra]; end endmodule
+module t_srl(input clk, input ce, input [7:0] d, input [4:0] a, output [7:0] q); //CLK clk=2
+(* shreg_extract = "yes" *) logic [31:0] s [7:0]; always_ff @(posedge clk) if (ce) for (int i = 0; i < 8; i++) s[i] <= {s[i][30:0], d[i]}; for (genvar i = 0; i < 8; i++) assign q[i] = s[i][a]; endmodule
+module t_seqdiv #(parameter W = 16)(input clk, rst_n, go, input [W-1:0] n, d, output logic [W-1:0] q, r, output logic bz); //CLK clk=2
+logic [$clog2(W):0] c; logic [2*W-1:0] pr; wire [W:0] sb = pr[2*W-1 -: W+1] - {1'b0, d}; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin bz <= 0; c <= '0; pr <= '0; end else if (go & ~bz) begin bz <= 1; c <= W; pr <= n; end else if (bz) begin if (c == 0) bz <= 0; else begin c <= c - 1'b1; pr <= sb[W] ? {pr[2*W-2:0], 1'b0} : {sb[W-1:0], pr[W-2:0], 1'b1}; end end assign {r, q} = pr; endmodule
+module t_ecc(input clk, input [31:0] d, input [5:0] fl, output logic [31:0] q, output logic sb, db); //CLK clk=2
+function automatic logic [38:0] enc(input logic [31:0] x); logic [38:1] c; int k; c = '0; k = 0; for (int i = 1; i <= 38; i++) if ((i & (i - 1)) != 0) begin c[i] = x[k]; k++; end for (int p = 0; p < 6; p++) for (int i = 1; i <= 38; i++) if (i[p] && i != (1 << p)) c[1 << p] ^= c[i]; return {c, ^c}; endfunction
+logic [38:0] cw; always_ff @(posedge clk) cw <= enc(d) ^ (39'd1 << fl); logic [5:0] sy; logic [38:0] fx; always_comb begin int k; sy = 0; for (int i = 1; i <= 38; i++) if (cw[i]) sy ^= i[5:0]; fx = cw; if (^cw && sy <= 38) fx[sy] = ~fx[sy]; k = 0; q = 0; for (int i = 1; i <= 38; i++) if ((i & (i - 1)) != 0) begin q[k] = fx[i]; k++; end sb = ^cw; db = ~^cw & |sy; end endmodule
+module t_tlb(input clk, input we, input [2:0] wi, input [19:0] vpn, input [1:0] sz, input [21:0] ppn, input fl, output logic hit, output logic [21:0] pa); //CLK clk=2
+typedef struct packed {logic v; logic [1:0] sz; logic [19:0] vpn; logic [21:0] ppn;} e_t; e_t [7:0] t; always_ff @(posedge clk) if (fl) foreach (t[i]) t[i].v <= 0; else if (we) t[wi] <= '{v: 1, sz: sz, vpn: vpn, ppn: ppn};
+always_comb begin hit = 0; pa = '0; for (int i = 0; i < 8; i++) begin automatic logic [19:0] m = t[i].sz[1] ? 20'hffc00 : t[i].sz[0] ? 20'hffff0 : '1; if (t[i].v && (t[i].vpn & m) == (vpn & m)) begin hit = 1; pa |= (t[i].ppn & {2'b11, m}) | {2'b0, vpn & ~m}; end end end endmodule
+module t_wal(input [15:0] a, b, output [31:0] p); wire [31:0] pp [0:15]; for (genvar i = 0; i < 16; i++) assign pp[i] = {16'b0, a & {16{b[i]}}} << i; wire [31:0] l [0:4][0:15];
+for (genvar i = 0; i < 16; i++) assign l[0][i] = pp[i]; for (genvar k = 0; k < 4; k++) for (genvar i = 0; i < (16 >> (k + 1)); i++) assign l[k+1][i] = l[k][2*i] + l[k][2*i+1]; assign p = l[4][0]; endmodule

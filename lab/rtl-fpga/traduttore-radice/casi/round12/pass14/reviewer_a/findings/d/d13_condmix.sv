@@ -1,0 +1,1 @@
+module t(input clk, input signed [3:0] a, input [7:0] b, input c, output logic [15:0] o, output logic signed [15:0] p); always_ff @(posedge clk) begin o <= c ? a : b; p <= c ? a : -4'sd3; end endmodule

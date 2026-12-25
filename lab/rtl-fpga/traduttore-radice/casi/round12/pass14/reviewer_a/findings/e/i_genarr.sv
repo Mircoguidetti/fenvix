@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] a, input [7:0] d, output logic o); logic [7:0] m[8]; wire [31:0] nx = a+1; always_ff @(posedge clk) begin m[nx] <= d; end assign o = $bits(m)==1; logic [7:0] keep; always_ff @(posedge clk) keep <= m[0] ; endmodule

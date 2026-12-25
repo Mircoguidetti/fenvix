@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] a, input [31:0] s, input [7:0] d, output logic [7:0] o);logic [7:0] m[256], x[256]; always_comb begin for (int i=0;i<256;i++) x[i]=m[i]; x[s%256]=d; x[(s+1)%256]=x[s%256]+1; end always_ff @(posedge clk) begin for (int i=0;i<256;i++) m[i]<=x[i]; o<=m[a%256]; end endmodule

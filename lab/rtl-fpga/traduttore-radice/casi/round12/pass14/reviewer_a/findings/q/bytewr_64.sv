@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] we, input [31:0] d, input [3:0] be, output logic [2047:0] q); for(genvar i=0;i<64;i++) for(genvar b=0;b<4;b++) always_ff @(posedge clk) if(we[i]&be[b]) for(int k=0;k<8;k++) q[i*32+b*8+k]<=d[b*8+k]; endmodule

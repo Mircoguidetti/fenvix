@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [2:0] q); always_ff @(posedge clk) begin q[0] <= d inside {[3:9], 8'b1???_0000, 77}; q[1] <= d inside {[250:$]}; q[2] <= d ==? 8'b1x0x_x11x; end endmodule

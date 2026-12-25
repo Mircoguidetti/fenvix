@@ -1,0 +1,1 @@
+module nb(input clk, c, input [7:0] a, b, output [7:0] o); logic r = 1; wire w = ~r; logic [7:0] q; initial q = w ? 3 : 4; always @(posedge clk) begin q <= q + a; r <= c; end assign o = q + w; endmodule

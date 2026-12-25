@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, input [4:0] a, output logic [31:0] o); typedef struct packed {logic [3:0] i; logic [3:0][6:0] z;} s; s x; always_ff @(posedge clk) begin x.i <= d[3:0]; x.z[x.i] <= d[6:0]; end assign o = x; endmodule

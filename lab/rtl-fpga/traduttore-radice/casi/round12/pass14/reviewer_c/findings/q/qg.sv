@@ -1,0 +1,1 @@
+module qg(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] m [4]; initial for (int i=0;i<4;i++) m[i]=0; logic [7:0] q; wire [7:0] w = m[a[1:0]]; always @(posedge clk) begin q = w; m[a[1:0]] = b; end assign o = q; endmodule

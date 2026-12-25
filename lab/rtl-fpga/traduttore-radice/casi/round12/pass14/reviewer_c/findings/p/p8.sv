@@ -1,0 +1,1 @@
+module p8(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] m, k; initial for (int i = 0; i < 100; i++) begin k = i; m[i%8] <= k[3]; end always_ff @(posedge clk) if (c) m <= m + a; assign o = m; endmodule

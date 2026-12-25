@@ -1,0 +1,1 @@
+module z4(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] q = 0; logic [63:0] p; logic s; always_comb begin p = 2 ** a[5:0]; if (p > 64'hffffffff) s = 1; else if (c) s = 0; else s = b[0]; end always @(posedge clk) if (s) q <= q + b; assign o = q; endmodule

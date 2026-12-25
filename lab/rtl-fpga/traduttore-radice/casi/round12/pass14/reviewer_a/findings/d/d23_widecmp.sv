@@ -1,0 +1,1 @@
+module t(input clk, input signed [70:0] a, b, output logic [3:0] o, output logic signed [70:0] q, r); always_ff @(posedge clk) begin o <= {a<b, a>=b, a==b, a>71'sd5}; q <= a / (b|1); r <= a % (b|1); end endmodule

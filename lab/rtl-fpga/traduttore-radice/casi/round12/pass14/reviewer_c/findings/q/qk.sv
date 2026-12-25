@@ -1,0 +1,1 @@
+module qk(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] q = 0; wire [63:0] p = 2 ** a[5:0]; always @(posedge clk) if (p > 64'hffffffff) q <= a; else if (c) q <= b; assign o = q; endmodule

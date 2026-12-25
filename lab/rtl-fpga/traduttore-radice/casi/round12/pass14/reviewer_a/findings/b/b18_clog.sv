@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, output logic [5:0] s, output logic o); always_ff @(posedge clk) begin s <= $clog2(a) + $countones(a); o <= $onehot(a) ^ $onehot0(a>>1) ^ $isunknown(a); end endmodule

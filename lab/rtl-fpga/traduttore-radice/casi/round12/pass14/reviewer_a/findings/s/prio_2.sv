@@ -1,0 +1,1 @@
+module t(input clk,input [255:0] r,output logic [255:0] g); logic [255:0] c; always_comb begin c=0; for(int i=0;i<256;i++) if(r[i]) begin c[i]=1; break; end end always_ff @(posedge clk) g<=c; endmodule

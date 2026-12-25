@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] q, r); wire rst = 0; wire rn = !rst; always_ff @(posedge clk or negedge rn) if(!rn) q<=9; else q<=q+d; always_ff @(posedge clk, posedge rst) if (rst) r<=7; else r<=r^d; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] a, input [7:0] d, output logic o); typedef struct packed {logic [3:0] h,l;} e; e [7:0] m; always_ff @(posedge clk) begin for (int i=0;i<7;i++) m[i+1].h <= m[i].l; m[a].l<=d[3:0]; end assign o = $bits(m)==1; logic [7:0] keep; always_ff @(posedge clk) keep <= m[0] ; endmodule

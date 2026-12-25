@@ -1,0 +1,1 @@
+module n8(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] m, k; initial k = 3; initial m <= k; always @(posedge clk) for (int i = 0; i < 8; i++) m[i] <= m[(i+1)%8] ^ a[i]; assign o = m; endmodule

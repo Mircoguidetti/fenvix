@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] q); wire [1:0] m = 2; logic [1:0] c; always_comb c = m + 1; initial case (c) 3: q=8'h77; default: q=8'h11; endcase always_ff @(posedge clk) q <= q ^ d; endmodule

@@ -1,0 +1,1 @@
+module z3(input clk, c, input [7:0] a, b, output [7:0] o); function automatic [7:0] g(input [7:0] x) /*verilator no_inline_task*/; g = x * 3; endfunction logic [7:0] q = 0; wire [63:0] p = 2 ** a[5:0]; always @(posedge clk) if (p > 64'hffffffff) begin if (c) q <= g(a); end assign o = q; endmodule

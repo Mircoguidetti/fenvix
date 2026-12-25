@@ -41,7 +41,7 @@ class Graph:
 
     def __init__(self):
         self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps = {}, 0, {}, {}
-        self.holding = bytearray()   # for each node, 1 if one of its leaves is the old value of a latch ("held")
+        self.holding, self.held = bytearray(), False   # for each node, 1 if one of its leaves is the old value of a latch ("held")
 
     def make(self, op, w, args=(), numbers=()):
         key = (op, w, tuple(args), tuple(numbers))
@@ -50,7 +50,7 @@ class Graph:
             if self.room is not None and op != "const":
                 if not self.room: raise Full
                 self.room -= 1
-            i = self.index[key] = len(self.nodes); self.nodes.append(key); self.holding.append(op == "held" or any(self.holding[a] for a in args))
+            i = self.index[key] = len(self.nodes); self.nodes.append(key); held = op == "held"; self.held |= held; self.holding.append(held or self.held and any(self.holding[a] for a in args))
         return i
 
     def width(self, i): return self.nodes[i][1]
@@ -361,6 +361,11 @@ class Graph:
                 if self.compute(node, given, None): self.nevers[node] = False; break
             if self.nevers[node]: self.nevers[node] = not any(self.table(node, tuple(leaves), bits))
         return self.nevers[node]
+
+    def most(self, node):
+        """the largest value of a node, tried with all the values of its leaves when they are few (`b < 90 ? b : 3` is at most 89); otherwise as `highest` says"""
+        seen = set(); leaves = tuple(sorted(self.support(node, seen))); bits = sum(map(self.width, leaves))
+        return self.highest(node) if bits > TRIED or any(self.nodes[i][0] in ("memr", "aref", "sampled") for i in seen) else max(self.table(node, leaves, bits))
 
     def table(self, node, leaves, bits):
         """the values of a node for all the values of its leaves. They are kept, because the condition of a round of a loop is made of the one of the round before"""

@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] a, output logic [7:0] q, r); localparam logic [7:0] R[8] = '{1,2,3,default:9}; logic [7:0] m[8] = '{default: 8'h11}; always_ff @(posedge clk) begin q <= R[a]; r <= m[a]; m[a] <= q; end endmodule

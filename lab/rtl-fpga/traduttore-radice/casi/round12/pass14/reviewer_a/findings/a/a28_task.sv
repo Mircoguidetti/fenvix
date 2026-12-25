@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] q, r); task automatic f(input [7:0] x, output [7:0] y, inout [7:0] z); y = x + z; z = z ^ y; endtask logic [7:0] a,b; always_ff @(posedge clk) begin a = r; f(d, b, a); q <= b; r <= a; end endmodule

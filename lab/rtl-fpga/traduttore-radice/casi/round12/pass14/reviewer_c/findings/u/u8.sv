@@ -1,0 +1,1 @@
+module u8(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] n = 0; logic [2:0] s; always_ff @(posedge clk) s <= a; always_comb begin case (s) 0: n = 1; 1: n = a; default: n = b; endcase end assign o = n; endmodule

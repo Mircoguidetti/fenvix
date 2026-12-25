@@ -1,0 +1,2 @@
+# timing.sh FILE TOP 'printf(...)'
+cd /tmp/rev_g14_b; for o in --no-timing --timing "--timing -O0"; do D=$(mktemp -d); verilator --cc --exe --build $o -Wno-fatal -Wno-lint -Wno-style --x-initial 0 --top-module $2 --prefix V -CFLAGS "-DTOPH='\"V.h\"' -DTOP=V -DOUT='$3' -std=c++20" -MAKEFLAGS "OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0" -Mdir $D/o -o x $1 $PWD/tools/timing.cpp >$D/log 2>&1 || tail -5 $D/log; echo "$o: $($D/o/x)"; rm -rf $D; done

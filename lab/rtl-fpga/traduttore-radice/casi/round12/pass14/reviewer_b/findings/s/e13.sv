@@ -1,0 +1,1 @@
+module t_e13(input a, e, output y, z); wire w; assign (strong0, weak1) w = 1'b1; assign w = e ? a : 1'bz; assign y = w; wire v; assign (weak0, weak1) v = 1'b0; assign v = e ? a : 1'bz; assign z = v; endmodule

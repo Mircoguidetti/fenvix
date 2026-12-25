@@ -1,0 +1,1 @@
+module t(input clk, input signed [7:0] d, input [3:0] s, output logic signed [15:0] q, output logic [31:0] r); always_ff @(posedge clk) begin q <= (d >>> s) * -3 + (d < 0 ? d : 8'sd5); r <= $signed(d[6:2]) >>> s[1:0]; end endmodule

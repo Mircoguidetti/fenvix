@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] d, output logic [31:0] q); typedef union packed {logic [31:0] w; logic [3:0][7:0] b; struct packed {logic [15:0] h,l;} s;} u; u x; always_ff @(posedge clk) begin x.b[d[1:0]] <= d[15:8]; if (d[2]) x.s.h <= d[31:16]; q <= x.w; end endmodule

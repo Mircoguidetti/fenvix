@@ -1,0 +1,1 @@
+module t(input clk,input we,input [$clog2(128)-1:0] wa,input [31:0] k,output logic [$clog2(128)-1:0] h,output logic f); logic [31:0] m[128]; logic v[128]; always_ff @(posedge clk) if(we) begin m[wa]<=k; v[wa]<=1; end always_comb begin h=0;f=0; for(int i=0;i<128;i++) if(v[i]&&m[i]==k) begin h=i; f=1; end end endmodule

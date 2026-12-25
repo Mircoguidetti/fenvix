@@ -371,18 +371,17 @@ class Runner:
 
     def wraps(self, n, index, st):
         """n: an element or a bit that is written, index: its position. Verilator takes only the bits that the array needs, so a write past the end goes to another place; for the standard it does nothing"""
-        if index["type"] == "CONST" or not self.tree.folder: return   # no folder: the tree of -O0, which is run only to see what it starts (netlist.lost_starts), and has no notes of its own
+        if not self.tree.folder: return   # the tree of -O0, which is run only to see what it starts (netlist.lost_starts), and has no notes of its own
         g, here, places = self.g, None, self.against.setdefault("an index with more bits than it needs: a write past the end goes to another element for Verilator and here, for the standard it does nothing", set())
-        if place(n) in places: return
+        if place(n) in places or n["loc"] not in standard.cuts(self.tree): return
         if index["type"] == "SEL" and not any(y["type"] in ("CCALL", "EXPRSTMT", "SAMPLED") for y in walk(index)): here = index["fromp"][0]   # those would be run twice
+        known = {}   # the variables that have only one value here, as the one that counts the rounds of a loop
+        for y in walk(index):
+            if y["type"] == "VARREF" and y["loc"] not in known and (s := self.shape(self.variable(y))) and not s.dims and (v := g.value(self.expr(y, st))) is not None: known[y["loc"]] = v
 
         def leaf(x, w, signed):
-            """a variable that has only one value here, as the one that counts the rounds of a loop"""
-            y = next((y for y in walk(index) if y["type"] == "VARREF" and y["loc"] == x["loc"]), None); v = g.value(self.expr(y, st)) if y else None
-            return None if v is None else (v - (v >> w - 1 << w),) * 2 if signed else (v, v)
-        for x, w in standard.cuts(self.tree).get(n["loc"], ()):
-            low, high = standard.span(self.tree.wide, x, leaf)
-            if low >= 0 and high < 1 << w: continue
+            v = known.get(x["loc"]); return None if v is None else (v - (v >> w - 1 << w),) * 2 if signed else (v, v)
+        for w in standard.fitting(self.tree, n["loc"], standard.number(index), leaf, tuple(sorted(known.items()))):
             if here and standard.number(index["lsbp"][0]) == 0:
                 a = self.expr(here, st)
                 if g.width(a) <= w or g.never(g.both(st.path, g.true(g.extract(a, w, g.width(a) - w)))): continue
@@ -609,8 +608,8 @@ class Runner:
             else: new, low, known = g.insert_at(old, value, at), g.value(at) or 0, g.value(at) is not None
             if at is None and w > s.width: raise Stop(f"{place(n)}: {w} bits written on {s.width}")
             if at is None and w < s.width: new, w = g.extend(new, s.width), s.width   # Verilator leaves it so for {<<{x}} = narrower
-            if self.furthest(at) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector" + (", also past its last word, where Verilator writes over its other variables" if s.width > 64 and self.furthest(at) + g.width(value) > (s.width + 31) // 32 * 32 else ""))
-            first, last = (low, low + w) if known else (self.g.lowest(at), self.furthest(at) + g.width(value))
+            if self.furthest(at, s.width - g.width(value)) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector" + (", also past its last word, where Verilator writes over its other variables" if s.width > 64 and self.furthest(at, s.width - g.width(value)) + g.width(value) > (s.width + 31) // 32 * 32 else ""))
+            first, last = (low, low + w) if known else (self.g.lowest(at), self.furthest(at, s.width - g.width(value)) + g.width(value))
             every, r = (0, low) if known else self.steady(at); self.strides.setdefault(var, set()).add((every, r, w))
             if self.logic and var in self.common and not known and w < every and last - first <= MAX_COLUMN:   # a column of a table: the bits in between may belong to other processes
                 for x in range(first + (r - first) % every, min(last, s.width), every): self.note(var, x, min(w, s.width - x), later)
@@ -632,8 +631,8 @@ class Runner:
             for _, where in self.loops if later and v is not None and all(x["bitp"][0]["type"] == "CONST" for x in walk(n) if x["type"] == "ARRAYSEL") else (): self.turning[where][1].add(var)   # with constant indexes, in the source, a small array is many plain variables for Verilator; otherwise the writes wait in a queue (`chooseScheme` in V3Delayed.cpp)
             if at is not None and g.value(at) is None:   # a position that is not constant: the whole element is written
                 self.partial.add(var)
-                if self.furthest(at) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector")
-                if s.width > 64 and self.furthest(at) + g.width(value) > (s.width + 31) // 32 * 32: raise Stop(f"{place(n)}: bits that may be written past the end of an element of an array, where Verilator writes them in the next element")
+                if self.furthest(at, s.width - g.width(value)) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector")
+                if s.width > 64 and self.furthest(at, s.width - g.width(value)) + g.width(value) > (s.width + 31) // 32 * 32: raise Stop(f"{place(n)}: bits that may be written past the end of an element of an array, where Verilator writes them in the next element")
                 if later: self.placed.add(var)
                 old = after(g, self.element(st, var, address), address, st.array_later.get(var, ())) if later else self.element(st, var, address)
                 value, position = g.insert_at(old, value, at), 0
@@ -670,9 +669,9 @@ class Runner:
         for x in walk(n):
             if x["type"] == "VARREF" and x.get("access") != "RD" and x.get("varScopep") and not re.search(r"__V(func|task)_", x.get("name", "")): raise Stop(f"{place(n)}: a function or an operator that changes {x['name']} inside of an expression: the C++ of Verilator does not say what comes first, and may lose the change")
 
-    def furthest(self, at):
-        """the highest position that a part of a variable may start from"""
-        return 0 if at is None else self.g.highest(at)
+    def furthest(self, at, last):
+        """the highest position that a part of a variable may start from. last: the last one where it still fits: only past that it is worth looking better"""
+        return 0 if at is None else high if (high := self.g.highest(at)) <= last else self.g.most(at)
 
 
 class Local:

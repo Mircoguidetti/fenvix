@@ -16,7 +16,7 @@ Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rt
 | `python3 -I mutants.py QUANTI SEME [PARTE/PARTI] [PROCESSI] [FILE.v,ALTRO.v TOP]` | errori messi apposta nella traduzione: il banco li deve vedere |
 | `python3 -I regress.py [PARTE/PARTI] [PROCESSI]` | le prove a caso di N5 (`n5-clock/fuzz/esiti`): quello che oggi passa deve passare |
 | `python3 -I test_graph.py [QUANTI] [SEME]` | le semplificazioni di `graph.py` contro le operazioni semplici, su espressioni a caso |
-| `python3 -I scale.py [PARTE/PARTI] [PROCESSI] [FAMIGLIA...]` | 20 famiglie di circuiti a tre misure, ognuna il doppio della prima: `SLOW` se il tempo della traduzione o degli avvisi cresce come il quadrato |
+| `python3 -I scale.py [PARTE/PARTI] [PROCESSI] [FAMIGLIA...]` | 26 famiglie di circuiti a tre misure, ognuna il doppio della prima: `SLOW` se il tempo della traduzione o degli avvisi cresce come il quadrato |
 | `python3 -I covered.py [PROCESSI] [GENERATORE QUANTI SEME]...` | i pezzi del traduttore che nessun circuito ha mai usato (traduce soltanto) |
 | `python3 -I cost.py FILE.v TOP CLOCK=PERIODO` | istruzioni nel motore, traduttore di oggi contro nuovo |
 

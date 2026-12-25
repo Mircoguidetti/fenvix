@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, input [4:0] a, output logic [7:0] m[16], output logic [15:0] v); always_ff @(posedge clk) begin m[a[4:1]+a[0]] <= d; v[a - 1] <= d[0]; m[{a[4],a[2:0]}] <= d+1; end endmodule

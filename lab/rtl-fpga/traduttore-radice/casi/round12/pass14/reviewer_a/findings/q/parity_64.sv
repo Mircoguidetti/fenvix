@@ -1,0 +1,1 @@
+module t(input clk, input [511:0] di, output logic [511:0] q, output logic [63:0] p); for(genvar i=0;i<64;i++) begin:x always_comb begin p[i]=0; for(int j=0;j<8;j++) p[i]^=q[i*8+j]; end always_ff @(posedge clk) q[i*8+:8]<=di[i*8+:8]; end endmodule

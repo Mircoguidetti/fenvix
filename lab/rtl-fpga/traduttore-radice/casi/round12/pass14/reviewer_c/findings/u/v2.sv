@@ -1,0 +1,1 @@
+module v2(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] q; initial begin q[3:0] <= 1; q[7:4] <= 2; end always_ff @(posedge clk) begin q[a[2:0]] <= b[0]; q[b[2:0]] <= a[0]; end assign o = q; endmodule

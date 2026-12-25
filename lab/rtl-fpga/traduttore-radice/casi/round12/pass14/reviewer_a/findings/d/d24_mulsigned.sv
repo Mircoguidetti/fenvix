@@ -1,0 +1,1 @@
+module t(input clk, input signed [32:0] a, input [31:0] b, output logic signed [65:0] o, output logic [63:0] h); always_ff @(posedge clk) begin o <= a * $signed({1'b0,b}); h <= ({32'b0,b} * {32'b0,b}) >> 32; end endmodule

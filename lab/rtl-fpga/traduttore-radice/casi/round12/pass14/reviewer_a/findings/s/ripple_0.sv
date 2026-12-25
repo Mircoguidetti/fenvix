@@ -1,0 +1,1 @@
+module t(input clk,input [7:0] d,output logic [7:0] q); always_ff @(posedge clk) q[0]<=~q[0]; always_ff @(negedge q[0]) q[1]<=~q[1]; always_ff @(negedge q[1]) q[2]<=~q[2]; always_ff @(negedge q[2]) q[3]<=~q[3]; always_ff @(negedge q[3]) q[4]<=~q[4]; always_ff @(negedge q[4]) q[5]<=~q[5]; always_ff @(negedge q[5]) q[6]<=~q[6]; always_ff @(negedge q[6]) q[7]<=~q[7]; endmodule

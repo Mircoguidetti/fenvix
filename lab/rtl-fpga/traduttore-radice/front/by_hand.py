@@ -101,6 +101,15 @@ def case_278500208(x, m, n): return int(x["i"] == 0)   # a comparison has no sig
 def u_base(x): return inv(int(x["a"] < 3)) >> (x["a"] & 31) >> x["i"]
 
 
+def n4(x, m):
+    m = m[0]
+    for i in range(100): m = m & ~(1 << i) | (x["b"] & 1) << i if x["a"] >> i % 8 & 1 else m
+    return m
+
+
+def p4(x): return sum((i & 1) << i for i in range(100)) >> (x["a"] & 7) & 255   # all the rounds of the `initial` write
+
+
 def y7(x): return sum((x["b"] >> i % 32 & 1) << i for i in range(100))   # all the rounds of the loop write
 
 
@@ -118,6 +127,7 @@ CASES = {"round12/run12/case_268502200.sv": (case_268502200, "output", "o1"), "r
          "round12/run14/case_274800339.sv": (case_274800339, "output", "y4"), "round12/pass11/reviewer_a/g_inst_706001135.sv": (g_inst_706001135, "register", "i2.y1"),
          "round12/run15/case_277004923.sv": (case_277004923, "output", "o2"), "round12/run15/case_278500208.sv": (case_278500208, "output", "y1"), "round12/hunt/corner_values/cv_div_if.sv": (cv_div_if, "register", "r"),
          **{f"round12/pass12/reviewer_b/findings/b6/{f}.sv": (u_base, kind, at) for f, kind, at in (("u_base", "output", "x"), ("u_ffs", "register", "x"), ("u_mem", "output", "z"))},
+         "round12/pass14/reviewer_c/findings/p/p4.sv": (p4, "output", "o"), "round12/pass14/reviewer_c/findings/h/n4.sv": (n4, "register", "m"),
          "round12/pass13/reviewer_b/findings/f1/y7.sv": (y7, "register", "q"), "round12/pass13/reviewer_b/findings/f1/y1.sv": (lambda x: x["b"], "register", "q"),
          "round12/pass13/reviewer_b/findings/f1/z2.sv": (z2, "register", "sh")}
 

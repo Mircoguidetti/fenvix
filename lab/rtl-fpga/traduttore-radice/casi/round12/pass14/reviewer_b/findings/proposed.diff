@@ -1,0 +1,11 @@
+--- repo/lab/rtl-fpga/traduttore-radice/front/standard.py	2026-12-25 12:16:43.999015050 +0000
++++ fix/lab/rtl-fpga/traduttore-radice/front/standard.py	2026-12-25 13:22:17.596772833 +0000
+@@ -23,6 +23,8 @@
+         for k, s in enumerate(items):
+             if any(clash(s, q) for q in items[:k]): note("a process that starts twice on the same signal, with different `iff` conditions: Verilator keeps only one of them, and so does this circuit", p)
+     for n in every:
++        if n["type"] == "DELAY": note("a delay (#): this circuit, like Verilator with --no-timing, takes no time there; the standard, and Verilator with --timing, may give another value where a delayed signal meets another clock", n)
++        if n["type"] == "STRENGTHSPEC": note("a wire driven with a strength (weak, pull): Verilator and this circuit may keep the weak value also when a strong one is there", n)
+         if n["type"] in ("BUFIF0", "BUFIF1", "NOTIF0", "NOTIF1"): note("a wire that may be left without a value (z): Verilator and this circuit give 0 there", n)
+         if n["type"] == "PIN" and not n.get("exprp") and at.get(n.get("modVarp"), {}).get("direction") == "INPUT": note("an input of a module that nothing is connected to: it is z for the standard, 0 for Verilator and here", n)
+     inside = {id(x) for c in every if c["type"] in CASES for i in c.get("itemsp", []) for k in i.get("condsp", []) for x in walk(k)} | {id(x) for n in every if n["type"] in ("EQWILD", "NEQWILD", "EQCASE", "NEQCASE", "INSIDE", "INSIDERANGE") for x in walk(n)}

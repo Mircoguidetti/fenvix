@@ -1,0 +1,1 @@
+module qh(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] x = 0, q; function automatic [7:0] f(input [7:0] y); f = y + 1; endfunction wire [7:0] w = f(x); task t; q = w; endtask always @(posedge clk) begin t; x = x + b; end assign o = q; endmodule

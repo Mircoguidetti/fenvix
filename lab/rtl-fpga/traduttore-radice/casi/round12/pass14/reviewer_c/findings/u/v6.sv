@@ -1,0 +1,1 @@
+module v6(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] q, r; initial begin for (int i = 0; i < 8; i++) begin q[i] <= i[0]; end r = 5; end always_ff @(posedge clk) begin q <= q ^ a; r <= q; end assign o = r; endmodule

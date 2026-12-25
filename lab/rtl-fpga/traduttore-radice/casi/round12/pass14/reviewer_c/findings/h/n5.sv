@@ -1,0 +1,1 @@
+module n5(input clk, c, input [7:0] a, b, output [7:0] o); logic [7:0] m; task automatic t(input [7:0] x); for (int i = 0; i < 8; i++) m[i] <= x[7-i]; endtask initial m <= 7; always @(posedge clk) if (c) t(a); else t(b); assign o = m; endmodule
