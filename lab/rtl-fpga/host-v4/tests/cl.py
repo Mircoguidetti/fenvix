@@ -295,7 +295,8 @@ def dead_state(s):
     m, r, c, one = s.f, s.r, s.c, s.r.random() < .6                 # one: a DMA that goes wrong once, on a card that is well
     if s.broken:
         s.load()
-    if one and r.random() < .3:
+    fails = one and r.random() < .3
+    if fails:
         m.cl.bench_fail(m.b, 1)
     elif one:                                                       # some of its words come back as all ones
         m.lose(2, 0, r.randrange(4))
@@ -309,6 +310,8 @@ def dead_state(s):
     names += [(lib.OUTPUT, n, 1, lambda n=n: s.ref.outputs[n]) for n in c.outputs if s.ref.j]
     names.append(('snapshot', '', 0, None))
     r.shuffle(names)
+    if fails and r.random() < .7:                                   # it can also stop half way, where there is more than one word
+        names.sort(key=lambda x: -x[2])
     for scope, n, entries, want in names:                           # until the first error: after it the library wants a load
         try:
             if want is None:
@@ -500,16 +503,18 @@ def road(which, lost=None):
 ROADS = {}                                                          # program with 1, 2, 3 FPGAs: the first of its kind
 
 
-def every_point():
+def every_point(fpgas=None, kind=None):
     """every point of the road, with a write lost, with a read lost and with all lost for 4 ms, for a program on 1, on 2 and on 3 FPGAs"""
     for i in range(20):
         ROADS.setdefault(program(i, random.Random(i), CONFS[0])[0].p.F, i)
     jobs = []
     for F, i in sorted(ROADS.items()):
+        if fpgas and F != fpgas:
+            continue
         reads, writes = road(i)
         print(f'program {i}, {F} FPGAs: {reads} reads and {writes} writes from the opening to the end of the first run', flush=True)
         jobs += [(i, (1, n)) for n in range(writes)] + [(i, (2, n)) for n in range(reads)] + [(i, (3, n)) for n in range(reads + writes)]
-    return jobs
+    return [x for x in jobs if not kind or x[1][0] == kind]
 
 
 def opening(i, lost):
@@ -649,13 +654,16 @@ def main():
     a.add_argument('--trouble', type=int, choices=list(TROUBLES))
     a.add_argument('--openings', type=int, default=0, help='1: every point of the road; n: one in n, from the point --first')
     a.add_argument('--among', type=int, nargs=2, default=(0, None), help='with --openings: only the points from one number to another')
+    a.add_argument('--fpgas', type=int, choices=[1, 2, 3], help='with --openings: only the points of the program on so many FPGAs')
+    a.add_argument('--kind', type=int, choices=[1, 2, 3], help='with --openings: only a write lost (1), a read lost (2), all lost for 4 ms (3)')
     a.add_argument('--one', action='store_true')
     a = a.parse_args()
     OFTEN[:] = [a.often] if a.often else []
     ONLY[:] = [a.trouble] if a.trouble else []
     t0 = time.time()
     chip.motore4.libreria()                                         # built once, before the processes
-    jobs = [(i, lost, opening) for i, lost in every_point()[a.among[0]:a.among[1]][a.first::a.openings]] if a.openings else [(i, a.steps, sequence) for i in range(a.first, a.first + a.sequences)]
+    jobs = [(i, lost, opening) for i, lost in every_point(a.fpgas, a.kind)[a.among[0]:a.among[1]][a.first::a.openings]] if a.openings else [(i, a.steps, sequence) for i in range(a.first, a.first + a.sequences)]
+    assert jobs, 'nothing to try'
     return tell(*all_of(jobs, many, a), t0)
 
 

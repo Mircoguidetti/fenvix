@@ -25,7 +25,7 @@ TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'machine', '--proc
          'lost': ['cl.py', '--sequences', '24', '--first', '61000', '--processes', '1', '--one', '--often', 'lost_access'],
          'late': ['cl.py', '--sequences', '4', '--first', '71000', '--processes', '1', '--one', '--often', 'late_words'],
          'opening': ['cl.py', '--openings', '40', '--first', '7', '--processes', '1', '--one'],
-         'third': ['cl.py', '--openings', '7', '--among', '988', '1090', '--processes', '1', '--one'],
+         'third': ['cl.py', '--openings', '2', '--fpgas', '3', '--kind', '1', '--among', '79', '111', '--processes', '1', '--one'],
          'programs': ['cl.py', '--sequences', '80', '--first', '60000', '--steps', '1', '--processes', '1', '--one'],
          'bell': ['cl.py', '--sequences', '8', '--first', '30000', '--processes', '1', '--one', '--trouble', '8']}
 OTHERS = 'fnxs_host.h'                                              # of scambio-pcim: not ours, but the clearing of the rings is there
@@ -100,8 +100,8 @@ FAULTS = [
     # the port towards the real CL: words
     ('blocks written in the same place', 'cl', 'cl.c', 'write_block(c, f, a + i, d + i,', 'write_block(c, f, a, d + i,'),
     ('blocks read from the same place', 'cl', 'cl.c', '(uint64_t)(a + i) * V4_DMA_BYTES, d + i', '(uint64_t)a * V4_DMA_BYTES, d + i'),
-    ('words that have arrived not counted', 'cl', 'cl.c', 'if (now - before == n) return 0;', 'return 0;'),
-    ('lost words waited for ever', 'cl', 'cl.c', 'aws_now() - since > WRITES_LAND_NS', '(since && now - before > n)'),
+    ('words that have arrived not counted', 'cl', 'cl.c', 'if (!e && now - before == n) return 0;', 'if (!e) return 0;'),
+    ('lost words waited for ever', 'cl', 'cl.c', 'aws_now() - since > WRITES_LAND_NS', 'since == 1'),
     ('a DMA that moves less, writing', 'cl', 'aws.c', 'pwrite(file, data + done, bytes - done, at)', 'pwrite(file, data + done, bytes - done, (off_t)address)'),
     ('a DMA that moves less, reading', 'cl', 'aws.c', 'pread(file, data + done, bytes - done, at)', 'pread(file, data, bytes - done, at)'),
     ('signals while the DMA moves', 'cl', 'aws.c', 'pthread_sigmask(SIG_SETMASK, &all, &before)', 'pthread_sigmask(SIG_BLOCK, NULL, &before)'),
@@ -117,11 +117,14 @@ FAULTS = [
     ('errors of the exchange not read', 'cl', 'cl.c', 'if (cl | exchange)', 'if (cl)'),
     ('a register that does not answer is believed', 'cl', 'cl.c', '  return does_not_answer(c, f, err);\n}\nstatic int write_and_look', '  return 0;\n}\nstatic int write_and_look'),
     ('a register that does not answer is not asked again', 'lost', 'cl.c', 'for (int i = 0; i < LOOKS; i++) {\n    if (aws_peek', 'for (int i = 0; i < 1; i++) {\n    if (aws_peek'),
-    ('a count of the words that has not come', 'map', 'cl.c', 'if (before == UINT32_MAX || before + n == UINT32_MAX) {', 'if (0) {'),
-    ('a count of the words that ends at all ones', 'map', 'cl.c', 'if (before == UINT32_MAX || before + n == UINT32_MAX) {', 'if (before == UINT32_MAX) {'),
-    ('one word more, when it takes two', 'map', 'cl.c', 'more = n == 1 ? 2 : 1,', 'more = 1,'),
-    ('the word more is not waited for', 'map', 'cl.c', 'TRY(words_arrive(c, f, at, before, more, err));', ''),
+    ('a count of the words that has not come', 'map', 'cl.c', 'TRY(peek(c, f, V4_CL_WORDS, &before, err));', '(void)peek(c, f, V4_CL_WORDS, &before, err);'),
+    ('a count of the words that ends at all ones', 'map', 'cl.c', 'if (before + n == UINT32_MAX) {', 'if (0) {'),
+    ('the word more on the registers before', 'map', 'cl.c', 'V4_MACHINE(V4_Z_REG, V4_R_ERRORS), &nothing', 'V4_MACHINE(V4_Z_REG, V4_R_J), &nothing'),
     ('a register that is all ones', 'map', 'cl.c', 'if (e != FNXRT_EMACHINE) return e;', 'return e;'),
+    ('a register that does not answer to the DMA either', 'map', 'cl.c', ' || *d == UINT64_MAX ? e : 0;', ' ? e : 0;'),
+    ('a register that the DMA cannot read', 'map', 'cl.c', 'return aws_dma_read(&c->b[f], (uint64_t)a * V4_DMA_BYTES, d, V4_DMA_BYTES) ||', 'return (0 & aws_dma_read(&c->b[f], (uint64_t)a * V4_DMA_BYTES, d, V4_DMA_BYTES)) ||'),
+    ('a DMA that fails half way', 'dead', 'aws.c', 'return done == bytes ? 0 : -1;', 'return done ? 0 : -1;'),
+    ('errors not read again after the last state', 'runs', 'run.c', '  TRY(v4_errors(v));\n  r->polled', '  if (!stopped) TRY(v4_errors(v));\n  r->polled'),
     ('all ones written without counting them', 'map', 'cl.c', '*d < UINT32_MAX) return', '!(*d >> 32)) return'),
     ('signals that stay blocked', 'cl', 'aws.c', '  (void)pthread_sigmask(SIG_SETMASK, &before, NULL);\n', ''),
     ('any CL is good', 'cl', 'cl.c', 'if (id != V4_CL_IDENTITY || version != V4_CL_VERSION_1)', 'if (0)'),
@@ -155,7 +158,7 @@ FAULTS = [
     ('no time for the words to arrive', 'late', 'cl.c', '#define WRITES_LAND_NS 100000000u', '#define WRITES_LAND_NS 0u'),
     ('the registers of the third FPGA not looked at', 'third', 'cl.c', '  for (int i = 0; i < LOOKS; i++) if (c', '  if (f == 2) return;\n  for (int i = 0; i < LOOKS; i++) if (c'),
     ('half of the addresses of the rings not looked at', 'third', 'cl.c', '  for (int i = 0; i < LOOKS; i++) if (c', '  if (reg >= 32 && reg % 2) return;\n  for (int i = 0; i < LOOKS; i++) if (c'),
-    ('the time is looked at after the words', 'late', 'cl.c', '    if (late) return fail', '    if (late | (aws_now() - since > WRITES_LAND_NS)) return fail'),
+    ('the time is looked at after the words', 'late', 'cl.c', '    if (late) return e ?', '    if (late | (aws_now() - since > WRITES_LAND_NS)) return e ?'),
     ('another program without a reset', 'runs', 'backend.c', '!(e = v4_check(v, doc, instructions, n)) && !(e = v->port.reset(v->port.x, err))', '!(e = v4_check(v, doc, instructions, n))'),
     ('another program without a reset, on the CL', 'programs', 'backend.c', '!(e = v4_check(v, doc, instructions, n)) && !(e = v->port.reset(v->port.x, err))', '!(e = v4_check(v, doc, instructions, n))'),
     ('the CL of the first FPGA only', 'cl', 'cl.c', 'if (id != V4_CL_IDENTITY || version', 'if (f) continue;\n    if (id != V4_CL_IDENTITY || version'),
@@ -225,6 +228,10 @@ def main():
     bad = 0
     with concurrent.futures.ThreadPoolExecutor(a.processes) as pool:
         # first the library without a fault: a test that fails anyway sees nothing
+        lost = [x[0] for x in FAULTS if x[2] != OTHERS and open(os.path.join(HOST, 'src', x[2])).read().count(x[3]) != 1]
+        if lost:
+            print('the text to change is not there once:', *lost, sep='\n  ')
+            return 1
         for name, test, got, why in pool.map(one, [('no fault ' + t, t, 'run.c', '', '') for t in sorted({x[1] for x in todo})]):
             print(f'{"right" if got == "missed" else "WRONG: " + got:7} {test:7} {name}: {why}', flush=True)
             if got != 'missed':

@@ -85,17 +85,15 @@ static int words_arrive(fnx_cl *c, uint32_t f, uint32_t a, uint32_t before, uint
   }
 }
 static int write_block(fnx_cl *c, uint32_t f, uint32_t a, const uint64_t *d, uint32_t n, char *err) {
-  uint32_t before = UINT32_MAX;
-  if (peek(c, f, V4_CL_WORDS, &before, err)) before = UINT32_MAX;
-  if (before == UINT32_MAX || before + n == UINT32_MAX) {               /* once every 2^32 words it is so for a card that is well */
-    static const uint64_t nothing[2] = {0};
-    const uint32_t more = n == 1 ? 2 : 1, last = V4_MACHINE(V4_Z_REG, V4_R_ERRORS), at = last + 1 - more;
-    TRY(move_words(c, f, at, nothing, more, err));                      /* the state cannot be written, and a 0 clears no error: only the count goes on */
-    TRY(words_arrive(c, f, at, before, more, err));
-    before += more;
+  static const uint64_t nothing = 0;
+  uint32_t before = 0, more = 0;
+  TRY(peek(c, f, V4_CL_WORDS, &before, err));
+  if (before + n == UINT32_MAX) {               /* once every 2^32 words: that count would not be believed, so one word more jumps over it */
+    more = 1;                                   /* a 0 clears no error */
+    TRY(move_words(c, f, V4_MACHINE(V4_Z_REG, V4_R_ERRORS), &nothing, more, err));
   }
   TRY(move_words(c, f, a, d, n, err));
-  return words_arrive(c, f, a, before, n, err);
+  return words_arrive(c, f, a, before, n + more, err);
 }
 
 static int cl_write(void *x, uint32_t f, uint32_t a, const uint64_t *d, uint32_t n, char *err) {

@@ -63,6 +63,7 @@ struct Bench {
     bool at_words = false;                                          // the last register read is the count of the words
     int late = 0;                                                   // see bench_late
     int late_now = 0;
+    bool part_gone = false;                                         // a read that is going to fail has already given something
     uint32_t words = 0;
     bool was_reset[8] = {}, was_cleared[8] = {};                    // since the exchange was last turned on: the cores, the errors
     uint64_t happened = 0, looked[8] = {};                          // cycle of the trouble; of the last look at the errors of the exchange
@@ -325,7 +326,12 @@ struct Bench {
         if (address % 8 || address >> 21 != (address + bytes - 1) >> 21) bad("a DMA over two spaces");
         if (!wrong.empty() || refused) return errno = EIO, -1;
         if (dead[f] && rng.chance(1, 4)) return errno = EIO, -1;
-        if (from_card && fail > 0) return fail--, errno = EIO, -1;
+        // and in the middle: the driver says how many bytes have gone, and the error comes when it is asked for the rest (libxdma.c, `return done ? done : rv`)
+        if (from_card && fail > 0) {
+            if (bytes <= 8 || part_gone || rng.chance(1, 4)) return fail--, part_gone = false, errno = EIO, -1;
+            part_gone = true;
+            bytes = 8 * (size_t)rng.between(1, bytes / 8 - 1);
+        }
         // for the PCIe all goes well: what is read is all ones (AWS_Shell_Interface_Specification.md, "All PCIe cycles are terminated with non-error responses")
         if (dead[f]) return from_card ? memset(data, 0xFF, bytes) : data, (ssize_t)bytes;
         // a signal in the middle: the driver stops the engine, some words have gone, and it says ETIMEDOUT (libxdma.c). None if they are blocked
@@ -455,7 +461,7 @@ int bench_happened(Bench *b) {
     return 1;
 }
 void bench_drop(Bench *b, int writes) { b->drop = writes; }         // the next blocks sent with the DMA are lost
-void bench_fail(Bench *b, int reads) { b->fail = reads; }           // the next reads with the DMA fail, on a card that is well
+void bench_fail(Bench *b, int reads) { b->fail = reads; b->part_gone = false; }           // the next reads with the DMA fail, on a card that is well
 void bench_refuse(Bench *b, int writes) { b->refuse = writes; }     // the next times that the exchange is turned on, one of its registers cannot be written
 void bench_half(Bench *b, int writes) { b->half = writes; }         // before each of the next blocks: an error of the CL
 void bench_identity(Bench *b, int f, uint32_t identity, uint32_t version) { b->other = f; b->identity = identity; b->version = version; }

@@ -16,7 +16,7 @@
 namespace {
 
 constexpr int PREPARING = 1;                                        // the state between V4_STOPPED and V4_RUNNING
-enum Trouble { NONE, LOST, TWICE, OLD_RUN, NO_SUCH_BATCH, ROWS, FAR, EXTRA_CREDIT, ERROR_BIT, TRANSPORT, PAST_THE_END, STOP_WORD, CREDIT_ELSEWHERE };
+enum Trouble { NONE, LOST, TWICE, OLD_RUN, NO_SUCH_BATCH, ROWS, FAR, EXTRA_CREDIT, ERROR_BIT, TRANSPORT, PAST_THE_END, STOP_WORD, CREDIT_ELSEWHERE, ERROR_AT_THE_END };
 
 struct Message { uint64_t at; uint16_t lot, run; uint32_t k; std::vector<uint16_t> d; int batch; };
 struct Credit { uint64_t at; int batch; };
@@ -129,7 +129,7 @@ struct Machine {
         flying[i]++;
         if (b.a >= 0) return way[i].push_back(std::move(x));
         x.lot = (uint16_t)i;
-        if (trouble != NONE && trouble != CREDIT_ELSEWHERE && --countdown <= 0 && (trouble != STOP_WORD || not_the_last(b, x))) {
+        if (trouble != NONE && trouble < CREDIT_ELSEWHERE && --countdown <= 0 && (trouble != STOP_WORD || not_the_last(b, x))) {
             const int what = trouble;
             fired = trouble;
             trouble = NONE;
@@ -346,6 +346,12 @@ int p_write(void *x, uint32_t f, uint32_t a, const uint64_t *d, uint32_t n, char
 int p_read(void *x, uint32_t f, uint32_t a, uint64_t *d, uint32_t n, char *) {
     Machine *m = M(x);
     for (uint32_t i = 0; i < n; i++) d[i] = m->read(f, a + i);
+    // an error that lights up after the state "stopped" has been read: whoever has read the errors before it does not know
+    if (m->trouble == ERROR_AT_THE_END && a == V4_MACHINE(V4_Z_REG, V4_R_CYCLE) && m->c[f].state == V4_STOPPED && f == (uint32_t)m->countdown % m->fpgas) {
+        m->fired = m->trouble;
+        m->trouble = NONE;
+        m->c[f].errors |= 1u << (1 + m->upto(7));
+    }
     return 0;
 }
 int p_send(void *x, uint32_t f, const fnx_batch *b, int *gone, char *) {

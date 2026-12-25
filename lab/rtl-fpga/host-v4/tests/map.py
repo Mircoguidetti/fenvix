@@ -349,18 +349,26 @@ def group_cl():
         assert x.m.read(0, 0x80000006, 1)[0] == 0xffffffff
         # whatever the accesses that are lost, and wherever the count of the words is, also where it goes around: an error, or what was asked for
         r, tally = random.Random(6), collections.Counter()
+        j = V['V4_CL_DIRECT'] + 4 * V['V4_R_J']
         for i in range(6000):
             n, what = r.choice([1, 1, 2, 3]), r.choice(['word', 'word', 'register', 'read', 'count'])
             words = r.choice([0, 0xffffffff, (-1 - n) & 0xffffffff, (-2 - n) & 0xffffffff, r.getrandbits(32)]) - b.bench_register(m, 0, V['V4_CL_WORDS']) & 0xffffffff
             pattern = 0 if i % 8 == 0 else r.getrandbits(24) | r.choice([0, 0, 0xff, 0x1ff, 0xffff]) if i % 2 else ((1 << r.randint(1, 8)) - 1) * (1 + (1 << r.randint(9, 20)))
             new = [r.getrandbits(16) for _ in range(n)]
             at = 1 << 18 if what in ('word', 'read') else 0x80000006
+            if what == 'read' and r.random() < .5:                  # a register
+                at, new = 0x80000006, [r.choice([0, 1, 0xffffffff, 0xfffffffe, r.getrandbits(32)])]
+            late, fails = r.choice([0, 0, 1, 2]), int(what == 'read' and r.random() < .1)
             x.m.cl.bench_pattern(m, 0, 0)
             if what == 'read':
                 assert x.m.write(0, at, new)[0] == 0
             if what == 'register':
                 new = [r.choice([0, 1, 0xffffffff, 0xfffffffe, r.getrandbits(32)])]
+            full = b.bench_register(m, 0, V['V4_CL_WORDS']) + words & 0xffffffff == 0xffffffff      # only another program leaves it so: "load its AFI again"
+            at_j = b.bench_register(m, 0, j)
             b.bench_pattern(m, pattern, words)
+            b.bench_late(m, late)
+            b.bench_fail(m, fails)
             if what == 'count':
                 x.m.may_be_unknown = True
                 got = x.m.count()
@@ -368,14 +376,18 @@ def group_cl():
                 code = 0
             elif what == 'read':
                 try:
-                    got, code = list(x.m.read(0, at, n)), 0
+                    got, code = list(x.m.read(0, at, len(new))), 0
                 except AssertionError as e:
                     got, code = str(e), 1
-                assert got == new if not code else pattern, f'read {got}, there was {new}, pattern {pattern:#x}'
+                assert got == new if not code else pattern or fails, f'read {got}, there was {new}, pattern {pattern:#x}'
             else:
                 code, why = x.m.write(0, at, new)
                 b.bench_pattern(m, 0, 0)
-                assert pattern if code else list(x.m.read(0, at, len(new))) == new, f'{what} {new} written: {code} {why}, pattern {pattern:#x}, count {words:#x}'
+                b.bench_late(m, 0)
+                assert pattern or full if code else list(x.m.read(0, at, len(new))) == new, f'{what} {new} written: {code} {why}, pattern {pattern:#x}, count {words:#x}'
+            assert what == 'register' or b.bench_register(m, 0, j) == at_j, 'the cycle has been written'
+            b.bench_late(m, 0)
+            b.bench_fail(m, 0)
             tally[what, 'an error' if code else 'right'] += 1
         b.bench_pattern(m, 0, 0)
         x.m.found()
