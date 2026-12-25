@@ -7,7 +7,7 @@ Incarico: `../lavori-lanciabili/CONTROLLO-25-12-orologio.md`, paragrafo 1 e test
 - **Verificato sulle fonti:** AMD scrive che senza `xilinx_schematic_visibility` i nomi dentro un circuito cifrato escono come `<hidden>` in rapporti e log ([diritti](https://docs.amd.com/r/en-US/ug1118-vivado-creating-packaging-custom-ip/AMD-Tool-Rights)); la chiave del kit AWS non lo nomina. AMD scrive anche che si può cifrare un file di progetto già fatto, con `write_checkpoint -encrypt` ([pagina](https://docs.amd.com/r/2025.2-English/ug1118-vivado-creating-packaging-custom-ip/Encrypting-a-Checkpoint-with-Vivado)); se vale dopo l'instradamento la pagina non lo dice.
 - **Verificato nel kit:** `--no-encrypt` salta solo la cifratura dei sorgenti (`encrypt.tcl`, r. 36-42). Il kit non cifra mai il file finale con un comando suo.
 - **NON verificabile gratis:** se AWS accetta un file in chiaro per F2 (una sua risposta dice che cifrare è [facoltativo](https://repost.aws/questions/QU2xno6l9lS7ixQj7SNBhnRg/tradeoffs-of-enabling-amp-disabling-source-encryption-in-encrypt-tcl), un'altra dice che senza la creazione fallisce); se `write_checkpoint -encrypt` riesce sul nostro circuito e se AWS prende quel file; tutto quello che riguarda la FPGA vera.
-- **Stato:** lavoro fermo dal 25/12/2026 per scelta di Mirco. Che cosa è provato e che cosa manca sta in `PASSAGGIO.md`.
+- **Stato:** lavoro in corso, a 14 stadi (sì di Mirco del 25/12/2026). Che cosa è provato e che cosa manca sta in `PASSAGGIO.md`.
 
 ## 1. La cifratura: le due strade, e una via di mezzo
 | Strada | Che cosa si fa | Quando | Costo in più |
@@ -53,7 +53,7 @@ fai_aws.py (di oggi) ─> make_commands.py ─> lancia.sh, sulla_macchina.sh ...
 | 4 | `on_machine.sh` com'è, S3 finto (quello di `f2-exchange-prep`), scheda finta | AFI che non si carica; driver che non si installa; corsa ferma; stop a metà con lo scambio ancora acceso; risultati troppo grandi; programma fermo 5 ms durante una prova (ripetuto e contato); un errore vero in mezzo (le altre registrazioni vanno avanti, l'esito resta fallito). In più il conto, in due modi, di quante ripetizioni stanno in 20 ore e se si passano 16.777.216 righe |
 | 5 | da una cartella vuota, con i soli file che scarica `on_machine.sh`: user-data, impronte, compilazione; su GitHub una compilazione breve in Rocky 8 (**dopo** aver chiesto le macchine al coordinatore) | file cambiato |
 | 6 | Vivado e AWS finti | cifratura diversa da quella scelta; deposito muto; tempi violati, anche con `FNX_FORZA=si`; passaggio lento sul circuito finito; rapporti interrotti; nomi nascosti; altra frequenza; (a2) che non riesce |
-| 7 | `prova_design.py --taglia "4 3 32768 fff"` | già nella prova |
+| 7 | `prova_design.py --taglia "4 3 32768 fff 512 bram"` | già nella prova |
 | 8 | `../small-cl/RISULTATI-Q2.md`: che cosa vuol dire ogni esito, scritto prima; `cost.py` in due modi | due tetti: 68 € per le ore di FPGA (oggi al massimo 50,84 €), 20 € per la sintesi. Sopra, si ferma |
 
 I 301 guasti di `circuit_faults.py` girano una volta sola, alla fine, sulle macchine di GitHub che il coordinatore assegna.

@@ -28,6 +28,8 @@ case $c in
   torna) copy=yes; reason="ERRORE|dcp|pacchetto NON salvato su S3"; export FNX_AFI_SAVE_S=20;;          # S3 answers again when the reports begin
   torna_tardi) copy=yes; reason="afi_aspetta|il deposito non risponde, riprovo"; export FNX_AFI_SAVE_S=20;;     # and here after the first save that follows them
   taglia) want=unproved; reason="errore nei rapporti: taglia|il circuito non ha la taglia chiesta: core 11 assente";;
+  coda) want=unproved; reason="la coda degli invii non risulta di 512 posti in tutti i core del circuito finito (11 contati)";;
+  forma) copy=yes; reason="rapporti_errore|forma|il circuito non ha la forma chiesta, 12 core"; export FORMA=sbagliata;;      # the mailbox elsewhere: the values are the same
   dopo) copy=yes; reason="afi_pacchetto|la build si è fermata (codice 1) dopo aver scritto il circuito finito";;
   copia) reason="afi_copia|NON riuscita (codice 1): resta il file in chiaro, già salvo";;
   tardi) reason="afi_copia|saltata: restano"; export FNX_COPY_MIN=5000;;
