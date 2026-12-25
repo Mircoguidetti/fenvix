@@ -28,3 +28,13 @@ g3_constant_behind|constant_behind|cb|cb.v|tb.sv|||same
 g3_constant_behind_no_timing|constant_behind|cb|cb.v|tb.sv|--no-timing||same
 g3_constant_behind_flat|constant_behind|cb|cb.v|tb.sv|--public-flat-rw||same
 g3_mix_two_fpga|mix_two_fpga|mix|../mix/mix.v|../mix/tb.sv|||same
+g3_tri_state|tri_state|spis|miso.v|tb_miso.sv|||genera can be z (tri-state)
+g3_tri_state_open_drain|tri_state|scl_o|scl.v|tb_scl.sv|||genera can be z (tri-state)
+g3_tri_state_bufif|tri_state|bufo|buf.v|tb_buf.sv|||genera can be z (tri-state)
+g3_tri_state_inside|tri_state|z1|inside.v|tb_inside.sv|||same
+g3_zero_kept|time_zero_forms|d1|d1.v|tb_d1.sv|||same
+g3_zero_wide|time_zero_forms|d2|d2.v|tb_d2.sv|||same
+g3_zero_two_forms|time_zero_forms|p_c|p_c.sv|tb_pc.sv|||same
+g3_zero_two_forms_flat|time_zero_forms|p_c|p_c.sv|tb_pc.sv|--public-flat-rw||same
+g3_force_release_behind|forced|g|g.v|tb_g.sv|||fatal output q written by the bench
+g3_clock_as_data|clock_as_data|gck|gck.v|tb_gck.sv|||genera clock

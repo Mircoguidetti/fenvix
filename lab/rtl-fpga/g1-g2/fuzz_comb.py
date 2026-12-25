@@ -282,7 +282,7 @@ def one_seed(seed, genera, work, variants, lib):
         if g.returncode:
             why = (g.stderr.strip().splitlines() or ['?'])
             bad = g.returncode != 1 or not why[0].startswith('genera.py:') or 'Traceback' in g.stderr
-            proof = re.search('does not build|chip / wrapper', g.stderr)
+            proof = re.search('does not build|chip / wrapper|at time 0 (?:stopped|does not)', g.stderr)
             res.append((seed, v, 'GENERA_ERROR' if bad else 'PROOF_STOP' if proof else 'genera_stop', ' '.join(why)[:300]))
             continue
         gs = ['gen/guscio_fz.sv', 'gen/guscio_fz.cpp', *(os.path.join(E.HERE, x) for x in ('guscio_comune.cpp', 'nomi.cpp'))]

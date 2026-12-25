@@ -28,6 +28,10 @@ open(f'{work}/late.sv', 'w').write(re.sub(rf'^  reg (\[\d+:0\]) {n} = (.*);', rf
 put('lost', r'^    if \(fnx_t_fnx_w_\d+_1_en.*\n', '')
 put('sum', r'^(  wire \[7:0\] fnx_n_\d+ = fnx_n_\d+) \+', r'\1 -')
 put('input', r'^  wire \[7:0\] (fnx_n_\d+) = in;', r'  reg [7:0] \1 = 0; always @(posedge clk) \1 = in;')
+late = open(f'{work}/input.sv').read()       # the output that is the input itself reads it at the edge too
+new, n = re.subn(r'^  assign thru = in;', '  assign thru = ' + re.search(r'reg \[7:0\] (fnx_n_\d+) = 0;', late).group(1) + ';', late, flags=re.M)
+assert n == 1, 'input'
+open(f'{work}/input.sv', 'w').write(new)
 P
 run() {     # run NAME FILES...
   local n=$1; shift

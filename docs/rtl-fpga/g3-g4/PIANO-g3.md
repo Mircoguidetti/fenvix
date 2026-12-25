@@ -17,7 +17,7 @@ c'è un fronte in più, e il motore può essere già avanti quando i registri de
 **B. Logica nel guscio (scelta).** Il motore resta il padrone di tutto lo stato. Il guscio contiene, in SystemVerilog, solo la logica fra i registri e queste uscite, presa dal FNX-IR, e a ogni fronte riceve dal motore i registri che servono. Non si rimette mai lo stato.
 - I tempi sono quelli del chip per costruzione: registri con `<=` al fronte, il resto `assign`.
 - Nessun Vcycle in più. **Va anche su FPGA**, dove con A restava solo il piano B (uscite al fronte e test fermati): il prezzo è leggere qualche registro in più per ciclo.
-- Prezzo: quella parte del chip la calcola il computer. Il resoconto scrive quanta è (operazioni, bit, % del chip).
+- Prezzo: quella parte del chip la calcola il computer. Il resoconto scrive quanta è (operazioni e bit, su quelli del chip).
 Scelta tecnica dentro il passo G3, **decisa da Claude, da rivedere**.
 
 ## Contratto
@@ -29,7 +29,7 @@ Succede con `$monitor`, `$strobe` e con una lettura subito dopo una scrittura co
 2. **Registri.** Ognuno ha nel guscio una copia (`fnx_r_N`, con il valore iniziale del FNX-IR), scritta al fronte con `<=` dal valore che il motore dà dopo il Vcycle. Se il registro è già un'uscita si usa quella, così un `force` su di essa arriva dove arriva nel chip.
 3. **Memorie lette da queste uscite.** Copia nel guscio, zero all'inizio come nel FNX-IR. Le scritture si leggono dal motore: al FNX-IR che va al compilatore si aggiungono uscite nascoste con abilitazione, indirizzo e dato di ogni `memw`. Il motore le dà con i valori di prima del fronte, che sono quelli usati al fronte. Il file del motore non cambia.
 4. **Operazioni.** Ogni nodo è un filo con la sua larghezza e un'espressione. Un filo diretto da un ingresso è un `assign` diretto.
-5. **`force` su una di queste uscite.** Il chip può leggere quel valore altrove. Un processo normale confronta la porta con il valore calcolato a ogni cambio e a ogni fronte, e ferma (non un'asserzione: `--no-assert` la toglie).
+5. **`force` su una di queste uscite.** Il chip può leggere quel valore altrove. Un processo normale confronta la porta con il valore calcolato a ogni cambio dell'una o dell'altro, e ferma (non un'asserzione: `--no-assert` la toglie).
 6. **Solo `--fnx`, senza sorgente:** ci si ferma. Il FNX-IR v0 non distingue un reset asincrono da un normale `mux`, e la fermata che lo vede sta nella lettura del sorgente (`gstack/01`, A1).
 7. **Tempo 0.** Si misura come fa G1 (`time_zero`): il chip e il guscio, con un banco che conta i cambi di ogni uscita al tempo 0. Se non sono uguali, `genera.py` si ferma.
 

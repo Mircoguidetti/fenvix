@@ -10,7 +10,7 @@
 set -uo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd)
 W=$1; shift
-ONLY=" $* "; N=$(( $# > 0 ? $# : 11 ))
+ONLY=" $* "; N=$(( $# > 0 ? $# : 14 ))
 [ -e "$W" ] && { echo "$W esiste già: serve una cartella nuova"; exit 2; }
 mkdir -p "$W"; W=$(cd "$W" && pwd)
 source "${FNX_STRUMENTI:-/home/claude/strumenti}/ambiente.sh"
@@ -39,6 +39,10 @@ wait
 passo vecchio passa bash "$QUI/prova_vecchio.sh" "$W/vecchio" 3000
 passo casi passa bash "$QUI/prova_casi.sh" "$W/casi"
 passo lettore passa "$PY" -I "$QUI/prova_lettore.py"
+passo cone passa "$PY" -I "$QUI/prova_cone.py" &
+passo cone-rotto passa "$PY" -I "$QUI/prova_cone.py" --broken &
+passo comb-rotto passa bash "$QUI/prova_comb_rotto.sh" "$W/comb-rotto" &
+wait
 passo scope passa python3 -I "$QUI/fuzz_scope.py" --genera "$QUI/genera.py" --work "$W/scope" --seeds 1:24 -j 4
 compgen -G "$W/failed-*" > /dev/null && e=1
 [ "$(grep -c 'come atteso: si' "$R")" -eq $N ] || e=1
@@ -49,6 +53,7 @@ show() { [ ! -f "$W/$2" ] || { echo "--- $1"; cat "$W/$2"; }; }
   for x in largo largo_piu segno x vecchio; do show prova_$x "${x/_/-}/prova_$x.txt"; done
   show prova_casi casi/prova_casi.txt
   show prova_lettore lettore.log
+  for x in cone cone-rotto comb-rotto; do show "$x (G3)" $x.log; done
   show "fuzz_scope (seeds 1:24)" scope.log
   show prova_pico pico/prova_pico.txt
   echo "esito: $e"
