@@ -23,9 +23,9 @@ sys.path[:0] = [F2X_TESTS, OURS]
 import make_commands  # noqa: E402
 import test_aws  # noqa: E402
 
-SHAPE = "4 3 32768 fff 210"
-ENV = {"FNX_CORE_X": "4", "FNX_CORE_Y": "3", "FNX_PAROLE": "32768", "FNX_MASCHERA": "2048'hfff", "FNX_MHZ": "210"}
-CASES = "chiaro cifrato muto non_cifrato cifrato_da_solo violata lento interrotti frequenza nascosti salvataggio secondo torna torna_tardi taglia dopo copia tardi".split()
+SHAPE = "4 3 32768 fff 210 512 bram"
+ENV = {"FNX_CORE_X": "4", "FNX_CORE_Y": "3", "FNX_PAROLE": "32768", "FNX_MASCHERA": "2048'hfff", "FNX_MHZ": "210", "FNX_CODA": "512", "FNX_CASSETTA": "bram"}
+CASES = "chiaro cifrato muto non_cifrato cifrato_da_solo violata lento interrotti frequenza nascosti salvataggio secondo torna torna_tardi taglia coda forma dopo copia tardi".split()
 PATHS = ["core-v4-shell", "core-v4/rtl", "fase3", "scambio-pcim/rtl", "exchange-shell/rtl", "n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v", "small-cl/aws", "cl-v4-exchange/frozen",
          "cl-v4-clock/bench", "f2-exchange-prep/aws"]
 
@@ -76,7 +76,8 @@ def machine_script(lab):
     text = swap(text, 's|__TCLSH__|$TCLSH|"', 's|__TCLSH__|$TCLSH|g"')
     text = swap(text, "proc fnxk_late {} {}", 'proc fnxk_late {} { set f [open __T__/afi_case]; set c [string trim [read $f]]; close $f; return [expr {$c eq "lento" ? "late" : ""}] }')
     text = swap(text, "{$k < [misura NX] * [misura NY]}", "{$k < [misura NX] * [misura NY] - $::LESS}")
-    text = swap(text, "proc misura {n}", "set f [open __T__/afi_case]; set LESS [string match taglia* [read $f]]; close $f\nproc misura {n}")
+    text = swap(text, "proc misura {n}", "set f [open __T__/afi_case]; set c [string trim [read $f]]; close $f; set LESS [expr {$c eq \"taglia\"}]; set SHORT [expr {$c eq \"coda\"}]\nproc misura {n}")
+    text = swap(text, "[misura XF] == 256 ? 8 : 9", "[misura XF] == 256 || ($::SHORT && $k == 11) ? 8 : 9")
     text = swap(text, "  */rapporti.tcl)\n", r'''  */afi_encrypt.tcl)
     [ $(cat $T/afi_case) != copia ] || { echo "ERROR: [Common 17-345] A valid license was not found for feature finto"; echo "FNX|afi_copia|Vivado: licenza"; exit 1; }
     { echo 'proc open_checkpoint {f} { set ::from $f }; proc write_checkpoint {args} { if {[lrange $args 0 1] ne "-force -encrypt"} {error usage}; set f [open [lindex $args 2] w]; puts $f "ENCRYPTED DCP"; close $f }'

@@ -52,7 +52,7 @@ afi_keep() { # save, and if S3 does not answer go on trying until it is time to 
   done; }
 
 afi_prove() { # after the reports. Every reason is written; one is enough to leave the file among those that make_afi.sh does not take
-  local why="" s last bad
+  local why="" s last bad n
   [ -s $K/fnx.Developer_CL.tar ] || return 0
   [ $AFI_SAVED = yes ] || { afi_keep "$FNX_BUCKET" "$CL" fnx unproved $AFI_ENC && AFI_SAVED=yes; }
   for s in "after the synthesis" "before the placement"; do
@@ -66,6 +66,9 @@ afi_prove() { # after the reports. Every reason is written; one is enough to lea
   [[ "$last" == *"|post_route: collegato tutto"* ]] || why+="il circuito finito non è tutto collegato, o ha i tempi violati; "
   # the size is counted in the finished circuit. The other errors of the reports are about measures: they do not make a circuit wrong
   grep -q '^FNX|taglia_costruita|' $LOG || why+="la taglia del circuito finito non è stata contata; "
+  # the queue of the sends is counted too, core by core: a shorter one loses messages. Where Vivado has put the mailbox changes no value: it stays written, and that is all
+  n=$(sed -n 's/^FNX|forma_costruita|.*|contati: //p' $LOG | tail -1 | tr ';' '\n' | sed -nE "s/^ *([0-9]+) core con coda $FNX_CODA in .*/\1/p" | awk '{ n += $1 } END { print n + 0 }')
+  [ "$n" = $((FNX_CORE_X * FNX_CORE_Y)) ] || why+="la coda degli invii non risulta di $FNX_CODA posti in tutti i core del circuito finito ($n contati); "
   bad=$(grep -E '^FNX\|rapporti_errore\|(taglia|passaggio|instradamento|clk_core|clk_main_a0)\|' $LOG | cut -d'|' -f3- | cut -c1-120 | tr '\n' ' ')
   [ -z "$bad" ] || why+="errore nei rapporti: $bad; "
   [ -z "$why" ] || { dice "ERRORE|afi|FILE NON PROVATO, non se ne fa un'immagine: $why"; return; }

@@ -1,6 +1,6 @@
 # Passaggio: il circuito piccolo per una FPGA vera (25/12/2026)
 
-Per chi riprende il lavoro e vede solo questo repository. **Il lavoro è fermo, non finito**: Mirco ha chiesto di fermare al primo punto pulito quello che dipende dalla forma del motore di oggi. Non si è speso niente e non si è acceso niente su AWS.
+Per chi riprende il lavoro e vede solo questo repository. **Il lavoro è ripartito il 25/12 alle 14:49** con il sì di Mirco, a 14 stadi, dopo una sosta di qualche ora: non è finito. Non si è speso niente e non si è acceso niente su AWS.
 
 ## Cosa ha verificato / cosa NON ha verificato
 **Verificato, tutto in simulazione o con AWS e Vivado finti:**
@@ -34,10 +34,12 @@ Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` 
 | `python3 tests/on_the_circuit.py good CARTELLA` | 9 minuti | 60 su 60 |
 | `python3 tests/on_the_circuit.py faults CARTELLA` | 6 minuti | 47 su 47 |
 | `python3 tests/on_the_circuit.py stop CARTELLA` | 2 minuti | passa |
-| `python3 tests/test_commands.py` | circa 15 minuti | 29 gruppi, 28 giusti; vedi sotto |
-| `python3 ../core-v4-shell/aws/prova_design.py --taglia "4 3 32768 fff"` | 1-2 minuti | passa |
+| `python3 tests/test_commands.py` | circa 15 minuti | 31 gruppi su 31, con la forma 512 e `bram`; vedi sotto |
+| `python3 ../core-v4-shell/aws/prova_design.py --taglia "4 3 32768 fff 512 bram"` | 1-2 minuti | passa |
 
-L'unico gruppo che non passa è `test_macchina_rapporti_tempo`, per il caso `ip_assenti`. Qui fallisce allo stesso modo anche con i comandi originali, quindi non viene dall'opzione. Il perché non l'ho trovato: può essere il kit in questo contenitore, che ha vuota la cartella dei sottomoduli `hdk/common/ip`.
+Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule update --init hdk/common/ip hdk/common/shell_stable/hlx`, con `GIT_LFS_SKIP_SMUDGE=1`). Senza, `test_macchina_rapporti_tempo` non passa nel caso `ip_assenti`, anche con i comandi originali: era questo il gruppo che il 25/12 mattina non passava.
+
+**Core con meno memoria (f646392f), 25/12 pomeriggio.** Applicata `lab/rtl-fpga/fewer-bram/for-small-cl/small-cl.patch`: due variabili in più nei comandi, `FNX_CODA=512` e `FNX_CASSETTA=bram`, che sono la forma di sempre (le stampa `shape.py --exports`). Le registrazioni rifatte sono identiche a prima, 84 file su 84; sul core nuovo il caricatore dà 60 su 60, i guasti 47 su 47 e `stop` passa. In più, prima di dare per buona una sintesi, `afi_on_machine.sh` vuole che la coda degli invii risulti di `FNX_CODA` posti in tutti i core del circuito finito (caso `coda`). Se Vivado mette la cassetta altrove i valori non cambiano: si scrive, e il file resta buono (caso `forma`).
 
 ## 3. Che cosa manca
 1. Prova 1: `python3 tests/test_recordings.py CARTELLA` (circa 20 minuti).
