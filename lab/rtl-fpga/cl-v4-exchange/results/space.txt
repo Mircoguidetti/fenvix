@@ -25,12 +25,12 @@ the 4 cores of the CL 2 x 2 against those of the CL before: -66 BRAM36, +8 URAM
 the 4 cores of the CL 2 x 2 against those of the CL of E2: -2 BRAM36, +0 URAM
 core: worst path 1.00 1.00 1.00 times the one before, 1.06 1.07 1.08 times that of E2; from a URAM 3.41 ns, 3.91 ns, 4.41 ns (im_q[0] -> prossima[56]); 288 wires start at a URAM, 194 end there
 CL 2 x 2: worst path 1.00 1.00 0.99 times the one before, 1.00 1.00 0.99 times that of E2 (the best of 4 twins, 3 of them within the limit; the one with the real version number 1.06 1.07 1.02 times the one before); from a URAM 3.45 ns, 3.95 ns, 4.45 ns (u_m.u_m4.g_core[3].u_core.g_mem.mem_riga[0] -> u_m.u_m4.c_rd[2]); 1152 wires start at a URAM, 776 end there
-core: paths of the queue 1.81 2.41 3.01 ns, 0.36 0.41 0.45 of the worst (x_r[0] -> $auto$ff.cc:337:slice$7334)
-CL 2 x 2: paths of the queue 1.81 2.41 3.01 ns, 0.34 0.39 0.42 of the worst (u_m.u_m4.g_core[0].u_core.x_r[0] -> u_m.u_m4.u_raccolta.testa[2][48])
-CL 2 x 2, twin 3: paths of the queue 1.81 2.41 3.01 ns, 0.36 0.41 0.43 of the worst (u_m.u_m4.g_core[0].u_core.x_r[0] -> u_m.u_m4.u_raccolta.testa[2][48])
-CL 2 x 2, twin 0: paths of the queue 1.81 2.41 3.01 ns, 0.36 0.41 0.43 of the worst (u_m.u_m4.g_core[0].u_core.x_r[0] -> u_m.u_m4.u_raccolta.testa[2][48])
-CL 2 x 2, twin 5: paths of the queue 1.81 2.41 3.01 ns, 0.36 0.41 0.43 of the worst (u_m.u_m4.g_core[0].u_core.x_r[0] -> u_m.u_m4.u_raccolta.testa[2][48])
+core: paths of the queue 1.81 2.41 3.01 ns, 1.00 1.00 1.00 times those of K1 (x_r[0] -> $auto$ff.cc:337:slice$7334)
+CL 2 x 2: paths of the queue 1.81 2.41 3.01 ns, 1.00 1.00 1.00 times those of K1 (u_m.u_m4.g_core[0].u_core.x_r[0] -> u_m.u_m4.u_raccolta.testa[2][48])
+CL 2 x 2, twin 3: paths of the queue 1.81 2.41 3.01 ns, 1.00 1.00 1.00 times those of K1 (u_m.u_m4.g_core[0].u_core.x_r[0] -> u_m.u_m4.u_raccolta.testa[2][48])
+CL 2 x 2, twin 0: paths of the queue 1.81 2.41 3.01 ns, 1.00 1.00 1.00 times those of K1 (u_m.u_m4.g_core[0].u_core.x_r[0] -> u_m.u_m4.u_raccolta.testa[2][48])
+CL 2 x 2, twin 5: paths of the queue 1.81 2.41 3.01 ns, 1.00 1.00 1.00 times those of K1 (u_m.u_m4.g_core[0].u_core.x_r[0] -> u_m.u_m4.u_raccolta.testa[2][48])
 a multiplication after the ALU: worst path 1.39 1.35 1.32 times the one before
-a multiplication after the queue: paths of the queue 0.80 0.82 0.84 of the worst
+a multiplication after the queue: paths of the queue 2.08 1.85 1.71 times those of K1
 registers that reach all the cores, and paths to the copies of their signals: as before and as in E2
 within the limits: at most 4.5 BRAM36 and 2 URAM for each core, worst path at most 1.02 times the one before; the 5 cores that must be over them are, and the 2 slow paths made on purpose are seen

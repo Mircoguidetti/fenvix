@@ -71,7 +71,8 @@ Due cose i rapporti non le vedono, i lati (4 × 2 e 2 × 4 sono uguali) e le par
 | 6 | i 2.022 programmi, contro il modello | 2.022 programmi più 20 fatti apposta, **0 sbagliati**; lo stesso affiancato al core di prima di E2 e con le memorie che partono a caso: 0 sbagliati |
 | 6 | il core affiancato a quello di E2, a ogni ciclo | gli stessi 2.042 programmi, 13,8 milioni di cicli, **nessuna differenza**; una coda sbagliata apposta si vede |
 | 6 | guasti del core, lista intera (`guasti4.py`) | **179 presi su 179** |
-| 6 | guasti della CL, 9 in più sulla coda, sulla taglia e su 32.768 parole | **in corso [FAULTS]** |
+| 6 | guasti della CL, 9 in più sulla coda, sulla taglia e su 32.768 parole | **192 su 192 come devono essere: 188 presi, e gli stessi 4 di prima che non cambiano niente** (8 parti su GitHub, corsa 51701565621, circuito del commit 9dc83739, che dopo non è cambiato); senza guasto le stesse prove passano |
+| 6 | un guasto messo nel **file vero** del core, una prova alla volta | la coda sbagliata, e 32.768 parole che diventano 16.384: visti da ogni prova che legge quel file |
 | 6 | Yosys, per core | **4,5 Block RAM** (erano 5) e 2 URAM; 1.380 LUT di logica invece di 1.324, e 640 LUT usate come memoria invece di 448: 248 LUT in più in tutto |
 | 7 | la maschera | uguale a quella di `memory_mask.py` in 3.523 casi, rifatta da capo dalla sua regola (`memory_mask_check.py`) |
 | 7 | URAM con 8 × 8 core, memoria in 1 su 4 | **80** con 16.384 parole e **96** con 32.768, come nel conto a mano (64 + 16, 64 + 32), e nei core giusti. Due errori apposta, visti |
@@ -108,3 +109,4 @@ Skill gstack `review` completa, e un revisore esterno nuovo ogni volta, con solo
 | K1 | 1, `3f236309` | 0 / 0 / 3 / 2 | 0 / 1 / 0 / 1 | non pulito per il revisore esterno, corretti tutti. L'alto: `lancia.sh` guardava solo le URAM, e lasciava partire una macchina a pagamento con più core di quanti ne tengono le Block RAM |
 | K1 | 2, `187ee8ad` | 0 / 0 / 1 / 3 | 0 / 1 / 0 / 0 | non pulito per il revisore esterno, corretti tutti. L'alto, visto da tutti e due: con 324 core, se Vivado si ferma prima di piazzare, `regola.py` usava ancora la tabella dei 64 e poteva dire "strada B" |
 | K1 | 3, `1a405848`, solo le correzioni | 0 / 0 / 0 / 2 | 0 / 0 / 1 / 3 | **pulito per tutti e due**, corretti anche il medio e i bassi. Il medio: con uno spazio in più nella riga della taglia, `regola.py` tornava alla tabella dei 64 core |
+| K1 | 4, `5d2945c3`, solo le correzioni | 0 / 0 / 0 / 1 | 0 / 0 / 2 / 0 | **pulito per tutti e due**, corretti i medi e il basso. I medi: `regola.py` leggeva male anche le altre righe se una copia ne cambiava gli spazi; e nel conto delle taglie grandi una parte entrava uguale nei due modi, adesso la controllano due CL intere con la memoria in un core solo |

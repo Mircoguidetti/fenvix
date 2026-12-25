@@ -198,6 +198,7 @@ def fingerprint(text):
 
 def read_run(text):
     """(verdict or None if the numbers decide, [S, oggi, scambio, host, and memoria=... if the run has it] or None, why)"""
+    as_it_is, text = text, as_printed(text)
     lines = [m[1].strip().split('|') for m in re.finditer(r'^[ \t]*(FNX\|.*)', text, re.M)]
 
     def of(*start):
@@ -214,7 +215,7 @@ def read_run(text):
         raise Unreadable(f'le righe FNX nel file sono {len(lines)}, la corsa ne ha scritte {said[0] if said else "?"}. Si riprende tutto il RIASSUNTO di raccogli.sh; se mancano anche lì, '
                          'non si rilancia la sintesi: decide Claude con gstack')
     mark = [x[9:] for x in of('FINE')[0] if x.startswith('impronta=')]
-    if mark != [fingerprint(text)]:
+    if mark != [fingerprint(as_it_is)]:
         raise Unreadable('le righe FNX non sono quelle scritte dalla macchina (impronta diversa o mancante): una riga è rovinata. Si riprende tutto il RIASSUNTO di raccogli.sh; se è '
                          'rovinata anche lì, non si rilancia la sintesi: decide Claude con gstack')
     for x in of('regola'):
@@ -247,13 +248,13 @@ def from_run(text, repeats):
         verdict, numbers, why = read_run(text)
     except Unreadable as e:
         return f'NON SI DECIDE NIENTE: {e}'
+    text = as_printed(text)
     which = re.search(r'FNX\|INIZIO\|([^|\n]*)(?:.*(commit=\w+))?', text)
     head = f'corsa partita il {which[1]} (UTC), {which[2] or "commit non scritto"}\nletto dalla corsa: {why}\n'
     # the cores asked for are written before Vivado starts, those counted only if there is a placed circuit. In the lines of the synthesis of 24/12, which had 64, there are neither
-    seen = as_printed(text)
-    if 'il circuito non ha la taglia chiesta' in seen:
+    if 'il circuito non ha la taglia chiesta' in text:
         return head + 'NON SI DECIDE NIENTE: core, memorie o URAM contati nel circuito non sono quelli chiesti (riga FNX|taglia_costruita). Non si rilancia la sintesi: decide Claude con gstack'
-    cores = {int(x) * int(y) for x, y in re.findall(r'FNX\|taglia\|(\d+) x (\d+) core\|', seen)} | {int(n) for n in re.findall(r'FNX\|taglia_costruita\|[^\n]*\|contati (\d+) core', seen)}
+    cores = {int(x) * int(y) for x, y in re.findall(r'FNX\|taglia\|(\d+) x (\d+) core\|', text)} | {int(n) for n in re.findall(r'FNX\|taglia_costruita\|[^\n]*\|contati (\d+) core', text)}
     if cores - {64} and verdict != NO_NUMBERS:
         named = zip(('solo v4', 'pezzi di oggi', 'scambio', "porta dell'host"), numbers or ())
         clocks = [f'{n} {x} MHz' for n, x in named] + [x.replace('memoria=', 'memoria nelle URAM ') + ' MHz' for x in (numbers or ())[4:]]
@@ -328,7 +329,8 @@ def check_runs():
         printed = f'== macchina i-0: attendo FNX|FINE (al più 10 min)\n== RIASSUNTO i-0 (da incollare in chat)\n{whole}\nCONTROLLO: righe FNX arrivate 5 di 5: complete\n== controllo finale\n'
         assert from_run(printed, '1') == from_run(printed.replace('\n', '  \r\n'), '1') == from_run(whole, '1')
         answer, rows = from_run(whole, '1'), whole.splitlines(keepends=True)
-        damaged = [''.join(rows[:i] + rows[j:]) for i, j in itertools.combinations(range(len(rows) + 1), 2)] + [whole[:i] + '\n' + whole[i:] for i in range(len(whole))]
+        assert all(from_run(whole.replace(' ', blank), '1') == answer for blank in ('  ', '\t')), answer      # what the fingerprint lets through
+        damaged = [''.join(rows[:i] + rows[j:]) for i, j in itertools.combinations(range(len(rows) + 1), 2)] + [whole[:i] + '\n' + whole[i:] for i in range(len(whole))] + [whole.replace(' ', ' \u200b')]
         for other in damaged:
             assert from_run(other, '1').startswith(('NON SI DECIDE NIENTE: ', answer)), (other, answer)
     assert from_run(run(good), '1').endswith('\n'.join(risposta(130, 200, 210, 190, 1))) and 'memoria' not in from_run(run(good), '1')

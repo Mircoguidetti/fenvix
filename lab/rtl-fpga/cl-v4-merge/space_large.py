@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """K1: do 256, 266 and 324 cores fit in the FPGA? LUTs, block RAMs and URAMs, counted in two ways. Yosys, not Vivado: only an estimate.
-   space_large.py [--save] [--processes 3]        about 10 minutes; rc 1 if the two ways do not agree
+   space_large.py [--save] [--processes 3]        about 20 minutes; rc 1 if the two ways do not agree
 First way: every piece synthesized alone, times how many there are, plus what is left of the whole CL 2 x 2 when its pieces are taken away. The collection
 and the delivery grow with the cores: they are measured with 64 and 128, and the straight line goes on (it must give back the delivery with 32 and the
 collection with 256; Yosys has no memory left for the delivery with 256). Second way: only whole CLs; the straight line through 3 x 3 and 5 x 5 goes on up to N cores. It
@@ -31,6 +31,10 @@ for x, y in sorted((FEW, MANY, *BACK)):
 for x, y in ((2, 2), *SIZES):
     P[f'node of {x}'] = (V4, 'fnx_nodo', f'-GNX={x}')
     P[f'pass {x} x {y}'] = (V4, 'fnx4_passo', f'-GDP=3 -GHMAX={x + y - 2}')
+# the same CL with the memory in one core only: the first way must give it back, because the second takes the memories that are missing from the first
+MASKED = {f'CL 2 x 2, {w} words in 1 core': w for w in (16384, 32768)}
+for name, w in MASKED.items():
+    P[name] = (V4, 'fnx_cl', f"-GNX=2 -GNY=2 -GW={w} -GMEM_MASK=2048'h1")
 CENTRAL = {'collection': 'fnx4_raccolta', 'delivery': 'fnx4_consegna'}
 LINE, KNOWN = (64, 128), (('delivery', 32), ('collection', 256))    # cores: the two of the line, and what it must give back
 for piece, module in CENTRAL.items():
@@ -93,12 +97,21 @@ def main():
         lines.append(f'the line of the second way gives the {n} back: LUT {100 * off:+.1f} %, BRAM36 {back["BRAM36"]:g} instead of {true["BRAM36"]:g}, URAM {back["URAM"]:g} instead of {true["URAM"]:g}')
         if abs(off) > AGREE or any(abs(back[k] - true[k]) > 1e-9 for k in ('BRAM36', 'URAM')):
             bad.append(f'the line does not give the {n} back')
+
+    def fewer(n, mem, words):
+        """the difference from n cores with 16,384 words when only `mem` of them have a memory, of so many words"""
+        return add((mem, r['core' if words == 16384 else 'core, 32,768 words']), (n - mem, r['core without memory']), (-n, r['core']))
+    for name, words in MASKED.items():
+        back, true = add((1, r['CL 2 x 2']), (1, fewer(4, 1, words))), r[name]
+        off = back['LUT'] / true['LUT'] - 1
+        lines.append(f'the pieces give the {name} back: LUT {100 * off:+.1f} %, BRAM36 {back["BRAM36"]:g} instead of {true["BRAM36"]:g}, URAM {back["URAM"]:g} instead of {true["URAM"]:g}')
+        if abs(off) > AGREE or any(abs(back[k] - true[k]) > 1e-9 for k in ('BRAM36', 'URAM')):
+            bad.append(f'the pieces do not give the {name} back')
     for x, y in SIZES:
         n = x * y
         for name, (words, every) in MEMORY.items():
             mem = -(-n // every) if every == 1 else n // every       # as dividi4.posti_memoria: N // every places
-            with_mem = r['core' if words == 16384 else 'core, 32,768 words']
-            change = add((mem, with_mem), (n - mem, r['core without memory']), (-n, r['core']))      # against memory in every core
+            change = fewer(n, mem, words)
             ways = add((n, r['core']), *pieces(x, y), (1, left), (1, r['exchange']), (1, change)), add((1, line(n)), (1, r['exchange']), (1, change))
             say = lambda v: ', '.join(f'{k} {v[k]:.0f} = {100 * v[k] / CHIP[k]:.1f} %' for k in CHIP)
             lines.append(f'{x} x {y} = {n} cores, {name} ({mem} cores): {say(ways[0])}; second way {say(ways[1])}')
