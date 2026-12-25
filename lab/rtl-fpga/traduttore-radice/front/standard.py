@@ -39,6 +39,15 @@ def against(t, alone=False):
         for k, s in enumerate(items):
             if any(clash(s, q) for q in items[:k]): note("a process that starts twice on the same signal, with different `iff` conditions: Verilator keeps only one of them, and so does this circuit", p)
     pulled = {x["name"] for n in every if n["type"] == "PULL" for x in walk(n) if x["type"] == "VARREF"}; silent = {id(d) for p in every if alone and p["type"] == "ALWAYS" and any(s["edgeType"] in ("POS", "NEG", "BOTH") for x in p.get("sentreep", []) for s in x.get("sensesp", [])) for n in walk(p) if n["type"] == "ASSIGNDLY" for d in n.get("timingControlp", [])}
+    for p in every if silent else ():   # `y <= #1 a; y <= b`: the first one comes last
+        if p["type"] != "ALWAYS": continue
+        by_name = {}
+        for n in walk(p):
+            if n["type"] == "ASSIGNDLY":
+                for y in walk(n["lhsp"][0]):
+                    if y["type"] in ("VARREF", "VARXREF") and y.get("access") != "RD": by_name.setdefault(y["name"], []).append(n)
+        for found in by_name.values():
+            if any(not same_delay(found[0], n) for n in found): silent -= {id(d) for n in found for d in n.get("timingControlp", [])}
     silent |= {id(d) for n in every if n["type"] == "SEXPR" for d in n.get("delayp", [])}   # `##1` in an assertion: ticks, not a delay of the circuit
     supply = {x["name"] for x in every if x["type"] == "VAR" and x.get("varType") in ("SUPPLY0", "SUPPLY1")}; target = lambda n: {y["name"] for y in walk(n["lhsp"][0]) if y["type"] == "VARREF"}   # noqa: E731
     silent |= {id(x) for n in every if n["type"] == "ASSIGNW" for x in [*(n.get("strengthSpecp", []) if target(n) & supply else ()), *(walk(n["rhsp"][0]) if target(n) & pulled else ())]}
@@ -182,6 +191,10 @@ def same(a, b):
     """two expressions with the same text"""
     if a["type"] != b["type"] or a.get("varp") != b.get("varp") or a["type"] in ("CONST",) and a.get("name") != b.get("name"): return False
     x, y = ([z for v in n.values() if isinstance(v, list) for z in v if isinstance(z, dict)] for n in (a, b)); return len(x) == len(y) and all(map(same, x, y))
+
+
+def same_delay(a, b):
+    x, y = a.get("timingControlp", []), b.get("timingControlp", []); return len(x) == len(y) and all(map(same, x, y))
 
 
 def clash(s, q):
