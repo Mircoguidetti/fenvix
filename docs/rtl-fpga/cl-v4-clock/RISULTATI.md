@@ -8,7 +8,7 @@ Piano: `PIANO.md`. Che cosa è cambiato nei file comuni: `INNESTO.md`. Prove: `l
 Parole: **passaggio** = il pezzo dove un segnale va da un clock all'altro; **ponte** = il pezzo che porta le richieste dell'host ai core; **guasto** = errore messo apposta per vedere se una prova lo trova; **innesto** = il circuito e i comandi portati nei file veri; **K1** = la coda delle spedizioni nelle LUT e le misure scelte al lancio.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **MISURATO in simulazione (Verilator 5.054), sui file veri con K1:** i programmi con due clock veri, il passaggio da solo, reset e clock perso, i tempi in più. Uscite in `lab/rtl-fpga/cl-v4-clock/results/` (corsa GitHub 51726161447, commit 7160daa7; il circuito da allora non è cambiato).
+- **MISURATO in simulazione (Verilator 5.054), sui file veri con K1:** i programmi con due clock veri, il passaggio da solo, reset e clock perso, i tempi in più. Uscite in `lab/rtl-fpga/cl-v4-clock/results/` (corsa GitHub 51726161447, commit 7160daa7; il circuito da allora non è cambiato). I tempi in più sono misurati a parte, su questa macchina, con `measure_crossing.py`: rifatti con K1, sono uguali a prima.
 - **MISURATO con Yosys 0.72, STIMATO per Vivado:** spazio, percorsi più lunghi, lista dei fili fra i due clock.
 - **Provato con comandi finti:** i comandi AWS, i vincoli, il loro controllo e gli script veri del kit. Il Tcl è vero e i nomi dei registri vengono dal circuito letto da Yosys; Vivado e AWS sono finti.
 - **NON verificabile gratis:** il clock vero; se lo scambio tiene 250 MHz; se Vivado accetta i vincoli e dà ai registri i nomi attesi; se piazza il nostro generatore di clock dietro quello della shell; il comportamento elettrico vero dei passaggi. Generatore e passaggi nelle prove sono modelli scritti da noi dalle guide di AMD.
@@ -37,7 +37,7 @@ Parole: **passaggio** = il pezzo dove un segnale va da un clock all'altro; **pon
 | i file che la macchina scarica sono quelli del circuito, e ogni pezzo usato è letto dalla sintesi | `fai_aws.py --controlla` e `prova_design.py`: 12 errori apposta, 12 visti |
 | senza frequenza, o con una che il generatore non sa fare, non si accende niente | `test_aws_finto.sh` passa |
 | la corsa sulla macchina, in tutti i modi in cui può finire | `test_macchina.sh`: 21 casi su 21 |
-| gli **script veri del kit** leggono i vincoli per nome, e la frequenza del circuito, del registro 0x34 e dei vincoli è quella chiesta | `prova_clock.py`: 2 circuiti giusti, 16 errori apposta e 9 kit cambiati, tutti visti |
+| gli **script veri del kit** leggono i vincoli per nome, e la frequenza del circuito, del registro 0x34 e dei vincoli è quella chiesta | `prova_clock.py`: 2 circuiti giusti, 16 errori apposta tutti visti; 9 kit: quello di oggi e uno con un altro nome accettati, 7 diversi rifiutati |
 | i rapporti misurano i due clock separati | `prova_rapporti.py`: 29 errori apposta, 29 visti |
 | la regola del 95 % | `regola.py --prova` passa, la tabella del piano è la stessa |
 | lo scambio con un clock solo, come prima | @EXCHANGE@ |
@@ -85,12 +85,12 @@ La shell di AWS chiude una richiesta dopo 8 µs. A 170 MHz si arriva a circa 6,7
 | disegno dell'innesto | 0 / 1 / 5 / 0 | con il giro dopo | corretti tutti prima del codice |
 | innesto, 1 | 0 / 0 / 4 / 2 | 0 / 0 / 2 / 3 | **pulito**; corretti tutti |
 | innesto, 2 | 0 / 0 / 1 / 5 | 0 / 0 / 0 / 4 | **pulito**; corretti tutti |
-| innesto, 3 | @R3G@ | @R3E@ | @R3@ |
+| innesto, 3 | 0 / 0 / 0 / 3 | 0 / 0 / 0 / 5 | **pulito**; corretti tutti |
 
 Rapporti in `gstack/`. Skill: `plan-eng-review` per il piano, `review` completa per il circuito e per l'innesto. Codex non è installato: il revisore esterno è un'altra istanza di Claude, che riceve solo i file e la domanda.
 **I due rilievi alti sul circuito:** se il clock si perdeva vicino al reset della shell il generatore non ripartiva più (ora ci riprova); la prova 1b falliva sempre per una variabile rimasta accesa (corretta). **L'alto del terzo giro:** lo stesso tipo di difetto, durante tutta la partenza dopo un reset della shell (circa 0,45 µs). Se il clock si perdeva lì, il circuito lo dava per perso e non ripartiva più: 0x34 lo diceva, ma serviva ricaricare l'immagine. Ora "perso" vale solo a code aperte (restano gli ultimi 16 ns, prova 4b); prima si ricomincia da capo. Era il secondo dello stesso tipo, quindi **ho cambiato metodo**: una prova nuova fa tutti i casi uno per uno (4b), e il banco a caso adesso rifiuta quel "perso". Quattro casi rossi su GitHub erano invece un errore del banco di prova. **Un difetto vero trovato dalle prove su GitHub:** 0x30 rispondeva prima che le code fossero riaperte (17 casi); ora la risposta aspetta.
 **Rilievo non corretto, con il motivo:** i nomi nei vincoli potrebbero prendere anche una LUT; a quel punto della sintesi non ci sono ancora LUT, e il controllo dopo guarda solo i registri.
-**L'alto sul disegno dell'innesto:** un percorso fra i due clock con il limite giusto ma in ritardo non lo diceva nessuno; ora la riga dice `passaggio=lento` e quel circuito non si usa. **I giri 1 e 2 dell'innesto hanno trovato solo casi rari nella lettura di una corsa andata male** (per esempio il consiglio di ripagare una corsa uguale a quella fallita). Erano due volte lo stesso tipo di difetto, quindi **ho cambiato metodo**: ora ogni parola che la regola riconosce ha il suo testo di prova, e la corsa con l'opzione del generatore accesa si prova dal lancio alla risposta.
+**L'alto sul disegno dell'innesto:** un percorso fra i due clock con il limite giusto ma in ritardo non lo diceva nessuno; ora la riga dice `passaggio=lento` e quel circuito non si usa. **I tre giri dell'innesto non hanno trovato nessun difetto nel circuito.** Quasi tutti erano nella lettura di una corsa (per esempio il consiglio di ripagarne una uguale a quella fallita); in più un valore sbagliato accettato al lancio, due vincoli che le prove non proteggevano e una prova di K1 rotta dall'innesto (`memory_mask_check.py`, corretta e rifatta: stesso risultato). Nella lettura della corsa era due volte lo stesso tipo di difetto, quindi **ho cambiato metodo**: ora ogni parola che la regola riconosce ha il suo testo di prova, e la corsa con l'opzione del generatore accesa si prova dal lancio alla risposta.
 
 ## 5. Che cosa manca
 1. La prossima sintesi, che si paga e la decide Mirco, dirà i due clock veri. **Che frequenza chiedere si decide prima di lanciarla**: i core si contano al più a quella.

@@ -100,7 +100,7 @@ ORDER = ("Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifa
          'non si decide niente; (2) build fermata dal tempo massimo: NON RIESCE; (3) la riga finale della regola con i numeri di un circuito instradato e '
          'collegato tutto ("post_route: collegato tutto" o "post_route.VIOLATED: collegato tutto"): V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC '
          'UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE, tranne quando non riesce a piazzare i clock: '
-         'se è il generatore del clock dei core (MMCM) ed era senza FNX_MMCM_CASCADE=1 è SENZA NUMERI, se no il programma si ferma e non si decide niente; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA '
+         "se l'unico errore è un generatore di clock dietro un altro (cascata di MMCM) ed era senza FNX_MMCM_CASCADE=1 è SENZA NUMERI, se no il programma si ferma e non si decide niente; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA "
          'NUMERI non si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.')
 # The exception to "one attempt, then B": the same words in the other two documents
 EXCEPTION = ("Una sola eccezione: se dopo la correzione la v4 è ancora sotto, ma il pezzo più lento di tutti è la porta dell'host, si corregge lei e si chiede a Mirco un'altra "
@@ -206,6 +206,7 @@ def risposta(s, oggi, scambio, host, repeats=0, memoria=None, clock=TETTO, aws=N
 
 # words of an error of placement that is about the clocks, and says nothing about the core
 CLOCK_WORDS = ('MMCM', 'BUFG', 'u_clock', 'clk_core', 'clk_main_a0', 'clk_hbm_ref', 'clock region', 'clock partition', 'clock nets?', 'clock placer')
+CIRCUIT_ERROR = r'ERROR: \[(Place |Route |DRC UTLZ-)'            # there was no room, or no way to connect it
 CLOCK_PLACE = rf'(?i)ERROR: \[Place .*({"|".join(CLOCK_WORDS)})'
 CASCADE_PAIR = r'ERROR: \[Place .*Sub-optimal placement for an? \S*MMCM\S*-\S*MMCM\S* '       # one generator that feeds another: the only one FNX_MMCM_CASCADE=1 is for
 
@@ -276,14 +277,17 @@ def read_run(text):
     clocks = [x for x in errors if re.match(CLOCK_PLACE, x)]        # where the clocks go says nothing about the core
     if clocks:
         cascade = any('cascade of the MMCM on' in '|'.join(x) for x in of('clock_kit'))
-        pair = [x for x in clocks if re.match(CASCADE_PAIR, x)]
-        others = [x for x in clocks if x not in pair and 'Clock Placer failed' not in x]       # that line only repeats that there was an error
-        if pair and not others and not cascade:
+        # [Place 30-99] only repeats that there was an error
+        others = [x for x in errors if re.match(CIRCUIT_ERROR, x) and not re.match(CASCADE_PAIR + r'|ERROR: \[Place 30-99\]', x)]
+        if not others and not cascade and any(re.match(CASCADE_PAIR, x) for x in clocks):
             return NO_NUMBERS, None, 'Vivado non riesce a piazzare il generatore del clock dei core: si rilancia con FNX_MMCM_CASCADE=1'
         already = ' e FNX_MMCM_CASCADE=1 c\'era già' if cascade else ''
+        apart = [x for x in others if x not in clocks]
+        if apart:
+            raise Unreadable(f'Vivado dà insieme un errore dei clock{already} ({clocks[0][:150]}) e un altro ({apart[0][:150]}). Non si rilancia: decide Claude con gstack')
         raise Unreadable(f'Vivado non riesce a piazzare i clock{already}: {(others or clocks)[0][:150]}. Non dice niente sul core e non conta come tentativo. '
                          'La stessa corsa finirebbe uguale: non si rilancia, decide Claude con gstack')
-    if any(re.match(r'ERROR: \[(Place |Route |DRC UTLZ-)', x) for x in errors):
+    if any(re.match(CIRCUIT_ERROR, x) for x in errors):
         return FAILED, None, 'Vivado dà un errore di posto, di piazzamento o di instradamento'
     if unrouted:
         return FAILED, None, 'il circuito instradato non è collegato tutto'
@@ -423,6 +427,10 @@ def check_runs():
         out, again = from_run(run(stopped + text), '1'), from_run(run(kit + stopped + text), '1')
         assert ('\nSENZA NUMERI: ' in out and 'si rilancia con FNX_MMCM_CASCADE=1' in out and 'strada B' not in out) if advice else out.startswith('NON SI DECIDE NIENTE: Vivado non riesce a piazzare i clock: '), out
         assert again.startswith("NON SI DECIDE NIENTE: Vivado non riesce a piazzare i clock e FNX_MMCM_CASCADE=1 c'era già: ") and 'non si rilancia' in again, again
+    for other in ('ERROR: [DRC UTLZ-1] Resource utilization: LUT as Logic over-utilized', place + '640] Place Check : This design requires more CLB LUTs', 'ERROR: [Route 35-7] x'):
+        for text in (other + more + pair, pair + more + generic + more + other, track + more + other):
+            out = from_run(run(stopped + text), '1')
+            assert out.startswith('NON SI DECIDE NIENTE: Vivado dà insieme un errore dei clock (ERROR: [Place 30-') and other[:40] in out and 'CASCADE' not in out and 'strada B' not in out, out
     # too early, or not read: said with every number of cores, and nothing else changes. A setup that is not met says nothing, nor do the lines of 24/12 or a run without numbers
     for before in ('', built(324)):
         plain = from_run(run(before + two()), '1')

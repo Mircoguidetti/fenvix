@@ -28,7 +28,7 @@ Parole: **passaggio** = il pezzo dove un segnale va da un clock all'altro; **cod
 | Clock che deve tenere lo scambio | 250 MHz | quello dei core |
 
 **Scelta: A.** Costa meno tempo e non tocca la parte PCIe già provata.
-**Il rischio di A:** lo scambio deve tenere 250 MHz. Per Yosys il suo percorso più lungo va da 0,84 a 1,07 volte quello del core (secondo il ritardo messo per i fili). Il core in Vivado ha fatto 229,9 MHz, quindi lo scambio starebbe fra 215 e 275 (STIMATO). Lo dice solo la prossima sintesi, che va fatta comunque.
+**Il rischio di A:** lo scambio deve tenere 250 MHz. Per Yosys il suo percorso più lungo va da 0,84 a 1,07 volte quello del core (secondo il ritardo messo per i fili). Il core in Vivado ha fatto 229,9 MHz, quindi lo scambio starebbe fra 215 e 275 (STIMATO). (Conti con il core di prima di K1: con quello di oggi, che per Yosys è più lento, sono da 0,79 a 0,99 volte.) Lo dice solo la prossima sintesi, che va fatta comunque.
 **Se non li tiene:** prima registri in più dentro lo scambio; se non bastano, B, con le stesse code spostate alle porte della shell.
 
 ## 2. Chi genera il clock lento
