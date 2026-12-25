@@ -28,7 +28,7 @@ namespace {
 constexpr int NS = 250;                                             // of a cycle
 constexpr int FILES = 100000;                                       // the first number of a file of the DMA: + 16 * slot + 1 if it comes from the card
 constexpr uint32_t EXCHANGE = V4_CL_EXCHANGE;
-enum { NONE, STUCK, WRITE_ERROR, READ_ERROR, COMMAND, CL_ERROR, DEAD, REFUSED, BELL };          // what can go wrong during a run
+enum { NONE, STUCK, WRITE_ERROR, READ_ERROR, COMMAND, CL_ERROR, DEAD, REFUSED, BELL, CLOCK };          // what can go wrong during a run
 
 struct Bench {
     int lead, all, used, a, pace;                                   // lead: slots before the first one, without the exchange
@@ -47,6 +47,7 @@ struct Bench {
     uint32_t n = 0;                                                 // the last N written in FPGA 0
     uint64_t calls = 0, resets = 0, cleaned = 0;                    // cleaned: when the errors of a CL were last cleared, ns
     int trouble = NONE, countdown = 0, victim = 0, drop = 0, half = 0, refuse = 0, fail = 0;
+    uint32_t says = 0;                                              // the same for the clock of its cores
     uint32_t identity = 0, version = 0;                             // not 0: what the CL of FPGA `other` says it is
     int other = 0;
     int files = 0;                                                  // of the DMA, and BAR0: open
@@ -71,10 +72,59 @@ struct Bench {
     uint64_t false_bell = 0;
     int64_t fill_at_start = 0;                                      // see bench_fill_at_start
     int filled = -1;
+#ifdef TWO_CLOCKS
+    // The clock of the cores, one for each FPGA with a frequency and a phase of its own, as the bench of the circuit does (cl-v4-clock/bench/
+    // clock_cores.py): times in ps, every edge up to 1 % early or late. The generator: in reset, or broken, no `locked` and sooner or later no
+    // clock; it is good again 300 cycles after its reset
+    struct Clock { uint64_t shell = 4000, core = 1, stops = 0, locks = 0; double period = 5000; bool runs = true, broken = false; };
+    Clock clocks[8];
+    void cores_until_shell(int f) {
+        Clock &c = clocks[f];
+        auto &v = *x[f];
+        if (v.mmcm_rst) {
+            if (v.locked) c.stops = c.shell;
+            v.locked = 0, c.broken = false, c.locks = c.shell + 300 * 4000;
+        } else if (!v.locked && !c.broken && c.shell > c.locks) {
+            v.locked = 1, c.stops = 0;
+            if (!c.runs) c.runs = true, c.core = c.shell - 3999;
+        }
+        if (c.stops && c.shell > c.stops) c.runs = false;
+        for (; c.runs && c.core <= c.shell; c.core += (uint64_t)(c.period * (0.99 + 0.02 * (double)rng(1 << 20) / (1 << 20)))) {
+            v.contextp()->time(c.core);
+            v.clk_core = 1;
+            v.eval();
+            if (!f) core_cycles++;
+            v.clk_core = 0;
+            v.eval();
+        }
+        v.contextp()->time(c.shell);
+        c.shell += 4000;
+    }
+    void lose_clock(int f) {
+        x[f]->locked = 0;
+        clocks[f].broken = true;
+        clocks[f].stops = clocks[f].shell + 1 + rng(3) * rng(400000);
+    }
+    bool no_clock(int f) { return clocks[f].broken || !x[f]->locked; }
+    void connect_shell() {                                          // again: it forgets the error that the circuit has answered with
+        for (auto &v : x) v->pcis_awvalid = v->pcis_wvalid = v->pcis_arvalid = 0;
+        finta_collega(all, pointers.data(), [](void *q, int f) { auto &b = *(Bench *)q; if (b.only >= 0) b.alone(f); else b.step(); }, this);
+        finta_opzioni(rng.g(), 0);
+    }
+#else
+    void cores_until_shell(int) {}
+    void lose_clock(int) { bad("this circuit has one clock only"); }
+    bool no_clock(int) { return false; }
+    void connect_shell() {}
+#endif
+    uint64_t core_cycles = 0;                                       // of FPGA 0, on its own clock
+    int64_t clock_after = 0;                                        // see bench_lose_clock
+    int clock_of = -1;
     int stagger = 0;                                                // cycles between the start of an FPGA and that of the next one
 
     Bench(int lead_, bool cleared_, int all_, int used_, int a_, uint64_t seed, const Timing &t, int pace_)
         : lead(lead_), all(all_), used(used_), a(a_), pace(pace_), cleared(cleared_), rng(seed), mem((size_t)9 * XS_PAGE, 0x4000000000ull, rng) {
+        Verilated::time(0);
         Verilated::randReset(2);
         Verilated::randSeed((int)(seed % 0x7FFFFFFE) + 1);
         mem.t = t;
@@ -87,6 +137,15 @@ struct Bench {
         if (!mkdtemp(name)) { bad("mkdtemp"); return; }
         dir = name;
         lock = dir + "/lock";
+#ifdef TWO_CLOCKS
+        Verilated::fatalOnError(false);
+        const double mhz = 170 + (double)rng(80001) / 1000;         // whatever its register says
+        for (int f = 0; f < all; f++) {
+            clocks[f].period = 1e6 / mhz * (1 + ((double)rng(101) - 50) * 1e-6), clocks[f].core = 1 + rng(6000);
+            x[f]->clk = x[f]->clk_core = 0, x[f]->locked = 1;
+            x[f]->eval();
+        }
+#endif
         load_afi();
         finta_collega(all, pointers.data(), [](void *q, int f) { auto &b = *(Bench *)q; if (b.only >= 0) b.alone(f); else b.step(); }, this);
         finta_opzioni(seed, 0);
@@ -131,6 +190,7 @@ struct Bench {
     // ---- time
     uint64_t now() const { return mem.cycle * NS + jump; }
     void alone(int f) {                                             // one cycle of FPGA f, with the bus still: for the long loads
+        cores_until_shell(f);
         auto &v = *x[f];
         v.clk = 0;
         v.m_awready = v.m_wready = v.m_arready = v.m_bvalid = v.m_rvalid = 0;
@@ -140,6 +200,7 @@ struct Bench {
     }
     void step() {
         mem.advance();
+        if (clock_of >= 0 && --clock_after < 0) lose_clock(clock_of), clock_of = -1;
         if (trouble == BELL && happened) memcpy(&mem.m[(size_t)8 * XS_PAGE + fnxs_bell_offset(a) + 8 * (size_t)victim], &false_bell, 8);
         if (mem.on) for (int f = 0; f < used; f++) {                // the referee must know what the host has read
             uint64_t v;
@@ -148,6 +209,7 @@ struct Bench {
         }
         if (trouble == STUCK && !happened && --countdown <= 0) mem.aw_shut = mem.w_shut = true, happened = mem.cycle;
         for (int f = 0; f < all; f++) {
+            cores_until_shell(f);
             auto &v = *x[f];
             v.clk = 0;
             mem.drive(f, &v);
@@ -162,6 +224,7 @@ struct Bench {
         }
         if (!happened && ((trouble == WRITE_ERROR && mem.p[victim].spoil_w < 0) || (trouble == READ_ERROR && mem.p[victim].spoil_r < 0))) happened = mem.cycle;
         if (mem.errors) bad("bus: " + mem.first_error);
+        for (auto &v : x) if (v->contextp()->gotError()) bad("an $error of the circuit or of the generator of the clock: see the output");
     }
     void relax() {
         for (uint64_t i = 1 + rng(pace); i; i--) step();
@@ -172,6 +235,7 @@ struct Bench {
             if (access(victim, V4_CL_DIRECT + 4 * V4_R_ERRORS)) happened = mem.cycle;
         } else if (trouble == CL_ERROR) half_a_word(victim), happened = mem.cycle;
         else if (trouble == DEAD) dead[victim] = true, happened = mem.cycle;
+        else if (trouble == CLOCK) bench_clock(rng(3000)), happened = mem.cycle;
         else if (trouble == REFUSED) refused = true, happened = mem.cycle;
         else if (trouble == BELL) {                                 // the bell of the victim, in the memory of the host, says that it has sent more than a ring holds
             memcpy(&false_bell, &mem.m[(size_t)8 * XS_PAGE + fnxs_bell_offset(a) + 8 * (size_t)victim], 8);
@@ -180,6 +244,8 @@ struct Bench {
             step();
         }
     }
+
+    void bench_clock(int64_t after) { clock_of = victim, clock_after = after; }
 
     // ---- what the program does
     uint32_t access(int f, uint32_t offset) {
@@ -222,6 +288,7 @@ struct Bench {
         if (overtakes) *v = (uint32_t)before;
         if (offset == V4_CL_ID && identity && f == other) *v = identity;
         if (offset == V4_CL_VERSION && version && f == other) *v = version;
+        if (offset == V4_CL_CLOCK && says && f == other) *v = says;
         if (offset == V4_CL_WORDS) *v += words_before;
         if (offset == V4_CL_WORDS && late_now) {                    // some looks later they are there; before the last one the host is still for 200 ms
             *v = words;
@@ -333,6 +400,7 @@ struct Bench {
             bytes = 8 * (size_t)rng.between(1, bytes / 8 - 1);
         }
         // for the PCIe all goes well: what is read is all ones (AWS_Shell_Interface_Specification.md, "All PCIe cycles are terminated with non-error responses")
+        if (no_clock(f)) return from_card ? memset(data, 0xFF, bytes) : data, (ssize_t)bytes;  // so says CL.md §2: the shell does not pass on the error of the CL
         if (dead[f]) return from_card ? memset(data, 0xFF, bytes) : data, (ssize_t)bytes;
         // a signal in the middle: the driver stops the engine, some words have gone, and it says ETIMEDOUT (libxdma.c). None if they are blocked
         sigset_t blocked;
@@ -353,6 +421,10 @@ struct Bench {
         if (pf_scegli(f)) bad(std::string("DMA: ") + finta_errore());
         for (auto &p : {std::make_pair((size_t)0, from), std::make_pair(to, bytes)})
             if (p.first < p.second && pf_dma(from_card, (char *)data + p.first, p.second - p.first, address + p.first)) bad(std::string("DMA: ") + finta_errore());
+        if (no_clock(f)) {                                          // it has gone away meanwhile
+            if (wrong.find("resp diverso da OKAY") != std::string::npos) wrong.clear(), connect_shell();
+            if (from_card) memset(data, 0xFF, bytes);
+        }
         if (from_card) memset((char *)data + from, 0xFF, to - from);
         only = -1;
         return wrong.empty() ? (ssize_t)bytes : -1;
@@ -437,8 +509,12 @@ void bench_relax(Bench *b) { b->relax(); }
 void bench_stagger(Bench *b, int cycles) { b->stagger = cycles; }
 void bench_pass(Bench *b, int cycles) { for (int i = 0; i < cycles; i++) b->step(); }
 void bench_load_afi(Bench *b) { b->load_afi(); }
-// 0: calls of the program; 1: cycles; 2: resets of the cores; 3: files of the DMA and BAR0 still open; 4, 5: its reads and writes, registers and DMA
-uint64_t bench_count(Bench *b, int i) { return i > 3 ? b->accesses[i - 4] : i == 0 ? b->calls : i == 1 ? b->mem.cycle : i == 2 ? b->resets : (uint64_t)b->files; }
+// 0: calls of the program; 1: cycles; 2: resets of the cores; 3: files of the DMA and BAR0 still open; 4, 5: its reads and writes, registers and DMA;
+// 6: cycles of the cores of FPGA 0
+uint64_t bench_count(Bench *b, int i) {
+    if (i == 6) return b->core_cycles ? b->core_cycles : b->mem.cycle;
+    return i > 3 ? b->accesses[i - 4] : i == 0 ? b->calls : i == 1 ? b->mem.cycle : i == 2 ? b->resets : (uint64_t)b->files;
+}
 long bench_lengths(Bench *b, uint32_t *out, long most) {
     long n = 0;
     for (uint32_t v : b->lengths) if (n < most) out[n++] = v;
@@ -460,6 +536,17 @@ int bench_happened(Bench *b) {
     if (b->trouble == WRITE_ERROR || b->trouble == READ_ERROR) return b->looked[b->victim] > b->happened + 2000 ? 1 : 2;
     return 1;
 }
+// FPGA f loses the clock of its cores after so many cycles; it comes back when its AFI is loaded again. 0: this circuit has one clock only
+int bench_lose_clock(Bench *b, int f, int64_t after) {
+    b->clock_of = -1;
+#ifdef TWO_CLOCKS
+    if (f >= 0) b->clock_of = f, b->clock_after = after;
+    return 1;
+#else
+    return (void)f, (void)after, 0;
+#endif
+}
+void bench_clock_says(Bench *b, int f, uint32_t v) { b->other = f; b->says = v; }
 void bench_drop(Bench *b, int writes) { b->drop = writes; }         // the next blocks sent with the DMA are lost
 void bench_fail(Bench *b, int reads) { b->fail = reads; b->part_gone = false; }           // the next reads with the DMA fail, on a card that is well
 void bench_refuse(Bench *b, int writes) { b->refuse = writes; }     // the next times that the exchange is turned on, one of its registers cannot be written

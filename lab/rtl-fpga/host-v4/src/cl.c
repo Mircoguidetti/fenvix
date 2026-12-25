@@ -10,6 +10,7 @@
 
 #define MOST (V4_DMA_MOST / V4_DMA_BYTES)       /* words in one call of the DMA */
 #define WRITES_LAND_NS 100000000u               /* a DMA write that has not arrived after this long is lost */
+#define CLOCK_STARTS_NS 1000000u        /* after an AFI has been loaded the cores have their clock in 0.4 ms at most: CL.md §2 */
 #define LOOKS 8                 /* at a register just written: if the shell lets a read overtake a write is not documented */
 #define DIRECT 16u              /* registers of the machine with an address of their own on BAR0 */
 
@@ -43,13 +44,22 @@ static int does_not_answer(const fnx_cl *c, uint32_t f, char *err) {
 }
 /* An access that the CL does not answer in time is ended by the shell, and nobody says so: a write is thrown away, a read is all ones
  * (AWS_Shell_Interface_Specification.md; How_To_Detect_Shell_Timeout.md). So all ones are never believed, here and in cl_read, however many
- * times they come: whoever can really find them in a register has another way to know. */
+ * times they come: whoever can really find them in a register has another way to know. In the same way the CL itself answers for the bridge, while
+ * the cores have no clock: V4_CL_NO_CLOCK is believed only if they have it. */
+static int has_clock(fnx_cl *c, uint32_t f, uint32_t *clock, char *err);
 static int peek(fnx_cl *c, uint32_t f, uint32_t offset, uint32_t *v, char *err) {
   for (int i = 0; i < LOOKS; i++) {
     if (aws_peek(&c->b[f], offset, v)) return fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): register %#x cannot be read", f, c->xs.slot[f], offset);
-    if (*v != UINT32_MAX) return 0;
+    if (*v == UINT32_MAX) continue;
+    return *v == V4_CL_NO_CLOCK && offset < V4_CL_EXCHANGE && offset != V4_CL_CLOCK ? has_clock(c, f, &(uint32_t){0}, err) : 0;
   }
   return does_not_answer(c, f, err);
+}
+/* The clock of the cores is not that of the shell, and can go away: then the DMA moves nothing, and says that all is well */
+static int has_clock(fnx_cl *c, uint32_t f, uint32_t *clock, char *err) {
+  TRY(peek(c, f, V4_CL_CLOCK, clock, err));
+  if (!*clock || (*clock & (V4_CLOCK_THERE | V4_CLOCK_LOST)) == V4_CLOCK_THERE) return 0;
+  return fail(err, FNXRT_EMACHINE, "FPGA %u (slot %d): the clock of its cores %s: load its AFI again", f, c->xs.slot[f], *clock & V4_CLOCK_LOST ? "has been lost" : "is not there");
 }
 static int write_and_look(fnx_cl *c, uint32_t f, uint32_t offset, uint32_t v, uint32_t wanted, char *err) {
   uint32_t got = ~wanted;
@@ -108,13 +118,14 @@ static int cl_read(void *x, uint32_t f, uint32_t a, uint64_t *d, uint32_t n, cha
     uint32_t v = 0;
     const int e = peek(c, f, direct(a), &v, err);
     *d = v;
-    if (e != FNXRT_EMACHINE) return e;
+    if (v != UINT32_MAX) return e;
     /* 32 ones: the DMA gives the register with 32 zeros above, or 64 ones */
     return aws_dma_read(&c->b[f], (uint64_t)a * V4_DMA_BYTES, d, V4_DMA_BYTES) || *d == UINT64_MAX ? e : 0;
   }
   for (uint32_t i = 0; i < n; i += MOST)
     if (aws_dma_read(&c->b[f], (uint64_t)(a + i) * V4_DMA_BYTES, d + i, (size_t)(n - i < MOST ? n - i : MOST) * V4_DMA_BYTES))
       return fail(err, FNXRT_EBACKEND, "FPGA %u (slot %d): the DMA from %#x has failed", f, c->xs.slot[f], a + i);
+  TRY(has_clock(c, f, &(uint32_t){0}, err));
   for (uint32_t i = 0; i < n; i++) if (d[i] == UINT64_MAX) return does_not_answer(c, f, err);  /* a core and the sizes never hold 64 ones */
   return 0;
 }
@@ -241,15 +252,28 @@ static uint64_t cl_now(void *x) { (void)x; return aws_now(); }
 static void cl_relax(void *x) { (void)x; aws_relax(); }
 
 /* ---- opening and closing ---- */
+static int wait_for_clock(fnx_cl *c, uint32_t f, uint32_t *clock, char *err) {
+  const uint64_t since = aws_now();
+  for (;;) {
+    const int late = aws_now() - since > CLOCK_STARTS_NS, e = has_clock(c, f, clock, err);
+    if (!e || late) return e;
+    aws_relax();
+  }
+}
 static int prepare(fnx_cl *c, char *err) {
+  uint32_t first = 0, clock = 0;
   for (uint32_t f = 0; f < (uint32_t)c->xs.host.all; f++) {
     const char *wrong = aws_attach(&c->b[f], c->xs.slot[f]);
     uint32_t id = 0, version = 0;
     if (wrong) return fail(err, FNXRT_EBACKEND, "slot %d: %s", c->xs.slot[f], wrong);
+    TRY(wait_for_clock(c, f, &clock, err));
     TRY(peek(c, f, V4_CL_ID, &id, err));
     TRY(peek(c, f, V4_CL_VERSION, &version, err));
     if (id != V4_CL_IDENTITY || version != V4_CL_VERSION_1)
       return fail(err, FNXRT_EBACKEND, "slot %d: identity %#x, version %u: it is not the CL of this program", c->xs.slot[f], id, version);
+    if (!f) first = clock;
+    if (clock != first) return fail(err, FNXRT_EBACKEND, "slot %d: its cores run at %u tenths of MHz, those of slot %d at %u: they are not the same AFI", c->xs.slot[f],
+                                    clock >> V4_CLOCK_SHIFT, c->xs.slot[0], first >> V4_CLOCK_SHIFT);
   }
   return cl_reset(c, err);
 }

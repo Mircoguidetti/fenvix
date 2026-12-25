@@ -241,9 +241,9 @@ def group_deliver():
             says = 'pauses all the time' in L.fnxrt_warnings(x.s.rt.r).decode()
             x.start(100, 100000)
             x.m.cl.bench_pass(x.m.b, 4000)
-            j0, c0 = x.register(0, V['V4_R_J']), x.m.cl.bench_count(x.m.b, 1)
+            j0, c0 = x.register(0, V['V4_R_J']), x.m.cl.bench_count(x.m.b, 6)
             x.m.cl.bench_pass(x.m.b, 100000)
-            j1, c1 = x.register(0, V['V4_R_J']), x.m.cl.bench_count(x.m.b, 1)
+            j1, c1 = x.register(0, V['V4_R_J']), x.m.cl.bench_count(x.m.b, 6)
             real = (c1 - c0) / (j1 - j0)
             work = work or int(real)                                # with the shortest period, that has no room for it
             may = 'may pause' in L.fnxrt_warnings(x.s.rt.r).decode()
@@ -256,13 +256,13 @@ def group_states():
     doc, istr = next((d, i) for n, d, i in chip.small() if n == 'counter')
     seen = []
     with Room(dict(doc, W=64), istr, SMALL) as x:
-        for wait in range(120):
-            x.start(200 + wait)
+        for wait in range(200):
+            x.start(200 + wait, 4)                                  # long enough for the first look to find it running
             x.m.cl.bench_pass(x.m.b, wait)
             seen.append(x.register(0, V['V4_R_STATE']))
             x.m.cl.bench_pass(x.m.b, 300)
     want = [V[n] for n in ('V4_RUNNING', 'V4_DRAINING', 'V4_STOPPED')]
-    assert list(dict.fromkeys(seen)) == want and set(seen[60:]) == {V['V4_STOPPED']}, f'the states after the start: {seen}'      # the shell's times are a little random
+    assert list(dict.fromkeys(seen)) == want and set(seen[160:]) == {V['V4_STOPPED']}, f'the states after the start: {seen}'      # the shell's times are a little random
 
 
 def group_cycle():
@@ -438,15 +438,69 @@ def group_rereads():
     assert said[0][0] == said[0][1] > 0 and said[1][0] > said[1][1], f'messages read again: {said}'
 
 
+
+def group_clock():
+    """the clock of the cores: not there yet, lost, of another frequency"""
+    if not circuit.two_clocks():
+        return print('   this circuit has one clock only: nothing to look at')
+    doc, istr = next((d, i) for n, d, i in chip.small() if n == 'counter')
+    lost, why = 'the clock of its cores has been lost: load its AFI again', C.create_string_buffer(cl.ERR)
+    for what in ('a register', 'the same through the DMA', 'a memory', 'a word written', 'a register written', 'the errors'):
+        with Room(dict(doc, W=64), istr, SMALL) as x:
+            b, m, port = x.m.cl, x.m.b, x.m.port
+            x.s.run(3, 0)
+            b.bench_lose_clock(m, 0, 0)
+            for _ in range(600):
+                b.bench_relax(m)
+            said = b.bench_register(m, 0, 0x34)
+            assert said & 0xffff == 2, f'the clock has been lost, and register 0x34 says {said:#x}'
+            text = ''
+            if what == 'the errors':
+                text = why.value.decode() if C.CFUNCTYPE(C.c_int, C.c_void_p, C.c_char_p)(port.f[7])(port.x, why) else ''
+            elif 'written' in what:
+                text = x.m.write(0, 1 << 18 if what == 'a word written' else 0x80000007, [5])[1]
+            else:
+                try:
+                    x.m.read(0, 1 << 18 if what == 'a memory' else 0x80000006, 2 if what == 'the same through the DMA' else 1)
+                except AssertionError as e:
+                    text = str(e)
+            assert lost in text, f'{what}, and the clock has been lost: {text!r}'
+            x.m.shut()
+            c, h = cl.Config(), C.c_void_p()
+            b.bench_config(m, C.byref(c))
+            for says, text in ((said, lost), (2000 << 16, 'the clock of its cores is not there: load its AFI again')):
+                b.bench_clock_says(m, 0, says)
+                e = b.fnx_cl_open(C.byref(h), C.byref(c), why)
+                assert e and text in why.value.decode(), f'opened with {says:#x} in 0x34: {e} {why.value.decode()}'
+            b.bench_clock_says(m, 0, 0)
+            b.bench_load_afi(m)
+            x.m.open()                                              # the clock is not there at once: the opening waits for it
+            x.s.rt = lib.Rt(x.s.name, x.m.backend)
+            x.s.load()
+            x.s.run(3, 0)
+            x.s.check_same()
+    doc, istr = __import__('reset').cl_cores.full_program(cl.CONFS[0], 2, True)
+    with Room(doc, istr, cl.CONFS[0]) as x:                         # two FPGAs, and one says that it runs faster
+        x.m.shut()
+        c, h = cl.Config(), C.c_void_p()
+        x.m.cl.bench_config(x.m.b, C.byref(c))
+        x.m.cl.bench_clock_says(x.m.b, 1, 2250 << 16 | 1)
+        e = x.m.cl.fnx_cl_open(C.byref(h), C.byref(c), why)
+        assert e and re.search(r'run at 2250 tenths of MHz, those of slot \d at 2000: they are not the same AFI', why.value.decode()), why.value.decode()
+        x.m.cl.bench_clock_says(x.m.b, 0, 0)
+        x.m.open()
+
+
 GROUPS = {n[6:]: f for n, f in list(globals().items()) if n.startswith('group_')}
 
 
 # ---------------------------------------------------------------------------------------------- the numbers changed one at a time
 # who must see a number: `runs`, if it is not here
 SEEN_BY = dict(V4_RUNNING='states', V4_DRAINING='states', V4_R_CYCLE='cycle', V4_MAX_VCPL='vcpl', V4_MAX_Q='q', V4_MAX_ROWS='rows', V4_ROW='rows', V4_MAX_BATCHES='built',
-               V4_MAX_LANES='built', V4_QUEUE_MARGIN='queue', V4_BATCH_CYCLES='deliver', V4_X_REREADS='rereads', V4_CL_ALL_ERRORS='cl', V4_R_ERRORS='errors')
+               V4_MAX_LANES='built', V4_QUEUE_MARGIN='queue', V4_BATCH_CYCLES='deliver', V4_X_REREADS='rereads', V4_CL_ALL_ERRORS='cl', V4_R_ERRORS='errors', V4_CL_CLOCK='clock', V4_CL_NO_CLOCK='clock',
+               V4_CLOCK_THERE='clock', V4_CLOCK_LOST='clock', V4_CLOCK_SHIFT='clock')
 # not one more and one less: those that are not a number of the circuit, or that count by bits or by bytes
-INSTEAD = dict(V4_THE_MACHINE=(0, 1 << 30), V4_CL_ALL_ERRORS=(0x0F, 0x1E, 0x20), V4_DMA_BYTES=(4, 16),
+INSTEAD = dict(V4_THE_MACHINE=(0, 1 << 30), V4_CL_ALL_ERRORS=(0x0F, 0x1E, 0x20), V4_DMA_BYTES=(4, 16), V4_CLOCK_LOST=(1, 4),
                V4_X_REREADS=(21, 23, 24, 31), V4_DMA_MOST=(16384,))                                # how much the driver takes in one call: with less there are only more calls
 
 
@@ -460,7 +514,7 @@ def changes(name, v):
 def changed(job):
     """(name, value, group, what happened, text)"""
     name, v, group = job
-    d = os.path.join(WORK, f'{name}_{v}_{group}', 'host-v4')
+    d = os.path.join(WORK, f'{os.getpid()}-{name}_{v}_{group}', 'host-v4')
     shutil.rmtree(os.path.dirname(d), ignore_errors=True)
     for part in ('src', 'include', 'tests'):
         shutil.copytree(os.path.join(HOST, part), os.path.join(d, part), ignore=shutil.ignore_patterns('__pycache__'))
@@ -498,6 +552,10 @@ def changed(job):
 def all_changes(a):
     values = numbers(HOST)
     jobs = [(n, x, SEEN_BY.get(n, 'runs')) for n, v in values.items() for x in changes(n, v) if not a.only or n in a.only][a.part[0]::a.part[1]]
+    import circuit
+    if not circuit.two_clocks():
+        jobs = [x for x in jobs if x[2] != 'clock']                 # nobody could see them
+        print('this circuit has one clock only: the numbers of the clock of the cores are not tried')
     assert set(SEEN_BY) | set(INSTEAD) <= set(values), 'a name that the header does not have'
     bad = 0
     with concurrent.futures.ThreadPoolExecutor(a.processes) as pool:

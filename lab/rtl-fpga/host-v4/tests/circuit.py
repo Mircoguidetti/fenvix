@@ -1,8 +1,11 @@
 """Builds the whole CL with the bench of `machines/cl.cpp` as a library, for given sizes. The list of the files is that of
 `cl-v4-exchange/sources.txt`, never one of ours.
 
+With a clock of its own for the cores (cl-v4-clock) the top of the bench gets the wires of that clock from the bench of that circuit, never from here.
+
 HOST_V4_CIRCUIT: `lab/rtl-fpga` of another checkout, to try the circuit that is on the branch today. HOST_V4_SOURCES: another folder with our
 src/ and include/, for the faults. HOST_V4_SAN=1: our C and the bench with the sanitizers."""
+import ast
 import fcntl
 import hashlib
 import importlib.util
@@ -13,6 +16,7 @@ import subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.normpath(os.path.join(HERE, '..', '..'))
 CIRCUIT = os.environ.get('HOST_V4_CIRCUIT', LAB)
+CLOCK = os.path.join(CIRCUIT, 'cl-v4-clock', 'bench')
 OURS = os.environ.get('HOST_V4_SOURCES', os.path.join(HERE, '..'))
 MACHINES = os.path.join(HERE, '..', 'machines')                      # the bench keeps its own map also when ours has a fault
 BUILD = os.path.join(os.environ.get('HOST_V4_CL_BUILD', '/tmp/host-v4'), 'cl')
@@ -44,7 +48,30 @@ def sources():
     spec.loader.exec_module(m)
     with open(m.SOURCES, encoding='utf-8') as f:
         inc = [os.path.join(CIRCUIT, x.split()[1]) for x in f if x.startswith('inc ')]
-    return [*m.cl_files(), os.path.join(CIRCUIT, 'cl-v4-exchange', 'bench', 'cl_top.sv')], inc
+    top = os.path.join(CIRCUIT, 'cl-v4-exchange', 'bench', 'cl_top.sv')
+    return ([*m.cl_files(), top] if not two_clocks() else [os.path.join(CLOCK, 'jitter.sv'), os.path.join(CLOCK, 'xilinx_models.sv'), *m.cl_files(), top_with_clocks(top)]), inc
+
+
+def two_clocks():
+    return os.path.exists(CLOCK)
+
+
+def top_with_clocks(top):
+    """cl_top.sv with the changes that clock_cores.py makes to it: the list TOP over there, read and not run"""
+    with open(os.path.join(CLOCK, 'clock_cores.py'), encoding='utf-8') as f:
+        changes = next(ast.literal_eval(x.value) for x in ast.parse(f.read()).body if isinstance(x, ast.Assign) and getattr(x.targets[0], 'id', '') == 'TOP')
+    with open(top, encoding='utf-8') as f:
+        text = f.read()
+    for old, new in changes:
+        assert text.count(old) == 1, f'cl_top.sv and clock_cores.py do not go together: {old!r}'
+        text = text.replace(old, new)
+    folder = os.path.join(BUILD, 'top-' + hashlib.sha256(text.encode()).hexdigest()[:16])
+
+    def make(to):
+        with open(os.path.join(to, 'part'), 'w', encoding='utf-8') as f:
+            f.write(text)
+        os.replace(os.path.join(to, 'part'), os.path.join(to, 'cl_top.sv'))
+    return once(folder, 'cl_top.sv', make)
 
 
 def once(folder, result, make):
@@ -106,7 +133,7 @@ def library(sizes):
     c_heads += [here('..', 'runtime-host', 'include', x) for x in ('fnx_rt.h', 'fnx_backend.h')]
     heads += [*(os.path.join(LAB, 'runtime-host', 'include', x) for x in ('fnx_rt.h', 'fnx_backend.h')), os.path.join(f3, 'banco', 'piattaforma_cl.h'), os.path.join(f3, 'host', 'piattaforma.h')]
     # our folder may be a copy: its "../../runtime-host" and "../../exchange-shell" are links there
-    flags = ['-fPIC', '-msse4.2', *(['-O1', '-g', '-fsanitize=address,undefined', '-fno-sanitize-recover=all'] if SAN else ['-O2']), '-isystem', SDK]
+    flags = ['-fPIC', '-msse4.2', *(['-O1', '-g', '-fsanitize=address,undefined', '-fno-sanitize-recover=all'] if SAN else ['-O2']), *(['-DTWO_CLOCKS'] if two_clocks() else []), '-isystem', SDK]
     bench = os.path.join(BUILD, 'bench-' + key_of([*cpp, *heads, *both], os.path.basename(c), flags))
     folder = os.path.join(BUILD, 'library-' + key_of([*c_files, *c_heads, *both], os.path.basename(bench)))
 

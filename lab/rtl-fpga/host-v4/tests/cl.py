@@ -51,7 +51,7 @@ def library(sizes):
     for name, returns, takes in (('bench_new', V, [I, I, I, I, I, u64, V, I]), ('bench_free', None, [V]), ('bench_wrong', C.c_char_p, [V]), ('bench_config', None, [V, V]),
                                  ('bench_pace', None, [V, I]), ('bench_pass', None, [V, I]), ('bench_stagger', None, [V, I]), ('bench_load_afi', None, [V]), ('bench_count', u64, [V, I]),
                                  ('bench_lengths', C.c_long, [V, V, C.c_long]), ('bench_trouble', None, [V, I, I, I]), ('bench_happened', I, [V]), ('bench_relax', None, [V]),
-                                 ('bench_drop', None, [V, I]), ('bench_half', None, [V, I]), ('bench_refuse', None, [V, I]), ('bench_fail', None, [V, I]), ('bench_error', None, [V, I]), ('bench_identity', None, [V, I, u32, u32]), ('bench_lose', None, [V, I, C.c_int64, u64]), ('bench_how_lost', u64, [V, V]), ('bench_late', None, [V, I]), ('bench_scatter', None, [V, u32]), ('bench_pattern', None, [V, u64, u32]), ('bench_lost', None, [V, I]), ('bench_register', u32, [V, I, u32]), ('bench_poke', None, [V, I, u32, u32]),
+                                 ('bench_lose_clock', I, [V, I, C.c_int64]), ('bench_clock_says', None, [V, I, u32]), ('bench_drop', None, [V, I]), ('bench_half', None, [V, I]), ('bench_refuse', None, [V, I]), ('bench_fail', None, [V, I]), ('bench_error', None, [V, I]), ('bench_identity', None, [V, I, u32, u32]), ('bench_lose', None, [V, I, C.c_int64, u64]), ('bench_how_lost', u64, [V, V]), ('bench_late', None, [V, I]), ('bench_scatter', None, [V, u32]), ('bench_pattern', None, [V, u64, u32]), ('bench_lost', None, [V, I]), ('bench_register', u32, [V, I, u32]), ('bench_poke', None, [V, I, u32, u32]),
                                  ('bench_fill', I, [V, C.c_int64]), ('bench_fill_at_start', None, [V, C.c_int64]), ('bench_filled', I, [V]), ('bench_die', None, [V, V]),
                                  ('fnx_cl_open', I, [V, V, C.c_char_p]), ('fnx_cl_port', None, [V, V]), ('fnx_cl_close', I, [V, V, C.c_char_p])):
         f = getattr(so, name)
@@ -105,6 +105,12 @@ class Machine:
         c, err = Config(), C.create_string_buffer(ERR)
         self.h, self.v = C.c_void_p(), C.c_void_p()
         self.cl.bench_config(self.b, C.byref(c))
+        for f, says, text in self.other_clocks():
+            self.cl.bench_clock_says(self.b, f, says)
+            e = self.cl.fnx_cl_open(C.byref(self.h), C.byref(c), err)
+            assert e and text in err.value.decode() and not self.h, f'opening with the clock of FPGA {f} at {says:#x}: {e} {err.value.decode()}'
+            assert not self.cl.bench_count(self.b, 3), 'files of the DMA or BAR0 left open'
+        self.cl.bench_clock_says(self.b, 0, 0)
         if self.r.random() < .3:                                    # the AFI of another program
             self.cl.bench_identity(self.b, self.r.randrange(self.all), *self.r.choice([(0x464E5832, 0), (0, 2)]))
             e = self.cl.fnx_cl_open(C.byref(self.h), C.byref(c), err)
@@ -122,6 +128,17 @@ class Machine:
         e = self.cl.fnx_cl_open(C.byref(self.h), C.byref(c), err)
         assert e == 0, f'opening: {e} {err.value.decode()} {self.wrong()}'
         self.opened()
+
+    def two_clocks(self):
+        return bool(self.cl.bench_lose_clock(self.b, -1, 0))
+
+    def other_clocks(self):
+        """now and then, (FPGA, what its register of the clock says, the text of the error)"""
+        if self.two_clocks() and self.r.random() < .15:
+            yield self.r.randrange(self.all), 2000 << 16, 'is not there: load its AFI again'
+            yield self.r.randrange(self.all), 2000 << 16 | 2, 'has been lost: load its AFI again'
+            if self.all > 1:
+                yield self.r.randrange(self.all), 2250 << 16 | 1, 'they are not the same AFI'
 
     def opened(self):
         port = Port()
@@ -238,6 +255,8 @@ class Scenario(chip.Scenario):
             self.b.next_cycle = self.ref.j
             self.b.err_out.add(self.ref.j + r.randint(0, 9))
             self.rt.run(20, 0, s)
+        if how == 'loses its clock':
+            self.lose_clock()
         L.fnxrt_close(self.rt.r)
         self.rt.r = None
         if how == 'dies':
@@ -253,13 +272,42 @@ class Scenario(chip.Scenario):
             m.trouble(0, 0)
             m.cl.bench_load_afi(m.b)
         else:
-            m.shut()
-            if how == 'loads the AFI':
+            m.shut()                                                # without the clock of the cores too: the exchange has another one
+            if how == 'loses its clock' and r.random() < .3:
+                c, err = Config(), C.create_string_buffer(ERR)
+                m.cl.bench_config(m.b, C.byref(c))
+                e = m.cl.fnx_cl_open(C.byref(m.h), C.byref(c), err)
+                assert e == lib.EMACHINE and 'has been lost: load its AFI again' in err.value.decode(), f'opening without the clock: {e} {err.value.decode()}'
+            if how in ('loads the AFI', 'loses its clock'):
                 m.cl.bench_load_afi(m.b)
         m.new_pace()
         m.open()
         m.check()
         self.tally['another program: the one before ' + how] += 1
+
+    def lose_clock(self):
+        """an FPGA loses the clock of its cores, sooner or later, whatever the library is doing: until then all is right, then an error that says so"""
+        r, m, S = self.r, self.f, chip.sequences
+        self.rt.drop()
+        for x in (self.b.failed, self.b.err_in, self.b.err_out, self.b.too_wide):
+            x.clear()
+        self.b.next_cycle = self.ref.j
+        m.cl.bench_lose_clock(m.b, r.randrange(m.used), r.randrange(r.choice([1, 3000, 100000])))
+        for _ in range(1000):
+            what = r.choice(['deposit', 'read', 'snapshot', 'run', 'run', 'held inputs', 'load'])
+            try:
+                if what == 'read':
+                    S.Scenario.check_same(self)
+                elif what in ('run', 'held inputs'):
+                    self.run(r.randint(1, 20), S.HELD if what != 'run' else r.choice([S.STREAMING, S.REACTIVE]))
+                else:
+                    getattr(self, what)()
+            except (AssertionError, KeyError, lib.LibError) as e:
+                why = L.fnxrt_error(self.rt.r).decode()
+                assert 'the clock of its cores has been lost: load its AFI again' in why, f'{what} without the clock of the cores: {type(e).__name__} {e} | {why}'
+                self.tally[f'the clock of the cores lost, {what}'] += 1
+                return
+        raise AssertionError('the clock of the cores has gone away, and nobody has seen it')
 
 
 def life(seed, r, conf):
@@ -560,7 +608,7 @@ def sequence(seed, steps):
                     for i in range(steps):
                         machine.new_pace()
                         x = r.random()
-                        if OFTEN and x < .3:
+                        if OFTEN and OFTEN != ['lost_clock'] and x < .3:
                             globals()[OFTEN[0]](*(s, r)[:1 + (OFTEN[0] in ('bad_loads', 'lost_access', 'late_words'))])
                         elif x < .12:
                             goes_wrong(s, r)
@@ -581,8 +629,10 @@ def sequence(seed, steps):
                     if n + 1 < how_many and r.random() < .6:        # the next program finds the machine as an error leaves it
                         goes_wrong(s, r, load=False)
                         s.tally['another program after an error, without a load'] += 1
+                    elif OFTEN == ['lost_clock']:
+                        s.reopen('loses its clock')
                     elif r.random() < .5:
-                        how = r.choice(['dies', 'dies', 'closes', 'loads the AFI', 'falls off'])
+                        how = r.choice(['dies', 'dies', 'closes', 'loads the AFI', 'falls off', *['loses its clock'] * 2 * machine.two_clocks()])
                         s.reopen(how)
                     tally.update(s.tally)
                 finally:
@@ -650,7 +700,7 @@ def main():
     a.add_argument('--first', type=int, default=0)
     a.add_argument('--steps', type=int, default=10)
     a.add_argument('--processes', type=int, default=4)
-    a.add_argument('--often', choices=['dead_state', 'bad_loads', 'dead_load', 'lost_access', 'late_words'])
+    a.add_argument('--often', choices=['dead_state', 'bad_loads', 'dead_load', 'lost_access', 'late_words', 'lost_clock'])
     a.add_argument('--trouble', type=int, choices=list(TROUBLES))
     a.add_argument('--openings', type=int, default=0, help='1: every point of the road; n: one in n, from the point --first')
     a.add_argument('--among', type=int, nargs=2, default=(0, None), help='with --openings: only the points from one number to another')

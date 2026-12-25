@@ -10,6 +10,9 @@ import signal
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import circuit  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOST = os.path.dirname(HERE)
 WORK = os.path.join(os.environ.get('HOST_V4_BUILD', '/tmp/host-v4'), 'faults')
@@ -27,6 +30,8 @@ TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'machine', '--proc
          'opening': ['cl.py', '--openings', '40', '--first', '7', '--processes', '1', '--one'],
          'third': ['cl.py', '--openings', '2', '--fpgas', '3', '--kind', '1', '--among', '79', '111', '--processes', '1', '--one'],
          'programs': ['cl.py', '--sequences', '80', '--first', '60000', '--steps', '1', '--processes', '1', '--one'],
+         'clock': ['map.py', '--groups', 'clock'],
+         'loses': ['cl.py', '--sequences', '16', '--first', '100', '--steps', '1', '--often', 'lost_clock', '--processes', '1', '--one'],
          'bell': ['cl.py', '--sequences', '8', '--first', '30000', '--processes', '1', '--one', '--trouble', '8']}
 OTHERS = 'fnxs_host.h'                                              # of scambio-pcim: not ours, but the clearing of the rings is there
 # name, test, file, text, instead (the text must be there exactly once)
@@ -115,12 +120,12 @@ FAULTS = [
     ('registers of the exchange that cannot be reached', 'reset', 'cl.c', 'return c->xs.register_errors == c->refused ? 0', 'return c ? 0'),
     ('errors of the CL not read', 'cl', 'cl.c', 'if (cl | exchange)', 'if (exchange)'),
     ('errors of the exchange not read', 'cl', 'cl.c', 'if (cl | exchange)', 'if (cl)'),
-    ('a register that does not answer is believed', 'cl', 'cl.c', '  return does_not_answer(c, f, err);\n}\nstatic int write_and_look', '  return 0;\n}\nstatic int write_and_look'),
+    ('a register that does not answer is believed', 'cl', 'cl.c', '  return does_not_answer(c, f, err);\n}\n/* The clock', '  return 0;\n}\n/* The clock'),
     ('a register that does not answer is not asked again', 'lost', 'cl.c', 'for (int i = 0; i < LOOKS; i++) {\n    if (aws_peek', 'for (int i = 0; i < 1; i++) {\n    if (aws_peek'),
     ('a count of the words that has not come', 'map', 'cl.c', 'TRY(peek(c, f, V4_CL_WORDS, &before, err));', '(void)peek(c, f, V4_CL_WORDS, &before, err);'),
     ('a count of the words that ends at all ones', 'map', 'cl.c', 'if (before + n == UINT32_MAX) {', 'if (0) {'),
     ('the word more on the registers before', 'map', 'cl.c', 'V4_MACHINE(V4_Z_REG, V4_R_ERRORS), &nothing', 'V4_MACHINE(V4_Z_REG, V4_R_J), &nothing'),
-    ('a register that is all ones', 'map', 'cl.c', 'if (e != FNXRT_EMACHINE) return e;', 'return e;'),
+    ('a register that is all ones', 'map', 'cl.c', 'if (v != UINT32_MAX) return e;', 'return e;'),
     ('a register that does not answer to the DMA either', 'map', 'cl.c', ' || *d == UINT64_MAX ? e : 0;', ' ? e : 0;'),
     ('a register that the DMA cannot read', 'map', 'cl.c', 'return aws_dma_read(&c->b[f], (uint64_t)a * V4_DMA_BYTES, d, V4_DMA_BYTES) ||', 'return (0 & aws_dma_read(&c->b[f], (uint64_t)a * V4_DMA_BYTES, d, V4_DMA_BYTES)) ||'),
     ('a DMA that fails half way', 'dead', 'aws.c', 'return done == bytes ? 0 : -1;', 'return done ? 0 : -1;'),
@@ -129,6 +134,11 @@ FAULTS = [
     ('signals that stay blocked', 'cl', 'aws.c', '  (void)pthread_sigmask(SIG_SETMASK, &before, NULL);\n', ''),
     ('any CL is good', 'cl', 'cl.c', 'if (id != V4_CL_IDENTITY || version != V4_CL_VERSION_1)', 'if (0)'),
     ('the slot that does not stop', 'cl', 'cl.c', 'if (fnxs_status(&c->xs.host, f) != FNXS_STOPPED) n +=', 'if (fnxs_status(&c->xs.host, f) == FNXS_STOPPED) n +='),
+    # the clock of the cores: only on a circuit that has it
+    ('the answer of a CL without clock is believed', 'clock', 'cl.c', '? has_clock(c, f, &(uint32_t){0}, err) : 0;', '? 0 : 0;'),
+    ('the clock is not looked at after a DMA', 'loses', 'cl.c', '  TRY(has_clock(c, f, &(uint32_t){0}, err));\n', ''),
+    ('no time for the clock to start', 'clock', 'cl.c', '#define CLOCK_STARTS_NS 1000000u', '#define CLOCK_STARTS_NS 0u'),
+    ('FPGAs with two different clocks', 'clock', 'cl.c', 'if (clock != first)', 'if (0)'),
     # reset
     ('reset: the exchange stays on', 'reset', 'cl.c', 'if (fnxs_turn_off(h)) return does_not_stop(c, err);', '(void)does_not_stop;'),
     ('reset: the cores are not', 'reset', 'cl.c', 'TRY(write_and_look(c, f, V4_CL_RESET, 1, 1, err));', ''),
@@ -185,7 +195,7 @@ FAULTS = [
 def one(fault):
     """(name, test, what happened, seen); without a text to change it is the library as it is"""
     name, test, file, old, new = fault
-    d = os.path.join(WORK, name.replace(' ', '_'), 'host-v4')
+    d = os.path.join(WORK, f"{os.getpid()}-{name.replace(' ', '_')}", 'host-v4')
     shutil.rmtree(os.path.dirname(d), ignore_errors=True)
     for part in ('src', 'include', 'tests'):
         shutil.copytree(os.path.join(HOST, part), os.path.join(d, part), ignore=shutil.ignore_patterns('__pycache__'))
@@ -225,6 +235,9 @@ def main():
     a.add_argument('--processes', type=int, default=4)
     a = a.parse_args()
     todo = [x for x in FAULTS if not a.only or any(t in x[0] or t == x[1] for t in a.only)][a.part[0]::a.part[1]]
+    if not circuit.two_clocks():
+        todo = [x for x in todo if x[1] not in ('clock', 'loses')]
+        print('this circuit has one clock only: the faults of the clock of the cores are not tried')
     bad = 0
     with concurrent.futures.ThreadPoolExecutor(a.processes) as pool:
         # first the library without a fault: a test that fails anyway sees nothing
