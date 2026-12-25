@@ -1,0 +1,58 @@
+# The tests of lab/rtl-fpga/unseen-faults on lr10 (docs/rtl-fpga/unseen-faults/PIANO.md): four free standard machines, a quarter of the states each.
+# Starts only when this file or the trigger file changes. The chip Verilog has no license: every machine downloads it and builds everything by itself;
+# only logs come out.
+name: unseen-faults
+on:
+  push:
+    branches: [claude/project-thread-koupff]
+    paths:
+      - .github/workflows/unseen-faults.yml
+      - lab/rtl-fpga/unseen-faults/ci-trigger.txt
+defaults:
+  run:
+    shell: bash          # with pipefail
+permissions:
+  contents: read
+concurrency:
+  group: unseen-faults
+  cancel-in-progress: false
+jobs:
+  lr10:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: [0, 1, 2, 3]
+    env:
+      DEST: /home/runner/strumenti
+      FNX_STRUMENTI: /home/runner/strumenti
+      DEMO: /home/runner/parendi
+      W: /home/runner/lr10p
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the compiler and the converter are read from git at their commits
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          update-environment: false
+        id: py
+      - name: packages, disk and swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get update -q
+          sudo apt-get install -y -q autoconf bison clang lld llvm python3-venv make g++ perl numactl
+          [ -x /usr/bin/python3.11 ] || sudo ln -s "${{ steps.py.outputs.python-path }}" /usr/bin/python3.11    # the path convert.sh uses
+          sudo fallocate -l 24G /swap-fnx && sudo chmod 600 /swap-fnx && sudo mkswap /swap-fnx && sudo swapon /swap-fnx
+          free -g; df -h / | tail -1; nproc
+      - name: tools
+        run: bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/tools.log" 2>&1 || { tail -20 "$RUNNER_TEMP/tools.log"; exit 1; }
+      - name: lr10
+        run: bash lab/rtl-fpga/unseen-faults/check_lr10.sh ${{ matrix.part }} "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lr10-${{ matrix.part }}
+          path: ${{ runner.temp }}/out
