@@ -38,7 +38,12 @@ if ! same src "$SRC"; then
   echo "$SRC" > "$W/src.made-from"
 fi
 cat "$W/src.log"
-GEN=$(cat "$G"/*.py "$G"/guscio_comune* "$HERE"/../fase2/{modello,compilatore,motore}/*.{py,cpp,h} "$F1"/fnxir/*.py "$W"/src/{chip.fnx,chip_sync.sv,rapporto.json} 2> /dev/null | sha256sum)
+# the files that genera.py loads, from Python itself, the C++ beside them, and its inputs
+LOADED=$("$PY" -I -c 'import os, sys; sys.path.insert(0, sys.argv[1]); import genera
+root = os.path.realpath(sys.argv[1] + "/..")
+print("\n".join(sorted({os.path.realpath(m.__file__) for m in list(sys.modules.values()) if (getattr(m, "__file__", None) or "").startswith((root, sys.argv[1]))})))' "$G")
+[ "$(wc -l <<< "$LOADED")" -gt 8 ] || die "the files of genera.py could not be listed"
+GEN=$(cat $LOADED "$G"/guscio_comune* "$HERE"/../fase2/modello/*.cpp "$W"/src/{chip.fnx,chip_sync.sv,rapporto.json} | sha256sum)
 if ! same gen "$GEN"; then
   # the assertions of the Rocket and the index of its registers (limits 3 and 7 of RISULTATI-g4.md) are accepted here: they
   # are in the report and at the top of the wrapper

@@ -15,6 +15,12 @@ F=(--fnx "$W/base/four.fnx")
 g plain "${F[@]}" --verilog "$W/plain.sv" --rapporto "$W/report.json" || { echo "NOT AS EXPECTED: the chip without assert"; e=1; }
 g none "${F[@]}" --verilog "$W/plain.sv" && e=1; says "$W/none.log" "without --rapporto" "stops without the report of the converter"
 g stop "${F[@]}" --verilog "$W/assert.sv" --rapporto "$W/report.json" && e=1; says "$W/stop.log" "four: DISPLAY x1, STOP x1" "stops on the assert"
+chip 'if (x == 5) $writememh("o.hex", mm);' | sed 's/^  always/  reg [3:0] mm [0:3];\n  always/' > "$W/write.sv"
+g write "${F[@]}" --verilog "$W/write.sv" --rapporto "$W/report.json" && e=1; says "$W/write.log" "four: WRITEMEM x1" "stops on \$writememh"
+chip 'if (x == 5) hook(3);' | sed 's/^  always/  import "DPI-C" task hook(input int a);\n  always/' > "$W/dpi.sv"
+g dpi "${F[@]}" --verilog "$W/dpi.sv" --rapporto "$W/report.json" && e=1; says "$W/dpi.log" "four: DPI import x1" "stops on a C function"
+echo '{}' > "$W/empty.json"
+g empty "${F[@]}" --verilog "$W/plain.sv" --rapporto "$W/empty.json" && e=1; says "$W/empty.log" "not a report" "stops on an empty report"
 g accept "${F[@]}" --verilog "$W/assert.sv" --rapporto "$W/report.json" --accetta-rapporto || e=1
 says "$W/accept/guscio_four.sv" "^// ATTENZIONE.*four: DISPLAY x1, STOP x1" "accepted: at the top of the wrapper"
 says "$W/accept/guscio_four.txt" "ACCETTATO.*four: DISPLAY x1, STOP x1" "accepted: in the report"

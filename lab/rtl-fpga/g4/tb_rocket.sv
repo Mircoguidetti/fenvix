@@ -110,7 +110,8 @@ module tb;
   // program has its stack at the other end), in the second KB of the peripherals at 0x60000000 (through the chip and out of
   // its mmio port; the program uses the first words) and, for the reads,
   // in the rest of the 64 KB of the large Rocket (its cache writes lines back), in the boot ROM, in the first KB of the
-  // peripherals and in the pending bits of the interrupt controller. The attributes are at random, the bursts legal (INCR)
+  // peripherals and in the pending bits of the interrupt controller. The attributes are at random, the bursts INCR,
+  // FIXED or WRAP (WRAP only with 2 or 4 words, as AXI4 wants)
   wire front_aw_ready, front_w_ready, front_b_valid, front_ar_ready, front_r_valid, front_r_bits_last;
   wire [7:0] front_b_bits_id, front_r_bits_id;
   wire [1:0] front_b_bits_resp, front_r_bits_resp;
@@ -130,7 +131,9 @@ module tb;
   reg [23:0] attributes = 0;
   wire [7:0] front_aw_bits_len = aw_len ^ {8{turn[`TURN_REQUEST]}};
   wire [2:0] front_aw_bits_size = aw_size ^ {3{turn[`TURN_REQUEST]}}, front_ar_bits_size = ar_size ^ {3{turn[`TURN_REQUEST]}};
-  wire [1:0] front_aw_bits_burst = 1 ^ {2{turn[`TURN_REQUEST]}}, front_ar_bits_burst = 1 ^ {2{turn[`TURN_REQUEST]}};
+  function [1:0] burst(input [7:0] len, input [1:0] x); burst = x == 3 && len[0] ? 2 : x != 0; endfunction
+  wire [1:0] front_aw_bits_burst = burst(aw_len, attributes[1:0]) ^ {2{turn[`TURN_REQUEST]}};
+  wire [1:0] front_ar_bits_burst = burst(ar_len, attributes[3:2]) ^ {2{turn[`TURN_REQUEST]}};
   wire front_w_bits_last = (w_left == 0) ^ turn[`TURN_REQUEST], front_aw_bits_lock, front_ar_bits_lock;
   wire [2:0] front_aw_bits_prot, front_ar_bits_prot;
   wire [3:0] front_aw_bits_cache, front_ar_bits_cache, front_aw_bits_qos, front_ar_bits_qos;
@@ -219,7 +222,7 @@ module tb;
             0, 1: ar_addr <= 32'h80000000 + 64 * ($random(s) & LINES);
             2: ar_addr <= 32'h10000 + 64 * ($random(s) & 15);
             3: begin ar_addr <= 32'h0c001000; ar_len <= 0; ar_size <= 2; end
-            default: ar_addr <= 32'h60000000 + 64 * ($random(s) & 31);
+            default: ar_addr <= 32'h60000000 + 32 * ($random(s) & 63);
           endcase
         end
       end

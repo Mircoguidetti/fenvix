@@ -823,8 +823,10 @@ def _intervallo(n, tipi):
     return (0, (1 << w) - 1) if w else None
 
 
-# statements that print, stop, or write outside, in Verilator's last tree (an `assert` or `assume` is there as DISPLAY and STOP)
-EFFECTS = ('DISPLAY', 'STOP', 'FINISH', 'FOPEN', 'FOPENMCD', 'FCLOSE', 'FFLUSH', 'SYSTEMT', 'SYSTEMF', 'DUMPCTL', 'CSTMT', 'CSTMTUSER')
+# statements that print, stop, write outside or change how the bench prints, in Verilator's last tree (an `assert` or `assume`
+# is there as DISPLAY and STOP; a `cover` prints nothing and is not here); the calls of C functions (DPI) are counted apart
+EFFECTS = ('DISPLAY', 'STOP', 'FINISH', 'FOPEN', 'FOPENMCD', 'FCLOSE', 'FFLUSH', 'SYSTEMT', 'SYSTEMF', 'DUMPCTL', 'CSTMT', 'CSTMTUSER',
+           'WRITEMEM', 'STACKTRACET', 'TIMEFORMAT', 'MONITOROFF', 'FSEEK', 'FREWIND', 'FUNGETC', 'ASSERTCTL')
 
 
 def effects(modules):
@@ -835,6 +837,8 @@ def effects(modules):
     for m in modules:
         found = list(_nodi(m.get('stmtsp'), EFFECTS))
         count = {k: sum(n['type'] == k for n in found) for k in EFFECTS}
+        dpi = [f for f in _nodi(m.get('stmtsp'), ('FUNC', 'TASK')) if f.get('dpiImport')]
+        found, count['DPI import'] = found + dpi, len(dpi)
         if found:
             rows.append(f'{m.get("name")}: {", ".join(f"{k} x{v}" for k, v in count.items() if v)} (first at {found[0].get("loc")}): '
                         f'assertions, prints or stops of the chip that the wrapper does not have')
@@ -2370,6 +2374,10 @@ def main():
         ap.error('serve --verilog, --fnx o tutti e due')
     if a.rapporto and not a.fnx:
         ap.error('--rapporto goes with --fnx: from --verilog the converter gives it')
+    if a.rapporto:
+        report = json.load(open(a.rapporto))
+        if not isinstance(report, dict) or not {'scartate', 'avvisi'} <= set(report):
+            ap.error(f'{a.rapporto} is not a report of the converter (it has no `scartate` and `avvisi`)')
     if a.accetta_rapporto and not a.verilog:
         ap.error('--accetta-rapporto con il solo --fnx non serve: senza sorgente non c\'è né il rapporto del '
                  'convertitore né l\'albero di Verilator')
@@ -2379,7 +2387,7 @@ def main():
         try:
             direttive = chip_directives(a.verilog, a.top) if a.verilog else None
             unico, letti = testo_unico(a.verilog, a.o, a.top) if a.verilog else (None, [])
-            f, rapporto = (PR.fnx_da_testo(open(a.fnx).read()), json.load(open(a.rapporto)) if a.rapporto else None) \
+            f, rapporto = (PR.fnx_da_testo(open(a.fnx).read()), report if a.rapporto else None) \
                 if a.fnx else PR.fnx_e_rapporto([unico], a.top)
         except ErroreGuscio:
             raise

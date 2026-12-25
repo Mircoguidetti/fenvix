@@ -8,6 +8,7 @@ suite nomi nomi-rotto
 suite largo largo-piu segno x lettore
 comb 500:539
 comb 540:579
+comb 580:619
 comb 180:219
 comb 220:259
 comb 260:299
