@@ -17,7 +17,10 @@ Codice provato: commit 48655716, file originali mai toccati. Contratto: `scambio
 | `fnxs_receive` | regole del bus, letture, campanelli, righe, crediti, CRC | in corso: 118 proprietà su 144 provate, nessuna violazione | per sempre, quando saranno tutte provate | originale, misure vere (24 letture in volo) |
 | `fnx4_raccolta`, `fnx4_consegna`, `fnx4_passo` | proprietà scritte; prime corse, fermate a metà: nessuna violazione fino al ciclo 10 circa (raccolta), 12 (consegna, con reset di 3 cicli), 13 (passo) | in corso | limitata | originali, con parametri piccoli |
 
-Guasti messi apposta: 63 visti su 63 (8 `exchange_skid`, 22 `exchange_ocl_tap`, 33 `fnxs_exchange`). Altri 113 sono scritti e ancora da far girare (38 `fnxs_send`, 32 `fnxs_receive`, 43 `fnx4_*`).
+Guasti messi apposta: 101 visti su 101 (8 `exchange_skid`, 22 `exchange_ocl_tap`, 33 `fnxs_exchange`, 38 `fnxs_send`). Altri 75 sono scritti e ancora da far girare (32 `fnxs_receive`, 43 `fnx4_*`). Non sono tutti visti allo stesso modo:
+- 63 dei primi tre moduli e 15 di `fnxs_send`: una corsa vera, dal reset, arriva a violare proprio la proprietà pensata per quel guasto;
+- 8 di `fnxs_send`: la prova di quella proprietà non passa più;
+- 15 di `fnxs_send`: la prova si rompe prima, in una proprietà di dentro su cui quella si appoggia. La prova intera quindi vede il guasto, ma non è dimostrato che la proprietà di fuori lo vedrebbe da sola. L'elenco è in `results/step-faults.tsv`.
 
 **Come leggere "per sempre".** Due pezzi: (1) la prova controlla i primi 3 cicli dopo il reset; (2) da qualunque stato in cui valgono tutte le proprietà, valgono anche al ciclo dopo. Insieme fanno una prova per qualunque numero di cicli. Per il pezzo 2 servono anche proprietà "di dentro" (nomi `i_…`), che guardano i registri del modulo. Quelle che contano per chi sta fuori si chiamano `a_…`.
 

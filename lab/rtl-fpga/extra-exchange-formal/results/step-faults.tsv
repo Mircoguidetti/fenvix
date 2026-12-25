@@ -12,7 +12,7 @@ send-ind--crc	a_crc	SEEN by i_t_z3, not by a_crc	95
 send-ind--e-lot	a_e_lot	SEEN by a_e_lot	33
 send-ind--e-off	a_e_off	SEEN by a_e_off	36
 send-ind--h-fixed	a_h_fixed	SEEN by i_h1, not by a_h_fixed	204
-send-ind--h-lot	a_h_lot	NOT SEEN (unknown)	331
+send-ind--h-lot	a_h_lot	SEEN by i_t_z1, not by a_h_lot	88
 send-ind--h-zero	a_h_zero	SEEN by i_h1, not by a_h_zero	103
 send-ind--idle	a_idle	SEEN by a_idle	85
 send-ind--idle-lines	a_idle_lines	SEEN by a_idle_lines	45
