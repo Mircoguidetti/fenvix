@@ -1,6 +1,9 @@
 #!/bin/bash
 # What a machine of .github/workflows/big-memories.yml does. Usage: run.sh tools | run.sh "stages 0,1" | run.sh "every 1/4" | run.sh "host 1/2" | run.sh "same 4" | run.sh "small v4 1000 200"
 # The same commands work in the container, with DEST where the tools are.
+# "graft ...": the tests of the owners on this checkout, where the six changes are in the real files, against the common branch just before (BASE):
+#   graft every K/N | mutants K N | guasti | compiler | lane-faults | host-faults K/N | same N | exchange ARGUMENTS | host ARGUMENTS | lane ARGUMENTS | g4 small
+BASE=bb6db3f5
 set -euo pipefail
 export DEST=${DEST:-$HOME/strumenti} PYTHONDONTWRITEBYTECODE=1
 HERE=$(cd "$(dirname "$0")/.." && pwd); S=${SCRATCH:-$HOME/big}; PY=$DEST/venv/bin/python
@@ -11,6 +14,46 @@ if [ "$1" = tools ]; then
 fi
 set +u; source "$DEST/ambiente.sh"; set -u
 read -r what a b c <<< "$1"
+if [ "$what" = graft ]; then
+  L=$(cd "$HERE/.." && pwd); ROOT=$(cd "$L/../.." && pwd); rest=${1#graft $a}; read -ra rest <<< "$rest"; export FNX_STRUMENTI=$DEST
+  copy() { # before: BASE, with a commit; after: the same commit, and the files of this checkout on it: owners_faults.py looks at what has changed since the commit
+    mkdir -p "$S/$1"; git -C "$ROOT" archive $BASE lab/rtl-fpga docs/rtl-fpga | tar -x -C "$S/$1"; git init -q "$S/$1"; git -C "$S/$1" add -A
+    git -C "$S/$1" -c user.name=check -c user.email=check@localhost commit -qm base
+    [ "$1" = before ] || { git -C "$ROOT" archive HEAD lab/rtl-fpga docs/rtl-fpga | tar -x -C "$S/$1"; git -C "$S/$1" add -AN; }
+    make -s -C "$S/$1/lab/rtl-fpga/runtime-host"
+  }
+  aws() { # as in memory-images/github/run.sh
+    bash "$L/fase3/f2/prendi_aws_cl.sh" "$HOME/aws-fpga-f3"
+    git clone -q --filter=blob:none --no-checkout https://github.com/aws/aws-fpga.git "$HOME/aws-fpga"
+    git -C "$HOME/aws-fpga" sparse-checkout set sdk/userspace
+    git -C "$HOME/aws-fpga" checkout -q c0671419010779e0ebcc136987ba2c8fd167b063
+    python3 -m venv "$DEST/venv-yosys"
+    "$DEST/venv-yosys/bin/pip" install -q --only-binary :all: yowasp-yosys==0.72.0.0.post1310 yowasp-runtime==1.96 wasmtime==47.0.1 click==8.5.1 platformdirs==4.16.0
+    "$DEST/venv-yosys/bin/yowasp-yosys" -V
+    export FNX_YOSYS=$DEST/venv-yosys/bin/yowasp-yosys AWS_FPGA_CL=$HOME/aws-fpga-f3 AWS_FPGA=$HOME/aws-fpga XCL_BUILD=$HOME/build
+  }
+  make -s -C "$L/runtime-host"
+  case $a in
+    every) copy before; copy after; "$PY" -I "$HERE/proofs/every_test.py" "$S/before" "$S/after" "$S/every" --part "$b" --jobs 2 ;;
+    mutants) cd "$L/compilatore-v4"; "$PY" coverage_check.py mutants --processes 4 --modules fronte compila4 controlla4 --part "$b" "$c" ;;
+    guasti) cd "$L/compilatore-v4"; "$PY" prove.py guasti --processi 4 | tail -12 ;;
+    compiler | lane-faults | host-faults) copy after; x=${a%-faults}; "$PY" -I "$HERE/proofs/owners_faults.py" "$S/after" "--$x" ${b:-} --jobs 4 ;;
+    same) copy before; copy after; "$PY" -I "$HERE/proofs/same.py" "$S/after" "$S/before" "$S/same" --one-in "$b" --jobs 4 ;;
+    exchange) aws; cd "$L/cl-v4-exchange"
+      python3 make_rtl.py --check | grep changed || true      # what these tests have not seen: only the changes of the graft
+      python3 make_rtl.py > /dev/null                         # only here: the list in the repository is written after the tests have passed
+      python3 run_tests.py "${rest[@]}" ;;
+    host) aws; cd "$L/host-v4"; make -s; python3 "tests/${rest[0]}" "${rest[@]:1}" ;;
+    lane) cd "$L/lane-compiler"; "$PY" "${rest[@]}" ;;
+    g4)
+      mkdir -p "$HOME/.cache/coursier"; sudo chmod 755 /root; sudo mkdir -p /root/.cache; sudo ln -sfn "$HOME/.cache/coursier" /root/.cache/coursier
+      bash "$L/installa-rocket.sh" > "$S/rocket.log" 2>&1 || { tail -20 "$S/rocket.log"; exit 1; }
+      python3 -m venv "$HOME/venv-slang"; "$HOME/venv-slang/bin/pip" install -q --only-binary :all: pyslang==9.1.0
+      SLANG=$HOME/venv-slang bash "$L/g4/prova_g4.sh" "$HOME/g4" "$b" ;;
+    *) echo "what is $a?"; exit 2 ;;
+  esac
+  exit
+fi
 mkdir -p "$S"
 tree() { [ -d "$S/$1" ] || "$PY" -I "$HERE/build_tree.py" "$S/$1" "${@:2}" > /dev/null; make -s -C "$S/$1/lab/rtl-fpga/runtime-host"; }
 make_tree() { tree tree; }
