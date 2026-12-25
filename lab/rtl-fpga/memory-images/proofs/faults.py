@@ -78,6 +78,7 @@ FAULTS = {
     'compila_v2.py loses the contents': ([(PHASE3, '    compila_fpga.program_images.check(doc, fnx, images, {})\n', WITHOUT)], [('values 1', 'phase3 source 1 0 0 0 0'), ('circuits two', 'compila_v2.py, A, python')]),
     'compila_fpga.py takes only the first image': ([(PHASE2, TAKE.format('f'), TAKE.format('f') + FIRST)], [('circuits two', r'compila_fpga.py, 1 FPGA, A, python(.|\n)*compila_fpga.py, 2 FPGAs, A, python')]),
     'compila_v2.py takes only the first image': ([(PHASE3, TAKE.format('fnx'), TAKE.format('fnx') + FIRST)], [('circuits two', 'compila_v2.py, A, python')]),
+    'compila_fpga.py moves no read ahead': ([(PHASE2, '    g, letture = ANT.anticipa(f, images=images)\n', '    g, letture = f, {}\n')], [('circuits rom_reg', 'compila_fpga.py, 2 FPGAs: less than 1 early reads')]),
     'the program of compila_fpga.py says that a fixed memory can change': ([(PHASE2, '        program_images.check(doc, f, images, {})\n', '    ' + ALL_LOADABLE), (PHASE2, '    program_images.check(doc, f, images, letture)\n', ALL_LOADABLE)],
                                                                            [('circuits later_initial', r'compila_fpga.py, 1 FPGA: .* fixed, and a new image was accepted(.|\n)*compila_fpga.py, 2 FPGAs: .* fixed, and a new image')]),
     'the program of compila_v2.py says that a fixed memory can change': ([(PHASE3, '    compila_fpga.program_images.check(doc, fnx, images, {})\n', ALL_LOADABLE)], [('circuits later_initial', 'compila_v2.py: .* fixed, and a new image was accepted')]),

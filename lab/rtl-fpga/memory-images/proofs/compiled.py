@@ -87,7 +87,7 @@ def early_sends(f, c, here, want, traces, seeds=40):
     return [f'{F} FPGA, --exchange: {e}' for e in errors]
 
 
-def older(f, want, seeds=40):
+def older(f, want, errors, seeds=40):
     """the same circuit through the two compilers of before, that take no state away: (name, program); with 2 FPGAs, divided so that at least `want` reads are moved ahead"""
     yield 'compila_fpga.py, 1 FPGA', compila_fpga.compila_fpga(f, 1, k=4)
     for s in range(seeds):
@@ -95,7 +95,7 @@ def older(f, want, seeds=40):
         if len(r[0].get('derivati', ())) >= want:
             break
     else:
-        raise SystemExit(f'compila_fpga.py, 2 FPGAs: less than {want} early reads with {seeds} divisions')
+        errors.append(f'compila_fpga.py, 2 FPGAs: less than {want} early reads with {seeds} divisions')
     yield 'compila_fpga.py, 2 FPGAs', r
     yield 'compila_v2.py', compila_v2.compila(f, k=4)
 
@@ -141,9 +141,10 @@ def prove(name, work, cycles):
         for keep in (True, False):
             for F in (1, 2):
                 p, n = compile_(f, F, keep, c.early or 1, os.path.join(here, f'p{F}{"k" if keep else ""}'), bool(c.road))
-                out['early'] = max(out['early'], n)
+                if F == 2:                                          # only there a read has a reason to be moved ahead
+                    out['early'] = max(out['early'], n)
                 yield f'{F} FPGA, {"all kept" if keep else "useless state taken away"}', p, keep
-        for where, (doc, prog, _info) in older(f, min(c.early, 1)):
+        for where, (doc, prog, _info) in older(f, min(c.early, 1), out['errors']):
             yield where, M.Programma(doc, prog, images=True), True
     for where, p, keep in programs():                               # the same questions to every compiler
         out['errors'] += [f'{where}, A, {k}: {v}' for k, v in compare(p, a, keep).items()]
