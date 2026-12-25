@@ -17,7 +17,9 @@ import programma as PR  # noqa: E402
 CASES = {'rules/key32.v': {'pre', 'sel'}, 'rules/below.v': None, 'rules/condition.v': {'good', 'm1', 'mode', 'sel'},
          'rules/labels.v': {'ka', 'kb', 'sel'}, 'rules/arm.v': {'err', 'ph', 'sel'}, 'rules/constants.v': {'sel'},
          'rules/first_value.v': {'sel', 'st'}, 'rules/shadow.sv': {'ph', 'q', 'sel', 'z'}, 'c1.v': {'mode', 'sel'}, 'dev.v': set()}
-BLOCKING = {'t', 'k', 'm', 'a__b', 'esc.x', 'x[1]', 'u__1.t', 'arr[0].t', 'arr[1].t', 'g[0].w', 'g[1].w', 'g[0].l.t', 'g[1].l.t', 'work.acc'}
+BLOCKING = {'t', 'k', 'm', 'a__b', 'esc.x', 'x[1]', 'u__1.t', 'arr[0].t', 'arr[1].t', 'u1.t', 'g[0].w', 'g[1].w', 'g[0].l.t', 'g[1].l.t', 'work.acc'}
+NAMES = {'u__031/w': 'u__031.w', 'u1/t': 'u1.t', 'u__1/t': 'u__1.t', 'g_0/w': 'g_0.w', 'g_0.w': 'g[0].w', 'g_1.l/t': 'g[1].l.t', 'g_0.u_1/t': 'g[0].u_1.t', 'st_2.t': 'st_2.t',
+         'arr_1/t': 'arr[1].t', 'esc.x': 'esc.x', 'x[1]': 'x[1]', 'a__b': 'a__b', 'acc': 'acc'}
 EARLY = {('early.v', 1): set(), ('early.v', 2): {'ptr'}, ('dev.v', 2): {'p'}}
 
 
@@ -68,8 +70,24 @@ def from_file(work):
 
 def with_equals(c, want):
     """the registers and memories that the chip writes with `=` at the edge"""
-    got = DC.blocking(*DC._tree(os.path.join(HERE, 'chips', c), os.path.basename(c).split('.')[0]))
+    got = DC.blocking(*DC._tree(os.path.join(HERE, 'chips', c), os.path.basename(c).split('.')[0])[:2])
     return got == want, f'{c}: written with `=` at an edge: {", ".join(sorted(got)) or "none"}'
+
+
+def with_names(c, want):
+    """every register of the engine has one name in the chip, and the names that look like another one are the right ones"""
+    chip, top = os.path.join(HERE, 'chips', c), os.path.basename(c).split('.')[0]
+    of = {e: p for p, e in DC._tree(chip, top)[2].items()}
+    f, _r, _p = PR.fewest_kept(chip, top)
+    lost = [x['nome'] for x in [*f.regs.values(), *f.mems.values()] if x['nome'] not in of]
+    wrong = {e: of.get(e) for e, p in want.items() if of.get(e) != p or e not in {r['nome'] for r in f.regs.values()}}
+    return not lost and not wrong, f'{c}: names: {len(f.regs)} registers, without a name {lost}, wrong {wrong}'
+
+
+def twice(c):
+    """two variables that the converter would call the same: none has a name"""
+    names = DC._tree(os.path.join(HERE, 'chips', c), 'twice')[2]
+    return not any(p.startswith(('x/y', 'x.y')) for p in names) and 'q' in names, f'twice: two variables with one name have none: {" ".join(sorted(names))}'
 
 
 def without(c, found, work):
@@ -77,7 +95,7 @@ def without(c, found, work):
     chip, top = os.path.join(HERE, 'chips', c), os.path.basename(c).split('.')[0]
     f, _r, _p = PR.fewest_kept(chip, top)
     p, fnxm, _i = PR.prepara(f, os.path.join(work, top), top)
-    rows, _report = DC.table(chip, top, f, p, fnxm, G._path, True, ())
+    rows, _report = DC.table(chip, top, f, p, fnxm, True, ())
     got = {x[0] for x in rows if x[-2] and 'then give different values' in x[-2]}
     return got == found, f'{top}, without the rule: the random check finds {", ".join(sorted(got)) or "none"}'
 
@@ -92,6 +110,8 @@ def main():
         jobs += [pool.submit(behind_an_index, c, w) for c, w in (('rules/wide.v', ({'wp': 'm', 'np': 'n'}, 0)), ('rules/vector.sv', ({}, 3)),
                                                                     ('dev.v', ({'p': 'm'}, 0)), ('c1.v', ({}, 0)))]
         jobs += [pool.submit(with_equals, c, w) for c, w in (('blocking.v', BLOCKING), ('dev.v', set()))]
+        jobs.append(pool.submit(with_names, 'blocking.v', NAMES))
+        jobs.append(pool.submit(twice, 'rules/twice.sv'))
         jobs.append(pool.submit(from_file, work))
         # key32: a register behind a key of 32 bits is not found with random values, so the rule is needed
         jobs += [pool.submit(without, c, w, work) for c, w in (('rules/constants.v', {'sel'}), ('rules/key32.v', {'sel'}))]

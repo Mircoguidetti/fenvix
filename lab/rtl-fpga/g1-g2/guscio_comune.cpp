@@ -246,7 +246,10 @@ int fnxg_names(void *gg, const char *path, const FnxgName *names, int n, int (*m
             g->errore = std::string("name ") + x.d.path + ": not the same in the .fnxm file";
             return 1;
         }
-        g->names[x.d.path] = x;
+        if (!g->names.emplace(x.d.path, x).second) {
+            g->errore = std::string("name ") + x.d.path + ": there are two in the table";
+            return 1;
+        }
     }
     g_open.push_back(g);
     return 0;

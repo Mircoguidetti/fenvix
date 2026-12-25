@@ -2269,7 +2269,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     names, names_report = None, 'not made (without --backdoor): uvm_hdl_* stops with a message'
     if backdoor is not None:
         try:
-            names, names_report = DC.table(chip, top, f, p, fnxm, _path, *backdoor, warnings=[*(rapporto or {}).get('avvisi', ()), *albero])
+            names, names_report = DC.table(chip, top, f, p, fnxm, *backdoor, warnings=[*(rapporto or {}).get('avvisi', ()), *albero])
         except DC.DepositError as e:
             raise ErroreGuscio(f'--backdoor: {e}')
 

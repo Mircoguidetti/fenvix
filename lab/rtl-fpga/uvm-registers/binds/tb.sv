@@ -12,6 +12,7 @@ module on_logic #(parameter W = 1) (input clk, input [W-1:0] y, input even);    
   comb: assert property (@(negedge clk) even || y[3:0] != 4'h6) else $display("%0t %m even %b y %h", $time, even, y);
   final $display("%m W %0d", W);
 endmodule
+module a__check(input clk, input [7:0] q); only__ports: assert property (@(posedge clk) q != 8'h12) else $display("%0t %m", $time); endmodule
 module looks(input clk, input [7:0] x); inner: assert property (@(posedge clk) x != 8'h12) else $display("%0t x", $time); endmodule
 module upward(input clk); up: assert property (@(posedge clk) chip.a != 8'h13) else $display("%0t up", $time); endmodule
 module limit #(parameter LIM = 1) (input clk, input [7:0] q); below: assert property (@(posedge clk) q <= LIM); endmodule
@@ -31,6 +32,7 @@ bind chip nothing no_ports();
 bind sub nothing no_ports_sub();
 bind chip limit #(.LIM(limits::HIGH)) from_package(.clk(clk), .q(q));
 bind chip on_ports pair_one(.*), pair_two(.clk(clk), .rst(rst), .d(d), .q(q));
+bind chip a__check many [1:0] (.clk(clk), .q({q, d}));
 /* bind chip on_ports commented(.*); */
 // from here on all of them look inside the chip
 bind chip looks a_register(.clk(clk), .x(a));

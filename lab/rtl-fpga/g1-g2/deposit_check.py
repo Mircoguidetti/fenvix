@@ -67,16 +67,17 @@ def _inside(n):
 
 
 def _plain(name):
-    """a name of VPI or of Verilator's tree, written in one way: `\\a.b ` (escaped) is `a.b`, `g__BRA__0__KET__` is `g[0]`"""
-    for a, b in (('__DOT__', '.'), ('__BRA__', '['), ('__KET__', ']'), ('\\', ''), (' ', '')):
-        name = name.replace(a, b)
-    return re.sub(r'__0([0-9a-fA-F]{2})', lambda m: chr(int(m.group(1), 16)), name)
+    """a name of VPI without what an escaped name has more: `\\a.b ` is `a.b`"""
+    return name.replace('\\', '').replace(' ', '')
 
 
 def _tree(chip, top):
-    """Verilator's tree of the chip, and {address of a variable: its path in each instance}, as _plain writes them. A variable of a
-    named block has the name of the block in front (`pick.sel`), one of a block without a name, of a function or of a task has
-    `(...)`, which is in no name of VPI: it is not the variable of the module with the same name."""
+    """-> (Verilator's tree of the chip; {address of a variable: its path in each instance}; {path: the name that the converter
+    gives to it in the FNX-IR}). A path is the one of VPI without the `\\` and the space of an escaped name. A variable of a named
+    block has the name of the block in front (`pick.sel`), one of a block without a name, of a function or of a task has `(...)`,
+    which is in no name of VPI: it is not the variable of the module with the same name. The converter writes `u/` for an
+    instance, `g.` for a generate block, and `u_0`, `g_0` for one of an array or of a loop. In the third table there is only what
+    is there once, in the two ways: two variables that would have the same path or the same name are in no table."""
     with tempfile.TemporaryDirectory(prefix='fnx_cases_') as d:
         # without `line, so that a place in the tree is a place in the file
         plain = os.path.join(d, 'chip.sv')
@@ -89,21 +90,29 @@ def _tree(chip, top):
         with open(os.path.join(d, f'V{top}.tree.json')) as fh:
             tree = json.load(fh)
     modules = {n['addr']: n for n in _inside(tree) if n.get('type') == 'MODULE'}
-    paths = {}                  # address of a variable: its path in each instance
+    paths, names = {}, []
 
-    def walk(n, before):
+    def walk(n, before, engine):
         for x in _children(n):
             t = x.get('type')
             if t == 'CELL':
                 if x.get('modp') in modules:
-                    walk(modules[x['modp']], f'{before}{x["name"]}.')
+                    one = x['name'] if not x['origName'].endswith('__KET__') else re.sub(r'\[(\d+)\]$', r'_\1', x['name'])
+                    walk(modules[x['modp']], f'{before}{x["name"]}.', f'{engine}{one}/')
             else:
                 if t == 'VAR':
-                    paths.setdefault(x['addr'], []).append(before + _plain(x['name']))
-                walk(x, before + (f'{x["name"]}.' if t in ('GENBLOCK', 'BEGIN') and x.get('name') else
-                                  f'({x.get("name") or ""}).' if t in ('BEGIN', 'FUNC', 'TASK') else ''))
-    walk(next(m for m in modules.values() if m['name'] == top), '')
-    return tree, paths
+                    paths.setdefault(x['addr'], []).append(before + x['name'])
+                    names.append((before + x['name'], engine + x['name']))
+                block = x.get('name') or ''
+                if t == 'GENBLOCK' and block:
+                    walk(x, f'{before}{block}.', engine + re.sub(r'\[(\d+)\]$', r'_\1', block) + '.')
+                elif t in ('BEGIN', 'FUNC', 'TASK'):        # the converter stops on a variable of these that keeps a value
+                    walk(x, before + (f'{block}.' if t == 'BEGIN' and block else f'({block}).'), engine + f'({block}).')
+                else:
+                    walk(x, before, engine)
+    walk(next(m for m in modules.values() if m['name'] == top), '', '')
+    times = [Counter(x) for x in zip(*names)]
+    return tree, paths, {p: e for p, e in names if times[0][p] == times[1][e] == 1}
 
 
 def kept_cases(chip, top, places):
@@ -114,7 +123,7 @@ def kept_cases(chip, top, places):
     if not places:
         return []
     try:
-        tree, paths = _tree(chip, top)
+        tree, paths, _names = _tree(chip, top)
     except DepositError:
         return None
     got = []
@@ -197,16 +206,6 @@ def _behind(f, x):
     return {f.regs[x]['nome'] for x in seen if x in f.regs}
 
 
-def _by_path(names, path):
-    """{path as genera.py writes it: name}, without the ones that two names share"""
-    got, twice = {}, set()
-    for n in names:
-        k = path(n)
-        twice |= {k} & got.keys()
-        got[k] = n
-    return {k: n for k, n in got.items() if k not in twice}
-
-
 def indexes(f, warnings):
     """-> ({register: [memories]}, [other warnings]). The registers from which something arrives in an index of a memory for which
     the converter warns that the index can go out of the memory (H6); and the warnings on an index of a vector or of an array
@@ -227,18 +226,18 @@ def indexes(f, warnings):
     return {r: sorted(x) for r, x in got.items()}, list(dict.fromkeys(others))
 
 
-def table(chip, top, f, program, fnxm, path, from_verilog, kept=(), rounds=4, writes=8, seed=11, warnings=()):
+def table(chip, top, f, program, fnxm, from_verilog, kept=(), rounds=4, writes=8, seed=11, warnings=()):
     """-> ([(path, engine name, memory, width, left, right, first, last, reversed, written with `=`,
     reason not to write or None, warnings at the first write or None)], report). warnings: the ones of the converter's report.
-    kept: see kept_cases; path: genera._path; from_verilog: the FNX-IR comes from the converter's Verilog way, which turns over the order of the
+    kept: see kept_cases; from_verilog: the FNX-IR comes from the converter's Verilog way, which turns over the order of the
     words of a memory declared [0:N]."""
     with tempfile.TemporaryDirectory(prefix='fnx_deposit_') as d:
-        return _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes, seed, warnings, d)
+        return _table(chip, top, f, program, fnxm, from_verilog, kept, rounds, writes, seed, warnings, d)
 
 
-def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes, seed, warnings, d):
-    tree, paths = _tree(chip, top)
-    times = Counter(p for x in paths.values() for p in x)
+def _table(chip, top, f, program, fnxm, from_verilog, kept, rounds, writes, seed, warnings, d):
+    tree, paths, names = _tree(chip, top)
+    path_of = {e: p for p, e in names.items()}
     inputs = [(n, w) for _i, n, w in f.ingressi]
     outputs = [(n, f.larghezza(v)) for n, v in f.uscite]
     try:
@@ -248,14 +247,13 @@ def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes
         # another copy only to read the names: each library that is loaded has its own state
         model = V.ModelloVerilator(sos[0], top, inputs, outputs, f.clock)
         rows = [x for x in model.lib.vl_stato().decode().split('\n') if x]
-        # the list of VPI has not the variables of a generate block, but VPI finds them by name. The converter writes the
-        # block `g[0]` as `g_0`, and the instance `u[0]` of an array as `u_0`; the check compares the values of the two
+        # the list of VPI has not the variables of a generate block and of an array of instances, but VPI finds them by name
         hidden = {}
         for r in f.regs.values():
-            n = re.sub(r'_(\d+)(?=[./])', r'[\1]', r['nome']).replace('/', '.')
-            v = model.lib.vl_leggi(f'TOP.{top}.{n}'.encode()) if not r['interno'] and times[n] == 1 else None
+            n = path_of.get(r['nome'])
+            v = n and model.lib.vl_leggi(f'TOP.{top}.{n}'.encode())
             if v:
-                hidden[r['nome']] = n, len(v)
+                hidden[n] = len(v)
         model.chiudi()
     except V.ErroreVerilator as e:
         raise DepositError(f'Verilator does not build the chip: {str(e)[-600:]}')
@@ -271,28 +269,38 @@ def _table(chip, top, f, program, fnxm, path, from_verilog, kept, rounds, writes
             regs[n[len(pre):]] = len(m.group(2))
         else:
             mems[n[len(pre):]] = int(m.group(4)), int(m.group(5)), {len(y.split(':')[1]) for y in m.group(6).split()}
-    reg_of, mem_of = _by_path(regs, path), _by_path(mems, path)
+    # the names of VPI by path; a path that two of them have is of none
+    vpi, twice = {}, Counter(_plain(n) for n in [*regs, *mems])
+    for n in [*regs, *mems]:
+        vpi[_plain(n)] = n if twice[_plain(n)] == 1 else None
+    for n, digits in hidden.items():
+        if n not in vpi:
+            vpi[n], regs[n] = n, digits
+    # firtool gives another name to a register called as a keyword, `reg` -> `reg_0`: a register that has already that name is not
+    # known for sure
+    engine = Counter([r['nome'] for r in f.regs.values()] + [m['nome'] for m in f.mems.values()])
+    moved = set() if from_verilog else {e for e in engine if re.sub(r'_\d+$', '', e) in engine and re.sub(r'_\d+$', '', e) not in path_of}
     known, words, lost = [], [], []
     for r in f.regs.values():
-        n = reg_of.get(path(r['nome']))
-        if n is None and r['nome'] in hidden:
-            n, regs[n] = hidden[r['nome']][0], hidden[r['nome']][1]
-        if r['interno'] or n is None or regs[n] != -(-r['larghezza'] // 4) or r['nome'] not in program.registri:
-            lost.append(r['nome'])
+        e = r['nome']
+        n = vpi.get(path_of.get(e))
+        if r['interno'] or n not in regs or regs[n] != -(-r['larghezza'] // 4) or e not in program.registri or engine[e] != 1 or e in moved:
+            lost.append(e)
         else:
-            known.append((n, r['nome'], r['larghezza']))
-    # what is said of a register from Verilator's tree (written with `=`, choice of a `case`) goes by name: a name that is not
-    # there exactly once is not in the table
-    lost += [e for n, e, _w in known if times[_plain(n)] != 1]
-    known = [x for x in known if times[_plain(x[0])] == 1]
+            known.append((n, e, r['larghezza']))
     for m in f.mems.values():
         # firtool puts a memory in a module of its own, NAME_ext, with the variable Memory
-        n = next((mem_of[k] for k in (path(m['vnome']), path(m['nome']), path(m['nome'] + '_ext/Memory')) if k in mem_of), None)
-        if n is None or abs(mems[n][0] - mems[n][1]) + 1 != m['profondita'] or mems[n][2] != {-(-m['larghezza'] // 4)} or \
-                m['nome'] not in program.memorie or times[_plain(n)] != 1:
-            lost.append(m['nome'])
+        e = m['nome']
+        there = {path_of[k] for k in (m['vnome'], e, e + '_ext/Memory') if k in path_of}
+        n = vpi.get(there.pop()) if len(there) == 1 else None
+        if n not in mems or abs(mems[n][0] - mems[n][1]) + 1 != m['profondita'] or mems[n][2] != {-(-m['larghezza'] // 4)} or \
+                e not in program.memorie or engine[e] != 1 or e in moved:
+            lost.append(e)
         else:
-            words.append((n, m['nome'], m['larghezza'], mems[n][0], mems[n][1], int(from_verilog and mems[n][0] <= mems[n][1])))
+            words.append((n, e, m['larghezza'], mems[n][0], mems[n][1], int(from_verilog and mems[n][0] <= mems[n][1])))
+    twice = [n for n, k in Counter(x[0] for x in known + words).items() if k > 1]
+    if twice:
+        raise DepositError(f'two registers of the engine for {", ".join(twice)}')
     early = early_addresses(f, program)
     cases = not_safe(f, kept_cases(chip, top, kept), {_plain(n): e for n, e, _w in known})
     never = {e: 'a memory is read one cycle before with an address that depends on it' if e in early else

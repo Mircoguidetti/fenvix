@@ -65,6 +65,11 @@ class Bench:
                 self.tree = json.load(fh)
             with open(os.path.join(d, f'V{bench_top}.tree.meta.json')) as fh:
                 self.files = {k: x['realpath'] for k, x in json.load(fh)['files'].items()}
+        # the names as the text has them: in the tree `a__b` is `a___05Fb`, and each instance of `a [1:0]` is `a__BRA__0__KET__`
+        for x in inside(self.tree):
+            for k in {'origName', 'modName'} & x.keys():
+                one = re.sub(r'__BRA__-?\d+__KET__$', '', x[k]) if x.get('type') == 'CELL' else x[k]
+                x[k] = re.sub(r'__0([0-9a-fA-F]{2})', lambda m: chr(int(m.group(1), 16)), one) if one else one
         self.chip_files = {os.path.realpath(x) for x in chip}
         self.modules = {n['addr']: n for n in inside(self.tree) if n.get('type') in ('MODULE', 'IFACE', 'PROGRAM', 'PACKAGE', 'CLASS')}
         self.tops = [n for n in self.modules.values() if n.get('origName') == top and n['type'] == 'MODULE']
