@@ -6,10 +6,10 @@ with today's bench at its lowest. (a), the work at the stops only, is printed be
 Two values for Verilator on lr10 without a bench: 107.87 us per cycle (9.27 kHz, from a paper) and 50.25 (19.9 kHz, measured on AWS with 64 cores on 25/12/2026).
 """
 import csv
+import importlib.util
 import os
 import re
 import statistics as st
-import subprocess
 import sys
 
 UP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'uvm-packets')
@@ -18,9 +18,14 @@ CHIPS = (('9.27 kHz', 107.87), ('19.9 kHz', 1000 / 19.9))
 ENGINES = (2.8, 3.0, 5.5)                                        # times Verilator without a bench, each time against the same value of Verilator
 
 
-def verdict(bench, logic, uvm, trips, bytes_us, growth, chip, k):
-    r = subprocess.run([sys.executable, f'{UP}/uvm_verdict.py', *map(repr, (bench, logic, uvm, trips, bytes_us, growth, chip))], check=True, capture_output=True, text=True).stdout
-    return {m[1]: (float(m[2]), float(m[3])) for m in re.finditer(r'engine ([\d.]+)x: from ([\d.]+)x to ([\d.]+)x', r)}.get(str(k))
+spec = importlib.util.spec_from_file_location('uvm_verdict', f'{UP}/uvm_verdict.py')
+keep, sys.argv = sys.argv, ['uvm_verdict.py']
+v = importlib.util.module_from_spec(spec)
+try:
+    spec.loader.exec_module(v)              # runs its own checks
+except SystemExit as e:
+    assert not e.code, 'uvm_verdict.py fails its checks'
+sys.argv = keep
 
 
 def main(path, ratio):
@@ -49,20 +54,16 @@ def main(path, ratio):
             print(f'  {name}: {st.median(u):.3f} [{min(u):.3f} - {max(u):.3f}] us per cycle')
             for label, chip in CHIPS:
                 for k in ENGINES:
-                    if k == 2.8:                # uvm_verdict.py prints 3 and 5.5 only: the time of the chip on the engine is chip / k, so 2.8 is asked with the formula itself
-                        f = lambda b, v: ((chip + min(b, v)) / (chip / k * growth * 1.15 + v + trips * 10 + travel), (chip + min(b, logic + v)) / (chip / k + v + trips * 10 + travel))
-                        mid, bad = f(bench[0], st.median(u)), f(bench[1], max(u))
-                    else:
-                        mid, bad = (verdict(b, logic, v, trips, travel, growth, chip, k) for b, v in ((bench[0], st.median(u)), (bench[1], max(u))))
+                    mid, bad = (v.span(b, logic, w, trips, travel, growth, k, chip) for b, w in ((bench[0], st.median(u)), (bench[1], max(u))))
                     say = 'yes' if mid[0] >= GOAL and bad[0] >= GOAL else 'no' if mid[1] < GOAL else 'open'
                     print(f'    Verilator {label}, engine {k}x: middle {mid[0]:.2f}-{mid[1]:.2f}, worst {bad[0]:.2f}-{bad[1]:.2f}; at least {GOAL:.0f}x: {say}')
         for label, chip in CHIPS:               # the most UVM can cost with the low number still at 4
             lo, hi = 0.0, 200.0
             for _ in range(50):
                 m = (lo + hi) / 2
-                good = (chip + min(bench[0], m)) / (chip / 5.5 * growth * 1.15 + m + trips * 10 + travel) >= GOAL
+                good = v.span(bench[0], logic, m, trips, travel, growth, 5.5, chip)[0] >= GOAL
                 lo, hi = (m, hi) if good else (lo, m)
-            print(f'  Verilator {label}, engine 5.5x: 4x holds with UVM up to {lo:.2f} us per cycle')
+            print(f'  Verilator {label}, engine 5.5x: ' + (f'4x holds with UVM up to {lo:.2f} us per cycle' if lo > 0 else 'never 4x, even with UVM at zero'))
 
 
 main(*sys.argv[1:])

@@ -45,8 +45,8 @@ struct Text {                                       // text_t of pk_types.sv: 31
 struct Name { std::string what, name; int width, depth; };
 long long clock_of(clockid_t c) { timespec t; clock_gettime(c, &t); return t.tv_sec * 1000000000LL + t.tv_nsec; }
 
-enum Why { FULL, TABLE, ERROR, MMIO, STUB, DRAINED, STALLS, LIMIT, WHYS };
-const char *WHY[WHYS] = {"ring_full", "table_nearly_full", "error", "mmio", "stub_done", "drained", "stalls_over", "cycle_limit"};
+enum Why { FULL, TABLE, ERROR, MMIO, STUB, DRAINED, STALLS, LIMIT, FORCED, WHYS };
+const char *WHY[WHYS] = {"ring_full", "table_nearly_full", "error", "mmio", "stub_done", "drained", "stalls_over", "cycle_limit", "asked_with_STOP_EVERY"};
 
 struct Attach {
     std::function<Message(Message &)> ask;          // the engine, or taps_test.cpp
@@ -65,7 +65,8 @@ struct Attach {
     uint64_t why[WHYS] = {}, trips = 0, stops = 0, stop_trips[4] = {}, up = 0, down = 0, worst_up = 0, all_rings = 0;
     long every = 0;                                 // > 0: stops also after this many cycles; < 0: after a number drawn from 1 to that
     uint64_t dice = 2463534242;
-    uint32_t reached = 0, limit = 0;
+    uint32_t limit = 0;
+    Why at_limit = STALLS;
 
     uint32_t add(const std::string &what, const std::string &name, int width, int depth = 0) {
         names.push_back({what, name, width, depth});
@@ -278,7 +279,7 @@ struct Attach {
     }
     void reasons(bool full, bool table, bool error, bool open) {
         const bool done = now_of("u_logic/stub_done"), over = cycle >= limit, r[WHYS] = {full, table, error, now_of("u_logic/took_mmio") != 0, done && !now_of("u_logic/was_done"),
-            inputs[3] && !open, over && limit == reached, over && limit != reached};
+            inputs[3] && !open, over && at_limit == STALLS, over && at_limit == LIMIT, over && at_limit == FORCED};
         bool any = false;
         for (int i = 0; i < WHYS; i++) { why[i] += r[i]; any |= r[i]; }
         if (checks && !any) throw Broken{"stopped at cycle " + std::to_string(cycle) + " for no reason"};
@@ -333,12 +334,13 @@ struct Attach {
     // ---- one stop: what UVM decided goes down, the chip runs, the records come up
     void stop(int *at_cycle, int *stub_done, int *stub_code, int *open_n, svLogicVecVal *stats) {
         const uint64_t up0 = up, trips0 = trips;
-        reached = (uint32_t)pk_limit(); limit = reached;
+        limit = (uint32_t)pk_limit();
+        at_limit = (limit + 2) % 64 ? LIMIT : STALLS;       // the end of the stalls is always at 64 n - 2; the test gives up elsewhere
         if (every) {
             dice ^= dice << 13; dice ^= dice >> 7; dice ^= dice << 17;
-            limit = std::min<uint32_t>(limit, cycle + (every > 0 ? (uint32_t)every : 1 + (uint32_t)(dice % (uint64_t)-every)));
-            reached = limit;                        // counted together with the stalls
-        } else if ((limit + 2) % 64) reached = ~0u;       // not the end of the stalls: the cycle where the test gives up
+            const uint32_t sooner = cycle + (every > 0 ? (uint32_t)every : 1 + (uint32_t)(dice % (uint64_t)-every));
+            if (sooner < limit) { limit = sooner; at_limit = FORCED; }
+        }
         inputs[2] = limit; inputs[3] = pk_draining();
         const bool first = stops == 0;
         run(RUN_MOST, true, !first);
@@ -350,6 +352,19 @@ struct Attach {
         worst_up = std::max(worst_up, up - up0);
         stop_trips[std::min<uint64_t>(trips - trips0, 4) - 1]++;
         all_rings += 4 * status.size() + (uint64_t)std::min(agents, 2) * SLOTS * 4 * (2 + 3 + 8 * 3) + (uint64_t)std::max(agents - 2, 0) * 2 * RING * 4 * (3 + 8 * 2);
+    }
+    // The run is over and the chip is still. A ring pointer that arrived too low is seen at the next stop, when its records come late; after the last stop there is
+    // none, so the pointers are read again.
+    void last_look() {
+        List q;
+        for (int a = 0; a < agents; a++) {
+            const std::string b = std::string("u_logic/") + (a == 0 ? "u_mem/" : a == 1 ? "u_mmio/" : "t" + std::to_string(a - 2) + "/");
+            if (a < 2) want(q, b + "ep"); else { want(q, b + "c_wp"); want(q, b + "d_wp"); }
+        }
+        read(q);
+        size_t i = 0;
+        for (int a = 0; a < agents; a++) for (int r = 0; r < (a < 2 ? 1 : 2); r++, i++)
+            if ((q.v[i] ^ agent[a].seen[r]) & (a < 2 ? 2 * SLOTS - 1 : 2 * RING - 1)) throw Broken{names[q.items[i].l].name + ": records not read at the last stop"};
     }
     void start(int n_agents, int n_tiles, uint32_t max_open, uint32_t window, int fault) {
         agents = n_agents; tiles = n_tiles; faulty = fault >= 0;
@@ -397,6 +412,7 @@ template <class F> int guarded(F f) {
 #ifndef TAPS_TEST
 extern "C" {
 const char *attach_error() { return g_error.c_str(); }
+void attach_quit(int code) { fflush(nullptr); _exit(code); }
 // sums 0: the sums are not looked at, to prove the second defence
 int attach_open(const char *path, int agents, int tiles, int max_open, int window, int fault, int every, int sums, int wait_ms) {
     return guarded([&] {
@@ -414,10 +430,11 @@ int attach_open(const char *path, int agents, int tiles, int max_open, int windo
     });
 }
 void attach_word(int address, long long data) {     // 64-bit word of the memory, before attach_reset
+    if (!g_open) return;
     A.image.insert(A.image.end(), {A.line.at("u_logic/u_mem/b" + std::to_string(address & 7) + "/u_ram/ram"), (uint32_t)(ROWS - 1 - (address >> 3)), (uint32_t)data, (uint32_t)((uint64_t)data >> 32)});
 }
 int attach_reset(int cycles) {
-    return guarded([&] {
+    return g_open && guarded([&] {
         A.inputs[2] = (uint32_t)pk_limit();
         A.run((uint32_t)cycles, false, false);
         A.cycle = (uint32_t)A.now_of("u_logic/now") - 1;
@@ -426,14 +443,15 @@ int attach_reset(int cycles) {
     });
 }
 int attach_stop(int *cycle, int *stub_done, int *stub_code, int *open_n, svLogicVecVal *stats) {
-    return guarded([&] {
+    return g_open && guarded([&] {
         A.stop(cycle, stub_done, stub_code, open_n, stats);
     });
 }
 int attach_close(int cycles) {
+    if (!g_open) return 0;
+    if (A.stops && !guarded([] { A.last_look(); })) return 0;
     if (g_received) g_work += clock_of(CLOCK_MONOTONIC) - g_received;
     const long long cpu = clock_of(CLOCK_PROCESS_CPUTIME_ID) - g_cpu;
-    if (!g_open) return 0;
     printf("ATTACH cycles %d stops %llu trips %llu up %llu down %llu most_up %llu trips_a_stop %llu %llu %llu %llu all_rings %llu work_ns %lld worst_ns %lld cpu_ns %lld\n", cycles, (unsigned long long)A.stops,
            (unsigned long long)A.trips, (unsigned long long)A.up, (unsigned long long)A.down, (unsigned long long)A.worst_up, (unsigned long long)A.stop_trips[0], (unsigned long long)A.stop_trips[1],
            (unsigned long long)A.stop_trips[2], (unsigned long long)A.stop_trips[3], (unsigned long long)A.all_rings, g_work, g_worst, cpu);

@@ -4,7 +4,7 @@
 //     [--shadow S.so]     the same chip in Verilator (shadow.sh), side by side: outputs and registers at every cycle, memories every 1,000 cycles, at every
 //                         cycle for the first 3,000 after the first run, and at the end
 //     [--flip CYCLE]      with --shadow: changes one bit of the engine, that the comparison must see
-//     [--twin FROM:N]     N cycles from FROM also with Macchina::vcycle(): same state, word for word
+//     [--twin FROM:N]     N cycles from FROM also with Macchina::vcycle() from the same state: same registers and copies, outputs, memories, and words between the FPGAs
 //     [--break KIND:N]    a fault in the link, at question N (see Fault)      [--break-name END]  the memory or register it acts on
 //     [--die N]           ends without a word at question N
 // Exit: 0 the run was closed by the other side, 3 a difference, 4 the link broke, 1 anything else.
@@ -272,6 +272,9 @@ struct Server {
             for (size_t n = 0; n < e.out.size(); n++) for (size_t j = 0; j < e.m.p.uscite[n].parole.size(); j++)
                 if ((uint16_t)(e.out[n][j / 2] >> 16 * (j % 2)) != twin->foto[i++]) throw Different{"twin: output " + e.m.p.uscite[n].nome};
             if (e.m.M != twin->M) throw Different{"twin: memory"};
+            if (e.m.caselle != twin->caselle) throw Different{"twin: what goes from one FPGA to another"};
+            for (auto &x : e.m.p.scambi) for (auto &q : x.dest) if (e.m.v(q.core, q.r) != twin->v(q.core, q.r)) throw Different{"twin: a word arrived from another FPGA"};
+            for (auto &x : e.m.p.registri) for (auto &y : x.copie) for (auto &q : y) if (e.m.v(q.core, q.r) != twin->v(q.core, q.r)) throw Different{"twin: a copy of " + x.nome};
             if (++twins == o.twin_n) twin.reset();
         }
         if (c) {
@@ -414,6 +417,7 @@ struct Server {
                 if (c) printf("SAME cycles %ld registers %zu (%ld words) memories %zu (%ld words, %ld times) outputs %zu, not in Verilator %ld, constant 0 %zu\n", c->cycles, c->regs.size(), c->words,
                               c->mems.size(), c->memory_words, c->memory_times, c->before.size() - (c->stop >= 0), c->early, c->zero.size());
                 if (twins) printf("TWIN cycles %ld\n", twins);
+                if (twins != o.twin_n) throw Different{"twin: " + std::to_string(twins) + " cycles of " + std::to_string(o.twin_n)};
                 return 0;
             }
         }

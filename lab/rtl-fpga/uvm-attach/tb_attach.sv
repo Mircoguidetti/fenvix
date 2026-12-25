@@ -18,7 +18,8 @@ module tb;
   bench_if    bif (no_clock);
   tl_slave_if mem (no_clock);
   bit [63:0]  image [8192];
-  function automatic void broken(); `uvm_fatal("LINK", attach_error()) endfunction
+  import "DPI-C" function void   attach_quit(int code);
+  task automatic broken(); `uvm_fatal("LINK", attach_error()) wait (0); endtask       // the simulation ends at this instant
   initial begin
     string file, path;
     int    agents = 0, max_open = 100000, window = 50000, fault = -1, every = 0, sums = 1, wait_ms = 60000, stub, code, at;
@@ -44,7 +45,7 @@ module tb;
       #2;
     end
   end
-  final if (attach_close(int'(pk_sim::cycle)) == 0) $display("LINK CLOSED BADLY: %s", attach_error());
+  final if (attach_close(int'(pk_sim::cycle)) == 0) begin $display("LINK CLOSED BADLY: %s", attach_error()); attach_quit(5); end      // never exit 0
   initial begin
     no_name_check quiet = new();
     uvm_coreservice_t cs = uvm_coreservice_t::get();

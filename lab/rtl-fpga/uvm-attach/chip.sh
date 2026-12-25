@@ -21,5 +21,5 @@ python3 "$HERE/lookahead.py" "$FERMO/lab/rtl-fpga/fase1/fnxir" "$W/both.fnx" "$W
 V4=$V4 bash "$R/lr10-program/compile.sh" "$W/chip.fnx" "$W/prog" "$TORUS" --tieni-stato-morto > "$W/compile.log" 2>&1 || { tail -5 "$W/compile.log"; exit 1; }
 grep -E '^(controllo|VCPL|MISURA|compiled)' "$W/compile.log" | cut -c1-200
 [ ! -s "$W/prog.tolti.txt" ] || { echo "the compiler removed state"; exit 1; }
-python3 -I "$HERE/early_reads.py" "$W/chip.fnx" "$W/prog.fnxp.json"
+python3 "$HERE/early_reads.py" "$FERMO/lab/rtl-fpga/fase1/fnxir" "$W/prog.lavoro/chip.fnx"
 sha256sum "$W"/{chip.fnx,prog.fnxm} | sed "s|$W/||"

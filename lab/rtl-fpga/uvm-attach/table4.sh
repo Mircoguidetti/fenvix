@@ -20,6 +20,8 @@ for n in $(cut -d, -f2 "$M" | grep -E '^[0-9]+$' | sort -nu); do
       NR > 1 && $2 == n && !road {road = ($5 * 10 + $6 / 1600 + $7 / 1900) / $3}
       END {if (l < 0) l = 0; if (tl < 0) tl = 0; if (fl < 0) fl = 0; u *= x; uh *= x
         for (i = 1; i <= 2; i++) for (j = 1; j <= 3; j++) {V = i == 1 ? 107.87 : 1000 / 19.9; k = j == 1 ? 2.8 : j == 2 ? 3 : 5.5
-          printf "%d | %s %.3f | %s | %s | %.2f-%.2f | %.2f-%.2f\n", n, c == 12 ? "cpu" : "work", u, i == 1 ? "9.27" : "19.9", k, low(less(t, f), u), high(less(t, f), u), low(less(tl, fl), uh), high(less(tl, fl), uh)}}' "$M"
+          printf "%d | %s %.3f | %s | %s | %.2f-%.2f | %.2f-%.2f\n", n, c == 12 ? "cpu" : "work", u, i == 1 ? "9.27" : "19.9", k, low(less(t, f), u), high(less(t, f), u), low(less(tl, fl), uh), high(less(tl, fl), uh)
+          if (k == 5.5 && c == 12) {b = less(t, f); T = V / k * (1 + ops / 2416819) * 1.15 + road; most = (V + b) / 4 - T; if (most < b) most = (V - 4 * T) / 3
+            printf "%d | UVM can cost up to %.2f | %s | 5.5\n", n, most < 0 ? 0 : most, i == 1 ? "9.27" : "19.9"}}}' "$M"
   done
 done

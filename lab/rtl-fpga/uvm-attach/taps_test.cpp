@@ -8,6 +8,7 @@
 extern "C" int pk_next(int *, int *, int *, int *, int *, int *, int *, int *, int *, int *, svBitVecVal *, svBitVecVal *, long long *, svBitVecVal *);
 extern "C" void pk_need(int, int *, int *);
 
+static int g_last[2] = {0, 0}, g_free[2] = {64, 64}, g_lap[2];     // slots of each bus: last pointer given, how many are free
 static std::vector<int> g_seen;                         // open_n and stats, as the taps left them
 static void keep(const int *open_n, const svLogicVecVal *stats) {
     g_seen.assign(open_n, open_n + 130);
@@ -26,7 +27,6 @@ static std::string packets(size_t &n) {                 // everything UVM would 
         if (!kind) break;
         all.append((char *)&kind, sizeof kind).append((char *)v, sizeof v).append((char *)data, sizeof data).append((char *)mask, sizeof mask).append((char *)&err, sizeof err).append((char *)text, sizeof text);
     }
-    for (int b = 0; b < 2; b++) { int w, d; pk_need(b, &w, &d); all.append((char *)&d, sizeof d); }       // slots free again
     all.append((char *)g_seen.data(), 4 * g_seen.size());
     return all;
 }
@@ -89,10 +89,19 @@ int main(int argc, char **argv) {
             size_t n = 0, m = 0;
             const std::string want = packets(n);
             given += n;
+            // the free slots went to the same pk_host.cpp: put the pointer back where it was, so that the second reader must bring it here again (one lap more)
+            for (int b = 0; b < 2; b++) {
+                int w, free1;
+                pk_need(b, &w, &free1);
+                const int moved = free1 - g_free[b], last = (g_last[b] + moved) & 127;
+                pk_push_slots(b, g_last[b]);
+                g_last[b] = last; g_lap[b] = moved ? 128 : 0; g_free[b] = free1 + g_lap[b];
+            }
             int c, d, k, open_n[130] = {};
             svLogicVecVal stats[650] = {};
             A.stop(&c, &d, &k, open_n, stats);
             keep(open_n, stats);
+            for (int b = 0; b < 2; b++) { int w, x; pk_need(b, &w, &x); if (x != g_free[b]) { printf("DIFFERENT at trial %ld: free slots of bus %d\n", t, b); return 1; } }
             const std::string got = packets(m);
             if (got != want) {
                 noticed++;
