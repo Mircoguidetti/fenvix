@@ -1,0 +1,1 @@
+module t_sh2(input clk, input [1:0] bank, input [2:0] col, input [2:0] off, input [7:0] d, input [3:0] ra, output logic [7:0] o); localparam W = 4; logic [7:0] m [2**W]; always_ff @(posedge clk) m[(bank << W) + col + off] <= d; assign o = m[ra]; endmodule

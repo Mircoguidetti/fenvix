@@ -1,0 +1,1 @@
+module t_lp4(input clk, input [2:0] q, input [7:0] d, input s, output logic [7:0] o); logic [7:0] m [8]; int i; always_ff @(posedge clk) begin i = 0; while (i < 9) begin m[i] <= d + i; i = i + 1; end end assign o = m[q]; endmodule

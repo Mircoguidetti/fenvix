@@ -1,0 +1,2 @@
+module m #(parameter A = 4, D = 8) (input clk, we, input [A-1:0] wa, ra, input [D-1:0] wd, output reg [D-1:0] rd); (* ram_style = "block" *) reg [D-1:0] r [(1<<A)-1:0]; always @(posedge clk) begin if (we) r[wa] <= wd; rd <= r[ra]; end endmodule
+module t(input clk, we, input [3:0] wa, ra, input [31:0] wd, output [31:0] rd); generate genvar i; for (i = 0; i < 4; i = i + 1) m #(.D(8)) u(clk, we & wa[i], wa, ra, wd[8*i +: 8], rd[8*i +: 8]); endgenerate endmodule

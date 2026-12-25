@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] q); typedef struct packed {logic v; logic [6:0] t;} e_t; e_t [3:0] a; e_t b [4]; always_ff @(posedge clk) begin for (int i = 0; i < 4; i++) begin if (i == d[1:0]) begin a[i].v <= 1; a[i].t <= d[7:1]; b[i] <= '{v: d[2], t: a[i].t}; end end end assign q = a[d[4:3]] ^ b[d[6:5]]; endmodule

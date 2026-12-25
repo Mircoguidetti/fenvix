@@ -1,0 +1,1 @@
+module t_8(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] tab = 8'h5a; function [7:0] f(input [3:0] s); f = tab ^ {4'd0, s}; endfunction always_ff @(posedge clk) tab <= tab + 1; generate if (1) begin : b assign y = a[0] ? f(a[3:0]) : 0; end endgenerate endmodule

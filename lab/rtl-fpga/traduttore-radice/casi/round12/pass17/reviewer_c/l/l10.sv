@@ -1,0 +1,1 @@
+module t(input clk, input x, input [3:0] d, output logic [3:0] y, z); function logic [3:0] f(input [3:0] a); int c = 0; for (int i = 0; i < 4; i++) c += a[i]; f = c; endfunction assign y = f(d); assign z = 0; endmodule

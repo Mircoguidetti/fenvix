@@ -1,0 +1,3 @@
+interface ax; logic v, r; logic [7:0] d; modport s(input v, d, output r); modport m(output v, d, input r); endinterface
+module sk(input clk, rst, ax.s i, ax.m o); logic [7:0] b; logic f; assign i.r = ~f; always_ff @(posedge clk) if (rst) begin f <= 0; o.v <= 0; end else begin if (o.r | ~o.v) begin o.v <= f | i.v; o.d <= f ? b : i.d; f <= 0; end else if (i.v & i.r) begin f <= 1; b <= i.d; end end endmodule
+module t(input clk, rst, input v, input [7:0] d, input r, output rr, vv, output [7:0] dd); ax l [3](); assign l[0].v = v; assign l[0].d = d; assign rr = l[0].r; assign vv = l[2].v; assign dd = l[2].d; assign l[2].r = r; for (genvar g = 0; g < 2; g++) begin : k sk s(clk, rst, l[g], l[g+1]); end endmodule

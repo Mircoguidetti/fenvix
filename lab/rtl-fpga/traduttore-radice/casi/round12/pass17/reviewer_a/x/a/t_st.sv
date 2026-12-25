@@ -1,0 +1,3 @@
+module dv(input signed [31:0] a, b, output signed [31:0] q); assign q = a / b; endmodule
+module rd(input [79:0] x, input [6:0] y, output [7:0] q); assign q = x[y +: 8]; endmodule
+module t_st(input clk, input [15:0] a, output logic [3:0] o); logic [7:0] ok = 8'hff; always_ff @(posedge clk) ok <= a[7:0]; wire g0 = ok[0], g1 = ok[1], g2 = ok[2], g3 = ok[3], g4 = ok[4], g5 = ok[5], g6 = ok[6]; wire f0 = ^(ok + a[7:0]) | (ok[0] & ~a[0]); wire f1 = |(ok & ~a[7:0]) ^ (a[1] & a[2]); wire f2 = &(ok ^ a[7:0]) | (ok[3] & ~a[3]); wire rst_n = g0 & g1 & g2 & g3 & g4 & g5 & g6 & ~f0 & ~f1 & ~f2; always_ff @(negedge rst_n) o <= o + 1; endmodule

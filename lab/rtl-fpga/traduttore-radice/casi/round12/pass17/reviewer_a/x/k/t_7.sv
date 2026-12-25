@@ -1,0 +1,1 @@
+module t_7(input clk, input signed [31:0] a, output logic signed [31:0] o, p); wire signed [31:0] m = 32'sh80000000, n = -1; for (genvar i = 0; i < 2; i++) begin : g wire signed [31:0] z; if (i == 1) assign z = a; else assign z = m; wire signed [31:0] q = z / n; end assign o = g[0].q, p = g[1].q; endmodule

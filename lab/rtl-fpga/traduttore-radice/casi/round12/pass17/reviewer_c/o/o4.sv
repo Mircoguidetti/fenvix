@@ -1,0 +1,1 @@
+module t(input clk, input signed [31:0] a, input s, output logic signed [31:0] y, z); wire signed [31:0] k = 32'h80000000; wire signed [31:0] n = s ? -1 : 3; assign y = k / n; assign z = k % n; endmodule

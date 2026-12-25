@@ -1,0 +1,1 @@
+module t_3(input clk, input [7:0] a, output logic signed [31:0] o, output logic [7:0] q); wire k = 1; wire h = ~k; initial q = h ? 5 : 1; always_ff @(posedge clk) q <= q + a; wire signed [31:0] m = 32'sh80000000, n = -1; assign o = m / n; endmodule

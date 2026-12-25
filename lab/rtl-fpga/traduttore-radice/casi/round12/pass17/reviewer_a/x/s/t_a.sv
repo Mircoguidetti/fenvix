@@ -1,0 +1,1 @@
+module t_a(input clk, input [7:0] a, output logic [7:0] o, p); function automatic [7:0] f(input [95:0] v, input [6:0] n); f = v[n +: 8]; endfunction wire [95:0] m = '1; wire [6:0] n = 90; logic [7:0] q; always_ff @(posedge clk) q <= f(m, n) ^ a; assign o = q; assign p = f({12{a}}, 7'd91); endmodule

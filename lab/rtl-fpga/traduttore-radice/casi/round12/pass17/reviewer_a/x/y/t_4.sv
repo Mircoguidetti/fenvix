@@ -1,0 +1,1 @@
+module t_4(input clk, input [7:0] a, output logic [7:0] o, output logic [7:0] q); wire on = 1; logic [7:0] m [4]; initial if (on) for (int i = 0; i < 4; i++) m[i] = i; always_ff @(posedge clk) m[a[1:0]] <= a; assign q = m[a[3:2]]; wire [79:0] rom = 80'h99887766554433221100; wire [6:0] at = 7'd76; assign o = rom[at +: 8] ^ a; endmodule

@@ -1,0 +1,2 @@
+module xbar(input clk, input [15:0][31:0] d, input [15:0][3:0] sel, input [15:0] v, output logic [15:0][31:0] q, output logic [15:0] qv);
+ always_ff @(posedge clk) begin qv<='0; for (int i=0;i<16;i++) if (v[i]) begin q[sel[i]]<=d[i]; qv[sel[i]]<=1; end end endmodule

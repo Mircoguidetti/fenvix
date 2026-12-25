@@ -1,0 +1,1 @@
+module t(input clk, rst_n, input [3:0] req, output logic [3:0] gnt); logic [1:0] ptr; always_comb begin gnt = '0; for (int k = 0; k < 4; k++) begin automatic logic [1:0] ix = ptr + 2'(k); if (req[ix] && gnt == 0) gnt[ix] = 1'b1; end end always_ff @(posedge clk or negedge rst_n) if (!rst_n) ptr <= 0; else for (int k = 0; k < 4; k++) if (gnt[k]) ptr <= 2'(k + 1); endmodule

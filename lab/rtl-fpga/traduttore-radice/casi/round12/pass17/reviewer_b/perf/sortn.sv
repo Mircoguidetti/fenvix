@@ -1,0 +1,2 @@
+module sortn(input clk, input [127:0] x, output logic [127:0] y); logic [7:0] t[16]; logic [7:0] k;
+ always_ff @(posedge clk) begin for (int i=0;i<16;i++) t[i]=x[8*i +: 8]; for (int i=0;i<16;i++) for (int j=0;j<15-i;j++) if (t[j]>t[j+1]) begin k=t[j]; t[j]=t[j+1]; t[j+1]=k; end for (int i=0;i<16;i++) y[8*i +: 8]<=t[i]; end endmodule

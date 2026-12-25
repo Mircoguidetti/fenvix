@@ -1,0 +1,1 @@
+module t(input clk, input e, input [7:0] d, output logic [7:0] y); logic c [2], z [2], o [2]; assign z = '{0, 0}; assign o = '{1, 1}; always_comb begin c = z; if (e) c = o; end always_ff @(posedge c[0]) y <= d; endmodule

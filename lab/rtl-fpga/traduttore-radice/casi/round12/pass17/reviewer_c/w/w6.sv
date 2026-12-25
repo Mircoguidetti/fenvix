@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, b, output logic [7:0] y); logic [7:0] m; logic [7:0] c; integer i; always @(posedge clk) begin c = 0; i = 0; while (i < 100) begin if (m == i) c = c + 1; m <= d; i = i + 1; end y <= c; end endmodule

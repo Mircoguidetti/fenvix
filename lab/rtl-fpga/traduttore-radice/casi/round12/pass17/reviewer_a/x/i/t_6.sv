@@ -1,0 +1,1 @@
+module t_6(input clk, input [3:0] a, input [3:0] d, input [1:0] w, output logic o, p); logic [3:0] m [4]; always_ff @(posedge clk) begin m[w] <= d; o <= a inside {m}; end always_comb begin p = 0; if (a inside {m, 4'b1??0}) p = 1; end endmodule

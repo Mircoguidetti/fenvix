@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, b, output logic [7:0] y); typedef struct packed {logic [7:0] a, b;} s; s m; logic [7:0] c; always_ff @(posedge clk) begin c = 0; for (int i = 0; i < 100; i++) begin c = c + m.a; m.a <= d + i; end y <= c; end endmodule

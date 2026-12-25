@@ -1,0 +1,1 @@
+module t_7(input clk, input [7:0] a, output logic [7:0] o, p); wire [95:0] m = '1; wire [6:0] n = 90; assign o = m[n +: 8]; wire k = 0; wire kk = k & clk; logic [7:0] q [16]; initial q[0] = 1; always @(posedge kk) q[a[3:0]] <= a; always @(posedge clk) p <= a; endmodule

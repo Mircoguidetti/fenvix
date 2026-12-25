@@ -1,0 +1,4 @@
+package pk; typedef enum logic [2:0] {A, B, C = 5, D} e; typedef struct packed { e k; logic [4:0] v; } s; function automatic s mk(e k, logic [4:0] v); return '{k: k, v: v}; endfunction parameter int T [3] = '{3, 5, 7}; localparam real R = 2.5; localparam int RI = $rtoi(R * 4.0); endpackage
+module sub #(parameter int W = 4, parameter type T = logic [W-1:0], parameter string S = "x")(input clk, input T a, output T o); if (S == "add") begin : g always_ff @(posedge clk) o <= a + T'(1); end else begin : g always_ff @(posedge clk) o <= ~a; end endmodule
+module inv(input a, output o); assign o = ~a; endmodule
+module t_a(input clk, input [7:0] a, output logic [7:0] o, output logic [3:0] n); assign n = $countones(a) + $clog2(a) + $onehot(a) + $onehot0(a); always_ff @(posedge clk) unique0 if (a[0]) o <= 1; else if (a[1]) o <= o + 2; else priority case (1'b1) a[2]: o <= 3; a[3]: o <= 4; default: ; endcase endmodule

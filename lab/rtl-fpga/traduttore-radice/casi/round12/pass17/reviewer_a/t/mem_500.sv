@@ -1,0 +1,1 @@
+module t(input clk, input [95:0] a, output logic [7:0] o); wire [6:0] n = 40; wire [7:0] z = a[n +: 8]; logic [7:0] m [500]; always_ff @(posedge clk) begin for (int i = 0; i < 500; i++) if (a[i%90]) m[i] <= z + i; o <= m[a[15:0] % 500]; end endmodule

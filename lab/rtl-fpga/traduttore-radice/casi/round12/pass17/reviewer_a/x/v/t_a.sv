@@ -1,0 +1,1 @@
+module t_a(input clk, input [7:0] a, output logic [7:0] o [2]); for (genvar i = 0; i < 2; i++) begin : g wire e; if (i == 0) assign e = 0; else assign e = a[0]; wire gc = clk & e; logic [7:0] q = 1; always @(negedge gc) q <= q + a; assign o[i] = q; end endmodule

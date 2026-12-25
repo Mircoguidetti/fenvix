@@ -1,0 +1,1 @@
+module t(input [39:0] d, output logic y, z); localparam logic [39:0] L [2] = '{40'h1, 40'hff00000000}; assign y = d inside {L}; localparam logic [99:0] M [2] = '{100'h1, 100'hff00000000}; assign z = 100'(d) inside {M}; endmodule

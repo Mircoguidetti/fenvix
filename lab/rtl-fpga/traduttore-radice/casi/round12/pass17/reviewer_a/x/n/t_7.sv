@@ -1,0 +1,1 @@
+module t_7(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] tab = 8'h5a; function [7:0] f(input [3:0] s); f = tab ^ {4'd0, s}; endfunction always_ff @(posedge clk) tab <= tab + 1; logic [7:0] z; always @(a) z = f(a[3:0]); assign y = z; endmodule

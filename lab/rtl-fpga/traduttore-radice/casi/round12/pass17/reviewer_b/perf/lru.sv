@@ -1,0 +1,2 @@
+module lru(input clk, input rst, input [5:0] set, input [3:0] way, input en, output logic [3:0] v); logic [15:0][15:0] m[64]; initial foreach (m[i]) m[i]='0; always_ff @(posedge clk) if (en) for (int i=0;i<16;i++) begin m[set][way][i]<=1; end
+ always_comb begin v=0; for (int i=0;i<16;i++) if (m[set][i]=='0) v=4'(i); end endmodule

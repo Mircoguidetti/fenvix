@@ -1,0 +1,1 @@
+module t_6(input clk, input [7:0] a, output logic [31:0] o, p, output logic q); wire [95:0] v = '1; wire [6:0] n = 100; assign q = v[n]; wire [1:0] k = 3; assign o = v[k*32 +: 32]; wire [2:0][31:0] w = '1; assign p = w[k]; endmodule

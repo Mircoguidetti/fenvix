@@ -1,0 +1,1 @@
+module t_c(input clk, input [7:0] a, output logic [7:0] o [2]); for (genvar i = 0; i < 2; i++) begin : g wire [95:0] v; if (i == 0) assign v = '1; else assign v = {12{a}}; wire [6:0] n; if (i == 0) assign n = 90; else assign n = {2'd0, a[4:0]}; assign o[i] = v[n +: 8]; end endmodule

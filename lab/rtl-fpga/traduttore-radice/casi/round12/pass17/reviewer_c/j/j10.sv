@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] pg, input [2:0] row, input [1:0] col, input [7:0] d, output logic [7:0] o); localparam PAGE = 32; logic [7:0] m [32]; always_ff @(posedge clk) m[pg*PAGE + row*4 + col] <= d; assign o = m[{row, col}]; endmodule

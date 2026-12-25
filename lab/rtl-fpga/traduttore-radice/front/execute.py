@@ -100,7 +100,7 @@ class Runner:
         self.taken = set()    # arrays with an element that has been read, not only written
         self.reads = set()    # variables that were read before being written here
         self.sooner = set()   # arrays with an element read before this process has written it
-        self.risks = []       # only for the tree of -O0: (node, "divs", dividend, divisor, 0, path) and (node, "sel", position, width, bits of the vector, path), see Netlist.unfolded
+        self.risks = []       # only for the tree of -O0: (node, "divs" or "zero", dividend, divisor, 0, path), (node, "power", base, exponent, 0, path) and (node, "sel", position, width, bits of the vector, path), see Netlist.unfolded
         self.partial = set()  # arrays with an element read and written again to change only some bits
         self.unordered = set()   # arrays written with <= all at once, or in a loop: Verilator commits these writes in the order its processes run
         self.conditional, self.covered, self.samples = 0, {}, False   # samples: it has a $sampled (also $past, $rose, $fell, $stable, $changed)
@@ -222,6 +222,7 @@ class Runner:
             a, b, w = self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st), self.width(n)
             self.check(n, w, a, b)
             if t == "DIVS" and w in (32, 64) and not self.tree.folder: self.risks.append((n, "divs", a, b, 0, st.path))
+            if t in ("DIV", "DIVS", "MODDIV", "MODDIVS") and not self.tree.folder: self.risks.append((n, "zero", a, b, 0, st.path))
             if t == "DIVS" and overflows(g, a, b): self.strange(n, SMALLEST); return a
             if t not in ("DIV", "DIVS"): return g.op(SAME_WIDTH[t], w, [a, b])
             return (g.make if g.value(a) == g.value(b) == 0 else g.op)(SAME_WIDTH[t], w, [a, b], (n["loc"],))   # with its place: Verilator may make 1 of 0 / 0, Netlist.division decides
@@ -368,14 +369,18 @@ class Runner:
         if len(index) != len(s.dims): raise Stop(f"{place(n)}: {n['name']} used with {len(index)} indexes of {len(s.dims)}")
         self.seen(var)
         if self.logic and var in self.writes and var not in st.array_now: self.elsewhere.add(var)
-        if not writing:
-            self.taken.add(var); k = g.value(index[0]) if len(index) == 1 else None; log = st.array_now.get(var)
-            if not log or len(log) < s.words() and not (k is not None and any(g.value(x.address) == k for x in log.touching(g, k))): self.sooner.add(var)
-            for _, where in self.loops: self.turning[where][0].add(var)
-        if len(index) == 1: return var, self.shorter(index[0], s.dims[0])
-        w = s.words().bit_length() + 1; address = g.const(0, w)
-        for i, d in zip(index, s.dims): address = g.op("add", w, [g.op("mul", w, [address, g.const(d, w)]), g.fit(self.shorter(i, d), w)])
+        if len(index) == 1: address = self.shorter(index[0], s.dims[0])
+        else:
+            w = s.words().bit_length() + 1; address = g.const(0, w)
+            for i, d in zip(index, s.dims): address = g.op("add", w, [g.op("mul", w, [address, g.const(d, w)]), g.fit(self.shorter(i, d), w)])
+        if not writing: self.looked(var, (address,), st)
         return var, address
+
+    def looked(self, var, places, st):
+        """these elements of an array are read: one, or all of them when the array is used as a whole"""
+        g, log = self.g, st.array_now.get(var); self.taken.add(var)
+        if var not in self.sooner and (not log or (len(places) > 1 or len(log) < self.shape(var).words()) and not all((k := g.value(a)) is not None and any(g.value(x.address) == k for x in log.touching(g, k)) for a in places)): self.sooner.add(var)
+        for _, where in self.loops: self.turning[where][0].add(var)
 
     def wraps(self, n, index, st):
         """n: an element or a bit that is written, index: its position. Verilator takes only the bits that the array needs, so a write past the end goes to another place; for the standard it does nothing"""
@@ -406,7 +411,7 @@ class Runner:
         low = self.expr(n["lsbp"][0], st); (self.pieces.discard if self.g.value(low) is None else self.pieces.add)(id(n["fromp"][0]))   # the index of a loop is a constant too
         g, a, w = self.g, self.expr(n["fromp"][0], st), n.get("widthConst") or self.width(n)
         wa = g.width(a)
-        if not self.tree.folder and wa > 64: self.risks.append((n, "sel", low, w, wa, st.path))
+        if not self.tree.folder: self.risks.append((n, "sel", low, w, wa, st.path))
         if g.value(low) is not None:   # `t.v[9:5]` with only 3 of them: with more than 64 bits the C++ gives all ones, also for the bits that are there (VL_SEL_WWII)
             r = g.extract(a, g.value(low), w); return self.unknown(w) if wa > 64 and g.value(low) + w > wa and self.strange(n, "bits that are read past the end of a vector") else r
         beyond = g.highest(low) + w > wa and not (wa >= w and g.never(g.op("ugt", 1, [low, g.const(wa - w, g.width(low))]))) and self.strange(n, "bits that may be read past the end of a vector")
@@ -427,6 +432,7 @@ class Runner:
         """VL_POW and VL_POWSS of Verilator; the name says which of the two operands is signed: base, exponent"""
         g, w = self.g, self.width(n); a, b = self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st); wb = g.width(b)
         self.check(n, w, a)
+        if n["type"] in ("POWUS", "POWSS") and not self.tree.folder: self.risks.append((n, "power", a, b, 0, st.path))
         r, square = g.const(1, w), a
         for i in range(wb):   # square and multiply, one step for every bit of the exponent
             r = g.mux(g.extract(b, i, 1), g.op("mul", w, [r, square]), r)
@@ -526,7 +532,10 @@ class Runner:
         t, g, s = n["type"], self.g, self.tree.shape(n.get("dtypep"))
         if s is None or not s.dims or s.words() > MAX_WHOLE: raise Stop(f"{place(n)}: whole array {n.get('name', t)} used as a value")
         if t == "CRESET": return [g.const(0, s.width)] * s.words()   # --x-initial 0
-        if t == "VARREF": var, places = self.places(n); self.taken.add(var); return [self.element(st, var, a) for a in places]
+        if t == "VARREF":
+            var, places = self.places(n); self.looked(var, places, st)
+            if self.logic and var in self.writes and var not in st.array_now: self.elsewhere.add(var)
+            return [self.element(st, var, a) for a in places]
         raise Stop(f"{place(n)}: array made by a {t}")
 
     def places(self, n):
@@ -540,6 +549,8 @@ class Runner:
         if len(values) != len(places) or any(g.width(x) != s.width for x in values): raise Stop(f"{place(n)}: arrays of different shapes")
         log = st.array_later if later else st.array_now
         if later: self.unordered.add(var)
+        elif var in st.array_now: self.rewritten.add(var)
+        for _, where in self.loops if later else (): self.turning[where][1].add(var)
         self.lanes.setdefault(var, set()).add((0, s.width))
         for a, x in zip(places, values):
             self.note(var, g.value(a) * s.width, s.width, later)
@@ -636,6 +647,7 @@ class Runner:
                 for k in range(s.words()) if split else (v,) if v is not None or first < last else (): self.note(var, *((k * s.width + start, size) if k is not None else (first * s.width, (last - first) * s.width)), later)   # for a latch or a wire the other bits of each element may belong to other processes
             log = st.array_later if later else st.array_now
             if not later: st.bound |= {var}
+            if not later and var in log and var not in self.rewritten and any(v is None or g.value(x.address) in (v, None) for x in log[var]): self.rewritten.add(var)
             if later and self.loops: self.unordered.add(var)
             for _, where in self.loops if later and v is not None and all(x["bitp"][0]["type"] == "CONST" for x in walk(n) if x["type"] == "ARRAYSEL") else (): self.turning[where][1].add(var)   # with constant indexes, in the source, a small array is many plain variables for Verilator; otherwise the writes wait in a queue (`chooseScheme` in V3Delayed.cpp)
             if at is not None and g.value(at) is None:   # a position that is not constant: the whole element is written

@@ -1,0 +1,1 @@
+module t(input clk, input go, output logic [3:0] y); logic [3:0] st = 4'd2; logic [3:0] nx = 4'd7; logic en = 1; always @(posedge clk) if (go) st <= nx; always @(st or en) nx = st + en; assign y = nx; endmodule

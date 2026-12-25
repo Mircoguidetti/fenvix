@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] o); task automatic add(input [7:0] x, inout [7:0] y, output logic z); y = y + x; z = ^y; endtask logic z; logic [7:0] n; always_comb begin n = o; add(d, n, z); if (z) add(8'd3, n, z); end always_ff @(posedge clk) o <= n; endmodule

@@ -1,0 +1,1 @@
+module t_2(input clk, input [7:0] a, output logic [7:0] o, output logic [7:0] q); wire fast = 1'b1; wire [7:0] start = fast ? 8'd10 : 8'd100; initial q = start; always_ff @(posedge clk) q <= q + a; wire [79:0] rom = 80'h99887766554433221100; wire [6:0] at = 7'd76; always_ff @(posedge clk) o <= rom[at +: 8] ^ a; endmodule

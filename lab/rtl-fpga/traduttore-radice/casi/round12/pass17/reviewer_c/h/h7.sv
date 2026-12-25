@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] d, output logic [7:0] o); genvar g; wire [16:0] c; assign c[0] = 0; for (g = 0; g < 16; g = g + 1) begin : a assign c[g+1] = c[g] & d[g] | d[g] ^ c[g]; end always @(posedge clk) o <= c[16:9]; endmodule

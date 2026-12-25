@@ -1,0 +1,3 @@
+module cam(input clk, input we, input [5:0] wa, input [31:0] wd, input [31:0] key, output logic hit, output logic [5:0] idx, output logic [6:0] cnt);
+ logic [31:0] m[64]; logic [63:0] v='0; initial foreach(m[i]) m[i]='0; always_ff @(posedge clk) if (we) begin m[wa]<=wd; v[wa]<=1; end
+ always_comb begin hit=0; idx=0; cnt=0; for (int i=0;i<64;i++) if (v[i] && m[i]==key) begin cnt=cnt+1; if (!hit) begin hit=1; idx=6'(i); end end end endmodule

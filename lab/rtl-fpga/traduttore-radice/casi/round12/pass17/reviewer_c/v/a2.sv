@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] y); logic [7:0] a, r [2], w [2]; assign w[0] = a + 1; assign w[1] = ~a; always @(posedge clk) begin r <= w; a = d; end assign y = r[0] ^ r[1]; endmodule

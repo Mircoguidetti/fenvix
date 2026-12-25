@@ -11,11 +11,13 @@ SELECTS = {"SELBIT", "SELEXTRACT", "SELPLUS", "SELMINUS"}
 UNTYPED = "a parameter without a type that is given a value of another width or sign: for the standard it takes them from the value, Verilator (and this circuit) may keep 32 bits"
 PLAIN = {"CONST", "EXTEND", "EXTENDS", "SEL", "VARREF", "MUL", "MULS", "SHIFTL", "SIGNED", "UNSIGNED"}   # what Verilator changes one into the other without losing anything
 CASES = {"CASE", "CASEZ", "CASEX"}
+STILL = {"SIGNED", "UNSIGNED"}   # casts that change no bit
 SURE = {   # for operands from a to b and from c to d: (always true, never true)
     "LT": lambda a, b, c, d: (b < c, a >= d), "GT": lambda a, b, c, d: (a > d, b <= c), "LTE": lambda a, b, c, d: (b <= c, a > d), "GTE": lambda a, b, c, d: (a >= d, b < c),
     "EQ": lambda a, b, c, d: (a == b == c == d, b < c or d < a), "NEQ": lambda a, b, c, d: (b < c or d < a, a == b == c == d), "LOGNOT": lambda a, b, c, d: (a == b == 0, a > 0 or b < 0),
     "LOGAND": lambda a, b, c, d: ((a > 0 or b < 0) and (c > 0 or d < 0), a == b == 0 or c == d == 0), "LOGOR": lambda a, b, c, d: (a > 0 or b < 0 or c > 0 or d < 0, a == b == c == d == 0)}
 COMPARED = {"EQ", "NEQ", "LT", "GT", "LTE", "GTE", "LTS", "GTS", "LTES", "GTES"}
+UNSIGNED_TOO = COMPARED | {"ADD", "SUB", "MUL", "DIV", "MODDIV", "AND", "OR", "XOR", "COND"}
 SURE |= {k + "S": SURE[k] for k in ("LT", "GT", "LTE", "GTE")}
 
 
@@ -24,11 +26,14 @@ def against(t, alone=False):
     root = t.written(); every = used(t, root); at = {x["addr"]: x for x in every if "addr" in x}; out = {}
     started = {p["loc"] for a in t.active if any(x["edgeType"] in ("CHANGED", "POS", "NEG", "BOTH") for x in t.senses(a)) for p in a.get("stmtsp", [])}   # what is still a process with a list, and starts only for that
     declared = {x.get("varp") for n in every if n["type"] == "INITIALSTATIC" for y in walk(n) if y["type"] == "ASSIGN" for x in walk(y["lhsp"][0]) if x["type"] == "VARREF"}   # they have a value in their declaration
+    set_first = {x.get("varp") for n in every if n["type"] == "INITIAL" for x in walk(n) if x["type"] in ("VARREF", "VARXREF") and x.get("access") in ("WR", "RW")}   # and these from an `initial`
     note = lambda what, n: out.setdefault(what, set()).add(place(n))   # noqa: E731
     for p in every:
         if p["type"] != "ALWAYS": continue
         items = [s for x in p.get("sentreep", []) for s in x.get("sensesp", [])]; kinds = {s["edgeType"] for s in items}
-        if "COMBO_STAR" in kinds and p.get("keyword") == "always" and not listens(p, at) and any(x["type"] in ("VARREF", "VARXREF") and x.get("access") in ("WR", "RW") and x.get("varp") in declared for x in walk(p)): note("an `always @*` that reads nothing that changes, and writes a variable that has a value in its declaration: for the standard it never starts and that value stays, for Verilator and here it runs once", p)
+        if p.get("keyword") == "always" and ("COMBO_STAR" in kinds or kinds == {"CHANGED"}) and p["loc"] not in started:
+            read, wrote = reached(p, at); heard = read if "COMBO_STAR" in kinds else {x.get("varp") for s in items for x in walk(s) if x["type"] in ("VARREF", "VARXREF")}; heard = {v for v in heard if not fixed(at.get(v, {}))}
+            if heard <= declared - set_first and wrote & (declared | set_first): note("a process of logic (`always @*`, or with a list of signals) that reads nothing, or only variables with a value in their declaration, and writes one that has a value at the beginning: for the standard it does not start before one of them changes, and until then that value stays, for Verilator and here it runs at once", p)
         if "COMBO_STAR" in kinds and p.get("keyword") == "always" and hidden(p, at): note("an `always @*` that calls a function that reads other variables by itself: for the standard it does not start when only those change, for Verilator and here it does", p)
         if "CHANGED" in kinds and p["loc"] not in started and any(s["edgeType"] == "CHANGED" and s["sensp"][0]["type"] not in ("VARREF", "VARXREF") and partial(s["sensp"][0], items) for s in items): note("a process that starts on a part of a signal, or on something worked out from it: Verilator, and this circuit, take it for plain logic, that changes when any bit of the signal does", p)
         for k, s in enumerate(items):
@@ -50,12 +55,32 @@ def against(t, alone=False):
     for n in every:
         if n["type"] in ("EQCASE", "NEQCASE") and any("z" in digits(x) for x in walk(n)) and not any(x["type"] in ("VARREF", "VARXREF") and x["name"] in open_ for x in walk(n)): note("a comparison with z (=== or !==) of something that is always 0 or 1: for Verilator and here a 0 is equal to z, for the standard it is not", n)
         if n["type"] in COMPARED and any("x" in digits(y) for k in ("lhsp", "rhsp") for y in valued(n[k][0], at)): note("a comparison (==, !=, <, >...) with a number that has digits x: for the standard it is never true, for Verilator and here those digits are 0", n)
+        if n["type"] == "INSIDE" and any(i["type"] in ("VARREF", "VARXREF") and any("x" in digits(y) for v in at.get(i.get("varp"), {}).get("valuep") or () for y in valued(v, at)) for i in n.get("itemsp", [])): note("`inside` with an array that has digits x: for the standard they are equal to anything, for Verilator and here they are 0", n)
         if "z" in digits(n) and id(n) not in inside | silent:   # silent: with a pullup or a pulldown it is right, the other driver wins
             note("a wire that may be left without a value (z): Verilator and this circuit give 0 there" if id(n) in driven else "a value with digits z: they are 0 for Verilator and here", n)
-    inner = {i["loc"] for n in every if n["type"] == "INSIDE" for i in n.get("itemsp", [])}; arrays = {n["loc"] for n in every if n["type"] == "INSIDE"}
-    if inner: cuts(t)
-    for n in walk(t.wide.root) if inner else ():   # `s inside {8'h0f}`: Verilator looks only at the sign of s
-        if n["type"] in ("EQWILD", "GTE", "LTE", "GTES", "LTES") and n["loc"] in inner and not positive(t.wide, n["rhsp"][0]) and (n["lhsp"][0]["type"] == "EXTENDS" or n["type"].endswith("S")): note("a number with a sign and `inside`, with a value that has no sign: for the standard they are compared without the sign, for Verilator and here with it", n)
+    inner = {i["loc"] for n in every if n["type"] == "INSIDE" for i in n.get("itemsp", [])}; arrays = {n["loc"] for n in every if n["type"] == "INSIDE" and not n["exprp"][0]["type"].startswith("CAST")}
+    turned = {x["loc"] for n in every if n["type"].startswith("ASSIGN") for r in n.get("rhsp", []) if r["type"] in STILL or r["type"].startswith("CAST") for x in inner_of(r) if x["type"] in ("STREAML", "STREAMR")}; choices = {n["loc"] for n in every if n["type"] == "CASE" and n.get("caseType") == "CASEINSIDE"}; powers = any(n["type"] == "POW" for n in every); counts = {n["loc"]: n["rhsp"][0] for n in every if n["type"] == "ASSIGN" and n["lhsp"][0].get("name", "").startswith("__Vrepeat") and n["rhsp"][0]["loc"] != n["loc"] and n["rhsp"][0]["type"] not in ("CONST", "VARREF")}
+    given = any(n["type"] in ("TASKREF", "FUNCREF") for n in every) and any(n["type"] == "VAR" and n.get("isFuncLocal", True) and n.get("direction") in ("OUTPUT", "INOUT") and not n.get("isPrimaryIO") for n in every)
+    if inner or turned or choices or powers or counts or given: cuts(t)
+    for n in walk(t.wide.root) if inner or turned or choices or powers or counts or given else ():
+        if n["type"] == "ASSIGN" and n["loc"] in counts and n["lhsp"][0].get("name", "").startswith("__Vrepeat") and n["rhsp"][0]["loc"] != n["loc"]:
+            w = own_width(t.wide, n["rhsp"][0] if n["rhsp"][0]["type"] != "CONST" else counts[n["loc"]], {x["loc"]: int(m[1]) for x in walk(counts[n["loc"]]) if x["type"] == "CONST" and (m := re.match(r"(\d+)'", x.get("name", "")))}); low, high = span(t.wide, n["rhsp"][0], lambda *_: None)
+            if w < 32 and (low < 0 or high >= 1 << w): note("a `repeat` whose number of rounds is worked out on the spot: for the standard it keeps only the bits of the numbers that it is made of (3 + 2 on 2 bits is 1), for Verilator and here it has 32", n)
+        if n["type"] in ("TASKREF", "FUNCREF") and given:
+            ports = [x for x in t.wide.at.get(n.get("taskp"), {}).get("stmtsp", []) if x["type"] == "VAR" and x.get("direction") in ("INPUT", "OUTPUT", "INOUT", "REF", "CONSTREF")]
+            for k, a in enumerate(n.get("argsp", [])):
+                x = (a.get("exprp") or [{}])[0]; v = next((p for p in ports if p["name"] == a.get("name")), ports[k] if k < len(ports) else None)
+                if x.get("type") != "RESIZELVALUE" or v is None or x["lhsp"][0]["type"] != "SEL": continue
+                if t.wide.struct(t.wide.at.get(v["dtypep"], {})).get("signed"): note("an output of a task or of a function with a sign, given to something wider: for the standard the sign goes on in the bits that are left, for Verilator and here they are 0", n)
+                if x["lhsp"][0]["fromp"][0]["type"] not in ("VARREF", "ARRAYSEL"): note("an output of a task or of a function given to some bits of a variable, or to more than one of them, that are more than those of the output: Verilator 5.054, and this circuit, may write the wrong ones", n)
+        if n["type"].startswith("ASSIGN") and n["rhsp"][0]["type"] in ("SHIFTL", "SHIFTR") and n["rhsp"][0]["loc"] in turned: note("bits turned round (`{<<{x}}`, `{>>{x}}`) inside a cast, and written on something of another width: Verilator, and this circuit, forget the cast and put them on the left; for the standard they are a number, on the right", n)
+        if n["type"] == "CASE" and n["loc"] in choices and signed(t.wide, n["exprp"][0]):
+            signs = {signed(t.wide, y) for i in n.get("itemsp", []) for c in i.get("condsp", []) for y in ((c["lhsp"][0], c["rhsp"][0]) if c["type"] == "INSIDERANGE" else (c,))}
+            if len(signs) == 2: note("a `case ... inside` on a number with a sign, with some values that have a sign and some that do not: for the standard each one is compared by itself, for Verilator and here one without a sign takes it away from all of them", n)
+        for x in (n[k][0] for k in ("lhsp", "rhsp", "thenp", "elsep") if n.get(k)) if n["type"] in UNSIGNED_TOO else ():
+            while x["type"] in ("EXTEND", "EXTENDS"): x = x["lhsp"][0]
+            if x["type"] in ("POWSS", "POWSU") and x["lhsp"][0]["type"] == "EXTENDS" and not (positive(t.wide, n) or n["type"] in COMPARED and (n["type"].endswith("S") or all(signed(t.wide, n[k][0]) for k in ("lhsp", "rhsp")))): note("a power (**) of a number with a sign, in an expression that has none: for the standard the number loses its sign before it is multiplied, for Verilator and here it keeps it", x)   # `s inside {8'h0f}`: Verilator looks only at the sign of s
+        if n["type"] in ("EQWILD", "GTE", "LTE", "GTES", "LTES") and n["loc"] in inner and not signed(t.wide, n["rhsp"][0]) and (n["lhsp"][0]["type"] == "EXTENDS" or n["type"].endswith("S")): note("a number with a sign and `inside`, with a value that has no sign: for the standard they are compared without the sign, for Verilator and here with it", n)
         if n["type"] == "CMETHODHARD" and n.get("name") == "inside" and n["loc"] in arrays and (x := n["pinsp"][0])["type"] in ("SEL", "EXTEND", "EXTENDS") and x["loc"] == x["fromp" if x["type"] == "SEL" else "lhsp"][0]["loc"]: note("`inside` with an array whose elements have another width: Verilator, and this circuit, cut or extend the number to the width of an element before they compare it", n)
     raw = []
     for f in t.source[0] if t.source else ():
@@ -63,6 +88,7 @@ def against(t, alone=False):
     if any("specify" in x or "`include" in x for x in raw):   # the parser of Verilator leaves nothing of them in the tree
         used_here = {m.get("origName") or m["name"] for m in every if m["type"] == "MODULE"}; found = preprocessed(t.source[0], t.source[2])
         text = "\n".join(re.sub(r"//.*|\"(?:\\.|[^\"\\])*\"", " ", x) for _, x in found)
+        text = re.sub(r"\\\S+", " ", text)   # a name like `\specify `
         for m in re.finditer(r"\b(?:module|macromodule)\s+(?:automatic\s+|static\s+)?(\w+)(.*?)\bendmodule\b", text, re.S):
             if m[1] in used_here and (x := re.search(r"\bspecify\b", m[2])): note("a `specify` block: Verilator, and this circuit, leave out its delays and its timing checks", {"loc": f"a,{found[text.count(chr(10), 0, m.start(2) + x.start())][0]}:1"})
     whole = {}   # (module, wire) -> its `assign`
@@ -116,14 +142,16 @@ def hidden(p, at):
     return any(v not in own | local | written and not fixed(at.get(v, {})) for v in read)
 
 
-def listens(p, at):
-    """process p reads something that may change, by itself or in a function"""
-    seen, todo = set(), [p]
+def reached(p, at):
+    """(the variables that process p reads, those that it writes), by itself or in a function"""
+    seen, todo, read, wrote, local = set(), [p], set(), set(), set()
     while todo:
         for x in walk(todo.pop()):
-            if x["type"] in ("VARREF", "VARXREF") and x.get("access") != "WR" and not fixed(at.get(x.get("varp"), {})): return True
+            if x["type"] == "VAR": local.add(x["addr"])
+            if x["type"] in ("VARREF", "VARXREF"): (wrote if x.get("access") == "WR" else read).add(x.get("varp"))
+            if x["type"] in ("VARREF", "VARXREF") and x.get("access") == "RW": wrote.add(x.get("varp"))
             if x["type"] in ("FUNCREF", "TASKREF") and x.get("taskp") in at and x["taskp"] not in seen: seen.add(x["taskp"]); todo.append(at[x["taskp"]])
-    return False
+    return read - local - wrote, wrote - local
 
 
 def valued(n, at, deep=8):
@@ -132,8 +160,12 @@ def valued(n, at, deep=8):
     yield n
     if n["type"] in ("VARREF", "VARXREF") and deep and (v := at.get(n.get("varp"), {})).get("isParam"):
         for x in v.get("valuep") or (): yield from valued(x, at, deep - 1)
+    if n["type"] == "FUNCREF" and deep:   # the numbers that the function gives back
+        f = at.get(n.get("taskp"), {"type": "FUNC"})
+        for x in walk(f):
+            if x["type"] == "RETURN" or x["type"] == "ASSIGN" and x["lhsp"][0].get("name") == f.get("name"): yield from valued(x["lhsp" if x["type"] == "RETURN" else "rhsp"][0], at, 0) if x.get("lhsp") else ()
     for k, v in n.items():
-        for x in v if isinstance(v, list) and k != "dtp" else ():
+        for x in v if isinstance(v, list) and k != "dtp" and n["type"] != "FUNCREF" else ():
             if isinstance(x, dict) and "type" in x: yield from valued(x, at, deep)
 
 
@@ -224,7 +256,7 @@ def cut(wide, x, source):
     if k["type"] == "CONST":
         if kind != "CONST" and (x := literal(written)) is not None: written = {"type": "CONST", "name": f"64'h{x & ones(64):x}"}   # m[4'(7)]
         return (written, w) if number(written) is not None else None   # already cut: only the source has all of it
-    if k["type"] == "VARREF": return (k, w) if span(wide, k, lambda *_: None)[0] < 0 else None   # with a sign: Verilator takes the negative ones for large ones
+    if k["type"] in ("VARREF", "EXTENDS"): return (k, w) if span(wide, k, lambda *_: None)[0] < 0 else None   # with a sign: Verilator takes the negative ones for large ones
     if k["type"] != "SEL" or number(k["lsbp"][0]) != 0: return None
     if k["loc"] != k["fromp"][0]["loc"] and not (kind in ("SIGNED", "UNSIGNED") and k["loc"] == written["loc"]): return None   # a field of a struct, or bits that somebody has chosen
     size = written["dtp"][0] if kind == "CASTPARSE" else None
@@ -301,6 +333,31 @@ def span(t, n, leaf):
 def positive(t, n):
     """this operand has a sign"""
     return bool(t.struct(t.at.get(n.get("dtypep"), {})).get("signed")) or bool(re.search(r"['?]s", n.get("name", "") if n["type"] == "CONST" else ""))
+
+
+def own_width(t, n, consts):
+    """the bits that an expression has by itself for the standard, before Verilator makes it wider for what is around it. consts: those of the numbers, as they are written"""
+    if n["type"] in ("EXTEND", "EXTENDS"): return own_width(t, n["lhsp"][0], consts)
+    if n["type"] == "CONST": return consts.get(n["loc"], 32)
+    if n["type"] in ("ADD", "SUB", "MUL", "MULS", "DIV", "DIVS", "MODDIV", "MODDIVS", "AND", "OR", "XOR"): return max(own_width(t, n[k][0], consts) for k in ("lhsp", "rhsp"))
+    if n["type"] == "COND": return max(own_width(t, n[k][0], consts) for k in ("thenp", "elsep"))
+    if n["type"] in ("NEGATE", "NOT", "SHIFTL", "SHIFTR", "SHIFTRS"): return own_width(t, n["lhsp"][0], consts)
+    s = t.shape(n.get("dtypep")); return s.width if s else 32
+
+
+def signed(t, n):
+    """this operand has a sign in the source: what Verilator has put around it to make it wider does not count"""
+    while n["type"] in ("EXTEND", "EXTENDS"): n = n["lhsp"][0]
+    return signed(t, n["lhsp"][0]) if n["type"] == "NEGATE" else positive(t, n)
+
+
+def inner_of(n):
+    """what is inside these casts"""
+    while n["type"] in STILL or n["type"].startswith("CAST"):
+        inside = n.get("lhsp") or n.get("fromp")
+        if not inside: break
+        n = inside[0]
+    return (n,)
 
 
 def number(n):

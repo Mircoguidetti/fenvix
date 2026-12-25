@@ -1,0 +1,1 @@
+module t_7(input clk, input [7:0] a, output logic [7:0] o); typedef struct packed {logic [3:0] h; logic [3:0] l;} s; s x; always_comb begin x = 0; for (int i = 0; i < 4; i++) x.l[i+1] = a[i]; o = x; end endmodule

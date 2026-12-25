@@ -1,0 +1,1 @@
+module t_d(input clk, input [7:0] a, output logic [7:0] o); wire [95:0] m = {12{a}}; wire [6:0] n = 90; always_comb begin o = 0; for (int i = 0; i < 2; i++) o ^= m[n + i*2 +: 4] << (4*i); end endmodule

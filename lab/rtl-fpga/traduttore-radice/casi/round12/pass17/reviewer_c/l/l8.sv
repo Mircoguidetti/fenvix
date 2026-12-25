@@ -1,0 +1,1 @@
+module t(input clk, input x, input [3:0] d, output logic [3:0] y, z); task tk(input [3:0] a, output [3:0] b); reg [3:0] c; begin c = c + a; b = c; end endtask always @(posedge clk) begin : p reg [3:0] v; tk(d, v); y <= v; end assign z = 0; endmodule

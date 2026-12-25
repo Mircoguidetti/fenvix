@@ -1,0 +1,1 @@
+module t_2(input clk, input [7:0] a, output logic [7:0] o, p); wire [95:0] m = '1; wire [6:0] n = 90; assign o = m[n +: 8]; wire k = 0; logic [7:0] q; always_latch if (k & clk) q = q + a; else q = a; assign p = q; endmodule

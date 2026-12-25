@@ -1,0 +1,1 @@
+module div32(input clk, input [31:0] n, d, output logic [31:0] q, r); logic [32:0] t; logic [31:0] u; always_comb begin t=0; u=0; for (int i=31;i>=0;i--) begin t={t[31:0],n[i]}; if (t>={1'b0,d}) begin t=t-d; u[i]=1; end end end always_ff @(posedge clk) begin q<=u; r<=t[31:0]; end endmodule

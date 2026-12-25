@@ -1,0 +1,1 @@
+module t_8(input clk, input s, input [1:0] q, r, input [7:0] d, output logic [7:0] o); logic [7:0] m [8]; localparam [5:0] B = 8; always_ff @(posedge clk) if (s) m[B + q + r] <= d; assign o = m[q]; endmodule

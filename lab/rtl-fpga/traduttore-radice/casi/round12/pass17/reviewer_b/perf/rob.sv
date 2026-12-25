@@ -1,0 +1,3 @@
+module rob(input clk, input rst, input push, input [31:0] pd, input [4:0] rd, input [3:0] wbv, input [3:0][4:0] wbi, input [3:0][31:0] wbd, output logic [31:0] hd, output logic hv);
+ typedef struct packed {logic v; logic done; logic [4:0] rd; logic [31:0] pc; logic [31:0] res;} e_t; e_t [31:0] q; logic [4:0] h,t; always_ff @(posedge clk) if (rst) begin q<='0; h<=0; t<=0; end else begin if (push && !q[t].v) begin q[t].v<=1; q[t].done<=0; q[t].pc<=pd; q[t].rd<=rd; t<=t+1; end for (int i=0;i<4;i++) if (wbv[i]) begin q[wbi[i]].done<=1; q[wbi[i]].res<=wbd[i]; end if (q[h].v&&q[h].done) begin q[h].v<=0; h<=h+1; end end
+ assign hd=q[h].res; assign hv=q[h].v&q[h].done; endmodule

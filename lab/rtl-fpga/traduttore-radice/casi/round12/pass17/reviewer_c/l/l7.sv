@@ -1,0 +1,1 @@
+module t(input clk, input x, input [3:0] d, output logic [3:0] y, z); function [3:0] f(input [3:0] a); reg [3:0] c; begin if (a[0]) c = a; f = c; end endfunction assign y = f(d); always @(posedge clk) z <= f(d ^ 1); endmodule

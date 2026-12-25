@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] o); integer n; logic [7:0] m [8]; initial for (n = 0; n < 8; n = n + 1) m[n] = n * 3; always_ff @(posedge clk) begin m[d[2:0]] <= m[d[2:0]] + 1; o <= m[d[2:0]]; end endmodule

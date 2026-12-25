@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output reg [3:0] y, output reg [3:0] z); reg [1:0] st; parameter S0 = 0, S1 = 1, S2 = 2; always @(posedge clk) case (st) S0: begin y <= d; st <= S1; end S1: begin if (d == 0) st <= S2; y <= y + 1; end S2: begin z <= y; st <= S0; end endcase endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] i, input [2:0] j, k, input [7:0] d, output logic [7:0] o); logic [7:0] m [16]; always_ff @(posedge clk) m[(i<<4) + j + k] <= d; assign o = m[j]; endmodule

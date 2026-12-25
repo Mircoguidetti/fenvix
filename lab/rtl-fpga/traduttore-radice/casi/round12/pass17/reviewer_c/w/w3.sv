@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, b, output logic [7:0] y); logic [7:0] m [2]; function automatic [7:0] f(input [7:0] k); f = m[k[0]] + k; endfunction logic [7:0] c; always_ff @(posedge clk) begin c = 0; for (int i = 0; i < 100; i++) begin c = c ^ f(i); m[0] <= d + i; end y <= c; end endmodule

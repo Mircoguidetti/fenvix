@@ -1,0 +1,1 @@
+module t(input clk, input go, output logic [3:0] y); logic [3:0] st = 2; logic wr = 1; logic [3:0] c = 0; always @(posedge clk) begin if (go) st <= st + 1; if (wr) c <= c + 1; end always @* begin wr = 0; case (st) 5: wr = go; default: ; endcase end assign y = c; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] be, input [5:0] ad, input [31:0] wd, output logic [31:0] rd); logic [31:0] m [64]; always_ff @(posedge clk) begin for (int i = 0; i < 4; i++) if (be[i]) m[ad][8*i +: 8] <= wd[8*i +: 8]; rd <= m[ad]; end endmodule

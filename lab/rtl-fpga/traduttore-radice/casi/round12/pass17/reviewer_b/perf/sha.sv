@@ -1,0 +1,4 @@
+module sha(input clk, input [255:0] h, input [511:0] b, output logic [255:0] o); function automatic [31:0] r(input [31:0] x, input int n); return (x>>n)|(x<<(32-n)); endfunction
+ logic [31:0] wv[64]; logic [31:0] a,bb,c,d,e,f,g,hh,t1,t2; always_comb begin for (int i=0;i<16;i++) wv[i]=b[511-32*i -: 32]; for (int i=16;i<64;i++) wv[i]=wv[i-16]+(r(wv[i-15],7)^r(wv[i-15],18)^(wv[i-15]>>3))+wv[i-7]+(r(wv[i-2],17)^r(wv[i-2],19)^(wv[i-2]>>10));
+ {a,bb,c,d,e,f,g,hh}=h; for (int i=0;i<64;i++) begin t1=hh+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+32'h428a2f98*(i+1)+wv[i]; t2=(r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)); hh=g; g=f; f=e; e=d+t1; d=c; c=bb; bb=a; a=t1+t2; end end
+ always_ff @(posedge clk) o<={a,bb,c,d,e,f,g,hh}; endmodule

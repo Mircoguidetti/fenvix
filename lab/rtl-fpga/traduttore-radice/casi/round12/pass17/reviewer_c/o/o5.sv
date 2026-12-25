@@ -1,0 +1,1 @@
+module t(input clk, input signed [31:0] a, input s, output logic signed [31:0] y, z); wire signed [31:0] k = 32'h80000000; logic signed [31:0] n; always_comb begin n = 3; for (int i = 0; i < 4; i++) if (a[i]) n = n - 2; end assign y = k / n; assign z = a % n; endmodule

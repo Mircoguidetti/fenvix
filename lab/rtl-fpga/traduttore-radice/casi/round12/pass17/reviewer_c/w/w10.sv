@@ -1,0 +1,1 @@
+module t(input clk, input en, input [7:0] d, b, output logic [7:0] y); logic [7:0] m [128], n [128]; always_comb begin n = m; for (int i = 1; i < 128; i++) if (en) n[i] = m[i-1]; n[0] = d; end always @(posedge clk) begin m <= n; y <= m[127]; end endmodule

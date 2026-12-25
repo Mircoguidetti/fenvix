@@ -1,0 +1,1 @@
+module t_6(input clk, input [7:0] a, output logic [7:0] o, p); wire [95:0] m = '1; wire [6:0] n = 90; assign o = m[n +: 8]; wire k = 0; logic r1 = 0, r2 = 0; always @(posedge clk) p <= a; always @(posedge r1) if (k) r2 <= ~r2; always @(posedge r2) if (k) r1 <= ~r1; endmodule

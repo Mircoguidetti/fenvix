@@ -1,0 +1,17 @@
+package pk; typedef enum logic [2:0] {A, B, C = 5, D} e; typedef struct packed { e k; logic [4:0] v; } s; function automatic s mk(e k, logic [4:0] v); return '{k: k, v: v}; endfunction parameter int T [3] = '{3, 5, 7}; localparam real R = 2.5; localparam int RI = $rtoi(R * 4.0); endpackage
+module sub #(parameter int W = 4, parameter type T = logic [W-1:0], parameter string S = "x")(input clk, input T a, output T o); if (S == "add") begin : g always_ff @(posedge clk) o <= a + T'(1); end else begin : g always_ff @(posedge clk) o <= ~a; end endmodule
+module t_1(input clk, input [7:0] a, output logic [7:0] o, output logic [2:0] p, output [31:0] q); import pk::*; s x; always_comb x = mk(e'(a[7:5]), a[4:0]); always_ff @(posedge clk) o <= x; always_comb case (x.k) A: p = 1; B, C: p = x.k.next(); default: p = 7; endcase assign q = T[a[1:0] % 3] + RI; endmodule
+module t_2(input clk, input [7:0] a, output [7:0] o, output [3:0] p); sub #(.W(8), .S("add")) u(clk, a, o); sub v(.clk, .a(a[3:0]), .o(p)); endmodule
+module t_3(input clk, input [0:7] a, input [2:0] i, output logic [0:7] o, output [0:3] p, output logic [-2:5] q); assign p = a[i +: 4]; always_ff @(posedge clk) begin o[i] <= a[7 - i]; q[-2 +: 4] <= a[2:5]; q[5 -: 4] <= a[i -: 4]; end endmodule
+module t_4(input clk, input [7:0] a, input en, output logic [7:0] o, p); always_ff @(posedge clk iff en) o <= a; always_ff @(posedge clk iff !en or posedge a[0]) p <= a[0] ? 0 : p + 1; endmodule
+module t_5(input clk, input [7:0] \a+b , output [7:0] \o[0] , output logic \o ); assign \o[0] = ~\a+b ; always_ff @(posedge clk) \o <= ^\a+b ; endmodule
+module inv(input a, output o); assign o = ~a; endmodule
+module t_6(input clk, input [3:0] a, output [3:0] o, output [3:0] p); inv u [3:0] (.a(a), .o(o)); inv v [3:0] (.a(a[0]), .o(p)); endmodule
+module t_7(input clk, input signed [7:0] a, b, input [7:0] c, output logic signed [15:0] o, p, output logic [15:0] q, r); assign o = a / b, p = a % b, q = a * c, r = (a >>> 2) + c; endmodule
+module t_8(input clk, input signed [7:0] a, input [3:0] c, output logic signed [15:0] o, output logic [15:0] p, q, output logic r); assign o = {a, a} >>> c, p = a <<< c, q = -a, r = a > c; endmodule
+module t_9(input clk, input [7:0] a, output logic [7:0] o); let mx(x, y) = x > y ? x : y; always_ff @(posedge clk) o <= mx(a, o - 8'd3); endmodule
+module t_a(input clk, input [7:0] a, output logic [7:0] o, output logic [3:0] n); assign n = $countones(a) + $clog2(a) + $onehot(a) + $onehot0(a); always_ff @(posedge clk) unique0 if (a[0]) o <= 1; else if (a[1]) o <= o + 2; else priority case (1'b1) a[2]: o <= 3; a[3]: o <= 4; default: ; endcase endmodule
+module t_c(input clk, input [7:0] a, output logic [7:0] o); logic [7:0] q; always_ff @(posedge clk) begin automatic logic [7:0] t = a; for (int i = 0; i < 3; i++) begin if (t[i]) continue; t = t + i; if (t > 100) break; end q <= t; end always_ff @(negedge clk) o <= q; endmodule
+module t_d(input clk, input [7:0] a, output logic [7:0] o); logic [7:0] m [2][3]; always_ff @(posedge clk) begin m[a[0]][a[2:1]] <= a; m[1] <= m[0]; if (a[7]) m <= '{default: 8'h3}; end assign o = m[a[3]][a[5:4]]; endmodule
+module t_e(input clk, input [7:0] a, output logic [7:0] o, output logic [7:0] p); wire [7:0] #0 w = a; assign p = w; always_ff @(posedge clk) o <= #0 w; endmodule
+module t_f(input clk, input [7:0] a, output logic [7:0] o); logic [7:0] q = 0; wire en = a[0]; logic l; always_latch if (!clk) l <= en; wire g = clk & l; always_ff @(posedge g) q <= q + a; assign o = q; endmodule

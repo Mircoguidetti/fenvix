@@ -1,0 +1,13 @@
+module t_1(input clk, input [7:0] a, output logic [7:0] o, p); wire [95:0] m = '1; wire [6:0] n = 90; wire [7:0] v = m[n +: 8]; assign o = v; wire byp = 0; wire [7:0] x, y; assign x = byp ? y : a; assign y = byp ? a : x + 1; assign p = y; endmodule
+module t_2(input clk, input [7:0] a, output logic [7:0] o, p); wire [95:0] m = '1; wire [6:0] n = 90; assign o = m[n +: 8]; wire k = 0; logic [7:0] q; always_latch if (k) q = q + a; assign p = q; endmodule
+module t_3(input clk, input [7:0] a, output logic [7:0] o, p); wire [95:0] m = '1; wire [6:0] n = 90; assign o = m[n +: 8]; wire k = 0; logic [7:0] q; always_comb begin q = a; while (k) q = q + 1; end assign p = q; endmodule
+module t_4(input clk, input [7:0] a, output logic [7:0] o, p); wire [95:0] m = '1; wire [6:0] n = 90; assign o = m[n +: 8]; wire [3:0] k = 3; logic [7:0] q; always_comb begin q = a; for (int i = 0; i < k; i++) q = {q[6:0], q[7]}; end assign p = q; endmodule
+module t_5(input clk, input [7:0] a, output logic [7:0] o, p); wire [95:0] m = '1; wire [6:0] n = 90; assign o = m[n +: 8]; wire k = 0; logic c1, c2; always_ff @(posedge clk) c1 <= ~c1; always_ff @(posedge clk) if (k) p = a; else p <= a; endmodule
+module t_6(input clk, input [7:0] a, output logic [7:0] o, p); wire [95:0] m = '1; wire [6:0] n = 90; logic [7:0] r; always_ff @(posedge clk) r <= m[n +: 8] ^ a; assign o = r; wire k = 0; assign p = k ? p : a; endmodule
+module t_7(input clk, input signed [31:0] a, output logic signed [31:0] o, p); wire signed [31:0] m = 32'sh80000000, n = -1; for (genvar i = 0; i < 2; i++) begin : g wire signed [31:0] z; if (i == 1) assign z = a; else assign z = m; wire signed [31:0] q = z / n; end assign o = g[0].q, p = g[1].q; endmodule
+module lane #(parameter signed [31:0] D = 1) (input clk, input signed [31:0] x, output logic signed [31:0] y); wire signed [31:0] d = D; wire signed [31:0] s = 32'sh80000000; always_ff @(posedge clk) y <= (x[0] ? s : x) / d; endmodule
+module t_8(input clk, input signed [31:0] a, output signed [31:0] o, p); lane #(-1) u1(clk, a, o); lane #(3) u2(clk, a, p); endmodule
+module lan2 #(parameter K = 1) (input clk, input [95:0] x, output logic [7:0] y); wire [6:0] k = K; wire [95:0] m = '1; always_ff @(posedge clk) y <= m[k +: 8] ^ x[7:0]; endmodule
+module t_9(input clk, input [95:0] a, output [7:0] o, p); lan2 #(90) u1(clk, a, o); lan2 #(3) u2(clk, a, p); endmodule
+module lan3 (input clk, input [6:0] k, input [95:0] x, output logic [7:0] y); wire [95:0] m = 96'h123456789abcdef123456789; always_ff @(posedge clk) y <= m[k +: 8] ^ x[7:0]; endmodule
+module t_a(input clk, input [95:0] a, output [7:0] o, p); lan3 u1(clk, 7'd90, a, o); lan3 u2(clk, {1'b0, a[5:0]}, a, p); endmodule

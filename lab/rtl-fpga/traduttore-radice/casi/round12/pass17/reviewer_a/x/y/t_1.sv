@@ -1,0 +1,1 @@
+module t_1(input clk, input [7:0] a, output [7:0] o, output [4:0] c); assign c[0] = a[7]; wire [3:0] g = a[3:0]; assign c[4:1] = g | (c[3:0] & a[7:4]); wire [95:0] m = '1; wire [6:0] n = 90; assign o = m[n +: 8]; endmodule

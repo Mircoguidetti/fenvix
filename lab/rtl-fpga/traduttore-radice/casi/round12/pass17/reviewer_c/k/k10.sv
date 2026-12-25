@@ -1,0 +1,1 @@
+module t(input [7:0] d, output logic y, z); typedef enum logic [2:0] {A, B, C, D} e; localparam e L [2] = '{B, D}; e s; assign s = e'(d[2:0]); assign y = s inside {L}; assign z = s inside {A, L}; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [95:0] a, output logic [7:0] o [200]); wire [6:0] n = 40; wire [7:0] z = a[n +: 8]; for (genvar i = 0; i < 200; i++) begin : g logic c; always_ff @(posedge clk) c <= ~c ^ a[i%64]; always_ff @(posedge c) o[i] <= z + i; end endmodule

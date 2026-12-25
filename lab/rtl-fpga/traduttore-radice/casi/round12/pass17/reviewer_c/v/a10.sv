@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, b, output logic [7:0] y); logic [7:0] m [2], n [2]; initial m <= '{3, 4}; always_ff @(posedge clk) begin for (int i = 0; i < 100; i++) begin m[i % 2] <= d + i; end end assign y = m[0] ^ m[1]; endmodule

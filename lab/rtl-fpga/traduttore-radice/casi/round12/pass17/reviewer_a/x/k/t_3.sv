@@ -1,0 +1,1 @@
+module t_3(input clk, input [7:0] a, output logic [7:0] o, p); wire [95:0] m = '1; wire [6:0] n = 90; assign o = m[n +: 8]; wire k = 0; logic [7:0] q; always_comb begin q = a; while (k) q = q + 1; end assign p = q; endmodule

@@ -1,0 +1,1 @@
+module t_2(input clk, input [7:0] a, output logic [7:0] o, p, q); wire [7:0] t [5]; assign t = '{1, 2, 3, 4, 5}; wire [2:0] n = 6; assign o = t[n]; wire [3:0] m = 9; assign p = t[m]; localparam logic [7:0] L [5] = '{1, 2, 3, 4, 5}; assign q = L[n] ^ a; endmodule

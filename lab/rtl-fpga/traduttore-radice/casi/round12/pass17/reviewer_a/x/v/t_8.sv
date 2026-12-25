@@ -1,0 +1,1 @@
+module t_8(input clk, input [7:0] a, output logic [7:0] o [2]); for (genvar i = 0; i < 2; i++) begin : g wire [7:0] m, n; if (i == 0) begin assign m = 0; assign n = 0; end else begin assign m = a; assign n = a; end assign o[i] = m / n; end endmodule

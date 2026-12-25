@@ -1,0 +1,1 @@
+module t_2(input clk, input [7:0] a, output logic [7:0] o, output logic [7:0] q); parameter MODE = 1; wire dir = MODE[0]; wire [7:0] x, y; assign x = dir ? a : y + 1; assign y = dir ? x + 1 : a; assign q = x ^ y; wire [95:0] m = '1; wire [6:0] n = 90; assign o = m[n +: 8]; endmodule

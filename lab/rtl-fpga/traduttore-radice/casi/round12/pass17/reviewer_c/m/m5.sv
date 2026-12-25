@@ -1,0 +1,1 @@
+module t(input clk, rst, input [3:0] d, output logic [3:0] y, z); always @(posedge clk) begin y <= y + d; if (rst) y <= 0; end always @(posedge clk, posedge rst) begin if (rst) z <= 4'hA; else if (y == 3) z <= d; end endmodule

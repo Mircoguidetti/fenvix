@@ -1,0 +1,1 @@
+module t_9(input clk, input [7:0] a, output logic [31:0] o, p); wire signed [31:0] m = 32'sh80000000, n = -1; assign o = m % n; wire signed [63:0] mm = 64'sh8000000000000000, nn = -1; assign p = 32'(mm % nn) + 32'((mm / nn) >> 32); endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, input [1:0] i, output logic y, z); logic [7:0] m [2][2]; always_ff @(posedge clk) begin m[i[0]][i[1]] <= d; end assign z = d inside {m}; assign y = d inside {m[i[0]]}; endmodule

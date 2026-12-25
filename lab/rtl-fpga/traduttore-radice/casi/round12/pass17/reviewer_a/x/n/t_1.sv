@@ -1,0 +1,1 @@
+module t_1(input clk, input signed [31:0] a, output logic signed [31:0] o [4]); localparam signed [31:0] L [4] = '{32'sh80000000, 5, 7, 9}; wire signed [31:0] n = -1; for (genvar i = 0; i < 4; i++) begin : g wire signed [31:0] m; if (i == 0) assign m = L[0]; else assign m = a + L[i]; always_ff @(posedge clk) o[i] <= m / n; end endmodule

@@ -1,0 +1,1 @@
+module t(input [31:0] a, output logic [7:0] y); logic [7:0] s [3][4]; always_comb begin for (int i = 0; i < 4; i++) s[0][i] = a[8*i +: 8]; for (int l = 0; l < 2; l++) for (int i = 0; i < (2 >> l); i++) s[l+1][i] = s[l][2*i] + s[l][2*i+1]; y = s[2][0]; end endmodule

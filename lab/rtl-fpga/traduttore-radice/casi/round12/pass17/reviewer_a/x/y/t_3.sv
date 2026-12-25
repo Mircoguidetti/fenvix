@@ -1,0 +1,1 @@
+module t_3(input clk, input [7:0] a, output logic [7:0] o, output logic [7:0] q); wire [2:0] RST = 3'd4; initial q = {5'd0, RST}; always_ff @(posedge clk) q <= q + a; wire [79:0] rom = 80'h99887766554433221100; wire [6:0] at = 7'd76; assign o = rom[at +: 8] ^ a; endmodule

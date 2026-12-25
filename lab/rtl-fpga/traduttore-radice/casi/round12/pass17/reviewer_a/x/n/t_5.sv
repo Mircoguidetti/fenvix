@@ -1,0 +1,1 @@
+module t_5(input clk, input [7:0] a, output [7:0] y); wire [3:0] sel = a[3:0]; logic [7:0] tab = 8'h5a; function [7:0] f(input [3:0] s); f = tab ^ {4'd0, s}; endfunction always_ff @(posedge clk) tab <= tab + 1; assign y = f(sel); endmodule

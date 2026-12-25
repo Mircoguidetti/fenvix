@@ -18,7 +18,7 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == a-caso ]]; then
     python3 -I "$RADICE/casi/a-caso/corri.py" "$modo" "$quanti" "$seme" "$1/$2" 4 || esito=1; continue
   fi
-  # the new translator (front/): "known", "fuzz COUNT SEED [GENERATOR]", "public LIST", "sample PLACES FROM-TO SEED", "regress", "mutants COUNT SEED", "graph COUNT SEED" (COUNT for each part), "scale", "past COUNT SEED" (COUNT in all, as for fuzz);
+  # the new translator (front/): "known", "fuzz COUNT SEED [GENERATOR]", "public LIST", "sample PLACES FROM-TO SEED", "regress", "mutants COUNT SEED", "graph COUNT SEED" (COUNT for each part), "other known", "other COUNT SEED GENERATOR" (COUNT for each part), "scale", "past COUNT SEED" (COUNT in all, as for fuzz);
   # "plain off", "plain on" (the usual one) or "plain all": the lines after it are not, or are, also compared with a model that has no public variables (check.PLAIN), and with one made with -O0 too (check.WITHOUT)
   if [[ "$elenco" == plain ]]; then if [[ "$modo" == on ]]; then unset FRONT_PLAIN; elif [[ "$modo" == all ]]; then export FRONT_PLAIN=all; else export FRONT_PLAIN=0; fi; continue; fi
   if [[ "$elenco" == known ]]; then python3 -I "$RADICE/front/known.py" "$1/$2" 4 || esito=1; continue; fi
@@ -28,6 +28,13 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == past ]]; then python3 -I "$RADICE/front/past_end.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == scale ]]; then python3 -I "$RADICE/front/scale.py" "$1/$2" 2 || esito=1; continue; fi
   if [[ "$elenco" == mutants ]]; then python3 -I "$RADICE/front/mutants.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
+  if [[ "$elenco" == other ]]; then   # "other known" or "other COUNT SEED GENERATOR" (COUNT for each part): against Icarus 12, that is only unpacked, not installed
+    export ICARUS="$RACC_LAVORO/icarus"
+    [[ -d "$ICARUS/usr" ]] || { (cd "$RACC_LAVORO" && apt-get download iverilog && dpkg-deb -x iverilog_12*.deb "$ICARUS") || { esito=1; continue; }; }
+    if [[ "$modo" == known ]]; then python3 -I "$RADICE/front/other_simulator.py" known "$1/$2" 4 || esito=1
+    else python3 -I "$RADICE/front/other_simulator.py" fuzz "$seme" "$(( quanti + $1 * modo ))" "$(( quanti + $1 * modo + modo ))" 4 || esito=1; fi
+    continue
+  fi
   if [[ "$elenco" == sample ]]; then python3 -I "$RADICE/front/sample.py" "$modo" "$quanti" "$seme" "$RACC_LAVORO/raccolte" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == public ]]; then
     python3 -I "$RADICE/raccolte/scarica.py" "$QUI/$modo" "$RACC_LAVORO/raccolte"

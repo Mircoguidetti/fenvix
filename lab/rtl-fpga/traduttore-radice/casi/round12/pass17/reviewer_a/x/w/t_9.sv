@@ -1,0 +1,1 @@
+module t_9(input clk, input [7:0] a, output logic [7:0] o, p); logic [15:0] x; always_ff @(posedge clk) begin x[a[2:0] * 2 +: 2] <= a[4:3]; x[15 - a[7:5]] <= 1; end assign {o, p} = {x[7:0], x[15:8]}; endmodule

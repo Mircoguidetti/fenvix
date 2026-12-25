@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] y, z); integer i; always @* begin y = 0; for (i = 0; i < 4; i = i + 1) y[i] = d[3-i]; end always @(posedge clk) for (i = 0; i < 4; i = i + 1) z[i] <= d[i] ^ y[i]; endmodule

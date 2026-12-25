@@ -1,0 +1,1 @@
+module t_a(input clk, input [7:0] a, input [1:0] r, output logic [7:0] o); logic [7:0] m [1:4]; always_ff @(posedge clk) begin m[1] <= a; for (int i = 1; i < 4; i++) m[i] <= m[i-1]; end assign o = m[r + 3'd1]; endmodule

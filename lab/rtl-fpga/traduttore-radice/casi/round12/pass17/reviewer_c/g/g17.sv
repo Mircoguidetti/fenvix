@@ -1,0 +1,2 @@
+package pk; typedef enum logic [1:0] {I, R, D} st_t; typedef struct packed {st_t s; logic [5:0] c;} sr_t; function automatic sr_t nx(sr_t x, logic g); nx = x; unique case (x.s) I: if (g) nx.s = R; R: begin nx.c = x.c + 1; if (&x.c[2:0]) nx.s = D; end D: nx = '{s: I, c: '0}; default: nx = '0; endcase endfunction endpackage
+module t import pk::*; (input clk, input rst_n, input g, output sr_t o); sr_t q; always_ff @(posedge clk or negedge rst_n) if (!rst_n) q <= '0; else q <= nx(q, g); assign o = q; endmodule

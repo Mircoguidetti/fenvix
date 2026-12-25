@@ -1,0 +1,1 @@
+module t(input clk, input e, input [1:0] s, input [7:0] d, output logic [7:0] y); logic we [4]; logic r; always_comb begin for (int i = 0; i < 4; i++) we[i] = 0; we[s] = e; end for (genvar g = 0; g < 1; g++) always_ff @(posedge we[2]) y <= y + 1; endmodule

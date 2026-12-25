@@ -1,0 +1,13 @@
+module t_1(input clk, input signed [31:0] a, output logic signed [31:0] o [4]); localparam signed [31:0] L [4] = '{32'sh80000000, 5, 7, 9}; wire signed [31:0] n = -1; for (genvar i = 0; i < 4; i++) begin : g wire signed [31:0] m; if (i == 0) assign m = L[0]; else assign m = a + L[i]; always_ff @(posedge clk) o[i] <= m / n; end endmodule
+module t_2(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] v; initial v = 9; always @* v = 3; assign y = v; endmodule
+module t_3(input clk, input [31:0] a, output logic y); logic v; initial v = 1; always @* v = a == 32'hDEADBEEF; always_ff @(posedge clk) y <= v; endmodule
+module t_4(input clk, input [31:0] a, output logic y, z); logic v; initial v = 1; always @* v = a[15:0] == 16'hBEEF && a[31:16] == 16'hDEAD; assign z = v; always_ff @(posedge v) y <= ~y; endmodule
+module t_5(input clk, input [7:0] a, output [7:0] y); wire [3:0] sel = a[3:0]; logic [7:0] tab = 8'h5a; function [7:0] f(input [3:0] s); f = tab ^ {4'd0, s}; endfunction always_ff @(posedge clk) tab <= tab + 1; assign y = f(sel); endmodule
+module t_6(input clk, input [7:0] a, output [7:0] y); wire [3:0] sel = a[3:0]; logic [7:0] tab = 8'h5a; function [7:0] f(input [3:0] s); f = tab ^ {4'd0, s}; endfunction always_ff @(posedge clk) tab <= tab + 1; wire [7:0] z = f(sel); assign y = z; endmodule
+module t_7(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] tab = 8'h5a; function [7:0] f(input [3:0] s); f = tab ^ {4'd0, s}; endfunction always_ff @(posedge clk) tab <= tab + 1; logic [7:0] z; always @(a) z = f(a[3:0]); assign y = z; endmodule
+module t_8(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] tab = 8'h5a; function [7:0] f(input [3:0] s); f = tab ^ {4'd0, s}; endfunction always_ff @(posedge clk) tab <= tab + 1; generate if (1) begin : b assign y = a[0] ? f(a[3:0]) : 0; end endgenerate endmodule
+module t_9(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] tab = 8'h5a; function [7:0] f(input [3:0] s); f = tab ^ {4'd0, s}; endfunction always_ff @(posedge clk) tab <= tab + 1; wire [7:0] w; buf b[7:0](w, f(a[3:0])); assign y = w; endmodule
+module t_a(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] tab = 8'h5a; function [7:0] f(input [3:0] s); f = tab ^ {4'd0, s}; endfunction always @(posedge clk) tab = tab + 1; assign y = f(a[3:0]) + tab; endmodule
+interface ti(input clk); logic [7:0] tab = 8'h5a; function automatic [7:0] f(input [3:0] s); return tab ^ {4'd0, s}; endfunction always_ff @(posedge clk) tab <= tab + 1; endinterface
+module t_b(input clk, input [7:0] a, output logic [7:0] y); ti i(clk); assign y = i.f(a[3:0]); endmodule
+module t_c(input clk, input [7:0] a, output logic [7:0] y); ti i(clk); always @* y = i.f(a[3:0]); endmodule

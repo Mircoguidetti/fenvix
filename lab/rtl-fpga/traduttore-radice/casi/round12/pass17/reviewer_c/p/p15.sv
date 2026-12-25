@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, input we, input [3:0] ad, output [7:0] q); reg [7:0] m [0:15]; integer i; initial for (i = 0; i < 16; i = i + 1) m[i] = 8'h0; reg [3:0] ar; always @(posedge clk) begin if (we) m[ad] <= d; ar <= ad; end assign q = m[ar]; endmodule

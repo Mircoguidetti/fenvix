@@ -1,0 +1,1 @@
+module t_9(input clk, input [7:0] a, output logic [7:0] o [2]); for (genvar i = 0; i < 2; i++) begin : g wire [7:0] m; if (i == 0) assign m = 0; else assign m = a; always_ff @(posedge clk) o[i] <= m / m; end endmodule

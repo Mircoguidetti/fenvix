@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] y); logic [7:0] m [2]; logic [7:0] c; always_ff @(posedge clk) begin c = 0; for (int i = 0; i < 100; i++) begin if ((d + 8'(i)) inside {m}) c = c + 1; m[0] <= d + i; end y <= c; m[1] <= d; end endmodule

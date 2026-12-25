@@ -1,0 +1,1 @@
+module t_7(input clk, input [7:0] a, output logic [95:0] o); wire [6:0] n = 100; wire [1:0] k = 3; logic [95:0] x; always_comb begin x = {12{a}}; x[n] = 1; x[k*32 +: 32] = '1; end assign o = x; endmodule

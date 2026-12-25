@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, b, output logic [7:0] y); logic [7:0] m [2], n [2]; logic [7:0] c; always_ff @(posedge clk) begin c = 0; for (int i = 0; i < 40; i++) begin n = m; c = c + n[0]; m <= '{d + i, b}; end y <= c; end endmodule

@@ -1,0 +1,1 @@
+module barrel(input clk, input [1023:0] x, input [6:0] r, output logic [1023:0] y); always_ff @(posedge clk) for (int i=0;i<128;i++) y[8*i +: 8] <= x[8*((i+r)%128) +: 8]; endmodule

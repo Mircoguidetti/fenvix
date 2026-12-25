@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] o); typedef enum {A, B, C} e; e s, n; always_ff @(posedge clk) s <= n; always_comb begin n = s; case (s) A: n = d[0] ? B : A; B: if (d[1]) n = C; C: n = A; endcase end assign o = {s == C, 7'(s)}; endmodule

@@ -1,0 +1,1 @@
+module t_lp(input clk, input [2:0] q, input [7:0] d, input s, output logic [7:0] o); logic [7:0] m [8]; always_ff @(posedge clk) for (int i = 0; i < 8; i++) if (s) m[i + 1] <= d + i; assign o = m[q]; endmodule

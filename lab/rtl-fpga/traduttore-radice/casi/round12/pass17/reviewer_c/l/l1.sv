@@ -1,0 +1,1 @@
+module t(input clk, input x, input [3:0] d, output logic y, z); function logic f(input x); logic t = 0; if (x) t = 1; return t; endfunction assign y = f(x); always_ff @(posedge clk) z <= f(d[0]); endmodule

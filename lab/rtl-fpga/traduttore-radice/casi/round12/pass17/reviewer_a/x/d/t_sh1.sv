@@ -1,0 +1,1 @@
+module t_sh1(input clk, input [1:0] bank, input [3:0] col, input [7:0] d, input [3:0] ra, output logic [7:0] o); logic [7:0] m [16]; always_ff @(posedge clk) for (int i = 0; i < 2; i++) m[(bank << 4) + i + col[2:0]] <= d; assign o = m[ra]; endmodule

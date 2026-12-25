@@ -1,0 +1,1 @@
+module t_6(input clk, input [7:0] a, output logic [7:0] o [2]); for (genvar i = 0; i < 2; i++) begin : g wire e; if (i == 0) assign e = 1; else assign e = a[0]; always @(posedge e) o[i] <= o[i] + 1; end endmodule

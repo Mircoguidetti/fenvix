@@ -1,0 +1,1 @@
+module t(input clk, rst, input a, b, output logic [3:0] y); enum logic [3:0] {I = 4'b0001, W = 4'b0010, X = 4'b0100, Z = 4'b1000} s, n; always_ff @(posedge clk, posedge rst) if (rst) s <= I; else s <= n; always_comb begin n = s; unique case (1'b1) s[0]: if (a) n = W; s[1]: if (b) n = X; s[2]: n = Z; s[3]: if (!a) n = I; endcase end assign y = s; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, b, output logic [7:0] y); wire [7:0] w [2]; logic [7:0] r [2]; assign w[0] = 5; assign w[1] = 9; initial r = w; always @(posedge clk) if (d[0]) r[b[0]] <= d; assign y = r[0] ^ r[1]; endmodule

@@ -1,0 +1,1 @@
+module t_5(input clk, input [7:0] a, output logic [31:0] o, p, output logic [63:0] q); wire signed [31:0] b = -2, z = 0, m1 = -1; wire signed [31:0] e = -1; assign o = b ** e, p = z ** e, q = m1 ** 64'(e); endmodule

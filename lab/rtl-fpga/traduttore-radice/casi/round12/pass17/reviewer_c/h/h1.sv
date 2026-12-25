@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] o); typedef union packed {logic [7:0] b; struct packed {logic [3:0] h, l;} n;} u_t; u_t u; always_ff @(posedge clk) begin u.n.h <= d[3:0]; u.n.l <= u.b[7:4]; end assign o = u.b; endmodule

@@ -1,0 +1,1 @@
+module t_6(input clk, input [7:0] a, output logic [7:0] o, p); logic [7:0] m [5]; always_ff @(posedge clk) begin m[a[2:0]] <= a; if (a[7]) {m[a[5:3]], p} <= {a, m[a[6:4]]}; end assign o = m[a[2:0]]; endmodule

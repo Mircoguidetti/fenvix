@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] way, input hit, output logic [1:0] vic); logic [2:0] p; always_ff @(posedge clk) if (hit) begin p[0] <= ~way[1]; if (way[1]) p[2] <= ~way[0]; else p[1] <= ~way[0]; end assign vic = p[0] ? {1'b1, p[2]} : {1'b0, p[1]}; endmodule

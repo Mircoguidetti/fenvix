@@ -1,0 +1,1 @@
+module t_3(input clk, input [7:0] a, output logic [31:0] o, p, output logic [95:0] q, r); wire [95:0] x = {3{32'h89abcdef}}; wire [7:0] n = 200, m = 96; assign o = 32'(x >> n), p = 32'(x[31:0] << m[5:0]); assign q = x << m, r = $signed(x) >>> n; endmodule

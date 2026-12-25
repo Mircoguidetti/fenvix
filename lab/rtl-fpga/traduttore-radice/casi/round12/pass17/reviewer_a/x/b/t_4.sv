@@ -1,0 +1,1 @@
+module t_4(input clk, input [15:0] a, output logic [3:0] o); logic [3:0] ok = 4'hf; always_ff @(posedge clk) ok <= a[3:0]; wire g0 = ok[0], g1 = ok[1], g2 = ok[2], g3 = ok[3]; wire fault = ^(ok + a[3:0]) | (ok[0] & ~a[0]); wire busy = |(ok & ~a[3:0]) ^ (a[1] & a[2]); wire rst_n = g0 & g1 & g2 & g3 & ~fault & ~busy; always_ff @(negedge rst_n) o <= o + 1; endmodule

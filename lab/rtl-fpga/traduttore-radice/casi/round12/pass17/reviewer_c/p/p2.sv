@@ -1,0 +1,2 @@
+module pe(input clk, input signed [7:0] a, w, input signed [19:0] s, output logic signed [7:0] ao, output logic signed [19:0] so); always_ff @(posedge clk) begin ao <= a; so <= s + a * w; end endmodule
+module t(input clk, input signed [7:0] a [3], w, output signed [19:0] s [3]); wire signed [7:0] x [3][4]; wire signed [19:0] p [4][3]; for (genvar i = 0; i < 3; i++) begin : r assign x[i][0] = a[i]; assign p[0][i] = 0; assign s[i] = p[3][i]; for (genvar j = 0; j < 3; j++) begin : c pe u(clk, x[i][j], w + 8'(i*j), p[i][j], x[i][j+1], p[i+1][j]); end end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [3:0] d, output logic [3:0] o, p); always_ff @(posedge clk or posedge rst) if (rst) o <= 0; else o <= d; always_ff @(posedge clk or posedge rst) if (rst) p <= o; else p <= d; endmodule

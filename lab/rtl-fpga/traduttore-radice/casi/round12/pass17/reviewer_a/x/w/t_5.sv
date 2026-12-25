@@ -1,0 +1,1 @@
+module t_5(input clk, input [7:0] a, output logic [7:0] o); typedef struct packed {logic [2:0][3:0] x; logic [1:0] y;} s; s m [3]; always_ff @(posedge clk) begin m[a[1:0]].x[a[3:2]] <= a[7:4]; m[a[1:0]].y[a[4]] <= a[5]; end assign o = m[a[7:6]].x[a[5:4]] ^ {m[a[3:2]].y, 2'b0}; endmodule

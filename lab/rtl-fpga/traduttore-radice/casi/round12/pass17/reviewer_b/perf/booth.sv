@@ -1,0 +1,1 @@
+module booth(input clk, input signed [31:0] a,b, output logic signed [63:0] p); logic signed [63:0] s; always_comb begin s='0; for (int i=0;i<32;i+=2) begin case ({b[i+1],b[i],i==0?1'b0:b[i-1]}) 3'b001,3'b010: s+=64'(a)<<<i; 3'b011: s+=64'(a)<<<(i+1); 3'b100: s-=64'(a)<<<(i+1); 3'b101,3'b110: s-=64'(a)<<<i; default:; endcase end end always_ff @(posedge clk) p<=s; endmodule

@@ -1,0 +1,1 @@
+module t_4(input clk, input [7:0] a, output logic [7:0] o [2]); for (genvar i = 0; i < 2; i++) begin : g wire rst; if (i == 0) assign rst = 1; else assign rst = a[7]; always_ff @(posedge clk or posedge rst) if (rst) o[i] <= 5; else o[i] <= a; end endmodule
