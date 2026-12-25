@@ -1,0 +1,34 @@
+# container: Intel Xeon 2.60 GHz (Ice Lake, model 106), 4 virtual CPUs, 16 GB; Verilator 5.054, clang 18.1.3, g++ 13.3; quiet at each start
+# the rows without 'host' and 'others' were taken before measure.sh printed them; fast-prof and fast-gen are the instrumented runs, not speeds to compare
+fast-t4-csrng_edn_concurrency_test-200000 | 200000 cycles | 24.3 s (24.3 s from outside) | 8242 cycles/s | stopped at 200000 | exit 0
+fast-t2-csrng_edn_concurrency_test-500000 | 500000 cycles | 72.9 s (72.9 s from outside) | 6862 cycles/s | stopped at 500000 | exit 0
+fast-t1-csrng_edn_concurrency_test-500000 | 500000 cycles | 109.7 s (109.8 s from outside) | 4557 cycles/s | stopped at 500000 | exit 0
+fast-gcc-t1-csrng_edn_concurrency_test-500000 | 500000 cycles | 135.2 s (135.2 s from outside) | 3700 cycles/s | stopped at 500000 | exit 0
+opentitan-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 116.4 s (116.6 s from outside) | 4297 cycles/s | stopped at 500000 | exit 0
+fast-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 56.9 s (57.0 s from outside) | 8780 cycles/s | stopped at 500000 | exit 0
+fast-t4-otp_ctrl_mem_access_test | 3955438 cycles | 459.8 s (459.8 s from outside) | 8602 cycles/s | PASS | exit 0
+fast-t4-csrng_edn_concurrency_test | 20555994 cycles | 2135.2 s (2135.3 s from outside) | 9627 cycles/s | PASS | exit 0
+fast-prof-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 55.8 s (55.9 s from outside) | 8953 cycles/s | stopped at 500000 | exit 0
+fast-tp-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 56.7 s (56.8 s from outside) | 8815 cycles/s | stopped at 500000 | exit 0
+fast-gen-t4-csrng_edn_concurrency_test-100000 | 100000 cycles | 31.2 s (31.3 s from outside) | 3209 cycles/s | stopped at 100000 | exit 0
+fast-gen-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 149.1 s (149.2 s from outside) | 3355 cycles/s | stopped at 500000 | exit 0
+fast-cp-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 46.8 s (46.8 s from outside) | 10692 cycles/s | stopped at 500000 | exit 0
+fast-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 56.1 s (56.2 s from outside) | 8912 cycles/s | stopped at 500000 | exit 0
+fast-tp-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 62.6 s (62.6 s from outside) | 7993 cycles/s | stopped at 500000 | exit 0
+fast-cp-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 58.5 s (58.6 s from outside) | 8548 cycles/s | stopped at 500000 | exit 0
+fast-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 68.6 s (68.7 s from outside) | 7288 cycles/s | stopped at 500000 | exit 0
+fast-cp-t4-otp_ctrl_mem_access_test | 3955438 cycles | 410.5 s (410.6 s from outside) | 9635 cycles/s | PASS | exit 0
+opentitan-t4-otp_ctrl_mem_access_test | 3955437 cycles | 759.2 s (759.4 s from outside) | 5210 cycles/s | PASS | exit 0 | stolen 0.1%
+fast-cp-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 46.3 s (46.3 s from outside) | 10803 cycles/s | stopped at 500000 | exit 0 | host 0.2% others 0.2%
+fast-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 61.6 s (61.7 s from outside) | 8115 cycles/s | stopped at 500000 | exit 0 | host 0.1% others 0.1%
+fast-t2-csrng_edn_concurrency_test-500000 | 500000 cycles | 54.7 s (54.8 s from outside) | 9133 cycles/s | stopped at 500000 | exit 0 | host 0.0% others -2.4%
+fast-t1-csrng_edn_concurrency_test-500000 | 500000 cycles | 87.1 s (87.1 s from outside) | 5742 cycles/s | stopped at 500000 | exit 0 | host 0.0% others -2.5%
+fast-cp-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 42.5 s (42.5 s from outside) | 11775 cycles/s | stopped at 500000 | exit 0 | host 0.1% others 0.3%
+fast-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 49.7 s (49.7 s from outside) | 10060 cycles/s | stopped at 500000 | exit 0 | host 0.1% others 0.1%
+fast-t2-csrng_edn_concurrency_test-500000 | 500000 cycles | 71.1 s (71.2 s from outside) | 7030 cycles/s | stopped at 500000 | exit 0 | host 0.1% others -2.9%
+fast-t1-csrng_edn_concurrency_test-500000 | 500000 cycles | 83.2 s (83.2 s from outside) | 6012 cycles/s | stopped at 500000 | exit 0 | host 0.0% others -2.7%
+fast-cp-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 52.6 s (52.6 s from outside) | 9514 cycles/s | stopped at 500000 | exit 0 | host 0.1% others 0.1%
+fast-t4-csrng_edn_concurrency_test-500000 | 500000 cycles | 62.2 s (62.3 s from outside) | 8034 cycles/s | stopped at 500000 | exit 0 | host 0.1% others 0.1%
+fast-t2-csrng_edn_concurrency_test-500000 | 500000 cycles | 73.0 s (73.1 s from outside) | 6848 cycles/s | stopped at 500000 | exit 0 | host 0.1% others -2.9%
+fast-t1-csrng_edn_concurrency_test-500000 | 500000 cycles | 83.4 s (83.5 s from outside) | 5992 cycles/s | stopped at 500000 | exit 0 | host 0.0% others -2.8%
+fast-cp-t4-csrng_edn_concurrency_test | 20555994 cycles | 2093.7 s (2093.7 s from outside) | 9818 cycles/s | PASS | exit 0 | host 0.1% others 0.1%

@@ -1,0 +1,68 @@
+1 FPGAs, test of 2 h with Verilator: rule 2.88; newest server 71 kHz, 3242 engine cycles without a bench; oldest server 31 kHz, 7473 engine cycles without a bench
+    bench 20 %, trip 0 us, newest server: engine alone 3.26 times, at most 2861 engine cycles
+    bench 20 %, trip 2.5 us, newest server: engine alone 4.08 times, at most 2286 engine cycles
+    bench 50 %, trip 0 us, newest server: engine alone 5.43 times, at most 1719 engine cycles
+    bench 50 %, trip 2.5 us, newest server: engine alone 8.16 times, at most 1144 engine cycles
+1 FPGAs, test of 4 h with Verilator: rule 2.06; newest server 51 kHz, 4537 engine cycles without a bench; oldest server 22 kHz, 10460 engine cycles without a bench
+    bench 20 %, trip 0 us, newest server: engine alone 2.20 times, at most 4237 engine cycles
+    bench 20 %, trip 2.5 us, newest server: engine alone 2.55 times, at most 3663 engine cycles
+    bench 50 %, trip 0 us, newest server: engine alone 2.80 times, at most 3338 engine cycles
+    bench 50 %, trip 2.5 us, newest server: engine alone 3.38 times, at most 2763 engine cycles
+1 FPGAs, test of 8 h with Verilator: rule 1.84; newest server 45 kHz, 5085 engine cycles without a bench; oldest server 20 kHz, 11724 engine cycles without a bench
+    bench 20 %, trip 0 us, newest server: engine alone 1.94 times, at most 4820 engine cycles
+    bench 20 %, trip 2.5 us, newest server: engine alone 2.20 times, at most 4245 engine cycles
+    bench 50 %, trip 0 us, newest server: engine alone 2.32 times, at most 4023 engine cycles
+    bench 50 %, trip 2.5 us, newest server: engine alone 2.71 times, at most 3448 engine cycles
+2 FPGAs, test of 2 h with Verilator: rule 3.32; newest server 82 kHz, 2814 engine cycles without a bench; oldest server 35 kHz, 6486 engine cycles without a bench
+    bench 20 %, trip 0 us, newest server: engine alone 3.88 times, at most 2406 engine cycles
+    bench 20 %, trip 2.5 us, newest server: engine alone 5.10 times, at most 1831 engine cycles
+    bench 50 %, trip 0 us, newest server: engine alone 7.89 times, at most 1183 engine cycles
+    bench 50 %, trip 2.5 us, newest server: engine alone 15.33 times, at most 609 engine cycles
+2 FPGAs, test of 4 h with Verilator: rule 2.37; newest server 58 kHz, 3938 engine cycles without a bench; oldest server 25 kHz, 9079 engine cycles without a bench
+    bench 20 %, trip 0 us, newest server: engine alone 2.59 times, at most 3601 engine cycles
+    bench 20 %, trip 2.5 us, newest server: engine alone 3.08 times, at most 3026 engine cycles
+    bench 50 %, trip 0 us, newest server: engine alone 3.61 times, at most 2589 engine cycles
+    bench 50 %, trip 2.5 us, newest server: engine alone 4.63 times, at most 2014 engine cycles
+2 FPGAs, test of 8 h with Verilator: rule 2.11; newest server 52 kHz, 4414 engine cycles without a bench; oldest server 23 kHz, 10175 engine cycles without a bench
+    bench 20 %, trip 0 us, newest server: engine alone 2.27 times, at most 4106 engine cycles
+    bench 20 %, trip 2.5 us, newest server: engine alone 2.64 times, at most 3531 engine cycles
+    bench 50 %, trip 0 us, newest server: engine alone 2.93 times, at most 3184 engine cycles
+    bench 50 %, trip 2.5 us, newest server: engine alone 3.58 times, at most 2609 engine cycles
+4 FPGAs, test of 2 h with Verilator: rule 4.19; newest server 103 kHz, 2226 engine cycles without a bench; oldest server 45 kHz, 5131 engine cycles without a bench
+    bench 20 %, trip 0 us, newest server: engine alone 5.24 times, at most 1781 engine cycles
+    bench 20 %, trip 2.5 us, newest server: engine alone 7.73 times, at most 1207 engine cycles
+    bench 50 %, trip 0 us, newest server: engine alone 20.80 times, at most 449 engine cycles
+    bench 50 %, trip 2.5 us, newest server: engine alone impossible
+4 FPGAs, test of 4 h with Verilator: rule 3.00; newest server 74 kHz, 3115 engine cycles without a bench; oldest server 32 kHz, 7182 engine cycles without a bench
+    bench 20 %, trip 0 us, newest server: engine alone 3.42 times, at most 2727 engine cycles
+    bench 20 %, trip 2.5 us, newest server: engine alone 4.34 times, at most 2152 engine cycles
+    bench 50 %, trip 0 us, newest server: engine alone 5.98 times, at most 1561 engine cycles
+    bench 50 %, trip 2.5 us, newest server: engine alone 9.47 times, at most 986 engine cycles
+4 FPGAs, test of 8 h with Verilator: rule 2.67; newest server 66 kHz, 3492 engine cycles without a bench; oldest server 29 kHz, 8050 engine cycles without a bench
+    bench 20 %, trip 0 us, newest server: engine alone 2.99 times, at most 3126 engine cycles
+    bench 20 %, trip 2.5 us, newest server: engine alone 3.66 times, at most 2552 engine cycles
+    bench 50 %, trip 0 us, newest server: engine alone 4.60 times, at most 2031 engine cycles
+    bench 50 %, trip 2.5 us, newest server: engine alone 6.41 times, at most 1456 engine cycles
+8 FPGAs, test of 2 h with Verilator: rule 5.95; newest server 146 kHz, 1570 engine cycles without a bench; oldest server 64 kHz, 3619 engine cycles without a bench
+    bench 20 %, trip 0 us, newest server: engine alone 8.61 times, at most 1085 engine cycles
+    bench 20 %, trip 2.5 us, newest server: engine alone 18.31 times, at most 510 engine cycles
+    bench 50 %, trip 0 us, newest server: engine alone impossible
+    bench 50 %, trip 2.5 us, newest server: engine alone impossible
+8 FPGAs, test of 4 h with Verilator: rule 4.25; newest server 105 kHz, 2197 engine cycles without a bench; oldest server 45 kHz, 5065 engine cycles without a bench
+    bench 20 %, trip 0 us, newest server: engine alone 5.33 times, at most 1751 engine cycles
+    bench 20 %, trip 2.5 us, newest server: engine alone 7.93 times, at most 1176 engine cycles
+    bench 50 %, trip 0 us, newest server: engine alone 22.60 times, at most 413 engine cycles
+    bench 50 %, trip 2.5 us, newest server: engine alone impossible
+8 FPGAs, test of 8 h with Verilator: rule 3.98; newest server 98 kHz, 2345 engine cycles without a bench; oldest server 43 kHz, 5406 engine cycles without a bench
+    bench 20 %, trip 0 us, newest server: engine alone 4.89 times, at most 1908 engine cycles
+    bench 20 %, trip 2.5 us, newest server: engine alone 7.00 times, at most 1333 engine cycles
+    bench 50 %, trip 0 us, newest server: engine alone 15.62 times, at most 598 engine cycles
+    bench 50 %, trip 2.5 us, newest server: engine alone 408.80 times, at most 23 engine cycles
+csrng_edn_concurrency, newest server: 13.9 minutes with Verilator; our compilation alone 41.6
+csrng_edn_concurrency, oldest server: 32.1 minutes with Verilator; our compilation alone 41.6
+otp_ctrl_mem_access, newest server: 2.7 minutes with Verilator; our compilation alone 41.6
+otp_ctrl_mem_access, oldest server: 6.2 minutes with Verilator; our compilation alone 41.6
+a test of 4 h on the newest server is 355 million cycles
+a test of 8 h on the newest server is 709 million cycles
+5.5 times: 135 and 59 kHz, 1697 and 3912 engine cycles at 229.9 MHz
+Verilator on a machine of 2 cores: 1 FPGAs 4 h 2.26, 1 FPGAs 8 h 2.02, 2 FPGAs 4 h 2.60, 2 FPGAs 8 h 2.33, 4 FPGAs 4 h 3.29, 4 FPGAs 8 h 3.19, 8 FPGAs 4 h 4.67, 8 FPGAs 8 h 4.78
