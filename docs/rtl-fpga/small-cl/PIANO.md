@@ -7,7 +7,7 @@ Incarico: `../lavori-lanciabili/CONTROLLO-25-12-orologio.md`, paragrafo 1 e test
 - **Verificato sulle fonti:** AMD scrive che senza `xilinx_schematic_visibility` i nomi dentro un circuito cifrato escono come `<hidden>` in rapporti e log ([diritti](https://docs.amd.com/r/en-US/ug1118-vivado-creating-packaging-custom-ip/AMD-Tool-Rights)); la chiave del kit AWS non lo nomina. AMD scrive anche che si può cifrare un file di progetto già fatto, con `write_checkpoint -encrypt` ([pagina](https://docs.amd.com/r/2025.2-English/ug1118-vivado-creating-packaging-custom-ip/Encrypting-a-Checkpoint-with-Vivado)); se vale dopo l'instradamento la pagina non lo dice.
 - **Verificato nel kit:** `--no-encrypt` salta solo la cifratura dei sorgenti (`encrypt.tcl`, r. 36-42). Il kit non cifra mai il file finale con un comando suo.
 - **NON verificabile gratis:** se AWS accetta un file in chiaro per F2 (una sua risposta dice che cifrare è [facoltativo](https://repost.aws/questions/QU2xno6l9lS7ixQj7SNBhnRg/tradeoffs-of-enabling-amp-disabling-source-encryption-in-encrypt-tcl), un'altra dice che senza la creazione fallisce); se `write_checkpoint -encrypt` riesce sul nostro circuito e se AWS prende quel file; tutto quello che riguarda la FPGA vera.
-- **NON fatto:** nessuna prova di questo piano è ancora stata lanciata. Lo stato delle prove si leggerà nei file dei risultati.
+- **Stato:** lavoro fermo dal 25/12/2026 per scelta di Mirco. Che cosa è provato e che cosa manca sta in `PASSAGGIO.md`.
 
 ## 1. La cifratura: le due strade, e una via di mezzo
 | Strada | Che cosa si fa | Quando | Costo in più |

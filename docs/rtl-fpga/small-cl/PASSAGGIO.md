@@ -1,0 +1,73 @@
+# Passaggio: il circuito piccolo per una FPGA vera (25/12/2026)
+
+Per chi riprende il lavoro e vede solo questo repository. **Il lavoro è fermo, non finito**: Mirco ha chiesto di fermare al primo punto pulito quello che dipende dalla forma del motore di oggi. Non si è speso niente e non si è acceso niente su AWS.
+
+## Cosa ha verificato / cosa NON ha verificato
+**Verificato, tutto in simulazione o con AWS e Vivado finti:**
+- i 24 programmi di prova sono registrati con una forma sola e danno i valori del modello;
+- il programma che carica e comanda la scheda funziona sul circuito intero, con i due orologi (210 MHz i core), passando solo dalle porte di AWS: tutte le registrazioni con ogni FPGA al posto di quella vera (60 corse), e 47 guasti messi apposta;
+- la sintesi può lasciare il file per l'immagine FPGA, in chiaro o cifrato, e lo salva prima dello spegnimento.
+
+**NON verificato:**
+- niente su AWS vero e niente su una FPGA vera. Se AWS accetta un file in chiaro, e se la nostra licenza di Vivado sa cifrare un circuito finito (AMD chiede "an IEEE-1735 V2 encryption license"), si sa solo provando;
+- la prova 1 intera (`test_recordings.py`), le prove 2, 4, 5, 8 dell'incarico e i 301 guasti: **non fatte**, vedi §3.
+
+## 1. Dove sta
+Codice in `lab/rtl-fpga/small-cl/`, documenti qui. Il disegno è in `PIANO.md`; l'incarico è in `../lavori-lanciabili/CONTROLLO-25-12-orologio.md` (§1 e testo 1). Base: 73e28dc2; programma host copiato da cf7e81b5 (`host/from-host-v4/`, con le impronte).
+
+| Pezzo | File | Stato |
+| --- | --- | --- |
+| A. Una forma sola | `shape.json`, `shape.py`, `tests/shaped.py`, `tests/shape_programs.py` | scritto; le grandezze volute sono tutte raggiunte. Manca l'elenco dei bit mai mossi |
+| B. Registrazioni | `tests/record.py`, `tests/words.py`, `tests/test_recordings.py` | registrate tutte; il rigiro a ogni numero con le due partenze è scritto e **non lanciato** |
+| C. Caricatore | `host/`, `bench/`, `tests/cl_build.py`, `tests/on_the_circuit.py` | scritto e provato |
+| D. Programma delle 20 ore | `host/run.c` (`small_run memory`, `short`, `long`) | `memory` e `short` provati; `long` provato solo in piccolo, fermato a metà; `payload.sh` **non scritto** |
+| E. Sintesi per l'immagine FPGA | `aws/`, `tests/test_commands.py` | scritto e provato |
+
+Le registrazioni non sono nel repo: si rifanno in meno di 2 minuti con `record.py`.
+
+## 2. Come si rilancia
+Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` in un venv e un `tclsh` 8.6 (qui: il pacchetto `tk` 8.6.13 di conda-forge aperto in una cartella, senza installare niente). Variabili: `AWS_FPGA`, `FNX_KIT_BASE`, `FNX_AWSCLI`, `FNX_TCLSH`, `FNX_YOSYS`, `SMALL_BUILD`.
+
+| Comando, da `lab/rtl-fpga/small-cl/` | Durata, 4 processi | Esito |
+| --- | --- | --- |
+| `python3 tests/record.py CARTELLA` | 2 minuti | 24 su 24 uguali al modello |
+| `python3 tests/on_the_circuit.py good CARTELLA` | 9 minuti | @GOOD |
+| `python3 tests/on_the_circuit.py faults CARTELLA` | 6 minuti | 47 su 47 |
+| `python3 tests/on_the_circuit.py stop CARTELLA` | 2 minuti | passa |
+| `python3 tests/test_commands.py` | circa 15 minuti | 29 gruppi, 28 giusti; vedi sotto |
+| `python3 ../core-v4-shell/aws/prova_design.py --taglia "4 3 32768 fff"` | 1-2 minuti | passa |
+
+L'unico gruppo che non passa è `test_macchina_rapporti_tempo`, per il caso `ip_assenti`. Qui fallisce allo stesso modo anche con i comandi originali, quindi non viene dall'opzione. Il perché non l'ho trovato: può essere il kit in questo contenitore, che ha vuota la cartella dei sottomoduli `hdk/common/ip`.
+
+## 3. Che cosa manca
+1. Prova 1: `python3 tests/test_recordings.py CARTELLA` (circa 20 minuti).
+2. Prova 2: `tests/shaped.py moved --write`, confronto con l'elenco di `f2-exchange-prep` e motivo di ogni bit perso; il figlio rimasto sulla forma vecchia (`SHAPED_FAULT=old-child`); un guasto mirato per ogni programma riscritto (agenda a 10 bit, periodo a 12 bit, raccolta e NOP a 12 bit, programma a 10 bit, memoria a 6 bit); i 301 guasti, una volta sola alla fine.
+3. Del caricatore: `long` fino alla sua fine naturale (`--minutes`), e una prova che controlli che `shape.h` e le impronte di `from-host-v4` tornino.
+4. `payload.sh`, archivio dei sorgenti, prove 4 e 5 (Rocky 8.10 su GitHub: chiedere prima le macchine), conti e significato dei risultati (prova 8), innesto (prova 9).
+
+## 4. Se il motore cambia forma
+| Resta valido | Va rifatto |
+| --- | --- |
+| Pezzo E: non guarda dentro il circuito. Se cambiano i comandi di `core-v4-shell/aws` o di `f2-exchange-prep/aws`, `make_commands.py` si ferma e dice quale riga non torna | Le registrazioni e la forma: un comando, se cambiano solo i numeri di `shape.json` |
+| Il modo: una FPGA vera in mezzo a FPGA finte, le parole sigillate con forma e impronte, il rifiuto prima di toccare la scheda | I programmi che arrivano ai limiti (`shape_programs.py`): ogni limite nuovo ne vuole uno nuovo |
+| Il banco con i due orologi e i guasti della porta AWS (scrittura persa, orologio perso, lettura tutta a 1, driver assente) | `board.c`, se cambiano i registri o le zone di memoria del core |
+| `run.c`: giri, conti, stop, riassunto | La parte di `board.c` e del banco che conosce lo scambio, se lo scambio cambia |
+| I fatti verificati sul kit e su Vivado (`PIANO.md`, e §5 qui) | Il numero di MHz: sta in `shape.json`, da rifare con la sintesi del motore nuovo |
+
+## 5. Fatti da non cercare di nuovo
+- **Cifrare un circuito finito:** `write_checkpoint [-key <file>] -encrypt <file>`; senza `-key` usa la chiave pubblica di AMD; vale solo per il progetto intero ([UG835](https://docs.amd.com/r/2024.1-English/ug835-vivado-tcl-commands/write_checkpoint), [UG1118](https://docs.amd.com/r/2025.2-English/ug1118-vivado-creating-packaging-custom-ip/Encrypting-a-Checkpoint-with-Vivado)).
+- **La chiave del kit AWS** non contiene il diritto `xilinx_schematic_visibility`: con i sorgenti cifrati così com'è, i nostri controlli non leggerebbero i nomi. `afi_on_machine.sh` lo aggiunge sulla macchina.
+- **Il deposito** cancella da solo quello che sta in `dcp/` dopo 30 giorni.
+- **Il conto alla rovescia:** con l'opzione il tetto della macchina è 1.160 minuti invece di 1.100, massimo 18,34 € invece di 17,40 €.
+- Una DMA perde il bit 1 di 0x34 se l'orologio dei core cade: va riletto dopo ogni DMA.
+- L'errore 6 dello scambio (computer fermo) scatta dopo 2,1-3,1 ms.
+- `random 2` non entra in questa forma: chiede 512 registri di rete, ce ne sono 256. Si usano i semi 1, 3 e 8.
+
+## 6. Limiti da scrivere nei risultati finali
+- Quasi tutti i programmi si simulano con 64 parole di memoria per core; il circuito vero ne ha 32.768. Tutte le parole le tocca solo la prova di memoria.
+- Le tabelle dei lotti (zone 1-5) sono di sola scrittura: un bit cambiato durante il carico si vede solo se il programma lo usa. In `stop` tre bit cambiati su zone diverse non si sono visti.
+- Tre casi rari in cui il programma sbaglia verso la prudenza: `gstack/03-review-codice.md`, giro 2.
+- Una FPGA sola: il traffico fra due schede vere non lo prova niente di tutto questo.
+
+## 7. Revisione
+Piano: 2 giri, pulito. Codice dei pezzi C ed E: giro 1 (gstack `review` completa e revisore esterno) 0 critici, 3 alti, 3 medi, 2 bassi, tutti corretti; giro 2 (revisore nuovo) **pulito**, 3 bassi scritti e non corretti. Rapporto: `gstack/03-review-codice.md`. I pezzi A e B sono stati letti solo in parte dai revisori, e la loro prova intera (`test_recordings.py`) non è stata lanciata: non vanno dati per chiusi.
