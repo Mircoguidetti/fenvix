@@ -112,6 +112,19 @@ index b3e900e5d755ffe3b1e95391106822d4f3d8dc5e..27ef75819c62edc4f80b9abc1e10b492
      where += [x[0] for v in doc['registri'].values() for places in [v['padrone'], *v['copie']] for x in places]
      where += [x[0] for v in doc['uscite'].values() for x in v['parole']] + [x[0] for v in doc['ingressi'].values() for places in v['parole'] for x in places]
      if any(not 0 <= f < doc['F'] for f in where):
+diff --git a/lab/rtl-fpga/compilatore-v4/coverage_check.py b/lab/rtl-fpga/compilatore-v4/coverage_check.py
+index 9e1f2281ec13d13d2c910a90aa99d985f0b748f3..408dbf7739f7683f4ee1c50552930a2492fe3c8f 100644
+--- a/lab/rtl-fpga/compilatore-v4/coverage_check.py
++++ b/lab/rtl-fpga/compilatore-v4/coverage_check.py
+@@ -869,7 +869,7 @@ def _tests(module):
+             yield 'errors', lambda s=s: errors(range(s, s + 5), 1)
+         yield 'command line', once(P.riga_di_comando)
+         return
+-    for name, f in (('mano', P.a_mano), ('images', P.first_contents), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('moves', P.moves),
++    for name, f in (('mano', P.a_mano), ('images', P.first_contents), ('big', P.big_memories), ('rimedi', P.rimedi), ('opzioni', P.opzioni), ('processi', P.process_counts), ('processi', P.killed_process), ('library', P.library_from_nothing), ('moves', P.moves),
+                     ('catene', P.catene), ('morti', lambda: P.prova_morti([])), ('limiti', P.limiti), ('comando', P.riga_di_comando)):
+         yield name, once(f)
+     for n in fixed[50:]:
 diff --git a/lab/rtl-fpga/compilatore-v4/fronte.py b/lab/rtl-fpga/compilatore-v4/fronte.py
 index 10491e092f482e04f8ba080f2e19b57532814e3a..18a16f9eaaedae2d62eab1bb37701e94c75140bf 100644
 --- a/lab/rtl-fpga/compilatore-v4/fronte.py
@@ -202,11 +215,113 @@ index 10491e092f482e04f8ba080f2e19b57532814e3a..18a16f9eaaedae2d62eab1bb37701e94
      r.fpga = [Fpga(p, Ws[p], pezzi[p][1]) if p in Ws else None for p in range(F)]
      _caselle(r, g, tieni_parole)
      con_contenuto(r)
+diff --git a/lab/rtl-fpga/compilatore-v4/golden.txt b/lab/rtl-fpga/compilatore-v4/golden.txt
+index 3b82a16c8e1c475a421fe2ef9cbfa498dc65e0ca..2e523880dc8a462fdbbebeff2b0932134b4d9fd5 100644
+--- a/lab/rtl-fpga/compilatore-v4/golden.txt
++++ b/lab/rtl-fpga/compilatore-v4/golden.txt
+@@ -19,7 +19,7 @@ edge constant only, observed | 00cde39a50d44249/98a9fb01f0194a23/20f0aa96b52cf65
+ edge observed name missing | refused/627f58341b8b9672/refused/f2b15a79e3a8a9f1
+ edge wide idle memories that fit | c608d238024e0b0a/fb44b9f3eb5de2eb/76de952dde0d6fc5/75c49149e1c956ce
+ edge wide idle memories that do not | refused/29aa844f12d5df6e/refused/aa1f2f7ac14e0503
+-edge wide memory too big | refused/8f1dcb6f53ccbd54/refused/737bdac1424bd27b
++edge wide memory too big | 21f1f35ebd2c1128/a491481537aae092/89115f85766c102e/5d457e5f2ac5ed88
+ edge unlinked urgent work | 293caac5c3b61322/67f8c6ef835a794b/59983c3737be85d3/39ed302019da87af
+ edge unlinked urgent work, two cores | fde82c761c241077/2369baf4d5c9d0f9/0fcd7326ec899ca5/8124e8e3b45000d1
+ edge memories, one core | refused/7c05237da700b914/refused/0a93ab1d1c771156
+diff --git a/lab/rtl-fpga/compilatore-v4/mutants.txt b/lab/rtl-fpga/compilatore-v4/mutants.txt
+index 8e7c1a223a4e96b0fdc545f20c8ba664d7e1ce30..6951c2ad9bdf73406d221efbb073e032b8dd33d7 100644
+--- a/lab/rtl-fpga/compilatore-v4/mutants.txt
++++ b/lab/rtl-fpga/compilatore-v4/mutants.txt
+@@ -18,7 +18,7 @@ controlla4 | controlla | sorted -> list | sorted(vuote) | errori['istruzioni in
+ controlla4 | controlla_fpga | slice without upper | male[:MAX] | err[f'larghezza sbagliata o nome mancante: {cosa}'].append(male[:MAX])
+ controlla4 | controlla_scambi | slice without upper | sorted(set(where) - set(range(doc['F'])))[:MAX] | err['FPGA that does not exist'].append(sorted(set(where) - set(range(doc['F'])))[:MAX])
+ controlla4 | controlla_scambi | sorted -> list | sorted(set(where) - set(range(doc['F']))) | err['FPGA that does not exist'].append(sorted(set(where) - set(range(doc['F'])))[:MAX])
+-fronte | prepara | without the last argument | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
++fronte | prepara | without the last argument | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p], split) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p], split) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
+ 
+ # Changes only when the progress lines appear on the screen.
+ compila4 | main | without the last argument | compila_su_disco(x.fnx, x.uscita, x.F, o, x.tieni_stato_morto, x.osserva, fronte.divisione_da_file(x.divisione, x.F) if x.divisione else None, x.processi, lambd
+@@ -131,8 +131,8 @@ controlla4 | controlla_fpga.valore | if always | (p, c, r) in host | if (p, c, r
+ # Never gets there: defaults of internal arguments. The command line passes them all, and `opzioni` checks its defaults.
+ dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03):
+ dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03): #2
+-fronte | prepara | constant + 1 | 1 | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, images=False):
+-fronte | prepara | negated | False | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, images=False):
++fronte | prepara | constant + 1 | 1 | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, images=False, split=False):
++fronte | prepara | negated | False | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, images=False, split=False):
+ registri4 | sistema | constant + 1 | 2048 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
+ registri4 | sistema | constant + 1 | 256 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
+ registri4 | sistema | negated | True | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
+@@ -284,7 +284,7 @@ registri4 | _gruppi | without term 1 | q is None or q not in g.vertice | if q is
+ compila4 | compila_su_disco.fai | constant + 1 | 1 | (_a, nuovo), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'])], 1, lambda _a: f'spostamento, FPGA {p}')
+ 
+ # Same result: one process per FPGA has already ended when the loop starts: the loop only throws the results away.
+-fronte | prepara | without the last | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
++fronte | prepara | without the last | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p], split) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p], split) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
+ 
+ # Same result: the fields of an instruction are always listed in the same order.
+ controlla4 | _nome | sorted -> list | sorted(campi) | return nomi(nome, *((c, campi[c]) for c in sorted(campi) if c not in REGISTRI and c not in ('nome', 'rd', 'mem', 'i', 'base')), *ops)
+@@ -356,4 +356,4 @@ tempi | tempi | constant + 1 | 1 | P.vcpl = max(1, int((t + coda).max()))
+ registri4 | _riparti | without element 2 | (-C.eccesso(P.parti[c]), c) | for c in sorted(male, key=lambda c: (-C.eccesso(P.parti[c]), c)):
+ 
+ # Same result, slower: without images nobody reads the circuit that comes back, which is large.
+-compila4 | _fronte | always the first | fr.di if fr.images else None | return (fr.stati, fr.info, vive, len(tolti), (fr.images, fr.derivati, fr.di if fr.images else None, fr.letture))
++compila4 | _fronte | always the first | fr.di if fr.images else None | return (fr.stati, fr.info, vive, len(tolti), (fr.images, fr.derivati, fr.di if fr.images else None, fr.letture), fr.big)
 diff --git a/lab/rtl-fpga/compilatore-v4/prove.py b/lab/rtl-fpga/compilatore-v4/prove.py
-index b17917bd7f42d0ece1fd7277b3e52e891c16444c..770605f323934c8444d90fb46378c3d98678b5f7 100644
+index b17917bd7f42d0ece1fd7277b3e52e891c16444c..0b716ccaec38f1eeefbf8ee733296ff5e9ff0477 100644
 --- a/lab/rtl-fpga/compilatore-v4/prove.py
 +++ b/lab/rtl-fpga/compilatore-v4/prove.py
-@@ -1336,10 +1336,10 @@ def opzioni(_s=0):
+@@ -47,6 +47,7 @@ import processi as PR  # noqa: E402
+ import program_images  # noqa: E402
+ import registri as RG  # noqa: E402
+ import registri4  # noqa: E402
++import split_memories  # noqa: E402
+ import tempi  # noqa: E402
+ 
+ TAB = ISA.leggi_tabella()
+@@ -495,6 +496,41 @@ def first_contents(_s=0):
+     return conta
+ 
+ 
++def big_memories(_s=0):
++    """memories bigger than a core (ISA §6, `pezzi`), here with banks of 2 entries: one memory in the program, in pieces in the cores, in memory and on disk; and who does not ask
++    for the cut stops."""
++    count, f, real = collections.Counter(), chip_with_images(), (split_memories.BANK, split_memories.WORDS)
++
++    def want(ok, what):
++        count['good' if ok else 'SBAGLIATO'] += 1
++        if not ok:
++            count[what] += 1
++    split_memories.BANK, split_memories.WORDS = 2, 4
++    try:
++        for s in range(8):
++            F, g, watch = 1 + s % 2, f if s < 6 else f.take_images()[0], ('unused',) if s % 3 == 0 else ()
++            kw = dict(osserva=watch, divisione=(lambda g, s=s: DF.dividi_fpga(g, 2, a_caso=random.Random(s))) if F > 1 else None)
++            o = C.Opzioni(2, 2, 1, (1,))
++            doc, prog, info = C.compila(g, F, o, **kw)
++            want(sorted(n for n, x in doc['memorie'].items() if 'pezzi' in x) == ['plain', 'rom'] and all(len(doc['memorie'][n]['pezzi']) == 6 for n in ('rom', 'plain')), f'{s}: pieces')
++            want(sorted(doc.get('immagini', ())) == (['book', 'rom', *watch] if s < 6 else []), f'{s}: contents {sorted(doc.get("immagini", ()))}')
++            want(esegui_programma(g, modello_rif.Programma(doc, prog, TAB, images=True), 12, s, python=True, tolti=info['tolti']) is None, f'{s}: not the interpreter')
++            r = info['fronte']
++            for q, h in zip(r.fpga, r.pezzi):
++                want(q is None or sorted(q.images) == sorted(h.take_images()[1]), f'{s}: contents in a piece')
++            with tempfile.TemporaryDirectory() as d:
++                on_disk = C.compila_su_disco(None, os.path.join(d, 'x'), F, o, processi=1 + s // 2 % 2, detto=lambda *_: None, f=g, **kw)
++                want(on_disk[:2] == (doc, prog), f'{s}: on disk another program')
++    finally:
++        split_memories.BANK, split_memories.WORDS = real
++    try:
++        fronte.prepara(chip_memorie(1, 40000), 1)
++        want(False, 'front without `split`')
++    except fronte.legalizza.ErroreLegalizza as e:
++        want('40000' in str(e), f'front without `split`: {e}')
++    return count
++
++
+ def circuito_grande(r, memorie=0):
+     """150-300 operazioni in catene lunghe e diverse: una parte serve all'altra FPGA, una parte no. Di serie senza memorie."""
+     f = fnx.Fnx()
+@@ -1336,10 +1372,10 @@ def opzioni(_s=0):
              h.write(constant_only().testo())
          e, _r, _t = corri('--F', 1, '--toro', '2x1')
          guarda(e and e.startswith('NON COMPILATO') and '--osserva' in e, f'only a constant output: {e}')
@@ -219,6 +334,16 @@ index b17917bd7f42d0ece1fd7277b3e52e891c16444c..770605f323934c8444d90fb46378c3d9
      return conta
  
  
+@@ -2046,6 +2082,9 @@ def main():
+         c = first_contents()
+         print('P2, first contents of the memories:', dict(+c))
+         male += ['first contents'] * bool(c['SBAGLIATO'])
++        c = big_memories()
++        print('P2, memories bigger than a core:', dict(+c))
++        male += ['big memories'] * bool(c['SBAGLIATO'])
+         c = killed_process()
+         print('P2, killed process:', dict(+c))
+         male += ['killed process'] * bool(c['SBAGLIATO'])
 diff --git a/lab/rtl-fpga/fase2/compilatore/compila_fpga.py b/lab/rtl-fpga/fase2/compilatore/compila_fpga.py
 index b6b8f3cc245a65fcc0bc5859e89df14ce5fa36bb..59932cc67814eaaab8ea5cfa280b5f3aaf538f15 100644
 --- a/lab/rtl-fpga/fase2/compilatore/compila_fpga.py

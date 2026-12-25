@@ -17,7 +17,7 @@ clock: joins, nothing new in conflict
 uvm: joins, nothing new in conflict
 translator: joins, nothing new in conflict
 host-v4: joins, nothing new in conflict
-compiler: joins, nothing new in conflict (already with memory-images alone: compila4.py coverage_check.py fronte.py mutants.txt )
+compiler: in conflict because of these changes: lab/rtl-fpga/compilatore-v4/golden.txt  (already with memory-images alone: compila4.py coverage_check.py fronte.py mutants.txt )
 images: joins, nothing new in conflict
 block-RAMs: joins, nothing new in conflict
 unseen-faults: joins, nothing new in conflict

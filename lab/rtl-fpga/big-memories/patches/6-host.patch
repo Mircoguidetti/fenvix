@@ -41,7 +41,7 @@ index fb848bf5746d25e0854c80fa67fc9a1ee1c735c1..4c500263f324b79fd34853b5620accf2
  int fnx_ready(fnxrt *rt, int or_must_restore);
  /* error returned by the backend: fixes the code, sets the text, and the condition becomes "must load" */
 diff --git a/lab/rtl-fpga/runtime-host/src/program.c b/lab/rtl-fpga/runtime-host/src/program.c
-index ed151c3097a445a5cc0e2c33827d3f6e7ed6525b..38dd4da2d79921cae5dffe7575ce4acf2f83440e 100644
+index ed151c3097a445a5cc0e2c33827d3f6e7ed6525b..375e46f9f8f4fb0a1e06d4aae6e8eec0a248d63b 100644
 --- a/lab/rtl-fpga/runtime-host/src/program.c
 +++ b/lab/rtl-fpga/runtime-host/src/program.c
 @@ -210,19 +210,69 @@ static int inputs(fnxrt *rt, uint32_t o) {
@@ -96,8 +96,8 @@ index ed151c3097a445a5cc0e2c33827d3f6e7ed6525b..38dd4da2d79921cae5dffe7575ce4acf
 +    if (!x->pieces) s[z++] = (struct span){x->f, x->a, x->wpe * x->entries, x->name};
 +    else for (uint32_t k = 0; k < pieces_of(x); k++) s[z++] = (struct span){x->pieces[k].f, x->pieces[k].a, piece_entries(x, k), x->name};
 +  }
-+  qsort(s, n, sizeof *s, by_place);
-+  for (size_t i = 1; i < n && !e; i++)
++  qsort(s, z, sizeof *s, by_place);
++  for (size_t i = 1; i < z && !e; i++)
 +    if (s[i - 1].f == s[i].f && s[i - 1].a + s[i - 1].n > s[i].a) e = INVALID("memories %.300s and %.300s overlap", s[i - 1].name, s[i].name);
 +  free(s);
 +  return e;
@@ -293,16 +293,21 @@ index 52a985f1d5b95452ff9db9adc1552952a3f31e65..5223dfdc91f95770e925865a17ad27db
      ('program.c', 'i >= r->np && p->fpga == q->fpga && p->addr', 'i >= r->np && p->addr'),
      ('program.c', 'if (!v) return fnx_no_memory(rt), -1;', 'if (!v) return -1;'),
 diff --git a/lab/rtl-fpga/runtime-host/tests/known-faults.txt b/lab/rtl-fpga/runtime-host/tests/known-faults.txt
-index 6eb9608dad3e3b0e696fac0882e909d5cc77bdcc..721c9046dee7df563aa9936cbe13059b8b00ea25 100644
+index 6eb9608dad3e3b0e696fac0882e909d5cc77bdcc..c43aec0374401418d3deeb84bf8de590f9b46730 100644
 --- a/lab/rtl-fpga/runtime-host/tests/known-faults.txt
 +++ b/lab/rtl-fpga/runtime-host/tests/known-faults.txt
-@@ -52,3 +52,4 @@ state.c	1	for (uint32_t i = 0; i < rt->nmem && !e; i++)	for (uint32_t i = 0; i <
+@@ -52,3 +52,9 @@ state.c	1	for (uint32_t i = 0; i < rt->nmem && !e; i++)	for (uint32_t i = 0; i <
  program.c	1	size_t n = 0;	size_t n = 1;	n is set again at the beginning of each pass
  program.c	1	for (uint32_t i = 1; i < rt->nmem; i++)	for (uint32_t i = 0; i < rt->nmem; i++)	the first memory has none before it, so nothing to compare
  program.c	1	for (uint32_t i = 1; i < rt->nmem; i++)	for (uint32_t i = 1; i <= rt->nmem; i++)	the extra entry of rt->mem is always there and is 0: not `loadable`
 +program.c	1	if (n < 2) return 0;	if (0) return 0;	with one memory there is nothing to compare; with none the C library of Linux still gives a valid pointer for zero bytes
++program.c	1	if (n < 2) return 0;	;	the same: without this line one memory is compared with nothing
++program.c	1	for (uint32_t i = 0; i < rt->nmem; i++) n += rt->mem[i].pieces ? pieces_of(&rt->mem[i]) : 1;	for (uint32_t i = 0; i <= rt->nmem; i++) n += rt->mem[i].pieces ? pieces_of(&rt->mem[i]) : 1;	the extra entry of rt->mem is always there and is 0: it asks for the memory of one span more, that nobody uses
++program.c	1	for (uint32_t i = 0; rt->mem && i < rt->nmem; i++) free(rt->mem[i].image), free(rt->mem[i].pieces);	for (uint32_t i = 0; rt->mem && i <= rt->nmem; i++) free(rt->mem[i].image), free(rt->mem[i].pieces);	the extra entry of rt->mem is always there and is 0: free of nothing
++program.c	1	return left < x->bank ? left : x->bank;	return left <= x->bank ? left : x->bank;	when they are equal it is the same number
++state.c	1	if (many > n) many = n;	if (many >= n) many = n;	when they are equal it is the same number
 diff --git a/lab/rtl-fpga/runtime-host/tests/run_tests.py b/lab/rtl-fpga/runtime-host/tests/run_tests.py
-index 6b985e809f887032dc6d7cb48e19b9146b6c7356..d986ee18e0381bcfb67ac0927eed9c8e547868c4 100644
+index 6b985e809f887032dc6d7cb48e19b9146b6c7356..ff58bd5daddd4a119f98833f299eefd3ad64edb9 100644
 --- a/lab/rtl-fpga/runtime-host/tests/run_tests.py
 +++ b/lab/rtl-fpga/runtime-host/tests/run_tests.py
 @@ -318,11 +318,11 @@ def open_counter(seed, folder, alternating=True, circuit=None):
@@ -347,7 +352,7 @@ index 6b985e809f887032dc6d7cb48e19b9146b6c7356..d986ee18e0381bcfb67ac0927eed9c8e
                  bad(lambda: rt.deposit([('p', 0, [5])]))
                  if c.registers.get('p'):
                      raise_bit('p')
-@@ -1123,6 +1122,43 @@ def check_programs():
+@@ -1123,6 +1122,44 @@ def check_programs():
          change('overlap', (['memorie', 'm', 'base'], 23))
          change('past the end of the memory', (['memorie', 'n', 'base'], 4089))
          change('does not exist', (['memorie', 'n', 'core'], 1))
@@ -384,6 +389,7 @@ index 6b985e809f887032dc6d7cb48e19b9146b6c7356..d986ee18e0381bcfb67ac0927eed9c8e
 +        change('', at(3, base=4094), code=0)                                                                  # the last bank has two entries
 +        change('c: goes past the end of the memory of the core', at(3, base=4095))
 +        change('memories c and c overlap', at(3, base=5))
++        change('memories c and c overlap', at(0, base=1))
 +        change('memories n and c overlap', at(1, base=23))
 +        change('memories m and c overlap', at(1, base=13))
 +        change('', at(1, fpga=1, core=3, base=8), code=0)

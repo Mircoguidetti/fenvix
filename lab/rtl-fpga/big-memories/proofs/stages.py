@@ -21,7 +21,7 @@ OWNERS = [('fase1/test', 'test_lettore.py'), ('fase2/compilatore/test', 'test_an
           ('fase2/compilatore/test', 'test_guasti_fpga.py'),
           ('fase2/motore/test', 'test_modello.py'), ('fase2/modello/test', 'test_doppio.py'), ('fase2/modello/test', 'test_guasti_cpp.py'),
           ('fase3/modello/test', 'test_modello.py'), ('fase3/modello/test', 'test_doppio.py'), ('fase3/modello/test', 'test_v2.py'), ('fase3/modello/test', 'test_guasti_cpp.py'),
-          ('compilatore-v4', 'prove.py mano'), ('compilatore-v4', 'prove.py morti'), ('compilatore-v4', 'prove.py comando'), ('compilatore-v4', 'prove.py disco'),
+          ('compilatore-v4', 'prove.py mano'), ('compilatore-v4', 'prove.py morti'), ('compilatore-v4', 'prove.py comando'), ('compilatore-v4', 'prove.py disco'), ('compilatore-v4', 'prove.py golden'),
           ('isa-v4', 'prove_v4.py --programmi 8'), ('isa-v4', 'guasti_v4.py'), ('corsia-v4', 'prove_v5.py --veloce --processi 1 P6 P7'), ('lane-compiler', 'tests.py'),
           ('g1-g2', 'prova_nomi.py NEW'), ('core-v4', 'prove_modello.py'), ('runtime-host', 'tests/run_tests.py')]
 # these break one line at a time and take twenty minutes each: before, and after the last change that touches the files they read (fase1, fase2, fase3: 3; isa-v4: 5)

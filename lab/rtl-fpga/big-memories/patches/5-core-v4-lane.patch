@@ -163,16 +163,18 @@ index ba7404d61baa6f94c98443a857806d19b3b47f44..ff18a45d5b74e3f7865690b75b9e0d6b
          found = shortest_that_fit(others, every, depth, enough, refused) | found
      cycles = {kind: q.doc['vcpl'] for kind, q in found.items()}
 diff --git a/lab/rtl-fpga/lane-compiler/tests.py b/lab/rtl-fpga/lane-compiler/tests.py
-index d87605f19ceea4f4701ed689690295a5d52bc86c..038d2ef7ad803d5ea770b4cbe6b0a0e8e0480b6e 100644
+index d87605f19ceea4f4701ed689690295a5d52bc86c..42a2fdfa6c900b963eaf745bcbfc4a9f92155dcb 100644
 --- a/lab/rtl-fpga/lane-compiler/tests.py
 +++ b/lab/rtl-fpga/lane-compiler/tests.py
-@@ -346,7 +346,8 @@ def test_no_seed_fits_says_why_for_each():
+@@ -346,7 +346,10 @@ def test_no_seed_fits_says_why_for_each():
      with changed(search.Search, first_choice=lambda self, base: set()):
          raises(C.CompileError, 'registers: core 0 needs', C.compile_chip, many, 1, 1, 1, (1,), lane=False, options=only_schedule)
      memory = chip(lambda f: f.uscita('o', f.op('memr', 16, [f.memoria('m', 16, 40000, 'm'), f.ingresso('i', 16)])))
 -    raises(C.CompileError, '32.768', C.compile_chip, memory, 1, 1)
 +    raises(C.CompileError, '40000 parole) non stanno in 1 core', C.compile_chip, memory, 1, 1)
-+    assert 'pezzi' in C.compile_chip(memory, 2, 1, keep_dead_state=True).doc['memorie']['m']                # with a second core it is cut in two
++    for lane, model in (True, V5), (False, paths.MODEL4):                # with a second core it is cut in two
++        p = C.compile_chip(memory, 2, 1, keep_dead_state=True, lane=lane)
++        assert 'pezzi' in p.doc['memorie']['m'] and type(p.machine) is model.Programma, (lane, p.doc['isa'])
  
  
  def test_a_seed_without_a_placement():
