@@ -52,6 +52,9 @@
 [faults] the shortest VCPL wins, not the shortest period; the same period: the VCPL does not count; the same period: the schedule that sends early wins
 > Per ogni FPGA vince il periodo più corto; a parità l'ordine di oggi (VCPL, ultimo `XSEND`, due passi, seme), poi il calendario di oggi.
 
+[faults] the schedule of today is not looked for where the other fits; the second arrangement covers the files of the first
+> Se il calendario di oggi non sta perché un core è troppo pieno, si riprova con le memorie sistemate in un altro modo (prima parte, §3.4) anche quando quello con X ci sta: se no il programma di oggi non sarebbe fra i candidati.
+
 [faults] trees are moved in the FPGA with the longest VCPL; trees are kept if the VCPL goes down, not the period; moving trees looks at the VCPL; when trees are moved the XSENDs weigh as today; with trees moved, the road of today is not tried
 > **Con `--sposta`** si fanno due strade intere: quella con X, dove lo spostamento lavora sulla FPGA con il periodo più lungo, guarda il periodo e rifà i tempi con la coda del candidato da cui parte; e quella di oggi, scelta e spostamento con X = 0.
 
@@ -76,8 +79,8 @@
 [faults] a line for every pair; the line is always free
 > - **La linea è una per FPGA che manda** (`SCAMBIO.md` §5): i lotti di tutte le coppie passano uno dietro l'altro.
 
-[faults] no header row; rows of 16 words; costs rounded
-> Un lotto occupa la linea per una riga di testata più una riga ogni 32 parole, ognuna `--row-cost` cicli (di serie 0; decimale, ma i conti si fanno con frazioni esatte, se no i pareggi dipendono dall'arrotondamento).
+[faults] no header row; rows of 16 words; costs rounded; a cost with any number of digits
+> Un lotto occupa la linea per una riga di testata più una riga ogni 32 parole, ognuna `--row-cost` cicli (di serie 0; decimale, al più 9 cifre dopo la virgola e 1.000 cicli, ma i conti si fanno con frazioni esatte, se no i pareggi dipendono dall'arrotondamento).
 
 [faults] one batch more than allowed; one group only; a word at a cut goes in the next batch
 > - Si tagliano **tutte le coppie negli stessi istanti**: i tagli sono al più K − 1 cicli T1 < T2 < …, e il lotto i di ogni coppia prende le sue parole emesse fra T(i−1) e T(i).
@@ -139,7 +142,7 @@
 [faults] steps against the period of one FPGA; any number of steps passes the check; the collection takes 7 words at a time
 > passi di raccolta al più 4.096 e al più il periodo **della macchina** (non quello della singola FPGA: fermerebbe programmi giusti);
 
-[faults] any queue passes the check; a place in the queue is free at once
+[faults] any queue passes the check; a place in the queue is free at once; the queues are looked at in one Vcycle
 > coda di un core al più 512.
 
 [faults] in memory, errors of the batches do not stop; on disk, errors of the batches do not stop
@@ -147,3 +150,6 @@
 
 [faults] the limits of the v4 core only warn; the limits stop the program of today too
 > I limiti del solo core v4 (righe, passi, code) **avvisano e basta** con X = 0, perché il programma di oggi non li ha.
+
+[faults] beyond the limits of the v4 core, the program of today is not tried; the same, on disk
+> Con X > 0, se il programma scelto supera solo questi limiti, prima di rifiutare si prova quello che uscirebbe con X = 0.

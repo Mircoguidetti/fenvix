@@ -1,3 +1,4 @@
 # python coverage_check.py rules
-rules: 80 pieces of §3, 70 with their faults (258 different), 10 that are not rules
+rules: 80 pieces of §3 of PIANO-compilatore-v4.md, 70 with their faults (258 different), 10 that are not rules
+rules: 51 pieces of §2 of PIANO-lotti-invii.md, 40 with their faults (78 different), 11 that are not rules
 ALL GOOD

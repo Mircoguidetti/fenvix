@@ -95,6 +95,11 @@ def _rules(file, plan_file, section, faults_, where):
     used = {n for g, _m, _x in pieces for n in g or ()}
     wrong += [f'fault not in {where}: {n}' for n in sorted(used - set(known))]
     wrong += [f'fault of §{section} that no rule names: {n}' for n, r in known.items() if r.startswith(str(section)) and n not in used]
+    for x in faults_:                                         # each one can still be put in the code
+        try:
+            x[2]()()
+        except (AssertionError, SyntaxError) as e:
+            wrong.append(f'fault that no longer enters the code: {x[0]}: {e}')
     print(f'rules: {len(pieces)} pieces of §{section} of {plan_file}, {sum(bool(g) for g, _m, _x in pieces)} with their faults ({len(used)} different), '
           f'{sum(bool(m) for _g, m, _x in pieces)} that are not rules')
     return wrong
@@ -888,9 +893,12 @@ def _tests(module):
         yield 'command line', once(P.riga_di_comando)
         return
     if module in ('batches', 'check_batches'):
+        if module == 'batches':                               # rare cases: the same end with fewer batches, and an XSEND in cycle 0
+            for s in (146, 2172, 8336):
+                yield 'cuts', lambda s=s: TB.cuts(s)
         first = (('cuts', TB.cuts, 60), ('pace', TB.pace, 6)) if module == 'batches' else (('every error', TB.every_error, 1), ('queues', TB.queues, 40), ('pace', TB.pace, 6))
-        for name, f, a in (*first, ('programs', TB.program, 20), ('check', TB.check_one, 30), ('one FPGA shorter', lambda _s: TB.one_fpga_shorter(), 1), ('command', TB.command, 1),
-                           ('programs', TB.with_moves, 60), ('disk', TB.disk, 10), ('cuts', TB.cuts, 600), ('queues', TB.queues, 200), ('pace', TB.pace, 60)):
+        for name, f, a in (*first, ('programs', TB.program, 20), ('check', TB.check_one, 30), ('one FPGA shorter', lambda _s: TB.one_fpga_shorter(), 1), ('command', TB.command, 1), ('exact', TB.exact, 1),
+                           ('programs', TB.with_moves, 60), ('disk', TB.disk, 10), ('cuts', TB.cuts, 600), ('queues', TB.queues, 200), ('pace', TB.pace, 60), ('awkward', TB.awkward, 1)):
             for s in range(a):
                 yield name, lambda f=f, s=s: f(s)
         for n in golden.names():
@@ -913,7 +921,7 @@ def _tests(module):
             yield name, lambda f=f, s=s: f(s)
     if module in ('compila4', 'tempi', 'registri4'):          # the lines for the batches
         for name, f, a in (('roads', TB.roads, 200), ('programs', TB.program, 20), ('programs', TB.with_moves, 60), ('disk', TB.disk, 25), ('stopped', TB.stopped, 3),
-                           ('command', TB.command, 1)):
+                           ('command', TB.command, 1), ('awkward', TB.awkward, 1)):
             for s in range(a):
                 yield name, lambda f=f, s=s: f(s)
     for s in (105, 216, 238):                                 # network full: exactly full of copies; too many constants for delays to be enough; full to the last register

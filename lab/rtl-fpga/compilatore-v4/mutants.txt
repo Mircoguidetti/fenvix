@@ -3,7 +3,6 @@
 # Changes only the report or a message: times, memory, numbers written and never used, cut text.
 compila4 | _lavoro | FloorDiv: only the left side | resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024 | memory = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
 compila4 | _lavoro | constant + 1 | 1024 | memory = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
-compila4 | compila_su_disco | without argument default | json.dump(rapporto, h, indent=1, default=lambda x: number(x) if isinstance(x, Fraction) else str(x))
 compila4 | compila_su_disco | without the last | r.items() | rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti, 'scelti': [r and {k: v for k, v in r.items()} fo
 compila4 | main | negated | True | compila_su_disco(x.fnx, x.uscita, x.F, o, x.tieni_stato_morto, x.osserva, fronte.divisione_da_file(x.divisione, x.F) if x.divisione else None, x.processi, lambda *b: print(*b, flush=True))
 compila4 | scegli | constant + 1 | 300 | motivi = [(r['seme'], r['passi'], r['errore'][:300]) for r in risultati if r['p'] == p and 'level' not in r]
@@ -144,7 +143,7 @@ compila4 | compila_su_disco | line removed | del parti
 compila4 | compila_su_disco | without term 2 | r and {k: v for k, v in r.items()} | rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti, 'scelti': [r and {k: v for k, v in r.items()} fo
 
 # Same content: how the report is laid out.
-compila4 | compila_su_disco | constant + 1 | 1 | json.dump(rapporto, h, indent=1, default=lambda x: number(x) if isinstance(x, Fraction) else str(x))
+compila4 | compila_su_disco | constant + 1 | 1 | json.dump(rapporto, h, indent=1, default=number)
 
 # Same content: version of the format Python uses to write a working file.
 compila4 | _fronte | constant + 1 | 4 | pickle.dump(fr.fpga[p], h, protocol=4)
@@ -399,3 +398,84 @@ compila4 | Opzioni.__init__ | the first two swapped | ((NX >= 1 and NY >= 1 and 
 # Same result: a number of which only the sign counts.
 fronte | _spread.choices | constant + 1 | 1 | sign = 1 if stay or max(words) > wide else -1
 fronte | _spread.choices | constant + 1 | 1 | sign = 1 if stay or max(words) > wide else -1 #2
+
+# Same result: only a number larger than every end, or smaller than every start; or an entry of the tables of `cut` that is never read.
+batches | - | constant + 1 | 1 | FAR = 1 << 60
+batches | - | constant + 1 | 60 | FAR = 1 << 60
+batches | cut | constant + 1 | 0 | last = np.array([0, *cycles], dtype=np.int64) * cost.denominator
+
+# Same result: `late` only leaves out groups that could not end in time, which the last line of the search throws away in any case: it saves time.
+batches | cut | BitAnd: only the right side | group & (s >= last[None, :]) | late.append(np.maximum(late[-1], np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1)))
+batches | cut | Sub -> Add | late[-1][None, :] - size | s = late[-1][None, :] - size
+batches | cut | without argument axis | np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1) | late.append(np.maximum(late[-1], np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1)))
+batches | cut | without the minus | -FAR | late.append(np.maximum(late[-1], np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1)))
+batches | cut | constant + 1 | 1 | for g in range(1, most + 1): #2
+
+# Same result: the first line of `cut` only saves time; an empty group costs nothing and ends where the one before it does.
+batches | cut | without term 2 | len(cycles) < 2 or most == 1 or (not cost) | if len(cycles) < 2 or most == 1 or (not cost):
+batches | cut | without term 3 | len(cycles) < 2 or most == 1 or (not cost) | if len(cycles) < 2 or most == 1 or (not cost):
+batches | cut | without the last argument | np.triu(np.ones((n + 1, n + 1), dtype=bool), 1) | group = np.triu(np.ones((n + 1, n + 1), dtype=bool), 1)
+
+# Other cuts just as good: the same end with as many batches. The plan does not say which.
+batches | cut | Lt -> LtE | e < old[0] | better = e < old[0]
+batches | cut | sorted -> list | sorted(layer) | for before in sorted(layer):
+
+# Same result: whole numbers either way, or real numbers that hold them exactly.
+batches | cut | without argument dtype | np.array([0, *cycles], dtype=np.int64) | last = np.array([0, *cycles], dtype=np.int64) * cost.denominator
+batches | cut | without argument dtype | np.zeros((n + 1, n + 1), dtype=np.int64) | size, count = (np.zeros((n + 1, n + 1), dtype=np.int64), np.zeros((n + 1, n + 1), dtype=np.int64)) #2
+batches | cut | without argument dtype | np.zeros(n + 1, dtype=np.int64) | old = new.setdefault(before + more, (np.full(n + 1, FAR), np.zeros(n + 1, dtype=np.int64), np.zeros(n + 1, dtype=np.int64)))
+batches | cut | without argument dtype | np.zeros(n + 1, dtype=np.int64) | old = new.setdefault(before + more, (np.full(n + 1, FAR), np.zeros(n + 1, dtype=np.int64), np.zeros(n + 1, dtype=np.int64))) #2
+
+# Same result: the compiler gives the XSENDs already in order, and a core emits at most one in a cycle.
+batches | groups | constant + 1 | 2 | for x in sorted(sends, key=lambda x: x[:2]):
+batches | groups | sorted -> list | sorted(sends, key=lambda x: x[:2]) | for x in sorted(sends, key=lambda x: x[:2]):
+batches | groups | without argument key | sorted(sends, key=lambda x: x[:2]) | for x in sorted(sends, key=lambda x: x[:2]):
+
+# Same result: only differences between walks count; a loop with the same mean as the best; the last event is a word that leaves a queue.
+batches | own_pace | constant + 1 | 0 | walks, n = ([dict.fromkeys(vcpls, Fraction(0))], len(vcpls))
+check_batches | _own_pace | Gt -> GtE | sum(w) > best * n | if None not in w and sum(w) > best * n:
+check_batches | collection | without the last | sorted(events) | for _t, enters, c in sorted(events):
+
+# Same result: every caller of the compiler gives it.
+compila4 | candidato | constant + 1 | 0 | def candidato(q, W, div, o, tab, riparti=True, exchange=0):
+compila4 | compila_una | negated | False | def compila_una(q, o, seme, passi, tab, level=False):
+registri4 | sistema | constant + 1 | 0 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
+tempi | nodi | constant + 1 | 0 | def nodi(W, div, L, esporta, exchange=0):
+
+# Only the time that is said, or the time it takes. `lotti` is the last field of the file of the batches.
+compila4 | compila_una | line removed | t0 = time.time()
+compila4 | compila_su_disco | without the last | exchange.items() | rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti, 'scelti': [r and {k: v for k, v in r.items()} fo
+fronte | spread_memories.room | if always | key not in known | if key not in known:
+fronte | spread_memories.room | sorted -> list | sorted(words) | key = hashlib.sha256(array.array('q', sorted(words))).digest()
+
+# Same result: the schedule of today is made first, and with the same numbers the first candidate wins.
+compila4 | order_by_period | without element 3 | (r['period'], *ordine(r), r['exchange'] > 0) | return (r['period'], *ordine(r), r['exchange'] > 0)
+
+# Same result, or less time saved: the same reasons as above, for the lines of `late` and for the groups that no batch can follow.
+batches | cut | without the minus | -FAR | late = [np.where(np.arange(n + 1) == n, target, -FAR)]
+batches | cut | Eq -> NotEq | np.arange(n + 1) == n | late = [np.where(np.arange(n + 1) == n, target, -FAR)]
+batches | cut | BitAnd: only the left side | group & (s >= last[None, :]) | late.append(np.maximum(late[-1], np.where(group & (s >= last[None, :]), s, -FAR).max(axis=1)))
+batches | cut | if never | not len(start) | if not len(start):
+batches | cut | line removed | continue
+batches | cut | without argument dtype | np.zeros((n + 1, n + 1), dtype=np.int64) | size, count = (np.zeros((n + 1, n + 1), dtype=np.int64), np.zeros((n + 1, n + 1), dtype=np.int64))
+batches | groups | slice without upper | x[:2] | for x in sorted(sends, key=lambda x: x[:2]):
+
+# Same result: every number of batches is counted from 1 instead of 0, and only their order matters.
+batches | cut | constant + 1 | 0 | layer, layers = ({0: np.where(np.arange(n + 1) == 0, 0, FAR)}, [])
+
+# Only how many examples an error shows, and in which order.
+check_batches | - | constant + 1 | 6 | SHOWN = 6
+check_batches | check | slice without upper | v[:SHOWN] | return ({k: v[:SHOWN] for k, v in errors.items()}, warnings, facts)
+check_batches | check | the first two swapped | (('vcpl', max(vcpls.values())), ('period', period), ('period_own_pace', pace)) | for name, x in (('vcpl', max(vcpls.values())), ('period', period), ('period_own_pace', pace)):
+
+# Same result: any time before the first XSEND; one Vcycle more or less where all repeats already; no loop has more FPGAs than there are.
+check_batches | collection | constant + 1 | 1 | steps, now, ready = ([], -1, 0)
+check_batches | collection | constant + 1 | 1 | events, free = ([], -1)
+check_batches | collection | constant + 1 | 3 | for k in range(3 + TO_FREE_A_PLACE):
+check_batches | collection | without the last | range(3 + TO_FREE_A_PLACE) | for k in range(3 + TO_FREE_A_PLACE):
+check_batches | _own_pace | constant + 1 | 1 | for n in range(2, len(vcpls) + 1):
+
+# Same result: these steps can only come earlier than they do, and only after a cycle without steps. From there on the queues are those of the first
+# Vcycle, which these changes do not touch, and an earlier step can only empty a queue sooner: the largest number stays that of the first Vcycle.
+check_batches | collection | Mult: only the left side | k * period | free = max(free + 1, r + k * period)
+check_batches | collection | Add -> Sub | r + k * period | free = max(free + 1, r + k * period)

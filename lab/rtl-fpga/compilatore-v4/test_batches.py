@@ -222,12 +222,107 @@ def one_fpga_shorter():
     return collections.Counter({'accepted': 1, 'of use': any(facts['steps'][int(p)] > v for p, v in b['period_per_fpga'].items())})
 
 
+def ring(n, F, fixed):
+    """n words of 16 bits in each FPGA, each read by all the others. fixed: takes the partition."""
+    f = P.fnx.Fnx()
+    f.nome, f.clock = 'ring', 'clk'
+    a = f.ingresso('a', 16)
+    own = [[f.registro(f's{p}_{j}', 16, p * 100 + j) for j in range(n)] for p in range(F)]
+    for p in range(F):
+        for j in range(n):
+            x = a
+            for q in range(F):
+                x = x if q == p else f.op('xor', 16, [x, own[q][j]])
+            f.prossimo(own[p][j], f.op('add', 16, [own[p][j], x]))
+        f.uscita(f'o{p}', own[p][0])
+    fixed.update({('r', f's{p}_{j}'): p for p in range(F) for j in range(n)})
+    fixed.update({('o', p): p for p in range(F)})
+    return P.fnx.leggi_testo(f.testo())
+
+
+def awkward(_s=0):
+    """§2.4 and §2.8 on chips made for them, in memory and on disk: only the schedule that sends early fits with the first arrangement of the memories;
+    the program with the shortest period goes beyond the limits of the v4 core and that of today does not; both do."""
+    count, fixed = collections.Counter(), {}
+    memories, words = P.many_memories([9000, 13000, 20, 9000, 9000, 200, 9000, 14000], [], 6, True), ring(100, 8, fixed)
+
+    def both(f, F, o, kw):
+        """-> (what comes out in memory, what was said, the same on disk, with a file for each candidate)."""
+        said, out = [], []
+        with tempfile.TemporaryDirectory() as folder:
+            for way in (lambda: C.compila(f, F, o, detto=lambda *a: said.append(' '.join(map(str, a))), **kw),
+                        lambda: C.compila_su_disco(None, os.path.join(folder, 'a'), F, o, detto=lambda *a: said.append(' '.join(map(str, a))), f=f, **kw)):
+                try:
+                    out.append(way())
+                except C.ErroreCompila4 as e:
+                    out.append(str(e))
+            files = len([n for n in os.listdir(os.path.join(folder, 'a.lavoro')) if n.startswith('cand-')])
+        if isinstance(out[0], str):
+            same = out[0] == out[1]
+        else:
+            same = out[0][:2] == out[1][:2] and files == sum('errore' not in q for q in out[0][2]['candidati'])
+        return out[0], [x for x in said if 'trying the program of today' in x or 'on the v4 core: too many steps' in x], same
+
+    def look(name, good):
+        count[name if good else 'SBAGLIATO'] += 1
+        if not good:
+            count[f'seed 0: {name}: no'] += 1
+    kw = {'tieni_stato': True}
+    o = C.Opzioni(2, 1, 1, (1,), L=3, R=45, Rn=8)
+    today, _t, same = both(memories, 3, o, kw)
+    look('refused at first', not isinstance(today, str) and same and any('errore' in x for x in today[2]['candidati']))
+    o.exchange = 1
+    x, _t, same = both(memories, 3, o, kw)
+    fits = collections.Counter((q['p'], q.get('again', False), q['exchange']) for q in x[2]['candidati'] if 'errore' not in q)
+    look('only the early schedule fits at first', any(fits[p, False, 1] and not fits[p, False, 0] for p in range(3)))
+    look('no longer than today', x[2]['batches']['period'] <= period_with(today[0], today[2], o, 1)[0])
+    look('the same on disk', same)
+    kw['divisione'] = lambda g: P.DF.dividi_fpga(g, 8, fissa=fixed)
+    o = C.Opzioni(4, 4, 1, (1,))
+    today, warned, _same = both(words, 8, o, kw)
+    look('without --exchange it only warns', len(warned) == 2)
+    for X, what in ((13, 'the program of today'), (1, 'refused'), (30, 'as chosen')):
+        o.exchange = X
+        x, tried, same = both(words, 8, o, kw)
+        if what == 'refused':
+            good = isinstance(x, str) and 'too many steps of collection' in x and 'a longer --exchange' in x
+        else:
+            good = not isinstance(x, str) and (x[:2] == today[:2]) == (what == 'the program of today')
+        look(f'X {X}: {what}', good and same and len(tried) == 2 * (what != 'as chosen'))
+    look('the limits of the v4 core', CB.LIMITS == kinds('limits'))
+    return count
+
+
+def exact(_s=0):
+    """§2.8: the numbers of the v4 core (PROGETTO-core-v4.md §2.1 and §2.3), and batches of 33 words: two rows and the header."""
+    count, fixed = collections.Counter(), {}
+    count['numbers' if (CB.LANES, CB.QUEUE, CB.STEPS, CB.ROWS_PER_BATCH, CB.ROWS, CB.COPIES) == (8, 512, 4096, 255, 1024, 2) else 'SBAGLIATO'] += 1
+    f = ring(33, 2, fixed)
+    o = C.Opzioni(4, 4, 1, (1,), exchange=200, row_cost=7, batches_per_pair=1)
+    x = compiled(f, 2, o, {'tieni_stato': True, 'divisione': lambda g: P.DF.dividi_fpga(g, 2, fissa=fixed)})
+    if isinstance(x, str):
+        return count + collections.Counter({'SBAGLIATO': 1, x: 1})
+    b = x[2]['batches']
+    def limited(name, n):
+        before = getattr(CB, name)
+        setattr(CB, name, n)
+        try:
+            return CB.check(x[0], x[1], b, 200, 1, 7)[0]
+        finally:
+            setattr(CB, name, before)
+    way = {(k, p): n for k, p, n in limited('ROWS', 0).get('more than 1,024 rows in one direction', ())}
+    count['rows' if way == {(k, p): 4 for k in ('out', 'in') for p in (0, 1)} and limited('ROWS_PER_BATCH', 1) and not limited('ROWS_PER_BATCH', 2) else 'SBAGLIATO'] += 1
+    count['33 words' if [len(q['voci']) for q in b['lotti']] == [33, 33] and b['period'] == max(q['ultimo_xsend'] for q in x[2]['scelti']) + 3 * 7 + o.L + 200 else 'SBAGLIATO'] += 1
+    return count
+
+
 def roads(s):
     """§2.4: the choice alone, on made up candidates and moves, against the rule written again."""
     r = random.Random(s)
     live, o = range(r.randint(1, 4)), types.SimpleNamespace(exchange=r.choice([0, 5, 5, 5]), sposta=r.random() < .9, row_cost=Fraction(1), batches_per_pair=7)
     some = [dict(p=p, seme=seed, passi=n, exchange=X, vcpl=r.randint(5, 9), ultimo_xsend=r.randint(1, 3), period=Fraction(r.randint(9, 13), r.choice([1, 1, 2])), step=0)
             for p in live for n in (2, 1) for seed in (1, 2) for X in {0, o.exchange}]
+    r.shuffle(some)                                           # the choice does not depend on the order
     for x in some:
         if r.random() < .15 and (x['seme'], x['passi']) != (1, 2):
             x['errore'] = 'does not fit'
@@ -271,10 +366,13 @@ def roads(s):
 def queues(s):
     """L6: the collection of the check against that of `carica4.py`, on made up programs with many cores."""
     r = random.Random(s)
-    cores, L = r.choice([1, 4, 9, 24]), 14
+    cores, L = r.choice([1, 4, 9, 24] if not s % 2 else [40, 100, 200]), 14
     emitted, slot, content = {}, 0, []
     for c in range(cores):
-        for t in sorted(r.sample(range(r.choice([20, 60, 300])), r.randint(0, 20))):
+        at = r.sample(range(r.choice([20, 60, 300])), r.randint(0, 20))
+        if s % 2:                                             # few words in every core, in the first cycles and in the last: the steps go on into the next Vcycle
+            at = [*r.sample(range(4), r.randint(0, 3)), *r.sample(range(60, 64), r.randint(0, 3))]
+        for t in sorted(at):
             emitted[slot] = t, c
             slot += 1
     in_order = sorted(emitted, key=lambda x: emitted[x])
@@ -285,7 +383,12 @@ def queues(s):
     emitted = {x: tc for x, tc in emitted.items() if any(x in b for b in content)}                     # `carica4.py` wants every XSEND in a batch
     in_order = [x for x in in_order if x in emitted]
     period = max([t for t, _c in emitted.values()], default=0) + L + r.choice([1, 30, 500])
-    period = max(period, sum(map(len, content)))
+    if s % 2:                                                 # the shortest possible
+        period = max([t for t, _c in emitted.values()], default=0) + L
+    steps = CB.collection(emitted, content, 10**6)[0]
+    if steps > 1 and CB.collection(emitted, content, steps - 1) != (steps, 0):
+        return collections.Counter({'SBAGLIATO': 1, f'seed {s}: more steps than the period': 1})
+    period = max(period, steps + r.choice([0, 0, 1, 3, 10]))
     prog = collections.defaultdict(list)
     for x in in_order:
         t, c = emitted[x]
@@ -293,7 +396,7 @@ def queues(s):
         prog[0, c] += ([P.ISA.codifica(P.TAB, 'NOP', n=t - at)] if t > at else []) + [P.ISA.codifica(P.TAB, 'XSEND', slot=x, a=0)]
     theirs = collected({'F': 1}, prog, {'period': period, 'lotti': [{'da': 0, 'voci': [{'casella': x} for x in b]} for b in content]})[0]
     mine = CB.collection(emitted, content, period)
-    return collections.Counter({'same steps and queues' if mine == theirs else 'SBAGLIATO': 1, 'more than 8 cores in a cycle': cores > 8,
+    return collections.Counter({'same steps and queues' if mine == theirs else 'SBAGLIATO': 1, 'more than 8 cores in a cycle': cores > 8, 'a queue still full in the next Vcycle': mine[1] > CB.collection(emitted, content, 10**6)[1],
                                 f'seed {s}: {mine}, {theirs}': mine != theirs})
 
 
@@ -321,6 +424,10 @@ def cuts(s):
             slot += 1
     r.shuffle(sends)
     most, cost = r.randint(1, 4), Fraction(r.choice(COSTS))
+    if s % 6 == 5:                                            # the largest numbers that the options accept
+        far = r.choice([1, 10**5])
+        sends, cycles = [(t * far, *x) for t, *x in sends], [t * far for t in cycles]
+        cost = r.choice([Fraction(1753731343, 10**9), Fraction(r.randint(1, 10**9), 10**9), Fraction(10**12 - 1, 10**9)])
     count = collections.Counter()
 
     def look(at):
@@ -430,7 +537,7 @@ def disk(s):
         names = {n for n in os.listdir(out + '.lavoro') if n.startswith('cand-')}
         fits = [q for q in x[2]['candidati'] if 'errore' not in q]
         # with X = 0 the names of always; else one file for every schedule, and one for every road that moved trees
-        expected = {f'cand-{q["p"]}-{q["passi"]}-{q["seme"]}' + ('-early' if q['exchange'] else '') + '.pkl' for q in fits}
+        expected = {f'cand-{q["p"]}-{q["passi"]}-{q["seme"]}' + ('-again' if q.get('again') else '') + ('-early' if q['exchange'] else '') + '.pkl' for q in fits}
         moved = {n for n in names if 'spostato' in n}
         if names - moved != expected or any(('-vcpl' in n or '-period' in n) != (o.exchange > 0) for n in moved):
             wrong(f'names of the candidates: {sorted(names ^ expected)[:4]}')
@@ -497,10 +604,12 @@ def command(_s=0):
         x = run('--exchange', 50, '--batches', 4, '--row-cost', '1.17')
         look((x['exchange'], x['row_cost'], x['batches_per_pair']) == (50, '117/100', 4) and x['period'] > x['vcpl'], f'values given: {x}')
         look(isinstance(run('--exchange', 0, '--batches', 7), dict), '--batches 7')
-        for a in (('--exchange', -1), ('--batches', 0), ('--batches', 8), ('--row-cost', -1)):
+        look(isinstance(run('--exchange', 1000000, '--row-cost', '1.753731343'), dict) and isinstance(run('--row-cost', 1000), dict), 'the highest values')
+        for a in (('--exchange', -1), ('--exchange', 1000001), ('--batches', 0), ('--batches', 8), ('--row-cost', -1), ('--row-cost', 1001), ('--row-cost', '1.7537313432835822')):
             x = run(*a)
             look(isinstance(x, str) and x.startswith('NON COMPILATO: parametri') and not os.path.exists(out + '.batches.json'), f'{a}: {x}')
         look(run('--help') == 0, '--help')
+        look(C.Opzioni(2, 1, 1, row_cost='1.17').row_cost == Fraction(117, 100), 'a cost as text')
         for a in (('--row-cost', '1/0'), ('--row-cost', 'x'), ('--exchange', '1.5')):
             x = run(*a)
             look(x == 2, f'{a}: {x}')
@@ -563,23 +672,23 @@ def _swap(v, i, j):
     v[i], v[j] = v[j], v[i]
 
 
-def damages(x, r):
+def damages(x, r, F):
     """name -> function that damages a copy of the batches, where possible."""
     lotti = x['lotti']
     b = r.choice(lotti)
     w = r.choice(b['voci'])
     other = r.choice(lotti)
-    pair = [c for c in lotti if (c['da'], c['a']) == (b['da'], b['a'])]
     o = str(b['da'])
+    pairs = [(c, d) for c, d in itertools.combinations(lotti, 2) if (c['da'], c['a']) == (d['da'], d['a'])]
 
     def split():
         n = len(b['voci']) // 2
         lotti.insert(lotti.index(b) + 1, dict(b, voci=b['voci'][n:]))
         del b['voci'][n:]
     out = {
-        'type': lambda: b.update(tipo='uscita'), 'from': lambda: b.update(da=99), 'to itself': lambda: b.update(a=b['da']), 'to nobody': lambda: b.update(a=-1),
-        'from nobody': lambda: b.update(da=-1), 'to 99': lambda: b.update(a=99),
-        'no words': lambda: b['voci'].clear(), 'word twice': lambda: b['voci'].append(w), 'word missing': lambda: b['voci'].remove(w),
+        'type': lambda: b.update(tipo='uscita'), 'from': lambda: b.update(da=F), 'to itself': lambda: b.update(a=b['da']), 'to nobody': lambda: b.update(a=-1),
+        'from nobody': lambda: b.update(da=-1), 'to an FPGA that is not there': lambda: b.update(a=F),
+        'no words': lambda: b['voci'].clear(), 'a batch more, without words': lambda: lotti.append(dict(b, voci=[])), 'word twice': lambda: b['voci'].append(w), 'word missing': lambda: b['voci'].remove(w),
         'batch missing': lambda: lotti.remove(b), 'slot': lambda: w.update(casella=w['casella'] + 1000), 'state': lambda: w.update(stato=[w['stato'][0], w['stato'][1] + 1]),
         'register': lambda: w.update(stato=['nobody', 0]), 'place': lambda: w.update(posti=[[w['posti'][0][0], w['posti'][0][1] + 1], *w['posti'][1:]]),
         'one more place': lambda: w.update(posti=[*w['posti'], [0, 0]]), 'no places': lambda: w.update(posti=[]),
@@ -597,17 +706,19 @@ def damages(x, r):
         out['batches swapped'] = lambda: _swap(lotti, lotti.index(b), lotti.index(other))
     if b is not other:
         out['word in another batch'] = lambda: (b['voci'].remove(w), other['voci'].append(w))
-    if len(pair) > 1:
-        out['two batches in one'] = lambda: (pair[0]['voci'].extend(pair[1]['voci']), lotti.remove(pair[1]))
+    if pairs:                                                 # a batch for each group: together they go across a cut
+        one, two = r.choice(pairs)
+        out['two batches in one'] = lambda: (one['voci'].extend(two['voci']), lotti.remove(two))
+    if len(x['cuts'][o]) > 1:
         out['a cut less'] = lambda: x['cuts'][o].pop(0)
     return out
 
 
-def kinds():
+def kinds(which='errors|limits'):
     """the errors written in check_batches.py."""
     import re
     with open(CB.__file__, encoding='utf-8') as h:
-        return set(re.findall(r"(?:errors|limits)\['([^']+)'\]", h.read()))
+        return set(re.findall(rf"(?:{which})\['([^']+)'\]", h.read()))
 
 
 def check_one(s):
@@ -631,9 +742,9 @@ def check_one(s):
         count[f'seed {s}: {text}'] += 1
     if look(good)[0]:
         wrong('errors on right batches')
-    for name in damages(copy.deepcopy(good), random.Random(s)):
+    for name in damages(copy.deepcopy(good), random.Random(s), F):
         y = copy.deepcopy(good)
-        damages(y, random.Random(s))[name]()
+        damages(y, random.Random(s), F)[name]()
         if y == good:
             continue
         e = look(y)[0]
@@ -641,6 +752,13 @@ def check_one(s):
         count.update(f'came out: {k}' for k in e)
         if not e:
             wrong(f'accepted: {name}')
+        if name == 'two batches in one' and 'a batch across a cut, or after the last one' not in e:
+            wrong(f'a cut inside a batch is not seen: {e}')
+    if not CB.check(dict(doc, vcpl=doc['vcpl'] + 1), prog, good, o.exchange, o.batches_per_pair, o.row_cost)[0]:
+        wrong('accepted: another VCPL in the program')
+    groups = max(map(len, good['cuts'].values()))
+    if groups > 1 and 'wrong cuts' not in look(dict(good, batches_per_pair=groups - 1), most=groups - 1)[0]:
+        wrong('accepted: more cuts than batches')
     most = max(collections.Counter((b['da'], b['a']) for b in good['lotti']).values())
     if most > 1:
         count.update(f'came out: {k}' for k in look(dict(good, batches_per_pair=most - 1), most=most - 1)[0])
@@ -650,6 +768,12 @@ def check_one(s):
     for b in good['lotti']:
         for k in (('out', b['da']), ('in', b['a'])):
             way[k] += 2 * math.ceil(len(b['voci']) / 32)
+    before, CB.ROWS, CB.SHOWN = CB.ROWS, -1, 99
+    try:
+        if {(k, p): n for k, p, n in look(good)[0]['more than 1,024 rows in one direction']} != way:
+            wrong('other rows in a direction')
+    finally:
+        CB.ROWS, CB.SHOWN = before, 6
     zero = B.content(doc, {q['p']: q['vcpl'] for q in info['scelti'] if q}, {q['p']: q['sends'] for q in info['scelti'] if q},
                      {k: v for q in info['parti'] if q for k, v in C.words_of(q).items()}, 0, o.batches_per_pair, o.row_cost)
     for limit, n, text in (('STEPS', max(facts['steps'].values()), 'steps'), ('QUEUE', max(facts['queue'].values()), 'queue'), ('ROWS', max(way.values()), 'direction'),
@@ -680,7 +804,7 @@ def came_out(count):
 def every_error(s):
     """`check_one` on a few seeds that together bring out every error of the check."""
     count = collections.Counter()
-    for q in (16, 28) if s < 5000 else (5014, 5028, 5016):
+    for q in (16, 28, 48) if s < 5000 else (5014, 5028, 5016):
         count.update(check_one(q))
     lost = came_out(count)
     count['SBAGLIATO'] += len(lost)
@@ -694,7 +818,7 @@ def put(module, old, new):
 
 
 FAULTS = [                                                    # (name, rule of the plan, fault, test that must catch it)
-    ('with X = 0 a cost per row changes the choice', '2.1', put(C, '    if not o.exchange:\n        return road', '    if not o.exchange and not o.row_cost:\n        return road'), roads),
+    ('with X = 0 a cost per row changes the choice', '2.1', put(C, 'if only_today or not o.exchange:', 'if only_today or not o.exchange and not o.row_cost:'), roads),
     ('with X = 0 the files have other names', '2.1', put(C, """{"-early" if r.get("exchange") else ""}""", """{"-early" if r.get("exchange") else "-today"}"""), disk),
     ('X counts twice', '2.1', put(B, 'return max([Fraction(vcpl), *(e + L + X for', 'return max([Fraction(vcpl), *(e + L + 2 * X for'), program),
     ('the XSENDs weigh as today', '2.2', put(tempi, 'coda = dura + P.exchange * ', 'coda = dura + 0 * '), program),
@@ -737,7 +861,7 @@ FAULTS = [                                                    # (name, rule of t
     ('the old file of the batches stays', '2.7', put(C, "'.tolti.txt', '.batches.json')", "'.tolti.txt')"), disk),
     ('the batches are not checked', '2.8', put(C, "    return x, *check_batches.check(doc, prog, x, o.exchange, o.batches_per_pair, o.row_cost)", "    return x, {}, [], {'steps': {}, 'queue': {}}"), stopped),
     ('in memory, errors of the batches do not stop', '2.8', put(C, "    if wrong:\n        errori = dict(errori, batches=wrong)\n", ''), stopped),
-    ('on disk, errors of the batches do not stop', '2.8', put(C, "        if e:\n            errori['batches'] = e\n", ''), stopped),
+    ('on disk, errors of the batches do not stop', '2.8', put(C, "            if e:\n                errori['batches'] = e\n", ''), stopped),
     ('the limits of the v4 core only warn', '2.8', put(CB, '        errors.update(limits)\n', '        warnings = list(limits)\n'), check_one),
     ('the limits stop the program of today too', '2.8', put(CB, '    if X:\n', '    if True:\n'), check_one),
     ('rows counted for one copy', '2.8', put(CB, 'ROWS, COPIES = 8, 512, 4096, 255, 1024, 2', 'ROWS, COPIES = 8, 512, 4096, 255, 1024, 1'), check_one),
@@ -753,23 +877,29 @@ FAULTS = [                                                    # (name, rule of t
     ('the file of the batches is not written', '2.7', put(C, "            json.dump(exchange, h)\n", '            pass\n'), disk),
     ('batches with a deadline', '2.7', put(B, "{'tipo': 'stato', 'da': p,", "{'tipo': 'stato', 'scadenza': 0, 'da': p,"), program),
     ('without words to send there is a batch all the same', '2.7', put(B, "    each = {p: period", "    lotti = lotti or [{'tipo': 'stato', 'da': 0, 'a': 0, 'voci': []}]\n    each = {p: period"), program),
-    ('the file of the batches is written before the check', '2.7', put(C, "        if e:\n            errori['batches'] = e\n", "        with open(uscita + '.batches.json', 'w', encoding='utf-8') as h:\n            json.dump(exchange, h)\n        if e:\n            errori['batches'] = e\n"), stopped),
-    ('the check does not look at the place of a word', '2.8', put(CB, "if sorted(w['posti']) != sorted(to_do.get(k, [])) or not w['posti']:", "if not w['posti']:"), every_error),
+    ('the file of the batches is written before the check', '2.7', put(C, "            if e:\n                errori['batches'] = e\n", "            with open(uscita + '.batches.json', 'w', encoding='utf-8') as h:\n                json.dump(exchange, h)\n            if e:\n                errori['batches'] = e\n"), stopped),
+    ('the schedule of today is not looked for where the other fits', '2.4', put(C, "if r['p'] == p and not r.get('exchange')] for p in vive}", "if r['p'] == p] for p in vive}"), awkward),
+    ('the second arrangement covers the files of the first', '2.4', put(C, '''{"-again" if r.get("again") else ""}''', ''), awkward),
+    ('beyond the limits of the v4 core, the program of today is not tried', '2.8', put(C, '    return True\n\n\ndef words_of', '    return False\n\n\ndef words_of'), awkward),
+    ('the same, on disk', '2.8', put(C, "[*errori] != ['batches'] or not beyond_v4(e", "True or not beyond_v4(e"), awkward),
+    ('a cost with any number of digits', '2.5', put(C, ' and row_cost.denominator <= 10**9', ''), command),
+    ('the queues are looked at in one Vcycle', '2.8', put(CB, 'for k in range(3 + TO_FREE_A_PLACE):', 'for k in range(1):'), queues),
+    ('the check does not look at the place of a word', '2.8', put(CB, "if w['posti'] != to_do.get(k):", "if not w['posti']:"), every_error),
     ('the check does not look at the order', '2.8', put(CB, 'if when != sorted(when):', 'if False:'), every_error),
-    ('the check does not look for missing words', '2.8', put(CB, 'if set(to_do) - done:', 'if False:'), every_error),
+    ('the check does not look for missing words', '2.8', put(CB, 'if lost:', 'if False:'), every_error),
     ('the check does not look for words sent twice', '2.8', put(CB, 'if k in done:', 'if False:'), every_error),
     ('the check does not look at which word it is', '2.8', put(CB, "if any(tuple(w['stato']) not in copies", "if any(tuple(w['stato']) in () and copies"), every_error),
-    ('the check does not count the batches of a pair', '2.8', put(CB, 'if any(n > most for n in pairs.values()):', 'if False:'), every_error),
+    ('the check does not count the batches of a pair', '2.8', put(CB, 'if too_many:', 'if False:'), every_error),
     ('batches of any length pass the check', '2.8', put(CB, 'if math.ceil(len(words) / 32) > ROWS_PER_BATCH:', 'if False:'), every_error),
-    ('the check does not look at the periods', '2.8', put(CB, "if content[name] != (int(x) if x == int(x) else float(x)):", 'if False:'), every_error),
+    ('the check does not look at the periods', '2.8', put(CB, "if content[name] != float(x):", 'if False:'), every_error),
     ('any number of steps passes the check', '2.8', put(CB, 'if steps > STEPS or steps > period:', 'if False:'), every_error),
     ('any queue passes the check', '2.8', put(CB, 'if queue > QUEUE:', 'if False:'), every_error),
     ('the mask of other cores', '7', put(memory_mask, 'return sum(1 << c for', 'return sum(2 << c for'), masks),
     ('the mask upside down', '7', put(memory_mask, 'return sum(1 << c for', 'return ~sum(1 << c for'), masks),
     ('the collection takes 7 words at a time', '2.8', put(CB, 'if lanes < LANES and', 'if lanes < 7 and'), queues),
-    ('a place in the queue is free at once', '2.8', put(CB, 'events += [(free + TO_FREE_A_PLACE, 0, c)', 'events += [(free, 0, c)'), queues),
+    ('a place in the queue is free at once', '2.8', put(CB, 'events += [(free + TO_FREE_A_PLACE, False, c)', 'events += [(free, False, c)'), queues),
 ]
-SEEDS = {every_error: 1, disk: 100, stopped: 6, command: 1, roads: 800, program: 200, cuts: 200, pace: 60, with_moves: 150}
+SEEDS = {every_error: 1, awkward: 1, disk: 100, stopped: 6, command: 1, roads: 800, program: 200, cuts: 200, pace: 60, with_moves: 150}
 
 
 def fault(a):
@@ -798,10 +928,10 @@ TESTS = {
                                  'shorter period', 'shorter period, trees moved',
                                  'weights looked at after a round of fixes', 'weights looked at after a partition changed by the fixes')),
     'same': (same_as_today, 200, ('same program',)),
-    'cuts': (cuts, 1500, ('more than one group', 'fewer groups than allowed, and cost > 0', 'cuts by pair: compared')),
+    'cuts': (cuts, 3000, ('more than one group', 'fewer groups than allowed, and cost > 0', 'cuts by pair: compared')),
     'roads': (roads, 3000, ('the road of the period', 'the road of today', 'the same period: the road of today',
                              'X = 0: as today, whatever the periods are')),
-    'queues': (queues, 600, ('more than 8 cores in a cycle',)),
+    'queues': (queues, 3000, ('more than 8 cores in a cycle', 'a queue still full in the next Vcycle')),
     'pace': (pace, 1500, ('decided by a loop of more FPGAs',)),
     'disk': (disk, 200, ('with --exchange', 'refused both ways, nothing old is left', 'both roads moved trees')),
     'masks': (masks, 100, ('FPGAs with memories, accepted',)),
@@ -831,6 +961,8 @@ def main():
     if x.which in ('command', 'all'):
         c = command()
         c += one_fpga_shorter()
+        c += awkward()
+        c += exact()
         bad += ['one_fpga_shorter'] * (not c['of use'])
         print('command:', dict(+c))
         bad += ['command'] * bool(c['SBAGLIATO'])

@@ -1,6 +1,6 @@
 # Compilatore v4, lotti e ordine degli invii: risultati (25/12/2026)
 
-**Stato: codice, prove e misura fatti; revisione in corso (giro 1).**
+**Stato: codice, prove e misura fatti; corretti i rilievi del giro 1, giro 2 in corso.**
 
 **Esito: gli invii partono presto e lo scambio pesa molto meno.** Il ciclo della macchina contando lo scambio (il **periodo**), con le FPGA che partono insieme, un lotto per coppia:
 
@@ -17,11 +17,12 @@ La regola del piano passa: sul Rocket i numeri stanno a +0,04 % da quelli già m
 Piano: `PIANO-lotti-invii.md`. Codice e uso: `lab/rtl-fpga/compilatore-v4/LEGGIMI.md`. Misura: `lab/rtl-fpga/compilatore-v4/risultati/batches-measure.txt` e `.json`.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato:** con `--exchange` i programmi danno a ogni ciclo i valori dell'interprete (circuiti a caso e il Rocket a 64 core, §1); senza l'opzione esce tutto come prima; il periodo non è mai più lungo di quello del programma di oggi;
+- **Verificato:** con `--exchange` i programmi danno a ogni ciclo i valori dell'interprete (circuiti a caso e il Rocket a 64 core, §1); senza l'opzione esce tutto come prima; il periodo non è mai uscito più lungo di quello del programma di oggi;
   un controllo scritto a parte rilegge i lotti dalle istruzioni finite, a ogni compilazione; il trasporto dentro la macchina (raccolta) sta nei limiti del core v4.
 - **NON verificato:**
   - **X**, cioè quanto dura lo scambio: STIMATO. Per questo ci sono due valori per chip.
   - **La macchina che manda mentre calcola**: il modello esegue il programma ISA v2, con lo scambio a fine Vcycle. Prova che i valori sono giusti, non il tempo. Il tempo lo provano la v4 (o la strada B) su RTL.
+  - **Il programma del Rocket con lo scambio dopo i giri 10-20**: è quello del 24/12, non rifatto per non ripetere una misura già fatta (§1).
   - **La velocità in cicli del chip simulato al secondo**: qui ci sono cicli per Vcycle, non clock.
 
 ## 1. Le prove del piano
@@ -30,13 +31,13 @@ Piano: `PIANO-lotti-invii.md`. Codice e uso: `lab/rtl-fpga/compilatore-v4/LEGGIM
 | L1 | Senza `--exchange` contro la prima parte | **passa**: 563 casi su 563 uguali, tolto l'elenco scritto di cose nuove (`ADDED` in `golden.py`); la prima parte è quella del commit `5714919c`; e 170 circuiti uguali con X = 0 e costo e K a caso |
 | L2 | 1.000 circuiti a caso eseguiti, F 1-8, registri pochi, X fino a 3.000 | **passa**: 829 eseguiti e uguali all'interprete, 156 rifiutati come senza `--exchange`, 15 senza stato vivo. Programma diverso da quello di oggi in 726; un rimedio dei registri parte con gli invii presto in 107. 200 circuiti anche dalla riga di comando: 174 programmi e lotti uguali, 25 rifiuti uguali, 1 senza stato vivo |
 | L3 | Scambi ricostruiti solo dai lotti | **passa**, sugli stessi circuiti |
-| L4 | Tagli contro tutti i tagli possibili | **passa**: 1.500 su 1.500 i migliori. Tagliando ogni coppia per conto suo si finirebbe prima in 100 casi su 646, di più del 5 % in 52 |
-| L5 | Periodo mai più lungo di quello del programma di oggi | **passa**: mai. Più corto in 699, più 23 solo spostando gli alberi. Quello di chi riparte appena può, che non decide la scelta, è più lungo in 52 (di più del 3 % in 7) e più corto in 496 |
-| L6 | Raccolta: `_raccolta` del caricatore v4 | **passa**: stessi passi e stesse code in 600 casi, e sui lotti veri |
+| L4 | Tagli contro tutti i tagli possibili | **passa**: 3.000 su 3.000 i migliori. Tagliando ogni coppia per conto suo si finirebbe prima in 182 casi su 1.395, di più del 5 % in 92. Un caso su sei usa i numeri più grandi che le opzioni accettano (9 decimali, quasi 1.000 cicli per riga) |
+| L5 | Periodo mai più lungo di quello del programma di oggi | **passa**: mai, nemmeno sul chip del giro 1 dove al primo colpo ci sta solo il calendario che manda presto. Più corto in 699; in 23 di questi si sono spostati anche gli alberi. Quello di chi riparte appena può, che non decide la scelta, è più lungo in 52 (di più del 3 % in 7) e più corto in 496 |
+| L6 | Raccolta: `_raccolta` del caricatore v4 | **passa**: stessi passi e stesse code in 3.000 casi, e sui lotti veri. In 745 la coda è ancora piena nel Vcycle dopo |
 | L7 | Periodo di chi riparte appena può, contro una simulazione | **passa**: 1.500 su 1.500; in 1.046 lo decide un giro di più FPGA |
-| L8 | Guasti e `coverage_check.py` | **passa**: 74 guasti su 74 presi, con due gruppi di semi; 4.344 lotti rovinati apposta fanno uscire tutti i 20 tipi di errore del controllo. Regole: i 49 pezzi del §2 del piano, 38 con i loro guasti, 11 che non sono regole. I cambiamenti a macchina sui file nuovi e sulle righe cambiate girano su GitHub Actions con quelli della prima parte: **non ancora finiti** |
+| L8 | Guasti e `coverage_check.py` | **passa**: 80 guasti su 80 presi, con due gruppi di semi; 4.522 lotti rovinati apposta fanno uscire tutti i 17 tipi di errore del controllo. Regole: i 51 pezzi del §2 del piano, 40 con i loro guasti, 11 che non sono regole. I cambiamenti a macchina sui file nuovi e sulle righe cambiate girano su GitHub Actions con quelli della prima parte: **non ancora finiti** |
 
-**Rocket a 64 core, programma vero** (compilato dalla riga di comando con `--exchange 2666`, stato tenuto): uguale all'interprete a ogni ciclo per 300 cicli (76.073 registri e 945 memorie confrontati; ne cambiano 9.410 e 402), VCPL 3.882, periodo 5.645. Log: `risultati/c64-exchange-2666-run.txt`. Compilato con il codice di prima dei giri 10-19 della prima parte e non rifatto dopo: quei giri non hanno cambiato nessuno dei casi fissati che già compilavano (L1).
+**Rocket a 64 core, programma vero** (compilato dalla riga di comando con `--exchange 2666`, stato tenuto): uguale all'interprete a ogni ciclo per 300 cicli (76.073 registri e 945 memorie confrontati; ne cambiano 9.410 e 402), VCPL 3.882, periodo 5.645. Log: `risultati/c64-exchange-2666-run.txt`. È il programma del 24/12 e non è stato ricompilato dopo i giri 10-20. Quei giri hanno cambiato come si sistemano da capo le memorie quando non ci stanno: qui ci stanno al primo colpo (nel log non c'è un secondo tentativo), ma che oggi esca lo stesso programma non è provato.
 
 ## 2. La misura
 X è quanto passa fra l'arrivo dell'ultimo invio e quando l'altra FPGA può ricominciare. "Ognuna appena può": ogni FPGA riparte appena ha i suoi lotti, senza aspettare le altre (strada B). K = lotti al più per coppia.
@@ -69,7 +70,7 @@ Due casi per ogni scambio: dati dentro X, oppure X senza il tempo in cui chi man
 - **K di serie: 2.** È il più piccolo entro l'1 % del meglio su tutti e due i chip; il terzo lotto toglie meno dello 0,5 %.
 - **Strada B vera** (la consegna si fa a motore fermo; conto di `conti_d4.py` FPGA per FPGA, passi contati sui lotti fatti qui): Rocket 5.307 → 4.964 e 6.273 → 5.649; lr10 3.913 → 2.770 e 4.823 → 3.246.
   Con lo scambio veloce a decidere è la consegna (Rocket, FPGA 3: 1.090 passi), non lo scambio: un ordine delle voci che aiuta chi riceve toglierebbe altri cicli. È lavoro di `XRCV` o della strada B.
-- **Raccolta del core v4:** al più 1.882 passi (tetto 4.096) e 60 valori in coda (tetto 512). **Registri:** nessun rimedio parte; la rete arriva a 241 registri su 256 nel peggiore dei candidati del Rocket (oggi 194 nel programma uscito): sta, ma il margine è poco.
+- **Raccolta del core v4:** al più 1.882 passi (tetto 4.096) e 60 valori in coda (tetto 512). **Registri:** nessun rimedio parte; la rete arriva a 241 registri su 256 nel peggiore dei candidati del Rocket (193 nel programma di oggi, senza invii presto): sta, ma il margine è poco.
 
 ## 3. La maschera delle memorie per la sintesi (il resto di O8)
 `memory_mask.py --torus 12x8 --every 4` stampa il valore di `MEM_MASK`: i core da costruire con la memoria, presi dalla stessa funzione del compilatore. Per 12 × 8 e N 4 è `2048'h444111444111444111444111`.
@@ -78,6 +79,16 @@ La prova: `controlla_misure` del caricatore accetta un core costruito con quella
 ## 4. Revisioni
 | Giro | gstack `review` completa | Revisore esterno | Dopo |
 | --- | --- | --- | --- |
+| 1 | 0 / 2 / 1 / 5 NON PULITO (`gstack/35`) | 0 / 3 / 2 / 3 NON PULITO (`gstack/35b`) | nessun programma sbagliato. Corretti i quattro alti, sotto |
+
+### Dopo il giro 1
+- **Il controllo mangiava la memoria (alto di gstack, medio dell'esterno).** Con pochi cicli di calcolo e molto scambio la raccolta non sta dietro al Vcycle, e il controllo simulava 10.000 Vcycle tenendo tutto: un chip valido finiva la memoria, anche senza `--exchange`. Ora in quel caso si ferma subito, e negli altri bastano 8 Vcycle.
+- **Periodo più lungo di quello di oggi (alto dell'esterno).** Se al primo colpo ci stava solo il calendario che manda presto, quello di oggi non si cercava più: 96 cicli contro 90. Ora si cerca sempre; su quel chip il periodo non è più lungo di quello di oggi.
+- **Chip rifiutato quando il programma di oggi andava bene (alto dell'esterno).** Il programma più corto superava i passi della raccolta. Ora, prima di rifiutare, si prova quello di oggi. Se non va neanche quello, il rifiuto dice che cosa fare, ed è scritto nel LEGGIMI.
+- **Dieci guasti della prima parte non entravano più nel codice (alto di gstack).** Riscritti e presi. `coverage_check.py rules` ora prova a metterli tutti.
+- **`--row-cost` con 16 cifre (alto dell'esterno, medio di gstack).** I conti uscivano dai 64 bit: errore di Python o tagli peggiori. Ora si accettano al più 9 decimali e 1.000 cicli, con un messaggio chiaro, e le prove usano quei numeri.
+- **Bassi.** Corrette le frasi: 23 circuiti dentro i 699 e non in più, i tipi di errore del controllo erano 18 e non 20 (ora 17, due uniti), 193 registri e non 194, che cosa è cambiato ai giri 10-20.
+- **Cambiamenti a macchina.** La corsa su GitHub Actions ne aveva trovati molti che nessuna prova vedeva, quasi tutti nei file nuovi: chiusi con prove nuove, con codice più semplice, o in `mutants.txt` con il motivo.
 
 ## 5. Cosa resta
 `XRCV`, scadenze e formato v4: aspettano il risultato della sintesi di prova. Con le scadenze i tagli dei lotti e l'ordine delle voci si rivedono.

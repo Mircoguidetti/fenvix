@@ -17,7 +17,7 @@ python compila4.py CHIP.fnx --F 8 --toro 12x8 --memorie-ogni 4 --semi 1 2 3 --us
 python esegui.py CHIP.fnx NOME --tolti NOME.tolti.txt --cicli 300
 ```
 
-Un chip che con gli ingressi fermi non fa niente, come PicoRV32, vuole `--a-caso 10` in `esegui.py` (valori a caso ogni 10 cicli): senza, la prova dice che non vale.
+Un chip che con gli ingressi fermi non fa niente, come PicoRV32, vuole ingressi a caso: `python esegui.py NOME.lavoro/chip.fnx NOME --tolti NOME.tolti.txt --cicli 300 --a-caso 1` (1 è il seme). Senza, la prova dice che non vale.
 
 | Opzione | Che cosa fa |
 | --- | --- |
@@ -30,9 +30,9 @@ Un chip che con gli ingressi fermi non fa niente, come PicoRV32, vuole `--a-caso
 | `--osserva NOME ...` | tiene quei registri o quelle memorie, e quello che li calcola |
 | `--divisione FILE` | divisione fra le FPGA già fatta (`NOME.lavoro/divisione.json`) |
 | `--L --R --Rn` | latenza, registri, registri della rete |
-| `--exchange X` | cicli fra l'arrivo dell'ultimo invio e quando l'altra FPGA può cominciare il Vcycle dopo (raccolta, trasporto, consegna). Di serie 0: tutto come senza l'opzione. Con X > 0 il Vcycle del solo calcolo può allungarsi: su una macchina che non manda mentre calcola si compila con 0 |
+| `--exchange X` | cicli fra l'arrivo dell'ultimo invio e quando l'altra FPGA può cominciare il Vcycle dopo (raccolta, trasporto, consegna). Di serie 0: tutto come senza l'opzione. Con X > 0 il Vcycle del solo calcolo può allungarsi: su una macchina che non manda mentre calcola si compila con 0. **Può rifiutare un chip che senza l'opzione compila** (sotto, "I lotti") |
 | `--batches K` | al più K lotti fra due FPGA, da 1 a 7 (di serie 2: sui due chip misurati sta entro l'1 % del meglio) |
-| `--row-cost C` | cicli che una riga da 64 byte occupa la linea di chi manda, anche decimale (di serie 0). Se si dà, X è senza quel tempo |
+| `--row-cost C` | cicli che una riga da 64 byte occupa la linea di chi manda, anche decimale, al più 9 cifre dopo la virgola e 1.000 cicli (di serie 0). Se si dà, X è senza quel tempo |
 | `--processi` | processi insieme; ogni FPGA ne usa uno per seme |
 
 Un chip con la sola uscita costante (i nostri Rocket) vuole `--tieni-stato-morto` oppure `--osserva`: senza, tutto il suo stato è morto e il
@@ -109,6 +109,9 @@ Tutto il resto (`fase1`, `fase2/compilatore`, `fase3/modello`, `quota-scambio`, 
 `NOME.batches.json` (il programma `.fnxp` non cambia): `exchange`, `row_cost`, `batches_per_pair`; `vcpl` del solo calcolo; `period`, il ciclo contando lo scambio
 se tutte le FPGA partono insieme; `period_own_pace`, se ognuna riparte appena ha i suoi lotti; `cuts`, i cicli a cui ogni FPGA chiude i suoi gruppi; `lotti`, con i nomi di
 `ISA-v4.md` §8 e senza `scadenza`, che metterà `XRCV`.
+
+**I limiti del core v4.** Con X > 0 fermano la compilazione, senza l'opzione avvisano e basta: raccolta al più 4.096 passi e non più lunga del periodo, al più 512 valori in coda in un core, 255 righe per lotto, 1.024 righe per verso contando due copie.
+Succede con pochi cicli di calcolo e molto scambio (per esempio 100 parole mandate a tutte le altre FPGA in 87 cicli). Prima di rifiutare si prova il programma di oggi. Si rimedia con meno FPGA o senza l'opzione; un `--exchange` più lungo passa solo se è vero.
 
 ## Prove
 `python prove.py` (circa un quarto d'ora con 4 processi) le fa tutte (i numeri di `risultati/` escono con `uguale --quanti 1600`, `riparto --quanti 1600`, `caso --quanti 2400`, `room --quanti 1600`, `disco --quanti 2400`, `guasti` e `guasti --da 5000`); `caso`, `uguale`, `mano`, `divisione`, `riparto`, `room`, `disco`, `comando`, `morti`, `golden` o

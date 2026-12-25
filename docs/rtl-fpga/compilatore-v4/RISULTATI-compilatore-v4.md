@@ -1,11 +1,11 @@
 # Compilatore v4, prima parte: risultati (24/12/2026)
 
-**Stato: giro 19 pulito per gstack e per il revisore esterno; le correzioni dei medi e dei bassi sono in rilettura (giro 20).** Nessun programma sbagliato trovato. I giri 9, 10, 11, 13, 14, 15 e 16 hanno trovato chip validi rifiutati per come si sistemavano le memorie: corretto nel compilatore (§4).
+**Stato: chiusa. Giri 19 e 20 puliti per gstack e per il revisore esterno.** Nessun programma sbagliato trovato. I giri 9, 10, 11, 13, 14, 15 e 16 hanno trovato chip validi rifiutati per come si sistemavano le memorie: corretto nel compilatore (§4).
 
 **Esito: la prima parte c'è e passa le prove del piano.** Da un FNX-IR esce un programma ISA v2 per 1-8 FPGA, con stato morto tolto, parole che
 nessuno legge non mandate, divisione fra i core in due passi con 3 divisioni, memorie in 1 core su N e registri in due parti.
 Su lr10 intero (8 FPGA, 324 core l'una) il Vcycle è di **2.556 cicli**; sul Rocket a 64 core (8 FPGA, 96 core l'una) di **3.603**, sotto la soglia di 3.781.
-La seconda parte (`XRCV`, lotti, scadenze, formato v4) non è cominciata: parte quando questa si chiude, prima lotti e ordine degli invii (`PIANO-lotti-invii.md`). La scelta di D4 è arrivata il 23/12: core v4, con una sintesi di prova (`../PIANO-v4.md`).
+Della seconda parte ci sono lotti e ordine degli invii (`RISULTATI-lotti-invii.md`, in revisione); `XRCV`, scadenze e formato v4 no. La scelta di D4 è arrivata il 23/12: core v4, con una sintesi di prova (`../PIANO-v4.md`).
 
 Piano: `PIANO-compilatore-v4.md`. Codice e uso: `lab/rtl-fpga/compilatore-v4/LEGGIMI.md`. Rapporti e log: `lab/rtl-fpga/compilatore-v4/risultati/`.
 Tutto su questa macchina (4 core, 16 GB) e, per le prove lunghe del giro 13, sulle macchine gratuite di GitHub Actions (`.github/workflows/compiler-v4.yml`), 0 €. Ogni numero è MISURATO qui, se non c'è scritto altro.
@@ -33,7 +33,7 @@ Tutto su questa macchina (4 core, 16 GB) e, per le prove lunghe del giro 13, sul
 | P4 | Stato morto contro `togli_morti.py` | **passa**: stesso testo su 57 circuiti a caso (in altri 3 non resta stato: `morti.py` si ferma, come vuole il piano, mentre `togli_morti.py` scrive un chip vuoto), PicoRV32, 3x3 e lr10 intero (12.631 fra registri e memorie tolti, stesso sha256). Il 3x3 **con** lo stato morto: VCPL 3.399 invece di 2.094 (un seme, senza `--sposta`, tutti e due). Con e senza, le uscite sono quelle del chip: 60 cicli con ingressi e registri a caso ogni 10, uguali all'interprete; delle 20 uscite ne cambiano 17 senza stato morto e 12 con (`p4-3x3-a-caso.txt`). Dal reset, in 100 cicli, è uguale ma non cambia nessuna uscita: lì contano solo registri e memorie |
 | P5 | Controllo a parte del programma finito | **0 errori** su ogni programma di P2, P3, P7 e P8. Gira a ogni compilazione e ferma |
 | P6 | Uscita uguale a quella rivista (`golden.py`, nuovo) | **passa**: 563 casi piccoli (753 da quando ci sono i lotti), tutto quello che si vede da fuori (programma, documento, candidati, file, righe stampate, motivi dei rifiuti, risposte del controllo) uguale impronta per impronta a quello fissato. Non dice se è giusto: dice che non è cambiato. Dura un quarto di minuto |
-| P6 | Guasti messi apposta | **passa**: 261 su 261 presi, con due gruppi diversi di circuiti a caso (semi da 0 e da 5.000: `prove-guasti.txt`, `prove-guasti-5000.txt`). L'elenco, con la regola di ognuno, è in `prove-guasti.txt` |
+| P6 | Guasti messi apposta | **passa**: 261 su 261 presi, con due gruppi diversi di circuiti a caso (semi da 0 e da 5.000: `prove-guasti.txt`, `prove-guasti-5000.txt`, codice del commit `5714919c`). L'elenco, con la regola di ognuno, è in `prove-guasti.txt` |
 | P6 | Che cosa le prove non guardano (`coverage_check.py`, nuovo) | **passa**. **Regole:** il §3 del piano, parola per parola, è diviso in 80 pezzi: 70 hanno i guasti che li rompono, 10 non sono regole (titolo, motivi, misure). **Errori del controllo a parte:** 20.130 programmi finiti rovinati apposta fanno uscire tutti i suoi 48 tipi di errore; i 1.278 che accetta li accetta anche il modello della ISA, con gli stessi risultati. **Codice:** le istruzioni cambiate a macchina, una alla volta, sono 3.838 nella prima parte, 4.869 con i lotti; una prova le deve vedere, o stanno in `mutants.txt` con il motivo (oggi 242). L'ultima corsa intera finita è del giro 8, su 3.162 cambiamenti (`coverage-mutants.txt`): tutti visti o con il motivo. Le funzioni cambiate dopo sono state rifatte ai giri 9-19. **La corsa intera sul codice di oggi gira su GitHub Actions: qui si scrive quando è finita.** I motivi misurati su altri circuiti (`coverage-reasons.txt`) sono del giro 8 |
 | P7 | Rocket a 64 core, 8 FPGA, toro 12 × 8 | **passa**: VCPL **3.603** con N 4, 3.594 con N 1; soglia 3.781 (§2) |
 | P8 | lr10 senza stato morto, 8 FPGA, toro 18 × 18, N 4 | **passa**: sta nei limiti, VCPL **2.556**, 0 errori del controllo, ogni FPGA da sola e la macchina intera uguali all'interprete. I due passi costano +1,2 %: non costano (§3) |
@@ -113,6 +113,7 @@ di revisione rilegge tutto il codice, e i giri sul codice sono qui sotto. Voti: 
 | 17 | 0 / 2 / 1 / 2 NON PULITO (`gstack/32`) | 0 / 2 / 0 / 3 NON PULITO (`gstack/32b`) | nessun errore nel compilatore: corretta la frase sul posto certo, che ora si prova partendo dal chip, e provata per intero la regola nuova del giro 16. Il compilatore scrive il gruppo più grande. 5 guasti nuovi, 3 prove nuove |
 | 18 | 0 / 2 / 0 / 3 NON PULITO (`gstack/33`) | 0 / 1 / 1 / 1 NON PULITO (`gstack/33b`) | la logica del compilatore non cambia: corretta una frase del LEGGIMI scritta al giro 17, e provato quali letture si anticipano nella seconda divisione. 2 guasti nuovi |
 | 19 | 0 / 0 / 3 / 2 **PULITO** (`gstack/34`) | 0 / 0 / 2 / 1 **PULITO** (`gstack/34b`) | corretti medi e bassi: una prova per le letture lasciate fuori due volte (senza quel controllo il compilatore non finiva), 2 guasti nuovi, comandi d'uso che funzionano in una shell pulita, il rifiuto consiglia `--divisione` solo dove serve, numeri vecchi tolti da qui |
+| 20 | 0 / 0 / 1 / 2 **PULITO** (`gstack/35`) | 0 / 0 / 1 / 0 **PULITO** (`gstack/35b`) | solo documenti: log dei guasti rifatti, come si prova PicoRV32, che cosa c'è della seconda parte. Con i lotti dieci guasti non entravano più nel codice: riscritti, e ora `coverage_check.py rules` controlla che ognuno ci entri |
 
 In nessun giro è stato trovato un programma sbagliato uscito da una corsa normale.
 
@@ -281,5 +282,5 @@ Il codice rispettava già tutte queste regole: il rilievo era che si potevano to
 Bassi: corretti i numeri e le frasi sbagliate; i tre guasti presi solo con i semi di serie hanno ora un caso fisso; i due rami che salvano chip validi hanno i loro semi in `rimedi`; il limite delle memorie quasi piene è nel LEGGIMI.
 
 ## 5. Cosa resta
-1. **La seconda parte.** Primo pezzo, lotti e ordine degli invii: piano chiuso al giro 5 (`PIANO-lotti-invii.md`), 3,5 giorni STIMATI; serve sia al core v4 sia alla strada B. Poi la maschera delle memorie per la sintesi, 0,5 giorni STIMATI. `XRCV`, scadenze e formato v4 aspettano il risultato della sintesi di prova.
+1. **La seconda parte.** Lotti, ordine degli invii e maschera delle memorie per la sintesi ci sono, in revisione (`RISULTATI-lotti-invii.md`). `XRCV`, scadenze e formato v4 aspettano il risultato della sintesi di prova.
 2. **N = 4 è provvisorio**: è il parametro `--memorie-ogni`, si cambia senza toccare il codice.

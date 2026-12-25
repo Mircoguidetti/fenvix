@@ -1,5 +1,5 @@
 # python prove.py guasti --processi 2
-P6, guasti: 1626 s
+P6, guasti: 2470 s
    preso     3 divisione accettata per un altro chip: {'presi': 1, 'prove': 1}
    preso     3 divisione accettata per un altro numero di FPGA: {'presi': 1, 'prove': 1}
    preso     3 la riga di comando ignora --divisione: {'presi': 1, 'prove': 1}
@@ -32,33 +32,58 @@ P6, guasti: 1626 s
    preso     3.1 the command line ignores --tieni-stato-morto: {'presi': 1, 'prove': 1}
    preso     3.2 --processi 0 accepted: {'presi': 1, 'prove': 1}
    preso     3.2 LUT non fuse: {'presi': 138, 'prove': 300}
+   preso     3.2 a read left out twice: {'si ferma (KeyError)': 1, 'presi': 1, 'prove': 1}
    preso     3.2 all FPGAs legalized in a single process: {'presi': 1, 'prove': 1}
    preso     3.2 catene di mux non raccolte: {'presi': 1, 'prove': 1}
    preso     3.2 default FPGA partition: balances something else: {'presi': 29, 'prove': 300}
    preso     3.2 default FPGA partition: random instead of KaHyPar: {'presi': 105, 'prove': 300}
+   preso     3.2 is there room: the biggest memory counted once: {'presi': 1, 'prove': 1}
    preso     3.2 letture anticipate: divisione rifatta senza quella di prima: {'si ferma (KeyError)': 229, 'presi': 229, 'programmi': 61, 'rifiutati': 10}
+   preso     3.2 memories in an FPGA: one way only: {'presi': 1, 'prove': 1}
    preso     3.2 memories moved also in a split given by hand: {'presi': 1, 'prove': 1}
    preso     3.2 memories moved between FPGAs: more changed choices: {'presi': 1, 'prove': 1}
    preso     3.2 memories moved between FPGAs: none stays where it was: {'presi': 1, 'prove': 1}
    preso     3.2 memories moved between FPGAs: only the operations of the memories count: {'presi': 1, 'prove': 1}
-   preso     3.2 memories moved between FPGAs: the biggest group first, not the biggest memory: {'presi': 1, 'prove': 1}
+   preso     3.2 memories moved between FPGAs: only the searches in order of words: {'presi': 1, 'prove': 1}
+   preso     3.2 memories moved between FPGAs: only the searches where they never stay: {'presi': 1, 'prove': 1}
+   preso     3.2 memories moved between FPGAs: only the searches where they stay if they can: {'presi': 1, 'prove': 1}
+   preso     3.2 memories moved between FPGAs: only the searches with the wide ones first: {'presi': 1, 'prove': 1}
+   preso     3.2 memories moved between FPGAs: the biggest memory first, not the biggest group: {'presi': 1, 'prove': 1}
    preso     3.2 memories moved between FPGAs: the ceiling grows three times at once: {'presi': 1, 'prove': 1}
    preso     3.2 memories moved between FPGAs: the first ceiling is the average: {'presi': 1, 'prove': 1}
    preso     3.2 memories moved between FPGAs: the first try only: {'presi': 1, 'prove': 1}
+   preso     3.2 memories moved between FPGAs: the fourth search spreads the wide ones: {'presi': 1, 'prove': 1}
    preso     3.2 memories moved between FPGAs: the operations do not count: {'presi': 1, 'prove': 1}
+   preso     3.2 memories moved between FPGAs: the operations kept level only in the first search: {'presi': 1, 'prove': 1}
+   preso     3.2 memories moved between FPGAs: the second search first: {'presi': 1, 'prove': 1}
+   preso     3.2 memories moved between FPGAs: the second search puts the big ones together: {'presi': 1, 'prove': 1}
+   preso     3.2 memories moved between FPGAs: the second search spreads all of them: {'presi': 1, 'prove': 1}
+   preso     3.2 memories moved between FPGAs: the wide groups, not the wide memories, are spread: {'presi': 1, 'prove': 1}
+   preso     3.2 memories moved between FPGAs: those of more than 16,384 words not first: {'presi': 1, 'prove': 1}
    preso     3.2 memories moved between FPGAs: to the one with most words: {'presi': 1, 'prove': 1}
    preso     3.2 memories moved without those that they write: {'si ferma (ErroreDividiFpga)': 1, 'presi': 1, 'prove': 1}
    preso     3.2 memories moved without what reads them: {'si ferma (ErroreDividiFpga)': 1, 'presi': 1, 'prove': 1}
    preso     3.2 memories not moved between FPGAs: {'presi': 1, 'prove': 1}
    preso     3.2 memories not moved between FPGAs, on the command line: {'presi': 1, 'prove': 1}
    preso     3.2 memories that find no other FPGA: the compiler stops: {'si ferma (ErroreFronte)': 1, 'presi': 1, 'prove': 1}
+   preso     3.2 memories tied by a read that nobody uses: {'presi': 1, 'prove': 1}
+   preso     3.2 memories tied to those of the cycle before: {'presi': 1, 'prove': 1}
+   preso     3.2 memories tied to those of the cycle before, through another read: {'presi': 1, 'prove': 1}
    preso     3.2 more processes at once than requested: {'presi': 1, 'prove': 1}
+   preso     3.2 nothing found: the second partition stays: {'presi': 1, 'prove': 1}
    preso     3.2 parole non bilanciate: {'presi': 56, 'prove': 300}
    preso     3.2 restano anche le letture anticipate che non servono: {'presi': 51, 'prove': 300}
+   preso     3.2 the search in each FPGA is not short: {'presi': 1, 'prove': 1}
+   preso     3.2 the second partition also when the first has room: {'presi': 1, 'prove': 1}
+   preso     3.2 the second partition anticipates no read: {'presi': 1, 'prove': 1}
+   preso     3.2 the second partition cannot be given back: {'presi': 1, 'prove': 1}
+   preso     3.2 the second partition not on the command line: {'presi': 1, 'prove': 1}
+   preso     3.2 the second partition only with two FPGAs: {'presi': 1, 'prove': 1}
+   preso     3.2 the second partition starts with all in one FPGA: {'presi': 1, 'prove': 1}
    preso     3.2 un ingresso con il nome di una copia fra FPGA è accettato: {'si ferma (ErroreCompila4)': 1, 'presi': 1, 'prove': 1}
    preso     3.3 a register also for words nobody reads: {'presi': 67, 'prove': 300}
    preso     3.3 nelle copie manca il posto del padrone: {'programmi': 261, 'presi dal controllo a parte': 102, 'presi': 102, 'eseguiti e diversi': 102, 'rifiutati': 39}
-   preso     3.3 numero della parola preso dalla posizione: {'programmi': 261, 'presi dal controllo a parte': 60, 'presi': 60, 'eseguiti e diversi': 52, 'rifiutati': 39}
+   preso     3.3 numero della parola preso dalla posizione: {'programmi': 261, 'rifiutati': 39, 'presi dal controllo a parte': 60, 'presi': 60, 'eseguiti e diversi': 52}
    preso     3.3 slots also for words nobody reads: {'presi': 64, 'prove': 300}
    preso     3.3 the command line ignores --tieni-parole: {'presi': 1, 'prove': 1}
    preso     3.3 un `next` non conta come lettura: {'programmi': 220, 'si ferma (KeyError)': 48, 'presi': 48, 'rifiutati': 32}
@@ -76,6 +101,11 @@ P6, guasti: 1626 s
    preso     3.4 idle memories counted in entries instead of words: {'presi': 1, 'prove': 1}
    preso     3.4 il primo passo della divisione non si fa: {'presi': 36, 'prove': 36}
    preso     3.4 il seme non conta: {'presi': 36, 'prove': 36}
+   preso     3.4 is there an arrangement: a core is filled with the first try: {'presi': 1, 'prove': 1}
+   preso     3.4 is there an arrangement: more tries for each core: {'presi': 1, 'prove': 1}
+   preso     3.4 is there an arrangement: not one core at a time: {'presi': 1, 'prove': 1}
+   preso     3.4 is there an arrangement: only the emptiest core first: {'presi': 1, 'prove': 1}
+   preso     3.4 is there an arrangement: only the fullest core first: {'presi': 1, 'prove': 1}
    preso     3.4 is there an arrangement: the emptiest core first: {'presi': 1, 'prove': 1}
    preso     3.4 istruzioni senza legami, tutte nel primo core: {'presi': 1, 'prove': 1}
    preso     3.4 memorie dove capita con N > 1: {'programmi': 265, 'rifiutati': 35, 'presi dal controllo a parte': 72, 'presi': 72, 'eseguiti e diversi': 0}
@@ -90,8 +120,11 @@ P6, guasti: 1626 s
    preso     3.4 posti fissi diversi da quelli di O8: {'presi': 1, 'prove': 1}
    preso     3.4 posti sul toro scelti senza guardare il traffico: {'presi': 1, 'prove': 1}
    preso     3.4 program too long: no second arrangement: {'presi': 1, 'prove': 1}
+   preso     3.4 second arrangement: 1,000 changed choices: {'presi': 1, 'prove': 1}
+   preso     3.4 second arrangement: fewer choices with the emptiest core first: {'presi': 1, 'prove': 1}
    preso     3.4 second arrangement: in all the cores: {'presi': 1, 'prove': 1}
    preso     3.4 second arrangement: it gives up without saying so: {'presi': 1, 'prove': 1}
+   preso     3.4 second arrangement: one way only: {'presi': 1, 'prove': 1}
    preso     3.4 second arrangement: only the first ceiling: {'presi': 1, 'prove': 1}
    preso     3.4 second arrangement: only the memories move, not their instructions: {'presi': 1, 'prove': 1}
    preso     3.4 second arrangement: other instructions in the core do not count: {'presi': 1, 'prove': 1}
@@ -108,8 +141,12 @@ P6, guasti: 1626 s
    preso     3.4 second try only with N 1: {'presi': 1, 'prove': 1}
    preso     3.4 second try only with one FPGA: {'presi': 1, 'prove': 1}
    preso     3.4 second try: not on the command line: {'presi': 1, 'prove': 1}
+   preso     3.4 second try: not with a memory without instructions: {'presi': 1, 'prove': 1}
    preso     3.4 second try: only the first seed: {'presi': 1, 'prove': 1}
    preso     3.4 second try: only the first seed, on the command line: {'presi': 1, 'prove': 1}
+   preso     3.4 second try: only the first two seeds, on the command line: {'presi': 1, 'prove': 1}
+   preso     3.4 second try: only the first way to split: {'presi': 1, 'prove': 1}
+   preso     3.4 second try: only the first way to split, on the command line: {'presi': 1, 'prove': 1}
    preso     3.4 senza memorie N conta: {'presi': 1, 'prove': 1}
    preso     3.4 small case: KaHyPar even with no more urgent vertices than cores: {'presi': 36, 'prove': 36}
    preso     3.4 the command line ignores --passi: {'presi': 1, 'prove': 1}

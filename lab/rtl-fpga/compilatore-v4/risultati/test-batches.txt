@@ -1,5 +1,5 @@
 # python test_batches.py
-programs: 33 s
+programs: 52 s
       754  F > 1
       772  above the bound
        52  at its own pace: longer
@@ -14,36 +14,37 @@ programs: 33 s
       699  shorter period
        23  shorter period, trees moved
        27  trees moved
-      118  weights looked at after a partition changed by the fixes
-      220  weights looked at after a round of fixes
+      120  weights looked at after a partition changed by the fixes
+      222  weights looked at after a round of fixes
    all that is needed happened
-same: 6 s
+same: 10 s
        30  refused both times
       170  same program
    all that is needed happened
-cuts: 1 s
-     1500  best cuts
-      646  cuts by pair: compared
-       52  cuts by pair: earlier by more than 5 %
-      100  cuts by pair: would end earlier
-      554  fewer groups than allowed, and cost > 0
-      482  more than one group
+cuts: 4 s
+     3000  best cuts
+     1395  cuts by pair: compared
+       92  cuts by pair: earlier by more than 5 %
+      182  cuts by pair: would end earlier
+     1176  fewer groups than allowed, and cost > 0
+     1038  more than one group
    all that is needed happened
-roads: 0 s
+roads: 1 s
       764  X = 0: as today, whatever the periods are
-     2140  the road of the period
+     2131  the road of the period
        50  the road of today
-       46  the same period: the road of today
+       55  the same period: the road of today
    all that is needed happened
-queues: 1 s
-      297  more than 8 cores in a cycle
-      600  same steps and queues
+queues: 24 s
+      745  a queue still full in the next Vcycle
+     2266  more than 8 cores in a cycle
+     3000  same steps and queues
    all that is needed happened
-pace: 4 s
+pace: 7 s
      1046  decided by a loop of more FPGAs
      1500  same as running them
    all that is needed happened
-disk: 14 s
+disk: 20 s
         4  both roads moved trees
         1  nothing alive
        25  refused both ways, nothing old is left
@@ -58,29 +59,28 @@ masks: 2 s
 stopped: 5 s
        30  stopped
    all that is needed happened
-check: 6 s
-       12  came out: a batch across a cut
+check: 9 s
+      334  came out: a batch across a cut, or after the last one
       155  came out: a batch of more than 255 rows
-     1211  came out: a batch of the wrong type, without words, or between the wrong FPGAs
-     1549  came out: a period different from that of the instructions
-      388  came out: a word emitted after the last cut
-      670  came out: a word that is not the one of its places
+      901  came out: a batch of the wrong type, without words, or from an FPGA that is not there
+     1443  came out: a period different from that of the instructions
+     1134  came out: a word that is not the one of its places
       170  came out: a word that no XSEND emits
       229  came out: a word twice for the same FPGA
-      103  came out: batches not in the order of the line
+      218  came out: batches not in the order of the line
        32  came out: more batches than asked between two FPGAs
       155  came out: more than 1,024 rows in one direction
       465  came out: other options than those asked
-      750  came out: places different from the exchanges of the program
+     1215  came out: places different from the exchanges of the program
       155  came out: too many steps of collection
       155  came out: too many values in the queue of a core
       171  came out: words not in order of emission
      1651  came out: words that no batch carries
-     1438  came out: wrong cuts
-     4344  damaged batches
+      637  came out: wrong cuts
+     4522  damaged batches
       155  programs
    all that is needed happened
-command: {'right': 11, 'accepted': 1, 'of use': 1}
+command: {'right': 16, 'accepted': 1, 'of use': 1, 'refused at first': 1, 'only the early schedule fits at first': 1, 'no longer than today': 1, 'the same on disk': 1, 'without --exchange it only warns': 1, 'X 13: the program of today': 1, 'X 1: refused': 1, 'X 30: as chosen': 1, 'the limits of the v4 core': 1, 'numbers': 1, 'rows': 1, '33 words': 1}
    caught 2.1 with X = 0 a cost per row changes the choice, after 2 seeds from 0: seed 1: [{'p': 0, 'seme': 1, 'passi': 1, 'exchange': 0, 'vcpl': 6, 'ultimo_xsend': 2, 'period': Fraction(4, 1), 'step': 1}, {'p': 1, 'seme':
    caught 2.1 with X = 0 a cost per row changes the choice, after 3 seeds from 5000: seed 5002: [{'p': 0, 'seme': 2, 'passi': 1, 'exchange': 0, 'vcpl': 7, 'ultimo_xsend': 3, 'period': Fraction(7, 1), 'step': 1}, {'p': 1, 'sem
    caught 2.1 X counts twice, after 1 seeds from 0: seed 0: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 4163, 2149.0)]}}
@@ -88,8 +88,8 @@ command: {'right': 11, 'accepted': 1, 'of use': 1}
    caught 2.2 the XSENDs weigh as today, after 1 seeds from 0: seed 0: an XSEND with another weight
    caught 2.2 every node weighs more, not only the XSENDs, after 1 seeds from 0: seed 0: another weight for what is not an XSEND
    caught 2.1 with X = 0 the files have other names, after 1 seeds from 5000: seed 5000: names of the candidates: ['cand-0-2-3-today.pkl', 'cand-0-2-3.pkl', 'cand-4-2-3-today.pkl', 'cand-4-2-3.pkl']
-   caught 2.1 with X = 0 the files have other names, after 1 seeds from 0: seed 0: names of the candidates: ['cand-0-2-4-today.pkl', 'cand-0-2-4.pkl', 'cand-0-2-5-today.pkl', 'cand-0-2-5.pkl']
    caught 2.2 the XSENDs weigh as today, after 1 seeds from 5000: seed 5000: an XSEND with another weight
+   caught 2.1 with X = 0 the files have other names, after 1 seeds from 0: seed 0: names of the candidates: ['cand-0-2-4-today.pkl', 'cand-0-2-4.pkl', 'cand-0-2-5-today.pkl', 'cand-0-2-5.pkl']
    caught 2.2 every node weighs more, not only the XSENDs, after 1 seeds from 5000: seed 5000: another weight for what is not an XSEND
    caught 2.2 after a new partition the XSENDs weigh as today, after 7 seeds from 5000: seed 5006: an XSEND with another weight
    caught 2.3 the exchange is in the VCPL, after 1 seeds from 0: seed 0: another VCPL
@@ -97,137 +97,149 @@ command: {'right': 11, 'accepted': 1, 'of use': 1}
    caught 2.3 the period forgets L, after 1 seeds from 0: seed 0: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 2135, 2149.0)]}}
    caught 2.3 the period forgets L, after 1 seeds from 5000: seed 5000: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 2085.2, 2099.
    caught 2.2 after a new partition the XSENDs weigh as today, after 6 seeds from 0: seed 5: an XSEND with another weight
+   caught 2.3 an FPGA that sends nothing waits for the exchange, after 2 seeds from 5000: seed 5001: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 1265, 1186.10
    caught 2.4 when trees are moved the XSENDs weigh as today, after 6 seeds from 0: seed 5: trees moved with another schedule, or kept for nothing
    caught 2.3 the period is that of the first FPGA, after 1 seeds from 0: seed 0: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 2148, 2149.0)]}}
-   caught 2.3 an FPGA that sends nothing waits for the exchange, after 2 seeds from 5000: seed 5001: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 1265, 1186.10
    caught 2.3 own pace: an FPGA does not wait for itself, after 2 seeds from 0: seed 1: (Fraction(1, 1), Fraction(61, 1)), running them 61
    caught 2.3 the period is that of the first FPGA, after 1 seeds from 5000: seed 5000: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 1, 2099.2)]}}
    caught 2.3 own pace: the longest wait instead of the mean of the loop, after 1 seeds from 0: seed 0: (Fraction(132, 1), Fraction(125, 1)), running them 125
    caught 2.3 own pace: an FPGA does not wait for itself, after 9 seeds from 5000: seed 5008: (Fraction(1, 1), Fraction(3, 1)), running them 3
    caught 2.3 own pace: the longest wait instead of the mean of the loop, after 1 seeds from 5000: seed 5000: (Fraction(141, 1), Fraction(356, 3)), running them 356/3
+   caught 2.3 an FPGA that sends nothing waits for the exchange, after 7 seeds from 0: seed 6: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 180, 104.0)]}}
    caught 2.3 own pace: only the end of the last pair, after 4 seeds from 5000: seed 5003: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period_own_pace', 84, 
    caught 2.4 the schedule of today is no longer a candidate, after 1 seeds from 0: seed 0: a partition without its two schedules
    caught 2.4 the schedule of today is no longer a candidate, after 1 seeds from 5000: seed 5000: a partition without its two schedules
-   caught 2.3 an FPGA that sends nothing waits for the exchange, after 7 seeds from 0: seed 6: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 180, 104.0)]}}
    caught 2.4 the shortest VCPL wins, not the shortest period, after 4 seeds from 5000: seed 5003: not the best candidate
    caught 2.4 the same period: the schedule that sends early wins, after 1 seeds from 0: seed 0: not the best candidate
    caught 2.4 the shortest VCPL wins, not the shortest period, after 4 seeds from 0: seed 3: not the best candidate
    caught 2.4 the same period: the schedule that sends early wins, after 4 seeds from 5000: seed 5003: not the best candidate
-   caught 2.4 when trees are moved the XSENDs weigh as today, after 33 seeds from 5000: seed 5032: trees moved with another schedule, or kept for nothing
+   caught 2.4 the same period: the VCPL does not count, after 8 seeds from 5000: seed 5007: not the best candidate
    caught 2.4 trees are moved in the FPGA with the longest VCPL, after 1 seeds from 0: seed 0: [{'p': 0, 'seme': 2, 'passi': 1, 'exchange': 5, 'vcpl': 7, 'ultimo_xsend': 3, 'period': Fraction(5, 1), 'step': 0}, {'p': 1, 'seme':
    caught 2.4 trees are moved in the FPGA with the longest VCPL, after 2 seeds from 5000: seed 5001: [{'p': 0, 'seme': 2, 'passi': 1, 'exchange': 0, 'vcpl': 7, 'ultimo_xsend': 1, 'period': Fraction(6, 1), 'step': 0}, {'p': 1, 'sem
-   caught 2.4 the same period: the VCPL does not count, after 8 seeds from 5000: seed 5007: not the best candidate
+   caught 2.4 when trees are moved the XSENDs weigh as today, after 33 seeds from 5000: seed 5032: trees moved with another schedule, or kept for nothing
+   caught 2.4 trees are kept if the VCPL goes down, not the period, after 12 seeds from 0: seed 11: moved trees kept for nothing, or thrown away though it goes down
    caught 2.3 own pace: only the end of the last pair, after 25 seeds from 0: seed 24: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period_own_pace', 539.92
    caught 2.4 moving trees looks at the VCPL, after 1 seeds from 0: seed 0: moving trees looks at another number
-   caught 2.4 moving trees looks at the VCPL, after 1 seeds from 5000: seed 5000: moving trees looks at another number
-   caught 2.4 trees are kept if the VCPL goes down, not the period, after 12 seeds from 0: seed 11: moved trees kept for nothing, or thrown away though it goes down
    caught 2.4 with trees moved, the road of today is not tried, after 7 seeds from 0: seed 6: [{'p': 0, 'seme': 1, 'passi': 2, 'exchange': 0, 'vcpl': 5, 'ultimo_xsend': 1, 'period': Fraction(3, 1), 'step': 1}], expected {0: {'
-   caught 2.4 with trees moved, the road of today is not tried, after 80 seeds from 5000: seed 5079: [{'p': 0, 'seme': 2, 'passi': 1, 'exchange': 0, 'vcpl': 7, 'ultimo_xsend': 2, 'period': Fraction(5, 1), 'step': 0}], expected {0:
+   caught 2.4 with trees moved, the road of today is not tried, after 17 seeds from 5000: seed 5016: [{'p': 0, 'seme': 1, 'passi': 2, 'exchange': 5, 'vcpl': 7, 'ultimo_xsend': 3, 'period': Fraction(9, 2), 'step': 0}, {'p': 1, 'sem
+   caught 2.4 moving trees looks at the VCPL, after 1 seeds from 5000: seed 5000: moving trees looks at another number
    caught 2.4 with trees moved, the road of today always wins, after 4 seeds from 0: seed 3: [{'p': 0, 'seme': 2, 'passi': 1, 'exchange': 0, 'vcpl': 3, 'ultimo_xsend': 3, 'period': Fraction(10, 1), 'step': 1}, {'p': 1, 'seme'
    caught 2.4 with trees moved, the road of today always wins, after 1 seeds from 5000: seed 5000: [{'p': 0, 'seme': 1, 'passi': 1, 'exchange': 0, 'vcpl': 3, 'ultimo_xsend': 3, 'period': Fraction(5, 1), 'step': 1}, {'p': 1, 'sem
    caught 2.4 the same period of the two roads: that of today loses, after 7 seeds from 0: seed 6: [{'p': 0, 'seme': 1, 'passi': 2, 'exchange': 0, 'vcpl': 5, 'ultimo_xsend': 1, 'period': Fraction(3, 1), 'step': 1}], expected {0: {'
-   caught 2.4 the same period of the two roads: that of today loses, after 200 seeds from 5000: seed 5199: [{'p': 0, 'seme': 1, 'passi': 1, 'exchange': 0, 'vcpl': 6, 'ultimo_xsend': 2, 'period': Fraction(5, 1), 'step': 0}], expected {0:
+   caught 2.4 the same period of the two roads: that of today loses, after 33 seeds from 5000: seed 5032: [{'p': 0, 'seme': 2, 'passi': 2, 'exchange': 0, 'vcpl': 6, 'ultimo_xsend': 3, 'period': Fraction(9, 2), 'step': 0}, {'p': 1, 'sem
    caught 2.4 two candidates in the same file, after 1 seeds from 0: seed 0: names of the candidates: ['cand-0-2-4-early.pkl', 'cand-0-2-5-early.pkl', 'cand-1-2-4-early.pkl', 'cand-1-2-5-early.pkl']
    caught 2.4 two candidates in the same file, after 2 seeds from 5000: seed 5001: another program
    caught 2.4 the two roads write the same file, after 2 seeds from 5000: seed 5001: names of the candidates: ['cand-2-spostato.pkl']
    caught 2.5 a word also in a second batch, after 1 seeds from 0: seed 0: WRONG: controllo del programma finito: {'batches': {'a word twice for the same FPGA': [(0, 0, 2), (0, 0, 3), (3, 0, 2), (3, 1, 4)], 
    caught 2.5 a word also in a second batch, after 1 seeds from 5000: seed 5000: WRONG: controllo del programma finito: {'batches': {'a word twice for the same FPGA': [(1, 0, 5), (1, 0, 6), (1, 0, 7), (3, 0, 6)
    caught 2.4 the two roads write the same file, after 6 seeds from 0: seed 5: refused on disk only, or old files left []: controllo del programma finito: {'batches': {'a period different from that of the instru
-   caught 2.5 one batch more than allowed, after 12 seeds from 5000: seed 5011: WRONG: controllo del programma finito: {'batches': {'wrong cuts': [(0, [49, 82])]}}
+   caught 2.4 the same period: the VCPL does not count, after 54 seeds from 0: seed 53: not the best candidate
    caught 2.5 no header row, after 1 seeds from 0: seed 0: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 2102, 2149.0)]}}
    caught 2.5 no header row, after 1 seeds from 5000: seed 5000: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 2085.1, 2099.
    caught 2.5 a line for every pair, after 1 seeds from 0: seed 0: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 2132, 2149.0)]}}
    caught 2.5 a line for every pair, after 1 seeds from 5000: seed 5000: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 2080.4, 2099.
    caught 2.5 the line is always free, after 28 seeds from 0: seed 27: another end
    caught 2.5 the line is always free, after 12 seeds from 5000: seed 5011: another end
-   caught 2.5 costs rounded, after 1 seeds from 0: yes
-   caught 2.4 the same period: the VCPL does not count, after 54 seeds from 0: seed 53: not the best candidate
+   caught 2.5 one batch more than allowed, after 12 seeds from 5000: seed 5011: WRONG: controllo del programma finito: {'batches': {'wrong cuts': [(0, [49, 82])]}}
+   caught 2.5 costs rounded, after 1 seeds from 0: it stops: TypeError
    caught 2.5 the batches of a group in another order, after 1 seeds from 0: seed 0: WRONG: controllo del programma finito: {'batches': {'batches not in the order of the line': [1]}}
    caught 2.5 the batches of a group in another order, after 1 seeds from 5000: seed 5000: WRONG: controllo del programma finito: {'batches': {'batches not in the order of the line': [1, 2, 6, 7, 9]}}
    caught 2.5 one group only, after 4 seeds from 0: seed 3: cuts [320]: (Fraction(3529, 10), 1), the best (Fraction(3341, 10), 3)
    caught 2.5 one group only, after 1 seeds from 5000: seed 5000: cuts [57]: (Fraction(60, 1), 1), the best (Fraction(59, 1), 2)
+   caught 2.5 costs rounded, after 1 seeds from 5000: it stops: TypeError
    caught 2.5 the first cut that comes, not the lowest end, after 20 seeds from 0: seed 19: cuts [11]: (Fraction(29, 1), 3), the best (Fraction(23, 1), 6)
    caught 2.5 the first cut that comes, not the lowest end, after 12 seeds from 5000: seed 5011: cuts [11]: (Fraction(27, 1), 3), the best (Fraction(25, 1), 6)
    caught 2.5 the same end with more batches, after 4 seeds from 0: seed 3: cuts [33, 189, 297, 320]: (Fraction(3341, 10), 4), the best (Fraction(3341, 10), 3)
    caught 2.5 the same end with more batches, after 1 seeds from 5000: seed 5000: cuts [2, 7, 57]: (Fraction(59, 1), 3), the best (Fraction(59, 1), 2)
-   caught 2.5 costs rounded, after 1 seeds from 5000: yes
    caught 2.6 words in the order of the slots, after 3 seeds from 5000: seed 5002: WRONG: controllo del programma finito: {'batches': {'words not in order of emission': [0]}}
    caught 2.6 words in the order of the slots, after 6 seeds from 0: seed 5: WRONG: controllo del programma finito: {'batches': {'words not in order of emission': [0, 1, 2, 3, 4]}}
    caught 2.6 in the same cycle, the last core first, after 2 seeds from 5000: seed 5001: WRONG: controllo del programma finito: {'batches': {'words not in order of emission': [1]}}
    caught 2.7 another word in the batches, after 1 seeds from 0: seed 0: WRONG: controllo del programma finito: {'batches': {'a word that is not the one of its places': [((0, 0, 2), ['r3', 1]), ((0, 0, 3),
-   caught 2.7 another word in the batches, after 1 seeds from 5000: seed 5000: WRONG: controllo del programma finito: {'batches': {'a word that is not the one of its places': [((1, 0, 5), ['r4', 1]), ((1, 0, 
    caught 2.6 in the same cycle, the last core first, after 8 seeds from 0: seed 7: WRONG: controllo del programma finito: {'batches': {'words not in order of emission': [0]}}
-   caught 2.7 places missing, after 4 seeds from 0: seed 3: WRONG: controllo del programma finito: {'batches': {'places different from the exchanges of the program': [((0, 1, 5), [[1, 0]]), ((
-   caught 2.7 places missing, after 1 seeds from 5000: seed 5000: WRONG: controllo del programma finito: {'batches': {'places different from the exchanges of the program': [((3, 0, 6), [[7, 0]]),
+   caught 2.7 another word in the batches, after 1 seeds from 5000: seed 5000: WRONG: controllo del programma finito: {'batches': {'a word that is not the one of its places': [((1, 0, 5), ['r4', 1]), ((1, 0, 
+   caught 2.7 places missing, after 1 seeds from 5000: seed 5000: WRONG: controllo del programma finito: {'batches': {'places different from the exchanges of the program': [(3, 0, 6), (7, 0, 6)]}
+   caught 2.7 places missing, after 4 seeds from 0: seed 3: WRONG: controllo del programma finito: {'batches': {'places different from the exchanges of the program': [(0, 1, 5), (0, 2, 5), (4,
    caught 2.7 the old file of the batches stays, after 2 seeds from 0: seed 1: refused on disk only, or old files left ['.batches.json']: FPGA 0: nessun candidato sta nei limiti: [(6, 2, 'ErroreParti: registri: 
    caught 2.8 the batches are not checked, after 1 seeds from 0: seed 0: came out with an error of the check
+   caught 2.4 trees are kept if the VCPL goes down, not the period, after 98 seeds from 5000: seed 5097: moved trees kept for nothing, or thrown away though it goes down
    caught 2.8 the batches are not checked, after 1 seeds from 5000: seed 5000: came out with an error of the check
    caught 2.8 in memory, errors of the batches do not stop, after 1 seeds from 0: seed 0: came out with an error of the check
    caught 2.8 in memory, errors of the batches do not stop, after 1 seeds from 5000: seed 5000: came out with an error of the check
    caught 2.8 on disk, errors of the batches do not stop, after 1 seeds from 0: seed 0: came out with an error of the check
+   caught 2.8 the limits of the v4 core only warn, after 1 seeds from 0: it stops: KeyError
    caught 2.8 on disk, errors of the batches do not stop, after 1 seeds from 5000: seed 5000: came out with an error of the check
-   caught 2.8 the limits of the v4 core only warn, after 1 seeds from 0: seed 0: STEPS: over the limit {}, with X = 0 ({}, ['batches, on the v4 core: too many steps of collection: [(0, 2), (3, 2)]'])
-   caught 2.4 trees are kept if the VCPL goes down, not the period, after 98 seeds from 5000: seed 5097: moved trees kept for nothing, or thrown away though it goes down
+   caught 2.8 the limits of the v4 core only warn, after 1 seeds from 5000: it stops: KeyError
    caught 2.8 the limits stop the program of today too, after 1 seeds from 0: seed 0: STEPS: over the limit {'too many steps of collection': [(0, 2), (3, 2)]}, with X = 0 ({'too many steps of collection': [(0, 2), (3, 
-   caught 2.8 the limits of the v4 core only warn, after 1 seeds from 5000: seed 5000: STEPS: over the limit {}, with X = 0 ({}, ['batches, on the v4 core: too many steps of collection: [(6, 6)]'])
-   caught 2.8 rows counted for one copy, after 1 seeds from 0: seed 0: ROWS: over the limit {}, with X = 0 ({}, [])
+   caught 2.8 rows counted for one copy, after 1 seeds from 0: seed 0: other rows in a direction
    caught 2.8 the limits stop the program of today too, after 1 seeds from 5000: seed 5000: STEPS: over the limit {'too many steps of collection': [(6, 6)]}, with X = 0 ({'too many steps of collection': [(6, 6)]}, [])
    caught 2.8 steps against the period of one FPGA, after 1 seeds from 0: yes
-   caught 2.8 rows counted for one copy, after 1 seeds from 5000: seed 5000: ROWS: over the limit {}, with X = 0 ({}, [])
+   caught 2.8 rows counted for one copy, after 1 seeds from 5000: seed 5000: other rows in a direction
    caught 2.8 steps against the period of one FPGA, after 1 seeds from 5000: yes
+   caught 2.5 one batch more than allowed, after 77 seeds from 0: seed 76: WRONG: controllo del programma finito: {'batches': {'wrong cuts': [(3, [1, 14])]}}
+   caught 2.5 a word in no batch, after 1 seeds from 0: seed 0: WRONG: controllo del programma finito: {'batches': {'words that no batch carries': [(0, 0, 2), (0, 0, 3), (3, 0, 2)]}}
+   caught 2.5 a word in no batch, after 1 seeds from 5000: seed 5000: WRONG: controllo del programma finito: {'batches': {'words that no batch carries': [(1, 0, 5), (1, 0, 6), (1, 0, 7), (3, 0, 6), (
    caught 2.1 the exchange does not reach the compiler, after 1 seeds from 5000: yes
    caught 2.1 the exchange does not reach the compiler, after 1 seeds from 0: yes
-   caught 2.5 a word in no batch, after 1 seeds from 0: seed 0: WRONG: controllo del programma finito: {'batches': {'words that no batch carries': [[(0, 0, 2), (0, 0, 3), (3, 0, 2)]], 'wrong cuts'
-   caught 2.5 a word in no batch, after 1 seeds from 5000: seed 5000: WRONG: controllo del programma finito: {'batches': {'words that no batch carries': [[(1, 0, 5), (1, 0, 6), (1, 0, 7), (3, 0, 6), 
    caught 2.5 other limits for --batches, after 1 seeds from 0: yes
-   caught 2.5 other limits for --batches, after 1 seeds from 5000: yes
-   caught 2.5 one batch more than allowed, after 77 seeds from 0: seed 76: WRONG: controllo del programma finito: {'batches': {'wrong cuts': [(3, [1, 14])]}}
+   caught 2.5 another default for --batches, after 1 seeds from 0: yes
    caught 2.5 rows of 16 words, after 1 seeds from 0: seed 0: another end
    caught 2.5 rows of 16 words, after 1 seeds from 5000: seed 5000: another end
    caught 2.5 a word at a cut goes in the next batch, after 1 seeds from 0: seed 0: WRONG: controllo del programma finito: {'batches': {'a period different from that of the instructions': [('period', 2192, 2149.0)]}}
-   caught 2.5 a word at a cut goes in the next batch, after 4 seeds from 5000: seed 5003: WRONG: controllo del programma finito: {'batches': {'a batch across a cut': [9, 10], 'batches not in the order of the line': [9],
+   caught 2.5 other limits for --batches, after 1 seeds from 5000: yes
    caught 2.5 with cost 0, batches cut for nothing, after 2 seeds from 0: seed 1: cuts [60, 130]: (Fraction(130, 1), 2), the best (Fraction(130, 1), 1)
    caught 2.5 with cost 0, batches cut for nothing, after 8 seeds from 5000: seed 5007: cuts [56, 57]: (Fraction(57, 1), 2), the best (Fraction(57, 1), 1)
-   caught 2.5 another default for --batches, after 1 seeds from 0: yes
    caught 2.5 another distance from the bound, after 1 seeds from 0: seed 0: FPGA 0: 120 cycles above the bound
    caught 2.5 another distance from the bound, after 1 seeds from 5000: seed 5000: FPGA 1: 28.2 cycles above the bound
    caught 2.5 another default for --batches, after 1 seeds from 5000: yes
-   caught 2.7 the file of the batches is not written, after 1 seeds from 0: it stops: JSONDecodeError
-   caught 2.7 batches with a deadline, after 1 seeds from 0: seed 0: deadlines, or no batches though there are words to send
-   caught 2.7 batches with a deadline, after 1 seeds from 5000: seed 5000: deadlines, or no batches though there are words to send
+   caught 2.5 a word at a cut goes in the next batch, after 4 seeds from 5000: seed 5003: WRONG: controllo del programma finito: {'batches': {'a batch across a cut, or after the last one': [9, 10], 'batches not in the o
    caught 2.7 the file of the batches is not written, after 1 seeds from 5000: it stops: JSONDecodeError
+   caught 2.7 batches with a deadline, after 1 seeds from 0: seed 0: deadlines, or no batches though there are words to send
+   caught 2.7 the file of the batches is not written, after 1 seeds from 0: it stops: JSONDecodeError
+   caught 2.7 batches with a deadline, after 1 seeds from 5000: seed 5000: deadlines, or no batches though there are words to send
+   caught 2.7 without words to send there is a batch all the same, after 6 seeds from 5000: seed 5005: WRONG: controllo del programma finito: {'batches': {'a batch of the wrong type, without words, or from an FPGA that is not there'
    caught 2.7 the file of the batches is written before the check, after 1 seeds from 0: yes
-   caught 2.7 without words to send there is a batch all the same, after 6 seeds from 5000: seed 5005: WRONG: controllo del programma finito: {'batches': {'a batch of the wrong type, without words, or between the wrong FPGAs': [0]}}
    caught 2.7 the file of the batches is written before the check, after 1 seeds from 5000: yes
-   caught 2.8 the check does not look at the place of a word, after 1 seeds from 0: seed 16: accepted: one place less
-   caught 2.8 the check does not look at the order, after 1 seeds from 0: seed 16: accepted: order
-   caught 2.8 the check does not look at the place of a word, after 1 seeds from 5000: seed 5016: accepted: one more place
    caught 2.7 the old file of the batches stays, after 23 seeds from 5000: seed 5022: refused on disk only, or old files left ['.batches.json']: FPGA 1: nessun candidato sta nei limiti: [(5, 1, 'ErroreParti: registr
+   caught 2.7 without words to send there is a batch all the same, after 48 seeds from 0: seed 47: WRONG: controllo del programma finito: {'batches': {'a batch of the wrong type, without words, or from an FPGA that is not there': 
+   caught 2.4 the schedule of today is not looked for where the other fits, after 1 seeds from 0: seed 0: no longer than today: no
+   caught 2.4 the schedule of today is not looked for where the other fits, after 1 seeds from 5000: seed 0: no longer than today: no
+   caught 2.4 the second arrangement covers the files of the first, after 1 seeds from 0: seed 0: the same on disk: no
+   caught 2.4 the second arrangement covers the files of the first, after 1 seeds from 5000: seed 0: the same on disk: no
+   caught 2.8 beyond the limits of the v4 core, the program of today is not tried, after 1 seeds from 0: seed 0: X 13: the program of today: no
+   caught 2.5 a cost with any number of digits, after 1 seeds from 0: yes
+   caught 2.5 a cost with any number of digits, after 1 seeds from 5000: yes
+   caught 2.8 the queues are looked at in one Vcycle, after 8 seeds from 0: seed 7: (58, 3), (58, 6)
+   caught 2.8 the queues are looked at in one Vcycle, after 2 seeds from 5000: seed 5001: (56, 3), (56, 5)
+   caught 2.8 the check does not look at the place of a word, after 1 seeds from 0: seed 16: accepted: one place less
+   caught 2.8 beyond the limits of the v4 core, the program of today is not tried, after 1 seeds from 5000: seed 0: X 13: the program of today: no
+   caught 2.8 the check does not look at the place of a word, after 1 seeds from 5000: seed 5016: accepted: one more place
+   caught 2.8 the check does not look at the order, after 1 seeds from 0: seed 16: accepted: order
+   caught 2.8 the same, on disk, after 1 seeds from 0: seed 0: X 13: the program of today: no
    caught 2.8 the check does not look for missing words, after 1 seeds from 0: seed 16: accepted: word missing
    caught 2.8 the check does not look at the order, after 1 seeds from 5000: seed 5014: accepted: order
-   caught 2.8 the check does not look for words sent twice, after 1 seeds from 0: seed 16: accepted: word twice
    caught 2.8 the check does not look for missing words, after 1 seeds from 5000: seed 5014: accepted: word missing
    caught 2.8 the check does not look at which word it is, after 1 seeds from 0: seed 16: accepted: state
-   caught 2.8 the check does not count the batches of a pair, after 1 seeds from 0: seed 0: never came out: ['more batches than asked between two FPGAs']
+   caught 2.8 the check does not look for words sent twice, after 1 seeds from 0: seed 16: accepted: word twice
    caught 2.8 the check does not look for words sent twice, after 1 seeds from 5000: seed 5016: accepted: word twice
+   caught 2.8 the check does not count the batches of a pair, after 1 seeds from 0: seed 0: never came out: ['more batches than asked between two FPGAs']
    caught 2.8 the check does not look at which word it is, after 1 seeds from 5000: seed 5014: accepted: state
-   caught 2.8 batches of any length pass the check, after 1 seeds from 0: seed 16: ROWS_PER_BATCH: over the limit {}, with X = 0 ({}, [])
-   caught 2.8 the check does not look at the periods, after 1 seeds from 0: seed 16: accepted: period
    caught 2.8 the check does not count the batches of a pair, after 1 seeds from 5000: seed 5000: never came out: ['more batches than asked between two FPGAs']
-   caught 2.8 any number of steps passes the check, after 1 seeds from 0: seed 16: STEPS: over the limit {}, with X = 0 ({}, [])
+   caught 2.8 batches of any length pass the check, after 1 seeds from 0: seed 16: ROWS_PER_BATCH: over the limit {}, with X = 0 ({}, [])
    caught 2.8 batches of any length pass the check, after 1 seeds from 5000: seed 5014: ROWS_PER_BATCH: over the limit {}, with X = 0 ({}, [])
-   caught 2.8 any queue passes the check, after 1 seeds from 0: seed 16: QUEUE: over the limit {}, with X = 0 ({}, [])
+   caught 2.8 the check does not look at the periods, after 1 seeds from 0: seed 16: accepted: period
+   caught 2.8 any number of steps passes the check, after 1 seeds from 0: seed 16: STEPS: over the limit {}, with X = 0 ({}, [])
    caught 2.8 the check does not look at the periods, after 1 seeds from 5000: seed 5014: accepted: period
+   caught 2.8 any queue passes the check, after 1 seeds from 0: seed 16: QUEUE: over the limit {}, with X = 0 ({}, [])
    caught 2.8 any number of steps passes the check, after 1 seeds from 5000: seed 5014: STEPS: over the limit {}, with X = 0 ({}, [])
-   caught 7 the mask of other cores, after 1 seeds from 5000: seed 5000: mask 2, memories used in [0]
    caught 7 the mask of other cores, after 5 seeds from 0: seed 4: mask 2, memories used in [0]
+   caught 7 the mask of other cores, after 1 seeds from 5000: seed 5000: mask 2, memories used in [0]
    caught 7 the mask upside down, after 1 seeds from 5000: seed 5000: mask -2, memories used in [0]
-   caught 2.8 the collection takes 7 words at a time, after 8 seeds from 0: seed 7: (57, 10), (56, 10)
-   caught 2.8 any queue passes the check, after 1 seeds from 5000: seed 5014: QUEUE: over the limit {}, with X = 0 ({}, [])
+   caught 2.8 the collection takes 7 words at a time, after 2 seeds from 0: seed 1: (32, 3), (27, 3)
+   caught 2.8 the collection takes 7 words at a time, after 2 seeds from 5000: seed 5001: (70, 5), (56, 4)
    caught 2.8 a place in the queue is free at once, after 1 seeds from 0: seed 0: (95, 2), (95, 4)
    caught 2.8 a place in the queue is free at once, after 1 seeds from 5000: seed 5000: (41, 1), (41, 3)
    caught 7 the mask upside down, after 5 seeds from 0: seed 4: mask -2, memories used in [0]
-   caught 2.8 the collection takes 7 words at a time, after 25 seeds from 5000: seed 5024: (162, 13), (161, 13)
-   caught 2.7 without words to send there is a batch all the same, after 48 seeds from 0: seed 47: WRONG: controllo del programma finito: {'batches': {'a batch of the wrong type, without words, or between the wrong FPGAs': [0]}}
-faults: 74, twice each: 22 s
+   caught 2.8 any queue passes the check, after 1 seeds from 5000: seed 5014: QUEUE: over the limit {}, with X = 0 ({}, [])
+   caught 2.8 the same, on disk, after 1 seeds from 5000: seed 0: X 13: the program of today: no
+faults: 80, twice each: 120 s
 ALL GOOD

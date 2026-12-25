@@ -23,7 +23,7 @@ def rows(words):
 
 
 def receivers(fpgas):
-    """fpgas: `fronte.Fpga` or None. -> {FPGA: {slot: (FPGAs that receive it)}}."""
+    """fpgas: `fronte.Fpga` or None, in order. -> {FPGA: {slot: (FPGAs that receive it)}}."""
     slot = {rj: (q.p, q.esporta[x]) for q in fpgas if q for s in q.W.stato.values() for rj, x in (((s['nome'], j), x) for j, x in enumerate(s['parole']))
             if x in q.esporta}
     out = {q.p: {s: [] for s in q.esporta.values()} for q in fpgas if q}
@@ -31,7 +31,7 @@ def receivers(fpgas):
         for rj in q.arrivi.values() if q else ():
             o, s = slot[rj]
             out[o][s].append(q.p)
-    return {p: {s: tuple(sorted(v)) for s, v in d.items()} for p, d in out.items()}
+    return {p: {s: tuple(v) for s, v in d.items()} for p, d in out.items()}
 
 
 def cut(sends, most, cost):
@@ -142,7 +142,7 @@ def content(doc, vcpls, sends, words, X, most, cost):
             places[s['fpga'], s['casella'], g].append([c, r])
     e = {p: ends(v, cuts[p], cost) for p, v in sends.items()}
     lotti = [{'tipo': 'stato', 'da': p, 'a': g, 'voci': [{'casella': s, 'stato': list(words[p, s]), 'posti': places[p, s, g]} for _t, _c, s, _to in v]}
-             for p in sorted(sends) for group in groups(sends[p], cuts[p]) for g, v in group.items()]
+             for p in sends for group in groups(sends[p], cuts[p]) for g, v in group.items()]
     each = {p: period(vcpls[p], e[p], L, X) for p in vcpls}
     # no cut can end before the last XSEND plus one row of header and one of words
     distance = {p: max(d.values()) - cuts[p][-1] - 2 * cost for p, d in e.items() if d}

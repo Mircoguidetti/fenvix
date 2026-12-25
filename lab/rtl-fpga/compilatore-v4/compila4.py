@@ -58,9 +58,9 @@ class Opzioni:
                            (semi and passi and set(passi) <= {1, 2}, f'semi {semi}, passi {passi}'),
                            (L >= 1, f'L {L}'), (2 <= R <= 2048, f'R {R}: al più 2.048 (ISA §1)'),
                            (Rn >= 1 and 2 * Rn <= R and not Rn & (Rn - 1), f'Rn {Rn}: potenza di 2, al più R / 2 (ISA v2 §1)'),
-                           (exchange >= 0, f'exchange {exchange}: at least 0'),
+                           (0 <= exchange <= 10**6, f'exchange {exchange}: from 0 to 1,000,000'),
                            (1 <= batches_per_pair <= batches.MAX_BATCHES, f'batches {batches_per_pair}: from 1 to {batches.MAX_BATCHES} per pair of FPGAs'),
-                           (row_cost >= 0, f'row cost {row_cost}: at least 0')):
+                           (0 <= row_cost <= 1000 and row_cost.denominator <= 10**9, f'row cost {row_cost}: from 0 to 1,000, with at most 9 decimals')):       # `batches.cut` counts in 64 bits
             if not bene:
                 raise ErroreCompila4(f'parametri: {cosa}')
         self.NX, self.NY, self.N, self.semi, self.passi = NX, NY, N, tuple(semi), tuple(passi)
@@ -110,6 +110,8 @@ def compila_una(q, o, seme, passi, tab, level=False):
     except NON_STA as e:
         return [dict(r, errore=f'{type(e).__name__}: {e}', secondi=time.time() - t0)]
     r['urgenti'] = div.urgenti
+    if level and o.exchange:
+        r['again'] = True                                    # its files must not cover those of the first arrangement
     for exchange in (0, o.exchange) if o.exchange else (0,):
         try:
             x, new, info = candidato(q, W, div, o, tab, exchange=exchange)
@@ -129,7 +131,8 @@ def candidates(vive, fai):
     """every candidate of every FPGA. Where none fits because a core is full, the same seeds once more with the memories placed in the other way.
     fai(FPGAs, level) -> their candidates."""
     ris = fai(vive, False)
-    left = [p for p in vive if all('errore' in r for r in ris if r['p'] == p) and any(r['errore'].startswith(FULL) for r in ris if r['p'] == p)]
+    today = {p: [r.get('errore') for r in ris if r['p'] == p and not r.get('exchange')] for p in vive}       # also if the schedule that sends early fits: §2.4 of the batches
+    left = [p for p, why in today.items() if all(why) and any(e.startswith(FULL) for e in why)]
     return ris + (fai(left, True) if left else [])
 
 
@@ -155,7 +158,7 @@ def scegli(risultati, F, vive, key=ordine):
     return scelti
 
 
-def sposta_una(q, r, o, tab, by='vcpl'):
+def sposta_una(q, r, o, tab, by):
     """spostamento di alberi (`fase2/compilatore/sposta.py`) partendo dal candidato r. -> candidato nuovo, o None se non scende.
     by: che cosa deve scendere, 'vcpl' o 'period'. `sposta.py` guarda il campo `vcpl`: gli si passa quello sotto quel nome."""
     W, t0 = senza_non_lette(q), time.time()
@@ -181,7 +184,7 @@ def _lavoro(a):
         q = pickle.load(h)
     tab = ISA.leggi_tabella()
     if da is None:                                            # with X = 0 the names are those of always
-        new = [(r, f'cand-{p}-{passi}-{seme}{"-early" if r.get("exchange") else ""}.pkl') for r in compila_una(q, o, seme, passi, tab, level)]
+        new = [(r, f'cand-{p}-{passi}-{seme}{"-again" if r.get("again") else ""}{"-early" if r.get("exchange") else ""}.pkl') for r in compila_una(q, o, seme, passi, tab, level)]
     else:
         with open(os.path.join(cartella, da), 'rb') as h:
             r = sposta_una(q, pickle.load(h), o, tab, by)
@@ -219,19 +222,20 @@ def sposta_finche_scende(scelti, vive, fai, by='vcpl'):
         scelti[p] = nuovo
 
 
-def choose(results, F, live, o, move):
+def choose(results, F, live, o, move, only_today=False):
     """the candidate of each FPGA, with the trees moved if asked (PIANO-lotti-invii.md §2.4). move(p, candidate, by) -> new candidate or None.
     -> (chosen, chosen before moving, FPGAs tried). With --exchange and --sposta two whole roads are followed, the one that looks at the period and the
-    one of today: moving trees goes down a step at a time, so the first may end higher."""
+    one of today: moving trees goes down a step at a time, so the first may end higher. only_today: the program that would come out without --exchange."""
     def road(some, key, by):
         chosen = scegli(some, F, live, key)
         before = list(chosen)
         return chosen, before, sposta_finche_scende(chosen, live, lambda p, r: move(p, r, by), by) if o.sposta else []
-    if not o.exchange:
-        return road(results, ordine, 'vcpl')
+    those = [r for r in results if not r.get('exchange')]
+    if only_today or not o.exchange:
+        return road(those, ordine, 'vcpl')
     new = road(results, order_by_period, 'period')
-    if o.sposta and all(any(r['p'] == p and 'errore' not in r and not r['exchange'] for r in results) for p in live):
-        today = road([r for r in results if not r.get('exchange')], ordine, 'vcpl')
+    if o.sposta and all(any(r['p'] == p and 'errore' not in r for r in those) for p in live):
+        today = road(those, ordine, 'vcpl')
         if max(today[0][p]['period'] for p in live) <= max(new[0][p]['period'] for p in live):
             return today
     return new
@@ -243,6 +247,15 @@ def make_batches(doc, prog, o, vcpls, sends, words):
     return x, *check_batches.check(doc, prog, x, o.exchange, o.batches_per_pair, o.row_cost)
 
 
+def beyond_v4(errors, o, scelti, results, detto):
+    """must the program of today be tried? Yes if this one only goes beyond the limits of the v4 core, and that of today exists."""
+    live = [r for r in scelti if r]
+    if not errors or not check_batches.LIMITS.issuperset(errors) or not all(any(r['p'] == q['p'] and 'errore' not in r and not r['exchange'] for r in results) for q in live):
+        return False
+    detto(f'beyond the limits of the v4 core: {", ".join(sorted(errors))}; trying the program of today')
+    return True
+
+
 def words_of(part):
     """{(FPGA, slot): (register, word)} of one part."""
     return {(part['p'], s): rj for rj, s in part['caselle'].items()}
@@ -252,7 +265,9 @@ def ferma_se_sbagliato(doc, F, o, scelti, fatti, errori):
     """l'ultima porta: il programma esce solo senza errori del controllo, con i parametri chiesti e con i candidati scelti.
     fatti: per FPGA (numero, VCPL) della parte che è entrata nel programma, None se la FPGA è vuota."""
     if errori:
-        raise ErroreCompila4(f'controllo del programma finito: {errori}')
+        v4 = [*errori] == ['batches'] and check_batches.LIMITS.issuperset(errori['batches'])
+        raise ErroreCompila4(f'controllo del programma finito: {errori}' + v4 * ('; these are limits of the v4 core, which cannot carry so many words in so few cycles: '
+                             'a longer --exchange, fewer FPGAs, or no --exchange, where they only warn'))
     chiesti = {'F': F, 'NX': o.NX, 'NY': o.NY, 'L': o.L, 'R': o.R, 'Rn': o.Rn}
     diversi = {k: (doc[k], v) for k, v in chiesti.items() if doc[k] != v}
     if diversi:
@@ -273,12 +288,15 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
     vive = [q.p for q in fr.fpga if q]
     set_receivers(fr)
     ris = candidates(vive, lambda some, level: [r for p in some for passi in o.passi for s in o.semi for r in compila_una(fr.fpga[p], o, s, passi, tab, level)])
-    scelti, prima, provate = choose(ris, F, vive, o, lambda p, r, by: sposta_una(fr.fpga[p], r, o, tab, by))
-    parti = [r and r['parte'] for r in scelti]
-    doc, prog = documento.unisci(parti, F, fr.stati)
-    errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
-    exchange, wrong, warnings, facts = make_batches(doc, prog, o, {p: scelti[p]['vcpl'] for p in vive}, {p: scelti[p]['sends'] for p in vive},
-                                                    {k: v for x in parti if x for k, v in words_of(x).items()})
+    for only_today in (False, True):
+        scelti, prima, provate = choose(ris, F, vive, o, lambda p, r, by: sposta_una(fr.fpga[p], r, o, tab, by), only_today)
+        parti = [r and r['parte'] for r in scelti]
+        doc, prog = documento.unisci(parti, F, fr.stati)
+        errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
+        exchange, wrong, warnings, facts = make_batches(doc, prog, o, {p: scelti[p]['vcpl'] for p in vive}, {p: scelti[p]['sends'] for p in vive},
+                                                        {k: v for x in parti if x for k, v in words_of(x).items()})
+        if only_today or not o.exchange or errori or not beyond_v4(wrong, o, scelti, ris, detto):
+            break
     if wrong:
         errori = dict(errori, batches=wrong)
     for x in warnings:
@@ -384,34 +402,37 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
             what = ' (period)' if by == 'period' else ''
             detto(f'  spostamento di alberi, FPGA {p}{what}: {number(r[by])} -> {number(nuovo[by]) if nuovo else "non scende"}')
             return nuovo
-        scelti, prima, _provate = choose(ris, F, vive, o, fai)
-        prima_di_spostare = max(prima[p]['vcpl'] for p in vive)
-        parti, sends, words = [None] * F, {}, {}
-        for p in vive:
-            with open(os.path.join(lav, scelti[p]['file']), 'rb') as h:
-                x = pickle.load(h)
-            parti[p], sends[p] = x['parte'], x['sends']
-            words.update(words_of(parti[p]))
-        doc, prog = documento.unisci(parti, F, stati)
-        fatti = [x and (x['p'], x['vcpl']) for x in parti]
-        del parti
-        unito = os.path.join(lav, 'unito.pkl')
-        with open(unito, 'wb') as h:
-            pickle.dump((doc, prog), h, protocol=4)
-        t1 = time.time()
-        errori, conti, porta, iniziali = {}, {}, {}, {}
-        controlli = [(lav, unito, p, o.N, not o.tieni_parole) for p in vive]
-        for _a, (p, e, conti[p], porta[p], s) in PR.in_processi(_controllo, controlli, processi, lambda a: f'controllo della FPGA {a[2]}'):
-            iniziali.update(s)
+        for only_today in (False, True):
+            scelti, prima, _provate = choose(ris, F, vive, o, fai, only_today)
+            prima_di_spostare = max(prima[p]['vcpl'] for p in vive)
+            parti, sends, words = [None] * F, {}, {}
+            for p in vive:
+                with open(os.path.join(lav, scelti[p]['file']), 'rb') as h:
+                    x = pickle.load(h)
+                parti[p], sends[p] = x['parte'], x['sends']
+                words.update(words_of(parti[p]))
+            doc, prog = documento.unisci(parti, F, stati)
+            fatti = [x and (x['p'], x['vcpl']) for x in parti]
+            del parti
+            unito = os.path.join(lav, 'unito.pkl')
+            with open(unito, 'wb') as h:
+                pickle.dump((doc, prog), h, protocol=4)
+            t1 = time.time()
+            errori, conti, porta, iniziali = {}, {}, {}, {}
+            controlli = [(lav, unito, p, o.N, not o.tieni_parole) for p in vive]
+            for _a, (p, e, conti[p], porta[p], s) in PR.in_processi(_controllo, controlli, processi, lambda a: f'controllo della FPGA {a[2]}'):
+                iniziali.update(s)
+                if e:
+                    errori[p] = e
+            os.remove(unito)
+            e = controlla4.controlla_scambi(doc, porta, iniziali, not o.tieni_parole)
             if e:
-                errori[p] = e
-        os.remove(unito)
-        e = controlla4.controlla_scambi(doc, porta, iniziali, not o.tieni_parole)
-        if e:
-            errori['scambi'] = e
-        exchange, e, warnings, facts = make_batches(doc, prog, o, {p: scelti[p]['vcpl'] for p in vive}, sends, words)
-        if e:
-            errori['batches'] = e
+                errori['scambi'] = e
+            exchange, e, warnings, facts = make_batches(doc, prog, o, {p: scelti[p]['vcpl'] for p in vive}, sends, words)
+            if e:
+                errori['batches'] = e
+            if only_today or not o.exchange or [*errori] != ['batches'] or not beyond_v4(e, o, scelti, ris, detto):
+                break
         ferma_se_sbagliato(doc, F, o, scelti, fatti, errori)
         detto(f'controllo del programma finito: 0 errori, {sum(c["istruzioni"] for c in conti.values())} istruzioni, {time.time() - t1:.0f} s')
         for x in warnings:
@@ -423,7 +444,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
                     'scelti': [r and {k: v for k, v in r.items()} for r in scelti], 'candidati': sorted(ris, key=lambda r: (r['p'], r['passi'], r['seme'])),
                     'conti': conti, 'batches': {k: v for k, v in exchange.items() if k != 'lotti'}, 'collection': facts, 'secondi': time.time() - t0}
         with open(uscita + '.rapporto.json', 'w', encoding='utf-8') as h:
-            json.dump(rapporto, h, indent=1, default=lambda x: number(x) if isinstance(x, Fraction) else str(x))
+            json.dump(rapporto, h, indent=1, default=number)
         if o.exchange:
             detto(f'period with an exchange of {o.exchange} cycles: {exchange["period"]}, {exchange["period_own_pace"]} if each FPGA restarts as soon as it can; '
                   f'{len(exchange["lotti"])} batches')
