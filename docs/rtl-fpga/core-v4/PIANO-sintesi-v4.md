@@ -168,6 +168,7 @@ Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dall
   prima di chiamarlo "sotto" e si guarda se è un percorso vero.
 - L'area per pezzo esce da `report_utilization -hierarchical` sulla stessa corsa (dei 64 core se ne stampa uno).
 - **Le memorie si contano nel circuito** (righe `FNX|memorie`): quanti core ci sono, quante URAM ha ognuno per i dati e per il programma, quali core non hanno i dati, e per le URAM di un core quale porta legge e quale scrive.
+- **La taglia costruita** (riga `FNX|taglia_costruita`): core, URAM per core e quali core hanno la memoria, contati nel circuito, accanto a quelli chiesti a `lancia.sh`. Se sono diversi è un errore: i numeri della corsa sarebbero di un altro circuito, e la regola non decide.
 
 ## 5. I comandi AWS
 Copie di quelli di P10 (`fase3/aws`, rivisti in 4 giri), fatte da un programma che applica sostituzioni scritte e controllate: se l'originale cambia, il programma si ferma e lo dice. Cambia solo questo:

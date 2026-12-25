@@ -183,6 +183,20 @@ def prova_lenta(cambio):
         shutil.rmtree(cart, ignore_errors=True)
 
 
+def conta(testo):
+    """{voce: quante} da b.stat; si ferma se c'è una cella che non sa contare"""
+    c = {b: int(a) for a, b in re.findall(r'^ +(\d+) +([A-Z][A-Z0-9_]+)$', testo, re.M)}
+    som = lambda f: sum(n * f(k) for k, n in c.items())
+    v = dict(LUT=som(lambda k: bool(re.fullmatch('LUT[1-6]', k))),
+             LUTRAM=som(lambda k: {'RAM64M8': 8, 'RAM32M16': 8, 'RAM64M': 4, 'RAM32M': 4, 'RAM64X1D': 2, 'RAM128X1D': 4, 'RAM256X1D': 8, 'RAM32X1D': 2}.get(k, 0)),
+             SRL=som(lambda k: k.startswith('SRL')), FF=som(lambda k: k.startswith('FD')),
+             BRAM36=som(lambda k: {'RAMB36E2': 1, 'RAMB18E2': .5}.get(k, 0)), URAM=som(lambda k: k.startswith('URAM288')), DSP=som(lambda k: k.startswith('DSP')))
+    conosciute = re.compile(r'LUT[1-6]|RAM(64M8|32M16|64M|32M|64X1D|128X1D|256X1D|32X1D)|SRL\w+|FD\w+|RAMB(36|18)E2|URAM288(_BASE)?|DSP\w+|BUFG|IBUF|OBUF|INV|CARRY[48]|MUXF[789]')
+    strane = [k for k in c if not conosciute.fullmatch(k)]
+    assert not strane and v['LUT'], (strane, c)
+    return v
+
+
 def pezzo(nome):
     t0, (file, modulo, par, _n8, _n2, *cambi) = time.time(), PEZZI[nome]
     cart = tempfile.mkdtemp(prefix='stima-yosys-')
@@ -193,17 +207,9 @@ def pezzo(nome):
         if modulo == 'fnx_cl':                                  # la CL intera: il peggiore di ogni classe della regola
             tempi += classi(r)
             tempi.append(larghi(cart, r))
-        c = {b: int(a) for a, b in re.findall(r'^ +(\d+) +([A-Z][A-Z0-9_]+)$', open(os.path.join(cart, 'b.stat')).read(), re.M)}
+        v = conta(open(os.path.join(cart, 'b.stat')).read())
     finally:
         shutil.rmtree(cart, ignore_errors=True)
-    som = lambda f: sum(n * f(k) for k, n in c.items())
-    v = dict(LUT=som(lambda k: bool(re.fullmatch('LUT[1-6]', k))),
-             LUTRAM=som(lambda k: {'RAM64M8': 8, 'RAM32M16': 8, 'RAM64M': 4, 'RAM32M': 4, 'RAM64X1D': 2, 'RAM128X1D': 4, 'RAM256X1D': 8, 'RAM32X1D': 2}.get(k, 0)),
-             SRL=som(lambda k: k.startswith('SRL')), FF=som(lambda k: k.startswith('FD')),
-             BRAM36=som(lambda k: {'RAMB36E2': 1, 'RAMB18E2': .5}.get(k, 0)), URAM=som(lambda k: k.startswith('URAM288')), DSP=som(lambda k: k.startswith('DSP')))
-    conosciute = re.compile(r'LUT[1-6]|RAM(64M8|32M16|64M|32M|64X1D|128X1D|256X1D|32X1D)|SRL\w+|FD\w+|RAMB(36|18)E2|URAM288(_BASE)?|DSP\w+|BUFG|IBUF|OBUF|INV|CARRY[48]|MUXF[789]')
-    strane = [k for k in c if not conosciute.fullmatch(k)]
-    assert not strane and v['LUT'], (nome, strane, c)
     return nome, v, tempi, time.time() - t0
 
 

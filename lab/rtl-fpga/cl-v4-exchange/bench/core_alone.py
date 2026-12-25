@@ -1,8 +1,9 @@
 """The core with program and data in the URAMs, alone: test 2 of docs/rtl-fpga/cl-v4-exchange/PIANO.md. `core-v4/prove4.py` is used from outside with
-its bench, which compares every write, every output and the whole state with the C++ model. Three circuits:
+its bench, which compares every write, every output and the whole state with the C++ model. Four circuits:
   model   the core
   pair    the core with the one of before the URAMs inside (frozen/before), same inputs and same contents at the start: every register, every output
           and the word read are compared at every cycle, the contents of the memories one row per cycle, over and over
+  pair-e2 the same with the core of E2 inside (frozen/e2), the one before the queue of the XSENDs went to LUTs: the rows of 64 bits are compared whole
   random  a core whose memories give anything for the words read and written in the same cycle, as a URAM may do; the other quarters of the row are right
 and a program made for that (`quarters`): LLD and LST in the same cycle on the same row, all the pairs of different quarters.
 The bench needs no address translation: 64-bit rows in the memory of a PC are the same bytes as 16-bit words, four at a time."""
@@ -28,23 +29,27 @@ import prove4  # noqa: E402
 import rtl4  # noqa: E402
 
 RTL = os.environ.get('XCL_RTL')                                       # a folder whose files take the place of the real ones, for the faults
-BEFORE = os.path.join(ROOT, 'frozen', 'before', 'fnx4_core.sv')
-CIRCUITS = ('model', 'pair', 'random')
+OLD = {'pair': os.path.join(ROOT, 'frozen', 'before', 'fnx4_core.sv'), 'pair-e2': os.path.join(ROOT, 'frozen', 'e2', 'fnx4_core.sv')}
+CIRCUITS = ('model', 'pair', 'pair-e2', 'random')
 PROGRAMS = 2022                                                      # those of prove4.py today
 
 REGISTERS = '''c_coda c_n c_testa cas_q coda finito im_primo im_q im_ultimo im_vq inj_dst inj_rd inj_v inj_val mem_q par pc plen q_cas q_ctl q_sp rd_doppi resto
 s1_base s1_core s1_f s1_imm s1_k s1_k2 s1_lo s1_op s1_par s1_rd s1_v s1_w st_chi st_rd st_t st_val testa testa_v x_r x_testa x_w'''.split()
+E2 = ['mem_riga', 'mem_quarto', 'mem_oltre']                           # the registers of E2 in the place of mem_q, inside g_mem
 FILE = [f'u_rf.{x}' for x in ('s0', 's1', 's2', 's3', *(f'c{k}{i}.rd' for k in 'pn' for i in range(4)))]
 SMALL = ['cas', 'xf', 'u_alu.tab', *(f'u_rf.c{k}{i}.m' for k in 'pn' for i in range(4))]        # memories with the same shape in the two cores
 OUTPUTS = '''h_rd inj_v inj_dst inj_rd inj_val x_testa t_wep t_wen t_mwe t_xwe t_wap t_wan t_wdp t_wdn t_mwa t_mwd t_xval e_vuota e_piena e_secca'''.split()
 INPUTS = 'clk prep_inizio prep_fine attivo av fine j0 rnd h_v h_we h_sp h_off h_wd arr_v arr_rd arr_val x_togli cw_v cw_a cw_d'.split()
 
 
-def pair(new, old):
-    """the new core with the old one inside. `different` stays 1 from the first difference; the bench looks at it at every cycle"""
+def pair(new, old, e2=False):
+    """the new core with the old one inside. `different` stays 1 from the first difference; the bench looks at it at every cycle. `e2`: the old one has
+    the data in rows of 64 bits too, so they are the same memory with the same registers. A row beyond the memory is not compared: it is not in the circuit, Verilator
+    gives each of the two its own random bits, and the core reads 0 there (mem_q, compared always)"""
     body = re.sub(r'//.*', '', old)
     clocked = set(re.findall(r'(?:^|;|begin|else|\)|:)\s*(\w+)(?:\[[^\]]*\](?:\[[^\]]*\])?)?\s*<=\s', body, re.M)) - {'i', 'cas'}
-    assert clocked == set(REGISTERS), f'registers of the core: {clocked ^ set(REGISTERS)}'
+    known = {*REGISTERS, *E2} - {'mem_q'} if e2 else set(REGISTERS)
+    assert clocked == known, f'registers of the core: {clocked ^ known}'
     ports = re.findall(r'^  (input|output)\s+logic\s*(?:\[[^\]]*\])?\s*([\w, ]+?),?\s*(?://.*)?$', old[old.index(') (\n'):old.index('  localparam')], re.M)
     assert [x for d, n in ports if d == 'input' for x in n.replace(' ', '').split(',')] == INPUTS and [x for d, n in ports if d == 'output' for x in n.replace(' ', '').split(',')] == OUTPUTS
     shadow = '''
@@ -54,17 +59,17 @@ def pair(new, old):
 ''' + ''.join(f'  logic [$bits({x})-1:0] b_{x};\n' for x in OUTPUTS) + '''  fnx4_core_before #(.L(L), .W(W), .MEM(MEM), .P(P), .CP(CP), .XF(XF)) u_before (
     ''' + ', '.join([f'.{x}({x})' for x in INPUTS] + [f'.{x}(b_{x})' for x in OUTPUTS]) + ''');
   initial begin
-''' + ''.join(f'    u_before.{x} = {x};\n' for x in [*(r for r in REGISTERS if r != 'mem_q'), *FILE, *SMALL, 'im']) + '''    for (int a = 0; a < W; a++) u_before.mem[a] = mem[a / 4][16*(a % 4) +: 16];
-  end
+''' + ''.join(f'    u_before.{x} = {x};\n' for x in [*(r for r in REGISTERS if r != 'mem_q'), *FILE, *SMALL, 'im', *(['mem'] if e2 else [])]) + (
+        '' if e2 else '    for (int a = 0; a < W; a++) u_before.mem[a] = mem[a / 4][16*(a % 4) +: 16];\n') + '''  end
   generate if (MEM) begin : g_same
-    initial begin g_mem.mem_riga = {4{u_before.mem_q}}; g_mem.mem_oltre = 1'b0; end
-  end endgenerate
+''' + (f"    initial begin {' '.join(f'u_before.g_mem.{x} = g_mem.{x};' for x in E2)} end\n    always_ff @(posedge clk) if (g_mem.mem_quarto != u_before.g_mem.mem_quarto || g_mem.mem_oltre != u_before.g_mem.mem_oltre || (!g_mem.mem_oltre && g_mem.mem_riga != u_before.g_mem.mem_riga)) different <= 1'b1;\n" if e2 else
+       "    initial begin g_mem.mem_riga = {4{u_before.mem_q}}; g_mem.mem_oltre = 1'b0; end\n") + '''  end endgenerate
   always_ff @(posedge clk) begin
     row <= row + 1;
 ''' + ''.join(f'    if ({x} != {y}) begin different <= 1\'b1; if (!different) $display("different: {x}"); end\n' for x, y in [*((x, 'u_before.' + x) for x in [*REGISTERS, *FILE]), *((x, 'b_' + x) for x in OUTPUTS)]) + '''    if (im[row % P] != u_before.im[row % P] || cas[row % (2*CP)] != u_before.cas[row % (2*CP)] || xf[row % XF] != u_before.xf[row % XF]) different <= 1'b1;
     if (u_rf.cp0.m[row % 2048] != u_before.u_rf.cp0.m[row % 2048]) different <= 1'b1;
-    for (int q = 0; q < 4; q++) if (4 * (row % RIGHE) + q < W && mem[row % RIGHE][16*q +: 16] != u_before.mem[4 * (row % RIGHE) + q]) different <= 1'b1;
-  end
+''' + ("    if (mem[row % RIGHE] != u_before.mem[row % RIGHE]) different <= 1'b1;\n" if e2 else
+       "    for (int q = 0; q < 4; q++) if (4 * (row % RIGHE) + q < W && mem[row % RIGHE][16*q +: 16] != u_before.mem[4 * (row % RIGHE) + q]) different <= 1'b1;\n") + '''  end
 '''
     i = new.rindex('endmodule')
     return new[:i] + shadow + new[i:] + '\n' + old.replace('module fnx4_core #(', 'module fnx4_core_before #(')
@@ -95,8 +100,8 @@ def use(circuit, whole=False):
         os.makedirs(os.path.join(to, n))
     shutil.copy(os.path.join(C4, 'modello', 'motore4.cpp'), os.path.join(to, 'modello'))
     bench = read(os.path.join(C4, 'banco', 'banco4.cpp'))
-    if circuit == 'pair':
-        new, bench = pair(new, read(BEFORE)), make_rtl.change(bench, BENCH, 'banco4.cpp')
+    if circuit in OLD:
+        new, bench = pair(new, read(OLD[circuit]), circuit == 'pair-e2'), make_rtl.change(bench, BENCH, 'banco4.cpp')
     if circuit == 'random':
         new = make_rtl.change(new, RANDOM, 'the new core')
         if whole:
