@@ -266,7 +266,9 @@ for _job, _file, _list in [
         ("word", "? testa[DT][p.corsie", "? x_testa[p.corsie", "a_word", 14),
         ("word-row", "b_ind <= inizio[a_lotto] + HB'(a_riga);", "b_ind <= inizio[a_lotto];", "a_word", 14),
         ("pops", " && pu[45 + 18*i]) togli", ") togli", "a_pops", 10),
-        ("empty", "&& !in_viaggio && !a_v && !b_v;", "&& !in_viaggio && !a_v;", "a_empty", 12)]),
+        ("empty", "&& !in_viaggio && !a_v && !b_v;", "&& !in_viaggio && !a_v;", "a_empty", 12),
+        ("run-number", "tx_corsa <= ft[LB+HB+32 +: 16];", "tx_corsa <= corsa;", "a_k", 16),
+        ("none", "assign vuota = (n_passi == 0 || (rel == 0 && ta == 0))", "assign vuota = ((rel == 0 && ta == 0))", "a_none", 8)]),
     ("consegna-bmc", "fnx4_consegna.sv", [
         ("exit-real", "assign ce[i] = quanti[i] != 0;", "assign ce[i] = 1'b1;", "a_exit_real", 10),
         ("whole", "wire i_fine = i_v && i_ultima;", "wire i_fine = i_v;", "a_whole", 12),
