@@ -1,0 +1,4 @@
+wires set to z, now 0: 6
+genera exit 0 1579 s
+(same commands as wrapper.sh, run by hand on 25/12/2026 on 4 shared cores; wrapper.sh itself not run from start to end)
+random comparison with Verilator: SKIPPED (--senza-confronto)

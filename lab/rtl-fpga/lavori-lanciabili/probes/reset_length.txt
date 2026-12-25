@@ -1,0 +1,8 @@
+== common branch, 73e28dc2
+writes back to back, no wait for the answer: 3 cycles of reset, off at the end: yes
+each write waits for its answer: 3 cycles of reset, off at the end: yes
+write, read back, write (the contract): 6 cycles of reset, read back 1, off at the end: yes
+== the same tree with fewer-bram/graft.patch of claude/project-thread-x65ep3 at 6a9c6cff
+writes back to back, no wait for the answer: 3 cycles of reset, off at the end: yes
+each write waits for its answer: 3 cycles of reset, off at the end: yes
+write, read back, write (the contract): 6 cycles of reset, read back 1, off at the end: yes

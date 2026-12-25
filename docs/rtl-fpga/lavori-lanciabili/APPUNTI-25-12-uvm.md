@@ -1,6 +1,6 @@
 # UVM dopo G3 e G4: appunti (25/12/2026)
 
-> **SOSPESO e non revisionato.** Mirco, 25/12 alle 09:05: per ora non parte niente di nuovo. Questi sono appunti di metà lavoro: **niente gstack, niente revisore esterno, nessun testo di incarico**. Non è una decisione: quando Mirco riapre si riparte da qui.
+> **Superati.** Questi appunti sono stati controllati e trasformati in decisioni in `CONTROLLO-25-12-prossimi-lavori.md`. Restano qui solo per le misure.
 
 ## Un chip dato solo in Verilog: un lavoro a parte non sembra servire
 Il convertitore di oggi riempie la memoria perché fa stampare il circuito prima di ogni passaggio (`lab/rtl-fpga/fase1/fnxir/converti.py`, `--mlir-print-ir-before-all`) e usa solo la prima stampa. Il traduttore nuovo, ancora in lavorazione, legge il Verilog solo con Verilator e quella stampa non la usa.
