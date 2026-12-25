@@ -13,7 +13,7 @@ La forma scelta e quelle scartate sono in [PIANO.md](PIANO.md). Programmi, circu
 - memorie più grandi di quello che sta in **una** FPGA: tutti i pezzi di una memoria stanno insieme, e se i core con memoria non bastano il compilatore si ferma con un messaggio;
 - la corsia con più di una FPGA: nessun compilatore la scrive ancora;
 - una FPGA sola di un programma con una memoria tagliata (`esegui.py --fpga` del compilatore): si ferma, non è adattata. Il programma intero gira;
-- un guasto del compilatore non lo vede nessuna prova, né prima né dopo le mie modifiche: il limite dei decimali di `--row-cost` spostato di poco, da 10⁹ a 11⁹ (se il limite si toglie, `test_batches.py` lo vede). Basterebbe provare un costo di 0,0000000005. Non è una riga mia: è scritto qui per il suo padrone, non l'ho cambiata.
+- un guasto del compilatore (il limite dei decimali di `--row-cost`, da 10⁹ a 11⁹) non lo vedeva nessuna prova, né prima né dopo le mie modifiche. **Chiuso** dal suo padrone il 25/12 (7544c04b): ora si vede.
 
 ## Le prove
 | # | Prova | Risultato |

@@ -25,7 +25,19 @@ Parole usate: **innesto** è portare nei file veri una modifica già provata in 
 | memorie da file (`memory-images/proofs`): circuiti, valori con 1 e 2 FPGA, UVM, corsia, host, uguali a prima; arresti (`--graft 6`) | 0 errori; 125 arresti, 0 errori; 68 errori messi apposta, 68 visti |
 | chip vero 3×3 (6 core RISC-V), `hard_states.sh`: motore contro interprete da stati difficili | 20.000 stati, 0 differenze; `test_hard_states.sh` passa |
 | lo stesso chip con l'attacco a UVM (`uvm-attach/check.sh`), con Verilator accanto a ogni ciclo nelle corse buone | uguale al banco di oggi: 3 corse buone su 3, 7 con un guasto su 7; tutte e 10 con le stesse impronte salvate prima dell'innesto |
-@@REST@@
+| prove dei padroni prima e dopo (`every_test.py`, 75) | nessuna ha smesso di passare. Tre su GitHub si fermavano prima e dopo perché lì manca la storia di git: rifatte qui, passano |
+| guasti in ogni riga nuova: compilatore, corsia, libreria dell'host | 93, 10 e 255: nessuno sfuggito |
+| guasti in **ogni** riga di `fronte`, `compila4`, `controlla4`; guasti già scritti (`prove.py guasti`) | 2.336, tutti visti; tutto bene |
+| corsia (`lane-compiler/README.md`): `tests.py`, P1, P2, P3, P5, P6, P9 | tutte passate (`tests.py` 49 su 49) |
+| corsia, PicoRV32 intero (P1, P5, P6, P7, P8) | uguale a Verilator per 621.533 cicli, fino a "ok" |
+| corsia, Rocket piccolo intero (P1, P5, P7, P8); `g4/prova_g4.sh` | @@ROCKET@@ |
+| corsia, P4: guasti in ogni riga del suo compilatore | 1.299: 1.201 visti, 7 non finiscono mai, 17 non si compilano, 74 già dichiarati uguali con il motivo; 0 sfuggiti |
+| `host-v4`: caricatore, 3.000 sequenze sul modello, mappa, 24 reset, PicoRV32 intero, circuito intero (100 sequenze, 100 con accessi persi, PicoRV32 per 3.000 cicli) | tutte giuste |
+| `host-v4`, guasti messi apposta | @@HOST@@ |
+| scambio (`run_tests.py`), tutti i gruppi | tutti passati, 0 programmi sbagliati |
+| impronte rifatte dopo le prove: `cl-v4-exchange/sources.txt` (4 file cambiati, 2 aggiunti), `lane-compiler/sources.txt` | con un file cambiato dopo, i controlli si fermano |
+
+Corse su GitHub: 51826867341 (fermata da me quando restavano solo prove già fatte qui o da rimettere in fila) e 51850598687.
 
 ## Che cosa ha trovato questo innesto
 Le sei modifiche sono entrate come erano, tranne una frase di `ISA.md` rimessa al suo posto a mano. Ma dopo le prove in copia erano arrivati programmi nuovi, che non conoscevano le memorie a pezzi:
