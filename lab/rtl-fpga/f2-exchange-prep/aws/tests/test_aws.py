@@ -592,6 +592,38 @@ exec /usr/bin/env -i PATH=/usr/bin:/bin tar "$@"
     assert "copia di ogni ora saltata" in w.lines and "archivio dei risultati non riuscito" not in w.lines, w.lines
 
 
+def test_pack(w):
+    """pack() of on_machine.sh, alone, in every case: how each try of tar goes, for the last archive and for the hourly one. 12 seconds in all."""
+    text = open(os.path.join(HERE, "..", "on_machine.sh"), encoding="utf-8").read()
+    pack = text[text.index("\nzip() {"):text.index("\nfinish() {")]
+    tar = """#!/bin/bash
+if [[ " $* " != *" --exclude-from="* ]]; then how=$WHOLE; elif [ "$WHOLE" = big ] && [ ! -e "$D/second" ]; then : > "$D/second"; how=$COMPRESSED; else how=$PLAIN; fi
+case $how in slow) echo half > "$2"; exec sleep 30;; fail) echo half > "$2"; exit 2;; big) head -c 5000 /dev/zero > "$2";; fits) echo "$how" > "$2";; esac
+"""
+    # how the whole goes, then the one chosen by compressed size, then the one by plain size; is the last archive saved, is the hourly one
+    cases = [("fits", "-", "-", 1, 1), ("fail", "-", "-", 0, 0), ("slow", "-", "fits", 1, 0), ("slow", "-", "slow", 0, 0), ("slow", "-", "fail", 0, 0), ("big", "fits", "-", 1, 1), ("big", "fail", "-", 0, 0),
+             ("big", "big", "fits", 1, 1), ("big", "big", "slow", 0, 0), ("big", "big", "big", 0, 0), ("big", "slow", "fits", 1, 0), ("big", "slow", "slow", 0, 0)]
+
+    def one(x):
+        (whole, compressed, plain, last, hourly), what = x
+        d = os.path.join(w.dir, "-".join(("pack", whole, compressed, plain, what)))
+        os.makedirs(d + "/bin")
+        os.makedirs(d + "/out")
+        for name, size in (("small", 10), ("large", 9000)):
+            open(f"{d}/out/{name}", "w").write("x" * size)
+        open(d + "/bin/tar", "w").write(tar)
+        os.chmod(d + "/bin/tar", 0o755)
+        script = f'D={d}; FNX_OUT=$D/out; S3_LIMIT=4000; T0=$(date +%s); now() {{ echo $(($(date +%s) - T0)); }}; say() {{ echo "$*"; }}\n{pack}\npack "$D/a.tar.gz" 12 {what}; echo "rc=$? $(now)"'
+        p = subprocess.run(["bash", "-uc", script], capture_output=True, text=True, timeout=60, env=dict(PATH=f"{d}/bin:/usr/bin:/bin", D=d, WHOLE=whole, COMPRESSED=compressed, PLAIN=plain))
+        rc, at = map(int, re.search(r"rc=(\d+) (\d+)", p.stdout).groups())
+        good = last if what == "last" else hourly
+        assert (rc == 0) == bool(good) and at <= 12, (x, p.stdout, p.stderr)
+        assert not good or open(d + "/a.tar.gz").read() == "fits\n", x                 # and it is a whole archive
+        assert not good or ("restano fuori 1 file" in p.stdout) == (whole != "fits"), (x, p.stdout)
+    with concurrent.futures.ThreadPoolExecutor(12) as pool:
+        list(pool.map(one, [(c, what) for c in cases for what in ("last", "hourly")]))
+
+
 def test_machine_too_much(w):
     """More than S3 takes in one file: the big files stay out, by name, and the rest is saved. A name with odd characters is only a name."""
     started(w)

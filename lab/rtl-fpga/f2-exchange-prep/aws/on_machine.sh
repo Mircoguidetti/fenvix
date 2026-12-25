@@ -26,13 +26,14 @@ zip() { # zip <second of the run when the packing must be over> <arguments of ta
   [ "$(now)" -lt $((start + max)) ] || return 2
   return 1
 }
-pack() { # pack <archive> <second of the run when it must be over>. If it is too big for S3 the biggest files stay out: chosen by how much the whole compressed, then, if not enough or if there was no time for the whole, by plain size
+pack() { # pack <archive> <second of the run when it must be over> last|hourly. If it is too big for S3 the biggest files stay out: chosen by how much the whole compressed, then, if not enough by plain size.
+  # When there is not enough time: the last archive goes straight to the plain size; the hourly one is given up, or it would replace a better one that is already on S3
   local full=0 way ways="compressed plain"
   : > "$D/left-out.txt"; rm -f "$FNX_OUT/left-out.txt"
   zip "$2" "$1" -C "$D" out
   case $? in
     0) full=$(stat -c %s "$1"); [ "$full" -ge "$S3_LIMIT" ] || return 0;;
-    2) ways=plain;;                                                           # too much for the time: what is under the limit without compression takes minutes
+    2) [ "$3" = last ] || return 1; ways=plain;;                              # what is under the limit without compression takes minutes
     *) return 1;;
   esac
   for way in $ways; do
@@ -41,7 +42,7 @@ pack() { # pack <archive> <second of the run when it must be over>. If it is too
       END { rate = 1.1 * full / all; if (way == "plain" || rate > 1) rate = 1
             for (i = 1; i <= NR; i++) { sum += size[i] * rate; if (sum > 0.98 * limit) print name[i] } }' > "$D/left-out.txt"
     cp "$D/left-out.txt" "$FNX_OUT/"
-    zip "$2" "$1" -C "$D" --anchored --no-wildcards --exclude-from="$D/left-out.txt" out || return 1
+    zip "$2" "$1" -C "$D" --anchored --no-wildcards --exclude-from="$D/left-out.txt" out || { [ $? = 2 ] && [ "$3" = last ] && continue; return 1; }
     [ "$(stat -c %s "$1")" -lt "$S3_LIMIT" ] || continue
     say "ERRORE|risultati troppo grandi per S3 o per il tempo rimasto|restano fuori $(grep -c . "$D/left-out.txt") file, i più grandi: elenco in left-out.txt"; return 0
   done
@@ -54,7 +55,7 @@ finish() { # finish <outcome>: results on S3, then off. If S3 does not take them
   cp "$FNX_LOG" "$D/on_machine.log" "$FNX_OUT/" 2>/dev/null
   save() { # save <seconds for each file>: what is already done is not done again
     if [ ! -s "$D/DONE" ]; then
-      pack "$D/results.tar.gz" $(((CAP_MIN - 5) * MIN_S)) || { say "ERRORE|archivio dei risultati non riuscito"; : > "$D/partial.tar.gz"; return 1; }          # room on the disk for the next time
+      pack "$D/results.tar.gz" $(((CAP_MIN - 5) * MIN_S)) last || { say "ERRORE|archivio dei risultati non riuscito"; : > "$D/partial.tar.gz"; return 1; }          # room on the disk for the next time
       printf 'sha256=%s\nsize=%s\noutcome=%s\nseconds=%s\ncommit=%s\nagfi=%s\nleft_out=%s\n' "$(sha256sum "$D/results.tar.gz" | cut -c1-64)" "$(stat -c %s "$D/results.tar.gz")" "$outcome" "$(now)" "$FNX_SHA" "${FNX_AGFI:-}" "$(grep -c . "$D/left-out.txt")" > "$D/DONE"
     fi
     s3 "$1" put "$FNX_BUCKET" "$D/results.tar.gz" "results/$FNX_RUN/results.tar.gz" && s3 "$1" put "$FNX_BUCKET" "$D/DONE" "results/$FNX_RUN/DONE"
@@ -91,7 +92,7 @@ step() { # step prepare|run <max minutes>: RESULT = ok | code N | time | stalled
     [ $(($(now) - last)) -lt $((STALL_MIN * MIN_S)) ] || { RESULT=stalled; break; }
     if [ $(($(now) - partial)) -ge $((PARTIAL_EVERY_MIN * MIN_S)) ]; then partial=$(now)
       say "PROGRESS|$(now)s|$(tail -n 1 "$FNX_OUT/progress.txt" 2>/dev/null | tr -cd ' -~' | cut -c1-200)"
-      pack "$D/partial.tar.gz" $(($(now) + 6 * MIN_S)) && s3 $((3 * MIN_S)) put "$FNX_BUCKET" "$D/partial.tar.gz" "results/$FNX_RUN/partial.tar.gz" || say "ERRORE|copia di ogni ora saltata"
+      pack "$D/partial.tar.gz" $(($(now) + 6 * MIN_S)) hourly && s3 $((3 * MIN_S)) put "$FNX_BUCKET" "$D/partial.tar.gz" "results/$FNX_RUN/partial.tar.gz" || say "ERRORE|copia di ogni ora saltata"
     fi
   done
   if [ -n "$RESULT" ]; then stop_group $pid; wait $pid 2>/dev/null
