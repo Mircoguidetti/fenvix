@@ -157,3 +157,28 @@ RIGHT
       46 snapshots with a queue
 10 s
 RIGHT
+
+
+==== the new version of host-v4 (86f41502), on base 5bbe2b14, 25/12/2026
+
+== tests/cl.py --sequences 12 --processes 1   queue of 512 places
+14222989 cycles
+      12 sequences
+354 s
+RIGHT
+
+== tests/cl.py --sequences 12 --processes 1   queue of 256 places in the circuit and in the loader
+14222989 cycles
+      12 sequences
+358 s
+RIGHT
+
+== tests/runs.py --sequences 30 --processes 1   queue of 512 places
+      30 sequences
+8 s
+RIGHT
+
+== tests/runs.py --sequences 30 --processes 1   queue of 256 places
+      30 sequences
+8 s
+RIGHT
