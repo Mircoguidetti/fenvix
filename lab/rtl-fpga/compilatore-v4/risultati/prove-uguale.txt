@@ -1,4 +1,5 @@
-P1, opzioni spente contro il compilatore della fase 2: 20 s
+# python prove.py uguale --quanti 1600
+P1, opzioni spente contro il compilatore della fase 2: 6 s
         8  same, with trees moved
       400  uguali
       128  uguali con F = 1

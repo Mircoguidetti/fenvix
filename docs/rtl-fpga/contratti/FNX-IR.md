@@ -25,7 +25,7 @@ Un FNX-IR descrive un circuito sincrono con **un solo clock**. A ogni ciclo k:
    testo** (a parità di indirizzo vince l'ultima). Una scrittura con indirizzo ≥ profondità si ignora.
 
 Non esistono X e Z: ogni valore è un intero senza segno di larghezza fissa (1 bit o più, nessun limite superiore).
-I registri partono dal valore `INIZIALE`; le memorie partono a 0.
+I registri partono dal valore `INIZIALE`; le memorie partono a 0, tranne quelle con un'immagine (§6).
 
 ## 2. Testo
 
@@ -131,7 +131,7 @@ su un array-registro (S8c-bis); tabelle costanti non piatte o con campi non prev
 trasforma in registri; anelli combinatori; `==?`/`!=?` (predicati 12, 13); memorie con più porte che scrivono e
 `writeUnderWrite` diverso da `port_order`, con porte che scrivono con valori di clock diversi nel modulo prima
 dell'appiattimento, con una `read_write_port` insieme ad altre porte che scrivono (blocchi `always` separati nel
-Verilog di firtool: ordine non definito), o con più porte che scrivono fuori dalla strada FIRRTL (S8i-bis); latenza di scrittura diversa da 1; memorie con contenuto iniziale da file (`$readmemh`, `MemoryFileInlineAnnotation`);
+Verilog di firtool: ordine non definito), o con più porte che scrivono fuori dalla strada FIRRTL (S8i-bis); latenza di scrittura diversa da 1; memorie con contenuto iniziale da file (`$readmemh`, `MemoryFileInlineAnnotation`: il convertitore `converti.py` si ferma ancora; le leggerà il traduttore di `traduttore-radice/front/`, §6, con l'ultimo innesto di `memory-images`: oggi si ferma anche lui);
 memorie senza nome; reti con elementi senza assegnamento, assegnati due volte o con indice variabile;
 valore iniziale nella dichiarazione di una porta, di una variabile di interface, di un array o di una struct
 (circt-verilog 1.165 lo perde, Q2d); variabile statica locale di un blocco procedurale o di una funzione/task con
@@ -190,3 +190,39 @@ Limiti noti dichiarati:
   (n = 8..10), si fermano `-:` in parte fuori sotto (n = 0..2) e le selezioni tutte fuori. Nessun valore diverso da
   Verilator è accettato. Con n numero scritto o `localparam`, ogni selezione in parte o tutta fuori si ferma già
   nella conversione (circt-verilog: errore `-Wrange-oob`, MISURATO giro 28). Limite dichiarato: FNX-IR segue CIRCT, il riferimento del progetto è Verilator.
+
+## 6. Memorie con un contenuto iniziale (`fnxir 100`)
+
+Un circuito in cui almeno una memoria non parte da 0 si scrive con `fnxir 100`: è la versione 0 con le righe qui sotto. **Senza
+immagini la versione resta 0 e il testo è lo stesso di prima, carattere per carattere.** Chi legge solo la versione 0 rifiuta il
+numero 100, quindi si ferma invece di partire con la memoria a 0. (`fnxir 102` è lo stesso per la versione 2, `FNX-IR-v2.md`.)
+
+Le righe stanno dopo le dichiarazioni e prima delle operazioni, per ogni memoria con immagine:
+
+```
+image %MEM loadable|fixed hex|bin|- LSB START|- END|- SHA256|- PERCORSO|-
+words %MEM INDICE v0 v1 ... v15
+```
+
+- `loadable`: il contenuto si può cambiare senza rifare la traduzione. Vale solo se viene da una sola `$readmemh`/`$readmemb` eseguita
+  sempre, o se la memoria parte tutta a 0, **e** se nessun valore del circuito è stato calcolato da quel contenuto. In ogni altro caso
+  è `fixed`: il circuito è giusto con il suo contenuto, e un'immagine nuova si rifiuta. È `fixed` anche una memoria il cui file riempie
+  pure un'altra memoria che non si può cambiare, o che non è rimasta una memoria: cambierebbe una sola delle due, senza che si veda.
+- `LSB` è l'indirizzo più basso della memoria nel sorgente; `START` ed `END` sono quelli della chiamata (`END` è `-` se non c'è). Servono
+  a leggere un altro file con le stesse regole. Senza un file nel sorgente il formato e `START` sono `-`: il formato lo dice chi carica.
+- `PERCORSO`: assoluto (se nel sorgente lo stesso file ha due nomi, per un collegamento, vale per tutti il primo), con gli spazi e i caratteri speciali scritti `%20` e simili; `SHA256`: l'impronta del file. `-` se non c'è un file.
+- `words`: valori in esadecimale, sempre 16 per riga (0 oltre la fine della memoria), `INDICE` multiplo di 16 e contato da 0 (la voce 0 è quella
+  all'indirizzo `LSB`). Le righe tutte a 0 non si scrivono. Il lettore è stretto: righe in ordine, una volta sola, valori nella larghezza.
+
+**Per chi usa il codice.** `leggi_testo(testo)` rifiuta 100: chi conosce le immagini scrive `leggi_testo(testo, images=True)`. Sull'oggetto
+`Fnx` le immagini stanno in `f.images`; se ce n'è una, `f.mems` è un errore, così un passo che non le conosce si ferma da solo.
+`f.take_images()` dà il circuito senza contenuti e, a parte, i contenuti; `f.with_images(...)` li rimette.
+
+**Un'immagine data da fuori** (`load_image`), prima del ciclo 0: la memoria prende **solo** il contenuto del file nuovo, e vale 0
+dove il file non dice niente. È quello che fa Verilator rilanciato con quel file al posto del primo. Un caso diverso: se un `initial`
+scrive zeri in una memoria che si riempie solo da fuori, qui vince il file, perché entra dopo gli `initial`. E se lo stesso file riempie due
+memorie `loadable`, cambia solo quella nominata, con un avviso: chi vuole cambiarle tutte e due le nomina tutte e due.
+
+**Come si legge un file** (`images.read_file`): come Verilator 5.054, tranne che un file che manca e le cifre `x` e `z` fermano. Un file corto
+e una parola più larga della memoria passano, con un avviso. Uguale a Verilator su 4.000 file a caso e 23 casi strani
+(`lab/rtl-fpga/memory-images/proofs/prove_reader.py`).

@@ -1,0 +1,6 @@
+WRITE UVM_IS_OK
+READ UVM_IS_OK 00000000cafe1234
+force stopped dut.r
+RAW 1 cafe1234, unknown 0, force 0
+UVM_ERROR :    0
+UVM_FATAL :    0

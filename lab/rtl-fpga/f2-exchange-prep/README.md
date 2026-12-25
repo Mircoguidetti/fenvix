@@ -23,7 +23,6 @@ Nothing here has run on AWS or on a real FPGA yet. The commands in `aws/` spend 
 
 ```
 bash lab/rtl-fpga/installa.sh && source <its ambiente.sh>      # Verilator 5.054
-bash lab/rtl-fpga/fase3/f2/prendi_aws_cl.sh                    # sets AWS_FPGA_CL
 export AWS_FPGA=<aws-fpga at commit c0671419> F2X_BUILD=<a folder outside the repository>
 export FNX_AWSCLI=<a venv with awscli==1.46.3>                 # only for the tests of aws/; they never reach the network
 python3 lab/rtl-fpga/f2-exchange-prep/run_tests.py             # --quick, or some groups: lint aws platform peers replay sweep

@@ -2,8 +2,8 @@
 """Every test of f2-exchange-prep that runs without special hardware and without AWS (docs/rtl-fpga/f2-exchange-prep/PIANO.md).
    run_tests.py [--quick] [--processes 4] [group ...]          groups: lint aws platform peers replay sweep
 Writes results/tests.txt when it runs all of them and without --quick.
-Before: `source` the ambiente.sh of lab/rtl-fpga/installa.sh (Verilator); aws-fpga at commit c0671419 in $AWS_FPGA (SDK) and its CL files in
-$AWS_FPGA_CL; for the groups aws and sweep the real AWS CLI in $FNX_AWSCLI (aws/tests/bin/aws). What is built goes to $F2X_BUILD, never in the
+Before: `source` the ambiente.sh of lab/rtl-fpga/installa.sh (Verilator); aws-fpga at commit c0671419 in $AWS_FPGA (SDK);
+for the groups aws and sweep the real AWS CLI in $FNX_AWSCLI (aws/tests/bin/aws). What is built goes to $F2X_BUILD, never in the
 repository. The test on real huge pages is tests/huge_pages.sh."""
 import argparse
 import concurrent.futures

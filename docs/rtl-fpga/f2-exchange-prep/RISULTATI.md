@@ -1,5 +1,7 @@
 # Risultati: tutto pronto per provare lo scambio su una sola FPGA vera (24/12/2026)
 
+**Lavoro non ancora chiuso (25/12/2026).** Il giro 12 di revisione ha trovato 3 alti nelle prove della ripetizione, da correggere. Lo stato e i prossimi passi sono in `PASSAGGIO.md`. I segni `@@…@@` sono numeri ancora da scrivere.
+
 **Sì, i tre pezzi ci sono e passano le prove che si possono fare senza AWS e senza una FPGA.** Sono i comandi per ottenere la nostra immagine FPGA, i freni di spesa per una corsa di circa 20 ore, e il programma che fa la parte delle altre 1-7 FPGA. Spesa: 0 €. Non è stato creato niente su AWS.
 Codice, in inglese: `lab/rtl-fpga/f2-exchange-prep/` (parte da `README.md`). Piano: `PIANO.md`. Le scelte sono "decise da Claude, da rivedere".
 
@@ -108,7 +110,8 @@ Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore est
 | 9, codice | `review` completa: 0 / 1 / 0 / 2, **non pulito** | 0 / 2 / 1 / 0, **non pulito** | corretti tutti, ognuno con una prova nuova; **le misure dei programmi hanno una prova loro** |
 | 10, codice | `review` completa: 0 / 2 / 2 / 1, **non pulito** | 0 / 3 / 0 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova; **scritto fin dove arriva la ripetizione** |
 | 11, codice | `review` completa: 0 / 1 / 2 / 1, **non pulito** | 0 / 2 / 0 / 4, **non pulito** | corretti tutti, ognuno con una prova nuova; **i limiti li elenca il simulatore** |
-@@ROUND12@@
+| 12, codice | `review` completa: 0 / 2 / 0 / 2, **non pulito** | 0 / 1 / 1 / 1, **non pulito** | **da correggere**: `PASSAGGIO.md` |
+@@ROUND13@@
 
 **Il critico del giro 2:** `collect.sh`, il comando che raccoglie i risultati, poteva spegnere una corsa sana se la console di AWS non mostrava le nostre righe. Adesso la macchina lascia un segno anche su S3 appena parte. Il comando la ferma come "mai partita" solo se mancano tutti e due i segni e AWS ha risposto a tutte e due le domande.
 
@@ -137,6 +140,8 @@ Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore est
 | Cicli di un Vcycle | 65.535 | 65.535 |
 | Vcycle di una corsa registrata, anche con la fermata decisa dal programma | 300 | 2³² |
 | Righe passate in un anello, nella prova da 200 giri | più di 65.536 | contatore a 24 bit |
+
+**Attenzione: l'elenco e i numeri di questo paragrafo sono sbagliati** (giro 12). I bit che non vanno su e giù sono circa 24.400, non 9.483, e tre rotture semplici passano ancora. Vanno rifatti: `PASSAGGIO.md`.
 
 La tabella dice fin dove arrivano le misure, una alla volta. Che cosa non viene mosso affatto lo elenca il simulatore, bit per bit, in `tests/not_moved.txt`: le ripetizioni muovono 71.291 bit su 80.774. I 9.483 che restano sono soprattutto posti di tabelle e di code: la coda dei crediti da mandare (2.908) e le descrizioni dei lotti (4.011) non si riempiono con ogni valore possibile. Gli altri sono fili sempre fermi, bit degli indirizzi delle pagine, e registri che la ripetizione usa con un valore solo, per esempio la grandezza degli anelli (sempre 2.048 righe). Un bit mosso non è un bit provato in ogni combinazione: una rottura che chiede due cose insieme, che nessun programma fa accadere insieme, può ancora passare. Per tutto questo, per le corse più lunghe e per i difetti di `not_shown.txt` valgono solo le prove simulate del core e dello scambio.
 

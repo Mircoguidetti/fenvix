@@ -23,12 +23,12 @@ FRONT_PATH = 'lab/rtl-fpga/traduttore-radice/front'
 R, D = 'lab/rtl-fpga/', 'docs/rtl-fpga/'
 # in the order of the graft, one for each owner: (file, paths)
 PATCHES = [
-    ('1-contracts-readers.patch', [D + 'contratti/FNX-IR.md', D + 'contratti/FNX-IR-v2.md', R + 'fase1/fnxir', R + 'n5-clock/fnxir2']),
+    ('1-contracts-readers.patch', [D + 'contratti/FNX-IR.md', D + 'contratti/FNX-IR-v2.md', D + 'contratti/ISA.md', R + 'fase1/fnxir', R + 'n5-clock/fnxir2']),
     ('2-compiler.patch', [R + 'fase2/compilatore', R + 'compilatore-v4', R + 'fase3/programmi']),
     ('3-models.patch', [R + 'fase2/motore', R + 'fase2/modello', R + 'fase3/modello']),
     ('4-uvm.patch', [R + 'g1-g2']),
     ('5-core-v4-lane.patch', [D + 'isa-v4', D + 'corsia-v4', R + 'isa-v4', R + 'corsia-v4', R + 'core-v4', R + 'lane-compiler']),
-    ('6-host.patch', [D + 'contratti/ISA.md', D + 'contratti/CL.md', R + 'runtime-host']),
+    ('6-host.patch', [D + 'contratti/CL.md', R + 'runtime-host']),
     ('7-translator.patch', [FRONT_PATH]),
 ]
 

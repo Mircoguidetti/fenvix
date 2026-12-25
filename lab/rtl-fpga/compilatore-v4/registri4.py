@@ -277,11 +277,11 @@ def _riparti(W, g, P, div, male, R, Rn):
     return nuova, mosse
 
 
-def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
+def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
     """riparti=False: solo il rimedio (a) (lo spostamento di alberi non deve trovarsi la divisione cambiata sotto)."""
     g, info = None, {'giri': 0, 'ritardi': 0, 'spostate': 0, 'registri_prima': None}
     margine, testa, passo = {}, None, 0
-    P = T.nodi(W, div, L, esporta)
+    P = T.nodi(W, div, L, esporta, exchange)
     while True:
         T.tempi(P, div.NX, div.NY, L, testa)
         fuori = scegli(P, W, R, Rn)
@@ -313,7 +313,7 @@ def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI):
                 info['spostate'] += mosse
                 nuovi = True
                 prima = P.prima
-                P, div = T.nodi(W, div2, L, esporta), div2
+                P, div = T.nodi(W, div2, L, esporta, exchange), div2
                 P.prima = prima
         if not nuovi:
             raise ErroreParti(f'registri: nessun rimedio per i core {[(c, P.parti[c]) for c in da_ripartire[:4]] if P.parti else da_ripartire[:4]}')

@@ -680,7 +680,7 @@ def came_out(count):
 def every_error(s):
     """`check_one` on a few seeds that together bring out every error of the check."""
     count = collections.Counter()
-    for q in (16, 28) if s < 5000 else (5014, 5028):
+    for q in (16, 28) if s < 5000 else (5014, 5028, 5016):
         count.update(check_one(q))
     lost = came_out(count)
     count['SBAGLIATO'] += len(lost)
