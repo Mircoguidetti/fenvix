@@ -126,6 +126,10 @@ struct Compare {
     long early = 0, words = 0, cycles = 0, memory_words = 0, memory_times = 0, dense_until = 0;
     int stop = -1;
     uint64_t dice = 88172645463325252ull;
+    std::vector<uint32_t> stop_after;
+    std::atomic<long> go{0}, done{0};               // Verilator works in a thread of its own while the engine does the same cycle
+    std::thread beside;
+    ~Compare() { go = -1; go.notify_all(); if (beside.joinable()) beside.join(); }
 
     Compare(Engine &e, const std::string &lib, const std::vector<std::string> &removed) : e(e) {
         void *h = dlopen(lib.c_str(), RTLD_NOW);
@@ -146,6 +150,18 @@ struct Compare {
         for (auto &x : mems) memory_words += (long)x.words * e.m.p.memorie[x.at].prof;
         auto it = e.outputs.find("stop_next");
         if (it != e.outputs.end()) stop = it->second;
+        beside = std::thread([this] {
+            for (long seen = 0;;) {
+                go.wait(seen);
+                if ((seen = go.load()) < 0) return;
+                s->settle();
+                before.clear();
+                for (auto &x : this->e.m.p.uscite) before.push_back(s->get(x.nome));
+                s->edge();
+                if (stop >= 0) stop_after = s->get("stop");
+                done = seen; done.notify_all();
+            }
+        });
     }
     void add(std::vector<R> &list, int at, const std::string &name, int w, int depth) {
         Seen x = s->find(name);
@@ -164,17 +180,15 @@ struct Compare {
             e.input(i, (uint32_t)(dice >> 20) & ((1u << e.m.p.ingressi[i].w) - 1));
         }
         for (size_t i = 0; i < e.m.p.ingressi.size(); i++) if (!s->set(e.m.p.ingressi[i].nome, e.input_now[i])) throw Errore{e.m.p.ingressi[i].nome + ": no such input in Verilator"};
-        s->settle();
-        before.clear();
-        for (auto &x : e.m.p.uscite) before.push_back(s->get(x.nome));
+        go++; go.notify_all();
     }
     void after() {                                  // after the cycle of the engine
+        for (long d; (d = done.load()) != go.load();) done.wait(d);
         for (size_t i = 0; i < before.size(); i++) if ((int)i != stop) {
             if (before[i].size() != e.out[i].size()) throw Errore{e.m.p.uscite[i].nome + ": not an output of Verilator"};
             for (size_t j = 0; j < before[i].size(); j++) if (before[i][j] != e.out[i][j]) differ("output " + e.m.p.uscite[i].nome, e.out[i][j], before[i][j]);
         }
-        s->edge();
-        if (stop >= 0) { const auto x = s->get("stop"); if (x.at(0) != e.out[stop][0]) differ("stop_next", e.out[stop][0], x[0]); }
+        if (stop >= 0 && stop_after.at(0) != e.out[stop][0]) differ("stop_next", e.out[stop][0], stop_after[0]);
         const uint16_t *V = e.m.V.data();
         for (auto &r : regs) {
             const auto &q = e.m.p.registri[r.at].parole;
@@ -382,6 +396,12 @@ struct Server {
             if (o.fault == "early" && q.head.kind == READ && questions >= o.fault_at) struck++;
             if (now && o.fault == "lost") { done = true; struck++; }
             else if (now && o.fault == "old" && last.head.magic) { done = true; struck++; s.give(last, false); }
+            else if (now && o.fault == "dirty" && !a.words.empty()) {
+                done = true; struck++;
+                a.head.magic = MAGIC; a.head.words = (uint32_t)a.words.size(); a.head.sum = sum_of(a.head, a.words);
+                a.words[a.words.size() / 2] ^= 4;
+                s.give(a, false);
+            }
             else {
                 last = a;
                 s.give(last);
@@ -394,7 +414,6 @@ struct Server {
                 if (c) printf("SAME cycles %ld registers %zu (%ld words) memories %zu (%ld words, %ld times) outputs %zu, not in Verilator %ld, constant 0 %zu\n", c->cycles, c->regs.size(), c->words,
                               c->mems.size(), c->memory_words, c->memory_times, c->before.size() - (c->stop >= 0), c->early, c->zero.size());
                 if (twins) printf("TWIN cycles %ld\n", twins);
-                if (!o.fault.empty()) printf("FAULT struck %d\n", struck);
                 return 0;
             }
         }
@@ -438,6 +457,7 @@ int main(int argc, char **argv) {
         pollfd p{l, POLLIN, 0};
         if (poll(&p, 1, o.wait_ms) != 1 || (s.fd = accept(l, nullptr, nullptr)) < 0) throw Broken{"nobody came"};
         unlink(o.socket.c_str());
+        struct Say { Server &s; ~Say() { if (!s.o.fault.empty()) printf("FAULT struck %d\n", s.struck); } } say{*server};      // however the run ends
         return server->serve(s);
     } catch (Broken &x) { fprintf(stderr, "ENGINE LINK: %s\n", x.text.c_str()); return 4; }
     catch (Different &x) { fprintf(stderr, "ENGINE DIFFERENT: %s\n", x.text.c_str()); return 3; }

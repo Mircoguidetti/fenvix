@@ -52,7 +52,7 @@ struct Mine : Shadow {
         return r;
     }
     void settle() override { top->clock = 0; top->eval(); }
-    void edge() override { top->clock = 1; top->eval(); top->clock = 0; top->eval(); }
+    void edge() override { top->clock = 1; top->eval(); }
 };
 }  // namespace
 extern "C" Shadow *shadow_new() { return new Mine; }

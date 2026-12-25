@@ -369,7 +369,7 @@ long long g_work = 0, g_received = 0, g_cpu = 0, g_worst = 0, g_trip = 0;
 std::string g_error;
 bool g_open = false;
 
-// (a): from an answer received to the next question ready to go. (d): processor time of the whole program from the first stop on.
+// (a): from an answer received to the next question ready to go. (d): processor time of the whole program from the end of the reset on.
 Message over_socket(Message &q) {
     q.head.number = ++g_number; q.head.cycles = g_cycles;
     long long t = clock_of(CLOCK_MONOTONIC);
@@ -378,12 +378,13 @@ Message over_socket(Message &q) {
     g_socket.give(q);
     Message a;
     if (!g_socket.take(a)) throw Broken{"the engine closed"};
+    t = clock_of(CLOCK_MONOTONIC);
     if (A.sums && a.head.sum != sum_of(a.head, a.words)) throw Broken{"sum of an answer"};
     if (a.head.number != g_number || a.head.kind != q.head.kind) throw Broken{"answer " + std::to_string(a.head.number) + " to question " + std::to_string(g_number)};
     if (q.head.kind == RUN ? a.head.cycles <= g_cycles : a.head.cycles != g_cycles) throw Broken{"answer of another cycle"};
     g_cycles = a.head.cycles;
     A.trips++; A.up += sizeof a.head + 4 * a.words.size(); A.down += sizeof q.head + 4 * q.words.size();
-    if (A.stops || q.head.kind == RUN) g_received = clock_of(CLOCK_MONOTONIC);
+    if (A.stops || q.head.kind == RUN) g_received = t;
     return a;
 }
 template <class F> int guarded(F f) {
@@ -421,14 +422,12 @@ int attach_reset(int cycles) {
         A.run((uint32_t)cycles, false, false);
         A.cycle = (uint32_t)A.now_of("u_logic/now") - 1;
         A.inputs[0] = 0;
-        g_work = g_trip = 0;
+        g_work = g_trip = 0; g_cpu = clock_of(CLOCK_PROCESS_CPUTIME_ID);
     });
 }
 int attach_stop(int *cycle, int *stub_done, int *stub_code, int *open_n, svLogicVecVal *stats) {
     return guarded([&] {
-        const bool first = A.stops == 0;
         A.stop(cycle, stub_done, stub_code, open_n, stats);
-        if (first) g_cpu = clock_of(CLOCK_PROCESS_CPUTIME_ID);
     });
 }
 int attach_close(int cycles) {
