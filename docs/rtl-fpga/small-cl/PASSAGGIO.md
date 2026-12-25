@@ -48,10 +48,10 @@ Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule upd
 **Core con meno memoria (f646392f), 25/12 pomeriggio.** Applicata `lab/rtl-fpga/fewer-bram/for-small-cl/small-cl.patch`: due variabili in più nei comandi, `FNX_CODA=512` e `FNX_CASSETTA=bram`, che sono la forma di sempre (le stampa `shape.py --exports`). Le registrazioni rifatte sono identiche a prima, 84 file su 84; sul core nuovo il caricatore dà 60 su 60, i guasti 47 su 47 e `stop` passa. In più, prima di dare per buona una sintesi, `afi_on_machine.sh` guarda la coda degli invii nel circuito finito: se in un core ha un numero di posti diverso da `FNX_CODA` il file non è buono (caso `coda`); se Vivado ha cambiato nome a quel registro e non si può contare, lo scrive e basta (caso `coda_ignota`). Se Vivado mette la cassetta altrove i valori non cambiano: si scrive, e il file resta buono (caso `forma`).
 
 ## 3. Che cosa manca
-1. Prova 1: `python3 tests/test_recordings.py CARTELLA` (circa 20 minuti).
-2. Prova 2: `tests/shaped.py moved --write`, confronto con l'elenco di `f2-exchange-prep` e motivo di ogni bit perso; il figlio rimasto sulla forma vecchia (`SHAPED_FAULT=old-child`); un guasto mirato per ogni programma riscritto (agenda a 10 bit, periodo a 12 bit, raccolta e NOP a 12 bit, programma a 10 bit, memoria a 6 bit); i 301 guasti, una volta sola alla fine.
-3. Del caricatore: `long` fino alla sua fine naturale (`--minutes`), e una prova che controlli che `shape.h` e le impronte di `from-host-v4` tornino.
-4. `payload.sh`, archivio dei sorgenti, prove 4 e 5 (Rocky 8.10 su GitHub: chiedere prima le macchine), conti e significato dei risultati (prova 8), innesto (prova 9).
+1. **Dipende da `f2-exchange-prep`, che non è chiuso:** l'elenco dei bit mai mossi. Il suo `moved.py` conta male (il loro giro 12: circa 24.400 bit, non 9.483) e tre rotture semplici passano ancora ai suoi programmi. Qui non lo si lancia finché non è corretto. Quando chiude: `git pull`, `record.py`, `test_recordings.py`, `on_the_circuit.py`, `pack.py`, poi `tests/shaped.py moved --write` e il confronto con il loro elenco.
+2. I 301 guasti, una volta sola, dopo quella chiusura e su macchine GitHub: `python3 tests/shaped.py circuit_faults --part i/n`.
+3. La compilazione su Rocky 8.10 con gcc 8.5 (prova 5), su GitHub: chiedere prima le macchine al coordinatore. Qui si compila senza avvisi con gcc 13, dai soli file che la macchina scarica.
+4. L'innesto (prova 9), quando il coordinatore conferma le tre condizioni; prima le prove da 1 a 7 sui file di quel giorno.
 
 ## 4. Se il motore cambia forma
 | Resta valido | Va rifatto |
@@ -78,4 +78,4 @@ Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule upd
 - Una FPGA sola: il traffico fra due schede vere non lo prova niente di tutto questo.
 
 ## 7. Revisione
-Piano: 2 giri, pulito. Codice dei pezzi C ed E: giro 1 (gstack `review` completa e revisore esterno) 0 critici, 3 alti, 3 medi, 2 bassi, tutti corretti; giro 2 (revisore nuovo) **pulito**, 3 bassi scritti e non corretti. Rapporto: `gstack/03-review-codice.md`. I pezzi A e B sono stati letti solo in parte dai revisori, e la loro prova intera (`test_recordings.py`) non è stata lanciata: non vanno dati per chiusi.
+Piano: 2 giri, pulito. Codice dei pezzi C ed E: giro 1 (gstack `review` completa e revisore esterno) 0 critici, 3 alti, 3 medi, 2 bassi, tutti corretti; giro 2 (revisore nuovo) **pulito**, 3 bassi scritti e non corretti. Rapporto: `gstack/03-review-codice.md`. Programma delle 20 ore, archivi, costi, patch del core con meno memoria: `gstack/04-review-20-ore.md`.
