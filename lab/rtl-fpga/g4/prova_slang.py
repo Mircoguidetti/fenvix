@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """P0 (PIANO-v4.md, phase 5): slang reads a wrapper as the simulator of a customer would, with the chip's module as the top
 (mercato/guscio-slang/prova.py takes every module that nobody uses as a top, so the wrapper's placeholders too, which stop
-there by design). The macro
-FNX_OTHER_SIMULATOR is defined, as with any simulator that is not Verilator (genera.py, OTHER). It passes only with 0 errors and 0 system functions that the standard does not have (`$c`).
+there by design). The macro FNX_OTHER_SIMULATOR is defined: the user of a simulator that is not Verilator has to define it
+(genera.py, OTHER) and to name the top. It passes only with 0 errors and 0 system functions that the standard does not
+have (`$c`).
 Usage: /home/claude/venv-slang/bin/python -I prova_slang.py TOP FILE.sv ...      (pyslang==9.1.0)
 """
 import sys
