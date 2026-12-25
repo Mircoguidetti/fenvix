@@ -1,0 +1,363 @@
+"""Compiler for F FPGAs with deadlines and, if asked, the fast lane: from an FNX-IR chip to an `isa` = 4 program, or 5 with the lane.
+
+    python compile_multi.py CHIP.fnx --fpgas 8 --torus 18x18 --memories-every 4 --seeds 1 2 3 --exchange 1919 [--lane] [--out NAME]
+
+Plan and results, in Italian: docs/rtl-fpga/multi-fpga/. The front end and the split between the cores are those of `compilatore-v4`, the
+graph, the lane, the instruction words and the checks inside an FPGA those of `lane-compiler`; both are used from outside. Here: the words between
+the FPGAs, their deadlines, one document for all, and its check. Nothing is written unless every check passes.
+
+`cycles` in the report is the length of a Vcycle with the exchange inside: the engine never waits if a word is where it is read within
+`exchange` cycles from its issue + L, with inputs that stand still or come as a flow. Whether that is true for this program is said by the bound of the
+loader (`exchange_bound`, with `--transport` cycles of transport): `guaranteed` when it is not above `exchange`. A test bench that answers to the outputs of every Vcycle
+needs two exchanges more: `cycles_reactive` (ISA-v4.md §5.5).
+"""
+import argparse
+import concurrent.futures as cf
+import json
+import multiprocessing
+import os
+import pickle
+import sys
+import tempfile
+import time
+
+import lane
+import compila4
+import deadlines
+import dividi4
+import emit_multi
+import fnx
+import fronte
+import modello_v5
+import morti
+import program_images
+import registri4
+import verify_multi
+from calendario import ErroreCalendario
+from dividi import ErroreDividi
+from lane import compile_lane, emit_v5, lane_registers
+from legalizza import ErroreLegalizza
+from multi_graph import Behind, MultiGraph
+
+CompileError, CheckFailed = compile_lane.CompileError, compile_lane.CheckFailed
+SHARES = (0.5, 0.35, 0.7, 1)             # how late a word may arrive, as a part of the Vcycle: each one is tried
+MARGINS = (200, 60, 15, 0)              # how many cycles before its first reader a delayed SEND may arrive, at most (as in registri4.py)
+QUEUES = (2, 3, 4)                      # copies of a batch on their way (Q); the loader of the built core stops at 4
+DOES_NOT_FIT = (ErroreCalendario, lane.ScheduleStuck, lane.GraphError, CompileError, lane_registers.LaneFull)
+
+
+class Options:
+    def __init__(self, NX, NY, every=1, seeds=(1,), exchange=1, L=14, Lf=4, Sc=4, lane=False, rounds=10, levels=deadlines.LEVELS, shares=SHARES,
+                 transport=None, back=None, depth=lane.DEPTH, search=lane.search.DEFAULTS):
+        for good, what in ((NX >= 1 and NY >= 1 and NX * NY <= compile_lane.CORES, f'torus {NX}x{NY}'), (every >= 1, f'memories in one core out of {every}'),
+                           (seeds, 'no seeds'), (exchange >= 1, f'exchange {exchange}: at least 1 (ISA-v4.md §5.4)'), (L >= 3, f'L {L}: the core wants at least 3'),
+                           (1 <= levels <= deadlines.LEVELS, f'levels {levels}: from 1 to {deadlines.LEVELS}')):
+            if not good:
+                raise CompileError(f'options: {what}')
+        self.NX, self.NY, self.every, self.seeds, self.exchange, self.L, self.Lf, self.Sc = NX, NY, every, tuple(sorted(set(seeds))), exchange, L, Lf, Sc
+        self.lane, self.rounds, self.levels, self.shares, self.depth, self.search = lane, rounds, levels, tuple(shares), depth, search
+        self.transport, self.back = transport, exchange if back is None else back
+
+
+# ---------------------------------------------------------------------------------------------------- one FPGA, one placement
+class Search(lane.search.Search):
+    """the search of the lane compiler, on the graph with the other FPGAs"""
+
+    def __init__(self, part, W, div, o, exchange, deadline):
+        super().__init__(W, div, o.L, o.Lf, o.Sc, o.depth, o.search, lane.Chains(W))
+        self.part, self.exchange, self.deadline = part, exchange, deadline
+
+    def attempt(self, instructions, rounds):
+        broken = self.chains.broken(lane.with_lane(self.div, instructions).core)
+        self.links_checked += len(self.chains.links)
+        if broken:
+            raise lane.search.BrokenCarry(f'{len(broken)} carry links between two places, the first is {broken[0]}')
+        graph = self.graph(instructions)
+        made = lane.search.Candidate(graph, lane.schedule(graph, rounds, self.depth), set(instructions))
+        self.found.append((made.vcpl, frozenset(instructions), rounds))
+        return made
+
+    def graph(self, instructions):
+        return MultiGraph(self.part, self.W, lane.with_lane(self.div, instructions), self.L, self.Lf, self.Sc, self.exchange, self.deadline)
+
+
+class Placed:
+    """an FPGA with its instructions in the cores: `div`, and `fast`, those in the lane"""
+
+    def __init__(self, seed, div, fast, computation, behind):
+        self.seed, self.div, self.fast, self.computation, self.behind = seed, div, fast, computation, behind
+
+
+def place(part, o, seed):
+    """-> Placed; the choice of the lane looks only at the computation, as if the exchange took no time"""
+    W = compila4.senza_non_lette(part)
+    try:
+        div = dividi4.dividi(W, part.esporta, o.NX, o.NY, o.every, seed, 2)
+        s = Search(part, W, div, o, 0, {})
+        best = s.without_lane()
+        if o.lane:
+            fast = s.with_lane(best)
+            best = fast if fast.vcpl < best.vcpl else best
+    except (ErroreDividi, *DOES_NOT_FIT) as e:
+        return f'seed {seed}: {type(e).__name__}: {e}'
+    graph = s.graph(best.instructions)
+    graph.X = o.exchange
+    return Placed(seed, div, best.instructions, best.vcpl, Behind(graph))
+
+
+def length(part, o, placed, deadline):
+    """cycles of the schedule with these deadlines"""
+    s = Search(part, compila4.senza_non_lette(part), placed.div, o, o.exchange, deadline)
+    try:
+        return s.attempt(placed.fast, o.rounds).vcpl
+    except DOES_NOT_FIT:
+        return None
+
+
+def finish(part, o, placed, deadline, first):
+    """-> `emit_multi.Part`, or why the FPGA does not fit. When the registers of the network of a core are not enough, the SENDs towards it leave later,
+    and the schedule is made again"""
+    W = compila4.senza_non_lette(part)
+    graph, margin, R, RN = Search(part, W, placed.div, o, o.exchange, deadline).graph(placed.fast), {}, emit_v5.R, emit_v5.RN
+    try:
+        while True:
+            result, plan = lane.schedule(graph, o.rounds, o.depth), graph.plan
+            outside = [c for c in registri4.scegli(plan, W, R, RN) if c != graph.lane]       # the lane has its own registers
+            if not outside:
+                break
+            for c in outside:
+                pipe, network, constants = plan.parti[c]
+                margin[c] = margin.get(c, -1) + 1
+                if network <= RN or pipe > R - RN or network - plan.picco[c][1] >= RN or margin[c] == len(MARGINS):
+                    raise CompileError(f'registers: core {c} needs {plan.parti[c]} (pipeline, network, constants)')
+            graph.later = {z.n: max(0, plan.prima[z.dest, z.x] - lane.Graph.duration(graph, z) - MARGINS[margin[z.dest]])
+                           for z in graph.nodes if z.tipo == 'invio' and z.dest in margin}
+        if result.vcpl > compile_lane.LONGEST:
+            raise CompileError(f'{result.vcpl} cycles, more than the {compile_lane.LONGEST} of a program')
+        values = lane_registers.allocate(graph, result, o.depth)
+        made = emit_multi.Part(graph, result, values, emit_v5.memory_words(W, o.every), first)
+    except DOES_NOT_FIT as e:
+        return f'seed {placed.seed}: {type(e).__name__}: {e}'
+    longest = max(map(len, [*made.words.values(), *(made.lane['posti'] if made.lane else ())]), default=0)
+    if longest > emit_v5.P:
+        return f'seed {placed.seed}: a program of {longest} words, more than the {emit_v5.P} of a core'
+    made.cycles = result.vcpl
+    return made
+
+
+class First:
+    """first value of a word of state, by name"""
+
+    def __init__(self, values):
+        self.values = values
+
+    def __call__(self, name, j):
+        return self.values[name] >> 16 * j & 0xFFFF
+
+
+# ---------------------------------------------------------------------------------------------------- all of them
+def _call(a):
+    f, part, rest = a
+    if isinstance(part, str):
+        with open(part, 'rb') as h:
+            part = pickle.load(h)
+    return f(part, *rest)
+
+
+class Team:
+    """runs a function on several FPGAs: here, or each one in a process of its own that reads the FPGA from a file (big chips: the graph of one takes a gigabyte)"""
+
+    def __init__(self, parts, processes, folder=None):
+        self.parts, self.processes = {q.p: q for q in parts if q}, processes
+        if processes > 1:
+            for p, q in self.parts.items():
+                name = os.path.join(folder, f'part{p}.pkl')
+                with open(name, 'wb') as h:
+                    pickle.dump(q, h, protocol=4)
+                self.parts[p] = name
+
+    def run(self, f, jobs):
+        """jobs: [(FPGA, arguments)] -> the answers, in order"""
+        calls = [(f, self.parts[p], rest) for p, rest in jobs]
+        if self.processes == 1:
+            return [_call(c) for c in calls]
+        with cf.ProcessPoolExecutor(self.processes, mp_context=multiprocessing.get_context('spawn'), max_tasks_per_child=1) as pool:
+            return list(pool.map(_call, calls))
+
+
+def choose_deadlines(team, o, placed):
+    """-> (deadlines of the shortest program found, its length, what was tried). The first try has no deadline at all"""
+    behinds, live = [x.behind for x in placed.values()], sorted(placed)
+    aim, tried, seen = max(x.computation for x in placed.values()), [], set()
+    best = None
+
+    def attempt(deadline, what):
+        nonlocal best
+        key = tuple(sorted(deadline.items()))
+        if key in seen:
+            return
+        seen.add(key)
+        cycles = team.run(length, [(p, (o, placed[p], deadline)) for p in live])
+        worst = None if None in cycles else max(cycles)
+        tried.append(dict(what, cycles=worst, per_fpga=cycles))
+        if worst is not None and (best is None or worst < best[1]):
+            best = deadline, worst
+    words = {w: 0 for b in behinds for _i, w in b.arriving}
+    attempt(words, dict(share=0))
+    if best is None or best[1] > aim:                       # otherwise the exchange is hidden already
+        aim = deadlines.shortest(behinds, aim, best[1] if best else aim + o.exchange + o.L)
+        for share in o.shares:
+            attempt(deadlines.levels(deadlines.latest(behinds, aim, share)[0], o.levels), dict(share=share, aim=aim))
+    if best is None:
+        raise CompileError('no schedule with any deadline: ' + json.dumps(tried))
+    return *best, tried
+
+
+def load(doc, words, data):
+    p, loader = compile_lane.load(doc, words, data)
+    if loader.lavoro_di_troppo:
+        raise CompileError('the engine would stop at every Vcycle: ' + '; '.join(loader.lavoro_di_troppo))
+    return p, loader
+
+
+def assemble(parts, F, deadline, o):
+    """-> (document, words, lane file, contract program, facts for the report)"""
+    made, why, cycles = None, None, max([q.cycles for q in parts] + [o.L])
+    for Q in QUEUES:
+        doc, words, data = emit_multi.join(parts, F, deadline, cycles, Q, o.exchange)
+        try:
+            p, loader = load(doc, words, data)
+        except CompileError as e:
+            why = e
+            break                                           # a larger Q takes more rows: it cannot help
+        sent = {(f, s): t for f in range(F) for s, t in loader.xsend[f].items()}
+        held = max((o.exchange + o.back + (o.L + max(ts) - min(ts) if ts else 0) for b in doc['lotti']      # the batches of the host too
+                    for ts in [[sent[b['da'], v['casella']] for v in b['voci'] if 'casella' in v]]), default=0)
+        made = doc, words, data, p, loader, held, sent
+        if held <= Q * cycles:
+            break
+    if made is None:
+        raise why
+    doc, words, data, p, loader, held, sent = made
+    last_output = max((sent[b['da'], v['casella']] for b in doc['lotti'] if b['tipo'] == 'uscita' for v in b['voci']), default=None)
+    first_input = min((b['scadenza'] for b in doc['lotti'] if b['tipo'] == 'ingresso'), default=None)
+    late = [cycles + b['scadenza'] - o.L - max(sent[b['da'], v['casella']] for v in b['voci']) for b in doc['lotti'] if b['tipo'] == 'stato']
+    bound = None if o.transport is None else loader.scambio_massimo(o.transport, 2)
+    facts = dict(cycles=doc['vcpl'], exchange=o.exchange, exchange_tolerated=min(late, default=None), exchange_bound=bound,
+                 guaranteed=bound is not None and bound <= o.exchange and held <= doc['Q'] * cycles and doc['isa'] % 100 == 4,
+                 cycles_reactive=cycles if None in (last_output, first_input) else max(cycles, last_output + o.L + 2 * o.exchange - first_input),
+                 queue_copies=doc['Q'], credit=dict(held=held, room=doc['Q'] * cycles), warnings=loader.avvisi,
+                 batches=sum(b['tipo'] == 'stato' for b in doc['lotti']), deadlines=sorted({b['scadenza'] for b in doc['lotti'] if b['tipo'] == 'stato'}))
+    return doc, words, data, p, facts
+
+
+class Program:
+    """`doc`, `words`, `data`: the program; `machine`: as the reference machine reads it; `front`: the chip in parts; `report`: numbers for people"""
+
+
+def compile_chip(f, F, o, keep_dead_state=False, partition=None, processes=1, folder=None, tell=lambda *_: None):
+    t0 = time.time()
+    f, images = f.take_images()
+    removed = []
+    try:
+        if not keep_dead_state:
+            f, removed = morti.togli(f)
+        images = {n: x for n, x in images.items() if n not in set(removed)}
+        fr = fronte.prepara(f.with_images(images) if images else f, F, partition, detto=tell, images=True,
+                            fits=lambda words, limit=None: dividi4.memories_fit(words, o.NX * o.NY, o.every, limit))
+    except morti.ErroreMorti:
+        raise CompileError('no output depends on a register or a memory: use --keep-dead-state') from None
+    except (ErroreLegalizza, fronte.ErroreFronte) as e:
+        raise CompileError(str(e)) from None
+    first = First({n: init for n, (_w, init, _p) in fr.stati.items()})
+    live = [q.p for q in fr.fpga if q]
+    team = Team(fr.fpga, processes, folder)
+    tell(f'front end: words between the FPGAs {fr.info["lette"]}; {time.time() - t0:.0f} s')
+    jobs = [(p, (o, s)) for s in o.seeds for p in live]
+    made, refused = {p: [] for p in live}, []
+    for (p, _a), x in zip(jobs, team.run(place, jobs)):
+        (refused if isinstance(x, str) else made[p]).append(x)
+        tell(f'FPGA {p}: ' + (x if isinstance(x, str) else f'seed {x.seed}, {x.computation} cycles without the exchange, {len(x.fast)} instructions in the lane') +
+             f'; {time.time() - t0:.0f} s')
+    for p in live:
+        if not made[p]:
+            raise CompileError(f'FPGA {p}: no seed fits: {refused}')
+        made[p].sort(key=lambda x: (x.computation, x.seed))
+    while True:
+        placed = {p: made[p][0] for p in live}
+        deadline, cycles, tried = choose_deadlines(team, o, placed)
+        tell(f'deadlines: {[(t.get("share"), t["cycles"]) for t in tried]}; {time.time() - t0:.0f} s')
+        parts = team.run(finish, [(p, (o, placed[p], deadline, first)) for p in live])
+        failed = [p for p, x in zip(live, parts) if isinstance(x, str)]
+        if not failed:
+            break
+        for p, x in zip(live, parts):
+            if isinstance(x, str):
+                refused.append(f'FPGA {p}, {x}')
+                tell(f'FPGA {p}: {x}')
+                made[p].pop(0)
+                if not made[p]:
+                    raise CompileError(f'FPGA {p}: no seed fits: {refused}')
+    out = Program()
+    out.front, out.removed, out.first = fr, removed, first.values
+    out.doc, out.words, out.data, out.machine, facts = assemble(parts, F, deadline, o)
+    if not out.machine.reattivo:
+        raise CheckFailed('a test bench that answers to the outputs would block the machine')
+    errors, counts = verify_multi.check(out.doc, out.words, out.data, fr.fpga, first.values, o.every)
+    if errors:
+        raise CheckFailed(f'the program does not compute the chip: {errors}')
+    if fr.images:
+        out.doc = program_images.attach(out.doc, fr.images, fr.derivati)
+        try:
+            program_images.check(out.doc, fr.di, fr.images, fr.letture)
+            out.machine = modello_v5.Programma(out.doc, out.words, out.data, images=True) if out.doc['isa'] == 105 else lane.MODEL4.Programma(out.doc, out.words, images=True)
+        except (program_images.ImagesError, lane.MODEL4.ErroreV4, modello_v5.ErroreV4, modello_v5.Errore) as e:
+            raise CheckFailed(f'first contents of the memories: {e}') from None
+    out.deadline, out.placed = deadline, placed
+    out.report = dict(isa=out.doc['isa'], fpgas=F, **facts, seeds={p: x.seed for p, x in placed.items()}, computation={p: x.computation for p, x in placed.items()},
+                      tried=tried, refused=refused, counts=counts, words_between_fpgas=fr.info['lette'], early_reads=len(fr.letture),
+                      dead_state_removed=len(removed), torus=[o.NX, o.NY], memories_every=o.every, latencies=dict(L=o.L, Lf=o.Lf, Sc=o.Sc), stop_word=False,
+                      seconds=round(time.time() - t0, 1))
+    return out
+
+
+def main(argv=None):
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('chip')
+    a.add_argument('--fpgas', type=int, default=8)
+    a.add_argument('--torus', required=True, metavar='NXxNY')
+    a.add_argument('--memories-every', type=int, default=4, metavar='N')
+    a.add_argument('--seeds', type=int, nargs='+', default=[1, 2, 3])
+    a.add_argument('--exchange', type=int, required=True, metavar='X', help='cycles from issue + L of the last word of a batch to when it can be read in the other FPGA')
+    a.add_argument('--transport', type=int, metavar='T', help='cycles of the transport alone, to know whether X holds for this program')
+    a.add_argument('--L', type=int, default=14, help='stages of a normal core')
+    a.add_argument('--lane', action='store_true')
+    a.add_argument('--keep-dead-state', action='store_true')
+    a.add_argument('--partition', help='split between the FPGAs already made (NAME.lavoro/divisione.json of the compiler v4)')
+    a.add_argument('--processes', type=int, default=1)
+    a.add_argument('--out', required=True, metavar='NAME')
+    x = a.parse_args(argv)
+    try:
+        NX, NY = map(int, x.torus.split('x'))
+    except ValueError:
+        a.error('--torus wants two numbers, for example 18x18')
+    try:
+        compile_lane.remove_old(x.out)
+        if not 1 <= x.fpgas <= 8:
+            raise CompileError(f'{x.fpgas} FPGAs: from 1 to 8')
+        o = Options(NX, NY, x.memories_every, x.seeds, x.exchange, x.L, lane=x.lane, transport=x.transport)
+        with open(x.chip, encoding='utf-8') as f:
+            chip = fnx.leggi_testo(f.read(), images=True)
+        with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(x.out))) as folder:
+            p = compile_chip(chip, x.fpgas, o, x.keep_dead_state, fronte.divisione_da_file(x.partition, x.fpgas) if x.partition else None,
+                             x.processes, folder, lambda s: print(s, flush=True))
+        compile_lane.write_files(x.out, p)
+    except (CompileError, CheckFailed, lane.search.BrokenCarry, fnx.ErroreFnx, fronte.ErroreFronte, OSError, UnicodeDecodeError) as e:
+        print(f'{type(e).__name__}: {e}', file=sys.stderr)
+        return 1
+    print(json.dumps({k: v for k, v in p.report.items() if k not in ('tried', 'computation')}))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
