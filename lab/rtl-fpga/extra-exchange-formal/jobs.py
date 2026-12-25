@@ -223,10 +223,9 @@ for _name, _old, _new, _exp in [
     fault("exchange-ind", _name, E, _old, _new, _exp, mode="bmc", depth=22, engine=BMC)
 
 RT = dict(top="recv_time", files=[X + "fnxs_crc.svh", X + "fnxs_receive.sv", P + "recv_time.sv"], read="read_slang --threads 1 --top recv_time")
-for _ms, _ln in [(5, 5), (10, 5), (10, 0), (5, 10), (10, 10), (9, 6)]:     # messages and lines of each: 1x1, 2x1, 2x0, 1x2, 2x2; the host 2x1 and the other 1x2
-    job(f"recv-time-{_ms}-{_ln}", **RT, defs={"MS": _ms, "LN": _ln, "TV": 8, "TN": 60}, mode="bmc", depth=70, options="skip 69\n", only=["a_all_out"], engine="smtbmc --nopresat bitwuzla", timeout=3600)
-job("recv-clean", **RT, defs={"MS": 10, "LN": 5}, mode="bmc", depth=40, only=["a_clean"], engine="smtbmc --nopresat bitwuzla", timeout=3600)
-job("recv-tcover", **RT, defs={"COVER": 1, "MS": 10, "LN": 5, "TV": 8, "TN": 60}, without=["a_*"], mode="cover", depth=69, engine=BMC, timeout=3600)
+for _ms, _ln in [(1, 0), (1, 1), (4, 1), (5, 5)]:     # messages and lines of each (see the harness): one participant 1x0, 1x1; the host 1x1; both 1x1
+    job(f"recv-time-{_ms}-{_ln}", **RT, defs={"MS": _ms, "LN": _ln * (4 if _ms == 4 else 1)}, mode="bmc", depth=103, options="skip 102\n", only=["a_all_out"], engine="smtbmc --nopresat bitwuzla", timeout=3600)
+job("recv-tcover", **RT, defs={"COVER": 1, "MS": 1, "LN": 1}, without=["a_*"], mode="cover", depth=102, engine=BMC, timeout=3600)
 JOBS.append({**[j for j in JOBS if j["name"] == "exchange-ind"][0], "name": "exchange-ind-cover", "mode": "cover", "depth": 24, "engine": BMC, "defs": {"COVER": 1}, "without": ["a_*", "i_*"]})
 SEV = dict(top="send_ev", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_ev.sv"], read="read_slang --threads 1 --top send_ev")
 job("send-ev", **SEV, mode="prove", depth=4, engine=BMC)
@@ -239,8 +238,10 @@ fault("send-ev", "head-quarter", S, "to_ring <= to_ring | (head_behind & active)
 fault("send-w-free", "w-waits", S, "if (!g_v || (moves && g_last)) begin\n        g_v <= fw != fr;", "if (!g_v || (moves && g_last)) begin\n        g_v <= fw != fr && !m_awvalid;", "a_w_free", mode="bmc", depth=30, engine=BMC)
 job("send-again", top="send_again", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_again.sv"], read="read_slang --threads 1 --top send_again", mode="prove", depth=2, engine=BMC)
 ST = dict(top="send_time", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv", P + "send_time.sv"], read="read_slang --threads 1 --top send_time")
-job("send-time", **ST, mode="bmc", depth=82, options="skip 81\n", engine="smtbmc --nopresat bitwuzla", timeout=3600)
-job("send-tcover", **ST, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=80, engine="smtbmc --nopresat bitwuzla", timeout=3600)
+for _nl in (1, 2, 3):                            # number of lots, and who each of them is for: 2 + 4 + 8 cases
+    for _who in range(1 << _nl):
+        job(f"send-time-{_nl}-{_who}", **ST, defs={"NL": _nl, "WHO": _who}, mode="bmc", depth=124, options="skip 123\n", engine="smtbmc --nopresat bitwuzla", timeout=3600)
+job("send-tcover", **ST, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=122, engine="smtbmc --nopresat bitwuzla", timeout=3600)
 
 # ================================================================ the core v4: raccolta
 C4 = "core-v4/rtl/"

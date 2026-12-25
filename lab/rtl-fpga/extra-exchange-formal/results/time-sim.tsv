@@ -1,0 +1,5 @@
+module	design	result	runs	of the hardest kind	cycle of the slowest
+send	original	all finish	200000	2456	119
+recv	original	all finish	200000	318	85
+send	fault: the room of the ring never comes back	SEEN by a_all_out			
+recv	fault: a message which was not good is not read again	SEEN by a_all_out			

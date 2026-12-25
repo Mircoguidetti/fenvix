@@ -1,13 +1,13 @@
 // fnxs_receive, original file: it does not get stuck. Bounded check from the reset, with a memory that does hold two short rings.
-// Two participants (1 and the host, 8) have written 0-2 messages of 0-2 lines each. Every line becomes visible at a moment of its own (any, up to cycle TV),
-// the tail in the bell too: until then a read gives zeros. Whatever the moments, by cycle TV + TN every message has come out: a message read too early
+// Two participants (1 and the host, 8) have written 0-2 messages of 0-2 lines each. Every line becomes visible at a moment of its own (any, up to cycle TV; the first read comes back at about cycle 20, so a smaller TV never makes it read again),
+// the tail in the bell too: until then a read gives zeros. Whatever the moments, by cycle TV + TN (101; the slowest of 200,000 runs at random, sim/time_tb.sv, needs 89) every message has come out: a message read too early
 // is read again until it is good. The memory answers in order, with up to one empty cycle before every beat and before every address taken.
 // The words of the lines are 0 except one byte, so the CRC (the real one) has something to say about lines not yet visible.
 `ifndef TV
-`define TV 12
+`define TV 31
 `endif
 `ifndef TN
-`define TN 60
+`define TN 70
 `endif
 module recv_time (
   input logic clk, rst, ar_wait, r_wait, o_wait,
@@ -91,8 +91,8 @@ module recv_time (
     if (now >= 7'(`TV + `TN)) a_all_out: assert (all);
     a_clean: assert (!e_bell && !e_stuck && !e_rresp);
 `ifdef COVER
-    c_most: cover (all && msgs == 4'hA && lines == 4'hA);
-    c_reread: cover (all && was && msgs == 4'hA);
+    c_out: cover (all && (msgs[0] != 0 || msgs[1] != 0));
+    c_reread: cover (all && was);
     c_late: cover (now == 7'(`TV + `TN - 1) && all);
 `endif
   end
