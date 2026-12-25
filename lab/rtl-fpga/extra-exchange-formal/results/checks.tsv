@@ -4,11 +4,10 @@ consegna-cover	cover	30	smtbmc bitwuzla	PASS	24.2
 exchange-ind-cover	cover	24	smtbmc bitwuzla	PASS	3.6	
 passo-bmc	bmc	30	smtbmc yices	ERROR	196.7	 last step 14
 passo-cover	cover	30	smtbmc yices	PASS	13.0	
+passo-prove-a_order	prove	0	abc pdr	PASS	85.5	
+passo-prove-a_state	prove	0	abc pdr	PASS	1.0	
 raccolta-bmc	bmc	20	smtbmc yices	ERROR	196.6	 last step 11
 raccolta-cover	cover	30	smtbmc bitwuzla	PASS	11.7	
-recv-time-10-0	bmc	70	smtbmc --nopresat bitwuzla	ERROR	242.2	 last step 69
-recv-time-10-10	bmc	70	smtbmc --nopresat bitwuzla	ERROR	348.0	 last step 69
-recv-time-5-5	bmc	70	smtbmc --nopresat bitwuzla	PASS	1734.5	
 send-again	prove	2	smtbmc bitwuzla	PASS	5.2	
 send-ev	prove	4	smtbmc bitwuzla	PASS	12.1	
 send-ind	prove	2	smtbmc --keep-going bitwuzla	UNKNOWN	107.4	i_tail last step 0

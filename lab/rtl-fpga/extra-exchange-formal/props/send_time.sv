@@ -1,4 +1,4 @@
-// fnxs_send, original file: it does not get stuck. Bounded check from the reset.
+// fnxs_send, original file: it does not get stuck. Run at random by sim/run_time.py; the solvers I tried ran out of memory (16 GB) or of time.
 // Two participants, 1 and the host (8), with rings of 4 lines only, so that the sender has to wait for room: up to three lots of 1-3 lines, one after the other, and
 // two credits. A reader gives back a ring within RD cycles from the bell. The bus waits at most one cycle for every address and every beat, BRESP comes up to 3 cycles later.
 // By cycle TN (the slowest of 120,000 runs at random, sim/time_tb.sv, needs 115) every line and every credit has gone out and has been announced by a bell. (Bursts and wrap of so short a ring are not looked at here.)
@@ -19,9 +19,6 @@ module send_time (
     assume (rst == !started && n_lots != 0);
     if (started) assume (choice == cq);
     for (int i = 0; i < 3; i++) assume (lot_n[i] != 0);
-`ifdef NL                                       // one case at a time: together they are all the cases (the lots which are not sent do not count)
-    assume (n_lots == 2'(`NL) && {lot_who[2] && n_lots > 2'd2, lot_who[1] && n_lots > 2'd1, lot_who[0]} == 3'(`WHO));
-`endif
   end
   function automatic logic [7:0] name(input logic i); name = i ? 8'd255 : 8'd1; endfunction
   wire on = !rst && now != 0;

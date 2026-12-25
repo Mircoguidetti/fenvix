@@ -19,13 +19,13 @@ Codice provato: commit 48655716, file originali mai toccati. Contratto: `scambio
 | `fnxs_receive` | regole del bus, letture, campanelli, righe, crediti, CRC | provato: 170 proprietà su 170, in un giro unico da zero sul file finale | per sempre | originale, con **8 letture in volo invece di 24** (parametro `NID` del modulo) |
 | `fnxs_receive` | nessuna riga esce due volte; crediti dati quanti ne dice la testata e non di più; errori 2, 5 e 6 segnalati quando servono; contatori | provato: 15 proprietà su 15 | per sempre | come sopra |
 | `fnxs_receive` | le stesse, con le 24 letture vere | in coda | | originale, misure vere |
-| `fnxs_send` | non si blocca: 1-3 lotti da 1-3 righe e 2 crediti verso 2 partecipanti, anello da 4 righe che si riempie; tutto è uscito entro 122 cicli | @ST@ | @STD@ | originale |
-| `fnxs_receive` | non si blocca: messaggi che diventano visibili in momenti qualunque, con riletture; tutto è uscito entro 101 cicli | @RT@ | @RTD@ | originale, 24 letture vere |
+| `fnxs_send` | non si blocca: 1-3 lotti da 1-3 righe e 2 crediti verso 2 partecipanti, con un anello da 4 righe che si riempie; tutto esce e viene annunciato entro 122 cicli | 200.000 corse a caso in Verilator, tutte in tempo (la più lenta: ciclo 119) | non è una prova formale | originale |
+| `fnxs_receive` | non si blocca: 0-2 messaggi da 0-2 righe da 2 partecipanti, visibili in momenti qualunque, con riletture; tutto esce entro 101 cicli | 200.000 corse a caso in Verilator, tutte in tempo (la più lenta: ciclo @SLOW@) | non è una prova formale | originale, 24 letture vere |
 | `fnx4_raccolta` | parole giuste al posto giusto, lotti interi, in ordine, una volta sola | nessuna violazione | @RAC@ | originale, misure piccole |
 | `fnx4_consegna` | righe nuove dentro, vecchie buttate; parole e crediti giusti; solo le scritture dovute | nessuna violazione (con reset di 3 cicli) | @CON@ | originale, misure piccole |
 | `fnx4_passo` | cicli in ordine, scadenze, crediti, pausa, fermata, fine | nessuna violazione | @PAS@ | originale, misure piccole |
 
-Guasti messi apposta: 192 visti su 192. Non sono tutti visti allo stesso modo:
+Guasti messi apposta: 192 visti su 192, più i 2 che bloccano (visti in simulazione). Non sono tutti visti allo stesso modo:
 - 126: una corsa vera, dal reset, arriva a violare proprio la proprietà pensata per quel guasto (8 `exchange_skid`, 22 `exchange_ocl_tap`, 33 `fnxs_exchange`, 20 `fnxs_send`, 43 `fnx4_*`);
 - 30 (8 di `fnxs_send`, 22 di `fnxs_receive`): la prova di quella proprietà non passa più;
 - 36 (15 di `fnxs_send`, 21 di `fnxs_receive`): la prova si rompe in un'altra proprietà, quasi sempre una di dentro su cui quella si appoggia. La prova intera quindi vede il guasto, ma non è dimostrato che la proprietà pensata lo vedrebbe da sola. L'elenco è in `results/step-faults.tsv`.
@@ -81,7 +81,7 @@ Se una di queste non è vera nella macchina reale, la prova non vale per quel ca
 - I due moduli insieme, con la memoria in mezzo: ognuno è provato da solo, e le ipotesi dell'uno sono proprietà dell'altro, ma non c'è una prova formale unica di tutta la catena. Insieme sono solo simulati ("Le prove non sono vuote").
 - Il guscio `exchange_shell` intero, il collegamento vero con AWS, i tempi del circuito.
 - Il CRC non prende tutti gli errori possibili (32 bit): è provato che è calcolato e controllato bene, non che nessuna riga sbagliata possa mai avere lo stesso CRC.
-- "Non si blocca" per `fnxs_send` e `fnxs_receive`: provato solo con casi piccoli e fino a un numero di cicli (tabella sopra); con casi più grandi è una prova a caso. Non è provato per sempre.
+- **"Non si blocca" per `fnxs_send` e `fnxs_receive` non è provato in modo formale**: anche con un messaggio solo il risolutore finiva la memoria (16 GB) o il tempo. Al suo posto ci sono 400.000 corse a caso su casi piccoli, tutte finite in tempo; due guasti che bloccano il modulo sono visti. Come arrivarci: una macchina con più memoria, oppure proprietà di avanzamento provate per induzione come le altre.
 - `fnx4_raccolta`, `fnx4_consegna` e `fnx4_passo`: prove con misure piccole e fino al numero di cicli scritto in tabella; un errore che ha bisogno di più cicli non si vedrebbe.
 
 ## Come rifarlo

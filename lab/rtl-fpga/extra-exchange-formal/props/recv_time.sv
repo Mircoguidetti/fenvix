@@ -1,4 +1,4 @@
-// fnxs_receive, original file: it does not get stuck. Bounded check from the reset, with a memory that does hold two short rings.
+// fnxs_receive, original file: it does not get stuck. Run at random by sim/run_time.py (the solvers I tried ran out of memory, 16 GB, or of time), with a memory that does hold two short rings.
 // Two participants (1 and the host, 8) have written 0-2 messages of 0-2 lines each. Every line becomes visible at a moment of its own (any, up to cycle TV; the first read comes back at about cycle 20, so a smaller TV never makes it read again),
 // the tail in the bell too: until then a read gives zeros. Whatever the moments, by cycle TV + TN (101; the slowest of 200,000 runs at random, sim/time_tb.sv, needs 89) every message has come out: a message read too early
 // is read again until it is good. The memory answers in order, with up to one empty cycle before every beat and before every address taken.
@@ -14,13 +14,7 @@ module recv_time (
   input logic [1:0][1:0] msgs_i, lines_i, input logic [1:0][5:0][4:0] seen_at, input logic [1:0][4:0] bell_at
 );
   localparam int NID = 24;
-  // how many messages and lines: any (0-2), or fixed by the job (MS, LN: a digit in base 4 for the host and one for participant 1), which is much faster
-  wire [1:0][1:0] msgs, lines;
-`ifdef MS
-  assign msgs = 4'(`MS), lines = 4'(`LN);
-`else
-  assign msgs = msgs_i, lines = lines_i;
-`endif
+  wire [1:0][1:0] msgs = msgs_i, lines = lines_i;            // how many messages, and lines in each: any (0-2)
   function automatic logic [3:0] part(input logic i); part = i ? 4'd8 : 4'd1; endfunction
   logic [8:0][63:0] ring; always_comb for (int p = 0; p < 9; p++) ring[p] = {38'd1, 4'(p), 22'd0};
   wire [63:0] my_bell = {38'd1, 4'd15, 22'd0};
