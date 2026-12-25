@@ -1,0 +1,16 @@
+#!/bin/bash
+# Proof 5: a wrapper with a fault put in it, and the bench has to see it. Usage: bash defects.sh WORK HEX NEW_OUT
+#   8 agents, seed 1. late: every output one cycle late (-DFNXG_RITARDO, made for this in guscio_comune.cpp); mem_address, mem_data,
+#   core_port: one wrong bit in one cycle (defect.py). WRAPPER_DIR as in build.sh. The run without a defect is one of the 12 of proof 3.
+source "$(dirname "$0")/common.sh"; W=$(cd "$1" && pwd); HEX=$2; mkdir "$3"; O=$(cd "$3" && pwd); G=${WRAPPER_DIR:-$W/zero.wrapper}
+for d in late mem_address mem_data core_port; do
+  if [ $d = late ]; then bash "$HERE/build.sh" "$W" zero wrapper uvm "$O/$d" -CFLAGS -DFNXG_RITARDO
+  else
+    python3 -I "$HERE/defect.py" "$G/guscio_FnxTop.sv" "$W/zero/tile_tl.svh" $d 100 "$O/$d.sv"
+    WRAPPER_SV=$O/$d.sv bash "$HERE/build.sh" "$W" zero wrapper uvm "$O/$d"
+  fi
+done
+for d in late mem_address mem_data core_port; do echo "$d"; done | HEX=$HEX O=$O HERE=$HERE xargs -P "${PAR:-3}" -I{} bash -c 'echo "8 1" | bash "$HERE/runs.sh" "$O/{}" "$HEX"'
+for d in late mem_address mem_data core_port; do
+  echo "$d | $(sed 's/ | walltime [^|]*//' "$O/$d/lines/"*) | $(grep -h '^DEFECT' "$O/$d/logs/"* || echo 'every cycle')"
+done
