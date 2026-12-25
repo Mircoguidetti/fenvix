@@ -56,11 +56,13 @@ Finite le prove qui sopra, nel ramo comune è entrato il lavoro sui registri scr
 | `by_name.sh`, nuovo: registri letti e scritti per nome su un circuito con una memoria in due pezzi | 1 e 2 FPGA: 200 cicli, 130 e 95 scritture, circa 410.000 bit uguali a Verilator (con 2 FPGA il registro `pc`, che dà l'indirizzo a una lettura anticipata, si può solo leggere). Con un motore che scambia i due pezzi, `genera.py` si ferma |
 | `outside.py`, tutti i passi | 50, 0 sbagliati |
 | `callers.py`; le due impronte | 29 arresti giusti, 0 errori; tutte e due passano |
-| prove dei padroni: `g1-g2` (nomi, largo, x, segno, largo_piu) e `uvm-registers` (regole, messaggi, collegamenti, accessi a caso, modello dei registri, fronte di discesa, guasti messi apposta) | tutte passate: 23 corse, e 76 guasti messi apposta su 76 come attesi |
+| prove dei padroni: `g1-g2` (nomi, largo, x, segno, largo_piu) e `uvm-registers` (regole, messaggi, collegamenti, accessi a caso, modello dei registri, fronte di discesa, guasti messi apposta) | tutte passate: 23 corse, e 76 guasti messi apposta su 76 come attesi. PicoRV32 con accessi a caso: 3.000 cicli. I circuiti `c1` e `c2` li ha rifatti il revisore G: 2.000 cicli ciascuno, uguali |
 | programmi e gusci di `genera.py` senza memorie grandi, contro `df25dcc4`: `dev` e PicoRV32 con 1 e 2 FPGA, `early` con 2 | uguali: cambia solo il nome della cartella scritto nel guscio |
 | `faults.py` | 35 errori messi apposta, 35 visti |
-| memorie da file: `uvm.py`, arresti e guasti (`--graft 6`) | IMAGES |
-| su GitHub: Rocket piccolo nel guscio UVM (`g4`); `prova_semi`, `prova_casi`, `prova_comb_rotto` prima e dopo | GITHUB |
+| memorie da file: `uvm.py`, arresti e guasti (`--graft 6`) | 1 e 2 FPGA, 0 errori; 125 arresti giusti; 68 errori messi apposta, 68 visti |
+| Rocket piccolo nel guscio UVM (`g4/prova_g4.sh small`), su GitHub, corsa 51860979478 | 21.540 cicli, 0 diversi dal chip; i tre errori messi apposta si vedono |
+| `prova_semi` e `prova_comb_rotto` di `g1-g2`, prima e dopo, stessa corsa | passano tutte e due prima e dopo |
+| `prova_casi` di `g1-g2` | CASI |
 | `same.py` contro `df25dcc4`, un circuito su 24 di quelli di prova | 0 diversi in tutte le strade |
 
 Non rifatte: quelle scritte in cima. Le altre prove della prima tabella non usano `g1-g2`, l'unica cartella in cui i file arrivati cambiano qualcosa che c'era già.

@@ -12,6 +12,10 @@ Skill gstack: `review` 1.114.1.0 seguita a mano per intero, con `--all-specialis
 | 3 | revisore esterno C | 0 / 0 / 1 / 2 | **pulito**; corretti tutti |
 | 4 | revisore esterno D | 0 / 0 / 1 / 3 | **pulito**; corretti tutti |
 | 5 | revisore esterno E | 0 / 0 / 0 / 1 | **pulito**; corretto |
+| 6, dopo l'ultima unione | lettura gstack | 0 / 0 / 0 / 0 | niente da correggere |
+| 6 | revisore esterno F | 0 / 0 / 1 / 2 | **pulito**; corretti tutti |
+| 7 | revisore esterno G | 0 / 0 / 0 / 2 | **pulito**; corretti tutti |
+| 8 | revisore esterno H | 0 / 0 / 0 / 0 | **pulito** |
 
 Nessun giro ha trovato un valore sbagliato nel compilatore, nei modelli o nella libreria.
 
@@ -60,3 +64,11 @@ Nessun giro ha trovato un valore sbagliato nel compilatore, nei modelli o nella 
 1. MEDIO: `INNESTO.md` diceva che le altre prove non usano i file arrivati. Non è vero per `g4`, `same.py`, `faults.py`, le memorie da file e tre prove di `g1-g2`. **Corretto:** rifatte, con l'esito nella tabella.
 2. BASSO: con 2 FPGA il registro `pc` di `by_name.v` si può solo leggere, e il commento non lo diceva. **Corretto.**
 3. BASSO: la sezione in cima non parlava dell'ultima unione. **Corretta.**
+
+## Giro 7
+**Revisore G**, nuovo, sulle correzioni del giro 6 e sui numeri. Ha rifatto `callers.py` sui file uniti e confrontato i numeri con i registri delle corse. **Pulito**: 0 critici, 0 alti, 0 medi.
+1. BASSO: i circuiti `c1` e `c2` di `uvm-registers` non erano stati rifatti, e PicoRV32 aveva girato 1.000 cicli e non 3.000, senza dirlo. **Corretto:** `c1` e `c2` li ha rifatti lui, uguali; PicoRV32 rifatto con 3.000 cicli, uguale.
+2. BASSO: la tabella in cima si fermava al giro 5. **Corretta.**
+
+## Giro 8
+**Revisore H**, nuovo, sulle correzioni del giro 7: nessun rilievo. **Pulito.** `prova_casi` girava ancora: il suo esito è stato scritto dopo.
