@@ -23,7 +23,7 @@ Codice in `lab/rtl-fpga/small-cl/`, documenti qui. Il disegno è in `PIANO.md`; 
 | D. Programma delle 20 ore | `host/run.c` (`small_run memory`, `short`, `long`) | `memory` e `short` provati; `long` provato solo in piccolo, fermato a metà; `payload.sh` **non scritto** |
 | E. Sintesi per l'immagine FPGA | `aws/`, `tests/test_commands.py` | scritto e provato |
 
-Le registrazioni non sono nel repo: si rifanno in meno di 2 minuti con `record.py`.
+Le registrazioni non sono nel repo: si rifanno in circa 2 minuti con `record.py`. Rifatte dopo aver unito `claude/agenti` (a8b7f4ab, con l'innesto A delle memorie da file): 84 file, tutti identici, quindi le prove valgono anche lì.
 
 ## 2. Come si rilancia
 Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` in un venv e un `tclsh` 8.6 (qui: il pacchetto `tk` 8.6.13 di conda-forge aperto in una cartella, senza installare niente). Variabili: `AWS_FPGA`, `FNX_KIT_BASE`, `FNX_AWSCLI`, `FNX_TCLSH`, `FNX_YOSYS`, `SMALL_BUILD`.
@@ -31,7 +31,7 @@ Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` 
 | Comando, da `lab/rtl-fpga/small-cl/` | Durata, 4 processi | Esito |
 | --- | --- | --- |
 | `python3 tests/record.py CARTELLA` | 2 minuti | 24 su 24 uguali al modello |
-| `python3 tests/on_the_circuit.py good CARTELLA` | 9 minuti | @GOOD |
+| `python3 tests/on_the_circuit.py good CARTELLA` | 9 minuti | 60 su 60 |
 | `python3 tests/on_the_circuit.py faults CARTELLA` | 6 minuti | 47 su 47 |
 | `python3 tests/on_the_circuit.py stop CARTELLA` | 2 minuti | passa |
 | `python3 tests/test_commands.py` | circa 15 minuti | 29 gruppi, 28 giusti; vedi sotto |
