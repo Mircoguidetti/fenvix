@@ -29,6 +29,7 @@ exchange, lines for a participant that is off
 exchange, credits for a participant that is off
 exchange, error 6 never
 core, NOP oltre la fine del periodo non segnalato
+core, host: errore x muto
 core, host: errore y muto
 core, host: due arrivi muto
 core, host: coda vuota muto
@@ -68,8 +69,6 @@ exchange, queue towards itself without margin
 exchange, queue towards the delivery that overflows
 core, agenda: due periodi avanti
 core, raccolta: copie oltre Q
-core, raccolta: una copia sola
-core, uscita: riga persa se la porta non è pronta
 
 [only slower] the values and the order stay right: only the times or the counters change
 exchange, `head` given back at half a ring and not at a quarter
@@ -114,6 +113,7 @@ core, ingressi fermi aspettati
 core, parola della fermata non tenuta
 exchange, `rx_pronto` ignored at the output
 core, host: ciclo riletto sbagliato
+core, host: scrive i registri in corsa
 core, host: ingressi fermi riletti sbagliati
 core, host: maschera riletta sbagliata
 core, core senza memoria che dice di averla

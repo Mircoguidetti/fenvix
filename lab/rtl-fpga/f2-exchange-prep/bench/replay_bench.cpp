@@ -3,6 +3,9 @@
 // The AWS SDK is the one of exchange-shell/tests/cores_sdk.h: register accesses are OCL transactions, waits are clock cycles, the ring files are pages
 // of the simulated memory. A library, driven by tests/record_replay.py, which also compares the state of the cores with the C++ model.
 #include "Vcores_top.h"
+#ifdef F2X_STUCK
+#include "Vcores_top_f2x_stuck.h"
+#endif
 #include "verilated.h"
 #ifdef F2X_MOVED
 #include "verilated_cov.h"
@@ -11,6 +14,7 @@
 #include "mixed_platform.h"
 #include "ocl_driver.h"
 #include "replay.h"
+#include <array>
 #include <atomic>
 #include <memory>
 #include <stdexcept>
@@ -19,8 +23,12 @@
 double sc_time_stamp() { return 0; }
 namespace {
 constexpr uint32_t REG = 0x80000000u, DEPARTURES = REG | 5u << 28;                              // the host port of the v4 core, as in real_cores.cpp
-enum { G_START = 1, G_ERRORS = 3, G_N = 7, G_MASK = 8, G_STILL = 10 };
+enum { G_START = 1, G_ERRORS = 3, G_DONE = 5, G_N = 7, G_MASK = 8, G_STILL = 10 };
 
+#ifdef F2X_STUCK
+struct Held { std::vector<std::pair<int, int>> bits; bool tell = false; std::vector<int> wide = std::vector<int>(1024); std::vector<std::array<uint32_t, 32>> ones = std::vector<std::array<uint32_t, 32>>(1024); };
+Held held;
+#endif
 struct RealCores {                         // the name that cores_sdk.h expects
   static thread_local RealCores *now;
   int F = 1;                               // FPGAs that the SDK lists
@@ -29,12 +37,15 @@ struct RealCores {                         // the name that cores_sdk.h expects
   std::vector<std::pair<uint32_t, uint64_t>> image, state; uint32_t run_address = 0, vcycles = 0, mask = 0, until = 0; std::vector<uint32_t> departures;
   int every, start_run = -1; bool strict = true, skip_load = false, skip_rst = false;
   int fault_round = -1, fault_wait = 0, rounds_begun = 0; peer_fault fault{}; int fault_from = -1;                    // a fault in one round, some loops after its start
-  uint64_t rereads = 0, cycles_running = 0;
+  uint64_t rereads = 0, cycles_running = 0; uint32_t done = 0;                    // Vcycles that the machine has done before this round
   [[noreturn]] void bad(const std::string &s) { throw std::runtime_error("cycle " + std::to_string(mem.cycle) + ": " + s + (mem.errors ? " | " + mem.first_error : "")); }
 
   RealCores(int N_, int R_, uint64_t seed, const Timing &t, int every_) : N(N_), R(R_), rng(seed), mem((size_t)9 * XS_PAGE, 0x4000000000ull, rng), every(every_) {
     now = this; mem.t = t; Verilated::randReset(2); Verilated::randSeed((int)(seed % 0x7FFFFFFE) + 1);
     x.reset(new Vcores_top);                 // after the seed: the registers without a reset start at random
+#ifdef F2X_STUCK
+    { auto &h = x->__PVT__f2x_stuck->held; for (int i = 0; i < 1024; i++) for (int k = 0; k < 32; k++) h[i][k] = 0; for (auto &b : held.bits) h[b.first][b.second / 32] |= 1u << b.second % 32; x->__PVT__f2x_stuck->tell = held.tell; }
+#endif
     for (auto &b : mem.m) b = (uint8_t)rng.g();
     mem.zone_of.assign(9, ~0ull);            // no ring yet: a write now goes nowhere
     x->rst = x->rst_core = 1; x->h_req = x->h_we = 0; ocl_quiet(*x);
@@ -104,7 +115,7 @@ struct RealCores {                         // the name that cores_sdk.h expects
     return 0;
   }
   int start(uint16_t run) {
-    port(REG | G_N, true, vcycles); port(REG | G_MASK, true, mask); port(REG | G_STILL, true, 0); start_run = run;
+    port(REG | G_N, true, vcycles); port(REG | G_MASK, true, mask); port(REG | G_STILL, true, 0); start_run = run; done = (uint32_t)port(REG | G_DONE, false, 0);
     fault_wait = rounds_begun++ == fault_round ? 30 : 0;
     return 0;
   }
@@ -121,6 +132,7 @@ struct RealCores {                         // the name that cores_sdk.h expects
     for (int i = 0; i < 20000; i++) { if (i % 100 == 0) { bool empty = true; for (uint32_t d : departures) empty = empty && port(d, false, 0) == 0; if (empty) break; if (i > 19000) bad("a credit has not come back to the machine"); } step(); }
     if (x->o_j != until) bad("stopped at Vcycle " + std::to_string(x->o_j) + ", the model at " + std::to_string(until));
     if (x->o_errore) bad("error set in the machine");
+    if ((uint32_t)port(REG | G_DONE, false, 0) - done != until) bad("the machine has not counted " + std::to_string(until) + " Vcycles");
     uint32_t e = m.host.p.read(&m, R, FNXS_R_ERRORS); if (e) bad("errors of the exchange " + std::to_string(e));
     for (auto &w : state) { uint64_t v = port(w.first, false, 0); if (v != w.second) { char s[120]; snprintf(s, sizeof s, "state at 0x%x: machine %lx, model %lx", w.first, (unsigned long)v, (unsigned long)w.second); bad(s); } }
     return 0;
@@ -132,6 +144,14 @@ template <class G> int attempt(RealCores *b, G g) { RealCores::now = b; try { re
 }  // namespace
 
 extern "C" {
+#ifdef F2X_STUCK
+// tests/stuck.py: the bits of the registers that the next circuit holds at 0; and, if asked, how wide the registers that are written are, and which bits are ever 1
+int f2x_tell(int id, int width, const svBitVecVal *v) { int &w = held.wide.at(id); w = w && w != width ? -1 : width; for (int i = 0; i * 32 < width; i++) held.ones.at(id)[i] |= v[i]; return 0; }
+void r_hold(int id, int bit) { if (id < 0) held = Held(); else held.bits.push_back({id, bit}); }
+void r_tell(int on) { held.tell = on; }
+int r_wide(int id) { return held.wide.at(id); }
+int r_one(int id, int bit) { return held.ones.at(id)[bit / 32] >> bit % 32 & 1; }
+#endif
 void *r_new(int N, int R, uint64_t seed, const double *t, int every) {
   Timing q; q.lr0 = (uint32_t)t[0]; q.lr1 = (uint32_t)t[1]; q.v1 = (uint32_t)t[2]; q.in_order = t[3] != 0; q.pieces = t[4] != 0; q.ready = (uint32_t)t[5]; q.measured = t[6] != 0;
   if (q.measured) { q.rate_r = 0.79; q.rate_w = 0.894; q.lw0 = q.lw1 = 52; }

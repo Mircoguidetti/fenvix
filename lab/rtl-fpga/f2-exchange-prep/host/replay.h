@@ -103,7 +103,7 @@ struct replay_board {                          /* what only the owner of the rea
   int (*load)(void *ctx, uint16_t run);        /* the cores as at the start of the recording, with the run number BEFORE this one (ISA v4 §5.6): lots of
                                                 * this run may come before `start`, and wait */
   int (*start)(void *ctx, uint16_t run);       /* start it, for the Vcycles and with the mask of the recording */
-  int (*check)(void *ctx);                     /* after the round: the machine has stopped where it should, with the right state and no errors
+  int (*check)(void *ctx);                     /* after the round: the machine has stopped where it should, has counted its Vcycles (register 5), with the right state and no errors
                                                 * of its own. The errors of the exchange (its register 4) are read here, after this */
   uint64_t (*now_us)(void *ctx);               /* called at every loop; ~0: the board has failed */
 };

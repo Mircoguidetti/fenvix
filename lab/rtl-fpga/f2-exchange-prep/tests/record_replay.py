@@ -129,7 +129,18 @@ def library(conf, W, lim, broken=None):
     source = [os.path.join(r4.RTL, 'fnx4.vlt'), *r4.FUORI, *(os.path.join(r4.RTL, n) for n in r4.NOSTRI),
               *(os.path.join(real_cores.RTL, n) for n in ('fnxs_exchange.sv', 'fnxs_send.sv', 'fnxs_receive.sv')),
               *(os.path.join(cores.RTL, n) for n in cores.OURS), *(os.path.join(SHELL_TESTS, n) for n in ('bench_top.sv', 'cores_top.sv'))]
-    if broken:
+    held = broken == 'held'                                                       # every register with a bit that can be held at 0 (stuck.py)
+    if held:
+        FUNCTIONS.update({'r_hold': (None, [I, I]), 'r_wide': (I, [I]), 'r_one': (I, [I, I]), 'r_tell': (None, [I])})
+        import stuck
+        new, _ids, _free = stuck.instrumented(source)
+        for i, x in enumerate(source):
+            if os.path.basename(x) in new:
+                source[i] = os.path.join(BUILD, 'held', os.path.basename(x))
+                patches.write(source[i], new[os.path.basename(x)])
+        source.insert(1, os.path.join(BUILD, 'held', 'f2x_stuck.sv'))
+        patches.write(source[1], stuck.PACKAGE)
+    elif broken:
         path, *change = BROKEN[broken]
         i = next(i for i, x in enumerate(source) if os.path.basename(x) == os.path.basename(path))
         text = patches.patched(source[i], list(zip(change[::2], change[1::2])))
@@ -154,7 +165,7 @@ def library(conf, W, lim, broken=None):
         obj = os.path.join(model, 'obj')
         if not os.path.exists(os.path.join(obj, 'done')):
             shutil.rmtree(obj, ignore_errors=True)
-            r4._esegui(['verilator', '--cc', '--build', '-j', '2', '--Mdir', obj, '--top-module', 'cores_top', '-Wno-fatal', '--x-assign', 'unique', '--x-initial', 'unique', *(['--coverage-toggle', '--coverage-underscore', '--coverage-max-width', '4096'] if moved else []),
+            r4._esegui(['verilator', '--cc', '--build', '-j', '2', '--Mdir', obj, '--top-module', 'cores_top', '-Wno-fatal', *(['-Wno-ENUMVALUE'] if held else []), '--x-assign', 'unique', '--x-initial', 'unique', *(['--coverage-toggle', '--coverage-underscore', '--coverage-max-width', '4096'] if moved else []),
                         *(f'-G{k}={v}' if k != 'SENZA_MEM' else f"-G{k}=2048'h{v:x}" for k, v in par.items()), f'-I{real_cores.RTL}', '-CFLAGS', '-fPIC -O2', *source])
             open(os.path.join(obj, 'done'), 'w').close()
         if not os.path.exists(lib):
@@ -163,7 +174,7 @@ def library(conf, W, lim, broken=None):
             for c in c_files:
                 objects.append(os.path.join(folder, os.path.basename(c)[:-1] + 'o'))
                 r4._esegui(['gcc', '-std=c11', '-O2', '-msse4.2', '-fPIC', '-Wall', '-Wextra', '-Werror', '-I', cores.SDK, '-include', os.path.join(SHELL_TESTS, 'cores_redirect.h'), '-c', c, '-o', objects[-1]])
-            r4._esegui(['g++', '-std=c++17', '-O2', '-msse4.2', '-shared', '-fPIC', *(['-DF2X_MOVED'] if moved else []), '-I', obj, '-I', inc, '-I', os.path.join(inc, 'vltstd'), '-I', SHELL_TESTS, '-I', HOST, '-I', bench,
+            r4._esegui(['g++', '-std=c++17', '-O2', '-msse4.2', '-shared', '-fPIC', *(['-DF2X_MOVED'] if moved else []), *(['-DF2X_STUCK'] if held else []), '-I', obj, '-I', inc, '-I', os.path.join(inc, 'vltstd'), '-I', SHELL_TESTS, '-I', HOST, '-I', bench,
                         '-I', cores.SDK, os.path.join(ROOT, 'bench', 'replay_bench.cpp'), *objects, os.path.join(obj, 'Vcores_top__ALL.a'), os.path.join(obj, 'libverilated.a'),
                         '-Wl,-Bsymbolic', '-pthread', '-latomic', '-o', lib + '.tmp'])
             os.replace(lib + '.tmp', lib)

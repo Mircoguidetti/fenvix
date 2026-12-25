@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import record_replay as rr  # noqa: E402
 
-PROGRAMS = [('early', 0, 2), ('dense', 22, 2), ('dense', 32, 3), ('dense', 2, 3), ('dense', 4, 8), ('long', 0, 2), ('stop', 0, 2), ('pauses', 0, 2), ('many', 0, 8), ('dense', 14, 8), ('code', 0, 2), ('host', 0, 8),
+PROGRAMS = [('early', 0, 2), ('dense', 22, 2), ('dense', 32, 3), ('dense', 2, 3), ('dense', 4, 8), ('long', 0, 2), ('stop', 0, 2), ('pauses', 0, 2), ('many', 0, 8), ('dense', 14, 8), ('code', 0, 2), ('host', 0, 8), ('dense', 0, 2),
             *((k, 0, 2) for k in rr.programs.OURS if k.startswith('l-'))]
 # {size: (what at least one program reaches, why)}; 8 FPGAs must also run on: RUNS_ON Vcycles
 WANTED = {'fpgas': (8, 'the most of the contract'), 'vcycles': (257, 'a counter of 8 bits is not enough'), 'period': (65535, 'the most of the circuit'),
@@ -38,6 +38,7 @@ STEPS, COLLECTS, DELIVERS, RECEIVES, SENDS = (os.path.join(CORE, 'fnx4_passo.sv'
 OURS = {                                       # those that the reviews have added
     'ours, bit 11 of the length of the program stuck at 0': (os.path.join(CORE, 'fnx4_core.sv'), 'plen <= h_wd[PB:0];', "plen <= h_wd[PB:0] & (PB+1)'(~(1 << 11));"),
     'ours, bit 9 of the lot number stuck at 0': (COLLECTS, 'tx_lotto <= d_capo[fl_lotto][23:8];', "tx_lotto <= d_capo[fl_lotto][23:8] & 16'hFDFF;"),
+    'ours, agenda: 12 bits of the cycle': (STEPS, 'voce[15:0] == t;', "{4'b0, voce[11:0]} == t;"),
     'ours, 8 bits of the Vcycles of the run': (STEPS, 'n_corsa <= n_corsa + 1;', "n_corsa <= {24'd0, 8'(n_corsa + 1)};"),
     **{f'ours, delivery: {b} bits of the line': (DELIVERS, "HB'(i_riga)] <=", f"HB'(i_riga[{b - 1}:0])] <=") for b in (4, 5)},
     **{f'ours, collection: {b} bits of the line': (COLLECTS, 'p_riga = pu[29:22]', f"p_riga = {{{8 - b}'b0, pu[{21 + b}:22]}}") for b in (4, 5)},

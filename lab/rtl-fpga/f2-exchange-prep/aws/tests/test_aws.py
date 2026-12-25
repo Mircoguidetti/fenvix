@@ -579,6 +579,15 @@ exit "$code"
         assert bool(done) == ("non" not in says), w.objects()
         assert not done or tarfile.open(blob(w, done[0])).getmember("out/made_by_run")
         assert ("non riuscito" in w.lines) == codes.startswith("2"), w.lines
+    # a tar that takes 90 minutes: the hourly copy is given up, and the run still ends at its limit
+    with open(b + "/tar", "w") as f:
+        f.write(f"""#!/bin/bash
+[[ "$2" != *partial* ]] || exec sleep 90
+exec /usr/bin/env -i PATH=/usr/bin:/bin tar "$@"
+""")
+    run_machine(w, "END|tempo massimo|salvato", FAST, 1, FAKE_RUN="forever", PATH=f"{b}:{w.env['PATH']}")
+    at = int(re.search(r"FNX\|run\|(\d+)s\|time", w.lines)[1])
+    assert at < 75, f"stopped at minute {at}\n{w.lines}"
 
 
 def test_machine_too_much(w):

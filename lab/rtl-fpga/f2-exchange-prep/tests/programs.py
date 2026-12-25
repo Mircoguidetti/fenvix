@@ -166,14 +166,14 @@ def host_lots(c, F=8, PER=64, V=700):
     return doc, code
 
 
-def long_code(c, WORDS=3000, V=3400):
+def long_code(c, WORDS=3000, V=5000):
     """2 FPGAs. Core 0 of FPGA 0 has a program of about 3,000 words (the circuit takes 4,096); at its end it counts. The count goes to the host and to FPGA 1, which gives it back to the host.
-    FPGA 1 also waits, at cycle 2,056, for an input lot that it adds up and gives back: the deadline before is at 50, so a cycle of 10 or 11 bits (2,056 becomes 8) goes by without waiting."""
+    FPGA 1 also waits, at cycle 4,104, for an input lot that it adds up and gives back: the deadline before is at 50, so a cycle of 10, 11 or 12 bits (4,104 becomes 8) goes by without waiting."""
     code = {(0, 0): [(i, 'ADD', dict(rd=100 + i % 1600, a=1, b=1)) for i in range(WORDS)], (1, 0): [(60, 'XRCV', dict(rd=20, posto=0)), (80, 'ADD', dict(rd=13, a=13, b=20)), (100, 'ADD', dict(rd=14, a=13, b=1)), (120, 'XSEND', dict(slot=2, a=14)),
-            (2070, 'XRCV', dict(rd=21, posto=1)), (2090, 'ADD', dict(rd=15, a=15, b=21)), (2110, 'ADD', dict(rd=16, a=15, b=1)), (2130, 'XSEND', dict(slot=3, a=16))]}
+            (4120, 'XRCV', dict(rd=21, posto=1)), (4140, 'ADD', dict(rd=15, a=15, b=21)), (4160, 'ADD', dict(rd=16, a=15, b=1)), (4180, 'XSEND', dict(slot=3, a=16))]}
     code[0, 0] += [(WORDS + 20, 'ADD', dict(rd=39, a=39, b=1)), (WORDS + 40, 'ADD', dict(rd=50, a=39, b=1)), (WORDS + 80, 'XSEND', dict(slot=0, a=39)), (WORDS + 90, 'XSEND', dict(slot=1, a=50))]
     regs = dict(r19=dict(w=16, padrone=[[0, 0, 39]], copie=[]), s=dict(w=16, padrone=[[1, 0, 13]], copie=[]), q=dict(w=16, padrone=[[1, 0, 15]], copie=[]))
-    lots = [dict(tipo='ingresso', da='host', a=1, scadenza=2056, voci=[dict(ingresso=['i', 0], posti=[[0, 1]])]), dict(tipo='uscita', da=1, a='host', voci=[dict(casella=3, uscita=['z', 0])]),
+    lots = [dict(tipo='ingresso', da='host', a=1, scadenza=4104, voci=[dict(ingresso=['i', 0], posti=[[0, 1]])]), dict(tipo='uscita', da=1, a='host', voci=[dict(casella=3, uscita=['z', 0])]),
             dict(tipo='stato', da=0, a=1, scadenza=50, voci=[dict(casella=0, stato=['r19', 0], posti=[[0, 0]])]), dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1, uscita=['p', 0])]), dict(tipo='uscita', da=1, a='host', voci=[dict(casella=2, uscita=['o', 0])])]
     doc, code = real_cores.prove4.a_mano(dict(NX=c['NX'], NY=c['NY'], L=c['L']), code, lots, F=2, Q=2, vcpl=V, registri=regs, cassetta={(1, 0): [[0, 0]]}, ingr=dict(i=dict(w=16)), uscite=dict(p=dict(w=16, parole=[[0, 0, 50]]), o=dict(w=16, parole=[[1, 0, 14]]), z=dict(w=16, parole=[[1, 0, 16]])))
     first = {(0, 0): [[1, 1], [39, 0]], (1, 0): [[1, 1], [13, 0], [15, 0]]}
