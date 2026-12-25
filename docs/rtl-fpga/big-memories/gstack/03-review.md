@@ -17,6 +17,7 @@ Skill gstack: `review` 1.114.1.0 seguita a mano per intero, con `--all-specialis
 | 8 | revisore esterno H | 0 / 0 / 0 / 4 | **pulito**; corretti tutti |
 | 9 | revisore esterno I | 0 / 0 / 0 / 2 | **pulito**; corretti tutti |
 | 10 | revisore esterno L | 0 / 0 / 0 / 1 | **pulito**; corretto |
+| 11 | revisore esterno M | 0 / 0 / 0 / 0 | **pulito**, sulle ultime frasi: niente da correggere |
 
 Nessun giro ha trovato un valore sbagliato.
 

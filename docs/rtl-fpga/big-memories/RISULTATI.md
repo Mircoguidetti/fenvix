@@ -92,5 +92,6 @@ Tutto in [gstack/03-review.md](gstack/03-review.md). Skill gstack `review` compl
 | 8 | 0 / 0 / 0 / 4 | pulito |
 | 9 | 0 / 0 / 0 / 2 | pulito |
 | 10 | 0 / 0 / 0 / 1 | pulito |
+| 11 | 0 / 0 / 0 / 0 | pulito, niente da correggere |
 
 Nessun giro ha trovato un valore sbagliato. Deciso da Claude, da rivedere: la forma del taglio (fette da 16 bit, poi banchi) e il taglio **dopo** le letture anticipate.
