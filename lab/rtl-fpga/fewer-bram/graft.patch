@@ -1126,7 +1126,7 @@ index 964325c3..2761cf4b 100644
          exe, seeds, cycles = (bridge.reset_exe(), 2 if quick else 24, 4000000 if quick else 10000000) if group == 'reset' else (bridge.port_exe(), 1 if quick else 4, 1000000 if quick else 5000000)
          res = list(pool.map(bridge.bench, *zip(*[(exe, s, cycles) for s in range(seeds)][k::n]))) if range(seeds)[k::n] else []
 diff --git a/lab/rtl-fpga/cl-v4-exchange/sources.txt b/lab/rtl-fpga/cl-v4-exchange/sources.txt
-index 2378d89a..7526ae0f 100644
+index 6690e7cc..e908cc53 100644
 --- a/lab/rtl-fpga/cl-v4-exchange/sources.txt
 +++ b/lab/rtl-fpga/cl-v4-exchange/sources.txt
 @@ -5,11 +5,11 @@ cl core-v4/rtl/fnx4.vlt 5076fab51bebaa27b401684615c56504cbd7cd498c62511b63815b0e
@@ -1371,7 +1371,7 @@ index 382408b2..7564415b 100644
      print('\n'.join(lines))
      if a.save:
 diff --git a/lab/rtl-fpga/cl-v4-merge/fault_in_real_file.py b/lab/rtl-fpga/cl-v4-merge/fault_in_real_file.py
-index 5ecab988..e5601ebd 100644
+index 5ecab988..e1d21f82 100644
 --- a/lab/rtl-fpga/cl-v4-merge/fault_in_real_file.py
 +++ b/lab/rtl-fpga/cl-v4-merge/fault_in_real_file.py
 @@ -25,11 +25,14 @@ QUICK = ['run_tests.py', '--quick', '--processes', '2']
@@ -1391,6 +1391,15 @@ index 5ecab988..e5601ebd 100644
      'bridge': (SHELL + 'fnx4_cl.sv', "OCL_RST_CORE = 32'h30", "OCL_RST_CORE = 32'h2C", 'the reset of the cores at another address', ('bridge', 'reset', 'full:8')),
      'machine': (SHELL + 'fnx4_per_cl.sv', 'n_wd <= h_wd;', 'n_wd <= {h_wd[31:0], h_wd[63:32]};', 'the halves of a word exchanged', ('port', 'mirror:0')),
      'top': (SHELL + 'fnx_cl_f2.sv', 'logic [7:0]   tx_a, tx_riga', 'logic [6:0]   tx_a, tx_riga', 'a wire of the exchange too narrow', ('lint', 'mirror:0')),
+@@ -51,7 +54,7 @@ def test(root, name):
+     env = {k: v for k, v in os.environ.items() if k != 'XCL_RTL'} | dict(XCL_BUILD=os.path.join(root, 'build', name.replace(':', '-')), PYTHONDONTWRITEBYTECODE='1')
+     first = next(i for i, f in enumerate(run_faults.FAULTS) if f[0] == 'core')
+     args = {'space': ['space.py'], 'faults': ['run_faults.py', str(first)]}.get(name, [*QUICK, name])
+-    r = subprocess.run([sys.executable, *args], cwd=os.path.join(root, CL), capture_output=True, text=True, env=env, timeout=1500)
++    r = subprocess.run([sys.executable, *args], cwd=os.path.join(root, CL), capture_output=True, text=True, env=env, timeout=5400)       # space.py: 12 minutes alone, more than 25 on a busy machine
+     said = [x for x in r.stdout.splitlines() if x.startswith({'space': 'NOT PASSED', 'faults': 'WRONG  nothing changed'}.get(name, 'WRONG'))]
+     if r.returncode and not said:
+         raise RuntimeError(f'{name} stops: {(r.stdout + r.stderr)[-600:]}')
 diff --git a/lab/rtl-fpga/cl-v4-merge/memory_mask_check.py b/lab/rtl-fpga/cl-v4-merge/memory_mask_check.py
 index 912ca0b2..3434163e 100644
 --- a/lab/rtl-fpga/cl-v4-merge/memory_mask_check.py
