@@ -45,7 +45,7 @@ def main():
     ap.add_argument('--quick', action='store_true', help='only the lists, without the simulations (prova_faults.py)')
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
-    for x in 'copy', 'macro', 'still', 'added', 'uses', 'uvm', 'parts', 'both':      # list_binds.py wants a new folder
+    for x in 'copy', 'macro', 'still', 'added', 'uses', 'uvm', 'parts', 'both', 'both_macro':      # list_binds.py wants a new folder
         shutil.rmtree(os.path.join(a.work, x), ignore_errors=True)
     wrong, sv = [], [f'{a.gen}/guscio_chip.sv']
 
@@ -110,13 +110,20 @@ def main():
                  ('my.sv', '`include "both.svh"\n' + open(chip).read().replace('module chip', 'module my__chip')),
                  ('more.sv', 'bind my__chip far m(.clk(clk), .x(q));\n'),
                  ('far.sv', 'module far(input clk, input [7:0] x); in_far: assert property (@(posedge clk) x != 8\'h12); endmodule\n'
-                            'bind my__chip far two(.clk(clk), .x(y));\n'), ('more.f', os.path.join(lib, 'more.sv') + '\n'),
+                            '`define IN(NAME) bind my__chip far NAME(.clk(clk), .x(y));\n`ifdef IN_MACRO\n`IN(two)\n`else\n'
+                            'bind my__chip far two(.clk(clk), .x(y));\n`endif\n'), ('more.f', os.path.join(lib, 'more.sv') + '\n'),
                  ('tb.sv', '`define BENCH\n`include "both.svh"\nmodule tb; reg clk = 0, rst = 1; reg [7:0] d = 0; wire [7:0] q, y; wire even;\n'
                            '  my__chip dut(clk, rst, d, q, y, even);\nendmodule\n')):
         with open(os.path.join(lib, f), 'w') as fh:
             fh.write(x)
-    both = LB.run('my__chip', [os.path.join(lib, 'my.sv')], [os.path.join(lib, 'tb.sv')], 'tb', ['-y', lib, '-f', os.path.join(lib, 'more.f')], os.path.join(a.work, 'both'))
+    args = 'my__chip', [os.path.join(lib, 'my.sv')], [os.path.join(lib, 'tb.sv')], 'tb'
+    both = LB.run(*args, ['-y', lib, '-f', os.path.join(lib, 'more.f')], os.path.join(a.work, 'both'))
     check([x.split()[0] for x in both] == ['REMOVED', 'assert', 'KEPT', 'assert', 'KEPT', 'assert', 'USE', 'NOT'], f'binds in files that are not only of the bench: {len(both)} lines')
+    try:
+        LB.run(*args, ['-DIN_MACRO', '-y', lib, '-f', os.path.join(lib, 'more.f')], os.path.join(a.work, 'both_macro'))
+        check(False, 'a bind in a macro of a library stops')
+    except LB.BindError as e:
+        check('comes from a macro' in str(e), f'a bind in a macro of a library stops: {e}')
     uses = LB.run('chip', [chip], [os.path.join(B, 'tb_added.sv')], 'tb', ['-DUSES', '-y', os.path.join(B, 'lib')], os.path.join(a.work, 'uses'), sv)
     check(sum(x.startswith('DOES NOT BUILD without the removed') for x in uses) == 1 and uses[0].startswith('REMOVED'), 'a bench that uses an interface that goes')
     # a real UVM bench, its files with a path from here: `uvm_info has the name of the file, the types and random variables of the bind go

@@ -55,7 +55,7 @@ def plain(text):
 
 def expand(files, options):
     """-> (the text after the macros, without comments and strings; for each line of it, the file and the line in the source)"""
-    r = subprocess.run([V._verilator(), '-E', '--timing', '--assert', *options, *files], capture_output=True, text=True, errors='surrogateescape')
+    r = subprocess.run([V._verilator(), '-E', '--timing', '--assert', '-Wno-fatal', *options, *files], capture_output=True, text=True, errors='surrogateescape')
     if r.returncode:
         raise BindError('Verilator does not read the bench: ' + ' '.join(r.stderr.split('\n')[:3])[:400])
     places, clean, f, line = [], [], '', 0
@@ -98,6 +98,14 @@ class Bench:
             raise BindError(f'the bench has no instance of {top}')
         # the modules of the chip: from the top one, without the instances that a bind of the bench has added
         text, places = expand([*chip, *bench], options)
+        # Verilator finds some files by itself (-y): after the others, with their macros
+        self.library = {f for f in map(os.path.realpath, self.files.values()) if os.path.isfile(f) and not os.path.basename(f).startswith('verilated_std')} - {f for f, _n in places}
+        if self.library:
+            try:
+                text, places = expand([*chip, *bench, *sorted(self.library)], options)
+                self.library -= {f for f, _n in places}
+            except BindError:
+                pass
         self.statements = {}        # the `bind` statements after the macros, by the lines of the source where they are
         for x in re.finditer(r'\bbind\b[^;]*;', text):
             first = text.count('\n', 0, x.start())
@@ -135,12 +143,8 @@ class Bench:
 
     def in_bind(self, cell):
         """the instance is in a `bind`. If not it is of the chip, in a file that Verilator has found by itself (-y, `include)"""
-        f, line, column = self.place(cell)
-        if any(cell['origName'] in x for x in self.statements.get((f, line), ())):
-            return True
-        text = plain(open(f, encoding='latin-1').read())        # a file of a library is not in the text after the macros
-        at = sum(len(x) + 1 for x in text.split('\n')[:line - 1]) + column - 1
-        return re.search(r'(?<![\w$`.])bind\b[^;]*$', text[:at]) is not None
+        f, line, _column = self.place(cell)
+        return f in self.library or any(cell['origName'] in x for x in self.statements.get((f, line), ()))      # a file not read: `statement` stops
 
     def name(self, cell):
         """the name of its module in the text: `sized`, not `sized__W8`"""
@@ -333,7 +337,7 @@ def statement(text, line, column, name):
     t = plain(text)
     at = sum(len(x) + 1 for x in t.split('\n')[:line - 1]) + column - 1
     if not t.startswith((name, '\\' + name), at):
-        raise BindError(f'line {line}: the bind of {name} comes from a macro (or its line has letters with accents), take it away by hand')
+        raise BindError(f'line {line}: the bind of {name} comes from a macro (or its line starts with a comment or has letters with accents), take it away by hand')
     start = max((m.start() for m in re.finditer(r'(?<![\w$`])bind\b', t[:at])), default=-1)
     end = t.find(';', at)
     if start < 0 or ';' in t[start:at] or end < 0 or '`' in t[start:end]:
@@ -436,8 +440,8 @@ def run(top, chip, files, bench_top, options, out, wrapper=()):
         kept = sorted((r[3], r[4]['origName']) for r in rows if not r[5])
         if sorted((x[0][0]['origName'], x[0][1]['origName']) for x in again.binds.values()) != kept or \
                 any(again.why_removed(*y) for x in again.binds.values() for y in x):
-            raise BindError('the copy of the bench has not the binds of the list: is one in a file that an `include names with its folder? '
-                            'Take them away by hand')
+            raise BindError('the copy of the bench has not the binds of the list: is one in a file that an `include names with its folder, or that only the '
+                            'options name (-f, -y)? Give the file to --bench, or take them away by hand')
         (mine, used), (whole, all_of_them) = again.own(), bench.own()
         if mine != whole or not used <= all_of_them:
             raise BindError('the copy of the bench is not the same bench without those binds: take them away by hand')
