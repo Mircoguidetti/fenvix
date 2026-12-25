@@ -2,7 +2,7 @@
 # lr10, published chip in Verilator, one thread: picks laps and repetitions with the rule of PIANO.md (section 1), then runs the program that
 # all the other checks use. The rule: the fewest repetitions, among 1024, 1280, 1536 and 2048 (REPS), with which every core finishes at least 0.25
 # useful instructions per cycle in 2 laps; then 3 laps, if they still do and end within 300,000 cycles (not tried if 2 laps are longer).
-# On lr10 128 repetitions gave 0.06, and from that 512 would give 0.16: smaller sizes are not tried again.
+# On lr10 the run with 128 repetitions broke off before its report; estimated 0.09-0.10, and 0.21-0.22 with 512: smaller sizes are not tried.
 # Then a program that expects a wrong
 # result from the last core. A run that does not end well stops everything: it is not a program that is too small.
 # Usage: bash choose_size.sh OUT     OUT/obj/VMain: built by lr10-program/count_cycles.sh. Writes OUT/expected.txt and prints it.

@@ -22,7 +22,7 @@ Parte da `traffic.S` del banco UVM (258de858), con questi cambi:
 
 **I risultati attesi** li calcola `make_program.py` senza il chip e li mette nel programma. Secondo calcolo, indipendente: il chip stesso in Verilator, che finisce con 1 solo se sono uguali. Prova contraria: con un valore atteso cambiato apposta deve finire con un numero diverso da 1.
 
-**Giri e M** (`choose_size.sh`): M è il più piccolo fra 1.024, 1.280, 1.536 e 2.048 che su lr10, con 2 giri, passa la soglia. La lista era 128-1.024: cambiata il 24/12 dopo la prima corsa su lr10, dove con M 128 i core finiscono 0,06 istruzioni utili per ciclo, perché in 97 si contendono la cache comune. La soglia non è cambiata. Poi 3 giri se passano ancora la soglia entro 300.000 cicli (non si prova se già 2 giri sono più lunghi), se no 2 (mai meno: un dato privato si rilegge solo dal secondo giro). Lo stesso programma in tutte le prove su lr10. Una corsa che finisce male ferma tutto: non vuol dire "programma troppo piccolo".
+**Giri e M** (`choose_size.sh`): M è il più piccolo fra 1.024, 1.280, 1.536 e 2.048 che su lr10, con 2 giri, passa la soglia. La lista era 128-1.024: cambiata il 24/12 dopo la prima corsa su lr10, che con M 128 si è interrotta: STIMATO circa 0,09-0,10 istruzioni utili per ciclo, e 0,21-0,22 con M 512. La soglia non è cambiata. Poi 3 giri se passano ancora la soglia entro 300.000 cicli (non si prova se già 2 giri sono più lunghi), se no 2 (mai meno: un dato privato si rilegge solo dal secondo giro). Lo stesso programma in tutte le prove su lr10. Una corsa che finisce male ferma tutto: non vuol dire "programma troppo piccolo".
 
 **Programma corto per il 3x3:** 2 giri e M 32, sotto la soglia. Serve ai guasti, che sono più di cento corse.
 

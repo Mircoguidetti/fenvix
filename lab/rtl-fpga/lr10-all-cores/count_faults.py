@@ -36,6 +36,9 @@ for seed, n in SEEDS.items():
     row = {'instructions': n, 'seen with mt-mm_2': sum(old), 'in its outputs': sum(old_out), 'seen with the short program': sum(new),
            'in the outputs of the short program': sum(new_out), 'seen from random states': sum(drawn), 'seen by at least one': sum(map(any, zip(old, new, drawn))),
            'seen with mt-mm_2 and not with the short program': sum(a and not b for a, b in zip(old, new)),
+           'by the checks lr10 had on 24/12 (outputs of the new program, 2 series of 60 cycles)':
+           sum(new_out[i] or states[i, 'random'] or states[i, 'low'] for i in range(n)),
+           'by those and the series of 300 cycles': sum(map(any, zip(new_out, drawn))),
            'seen with a program and not from random states': sum((a or b) and not c for a, b, c in zip(old, new, drawn))}
     unseen += [f'seed {seed}, number {i}: {what[i]}' for i in range(n) if not (old[i] or new[i] or drawn[i])]
     total = {k: total.get(k, 0) + v for k, v in row.items()}

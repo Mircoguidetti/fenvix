@@ -6,6 +6,8 @@ in the outputs of the short program: 36
 seen from random states: 71
 seen by at least one: 74
 seen with mt-mm_2 and not with the short program: 2
+by the checks lr10 had on 24/12 (outputs of the new program, 2 series of 60 cycles): 62
+by those and the series of 300 cycles: 74
 seen with a program and not from random states: 3
 seen by nobody: 38
 seed 1, number 1: slot 193, engine core 155, MUX sides swapped
