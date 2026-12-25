@@ -1,0 +1,176 @@
+line-column	result	by	seconds	change	line
+m67-39	seen	by _witness_.check_1368, not by a_order	5	&& -> ||	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
+m67-49	seen	by i_wait, not by a_order	3	|| -> &&	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
+m67-64	seen	by _witness_.check_1368, not by a_order	4	&& -> ||	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
+m67-67	seen	by i_wait, not by a_order	22	! -> (nothing)	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
+m67-80	seen	by i_wait, not by a_order	3	|| -> &&	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
+m67-95	seen	by i_wait, not by a_order	3	!= -> ==	wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
+m68-40	seen	by _witness_.check_1342, not by a_order	3	< -> <=	wire        lib_credito = occupati[lv] < q_max;
+m69-34	seen	by i_wait, not by a_order	3	!= -> ==	wire        agenda_c = n_agenda != 0;
+m70-31	NOT SEEN	passo-ind-m70-31: 77 properties, 0 not proved	67	== -> !=	wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
+m70-39	NOT SEEN	passo-ind-m70-39: 77 properties, 0 not proved	74	&& -> ||	wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
+m70-42	NOT SEEN	passo-ind-m70-42: 77 properties, 0 not proved	67	! -> (nothing)	wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
+m70-55	seen	by i_wait, not by a_order	3	|| -> &&	wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
+m70-64	seen	by i_wait, not by a_order	4	== -> !=	wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
+m70-74	seen	by i_agenda, not by a_order	3	&& -> ||	wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
+m70-86	seen	by i_agenda, not by a_order	2	&& -> ||	wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
+m70-96	seen	by i_wait, not by a_order	2	!= -> ==	wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
+m71-30	seen	by i_wait, not by a_order	3	&& -> ||	wire        passa = esamina && (e_credito ? lib_credito : lib_attesa);
+m72-29	seen	by _witness_.check_1411, not by a_order	3	&& -> ||	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-32	seen	by _witness_.check_1367, not by a_order	4	! -> (nothing)	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-43	seen	by _witness_.check_1411, not by a_order	4	&& -> ||	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-46	seen	by _witness_.check_1357, not by a_order	4	! -> (nothing)	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-59	seen	by _witness_.check_1444, not by a_order	5	&& -> ||	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-69	seen	by _witness_.check_1411, not by a_order	4	&& -> ||	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-72	seen	by _witness_.check_1367, not by a_order	3	! -> (nothing)	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-85	seen	by _witness_.check_1368, not by a_order	5	&& -> ||	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m72-88	seen	by _witness_.check_1400, not by a_order	7	! -> (nothing)	wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
+m73-25	seen	by _witness_.check_1342 _witness_.check_1411 _witness_.check_1471 i_place i_wait, not	3	1'b0 -> 1'b1	wire        ultima = ({1'b0, ia} + 1'b1) == n_agenda;
+m73-34	seen	by _witness_.check_1342 _witness_.check_1411 _witness_.check_1471 i_place i_wait, not	3	+ -> -	wire        ultima = ({1'b0, ia} + 1'b1) == n_agenda;
+m73-37	seen	by i_agenda, not by a_order	3	1'b1 -> 1'b0	wire        ultima = ({1'b0, ia} + 1'b1) == n_agenda;
+m73-43	seen	by _witness_.check_1385, not by a_order	3	== -> !=	wire        ultima = ({1'b0, ia} + 1'b1) == n_agenda;
+m74-60	seen	by i_wait, not by a_order	2	+ -> -	assign ia_n = prep_inizio ? '0 : passa ? (ultima ? '0 : ia + 1'b1) : ia;
+m74-63	seen	by i_wait, not by a_order	2	1'b1 -> 1'b0	assign ia_n = prep_inizio ? '0 : passa ? (ultima ? '0 : ia + 1'b1) : ia;
+m82-28	seen	by _witness_.check_1368, not by a_order	2	&& -> ||	wire pr_su = pronto_v && pronto_l == LB'(i), pr_giu = prende && lv == LB'(i);
+m82-40	seen	by _witness_.check_1368, not by a_order	2	== -> !=	wire pr_su = pronto_v && pronto_l == LB'(i), pr_giu = prende && lv == LB'(i);
+m82-67	seen	by _witness_.check_1411, not by a_order	2	&& -> ||	wire pr_su = pronto_v && pronto_l == LB'(i), pr_giu = prende && lv == LB'(i);
+m82-73	seen	by _witness_.check_1368, not by a_order	3	== -> !=	wire pr_su = pronto_v && pronto_l == LB'(i), pr_giu = prende && lv == LB'(i);
+m83-25	seen	by _witness_.check_1342, not by a_order	2	&& -> ||	wire oc_su = passa && e_credito && lv == LB'(i);
+m83-38	seen	by _witness_.check_1471, not by a_order	3	&& -> ||	wire oc_su = passa && e_credito && lv == LB'(i);
+m83-44	seen	by _witness_.check_1342, not by a_order	3	== -> !=	wire oc_su = passa && e_credito && lv == LB'(i);
+m84-29	seen	by _witness_.check_1280 a_numbers, not by a_order	2	&& -> ||	wire vi_su = partito_v && partito_l == LB'(i), cr = cred_v && cred_l == LB'(i);
+m84-42	seen	by _witness_.check_1280 _witness_.check_1291 a_numbers, not by a_order	2	== -> !=	wire vi_su = partito_v && partito_l == LB'(i), cr = cred_v && cred_l == LB'(i);
+m84-65	seen	by _witness_.check_1280 a_numbers, not by a_order	2	&& -> ||	wire vi_su = partito_v && partito_l == LB'(i), cr = cred_v && cred_l == LB'(i);
+m84-75	seen	by _witness_.check_1280 _witness_.check_1291 a_numbers, not by a_order	2	== -> !=	wire vi_su = partito_v && partito_l == LB'(i), cr = cred_v && cred_l == LB'(i);
+m85-34	seen	by _witness_.check_1280 a_numbers, not by a_order	2	+ -> -	wire [2:0] vi_n = viaggio[i] + {2'b0, vi_su} - {2'b0, cr};
+m85-50	seen	by _witness_.check_1291, not by a_order	2	- -> +	wire [2:0] vi_n = viaggio[i] + {2'b0, vi_su} - {2'b0, cr};
+m87-33	NOT SEEN	passo-ind-m87-33: 77 properties, 0 not proved	73	<= '0 -> <= '1	if (rst) begin pronti[i] <= '0; occupati[i] <= '0; viaggio[i] <= '0; end
+m87-52	NOT SEEN	passo-ind-m87-52: 77 properties, 0 not proved	73	<= '0 -> <= '1	if (rst) begin pronti[i] <= '0; occupati[i] <= '0; viaggio[i] <= '0; end
+m87-70	seen	by _witness_.check_1280 _witness_.check_1291 a_numbers, not by a_order	3	<= '0 -> <= '1	if (rst) begin pronti[i] <= '0; occupati[i] <= '0; viaggio[i] <= '0; end
+m89-53	seen	by _witness_.check_1454, not by a_order	4	+ -> -	pronti[i] <= prep_inizio ? 3'd0 : pronti[i] + {2'b0, pr_su} - {2'b0, pr_giu};
+m89-69	seen	by _witness_.check_1358, not by a_order	2	- -> +	pronti[i] <= prep_inizio ? 3'd0 : pronti[i] + {2'b0, pr_su} - {2'b0, pr_giu};
+m92-57	seen	by _witness_.check_1342, not by a_order	2	+ -> -	occupati[i] <= prep_inizio ? vi_n : occupati[i] + {2'b0, oc_su} - {2'b0, cr};
+m92-73	seen	by _witness_.check_1342, not by a_order	2	- -> +	occupati[i] <= prep_inizio ? vi_n : occupati[i] + {2'b0, oc_su} - {2'b0, cr};
+m108-22	seen	by i_wait, not by a_order	2	== -> !=	wire chiude = stato == CORSA && da_chiudere && (!ha_fermata || f_v[j[0]]);
+m108-31	seen	by i_onehot i_still, not by a_order	2	&& -> ||	wire chiude = stato == CORSA && da_chiudere && (!ha_fermata || f_v[j[0]]);
+m108-46	seen	by i_onehot i_still, not by a_order	2	&& -> ||	wire chiude = stato == CORSA && da_chiudere && (!ha_fermata || f_v[j[0]]);
+m108-50	seen	by i_words, not by a_order	3	! -> (nothing)	wire chiude = stato == CORSA && da_chiudere && (!ha_fermata || f_v[j[0]]);
+m108-62	seen	by i_wait, not by a_order	3	|| -> &&	wire chiude = stato == CORSA && da_chiudere && (!ha_fermata || f_v[j[0]]);
+m109-27	seen	by a_end, not by a_order	3	&& -> ||	wire basta = (ha_fermata && f_ferma[j[0]]) || (n_corsa + 1 == n_vcycle);
+m109-45	seen	by a_end, not by a_order	3	|| -> &&	wire basta = (ha_fermata && f_ferma[j[0]]) || (n_corsa + 1 == n_vcycle);
+m109-56	seen	by a_end i_closed, not by a_order	3	+ -> -	wire basta = (ha_fermata && f_ferma[j[0]]) || (n_corsa + 1 == n_vcycle);
+m109-61	seen	by a_end, not by a_order	2	== -> !=	wire basta = (ha_fermata && f_ferma[j[0]]) || (n_corsa + 1 == n_vcycle);
+m110-25	seen	by i_wait, not by a_order	2	&& -> ||	wire blocca = agenda_c && avanti == 2'd0 && voce[15:0] == t;          // la voce in esame non è mai dietro a t
+m110-35	seen	by i_wait, not by a_order	2	== -> !=	wire blocca = agenda_c && avanti == 2'd0 && voce[15:0] == t;          // la voce in esame non è mai dietro a t
+m110-43	seen	by i_wait, not by a_order	2	&& -> ||	wire blocca = agenda_c && avanti == 2'd0 && voce[15:0] == t;          // la voce in esame non è mai dietro a t
+m110-57	seen	by i_wait, not by a_order	2	== -> !=	wire blocca = agenda_c && avanti == 2'd0 && voce[15:0] == t;          // la voce in esame non è mai dietro a t
+m111-19	seen	by a_order	1	== -> !=	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-28	seen	by a_order	1	&& -> ||	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-32	seen	by i_wait, not by a_order	1	! -> (nothing)	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-45	seen	by i_wait, not by a_order	2	|| -> &&	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-56	seen	by a_order, together with i_count	2	&& -> ||	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-59	seen	by i_wait, not by a_order	1	! -> (nothing)	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-68	seen	by a_order	2	&& -> ||	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-71	seen	by i_wait, not by a_order	2	! -> (nothing)	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-79	seen	by a_order	1	&& -> ||	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-82	seen	by i_wait, not by a_order	1	! -> (nothing)	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-93	seen	by i_wait, not by a_order	2	&& -> ||	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m111-102	seen	by i_wait, not by a_order	2	!= -> ==	wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+m112-22	seen	by a_order	2	&& -> ||	wire via_fine = via && t == vcpl - 1'b1;
+m112-27	seen	by a_order	1	== -> !=	wire via_fine = via && t == vcpl - 1'b1;
+m112-34	seen	by a_order	1	- -> +	wire via_fine = via && t == vcpl - 1'b1;
+m112-37	seen	by a_order	1	1'b1 -> 1'b0	wire via_fine = via && t == vcpl - 1'b1;
+m124-16	seen	by a_delay, not by a_order	2	! -> (nothing)	assign av_d = !rst && (DP == 1 ? via : r_via[(DP > 1 ? DP : 2) - 2]);
+m124-21	seen	by a_delay, not by a_order	2	&& -> ||	assign av_d = !rst && (DP == 1 ? via : r_via[(DP > 1 ? DP : 2) - 2]);
+m124-28	seen	by a_delay, not by a_order	2	== -> !=	assign av_d = !rst && (DP == 1 ? via : r_via[(DP > 1 ? DP : 2) - 2]);
+m124-64	seen	by a_delay, not by a_order	2	- -> +	assign av_d = !rst && (DP == 1 ? via : r_via[(DP > 1 ? DP : 2) - 2]);
+m125-18	seen	by a_delay, not by a_order	2	! -> (nothing)	assign fine_d = !rst && (DP == 1 ? via_fine : r_fine[(DP > 1 ? DP : 2) - 2]);
+m125-23	seen	by a_delay, not by a_order	2	&& -> ||	assign fine_d = !rst && (DP == 1 ? via_fine : r_fine[(DP > 1 ? DP : 2) - 2]);
+m125-30	seen	by a_delay, not by a_order	2	== -> !=	assign fine_d = !rst && (DP == 1 ? via_fine : r_fine[(DP > 1 ? DP : 2) - 2]);
+m125-72	seen	by a_delay, not by a_order	2	- -> +	assign fine_d = !rst && (DP == 1 ? via_fine : r_fine[(DP > 1 ? DP : 2) - 2]);
+m127-35	seen	by a_land, not by a_order	2	&& -> ||	assign atterra_fine = r_via[D-1] && r_fine[D-1];
+m136-20	seen	by a_active a_on, not by a_order	2	! -> (nothing)	assign attivo_d = !rst && (stato != FERMO || avvio);
+m136-25	seen	by a_on, not by a_order	2	&& -> ||	assign attivo_d = !rst && (stato != FERMO || avvio);
+m136-35	seen	by a_on, not by a_order	2	!= -> ==	assign attivo_d = !rst && (stato != FERMO || avvio);
+m136-44	seen	by a_active a_on, not by a_order	2	|| -> &&	assign attivo_d = !rst && (stato != FERMO || avvio);
+m137-25	seen	by a_starts, not by a_order	2	! -> (nothing)	assign prep_inizio_d = !rst && stato == FERMO && avvio;
+m137-30	seen	by a_starts, not by a_order	2	&& -> ||	assign prep_inizio_d = !rst && stato == FERMO && avvio;
+m137-39	seen	by a_starts, not by a_order	2	== -> !=	assign prep_inizio_d = !rst && stato == FERMO && avvio;
+m137-48	seen	by a_starts, not by a_order	2	&& -> ||	assign prep_inizio_d = !rst && stato == FERMO && avvio;
+m139-23	seen	by i_quasi, not by a_order	4	! -> (nothing)	assign prep_fine_d = !rst && quasi;
+m139-28	seen	by i_quasi, not by a_order	2	&& -> ||	assign prep_fine_d = !rst && quasi;
+m142-13	seen	by i_quasi, not by a_order	2	! -> (nothing)	quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
+m142-18	seen	by i_quasi, not by a_order	2	&& -> ||	quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
+m142-27	seen	by i_quasi, not by a_order	2	== -> !=	quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
+m142-35	seen	by i_quasi, not by a_order	2	&& -> ||	quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
+m142-43	seen	by i_quasi, not by a_order	2	== -> !=	quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
+m142-55	seen	by i_quasi, not by a_order	3	- -> +	quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
+m144-29	seen	by i_fresh i_owed, not by a_order	2	== -> !=	assign prep_inizio = stato == PREP && pcnt == 0;
+m144-37	seen	by a_starts, not by a_order	2	&& -> ||	assign prep_inizio = stato == PREP && pcnt == 0;
+m144-45	seen	by a_starts, not by a_order	2	== -> !=	assign prep_inizio = stato == PREP && pcnt == 0;
+m145-27	seen	by a_starts i_prep, not by a_order	5	== -> !=	wire   prep_fine = stato == PREP && pcnt == 16'(NPREP - 1);
+m145-35	seen	by a_starts, not by a_order	2	&& -> ||	wire   prep_fine = stato == PREP && pcnt == 16'(NPREP - 1);
+m145-43	seen	by a_starts i_quasi, not by a_order	2	== -> !=	wire   prep_fine = stato == PREP && pcnt == 16'(NPREP - 1);
+m145-55	seen	by a_starts i_prep, not by a_order	4	- -> +	wire   prep_fine = stato == PREP && pcnt == 16'(NPREP - 1);
+m148-24	seen	by i_onehot i_still, not by a_order	2	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m148-36	seen	by i_onehot i_still, not by a_order	2	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m148-49	seen	by a_numbers, not by a_order	2	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m148-58	NOT SEEN	passo-ind-m148-58: 77 properties, 0 not proved	73	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m148-72	no answer		47	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m148-84	NOT SEEN	passo-ind-m148-84: 77 properties, 0 not proved	72	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m148-95	NOT SEEN	passo-ind-m148-95: 77 properties, 0 not proved	74	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m148-110	NOT SEEN	passo-ind-m148-110: 77 properties, 0 not proved	74	<= '0 -> <= '1	stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
+m149-21	NOT SEEN	passo-ind-m149-21: 77 properties, 0 not proved	73	1'b0 -> 1'b1	da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; s_cnt <= '0; n_corsa <= '0; attesi <= '0; avanti <= '0;
+m149-39	NOT SEEN	passo-ind-m149-39: 77 properties, 0 not proved	73	1'b0 -> 1'b1	da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; s_cnt <= '0; n_corsa <= '0; attesi <= '0; avanti <= '0;
+m149-51	NOT SEEN	passo-ind-m149-51: 77 properties, 0 not proved	71	<= '0 -> <= '1	da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; s_cnt <= '0; n_corsa <= '0; attesi <= '0; avanti <= '0;
+m149-64	NOT SEEN	passo-ind-m149-64: 77 properties, 0 not proved	74	<= '0 -> <= '1	da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; s_cnt <= '0; n_corsa <= '0; attesi <= '0; avanti <= '0;
+m149-79	NOT SEEN	passo-ind-m149-79: 77 properties, 0 not proved	67	<= '0 -> <= '1	da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; s_cnt <= '0; n_corsa <= '0; attesi <= '0; avanti <= '0;
+m149-93	NOT SEEN	passo-ind-m149-93: 77 properties, 0 not proved	67	<= '0 -> <= '1	da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; s_cnt <= '0; n_corsa <= '0; attesi <= '0; avanti <= '0;
+m149-107	NOT SEEN	passo-ind-m149-107: 77 properties, 0 not proved	69	<= '0 -> <= '1	da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; s_cnt <= '0; n_corsa <= '0; attesi <= '0; avanti <= '0;
+m150-20	NOT SEEN	passo-ind-m150-20: 78 properties, 0 not proved	71	1'b0 -> 1'b1	primo_giro <= 1'b0;
+m153-36	seen	by i_agenda, not by a_order	2	<= '0 -> <= '1	if (prep_inizio) begin avanti <= '0; primo_giro <= 1'b1; end
+m153-57	seen	by i_first, not by a_order	2	1'b1 -> 1'b0	if (prep_inizio) begin avanti <= '0; primo_giro <= 1'b1; end
+m155-24	seen	by i_wait, not by a_order	2	+ -> -	avanti <= avanti + {1'b0, passa && ultima} - {1'b0, via_fine && agenda_c};
+m155-28	seen	by _witness_.check_1342 i_agenda, not by a_order	1	1'b0 -> 1'b1	avanti <= avanti + {1'b0, passa && ultima} - {1'b0, via_fine && agenda_c};
+m155-40	seen	by _witness_.check_1342, not by a_order	2	&& -> ||	avanti <= avanti + {1'b0, passa && ultima} - {1'b0, via_fine && agenda_c};
+m155-50	seen	by _witness_.check_1385, not by a_order	2	- -> +	avanti <= avanti + {1'b0, passa && ultima} - {1'b0, via_fine && agenda_c};
+m155-54	seen	by _witness_.check_1342 i_agenda, not by a_order	1	1'b0 -> 1'b1	avanti <= avanti + {1'b0, passa && ultima} - {1'b0, via_fine && agenda_c};
+m155-69	seen	by _witness_.check_1342 i_wait, not by a_order	2	&& -> ||	avanti <= avanti + {1'b0, passa && ultima} - {1'b0, via_fine && agenda_c};
+m156-18	seen	by i_first, not by a_order	2	&& -> ||	if (passa && ultima) primo_giro <= 1'b0;
+m156-43	seen	by i_first, not by a_order	2	1'b0 -> 1'b1	if (passa && ultima) primo_giro <= 1'b0;
+m159-27	seen	by i_words, not by a_order	2	<= '0 -> <= '1	if (prep_inizio) f_v <= '0;
+m161-33	seen	by i_words, not by a_order	2	1'b0 -> 1'b1	if (chiude) f_v[j[0]] <= 1'b0;
+m162-42	seen	by i_words, not by a_order	2	1'b1 -> 1'b0	if (ferm_v) begin f_v[ferm_k0] <= 1'b1; f_w[ferm_k0] <= ferm_w; f_ferma[ferm_k0] <= |(ferm_w & maschera); end
+m164-41	seen	by i_owed, not by a_order	2	+ -> -	attesi <= prep_inizio ? '0 : attesi + (chiude ? n_stato_s : '0) - $signed({{(LB+3){1'b0}}, pronto_v && pronto_
+m164-69	seen	by i_owed, not by a_order	2	- -> +	attesi <= prep_inizio ? '0 : attesi + (chiude ? n_stato_s : '0) - $signed({{(LB+3){1'b0}}, pronto_v && pronto_
+m164-89	seen	by i_owed, not by a_order	2	1'b0 -> 1'b1	attesi <= prep_inizio ? '0 : attesi + (chiude ? n_stato_s : '0) - $signed({{(LB+3){1'b0}}, pronto_v && pronto_
+m164-106	seen	by i_owed, not by a_order	2	&& -> ||	attesi <= prep_inizio ? '0 : attesi + (chiude ? n_stato_s : '0) - $signed({{(LB+3){1'b0}}, pronto_v && pronto_
+m166-16	seen	by i_onehot, not by a_order	2	== -> !=	if (stato == FERMO) begin
+m169-26	seen	by a_ap a_close i_count i_onehot i_words, not by a_order	2	+ -> -	if (chiude) j <= j + 1;
+m170-33	seen	by a_ap i_onehot, not by a_order	2	+ -> -	if (j_ap_su) j_ap <= j_ap + 1;
+m174-52	seen	by a_starts i_fresh i_prep, not by a_order	2	<= '0 -> <= '1	FERMO: if (avvio) begin stato <= PREP; pcnt <= '0; end
+m176-22	seen	by i_prep i_quasi, not by a_order	3	+ -> -	pcnt <= pcnt + 1'b1;
+m176-25	seen	by a_starts i_prep, not by a_order	3	1'b1 -> 1'b0	pcnt <= pcnt + 1'b1;
+m177-12	seen	by i_fresh, not by a_order	2	<= '0 -> <= '1	t <= '0; da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; n_corsa <= '0;
+m177-34	seen	by i_fresh, not by a_order	3	1'b0 -> 1'b1	t <= '0; da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; n_corsa <= '0;
+m177-52	NOT SEEN	passo-ind-m177-52: 78 properties, 0 not proved	70	1'b0 -> 1'b1	t <= '0; da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; n_corsa <= '0;
+m177-64	seen	by i_pause, not by a_order	2	<= '0 -> <= '1	t <= '0; da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; n_corsa <= '0;
+m177-79	seen	by i_count, not by a_order	2	<= '0 -> <= '1	t <= '0; da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; n_corsa <= '0;
+m182-30	seen	by i_count, not by a_order	2	+ -> -	n_corsa <= n_corsa + 1; fatti <= fatti + 1; da_chiudere <= 1'b0;
+m182-50	seen	by a_numbers, not by a_order	2	+ -> -	n_corsa <= n_corsa + 1; fatti <= fatti + 1; da_chiudere <= 1'b0;
+m182-71	seen	by i_closed i_count, not by a_order	2	1'b0 -> 1'b1	n_corsa <= n_corsa + 1; fatti <= fatti + 1; da_chiudere <= 1'b0;
+m187-24	seen	by i_pause, not by a_order	2	1'b0 -> 1'b1	in_pausa <= 1'b0;
+m188-34	seen	by a_order, together with _witness_.check_1385 i_count	2	+ -> -	t <= via_fine ? '0 : t + 1'b1;
+m188-37	seen	by a_order, together with _witness_.check_1342 _witness_.check_1428 i_count	2	1'b1 -> 1'b0	t <= via_fine ? '0 : t + 1'b1;
+m189-41	seen	by a_order, together with i_count	2	1'b1 -> 1'b0	if (via_fine) da_chiudere <= 1'b1;
+m190-23	seen	by a_pause i_pause, not by a_order	3	! -> (nothing)	end else if (!in_pausa) begin in_pausa <= 1'b1; p_cnt <= 16'(PAUSA); end
+m190-52	seen	by i_pause, not by a_order	3	1'b1 -> 1'b0	end else if (!in_pausa) begin in_pausa <= 1'b1; p_cnt <= 16'(PAUSA); end
+m191-25	seen	by i_wait, not by a_order	2	!= -> ==	else if (p_cnt != 0) p_cnt <= p_cnt - 1'b1;
+m191-45	seen	by i_pause i_wait, not by a_order	2	- -> +	else if (p_cnt != 0) p_cnt <= p_cnt - 1'b1;
+m191-48	seen	by i_wait, not by a_order	2	1'b1 -> 1'b0	else if (p_cnt != 0) p_cnt <= p_cnt - 1'b1;
+m194-20	seen	by i_still, not by a_order	2	!= -> ==	if (s_cnt != 0) s_cnt <= s_cnt - 1'b1;
+m194-40	seen	by i_scolo, not by a_order	2	- -> +	if (s_cnt != 0) s_cnt <= s_cnt - 1'b1;
+m194-43	seen	by i_scolo, not by a_order	2	1'b1 -> 1'b0	if (s_cnt != 0) s_cnt <= s_cnt - 1'b1;
+m195-30	seen	by a_drained, not by a_order	2	&& -> ||	else if (racc_vuota && cons_ferma && attesi == 0) stato <= FERMO;
+m195-44	seen	by a_drained i_still, not by a_order	3	&& -> ||	else if (racc_vuota && cons_ferma && attesi == 0) stato <= FERMO;
+m195-54	seen	by a_drained, not by a_order	2	== -> !=	else if (racc_vuota && cons_ferma && attesi == 0) stato <= FERMO;

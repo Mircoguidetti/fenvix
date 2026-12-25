@@ -86,15 +86,17 @@ module passo_props #(
   logic [7:0] idle; logic ran;                         // cycles since the last one emitted
   always_ff @(posedge clk) begin idle <= rst || via || stato != CORSA ? 8'd0 : idle + 8'(idle != '1); ran <= !rst && stato == CORSA && (ran || via); end
   wire [23:0] W = A[we]; wire w_in = 32'(we) < 32'(n_agenda);
-  logic all_in; always_comb begin                     // nothing to wait for, for the next cycle to emit: cycle t of period per (ISA-v4 5.2, 5.4: only what has its deadline in the cycles up to t)
+  logic all_in; always_comb begin                     // nothing to wait for, to close the run or for the next cycle to emit: cycle t of period per (ISA-v4 5.2, 5.4: only what has its deadline in the cycles up to t)
     all_in = 1'b1;
     for (int e = 0; e < NAG; e++) if (e < 32'(n_agenda)) begin
       if (A[e][22]) begin if (A[e][15:0] == t && 8'(emi[lot_(A[e])] - crd[lot_(A[e])]) >= 8'(q_max)) all_in = 1'b0; end
       else if (A[e][15:0] <= t && (A[e][23] ? !fermi && ent[lot_(A[e])] <= per : ent[lot_(A[e])] < per)) all_in = 1'b0;
     end
+    if (per != jp && (32'(jp) + 32'd1 == n_vcycle || (ha_fermata && fer != jp && (word[j[0]] & maschera) != 0))) all_in = 1'b1;      // the run ends here: there is no next cycle to wait for
     if (ha_fermata && fer < per) all_in = 1'b0;
   end
   // the start and the end of a run, cycle by cycle
+  logic rst_q; always_ff @(posedge clk) rst_q <= rst;
   logic pi_q, pf_q, pf_qq, at_q; logic [7:0] in_prep, in_scolo, scolo_q; logic [31:0] fatti_q;
   always_ff @(posedge clk) begin
     pi_q <= prep_inizio_d && !rst; pf_q <= prep_fine_d && !rst; pf_qq <= pf_q && !rst; at_q <= attivo_d && !rst; fatti_q <= rst ? '0 : fatti; scolo_q <= in_scolo;
@@ -120,8 +122,9 @@ module passo_props #(
     a_ap: assert (stato == FERMO || j - j_ap <= 32'd1);
     a_ready: assert (ready <= 8'(NAG) + 8'(HMAX) + 8'd4);                                             // it does not wait without a reason
     if (stato_q == SCOLO && 32'(scolo_q) >= DP + L + HMAX + 4 && rv_q && cf_q && all_state) a_stops: assert (stato == FERMO);      // it stops as soon as everything is in
-    a_starts: assert ((stato != PREP || in_prep < 8'd4) && prep_inizio == pi_q && prep_inizio == (stato == PREP && stato_q == FERMO) && pf_qq == (stato == CORSA && stato_q == PREP));      // 4 cycles of preparation; the cores see its first and its last one
+    a_starts: assert ((stato != PREP || in_prep < 8'd4) && (!(stato == CORSA && stato_q == PREP) || in_prep == 8'd4) && prep_inizio == pi_q && prep_inizio == (stato == PREP && stato_q == FERMO) && pf_qq == (stato == CORSA && stato_q == PREP));      // 4 cycles of preparation; the cores see its first and its last one
     a_on: assert (attivo == at_q && (attivo || stato == FERMO) && (stato != FERMO || !attivo || stato_q != FERMO));
+    if (rst_q) a_zero: assert (stato == FERMO && j == 0 && j_ap == 0 && fatti == 0 && t == 0 && parola == 0);      // after the reset
     a_numbers: assert (fatti - fatti_q == 32'(closes) && v_n == 3'(par[wl] - crd[wl]));               // for the host
     a_delay: assert (av_d == h_via[DP-1] && fine_d == h_fine[DP-1] && j_ap_su == h_cl[DP]);           // to the cores
     a_land: assert (atterra == h_via[DP+L] && atterra_fine == h_fine[DP+L]);                         // to raccolta

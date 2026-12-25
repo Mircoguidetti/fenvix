@@ -25,12 +25,12 @@ Codice provato: commit 48655716, file originali mai toccati. Contratto: `scambio
 | `fnx4_raccolta` | non si blocca: un passo parte appena può; il lotto è completo 2 DT + 2 cicli dopo il suo ultimo passo; con la porta libera non passano due cicli senza una riga | provato | per sempre | come sopra |
 | `fnx4_consegna` | righe nuove dentro, vecchie buttate; parole, fermata e crediti giusti; solo le scritture dovute; da ferma non scrive | provato (con reset di 3 cicli) | per sempre | originale, misure piccole, DT = 2 |
 | `fnx4_consegna` | non si blocca: un lotto che può uscire esce entro 16 cicli dall'ultimo cambio di stato o di j; un credito dovuto aspetta al più 2 cicli in cui la porta è libera | provato | per sempre | come sopra (con 64 lotti l'attesa è più lunga) |
-| `fnx4_passo` | cicli in ordine, scadenze, crediti, pausa, fermata, fine; si ferma solo con tutto lo stato entrato, e appena c'è; aspetta solo per ciò che ha la scadenza nel ciclo da emettere o prima; inizio e fine della preparazione, ritardi verso i core e la raccolta, conti per l'host | provato | per sempre, con corse fino a 100 Vcycle | originale, misure piccole; DP = 3 come nella macchina vera; con L = 3 e con L = 14 |
+| `fnx4_passo` | cicli in ordine, scadenze, crediti, pausa, fermata, fine; si ferma solo con tutto lo stato entrato, e appena c'è; aspetta solo per ciò che ha la scadenza nel ciclo da emettere o prima, e a fine corsa solo la parola della fermata; inizio e fine della preparazione, ritardi verso i core e la raccolta, conti per l'host | provato | per sempre, con corse fino a 100 Vcycle | originale, misure piccole; DP = 3 come nella macchina vera; con L = 3 e con L = 14 |
 
 I tre moduli `fnx4_*` hanno rispettivamente 130, 92 e 77 proprietà provate, comprese quelle di dentro (`results/induction/{raccolta,consegna,passo}-ind.tsv`).
 
-Guasti messi apposta: 207 visti su 207, più i 2 che bloccano (visti in simulazione). Non sono tutti visti allo stesso modo:
-- 141: una corsa vera, dal reset, arriva a violare proprio la proprietà pensata per quel guasto (8 `exchange_skid`, 22 `exchange_ocl_tap`, 33 `fnxs_exchange`, 20 `fnxs_send`, 58 `fnx4_*`);
+Guasti messi apposta: 209 visti su 209, più i 2 che bloccano (visti in simulazione). Non sono tutti visti allo stesso modo:
+- 143: una corsa vera, dal reset, arriva a violare proprio la proprietà pensata per quel guasto (8 `exchange_skid`, 22 `exchange_ocl_tap`, 33 `fnxs_exchange`, 20 `fnxs_send`, 60 `fnx4_*`);
 - 30 (8 di `fnxs_send`, 22 di `fnxs_receive`): la prova di quella proprietà non passa più;
 - 36 (15 di `fnxs_send`, 21 di `fnxs_receive`): la prova si rompe in un'altra proprietà, quasi sempre una di dentro su cui quella si appoggia. La prova intera quindi vede il guasto, ma non è dimostrato che la proprietà pensata lo vedrebbe da sola. L'elenco è in `results/step-faults.tsv`.
 
@@ -40,7 +40,7 @@ Guasti messi apposta: 207 visti su 207, più i 2 che bloccano (visti in simulazi
 - Per i tre moduli `fnx4_*`: ho scritto le mie ipotesi come 37 regole e le ho messe dentro la macchina intera (`fnx4_macchina`, misure vere) mentre girano le prove a caso che il core ha già (226 prove, 23.328 corse). È il controllo che ha trovato le ipotesi troppo strette (sotto, "Cambio di metodo"). Con quelle di adesso nessuna delle 37 è violata (`results/core-env.tsv`). Fuori dalle regole restano la durata del reset (sotto, in "Ipotesi") e il fatto che tabelle, passi e numero di copie non cambiano fra una corsa e l'altra.
 - `lint.sh` controlla che nessun segnale delle mie prove sia rimasto scollegato. L'ho aggiunto dopo aver trovato il difetto di `fnx4_passo` qui sotto.
 
-**Come leggere "per sempre".** Due pezzi: (1) la prova controlla i primi 3 cicli dall'accensione (per `fnx4_consegna` sono tutti di reset, e una prova a parte ne controlla 12); (2) da qualunque stato in cui valgono tutte le proprietà, valgono anche al ciclo dopo. Insieme fanno una prova per qualunque numero di cicli. Per il pezzo 2 servono anche proprietà "di dentro" (nomi `i_…`), che guardano i registri del modulo. Quelle che contano per chi sta fuori si chiamano `a_…`.
+**Come leggere "per sempre".** Due pezzi: (1) la prova controlla i primi 3 cicli dall'accensione (per `fnx4_consegna` sono tutti di reset, e una prova a parte, con DT = 1, ne controlla 12); (2) da qualunque stato in cui valgono tutte le proprietà, valgono anche al ciclo dopo. Insieme fanno una prova per qualunque numero di cicli. Per il pezzo 2 servono anche proprietà "di dentro" (nomi `i_…`), che guardano i registri del modulo. Quelle che contano per chi sta fuori si chiamano `a_…`.
 
 ## Ipotesi sull'ambiente
 Se una di queste non è vera nella macchina reale, la prova non vale per quel caso.
@@ -86,6 +86,11 @@ Se una di queste non è vera nella macchina reale, la prova non vale per quel ca
 - MEDIO: "`fnx4_passo` non aspetta senza motivo" era più debole di come suonava: un motore che aspetta gli ingressi del periodo dopo, o che non si ferma mai, passava. Ora la proprietà guarda solo le scadenze del contratto, e ce n'è una sulla fine. Il modulo le rispetta.
 - BASSO: i segnali di preparazione verso i core e i conti per l'host non erano controllati (aggiunti); due frasi imprecise sul reset (corrette).
 I quattro guasti che non si vedevano ora sono fra quelli della prova, e si vedono.
+
+**Giro 6 (revisore nuovo, sulle aggiunte): pulito, 0 critici e 0 alti.** Nessun errore nei moduli. Corretti:
+- MEDIO: `fnx4_passo` poteva aspettare a fine corsa un ingresso di un Vcycle che non esiste senza che la prova se ne accorgesse. La proprietà ora copre anche la fine; il modulo è giusto.
+- MEDIO: un guasto della `consegna` era contato come visto, ma lo strumento si era fermato con un errore. Rifatto con un altro risolutore: visto.
+- BASSO: la preparazione era controllata come "al più 4 cicli" invece di "4"; un ritardo DT = 1 non dichiarato.
 
 ## Errori
 **1. BASSO: `fnx4_consegna` scrive ancora per 1 o 2 cicli dopo un reset corto dato durante una consegna.**

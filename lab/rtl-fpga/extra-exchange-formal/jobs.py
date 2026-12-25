@@ -252,6 +252,10 @@ job("passo-ind", **PA3, regs=True, defs={"IND": 1}, mode="prove", depth=2, engin
 job("passo-ind-big", **dict(PAS, read=PAS["read"] + " -GDP=3 -GL=14 -GHMAX=6"), regs=True, defs={"IND": 1}, mode="prove", depth=2, engine="smtbmc yices")      # L = 14 as in the real machine, a larger grid
 job("passo-cover", **PA3, defs={"COVER": 1, "SHORT": 1}, without=["a_*"], mode="cover", depth=40, engine="smtbmc yices", timeout=3600)
 
+# the loading of the tables, with every input free
+for _m in ("raccolta", "consegna", "passo"):
+    job("load-" + _m, top="load_" + _m, files=[C4 + f"fnx4_{_m}.sv", P + "load_props.sv"], read=f"read_slang --threads 1 --top load_{_m}", regs=True, mode="prove", depth=2, engine="smtbmc yices")
+
 # faults of the three modules of the core v4: (job, file, [(name, text, broken text, property, depth)])
 for _job, _file, _list in [
     ("raccolta-bmc", "fnx4_raccolta.sv", [
@@ -311,9 +315,31 @@ for _job, _file, _list in [
         ("stops", "else if (racc_vuota && cons_ferma && attesi == 0) stato <= FERMO;", "else if (1'b0) stato <= FERMO;", "a_stops", 34),
         ("starts", "pcnt == 16'(NPREP - 3);", "pcnt == 16'(NPREP - 2);", "a_starts", 12),
         ("on", "assign attivo_d = !rst && (stato != FERMO || avvio);", "assign attivo_d = !rst && stato != FERMO;", "a_on", 10),
-        ("numbers", "fatti <= fatti + 1;", "fatti <= fatti + 2;", "a_numbers", 16)])]:
+        ("numbers", "fatti <= fatti + 1;", "fatti <= fatti + 2;", "a_numbers", 16),
+        ("ready-close", "(!ha_fermata || f_v[j[0]]);", "(!ha_fermata || f_v[j[0]]) && !(agenda_c && avanti == 2'd0 && voce[15:0] == t);", "a_ready", 34),
+        ("starts-short", "localparam int NPREP = 4;", "localparam int NPREP = 3;", "a_starts", 12),
+        ("zero", "t <= '0; parola <= '0; pcnt", "t <= '0; parola <= '1; pcnt", "a_zero", 10)]),
+    ("load-raccolta", "fnx4_raccolta.sv", [
+        ("step", "tr[tr_wa[2 +: RB]] <= tr_wd;", "tr[tr_wa[2 +: RB]] <= {tr_wd[62:0], tr_wd[63]};", "a_step", 6),
+        ("shape", "if (dp_we && !dp_wa[0]) d_forma", "if (dp_we) d_forma", "a_shape", 6),
+        ("head", "if (dp_we && dp_wa[0]) d_capo", "if (dp_we) d_capo", "a_head", 6),
+        ("again", "inizio[dp_wa[LB:1]] <= dp_wd[HB-1:0]; end", "end", "a_again", 6)]),
+    ("load-consegna", "fnx4_consegna.sv", [
+        ("step", "if (tc_we && tc_wa[1:0] == 2'(i))", "if (tc_we)", "a_step", 6),
+        ("shape", "if (da_we && !da_wa[0]) d_forma", "if (da_we) d_forma", "a_shape", 6),
+        ("head", "if (da_we && da_wa[0]) d_capo", "if (da_we) d_capo", "a_head", 6),
+        ("again", "r_copia[da_wa[LB:1]] <= '0;", "", "a_again", 6)]),
+    ("load-passo", "fnx4_passo.sv", [
+        ("entry", "if (ag_we) ag[ag_wa] <= ag_wd;", "if (ag_we && !avvio) ag[ag_wa] <= ag_wd;", "a_entry", 6)])]:
     for _name, _old, _new, _exp, _depth in _list:
         fault(_job, _name, _file, _old, _new, _exp, depth=_depth, engine="smtbmc yices")
-fault("consegna-go", "leave", "fnx4_consegna.sv", "assign ce[i] = quanti[i] != 0;", "assign ce[i] = quanti[i] > 3'd1;", "a_t_leave", depth=26, engine="abc bmc3")
+fault("consegna-go", "leave", "fnx4_consegna.sv", "assign ce[i] = quanti[i] != 0;", "assign ce[i] = quanti[i] > 3'd1;", "a_t_leave", depth=26, engine="smtbmc yices")
 fault("consegna-go", "credit", "fnx4_consegna.sv", "cr_v <= cc[LB];", "cr_v <= 1'b0;", "a_t_credit", depth=20, engine="smtbmc yices")
 fault("consegna-bmc", "word-row", "fnx4_consegna.sv", "HB'(pu[9:0]));", "HB'(0));", "a_word", depth=16, options="skip 15\n", engine="smtbmc --nopresat bitwuzla")
+
+# faults made by mutants.py
+if "FV_MUTANTS" in __import__("os").environ:
+    import json as _json
+    _new = _json.loads(open(__import__("os").environ["FV_MUTANTS"]).read())
+    FAULTS += _new
+    JOBS += [dict([j for j in JOBS if j["name"] == f["job"]][0], name=f"{f['job']}-{f['name']}", copy={f["file"]: [(f["old"], f["new"])]}) for f in _new]

@@ -1,0 +1,86 @@
+line-column	result	by	seconds	change	line
+m67-16	seen	by i_line, not by a_one_way	3	&& -> ||	i_v <= rx_v && !rst; i_ultima <= rx_ultima; i_l <= rx_lotto[LB-1:0]; i_corsa <= rx_corsa; i_k <= rx_k;
+m67-19	seen	by _witness_.check_1916 i_whole, not by a_one_way	3	! -> (nothing)	i_v <= rx_v && !rst; i_ultima <= rx_ultima; i_l <= rx_lotto[LB-1:0]; i_corsa <= rx_corsa; i_k <= rx_k;
+m73-20	seen	by _witness_.check_1884, not by a_one_way	3	&& -> ||	wire i_fine = i_v && i_ultima;
+m74-17	seen	by _witness_.check_1929, not by a_one_way	3	1'b0 -> 1'b1	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
+m74-36	seen	by _witness_.check_1929, not by a_one_way	3	+ -> -	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
+m74-39	seen	by _witness_.check_1896, not by a_one_way	3	3'd1 -> 3'd2	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
+m74-44	seen	by _witness_.check_1896, not by a_one_way	3	== -> !=	wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
+m78-17	seen	by _witness_.check_1929, not by a_one_way	4	1'b0 -> 1'b1	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
+m78-35	seen	by _witness_.check_2804, not by a_one_way	3	+ -> -	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
+m78-38	seen	by _witness_.check_1929, not by a_one_way	2	3'd1 -> 3'd2	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
+m78-43	seen	by _witness_.check_1929, not by a_one_way	3	== -> !=	wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
+m82-27	NOT SEEN	  warnings.warn('resource_tracker: There appear to be %d '	185	<= '0 -> <= '1	w_copia[da_wa[LB:1]] <= '0; r_copia[da_wa[LB:1]] <= '0;
+m82-55	NOT SEEN	  warnings.warn('resource_tracker: There appear to be %d '	184	<= '0 -> <= '1	w_copia[da_wa[LB:1]] <= '0; r_copia[da_wa[LB:1]] <= '0;
+m86-52	seen	by _witness_.check_1896 _witness_.check_2787, not by a_one_way	3	+ -> -	w_copia[i_l] <= w_giro ? 2'd0 : w_copia[i_l] + 2'd1;
+m86-55	seen	by _witness_.check_1929 _witness_.check_2804, not by a_one_way	3	2'd1 -> 2'd2	w_copia[i_l] <= w_giro ? 2'd0 : w_copia[i_l] + 2'd1;
+m87-67	seen	by _witness_.check_2787, not by a_one_way	3	+ -> -	w_base[i_l] <= w_giro ? d_forma[i_l][2 +: HB] : w_base[i_l] + HB'(d_forma[i_l][27:18]);
+m90-50	seen	by _witness_.check_1929 _witness_.check_2804 i_gc, not by a_one_way	5	+ -> -	r_copia[sl] <= r_giro ? 2'd0 : r_copia[sl] + 2'd1;
+m90-53	seen	by _witness_.check_1929 _witness_.check_2804, not by a_one_way	3	2'd1 -> 2'd2	r_copia[sl] <= r_giro ? 2'd0 : r_copia[sl] + 2'd1;
+m91-55	seen	by _witness_.check_2804, not by a_one_way	3	+ -> -	r_base[sl] <= r_giro ? sf[2 +: HB] : r_base[sl] + HB'(sf[27:18]);
+m101-36	seen	by i_waits, not by a_one_way	12	!= -> ==	wire             riguarda = stato != stato_q || j_ap_su;
+m101-47	seen	by i_waits, not by a_one_way	13	|| -> &&	wire             riguarda = stato != stato_q || j_ap_su;
+m105-23	seen	by _witness_.check_1884 i_whole, not by a_one_way	3	&& -> ||	wire su = i_fine && i_l == LB'(i), giu = esce && sl == LB'(i);
+m105-30	seen	by _witness_.check_1884 _witness_.check_1896 _witness_.check_1917 _witness_.check_192	4	== -> !=	wire su = i_fine && i_l == LB'(i), giu = esce && sl == LB'(i);
+m105-52	seen	by _witness_.check_1884 i_whole, not by a_one_way	3	&& -> ||	wire su = i_fine && i_l == LB'(i), giu = esce && sl == LB'(i);
+m105-58	seen	by _witness_.check_1884 _witness_.check_1917 _witness_.check_1929 i_whole, not by a_o	4	== -> !=	wire su = i_fine && i_l == LB'(i), giu = esce && sl == LB'(i);
+m107-33	seen	by i_rst1, not by a_one_way	3	<= '0 -> <= '1	if (rst) begin quanti[i] <= '0; chiuso[i] <= 1'b0; end
+m107-53	seen	by i_waits, not by a_one_way	4	1'b0 -> 1'b1	if (rst) begin quanti[i] <= '0; chiuso[i] <= 1'b0; end
+m109-32	seen	by _witness_.check_1884 _witness_.check_1896 i_whole, not by a_one_way	3	+ -> -	quanti[i] <= quanti[i] + {2'b0, su} - {2'b0, giu};
+m109-45	seen	by _witness_.check_1917 _witness_.check_1929 i_whole, not by a_one_way	4	- -> +	quanti[i] <= quanti[i] + {2'b0, su} - {2'b0, giu};
+m110-37	seen	by i_waits, not by a_one_way	3	1'b0 -> 1'b1	if (riguarda) chiuso[i] <= 1'b0;
+m111-26	seen	by i_waits, not by a_one_way	3	&& -> ||	else if (chiudi && sl == LB'(i)) chiuso[i] <= 1'b1;
+m111-32	seen	by i_waits, not by a_one_way	5	== -> !=	else if (chiudi && sl == LB'(i)) chiuso[i] <= 1'b1;
+m111-56	NOT SEEN	  warnings.warn('resource_tracker: There appear to be %d '	181	1'b1 -> 1'b0	else if (chiudi && sl == LB'(i)) chiuso[i] <= 1'b1;
+m114-31	seen	by i_chosen, not by a_one_way	4	!= -> ==	assign ce[i] = quanti[i] != 0;
+m117-27	seen	by a_places, not by a_one_way	3	&& -> ||	assign e_arrivo = i_fine && quanti[i_l] == q_max;
+m117-42	seen	by a_places, not by a_one_way	4	== -> !=	assign e_arrivo = i_fine && quanti[i_l] == q_max;
+m136-50	seen	by _witness_.check_1921 a_cr_known i_chosen, not by a_one_way	6	&& -> ||	for (int i = 0; i < NLOT; i++) dopo[i] = c[i] && i > 32'(ultimo);
+m154-33	seen	by i_compare, not by a_one_way	9	- -> +	wire [15:0] d_corsa = sc[47:32] - corsa;
+m155-28	seen	by i_compare, not by a_one_way	6	- -> +	wire [31:0] d_k = sc[31:0] - j_ap;         // k - j, modulo 2^32
+m156-25	seen	by i_stopped, not by a_one_way	7	|| -> &&	wire vecchia = passata || stato == FERMO || (stato == SCOLO && !di_stato);
+m156-34	seen	by i_stopped, not by a_one_way	8	== -> !=	wire vecchia = passata || stato == FERMO || (stato == SCOLO && !di_stato);
+m156-43	seen	by i_stopped, not by a_one_way	8	|| -> &&	wire vecchia = passata || stato == FERMO || (stato == SCOLO && !di_stato);
+m156-53	seen	from the reset: must be seen by None	75	== -> !=	wire vecchia = passata || stato == FERMO || (stato == SCOLO && !di_stato);
+m156-62	seen	from the reset: must be seen by None	67	&& -> ||	wire vecchia = passata || stato == FERMO || (stato == SCOLO && !di_stato);
+m156-65	seen	by a_thrown, not by a_one_way	14	! -> (nothing)	wire vecchia = passata || stato == FERMO || (stato == SCOLO && !di_stato);
+m157-24	seen	by a_t_leave, not by a_one_way	16	!= -> ==	wire cambiato = stato != stato_q || j_su_q;               // dopo i confronti; la corsa cambia da fermi, e l'a
+m157-35	seen	by a_enters, not by a_one_way	16	|| -> &&	wire cambiato = stato != stato_q || j_su_q;               // dopo i confronti; la corsa cambia da fermi, e l'a
+m158-21	seen	by a_exit_real, not by a_one_way	5	== -> !=	wire decide = fase == DECIDE && !cambiato;
+m158-31	seen	by a_exit_real, not by a_one_way	5	&& -> ||	wire decide = fase == DECIDE && !cambiato;
+m158-34	seen	by i_chosen, not by a_one_way	5	! -> (nothing)	wire decide = fase == DECIDE && !cambiato;
+m159-22	seen	by a_one_way	5	&& -> ||	wire butta = decide && !nuova && vecchia;
+m159-25	seen	by a_thrown, not by a_one_way	6	! -> (nothing)	wire butta = decide && !nuova && vecchia;
+m159-32	seen	by a_one_way	5	&& -> ||	wire butta = decide && !nuova && vecchia;
+m160-22	seen	by a_one_way	4	&& -> ||	wire entra = decide && !nuova && !vecchia && aperto;
+m160-25	seen	by i_waits, not by a_one_way	6	! -> (nothing)	wire entra = decide && !nuova && !vecchia && aperto;
+m160-32	seen	by a_one_way	4	&& -> ||	wire entra = decide && !nuova && !vecchia && aperto;
+m160-35	seen	by a_one_way	3	! -> (nothing)	wire entra = decide && !nuova && !vecchia && aperto;
+m160-44	seen	by a_one_way	3	&& -> ||	wire entra = decide && !nuova && !vecchia && aperto;
+m161-25	seen	by i_waits, not by a_one_way	3	&& -> ||	assign chiudi = decide && (nuova || (!vecchia && !aperto));
+m161-39	seen	by i_waits, not by a_one_way	6	! -> (nothing)	assign chiudi = decide && (nuova || (!vecchia && !aperto));
+m161-48	seen	by i_waits, not by a_one_way	4	&& -> ||	assign chiudi = decide && (nuova || (!vecchia && !aperto));
+m161-51	seen	by i_waits, not by a_one_way	5	! -> (nothing)	assign chiudi = decide && (nuova || (!vecchia && !aperto));
+m162-22	seen	by _witness_.check_1917, not by a_one_way	4	|| -> &&	assign esce = butta || entra;
+m166-13	seen	by i_compare, not by a_one_way	4	! -> (nothing)	nuova <= !d_corsa[15] && d_corsa != 0;
+m166-26	seen	by i_compare, not by a_one_way	4	&& -> ||	nuova <= !d_corsa[15] && d_corsa != 0;
+m166-37	seen	by i_compare, not by a_one_way	5	!= -> ==	nuova <= !d_corsa[15] && d_corsa != 0;
+m168-22	seen	by i_compare, not by a_one_way	3	|| -> &&	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
+m168-29	seen	by i_compare, not by a_one_way	3	== -> !=	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
+m168-34	seen	by i_compare, not by a_one_way	3	|| -> &&	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
+m168-42	seen	by i_compare, not by a_one_way	3	== -> !=	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
+m168-47	seen	by i_compare, not by a_one_way	3	&& -> ||	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
+m168-57	seen	by i_compare, not by a_one_way	3	!= -> ==	aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: 
+m169-23	seen	by i_compare, not by a_one_way	5	== -> !=	di_stato <= s_tipo == T_STATO;
+m178-48	seen	by i_going, not by a_one_way	5	== -> !=	c_base <= r_base[sl]; c_stato <= s_tipo == T_STATO; c_ferm <= s_tipo == T_FERMATA;
+m178-77	seen	by i_going, not by a_one_way	7	== -> !=	c_base <= r_base[sl]; c_stato <= s_tipo == T_STATO; c_ferm <= s_tipo == T_FERMATA;
+m179-35	seen	by i_at, not by a_one_way	5	== -> !=	c_copia <= sc[0] ^ (s_tipo == T_STATO);                  // S(k+1) nella copia (k+1) mod 2, gli ingressi in k 
+m180-27	seen	by i_going, not by a_one_way	4	== -> !=	c_vuoto <= s_passi == 0;                                 // la fermata, o un lotto che nessun core legge
+m181-48	seen	by i_going, not by a_one_way	4	== -> !=	ip <= sf[28 +: RB]; restano <= (s_passi == 0) ? 16'd1 : s_passi;
+m184-16	seen	by i_going, not by a_one_way	7	+ -> -	ip <= ip + 1'b1; restano <= restano - 1'b1;
+m184-19	seen	by i_going, not by a_one_way	6	1'b1 -> 1'b0	ip <= ip + 1'b1; restano <= restano - 1'b1;
+m184-43	seen	by i_going, not by a_one_way	4	- -> +	ip <= ip + 1'b1; restano <= restano - 1'b1;
+m184-46	seen	by i_going, not by a_one_way	4	1'b1 -> 1'b0	ip <= ip + 1'b1; restano <= restano - 1'b1;
+m185-20	seen	by _witness_.check_1884 i_going, not by a_one_way	3	== -> !=	if (restano == 1) fase <= SCEGLIE;
+m223-33	seen	by i_w4, not by a_one_way	12	+ -> -	wire [HB-1:0]  riga_a = e1_base + ((e1.ferm || e1.vuoto) ? '0 : HB'(pu[9:0]));
+m228-30	seen	by i_w2, not by a_one_way	10	+ -> -	if (i_v) m[w_base[i_l] + HB'(i_riga)] <= i_d[i*16 +: 16];

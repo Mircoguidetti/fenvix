@@ -232,7 +232,8 @@ def main():
     bad, last = 0, int(opt["-t"])
     first = min(last, int(opt["-1"]))
     # two rounds: a short one, then what is left with all the time, the properties inside a loop one copy at a time
-    with mp.get_context("spawn").Pool(int(opt["-j"]), guard) as pool:
+    pool = mp.get_context("spawn").Pool(int(opt["-j"]), guard)
+    if True:
         # local and with `near`: one copy at a time from the start, so that the equal registers are seen as such at once (CRC of 512 bits: nothing instead of minutes)
         alone = lambda g: bare(g) in job.get("local", ()) and bare(g) in job.get("near", {}) and len(copies.get(g, {})) > 1
         todo = [x for g, i in wanted.items() if g not in known for x in ([(c, n, first) for c, n in copies[g].items() if c not in known] if alone(g) else [(g, i, first)])]
@@ -255,12 +256,15 @@ def main():
             if again:
                 print(f"second round: {len(again)} queries", flush=True)
             todo = again
+    for p in pool._pool:                        # not through the pool's own way out, which now and then never ends
+        p.kill()
     print(f"{job['name']}: {len(wanted)} properties, {bad} not proved")
     if len(a) == 1 and not only:
         out = Path(__file__).resolve().parent / "results" / "induction"
         out.mkdir(exist_ok=True)
         (out / f"{job['name']}.tsv").write_text(f"property\tresult (k = {k}, {opt['-s']})\tseconds\n" + "\n".join([lines[0]] + sorted(lines[1:])) + "\n")
-    return bad != 0
+    sys.stdout.flush()
+    os._exit(bad != 0)
 
 
 if __name__ == "__main__":
