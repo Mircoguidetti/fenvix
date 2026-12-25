@@ -1,0 +1,381 @@
+diff --git a/lab/rtl-fpga/fase2/modello/esporta.py b/lab/rtl-fpga/fase2/modello/esporta.py
+index 21fd9cd4a137235cfd29146a4baae941ff17f095..b265f89efc7879ca358af3a33adf214f626185ef 100644
+--- a/lab/rtl-fpga/fase2/modello/esporta.py
++++ b/lab/rtl-fpga/fase2/modello/esporta.py
+@@ -54,7 +54,11 @@ def testo(p, images=False):
+         righe.append(f'{_hex(n)} {d["w"]} {len(d["parole"])} 0 {posti(d["parole"])}')
+     righe.append(f'MEM {len(memorie)}')
+     for n, d in memorie.items():
+-        righe.append(f'{_hex(n)} {indice[d["fc"]]} {d["w"]} {d["profondita"]} {d["parole_per_voce"]} {d["base"]}')
++        if 'pezzi' in d:                           # divisa: -1 al posto del core, poi il banco e i pezzi (core, base)
++            righe.append(f'{_hex(n)} -1 {d["w"]} {d["profondita"]} {d["parole_per_voce"]} {d["banco"]} {len(d["pezzi"])} ' +
++                         ' '.join(f'{indice[x["fc"]]} {x["base"]}' for x in d['pezzi']))
++        else:
++            righe.append(f'{_hex(n)} {indice[d["fc"]]} {d["w"]} {d["profondita"]} {d["parole_per_voce"]} {d["base"]}')
+     righe.append(f'SCAMBI {len(p.scambi)}')
+     for (f, cas), dest in p.scambi.items():
+         righe.append(f'{f} {cas} {len(dest)} {posti(dest)}')
+diff --git a/lab/rtl-fpga/fase2/modello/motore.cpp b/lab/rtl-fpga/fase2/modello/motore.cpp
+index d8b283864749efdf23bb97c87b2b33f0ad91d8f0..e3870407522ad48fe46f6fcd90fbdfd898e78a91 100644
+--- a/lab/rtl-fpga/fase2/modello/motore.cpp
++++ b/lab/rtl-fpga/fase2/modello/motore.cpp
+@@ -64,9 +64,19 @@ struct Ingresso {
+ 
+ struct Memoria {
+     std::string nome;
+-    int core, w, prof, ppv, base;
++    int w, prof, ppv;
++    // dove sta: un pezzo solo con le voci intere una dopo l'altra, oppure (memoria divisa, ISA.md §6) una parola per voce in ogni pezzo: banchi di
++    // `banco` voci, e in ogni banco un pezzo per ognuna delle ppv parole
++    bool divisa = false;
++    int banco = 0;
++    std::vector<std::pair<int, int>> pezzi;             // (indice del core, base)
++    size_t dove(int W, long voce, int parola) const {   // posto in M della parola di una voce
++        if (!divisa) return (size_t)pezzi[0].first * W + pezzi[0].second + voce * ppv + parola;
++        auto &x = pezzi[voce / banco * ppv + parola];
++        return (size_t)x.first * W + x.second + voce % banco;
++    }
+     bool immagine = false;
+-    std::vector<std::pair<long, uint16_t>> contenuto;   // (indirizzo nel core, valore) delle parole che non partono da 0
++    std::vector<std::pair<size_t, uint16_t>> contenuto;   // (posto in M, valore) delle parole che non partono da 0
+ };
+ 
+ struct Scambio {
+@@ -237,9 +247,21 @@ Programma leggi(const std::string &testo, bool images = false) {
+     long nm = r.n();
+     for (long i = 0; i < nm; i++) {
+         Memoria m; m.nome = da_hex(r.s());
+-        m.core = r.n(); m.w = r.n(); m.prof = r.n(); m.ppv = r.n(); m.base = r.n();
+-        limite(m.core >= 0 && m.core < nc && m.ppv >= 1 && m.ppv <= 4096 && m.w > 16 * (m.ppv - 1) &&
+-               m.w <= 16 * m.ppv && m.prof >= 1 && m.base >= 0 && (long)m.base + (long)m.prof * m.ppv <= p.W, "memoria");
++        long core = r.n();                      // -1: divisa, e dopo le misure ci sono i pezzi
++        m.divisa = core == -1;
++        m.w = r.n(); m.prof = r.n(); m.ppv = r.n();
++        limite(m.ppv >= 1 && m.ppv <= 4096 && m.w > 16 * (m.ppv - 1) && m.w <= 16 * m.ppv && m.prof >= 1, "memoria");
++        long np = 1;
++        if (m.divisa) {
++            m.banco = r.n(); np = r.n();
++            limite(m.banco >= 1 && np > 1 && np == ((long)m.prof + m.banco - 1) / m.banco * m.ppv, "pezzi di una memoria");
++        }
++        for (long q = 0; q < np; q++) {
++            if (m.divisa) core = r.n();
++            long base = r.n(), voci = m.divisa ? std::min((long)m.banco, m.prof - q / m.ppv * m.banco) : (long)m.prof * m.ppv;
++            limite(core >= 0 && core < nc && base >= 0 && base + voci <= p.W, "memoria");
++            m.pezzi.push_back({(int)core, (int)base});
++        }
+         p.memorie.push_back(m);
+     }
+     r.parola("SCAMBI");
+@@ -269,7 +291,7 @@ Programma leggi(const std::string &testo, bool images = false) {
+                     long x = r.n();
+                     int alti = m.w - 16 * k;
+                     limite(x >= 0 && x <= 0xFFFF && (alti >= 16 || x >> alti == 0), "valore di un'immagine");
+-                    if (x) m.contenuto.push_back({m.base + e * m.ppv + k, (uint16_t)x});
++                    if (x) m.contenuto.push_back({m.dove(p.W, e, k), (uint16_t)x});
+                 }
+             }
+         }
+@@ -316,7 +338,7 @@ struct Macchina {
+         for (size_t c = 0; c < n; c++)
+             for (auto &iv : p.init[c]) V[c * p.R + iv.first] = (uint16_t)iv.second;
+         for (auto &mm : p.memorie)
+-            for (auto &x : mm.contenuto) m(mm.core, (int)x.first) = x.second;
++            for (auto &x : mm.contenuto) M[x.first] = x.second;
+     }
+     uint16_t &v(int core, int r) { return V[(size_t)core * p.R + r]; }
+     uint8_t &c(int core, int r) { return C[(size_t)core * p.R + r]; }
+@@ -602,7 +624,7 @@ struct Macchina {
+     }
+     void voce(const Memoria &mm, int j) {
+         int alti = mm.w - 16 * (mm.ppv - 1);
+-        uint16_t x = m(mm.core, mm.base + j * mm.ppv + mm.ppv - 1);
++        uint16_t x = M[mm.dove(p.W, j, mm.ppv - 1)];
+         if (alti < 16 && (x >> alti))
+             throw Errore{mm.nome + "[" + std::to_string(j) + "]: bit accesi sopra la larghezza " + std::to_string(mm.w)};
+     }
+@@ -630,7 +652,11 @@ struct Macchina {
+             i = foto.size();
+         }
+         for (auto &mm : p.memorie) {
+-            memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base], sizeof(uint16_t) * mm.prof * mm.ppv);
++            if (mm.divisa)
++                for (long e = 0; e < mm.prof; e++)
++                    for (int k = 0; k < mm.ppv; k++) out[i + e * mm.ppv + k] = M[mm.dove(p.W, e, k)];
++            else
++                memcpy(out + i, &M[mm.dove(p.W, 0, 0)], sizeof(uint16_t) * mm.prof * mm.ppv);
+             i += (size_t)mm.prof * mm.ppv;
+         }
+     }
+diff --git a/lab/rtl-fpga/fase2/modello/test/test_guasti_cpp.py b/lab/rtl-fpga/fase2/modello/test/test_guasti_cpp.py
+index 79c4bcdc91a5b5cee59279550c4bb41b907d8e20..22bcc76ca8c20e7ac6cd90a59ec1a23ea8b64483 100644
+--- a/lab/rtl-fpga/fase2/modello/test/test_guasti_cpp.py
++++ b/lab/rtl-fpga/fase2/modello/test/test_guasti_cpp.py
+@@ -118,7 +118,7 @@ GUASTI = {
+     'lettore: valori iniziali oltre 16 bit': ('lettore', 'a < p.R && b >= 0 && b <= 0xFFFF', 'a < p.R'),
+     'lettore: tabella oltre 16 bit': ('lettore', 'limite(y >= 0 && y <= 0xFFFF, "tabella");', ''),
+     'corri: ingresso non tenuto fra i cambi': ('corri', '        if (it != cambi.end())\n            for (auto &cv : it->second) valore[cv.first] = cv.second;', '        for (auto &x : valore) std::fill(x.begin(), x.end(), 0);\n        if (it != cambi.end())\n            for (auto &cv : it->second) valore[cv.first] = cv.second;'),
+-    'stato delle memorie spostato': ('cpp', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base]', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base + 1]'),
++    'stato delle memorie spostato': ('cpp', 'memcpy(out + i, &M[mm.dove(p.W, 0, 0)]', 'memcpy(out + i, &M[mm.dove(p.W, 0, 0) + 1]'),
+     # veloce.py
+     'ingresso senza C = 0': ('py', "                    self.so.fnxm_scrivi_c(self.h, j, r, 0)\n", ''),
+     'ingressi mancanti non controllati': ('py', '        if mancano:\n', '        if False:\n'),
+diff --git a/lab/rtl-fpga/fase2/motore/modello_rif.py b/lab/rtl-fpga/fase2/motore/modello_rif.py
+index 5b8ab63990536f9acc1400829a176d3bf5adefa2..b42860e0b439cbb620328d9a27e321f54f150de3 100644
+--- a/lab/rtl-fpga/fase2/motore/modello_rif.py
++++ b/lab/rtl-fpga/fase2/motore/modello_rif.py
+@@ -21,6 +21,7 @@ import isa as ISA
+ 
+ sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'fase1', 'fnxir'))
+ import images as IMMAGINI  # noqa: E402
++import split_memories  # noqa: E402
+ 
+ M16 = 0xFFFF
+ 
+@@ -59,6 +60,8 @@ class Programma:
+             self._leggi(doc, istruzioni, images)
+         except IMMAGINI.ImageError as e:
+             raise ErroreModello(f'immagini del programma: {e}')
++        except split_memories.SplitError as e:
++            raise ErroreModello(f'documento del programma malformato: {e}')
+         except (KeyError, TypeError, ValueError, AttributeError) as e:
+             raise ErroreModello(f'documento del programma malformato: {type(e).__name__} {e}')
+ 
+@@ -178,7 +181,7 @@ class Programma:
+         self.uscite = {n: {'w': intero(v['w'], f'{n}: larghezza', 1), 'parole': [self._posto(d) for d in v['parole']]}
+                        for n, v in doc.get('uscite', {}).items()}
+         self._memorie = {}
+-        for n, v in doc.get('memorie', {}).items():
++        for n, v in split_memories.flat(doc.get('memorie', {})).items():      # i pezzi di una memoria divisa, uno per uno
+             fc = self._posto_core((v['fpga'], v['core']))
+             w = intero(v['w'], f'memoria {n}: larghezza', 1)
+             prof = intero(v['profondita'], f'memoria {n}: profondità', 1)
+@@ -193,6 +196,7 @@ class Programma:
+                         and altra['base'] < base + ppv * prof:
+                     raise ErroreModello(f'memorie {m} e {n} si sovrappongono nel core {fc}')
+             self._memorie[n] = {'fc': fc, 'w': w, 'profondita': prof, 'parole_per_voce': ppv, 'base': base}
++        self._memorie = split_memories.regroup(doc.get('memorie', {}), self._memorie)       # una memoria divisa torna una, con la lista dei pezzi
+         for nome, voce in list(self.ingressi.items()) + list(self.registri.items()) + list(self.uscite.items()):
+             parole = voce['parole'] if 'parole' in voce else voce['padrone']
+             if len(parole) != (voce['w'] + 15) // 16:
+@@ -297,7 +301,8 @@ class Macchina:
+             d = self.memorie[n]
+             for i, v in x.words.items():
+                 for j in range(d['parole_per_voce']):
+-                    self.M[d['fc']][d['base'] + i * d['parole_per_voce'] + j] = v >> (16 * j) & M16
++                    x, a = split_memories.place(d, i, j)
++                    self.M[x['fc']][a] = v >> (16 * j) & M16
+         for fc, k in prog.core.items():                 # ISA.md §2 punto 1
+             for r, v in k['init']:
+                 self.V[fc][r] = v
+@@ -524,6 +529,12 @@ class Macchina:
+         for n, d in p.uscite.items():
+             stato['uscite'][n] = self._valore(n, d['w'], d['parole'])
+         for n, d in self.memorie.items():
++            if 'pezzi' in d:
++                stato['memorie'][n] = split_memories.whole(d, lambda x, a, quante: self.M[x['fc']][a:a + quante])
++                for j, v in enumerate(stato['memorie'][n]):
++                    if v >> d['w']:
++                        raise ErroreModello(f'{n}[{j}]: bit accesi sopra la larghezza {d["w"]}')
++                continue
+             fc, ppv, w = d['fc'], d['parole_per_voce'], d['w']
+             stato['memorie'][n] = [self._voce(n, j, fc, d['base'] + j * ppv, ppv, w)
+                                    for j in range(d['profondita'])]
+diff --git a/lab/rtl-fpga/fase3/modello/esporta.py b/lab/rtl-fpga/fase3/modello/esporta.py
+index 3fced5a27c41eb12302b97c18a6ab72298b55101..efff75b7066821d6186258c9b495d0c78d585dce 100644
+--- a/lab/rtl-fpga/fase3/modello/esporta.py
++++ b/lab/rtl-fpga/fase3/modello/esporta.py
+@@ -56,7 +56,11 @@ def testo(p, images=False):
+         righe.append(f'{_hex(n)} {d["w"]} {len(d["parole"])} 0 {posti(d["parole"])}')
+     righe.append(f'MEM {len(memorie)}')
+     for n, d in memorie.items():
+-        righe.append(f'{_hex(n)} {indice[d["fc"]]} {d["w"]} {d["profondita"]} {d["parole_per_voce"]} {d["base"]}')
++        if 'pezzi' in d:                           # divisa: -1 al posto del core, poi il banco e i pezzi (core, base)
++            righe.append(f'{_hex(n)} -1 {d["w"]} {d["profondita"]} {d["parole_per_voce"]} {d["banco"]} {len(d["pezzi"])} ' +
++                         ' '.join(f'{indice[x["fc"]]} {x["base"]}' for x in d['pezzi']))
++        else:
++            righe.append(f'{_hex(n)} {indice[d["fc"]]} {d["w"]} {d["profondita"]} {d["parole_per_voce"]} {d["base"]}')
+     righe.append(f'SCAMBI {len(p.scambi)}')
+     for (f, cas), dest in p.scambi.items():
+         righe.append(f'{f} {cas} {len(dest)} {posti(dest)}')
+diff --git a/lab/rtl-fpga/fase3/modello/modello_rif.py b/lab/rtl-fpga/fase3/modello/modello_rif.py
+index 5267d6731944fa16f36884ccc373143f414f03df..e5d05e6847e6d643b95e44cef4fe7c40a8a499c8 100644
+--- a/lab/rtl-fpga/fase3/modello/modello_rif.py
++++ b/lab/rtl-fpga/fase3/modello/modello_rif.py
+@@ -25,6 +25,7 @@ import isa as ISA
+ 
+ sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'fase1', 'fnxir'))
+ import images as IMMAGINI  # noqa: E402
++import split_memories  # noqa: E402
+ 
+ M16 = 0xFFFF
+ 
+@@ -64,6 +65,8 @@ class Programma:
+             self._leggi(doc, istruzioni, images)
+         except IMMAGINI.ImageError as e:
+             raise ErroreModello(f'immagini del programma: {e}')
++        except split_memories.SplitError as e:
++            raise ErroreModello(f'documento del programma malformato: {e}')
+         except (KeyError, TypeError, ValueError, AttributeError) as e:
+             raise ErroreModello(f'documento del programma malformato: {type(e).__name__} {e}')
+ 
+@@ -202,7 +205,7 @@ class Programma:
+         self.uscite = {n: {'w': intero(v['w'], f'{n}: larghezza', 1), 'parole': [self._posto(d) for d in v['parole']]}
+                        for n, v in doc.get('uscite', {}).items()}
+         self._memorie = {}
+-        for n, v in doc.get('memorie', {}).items():
++        for n, v in split_memories.flat(doc.get('memorie', {})).items():      # i pezzi di una memoria divisa, uno per uno
+             fc = self._posto_core((v['fpga'], v['core']))
+             w = intero(v['w'], f'memoria {n}: larghezza', 1)
+             prof = intero(v['profondita'], f'memoria {n}: profondità', 1)
+@@ -217,6 +220,7 @@ class Programma:
+                         and altra['base'] < base + ppv * prof:
+                     raise ErroreModello(f'memorie {m} e {n} si sovrappongono nel core {fc}')
+             self._memorie[n] = {'fc': fc, 'w': w, 'profondita': prof, 'parole_per_voce': ppv, 'base': base}
++        self._memorie = split_memories.regroup(doc.get('memorie', {}), self._memorie)       # una memoria divisa torna una, con la lista dei pezzi
+         for nome, voce in list(self.ingressi.items()) + list(self.registri.items()) + list(self.uscite.items()):
+             parole = voce['parole'] if 'parole' in voce else voce['padrone']
+             if len(parole) != (voce['w'] + 15) // 16:
+@@ -321,7 +325,8 @@ class Macchina:
+             d = self.memorie[n]
+             for i, v in x.words.items():
+                 for j in range(d['parole_per_voce']):
+-                    self.M[d['fc']][d['base'] + i * d['parole_per_voce'] + j] = v >> (16 * j) & M16
++                    x, a = split_memories.place(d, i, j)
++                    self.M[x['fc']][a] = v >> (16 * j) & M16
+         for fc, k in prog.core.items():                 # ISA.md §2 punto 1
+             for r, v in k['init']:
+                 self.V[fc][r] = v
+@@ -557,6 +562,12 @@ class Macchina:
+         for n, d in p.uscite.items():
+             stato['uscite'][n] = self._valore(n, d['w'], d['parole'])
+         for n, d in self.memorie.items():
++            if 'pezzi' in d:
++                stato['memorie'][n] = split_memories.whole(d, lambda x, a, quante: self.M[x['fc']][a:a + quante])
++                for j, v in enumerate(stato['memorie'][n]):
++                    if v >> d['w']:
++                        raise ErroreModello(f'{n}[{j}]: bit accesi sopra la larghezza {d["w"]}')
++                continue
+             fc, ppv, w = d['fc'], d['parole_per_voce'], d['w']
+             stato['memorie'][n] = [self._voce(n, j, fc, d['base'] + j * ppv, ppv, w)
+                                    for j in range(d['profondita'])]
+diff --git a/lab/rtl-fpga/fase3/modello/motore.cpp b/lab/rtl-fpga/fase3/modello/motore.cpp
+index cf51d3b6bbbf23e71114d7688433be312d008219..0fd823eb2f0cd85655c70d30726300942dc5b1a5 100644
+--- a/lab/rtl-fpga/fase3/modello/motore.cpp
++++ b/lab/rtl-fpga/fase3/modello/motore.cpp
+@@ -70,9 +70,19 @@ struct Ingresso {
+ 
+ struct Memoria {
+     std::string nome;
+-    int core, w, prof, ppv, base;
++    int w, prof, ppv;
++    // dove sta: un pezzo solo con le voci intere una dopo l'altra, oppure (memoria divisa, ISA.md §6) una parola per voce in ogni pezzo: banchi di
++    // `banco` voci, e in ogni banco un pezzo per ognuna delle ppv parole
++    bool divisa = false;
++    int banco = 0;
++    std::vector<std::pair<int, int>> pezzi;             // (indice del core, base)
++    size_t dove(int W, long voce, int parola) const {   // posto in M della parola di una voce
++        if (!divisa) return (size_t)pezzi[0].first * W + pezzi[0].second + voce * ppv + parola;
++        auto &x = pezzi[voce / banco * ppv + parola];
++        return (size_t)x.first * W + x.second + voce % banco;
++    }
+     bool immagine = false;
+-    std::vector<std::pair<long, uint16_t>> contenuto;   // (indirizzo nel core, valore) delle parole che non partono da 0
++    std::vector<std::pair<size_t, uint16_t>> contenuto;   // (posto in M, valore) delle parole che non partono da 0
+ };
+ 
+ struct Scambio {
+@@ -251,9 +261,21 @@ Programma leggi(const std::string &testo, bool images = false) {
+     long nm = r.n();
+     for (long i = 0; i < nm; i++) {
+         Memoria m; m.nome = da_hex(r.s());
+-        m.core = r.n(); m.w = r.n(); m.prof = r.n(); m.ppv = r.n(); m.base = r.n();
+-        limite(m.core >= 0 && m.core < nc && m.ppv >= 1 && m.ppv <= 4096 && m.w > 16 * (m.ppv - 1) &&
+-               m.w <= 16 * m.ppv && m.prof >= 1 && m.base >= 0 && (long)m.base + (long)m.prof * m.ppv <= p.W, "memoria");
++        long core = r.n();                      // -1: divisa, e dopo le misure ci sono i pezzi
++        m.divisa = core == -1;
++        m.w = r.n(); m.prof = r.n(); m.ppv = r.n();
++        limite(m.ppv >= 1 && m.ppv <= 4096 && m.w > 16 * (m.ppv - 1) && m.w <= 16 * m.ppv && m.prof >= 1, "memoria");
++        long np = 1;
++        if (m.divisa) {
++            m.banco = r.n(); np = r.n();
++            limite(m.banco >= 1 && np > 1 && np == ((long)m.prof + m.banco - 1) / m.banco * m.ppv, "pezzi di una memoria");
++        }
++        for (long q = 0; q < np; q++) {
++            if (m.divisa) core = r.n();
++            long base = r.n(), voci = m.divisa ? std::min((long)m.banco, m.prof - q / m.ppv * m.banco) : (long)m.prof * m.ppv;
++            limite(core >= 0 && core < nc && base >= 0 && base + voci <= p.W, "memoria");
++            m.pezzi.push_back({(int)core, (int)base});
++        }
+         p.memorie.push_back(m);
+     }
+     r.parola("SCAMBI");
+@@ -283,7 +305,7 @@ Programma leggi(const std::string &testo, bool images = false) {
+                     long x = r.n();
+                     int alti = m.w - 16 * k;
+                     limite(x >= 0 && x <= 0xFFFF && (alti >= 16 || x >> alti == 0), "valore di un'immagine");
+-                    if (x) m.contenuto.push_back({m.base + e * m.ppv + k, (uint16_t)x});
++                    if (x) m.contenuto.push_back({m.dove(p.W, e, k), (uint16_t)x});
+                 }
+             }
+         }
+@@ -339,7 +361,7 @@ struct Macchina {
+         for (size_t c = 0; c < n; c++)
+             for (auto &iv : p.init[c]) V[c * p.R + iv.first] = (uint16_t)iv.second;
+         for (auto &mm : p.memorie)
+-            for (auto &x : mm.contenuto) m(mm.core, (int)x.first) = x.second;
++            for (auto &x : mm.contenuto) M[x.first] = x.second;
+     }
+     uint16_t &v(int core, int r) { return V[(size_t)core * p.R + r]; }
+     uint8_t &c(int core, int r) { return C[(size_t)core * p.R + r]; }
+@@ -638,7 +660,7 @@ struct Macchina {
+     }
+     void voce(const Memoria &mm, int j) {
+         int alti = mm.w - 16 * (mm.ppv - 1);
+-        uint16_t x = m(mm.core, mm.base + j * mm.ppv + mm.ppv - 1);
++        uint16_t x = M[mm.dove(p.W, j, mm.ppv - 1)];
+         if (alti < 16 && (x >> alti))
+             throw Errore{mm.nome + "[" + std::to_string(j) + "]: bit accesi sopra la larghezza " + std::to_string(mm.w)};
+     }
+@@ -667,7 +689,11 @@ struct Macchina {
+             i = foto.size();
+         }
+         for (auto &mm : p.memorie) {
+-            memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base], sizeof(uint16_t) * mm.prof * mm.ppv);
++            if (mm.divisa)
++                for (long e = 0; e < mm.prof; e++)
++                    for (int k = 0; k < mm.ppv; k++) out[i + e * mm.ppv + k] = M[mm.dove(p.W, e, k)];
++            else
++                memcpy(out + i, &M[mm.dove(p.W, 0, 0)], sizeof(uint16_t) * mm.prof * mm.ppv);
+             i += (size_t)mm.prof * mm.ppv;
+         }
+     }
+diff --git a/lab/rtl-fpga/fase3/modello/test/test_guasti_cpp.py b/lab/rtl-fpga/fase3/modello/test/test_guasti_cpp.py
+index 0571c71c3fb2a285a8f451d58138b19e0646fc65..aa06d8878a8d1988fdaaef0d78906cd3395c1f00 100644
+--- a/lab/rtl-fpga/fase3/modello/test/test_guasti_cpp.py
++++ b/lab/rtl-fpga/fase3/modello/test/test_guasti_cpp.py
+@@ -123,7 +123,7 @@ GUASTI = {
+     'lettore: valori iniziali oltre 16 bit': ('lettore', 'a < p.R && b >= 0 && b <= 0xFFFF', 'a < p.R'),
+     'lettore: tabella oltre 16 bit': ('lettore', 'limite(y >= 0 && y <= 0xFFFF, "tabella");', ''),
+     'corri: ingresso non tenuto fra i cambi': ('corri', '        if (it != cambi.end())\n            for (auto &cv : it->second) valore[cv.first] = cv.second;', '        for (auto &x : valore) std::fill(x.begin(), x.end(), 0);\n        if (it != cambi.end())\n            for (auto &cv : it->second) valore[cv.first] = cv.second;'),
+-    'stato delle memorie spostato': ('cpp', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base]', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base + 1]'),
++    'stato delle memorie spostato': ('cpp', 'memcpy(out + i, &M[mm.dove(p.W, 0, 0)]', 'memcpy(out + i, &M[mm.dove(p.W, 0, 0) + 1]'),
+     # fase 3: regola v2 nel lettore e traccia
+     'v2: regola delle parti non ricontrollata nel lettore': ('cpp', 'if (p.Rn && e.op != NOP && e.op != NUM_OP) {', 'if (false) {'),
+     'v2: SEND non controllato nel lettore': ('cpp', 'e.op == SEND ? e.rd >= p.R - p.Rn :', 'e.op == SEND ? true :'),
+diff --git a/lab/rtl-fpga/lr10-program/run_model.cpp b/lab/rtl-fpga/lr10-program/run_model.cpp
+index b236b7a9b9e5047b35065c30ea68df1636213315..81f425adfa89bec800d80a3b97338cd6b2bce810 100644
+--- a/lab/rtl-fpga/lr10-program/run_model.cpp
++++ b/lab/rtl-fpga/lr10-program/run_model.cpp
+@@ -355,8 +355,10 @@ int main(int argc, char **argv) {
+         if (f) {
+             long memories = 0;
+             for (auto &x : p.memorie) {
+-                auto b = f->word_changed.begin() + (long)((size_t)x.core * p.W + x.base);
+-                memories += std::find(b, b + (long)x.prof * x.ppv, 1) != b + (long)x.prof * x.ppv;
++                bool some = false;                      // a memory can be cut in pieces: `dove` says where each word is
++                for (long e = 0; e < x.prof && !some; e++)
++                    for (int k = 0; k < x.ppv && !some; k++) some = f->word_changed[x.dove(p.W, e, k)];
++                memories += some;
+             }
+             printf(", memories changed %ld of %zu", memories, p.memorie.size());
+         }

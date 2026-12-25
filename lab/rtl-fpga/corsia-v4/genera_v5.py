@@ -304,6 +304,7 @@ def compila(cir, seme, voli=1, F=None, NX=None, NY=None, L=None, Lf=None, Sc=Non
                         for m in range(cir.nmem)},
                ingressi={f'i{i}': dict(w=16) for i in range(cir.ninp)},
                derivati=[dict(registro=f'r{i}', memoria=f'm{m}', tabella=cir.tab, **G4._cono(cir, ind)) for i, m, ind in getattr(cir, 'derivati', ())])
+    doc['loadable'] = list(doc['memorie'])                      # come in `genera_v4.py`
     in_corsia = [o for o in ops if o.dove[1] == 'V']
     doc['statistiche'] = dict(
         istruzioni=len(ops), due_lati=1, doppi=0, corsia=len(in_corsia), corsie=len(corsie), riusati=riusati,

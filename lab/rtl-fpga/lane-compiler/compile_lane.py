@@ -21,6 +21,7 @@ import fronte
 import lane_registers
 import modello_v5
 import morti
+import program_images
 import registri4
 import search
 import verify_program
@@ -109,6 +110,17 @@ def check(doc, words, data, W, every):
     return p, counts
 
 
+def with_images(p, f, images):
+    """puts the first contents of the memories in a program already checked, and reads it back. One FPGA: no read is moved ahead"""
+    p.doc = program_images.attach(p.doc, images, [])
+    try:
+        program_images.check(p.doc, f, images, {})
+        if 'immagini' in p.doc:
+            p.machine = modello_v5.Programma(p.doc, p.words, p.data, images=True) if p.doc['isa'] == 105 else paths.MODEL4.Programma(p.doc, p.words, images=True)
+    except (program_images.ImagesError, paths.MODEL4.ErroreV4, modello_v5.ErroreV4, modello_v5.Errore) as e:
+        raise CheckFailed(f'first contents of the memories: {e}') from None
+
+
 def shortest_that_fit(candidates, every, depth, enough, refused):
     """-> {is there a lane: checked Program}: of each kind the shortest that fits in the built core. It stops at the first program with fewer than
     `enough` cycles that does not wait for the collector of the outputs. The next schedules found are longer; a smaller part of the best lane, tried
@@ -142,6 +154,7 @@ def compile_chip(f, NX, NY, every=1, seeds=(1,), lane=True, keep_dead_state=Fals
     t0 = time.time()
     if NX * NY > CORES:
         raise CompileError(f'{NX * NY} cores, more than the {CORES} that a program can name')
+    f, images = f.take_images()                              # they come back in the program at the end
     W, removed = front_end(f, keep_dead_state=keep_dead_state)
     chains = Chains(W)
     made, rows = [], []
@@ -177,6 +190,7 @@ def compile_chip(f, NX, NY, every=1, seeds=(1,), lane=True, keep_dead_state=Fals
         raise CompileError('no seed fits: ' + '; '.join(f'seed {r["seed"]}: {r["refused"]}' for r in rows))
     vcpl, seed, p, found, others, enough, refused = min(made, key=lambda x: x[:2])
     p.removed = removed
+    with_images(p, f, images)
     if len(found) == 1:                                      # the same seed the other way, to say what the lane gives
         found = shortest_that_fit(others, every, depth, enough, refused) | found
     cycles = {kind: q.doc['vcpl'] for kind, q in found.items()}
@@ -200,7 +214,7 @@ def write_files(name, p):
     binary = b''.join(w.to_bytes(8, 'little') for w in flat)
     doc['bin_sha256'] = hashlib.sha256(binary).hexdigest()
     files = {'.fnxp.bin': binary, '.report.json': json.dumps(p.report, indent=1).encode(), '.fnxp.json': json.dumps(doc).encode()}
-    if doc['isa'] == 5:
+    if doc['isa'] % 100 == 5:
         files['.fnxc.bin'] = p.data
     try:
         for suffix, content in files.items():
@@ -243,7 +257,7 @@ def main(argv=None):
         if x.fpgas != 1:
             front_end(None, x.fpgas)
         with open(x.chip, encoding='utf-8') as f:
-            chip = fnx.leggi_testo(f.read())
+            chip = fnx.leggi_testo(f.read(), images=True)
         p = compile_chip(chip, NX, NY, x.memories_every, x.seeds, not x.no_lane, x.keep_dead_state, tell=lambda s: print(s, flush=True))
         write_files(x.out, p)
     except (CompileError, CheckFailed, search.BrokenCarry, fnx.ErroreFnx, OSError, UnicodeDecodeError) as e:

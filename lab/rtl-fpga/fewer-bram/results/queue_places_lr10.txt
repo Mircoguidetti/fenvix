@@ -1,0 +1,7 @@
+lr10, 8 FPGAs of 18 x 18 cores, exchange 0, batches 1: Vcycle 2862, XSENDs of each FPGA [466, 240, 240, 427, 288, 668, 240, 351], most values in a queue 12 (each FPGA: [10, 5, 4, 7, 6, 12, 4, 11]; the check of the compiler: [10, 5, 4, 7, 6, 12, 4, 11])
+lr10, 8 FPGAs of 18 x 18 cores, exchange 0, batches 2: Vcycle 2862, XSENDs of each FPGA [466, 240, 240, 427, 288, 668, 240, 351], most values in a queue 12 (each FPGA: [10, 5, 4, 7, 6, 12, 4, 11]; the check of the compiler: [10, 5, 4, 7, 6, 12, 4, 11])
+lr10, 8 FPGAs of 18 x 18 cores, exchange 1378, batches 1: Vcycle 2866, XSENDs of each FPGA [466, 240, 240, 427, 288, 668, 240, 351], most values in a queue 13 (each FPGA: [8, 4, 4, 6, 6, 13, 4, 7]; the check of the compiler: [8, 4, 4, 6, 6, 13, 4, 7])
+lr10, 8 FPGAs of 18 x 18 cores, exchange 1378, batches 2: Vcycle 2866, XSENDs of each FPGA [466, 240, 240, 427, 288, 668, 240, 351], most values in a queue 13 (each FPGA: [8, 4, 4, 6, 6, 13, 4, 7]; the check of the compiler: [8, 4, 4, 6, 6, 13, 4, 7])
+lr10, 8 FPGAs of 18 x 18 cores, exchange 2288, batches 1: Vcycle 2866, XSENDs of each FPGA [466, 240, 240, 427, 288, 668, 240, 351], most values in a queue 13 (each FPGA: [8, 4, 4, 6, 6, 13, 4, 7]; the check of the compiler: [8, 4, 4, 6, 6, 13, 4, 7])
+lr10, 8 FPGAs of 18 x 18 cores, exchange 2288, batches 2: Vcycle 2866, XSENDs of each FPGA [466, 240, 240, 427, 288, 668, 240, 351], most values in a queue 13 (each FPGA: [8, 4, 4, 6, 6, 13, 4, 7]; the check of the compiler: [8, 4, 4, 6, 6, 13, 4, 7])
+lr10: the two counts agree everywhere; at most 13 places used

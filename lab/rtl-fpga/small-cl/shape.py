@@ -14,7 +14,7 @@ with open(os.path.join(HERE, 'shape.json')) as _f:
 CONF = {k: SHAPE[k] for k in ('NX', 'NY', 'L', 'DP', 'DT')}                    # what the test benches of the core call `conf`
 CORES = SHAPE['NX'] * SHAPE['NY']
 MASK = int(SHAPE['MEM_MASK'], 16)
-CHOSEN = ('NX', 'NY', 'W', 'MEM_MASK', 'MHZ')                                  # what the synthesis chooses; the rest are the defaults of the top
+CHOSEN = ('NX', 'NY', 'W', 'MEM_MASK', 'XF', 'MHZ')                            # what the synthesis chooses; the rest are the defaults of the top
 
 
 def line(conf, words):
@@ -36,7 +36,8 @@ def differences(top=os.path.join(LAB, 'core-v4-shell', 'rtl', 'fnx_cl_f2.sv')):
 
 
 def exports():
-    return {'FNX_CORE_X': SHAPE['NX'], 'FNX_CORE_Y': SHAPE['NY'], 'FNX_PAROLE': SHAPE['W'], 'FNX_MASCHERA': f"2048'h{SHAPE['MEM_MASK']}", 'FNX_MHZ': SHAPE['MHZ']}
+    return {'FNX_CORE_X': SHAPE['NX'], 'FNX_CORE_Y': SHAPE['NY'], 'FNX_PAROLE': SHAPE['W'], 'FNX_MASCHERA': f"2048'h{SHAPE['MEM_MASK']}", 'FNX_MHZ': SHAPE['MHZ'],
+            'FNX_CODA': SHAPE['XF'], 'FNX_CASSETTA': 'bram'}                       # where the mailbox is changes no cycle
 
 
 def header():

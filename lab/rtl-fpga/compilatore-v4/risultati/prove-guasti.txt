@@ -1,5 +1,6 @@
-# python prove.py guasti --processi 2
-P6, guasti: 2470 s
+# GitHub Actions, run 51755957415, commit 79b2b5df: before the memories filled from files (graft A) and the last cases of test_batches.py.
+# python prove.py guasti
+P6, guasti: 1591 s
    preso     3 divisione accettata per un altro chip: {'presi': 1, 'prove': 1}
    preso     3 divisione accettata per un altro numero di FPGA: {'presi': 1, 'prove': 1}
    preso     3 la riga di comando ignora --divisione: {'presi': 1, 'prove': 1}
@@ -83,7 +84,7 @@ P6, guasti: 2470 s
    preso     3.2 un ingresso con il nome di una copia fra FPGA è accettato: {'si ferma (ErroreCompila4)': 1, 'presi': 1, 'prove': 1}
    preso     3.3 a register also for words nobody reads: {'presi': 67, 'prove': 300}
    preso     3.3 nelle copie manca il posto del padrone: {'programmi': 261, 'presi dal controllo a parte': 102, 'presi': 102, 'eseguiti e diversi': 102, 'rifiutati': 39}
-   preso     3.3 numero della parola preso dalla posizione: {'programmi': 261, 'rifiutati': 39, 'presi dal controllo a parte': 60, 'presi': 60, 'eseguiti e diversi': 52}
+   preso     3.3 numero della parola preso dalla posizione: {'programmi': 261, 'presi dal controllo a parte': 60, 'presi': 60, 'eseguiti e diversi': 52, 'rifiutati': 39}
    preso     3.3 slots also for words nobody reads: {'presi': 64, 'prove': 300}
    preso     3.3 the command line ignores --tieni-parole: {'presi': 1, 'prove': 1}
    preso     3.3 un `next` non conta come lettura: {'programmi': 220, 'si ferma (KeyError)': 48, 'presi': 48, 'rifiutati': 32}
@@ -108,7 +109,7 @@ P6, guasti: 2470 s
    preso     3.4 is there an arrangement: only the fullest core first: {'presi': 1, 'prove': 1}
    preso     3.4 is there an arrangement: the emptiest core first: {'presi': 1, 'prove': 1}
    preso     3.4 istruzioni senza legami, tutte nel primo core: {'presi': 1, 'prove': 1}
-   preso     3.4 memorie dove capita con N > 1: {'programmi': 265, 'rifiutati': 35, 'presi dal controllo a parte': 72, 'presi': 72, 'eseguiti e diversi': 0}
+   preso     3.4 memorie dove capita con N > 1: {'programmi': 265, 'presi dal controllo a parte': 72, 'presi': 72, 'eseguiti e diversi': 0, 'rifiutati': 35}
    preso     3.4 memorie nei primi core invece che nei posti fissi: {'programmi': 260, 'rifiutati': 40, 'presi dal controllo a parte': 37, 'presi': 37, 'eseguiti e diversi': 0}
    preso     3.4 memorie senza istruzioni nel core 0: {'presi': 1, 'prove': 1}
    preso     3.4 memorie senza istruzioni non contate: {'presi': 1, 'prove': 1}
@@ -197,7 +198,7 @@ P6, guasti: 2470 s
    preso     3.6 up to 20 rounds of fixes while the message says 8: {'presi': 5, 'prove': 300}
    preso     3.6 up to 7 rounds of fixes while the message says 8: {'presi': 5, 'prove': 300}
    preso     3.7 a parità vince l'ultimo XSEND più tardi: {'presi': 5, 'prove': 300}
-   preso     3.7 candidates are not written to disk: {'presi': 103, 'prove': 120, 'si ferma (FileNotFoundError)': 30, 'si ferma (ErroreProcesso)': 33}
+   preso     3.7 candidates are not written to disk: {'si ferma (FileNotFoundError)': 47, 'presi': 104, 'prove': 120, 'si ferma (ErroreProcesso)': 57}
    preso     3.7 default of --semi: {'presi': 1, 'prove': 1}
    preso     3.7 i candidati di una corsa vecchia restano: {'presi': 104, 'prove': 120}
    preso     3.7 i candidati non scelti si cancellano: {'presi': 74, 'prove': 120}
@@ -218,7 +219,7 @@ P6, guasti: 2470 s
    preso     3.8 spostamento di alberi: se non può partire si ferma tutto: {'si ferma (ErroreParti)': 1, 'presi': 1, 'prove': 1}
    preso     3.8 spostamento fermato dopo la prima FPGA: {'presi': 2, 'prove': 300}
    preso     3.8 spostamento tenuto anche se non scende: {'presi': 81, 'prove': 300}
-   preso     3.8 spostamento tenuto anche se peggiora: {'presi': 90, 'prove': 300}
+   preso     3.8 spostamento tenuto anche se peggiora: {'presi': 81, 'prove': 300}
    preso     3.8 spostata la FPGA più svelta: {'presi': 68, 'prove': 300}
    preso     3.8 su disco lo spostamento non si tiene: {'presi': 6, 'prove': 120}
    preso     3.8 the command line ignores --sposta: {'presi': 1, 'prove': 1}

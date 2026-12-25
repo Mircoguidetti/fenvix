@@ -18,6 +18,7 @@ import make_rtl  # noqa: E402
 
 BUILD = os.environ.get('XCL_BUILD', '/tmp/cl-v4-exchange')
 RTL = os.environ.get('XCL_RTL')
+PLACES = int(os.environ.get('XCL_PLACES', 0))                          # places in the queue of the XSENDs, in the place of the 512 of the loader
 AWS = os.environ.get('AWS_FPGA_CL', '/home/claude/ext/aws-fpga-f3')
 os.environ['FNXS_BUILD'] = BUILD                                     # before anybody imports real_cores.py
 os.environ.setdefault('FNX4_CARTELLA', os.path.join(BUILD, 'model'))
@@ -31,6 +32,9 @@ INCLUDES = [*filter(None, [RTL]), os.path.join(patches.LAB, 'core-v4-shell', 'rt
             os.path.join(F3, 'f2'), os.path.join(patches.EXCHANGE, 'rtl')]
 STUB = os.path.join(AWS, 'hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv')
 real_cores.FUNCTIONS.update(v_fill=(ctypes.c_int, [ctypes.c_void_p, ctypes.c_int64, ctypes.c_int]), v_rule7=(ctypes.c_int, [ctypes.c_void_p, ctypes.c_int, ctypes.c_int64]))
+if PLACES:
+    limits_of = prove4.limiti
+    prove4.limiti = lambda conf: dict(dict(XF=PLACES), **limits_of(conf))
 DEFAULTS = False                                                    # True: the top with its own sizes, no -G at all
 MORE = {}                                                           # sizes that `lim` does not have
 _LIB = {}
@@ -275,7 +279,7 @@ def wide(k):
 def sizes(seed):
     """Every size different from the one of today: each must get to the machine. Two sizes that are the same with a seed are not with the other."""
     global MORE
-    want = dict(NX=2, NY=1, L=5, CP=128, CN=1, NLOT=32, NAG=(128, 512)[seed], XF=1024, NRIGHE=512, NRAC=(2048, 1024)[seed], NCON=(1024, 2048)[seed], DT=3)
+    want = dict(NX=2, NY=1, L=5, CP=128, CN=1, NLOT=32, NAG=(128, 512)[seed], XF=(1024, 256)[seed], NRIGHE=512, NRAC=(2048, 1024)[seed], NCON=(1024, 2048)[seed], DT=3)
     MORE = dict(P=2048)
     try:
         m = program('a_specchio', 7 + seed, dict(want, DP=6, SENZA_MEM=0b10), 2, CP=128)

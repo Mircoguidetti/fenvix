@@ -283,7 +283,8 @@ class Caricatore:
             v = leggi(a_macchina(Z_REG, reg))
             for nome, bit in campi:
                 c[nome], v = v & (1 << bit) - 1, v >> bit
-        vuole = dict(lim, L=p.L, NX=p.NX, NY=p.NY, W=p.W, P=max(map(len, self.istr.values()), default=0))
+        vuole = dict(lim, L=p.L, NX=p.NX, NY=p.NY, W=p.W, P=max(map(len, self.istr.values()), default=0),
+                     XF=max(self.picco.values(), default=0))         # the places that this program needs, not the limit of the loader: the circuit has 256 or 512
         for n, x in c.items():
             if n == 'DP':                                       # non cambia i valori: serve a scegliere X (`scambio_massimo`)
                 continue
@@ -297,6 +298,7 @@ class Caricatore:
         """[(indirizzo, dato)] per la porta dell'host: il caricamento di ISA §5.6 (motore fermo). Scrive tutto: anche i
         core senza programma, i registri a 0 e la memoria a 0."""
         p, out = self.p, []
+        chiede(not p.con_immagini, 'memorie con un contenuto iniziale (immagine), qui non gestito')
         for c in range(p.NX * p.NY):
             k = p.core.get((f, c))
             w = self.istr.get((f, c), [])
@@ -335,8 +337,10 @@ class Caricatore:
 
     # ------------------------------------------------------------------------------------------------ per il modello C++
     def blocco(self):
-        """il programma come lista di interi, letta da `motore4.cpp` (stesso ordine)."""
+        """il programma come lista di interi, letta da `motore4.cpp` (stesso ordine). Il contenuto iniziale delle memorie non c'è: un programma
+        che ne ha uno si ferma qui anche se l'ha aperto qualcun altro."""
         p = self.p
+        chiede(not p.con_immagini, 'memorie con un contenuto iniziale (immagine), qui non gestito')
         out = [p.F, p.NX, p.NY, p.L, p.vcpl, p.Rnd, self.lim['CP'], p.Q, p.W, int(p.ferma), len(p.core), len(p.lotti)]
         for (f, c), k in p.core.items():
             ist = sorted(p.prog[(f, c)].items())

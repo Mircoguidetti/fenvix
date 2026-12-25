@@ -16,7 +16,8 @@ module fnx_macchina #(
   parameter int DT = 2,                        // registers between collection or delivery and the cores, each way
   parameter int CP = 256, parameter int XF = 512, parameter int CN = 8,
   parameter int NLOT = 64, parameter int NAG = 256, parameter int NRAC = 4096, parameter int NCON = 4096,
-  parameter int NRIGHE = 1024, parameter int P = 4096
+  parameter int NRIGHE = 1024, parameter int P = 4096,
+  parameter CAS_STYLE = "block"                // where the mailboxes are: "block" or "distributed"
 ) (
   input  logic        clk,
   input  logic        rst,                     // of the machine only: the shell's, or bit 0 of OCL register 0x30
@@ -57,7 +58,7 @@ module fnx_macchina #(
   end
 
   fnx4_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .SENZA_MEM(~MEM_MASK), .DP(DP), .DT(DT), .HR(1), .CP(CP), .XF(XF), .CN(CN),
-                  .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P)) u_m4 (
+                  .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P), .CAS_STYLE(CAS_STYLE)) u_m4 (
     .clk(clk), .rst(m_rst), .h_req(v_req), .h_we(n_we), .h_addr(n_addr), .h_wd(n_wd), .h_ack(h_ack), .h_rd(h_rd),
     .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k),
     .tx_riga(tx_riga), .tx_ultima(tx_ultima), .tx_d(tx_d),

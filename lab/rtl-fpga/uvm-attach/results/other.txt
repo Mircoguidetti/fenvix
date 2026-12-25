@@ -1,0 +1,3 @@
+OK: twin | 2000 cycles from 20000
+OK: flip | the register changed at cycle 4000 is the one that differs, at cycle 4000
+OK: quit | 50 errors, same messages and 6281 operations, sha256 of the messages 2c204fd5502c56ec

@@ -1,31 +1,38 @@
 #!/usr/bin/env python3
 """K1: do 256, 266 and 324 cores fit in the FPGA? LUTs, block RAMs and URAMs, counted in two ways. Yosys, not Vivado: only an estimate.
-   space_large.py [--save] [--processes 3]        about 20 minutes; rc 1 if the two ways do not agree
+   space_large.py [--save] [--processes 3] [--fewer 256]        about 20 minutes; rc 1 if the two ways do not agree
+--fewer: the form with the mailbox in LUTs and a queue of 256 or 512 places (fnx4_sizes.vh). With 324 cores it must stay below 90 % of LUTs and block RAMs, both ways.
 First way: every piece synthesized alone, times how many there are, plus what is left of the whole CL 2 x 2 when its pieces are taken away. The collection
 and the delivery grow with the cores: they are measured with 64 and 128, and the straight line goes on (it must give back the delivery with 32 and the
 collection with 256; Yosys has no memory left for the delivery with 256). Second way: only whole CLs; the straight line through 3 x 3 and 5 x 5 goes on up to N cores. It
-must also give back 2 x 2 and 4 x 4. A larger CL does not go through Yosys, which has 4 GB (6 x 6 stops). The exchange is outside the CL: it is added to both.
+must also give back 2 x 2 and 4 x 4. A larger CL does not go through Yosys, which has 4 GB (6 x 6 stops). The exchange and the
+crossing between the clocks are outside the CL: they are added to both.
 The memories do not depend on the way Yosys chooses the LUTs, so there the two ways must be equal."""
 import argparse
+import functools
 import multiprocessing
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode = True
-sys.path.insert(0, os.path.join(HERE, '..', 'core-v4-shell'))
+sys.path[:0] = [os.path.join(HERE, '..', 'core-v4-shell'), os.path.join(HERE, '..', 'core-v4-shell', 'aws')]
+import fai_aws  # noqa: E402
 import stima_yosys as stima  # noqa: E402
 
 SIZES = ((16, 16), (19, 14), (18, 18))                              # 256, 266, 324 cores
 # name: (words for each core, one core out of ... has its memory)
 MEMORY = {'16,384 words in every core': (16384, 1), '16,384 words in 1 core of 4': (16384, 4), '32,768 words in 1 core of 4': (32768, 4)}
-CHIP = dict(LUT=stima.LUT_LIBERE, BRAM36=stima.BRAM_LIBERE, URAM=stima.URAM_LIBERE)      # those that the shell of AWS leaves free
+CHIP = dict(LUT=stima.LUT_LIBERE, BRAM36=stima.BRAM_LIBERE, URAM=stima.URAM_LIBERE, LUTMEM=474024)      # those that the shell of AWS leaves free; LUTMEM: the LUTs that can
+# be a memory or a shift register, counted by Vivado on 24/12 (lavori-lanciabili/synthesis_numbers.csv). They are in LUT too
+ROOM = 0.90                                                         # of LUTs and block RAMs, with 324 cores and --fewer
 ASKED = 0.92                                                        # block RAMs with 324 cores: the estimate that the assignment asks to redo
 VIVADO = 32                                                         # block RAMs of collection and delivery together, counted by Vivado on 24/12 (32 + 32 halves)
+LAUNCH = 0.02                                                       # how far the LUTs that `lancia.sh` counts may be from the second way
 AGREE = 0.05                                                        # how far the two ways may be on the LUTs
 V4 = stima.V4
-P = {'core': (V4, 'fnx4_core', ''), 'core, 32,768 words': (V4, 'fnx4_core', '-GW=32768'), 'core without memory': (V4, 'fnx4_core', '-GMEM=0'),
-     'exchange': (V4, 'exchange_shell', ''), 'pass 2 x 2': (V4, 'fnx4_passo', '-GDP=3 -GHMAX=2')}
+P = {'core': (V4, 'fnx4_core', ''), 'core, queue of 256': (V4, 'fnx4_core', '-GXF=256'), 'core, 32,768 words': (V4, 'fnx4_core', '-GW=32768'), 'core without memory': (V4, 'fnx4_core', '-GMEM=0'),
+     'exchange': (V4, 'exchange_shell', ''), 'crossing': (V4, 'fnxk_crossing', '-GCROSSING=1'), 'pass 2 x 2': (V4, 'fnx4_passo', '-GDP=3 -GHMAX=2')}
 FEW, MANY, BACK = (3, 3), (5, 5), ((2, 2), (4, 4))                  # whole CLs: the two of the line, and those that it must give back
 for x, y in sorted((FEW, MANY, *BACK)):
     P[f'CL {x} x {y}'] = (V4, 'fnx_cl', f'-GNX={x} -GNY={y}')
@@ -43,16 +50,17 @@ for piece, module in CENTRAL.items():
         P[f'{piece} {n}'] = (V4, module, f'-GN={n} -GDT=2')
 
 
-def one(name):
+def one(name, form=''):
     import shutil
     import tempfile
     d = tempfile.mkdtemp(prefix='space-large-')
     try:
-        stima.sintetizza(d, *P[name])
+        files, module, par = P[name]
+        stima.sintetizza(d, files, module, f'{par} {form}' if module in ('fnx4_core', 'fnx_cl') and '-GXF' not in par else par)
         v = stima.conta(open(os.path.join(d, 'b.stat'), encoding='utf-8').read())
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    return name, dict(LUT=v['LUT'] + v['LUTRAM'] + v['SRL'], BRAM36=v['BRAM36'], URAM=v['URAM'])
+    return name, dict(LUT=v['LUT'] + v['LUTRAM'] + v['SRL'], BRAM36=v['BRAM36'], URAM=v['URAM'], LUTMEM=v['LUTRAM'] + v['SRL'])
 
 
 def add(*terms):
@@ -63,14 +71,16 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument('--save', action='store_true')
     a.add_argument('--processes', type=int, default=3)
+    a.add_argument('--fewer', type=int, choices=(256, 512), help='places in the queue; and the mailbox in LUTs')
     a = a.parse_args()
+    form = f'-GXF={a.fewer} -GCAS_STYLE="distributed"' if a.fewer else ''
     order = sorted(P, key=lambda n: ('CL 5' not in n, 'CL 4' not in n, 'collection' not in n and 'delivery' not in n))
     with multiprocessing.get_context('fork').Pool(a.processes) as pool:
         r = {}
-        for n, v in pool.imap_unordered(one, order, chunksize=1):
+        for n, v in pool.imap_unordered(functools.partial(one, form=form), order, chunksize=1):
             r[n] = v
             print(n, v, file=sys.stderr, flush=True)
-    lines, bad = ['# Yosys 0.72: MEASURED with Yosys, an ESTIMATE for Vivado. LUT: also those used as memories and shift registers',
+    lines, bad = ['# Yosys 0.72: MEASURED with Yosys, an ESTIMATE for Vivado. LUT: also those used as memories and shift registers, which LUTMEM counts apart' + f'. Mailbox in LUTs, queue of {a.fewer}' * bool(a.fewer),
                   f'{"":24s}' + ''.join(f'{k:>10s}' for k in CHIP)], []
     row = lambda n, v: f'{n:24s}' + ''.join(f'{v[k]:10g}' for k in CHIP)
     lines += [row(n, r[n]) for n in P]
@@ -85,6 +95,7 @@ def main():
         lines.append(f'the line of the {piece} gives the one with {n} cores back: LUT {100 * off:+.1f} %, BRAM36 {back["BRAM36"]:g} instead of {true["BRAM36"]:g}')
         if abs(off) > AGREE or any(abs(back[k] - true[k]) > 1e-9 for k in ('BRAM36', 'URAM')):
             bad.append(f'the line does not give the {piece} with {n} cores back')
+    outside = (1, r['exchange']), (1, r['crossing'])
     pieces = lambda x, y: ((x * y, r[f'node of {x}']), (1, r[f'pass {x} x {y}']), *((1, r[f'{p} {x * y}'] if x * y == 4 else central(p, x * y)) for p in CENTRAL))
     left = add((1, r['CL 2 x 2']), (-4, r['core']), *((-n, v) for n, v in pieces(2, 2)))
     whole = lambda size: r[f'CL {size[0]} x {size[1]}']
@@ -113,32 +124,45 @@ def main():
         for name, (words, every) in MEMORY.items():
             mem = -(-n // every) if every == 1 else n // every       # as dividi4.posti_memoria: N // every places
             change = fewer(n, mem, words)
-            ways = add((n, r['core']), *pieces(x, y), (1, left), (1, r['exchange']), (1, change)), add((1, line(n)), (1, r['exchange']), (1, change))
+            ways = add((n, r['core']), *pieces(x, y), (1, left), *outside, (1, change)), add((1, line(n)), *outside, (1, change))
             say = lambda v: ', '.join(f'{k} {v[k]:.0f} = {100 * v[k] / CHIP[k]:.1f} %' for k in CHIP)
             lines.append(f'{x} x {y} = {n} cores, {name} ({mem} cores): {say(ways[0])}; second way {say(ways[1])}')
             if abs(ways[0]['LUT'] / ways[1]['LUT'] - 1) > AGREE:
                 bad.append(f'{n} cores, {name}: the two ways are {100 * (ways[0]["LUT"] / ways[1]["LUT"] - 1):+.1f} % apart on the LUTs')
             if any(abs(ways[0][k] - ways[1][k]) > 1e-9 for k in ('BRAM36', 'URAM')):
                 bad.append(f'{n} cores, {name}: the two ways do not have the same memories')
-            if n == 324 and every == 1:
+            if n == 324 and a.fewer and any(w[k] > ROOM * CHIP[k] for w in ways for k in ('LUT', 'BRAM36')):
+                bad.append(f'{n} cores, {name}: more than {100 * ROOM:.0f} % of LUTs or block RAMs')
+            if n == 324 and every == 1 and not a.fewer:
                 smaller = ways[0]['BRAM36'] - sum(central(p, n)['BRAM36'] for p in CENTRAL) + VIVADO
                 lines.append(f'  block RAMs: {100 * ways[0]["BRAM36"] / CHIP["BRAM36"]:.1f} % of the free ones; {100 * smaller / CHIP["BRAM36"]:.1f} % if collection and delivery take '
                              f'{VIVADO}, as in Vivado on 24/12; the estimate to redo was {100 * ASKED:.0f} %')
                 if abs(smaller / CHIP['BRAM36'] - ASKED) > 0.01:
                     bad.append(f'the {100 * ASKED:.0f} % of the assignment is not found again')
-    # `lancia.sh` stops when these block RAMs are not there, and does not look at the LUTs
-    launch = lambda n: 4.5 * n + 102
-    most = max(n for n in range(1, 2049) if launch(n) <= CHIP['BRAM36'])
-    there = add((1, line(most)), (1, r['exchange']))
-    lines.append(f'the largest that `lancia.sh` lets through, {most} cores: second way {", ".join(f"{k} {there[k]:.0f} = {100 * there[k] / CHIP[k]:.1f} %" for k in CHIP)}')
-    if any(abs(add((1, line(n)), (1, r['exchange']))['BRAM36'] - launch(n)) > 1e-9 for n in (4, 256, most)) or there['LUT'] > CHIP['LUT']:
-        bad.append('the count of `lancia.sh` is not this one, or the LUTs end before the block RAMs')
-    lines.append(f'percentages: of the {CHIP["LUT"]} LUTs, {CHIP["BRAM36"]} block RAMs and {CHIP["URAM"]} URAMs that the shell leaves free, counted by Vivado on 24/12')
+    # what `lancia.sh` counts
+    queue, mailbox = (str(a.fewer), 'lut') if a.fewer else ('512', 'bram')
+    launch = lambda n: dict(BRAM36=fai_aws.BRAM_CORE[mailbox] * n + fai_aws.BRAM_FISSE, LUT=fai_aws.LUT_CORE[queue, mailbox] * n + fai_aws.LUT_FISSE)
+    most = max(n for n in range(1, 2049) if all(launch(n)[k] <= CHIP[k] for k in ('BRAM36', 'LUT')))
+    there = add((1, line(most)), *outside)
+    lines.append(f'the largest that fits, {most} cores: second way {", ".join(f"{k} {there[k]:.0f} = {100 * there[k] / CHIP[k]:.1f} %" for k in CHIP)}')
+    whole_line = lambda n: add((1, line(n)), *outside)
+    if any(abs(whole_line(n)['BRAM36'] - launch(n)['BRAM36']) > 1e-9 for n in (4, 256, most)) or CHIP['LUT'] != fai_aws.LUT_LIBERE:
+        bad.append('the count of `lancia.sh` is not this one')
+    off = [100 * (launch(n)['LUT'] / whole_line(n)['LUT'] - 1) for n in (256, 324, most)]
+    lines.append('LUTs that `lancia.sh` counts, against the second way, with 256, 324 and that many cores: ' + ', '.join(f'{x:+.1f} %' for x in off))
+    if any(abs(x) > 100 * LAUNCH for x in off):
+        bad.append('the LUTs of `lancia.sh` are not these')
+    if not a.fewer:                                                 # the form that no other run of this program measures: a queue of 256 with the mailbox in a block RAM
+        less, said = r['core, queue of 256']['LUT'] - r['core']['LUT'], fai_aws.LUT_CORE['256', 'bram'] - fai_aws.LUT_CORE['512', 'bram']
+        lines.append(f'a queue of 256 in place of 512: {less} LUTs for each core; `lancia.sh` counts {said}')
+        if abs(less - said) > 20:
+            bad.append('the LUTs of `lancia.sh` with a queue of 256 and the mailbox in a block RAM are not these')
+    lines.append(f'percentages: of the {CHIP["LUT"]} LUTs, {CHIP["BRAM36"]} block RAMs, {CHIP["URAM"]} URAMs and {CHIP["LUTMEM"]} LUTs for memories that the shell leaves free, counted by Vivado on 24/12')
     lines.append('NOT PASSED: ' + '; '.join(bad) if bad else f'the two ways agree: same memories, LUTs within {100 * AGREE:.0f} %')
     print('\n'.join(lines))
     if a.save:
         os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
-        with open(os.path.join(HERE, 'results', 'space_large.txt'), 'w', encoding='utf-8') as f:
+        with open(os.path.join(HERE, 'results', f'space_large{f"_fewer_{a.fewer}" if a.fewer else ""}.txt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(lines) + '\n')
     sys.exit(bool(bad))
 

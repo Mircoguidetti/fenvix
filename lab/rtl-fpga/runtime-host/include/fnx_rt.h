@@ -1,4 +1,4 @@
-/* Core of the host program (docs/rtl-fpga/runtime-host/PROGETTO-runtime.md): reads an ISA v4 program (V = 1), reads and writes the
+/* Core of the host program (docs/rtl-fpga/runtime-host/PROGETTO-runtime.md): reads an ISA v4 program (V = 1; `isa` 4, or 104 with images), reads and writes the
  * state by name, takes and restores snapshots, runs the machine with a test bench.
  *
  * Every function that returns `int` gives FNXRT_OK (0) or an error code; fnxrt_error gives the text. Nothing is ever printed.
@@ -7,7 +7,7 @@
  * Values: 32-bit words, the first is the lowest, (width + 31) / 32 words. A bit set above the width is an error.
  *
  * Conditions:
- *   must load      after opening, and after an error of the backend or of the machine: fnxrt_load is needed
+ *   must load      after opening, after fnxrt_image, and after an error of the backend or of the machine: fnxrt_load is needed
  *   good           everything can be done
  *   must restore   after an error of the bench with the machine already started: fnxrt_load or fnxrt_restore is needed
  * The functions marked [G] want the good condition; otherwise they return FNXRT_ESTATE and change nothing. */
@@ -46,8 +46,13 @@ void fnxrt_close(fnxrt *rt);
 const char *fnxrt_error(const fnxrt *rt);
 /* what is not an error but must be said, one line each; "" if there is nothing */
 const char *fnxrt_warnings(const fnxrt *rt);
-/* loads everything and starts again from cycle 0. Empties the queue of groups and forgets the held inputs */
+/* loads everything, first contents of the memories included, and starts again from cycle 0. Empties the queue of groups and forgets the held inputs */
 int fnxrt_load(fnxrt *rt);
+/* Other first contents for memory `h`, without compiling again: `n` entries from 0, the rest is 0. They take the place of those of the program for every
+ * fnxrt_load from here on, and the condition becomes "must load". Only a memory that the program declares `loadable` (ISA §8), in a program with images
+ * (isa 104). The library reads no image files: fase1/fnxir/images.py does, with the format that is in `immagini`.
+ * If another memory starts from the same file it keeps its contents: fnxrt_warnings says which ones, from fnxrt_open on */
+int fnxrt_image(fnxrt *rt, int h, uint32_t n, const uint32_t *val);
 /* chip cycles done so far, that is the number of the next one. Meaningful only in the good condition and outside a run */
 uint64_t fnxrt_cycle(const fnxrt *rt);
 
@@ -80,7 +85,8 @@ size_t fnxrt_output_words(const fnxrt *rt);
  * FNXRT_ESTATE). For what is not a memory entry = 0 and n = 1 */
 int fnxrt_read(fnxrt *rt, int h, uint32_t entry, uint32_t n, uint32_t *val);
 typedef struct { int h; uint32_t entry, n; const uint32_t *val; } fnxrt_dep;
-/* [G] writes registers, parts and memory entries, in order, then recomputes the derived registers. Checks everything first */
+/* [G] writes registers, parts and memory entries, in order, then recomputes the derived registers. Checks everything first. Of the memories only those
+ * that the program declares `loadable`: of the others nobody vouches that no value worked out from their contents is left behind (ISA §8) */
 int fnxrt_deposit(fnxrt *rt, const fnxrt_dep *d, size_t n);
 
 /* ---- run ---- */
