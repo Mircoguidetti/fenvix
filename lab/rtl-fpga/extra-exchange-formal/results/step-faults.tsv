@@ -13,11 +13,11 @@ recv-ind8--crc-hold	a_crc_hold	SEEN by i_ph pl.i_cf1, not by a_crc_hold	72
 recv-ind8--crc-start	a_crc_start	SEEN by a_crc_start	99
 recv-ind8--crc-step	a_crc_step	SEEN by i_ms, not by a_crc_step	87
 recv-ind8--cred	a_cred	SEEN by a_cred, together with i_c	131
-recv-ind8--cred-all	a_cred_all	NOT SEEN (unknown)	335
+recv-ind8--cred-all	a_cred_all	SEEN by i_c, not by a_cred_all	76
 recv-ind8--cred-over	a_cred_over	SEEN by a_cred_over	106
 recv-ind8--cred-stable	a_cred_stable	SEEN by a_cred_stable	60
 recv-ind8--head-from	a_head_from	SEEN by a_head_from	87
-recv-ind8--head-msg	a_head_msg	NOT SEEN (unknown)	676
+recv-ind8--head-msg	a_head_msg	SEEN by i_ph, not by a_head_msg	139
 recv-ind8--head-to	a_head_to	SEEN by a_head_to, together with i_room	217
 recv-ind8--head-to-true	a_head_to_true	SEEN by a_head_to_true, together with i_fair3	263
 recv-ind8--o-checked	a_o_checked	SEEN by i_lp, not by a_o_checked	84
