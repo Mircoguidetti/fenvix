@@ -40,7 +40,8 @@ if (recording_load(&rec, "run.fnxr", e, sizeof e) || replay_open(&r, &rec, &m.pe
 /* board: how to load, start and check the cores (replay.h). It stops at the first thing wrong. At least REPLAY_TRIALS (18) rounds: in each one another
    participant keeps its credits, another one is late, some lots come before the start or at the last moment, and some messages
    are wrong at first, so an FPGA that does not wait or does not check is seen. replay_rereads(&r) goes next to the result.
-   What is seen depends on the program: do it with every recording of tests/circuit_faults.py, and with the real FPGA at every number. */
+   What is seen depends on the program: do it with every recording of tests/circuit_faults.py, and with the real FPGA at every number.
+   first_run 65527 and then 32759: the run number (16 bits) goes over its turn, and over its half, in the first rounds */
 if (replay_many(&r, &board, rounds, first_run, 5000000) != rounds) die(r.error);
 replay_close(&r); recording_free(&rec); mx_close(&m);
 ```

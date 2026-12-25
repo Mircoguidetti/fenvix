@@ -14,6 +14,7 @@ on:
       - lab/rtl-fpga/f2-exchange-prep/bench/**
       - lab/rtl-fpga/f2-exchange-prep/tests/record_replay.py
       - lab/rtl-fpga/f2-exchange-prep/tests/circuit_faults.py
+      - lab/rtl-fpga/f2-exchange-prep/tests/not_shown.txt
       - .github/workflows/f2-exchange-prep.yml
   workflow_dispatch:
 permissions:
@@ -50,7 +51,7 @@ jobs:
           # 300 is the most that GitHub lists: beyond it, they run
           files=$(gh api "repos/$REPO/compare/$RANGE" --jq 'if (.files | length) >= 300 then "lab/rtl-fpga/f2-exchange-prep/aws/" else .files[].filename end') || files=lab/rtl-fpga/f2-exchange-prep/aws/
           if grep -q '^lab/rtl-fpga/f2-exchange-prep/aws/' <<<"$files"; then echo aws=yes; else echo aws=no; fi | tee -a "$GITHUB_OUTPUT"
-          if grep -qE '^lab/rtl-fpga/f2-exchange-prep/(aws/$|host/|bench/|tests/(record_replay|circuit_faults).py)' <<<"$files"; then echo circuit=yes; else echo circuit=no; fi | tee -a "$GITHUB_OUTPUT"
+          if grep -qE '^lab/rtl-fpga/f2-exchange-prep/(aws/$|host/|bench/|tests/(record_replay.py|circuit_faults.py|not_shown.txt))' <<<"$files"; then echo circuit=yes; else echo circuit=no; fi | tee -a "$GITHUB_OUTPUT"
 
   aws:
     needs: changed

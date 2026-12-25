@@ -5,8 +5,8 @@
   MISSED    it does not, and yet the same program goes wrong when all the FPGAs are simulated with that fault;
   harmless  it does not, and the program goes right with all the FPGAs too: this program cannot show it.
 A fault is seen if one of the programs shows it: whoever tries a real FPGA replays all of them, with the FPGA in every place. If no program shows it and one
-goes wrong with it, it is a HOLE. `harmless` with small programs says little: --sizes fails if they do not reach WANTED, what the big circuits and the contract ask. The referee of the simulated bus says nothing here: on a real machine there is none.
-Usage: circuit_faults.py [--sizes] [--all: every program, also after one that shows it] [--part 0/1] [--processes 2] [words of a name ...]      not 0 if there is a hole. About 5 minutes for each fault: it runs on GitHub"""
+goes wrong with it, it is a HOLE. If no program goes wrong either, the reason must be in not_shown.txt: a fault without one is UNDECLARED. `harmless` with small programs says little: --sizes fails if they do not reach WANTED, what the big circuits and the contract ask. The referee of the simulated bus says nothing here: on a real machine there is none.
+Usage: circuit_faults.py [--sizes] [--all: every program, also after one that shows it] [--part 0/1] [--processes 2] [words of a name ...]      not 0 if there is a hole or a fault without a reason. 1-15 minutes for each fault: it runs on GitHub"""
 import argparse
 import concurrent.futures
 import importlib.util
@@ -54,6 +54,20 @@ def all_faults():
     return {**out, **OURS}
 
 
+def not_shown():
+    """{fault: why no program shows it}"""
+    out, why = {}, ''
+    for x in open(os.path.join(HERE, 'not_shown.txt'), encoding='utf-8').read().splitlines():
+        if x.startswith('['):
+            why = x[1:x.index(']')]
+        elif x and x[0] != '#':
+            out[x] = why
+    unknown = [x for x in out if x not in all_faults()]
+    if unknown:
+        raise SystemExit(f'not_shown.txt: no fault has these names: {unknown}')
+    return out
+
+
 def replayed(name, i):
     """for program i: how many times it is stopped, and the first reason"""
     rr.BROKEN[name] = all_faults()[name]
@@ -66,7 +80,7 @@ def replayed(name, i):
                     p.how('no referee', 0, 0, 1)
                     try:
                         p.start()
-                        rounds, e = p.many(TRIALS, 1)
+                        rounds, e = p.many(TRIALS, 65527 if every == 1 else 32759)           # over the turn of the 16 bits of the run number, and over its half
                     except rr.Difference as x:
                         rounds, e = 0, str(x)
                     seen += rounds < TRIALS
@@ -120,6 +134,7 @@ def child(what, name, env, build, every):
 
 
 def one(name, every=False):
+    reason = not_shown().get(name)
     t0, out, missed = time.time(), [], False
     with tempfile.TemporaryDirectory(prefix='circuit-') as d:
         replay, full = child('replayed', name, {}, os.path.join(d, 'replay'), every), None
@@ -143,7 +158,7 @@ def one(name, every=False):
             else:
                 out.append(f'{kind} {seed} {n}: harmless' if full else f'{kind} {seed} {n}: not seen')
         why = next((w for seen, _of, w in replay if seen), '')
-    word = 'seen    ' if any(r[0] for r in replay) else 'HOLE    ' if missed else 'harmless'
+    word = 'seen    ' if any(r[0] for r in replay) else 'HOLE    ' if missed else f'harmless ({reason})' if reason else 'UNDECLARED'
     return word, f'{word} {name} | {"; ".join(out)} | {why[:120]} | {time.time() - t0:.0f} s'
 
 
@@ -169,7 +184,7 @@ def main():
             missed += 'MISSED' in line
             print(line, flush=True)
     print(f'{len(names)} faults, part {a.part}: ' + ', '.join(f'{v} {k}' for k, v in sorted(count.items())) + f'; missed by some program: {missed}')
-    return 'HOLE' in count
+    return 'HOLE' in count or 'UNDECLARED' in count
 
 
 if __name__ == '__main__':
