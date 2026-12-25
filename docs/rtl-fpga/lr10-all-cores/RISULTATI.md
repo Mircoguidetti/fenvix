@@ -48,7 +48,7 @@ Ogni core fa 2 giri uguali: legge e scrive i suoi blocchi e quelli in comune, po
 - Il chip convertito e il programma compilato hanno le stesse impronte di `../lr10-program/`: è lo stesso chip, senza ricompilarlo in un altro modo.
 
 ## 3. lr10 da stati a caso
-Registri e ingressi a caso, contro l'interprete, confronto a ogni ciclo di tutti i registri, le memorie e le uscite. Le memorie partono da zero.
+Registri e ingressi a caso, contro l'interprete, confronto a ogni ciclo delle uscite e di tutti i registri e le memorie del programma compilato. Il compilatore ne ha tolti 12.632 e 2, che non arrivano a nessuna uscita: quelli non si confrontano. Le memorie partono da zero.
 
 | Corsa | Cicli | Differenze | Registri che cambiano | Memorie che cambiano |
 | --- | --- | --- | --- | --- |
@@ -111,10 +111,11 @@ Stesso eseguibile e stessa macchina per i due programmi, 4 coppie di corse inter
 | --- | --- | --- | --- |
 | 1 | piano | `plan-eng-review`, pulito: 0 critici, 0 alti, 4 medi, 3 bassi | pulito: 0, 0, 1, 5 |
 | 2 | script | `review`, non pulito: 0 critici, 1 alto, 1 medio, 2 bassi | pulito: 0, 0, 3, 4 |
-| 3 | correzioni | non fatto | non pulito: 0, 1, 0, 1 |
+| 3 | correzioni | non fatto, coperto dal giro 5 | non pulito: 0, 1, 0, 1 |
 | 4 | correzioni e script nuovi | non fatto, coperto dal giro 5 | pulito: 0, 0, 1, 1 |
 | 5 | tutto, risultati compresi | `review`, pulito: 0, 0, 3, 6 | pulito: 0, 0, 4, 2 |
-| 6 | correzioni del giro 5 | GIRO6 |
+| 6 | correzioni del giro 5 e velocità con 2 thread | metodo di `review` e lettura da fuori, fatti dallo stesso revisore nuovo: pulito, 0, 0, 0, 4 | (lo stesso) |
+| 7 | le 4 correzioni del giro 6 | GIRO7 |
 
 Tutti i rilievi sono corretti. I rapporti sono in `gstack/`.
 

@@ -27,4 +27,13 @@ bash ../installa.sh; bash setup.sh; bash build_3x3.sh
 bash all_3x3.sh checks; bash all_3x3.sh faults-1; bash all_3x3.sh faults-2
 python3 count_faults.py results --unseen > /tmp/count.txt; bash more_states.sh /tmp/count.txt 4
 ```
+The random series of 300 cycles on lr10 (`results/lr10-states-long.txt`; about an hour and a half, 12 GB of memory, 16 GB of disk):
+```
+LIMIT=12 bash build_lr10.sh && LONG=300 bash states_lr10.sh 0
+```
+Useful instructions of every core and a wrong result on the 3x3 (`results/3x3-size.txt`), with the published chip in `O=/tmp/lr10p/original-3x3`:
+```
+python3 make_program.py /tmp/r.hex 6 2 512 --report; bash run_published.sh $O /tmp/r.hex /tmp/r.bus; python3 read_report.py /tmp/r.bus 6
+python3 make_program.py /tmp/w.hex 6 2 32 --wrong 5; bash run_published.sh $O /tmp/w.hex /tmp/w.bus      # must fail with toHost 7
+```
 `setup.sh` fills `W/v4` with `lab/rtl-fpga` and `docs/rtl-fpga/contratti`: the compiler reads `isa.csv` there, and `../lr10-program/compile.sh` takes only the first.
