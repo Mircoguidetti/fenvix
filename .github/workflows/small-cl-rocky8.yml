@@ -6,6 +6,8 @@ on:
     branches: [claude/project-thread-idjol7]
     paths:
       - lab/rtl-fpga/small-cl/tests/rocky8.sh
+      - lab/rtl-fpga/small-cl/aws/small_payload.sh
+      - lab/rtl-fpga/small-cl/aws/small-sources.tar.xz
       - .github/workflows/small-cl-rocky8.yml
   workflow_dispatch:
 permissions:
