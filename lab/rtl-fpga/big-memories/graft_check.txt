@@ -1,28 +1,4 @@
-== 1. on the common branch 18214cd9
-memory-images 1: fits
-memory-images 2: fits
-memory-images 3: fits
-memory-images 4: fits
-memory-images 5: fits
-memory-images 6: fits
-memory-images 7: does NOT fit: lab/rtl-fpga/traduttore-radice/front/check.py lab/rtl-fpga/traduttore-radice/front/execute.py lab/rtl-fpga/traduttore-radice/front/netlist.py 
-big-memories 1: fits
-big-memories 2: fits
-big-memories 3: fits
-big-memories 4: fits
-big-memories 5: fits
-big-memories 6: fits
-== 3. the running branches, joined with 1
-clock: joins, nothing new in conflict
-uvm: joins, nothing new in conflict
-translator: joins, nothing new in conflict
-host-v4: joins, nothing new in conflict
-compiler: in conflict because of these changes: lab/rtl-fpga/compilatore-v4/golden.txt  (already with memory-images alone: compila4.py coverage_check.py fronte.py mutants.txt )
-images: joins, nothing new in conflict
-block-RAMs: joins, nothing new in conflict
-unseen-faults: joins, nothing new in conflict
-E2: joins, nothing new in conflict
-== 2. on the common branch joined with the compiler with batches 33cb4d88, memory-images carried there by e3355681
+== 1. on the common branch 73e28dc2, memory-images carried there by 22cb418e
 memory-images carried 1: fits
 memory-images carried 2: fits
 memory-images carried 3: fits
@@ -36,3 +12,9 @@ big-memories 3: fits
 big-memories 4: fits
 big-memories 5: fits
 big-memories 6: fits
+== 2. the running branches, joined with 1
+images: joins, nothing new in conflict
+translator: joins, nothing new in conflict
+uvm: joins, nothing new in conflict
+unseen-faults: joins, nothing new in conflict
+block-RAMs: joins, nothing new in conflict

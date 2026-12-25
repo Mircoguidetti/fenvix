@@ -6,14 +6,17 @@
     python3 -I owners_faults.py TREE --host K/N [--jobs J]   runtime-host/tests/faults.py on the lines of the library that are new or changed, a part out of N: all caught, or known
 
 The first part looks at every string of the programs that break files on purpose and at every field of their lists (PROGRAMS), except those of the translator, which does not
-read these files, and at the lists of the compiler with batches and of the lane with their own programs. Wrong: a string that is gone from the new file, or that was there once and now is there more times."""
+read these files, and at the lists of the compiler with batches, of the lane and of memory-images (after ported/memory-images-faults.patch) with their own programs. Wrong: a string that is gone from the new file, or that was there once and now is there more times."""
 import argparse
 import ast
 import concurrent.futures
 import os
 import re
+import runpy
+import shutil
 import subprocess
 import sys
+import tempfile
 
 FINE = {('isa-v4/guasti_v4.py', 'prima + q'),                                  # what it puts, not what it looks for
         ('runtime-host/tests/known-faults.txt', 'for (uint32_t i = 0; i < rt->nmem; i++)')}      # the line of state.c, and not the ones of program.c
@@ -64,8 +67,32 @@ def texts(tree):
     lost = [x for x in mutations.equal_changes() if x not in lines]
     print(*(f'lane-compiler/equal_changes.txt: not in the code: {x}' for x in lost), sep='\n' if lost else '')
     bad, looked = bad + len(lost), looked + len(mutations.equal_changes())
+    found, lost = image_texts(tree)
+    bad, looked = bad + lost, looked + found
     print(f'{len(pairs)} changed files, {looked} texts looked for, {bad} gone or not alone any more')
     return bad
+
+
+def image_texts(tree):
+    """the texts of memory-images/proofs/faults.py, with the ones of ported/memory-images-faults.patch: each one must be in its file the number of times that it says"""
+    with tempfile.TemporaryDirectory() as folder:
+        name = 'lab/rtl-fpga/memory-images/proofs/faults.py'
+        os.makedirs(os.path.dirname(os.path.join(folder, name)))
+        shutil.copy(os.path.join(HERE, '..', '..', '..', '..', name), os.path.join(folder, name))
+        subprocess.run(['git', 'apply', os.path.join(HERE, '..', 'ported', 'memory-images-faults.patch')], cwd=folder, check=True)
+        faults = runpy.run_path(os.path.join(folder, name))['FAULTS']
+    looked, bad = 0, 0
+    for name, (changes, _wanted) in faults.items():
+        for path, old, _new, *times in changes:
+            if path.startswith('traduttore-radice/'):
+                continue
+            with open(os.path.join(tree, 'lab', 'rtl-fpga', path), encoding='utf-8') as h:
+                found = h.read().count(old)
+            looked, wrong = looked + 1, found != (times or [1])[0]
+            bad += wrong
+            if wrong:
+                print(f'memory-images/proofs/faults.py, {name}: {old[:150]!r} is {found} times in {path}')
+    return looked, bad
 
 
 def compiler_changes(tree):

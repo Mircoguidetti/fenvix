@@ -1,5 +1,18 @@
+diff --git a/lab/rtl-fpga/compilatore-v4/LEGGIMI.md b/lab/rtl-fpga/compilatore-v4/LEGGIMI.md
+index fe8096ec0efc92a3a32b85ef828fc4c880a1b15d..9f14d881fdbe5d853c24158b0febd97de955fd83 100644
+--- a/lab/rtl-fpga/compilatore-v4/LEGGIMI.md
++++ b/lab/rtl-fpga/compilatore-v4/LEGGIMI.md
+@@ -55,7 +55,7 @@ Il rifiuto dice il motivo:
+   **Le memorie grandi si contano in posti, non in parole:** oltre mezzo core (16.384 parole su 32.768) ce ne sta una per core, oltre un terzo due, oltre un quarto tre. Quando **tutti** i posti di tutti i core con memoria sono occupati, il posto si trova molto meno spesso, con le parole al 67-88 %.
+   Con banchi di queste memorie, 8 FPGA e 24 core con memoria per FPGA manca 28 volte su 300 (una per core), 40 su 100 (due), 22 su 40 (tre); con 81 core con memoria (toro 18 × 18) 58 su 100 (una per core). **Con un core con memoria libero per FPGA** manca 0 volte su 440, e 4 su 100 con 81 core; con due liberi mai.
+   Si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo) o con `--divisione`;
+-- "più di 32.768" parole in una memoria sola: non si compila. Una memoria sta tutta in un core, e nessuna opzione rimedia;
++- una memoria di più di 32.768 parole si divide da sola in pezzi da un core l'uno (contratto `ISA.md` §6, "Memorie divise fra più core"). Se i pezzi non trovano posto valgono i rimedi scritti qui sopra;
+ - "none found in two searches of 100000 steps and one core by core: there may be one": tante memorie in core quasi pieni, e la ricerca si è fermata prima di averle provate tutte. Stesso rimedio;
+ - "programmi oltre" (più di 4.096 istruzioni in un core) e "registri" (più di 1.792 nella pipeline o 256 nella rete): **il compilatore non ha trovato una divisione che ci sta, ma può esistere.** Provarle tutte non si può.
+   Conta quanto è pieno il core più pieno, non la media: con `--memorie-ogni 4` le istruzioni di tutte le memorie stanno in un core su quattro. Esempio: 400 memorie piccole in un solo core con memoria si rifiutano, con le istruzioni al 25 % dei programmi dei 4 core.
 diff --git a/lab/rtl-fpga/compilatore-v4/compila4.py b/lab/rtl-fpga/compilatore-v4/compila4.py
-index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..686e5c57a12ebd3c45b3c088e6ef27f263721c96 100644
+index 8eff0210376bfbe0c8aa92ffa8fb780f5eb16a7e..a083027b33bfe53ce8a91db9b9878a143d085a48 100644
 --- a/lab/rtl-fpga/compilatore-v4/compila4.py
 +++ b/lab/rtl-fpga/compilatore-v4/compila4.py
 @@ -40,6 +40,7 @@ import morti
@@ -10,7 +23,7 @@ index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..686e5c57a12ebd3c45b3c088e6ef27f2
  import sposta as SP
  
  
-@@ -287,7 +288,7 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
+@@ -290,7 +291,7 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
      tolti = []
      if not tieni_stato:
          f, tolti = togli_morti(f, osserva)
@@ -19,7 +32,7 @@ index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..686e5c57a12ebd3c45b3c088e6ef27f2
      vive = [q.p for q in fr.fpga if q]
      set_receivers(fr)
      ris = candidates(vive, lambda some, level: [r for p in some for passi in o.passi for s in o.semi for r in compila_una(fr.fpga[p], o, s, passi, tab, level)])
-@@ -295,6 +296,7 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
+@@ -298,6 +299,7 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
          scelti, prima, provate = choose(ris, F, vive, o, lambda p, r, by: sposta_una(fr.fpga[p], r, o, tab, by), only_today)
          parti = [r and r['parte'] for r in scelti]
          doc, prog = documento.unisci(parti, F, fr.stati)
@@ -27,7 +40,7 @@ index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..686e5c57a12ebd3c45b3c088e6ef27f2
          doc = program_images.attach(doc, fr.images, fr.derivati)
          program_images.check(doc, fr.di, fr.images, fr.letture)
          errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
-@@ -347,7 +349,7 @@ def togli_vecchi(uscita):
+@@ -351,7 +353,7 @@ def togli_vecchi(uscita):
  
  def _fronte(a):
      """stato morto, divisione fra le FPGA e parole, in un processo a parte: per un chip grande sono 10 GB che si liberano quando finisce.
@@ -36,7 +49,7 @@ index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..686e5c57a12ebd3c45b3c088e6ef27f2
      nome_fnx, f, uscita, lav, F, o, tieni_stato, osserva, divisione, processi, detto = a
      if f is None:
          with open(nome_fnx, encoding='utf-8') as h:
-@@ -361,7 +363,7 @@ def _fronte(a):
+@@ -365,7 +367,7 @@ def _fronte(a):
              detto(f'stato morto: operazioni {prima[0]} -> {len(f.nodi)}, registri {prima[1]} -> {len(f.regs)}, memorie {prima[2]} -> {memorie(f)}')
          with open(uscita + '.tolti.txt', 'w', encoding='utf-8') as h:
              h.write(''.join(n + '\n' for n in tolti))
@@ -45,7 +58,7 @@ index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..686e5c57a12ebd3c45b3c088e6ef27f2
      except (morti.ErroreMorti, fronte.ErroreFronte, PR.ErroreProcesso) as e:
          return e
      if fr.divisione is not None:
-@@ -377,7 +379,7 @@ def _fronte(a):
+@@ -381,7 +383,7 @@ def _fronte(a):
          h.write(fr.chip.testo())
      with open(os.path.join(lav, 'stati.json'), 'w', encoding='utf-8') as h:
          json.dump(fr.stati, h)
@@ -54,7 +67,7 @@ index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..686e5c57a12ebd3c45b3c088e6ef27f2
  
  
  def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divisione=None, processi=1, detto=print, f=None):
-@@ -391,7 +393,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
+@@ -395,7 +397,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
                                    lambda _a: 'divisione fra le FPGA')
          if isinstance(r, Exception):
              raise r
@@ -63,7 +76,7 @@ index dac5696d23e7449bfe78a8d52aaa9823fa41d19c..686e5c57a12ebd3c45b3c088e6ef27f2
          detto(f'fronte: parole lette {info_f["lette"]}, non lette {info_f["non_lette"]}, caselle {info_f["caselle"]}; {time.time() - t0:.0f} s')
  
          def some_candidates(some, level):
-@@ -425,6 +427,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
+@@ -429,6 +431,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
                  parti[p], sends[p] = x['parte'], x['sends']
                  words.update(words_of(parti[p]))
              doc, prog = documento.unisci(parti, F, stati)
@@ -112,10 +125,10 @@ index b3e900e5d755ffe3b1e95391106822d4f3d8dc5e..27ef75819c62edc4f80b9abc1e10b492
      where += [x[0] for v in doc['uscite'].values() for x in v['parole']] + [x[0] for v in doc['ingressi'].values() for places in v['parole'] for x in places]
      if any(not 0 <= f < doc['F'] for f in where):
 diff --git a/lab/rtl-fpga/compilatore-v4/coverage_check.py b/lab/rtl-fpga/compilatore-v4/coverage_check.py
-index d311887beb52f685eef1aba8b342ebab6af7f21d..37daa94b4766f50b52ee8e08a7ad11af3808cb0b 100644
+index 2c8c0368cf5695a4debaca143e926e87837250cc..8c9478778b50745b9104661a7df730e58d809c4c 100644
 --- a/lab/rtl-fpga/compilatore-v4/coverage_check.py
 +++ b/lab/rtl-fpga/compilatore-v4/coverage_check.py
-@@ -908,7 +908,7 @@ def _tests(module):
+@@ -912,7 +912,7 @@ def _tests(module):
      if module in ('fronte', 'dividi4', 'compila4'):             # short, and made for the memories
          for name, f in (('together', P.together), ('rooms', P.rooms), ('three ways', P.three_ways), ('own memories', P.own_memories), ('second partition', P.second_partition), ('sure splits', P.sure_splits), ('ceilings', P.ceilings), ('second try', P.second_try), ('busy', P.busy_cores)):
              yield name, once(f)
@@ -125,7 +138,7 @@ index d311887beb52f685eef1aba8b342ebab6af7f21d..37daa94b4766f50b52ee8e08a7ad11af
          yield name, once(f)
      for n in fixed[50:]:
 diff --git a/lab/rtl-fpga/compilatore-v4/fronte.py b/lab/rtl-fpga/compilatore-v4/fronte.py
-index cb97e0ddedb731880761adc6e3256aebc965acf1..260e1da48fc6368181cf5a9da2b6fc201d7f4255 100644
+index 6496c1012e56e6bc4204d77c6a933cfe464158df..11c309c4ef0a9ff958113467d17157c65cb53e18 100644
 --- a/lab/rtl-fpga/compilatore-v4/fronte.py
 +++ b/lab/rtl-fpga/compilatore-v4/fronte.py
 @@ -23,6 +23,7 @@ import dividi_fpga as DF
@@ -255,7 +268,7 @@ index 723b4174705988ba9ed0ff85a09fa3e6b47420dc..7a9698957dad3af3c3a8f7a8773e1257
  edge unlinked urgent work, two cores | fde82c761c241077/e0aab93bc64ec279/0fcd7326ec899ca5/0f83f1f8793f6408
  edge one instruction, L 1 | cbfd1fbf653fd293/96fcaa0504a99030/a10b819527a44a1a/5837a9f2ed2c3b21
 diff --git a/lab/rtl-fpga/compilatore-v4/mutants.txt b/lab/rtl-fpga/compilatore-v4/mutants.txt
-index 6031291d37244039e5366a5477932eed9cb5a2f2..0e3d41768a82847f255cbf1745fb6656808e123f 100644
+index 4a59d337d3efe616b2704c654b05e75a444be4ef..b21cf143c21d458d8495ec9bf1f25cf146cd4a30 100644
 --- a/lab/rtl-fpga/compilatore-v4/mutants.txt
 +++ b/lab/rtl-fpga/compilatore-v4/mutants.txt
 @@ -17,7 +17,7 @@ controlla4 | controlla | sorted -> list | sorted(vuote) | errori['istruzioni in
@@ -296,14 +309,17 @@ index 6031291d37244039e5366a5477932eed9cb5a2f2..0e3d41768a82847f255cbf1745fb6656
  
  # Same result: how many processes, by default; `processi` checks the numbers that the command line passes.
  compila4 | compila_su_disco | constant + 1 | 1 | def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divisione=None, processi=1, detto=print, f=None):
-@@ -482,4 +482,4 @@ check_batches | collection | Mult: only the left side | k * period | free = max(
+@@ -478,7 +478,7 @@ check_batches | collection | Mult: only the left side | k * period | free = max(
  check_batches | collection | Add -> Sub | r + k * period | free = max(free + 1, r + k * period)
  
  # Same result, slower: without images nobody reads the circuit that comes back, which is large.
 -compila4 | _fronte | always the first | fr.di if fr.images else None | return (fr.stati, fr.info, vive, len(tolti), (fr.images, fr.derivati, fr.di if fr.images else None, fr.letture))
 +compila4 | _fronte | always the first | fr.di if fr.images else None | return (fr.stati, fr.info, vive, len(tolti), (fr.images, fr.derivati, fr.di if fr.images else None, fr.letture), fr.big)
+ 
+ # Same result, slower and with more memory: without images nobody reads the cones, and `program_images.attach` gives back the document as it is.
+ fronte | prepara | always the first | derived.cones(f, letture) if r.images else [] | r.di, r.letture, r.derivati = (f, letture, derived.cones(f, letture) if r.images else [])
 diff --git a/lab/rtl-fpga/compilatore-v4/prove.py b/lab/rtl-fpga/compilatore-v4/prove.py
-index 36c9f7d5e17aeaaf980c49373750d32ea73e9db0..a8eba6182543a009edb1d192d89cc46136486a83 100644
+index c2f735e03d17d0c0a79310852e0d63661982b0db..09fbbceb9b73d386e2f7063b3ef55cda8667b545 100644
 --- a/lab/rtl-fpga/compilatore-v4/prove.py
 +++ b/lab/rtl-fpga/compilatore-v4/prove.py
 @@ -51,6 +51,7 @@ import processi as PR  # noqa: E402
@@ -406,7 +422,7 @@ index 36c9f7d5e17aeaaf980c49373750d32ea73e9db0..a8eba6182543a009edb1d192d89cc461
          print('P2, killed process:', dict(+c))
          male += ['killed process'] * bool(c['SBAGLIATO'])
 diff --git a/lab/rtl-fpga/fase2/compilatore/compila_fpga.py b/lab/rtl-fpga/fase2/compilatore/compila_fpga.py
-index b6b8f3cc245a65fcc0bc5859e89df14ce5fa36bb..59932cc67814eaaab8ea5cfa280b5f3aaf538f15 100644
+index 5f08747a613d351537a8921f22634df62d1145cb..d81440810e32ab1ddff53568b00c8166397e53c1 100644
 --- a/lab/rtl-fpga/fase2/compilatore/compila_fpga.py
 +++ b/lab/rtl-fpga/fase2/compilatore/compila_fpga.py
 @@ -40,6 +40,7 @@ import isa as ISA  # noqa: E402
@@ -459,7 +475,7 @@ index b6b8f3cc245a65fcc0bc5859e89df14ce5fa36bb..59932cc67814eaaab8ea5cfa280b5f3a
      t3 = time.time()
      doc, prog, scambi = unisci(g, d, pezzi, risultati, caselle)
 +    doc['memorie'] = split_memories.join(doc['memorie'], split_memories.big(f))
-     doc = program_images.attach(doc, images, derived.cones(f, letture))
+     doc = program_images.attach(doc, images, derived.cones(f, letture) if images else [])
      program_images.check(doc, f, images, letture)
      coppie = collections.Counter()
 diff --git a/lab/rtl-fpga/fase2/compilatore/dividi.py b/lab/rtl-fpga/fase2/compilatore/dividi.py

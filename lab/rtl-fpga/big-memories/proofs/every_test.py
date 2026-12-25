@@ -1,13 +1,14 @@
-"""Proof 6b, the whole of it: every test that the project has in the folders touched by the changes, or in those that use them, without the changes and with all of them.
+"""Proof 6b, the whole of it: the tests that the project has in the folders touched by the changes and in the main ones that use them, without the changes and with all of them.
 
     python3 -I every_test.py BEFORE TREE SCRATCH [--part K/N] [--jobs 2] [--only TEXT]        BEFORE: build_tree.py --base
 
 A test that passes without the changes has to pass with them. One that fails already is said. `stages.py` runs the quick ones after each change; here are also the long
-ones: those that break one line at a time, and the fingerprints fixed by the owners. LEFT_OUT: those that need a big chip that is not in the repository.
+ones: those that break one line at a time, and the fingerprints fixed by the owners. LEFT_OUT: the others of the same folders, with the reason.
 Exits with 1 if a test has stopped passing."""
 import argparse
 import concurrent.futures
 import os
+import re
 import subprocess
 import sys
 import time
@@ -26,10 +27,15 @@ TESTS += [('corsia-v4', 'prove_v5.py --veloce --processi 2'), ('corsia-v4', 'gua
 TESTS += [('core-v4', 'prove_modello.py'), ('core-v4', 'prove4.py --veloce --processi 2'), ('g1-g2', 'prova_nomi.py NEW'), ('g1-g2', 'prova_largo.sh NEW'), ('g1-g2', 'prova_x.sh NEW'),
           ('g1-g2', 'prova_segno.sh NEW')]
 TESTS += [('lane-compiler', 'tests.py')] + [('lane-compiler', f'proofs.py {p} --processes 2 --count {n}') for p, n in (('p1', 60), ('p2', 60), ('p3', 40), ('p5', 40), ('p6', 40), ('p9', 8))]
+TESTS += [('fase3/banco', f'test_{x}.py') for x in ('dirette', 'caso', 'n1', 'cl')] + [('fase3a/pacchi', 'prova_pacchi.py'), ('riporti-corsia', 'prova_esegui.py')]
+TESTS += [('g1-g2', 'prova_largo_piu.sh NEW'), ('g1-g2', 'prova_semi.py chip/largo.v largo 6')]
 TESTS += [('runtime-host', 'tests/run_tests.py --processes 2')]
 LEFT_OUT = {'fase1/test, the others': 'no file they read has changed: change 1 only adds split_memories.py, that nobody there uses',
             'fase1/prova_*, fase2/modello/prova_*, fase3/programmi/prova_v2.py, test_confronto_verilator.py, g1-g2/prova_pico.sh and prova_vecchio.sh': 'they want PicoRV32 or Rocket translated and compiled',
             'lr10-program/*.sh and faults.py': 'they want LR10; run_model.cpp is in runner.py',
+            'fase3/banco/test_guasti_rtl.py and test_guasti_cl.py, core-v4/guasti4.py': 'they break lines of the core, of its shell and of fnx_host.c, that have not changed',
+            'fase2/motore/test/confronta_lst_in_volo.py': 'it compares two old commits',
+            'riporti-corsia/prova_conto.py and prova_k4.py': 'they want LR10 or PicoRV32',
             'compilatore-v4/prove.py guasti, coverage_check.py mutants, lane-compiler/mutations.py, runtime-host/tests/faults.py': 'owners_faults.py: every text is still there, and every new line is broken'}
 
 
@@ -39,12 +45,12 @@ def main():
         p.add_argument(x, type=os.path.abspath)
     p.add_argument('--part', default='1/1')
     p.add_argument('--jobs', type=int, default=2)
-    p.add_argument('--only', default='')
+    p.add_argument('--only', default='', help='a regular expression')
     p.add_argument('--hours', type=float, default=1.5, help='for one test')
     a = p.parse_args()
     os.makedirs(a.scratch, exist_ok=True)
     k, n = map(int, a.part.split('/'))
-    tests = [t for t in TESTS if a.only in ' '.join(t)][k - 1::n]
+    tests = [t for t in TESTS if re.search(a.only, '/'.join(t))][k - 1::n]
 
     def one(job):
         i, (folder, test), side = job
