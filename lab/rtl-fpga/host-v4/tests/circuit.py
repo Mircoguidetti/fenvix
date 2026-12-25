@@ -2,7 +2,7 @@
 `cl-v4-exchange/sources.txt`, never one of ours.
 
 HOST_V4_CIRCUIT: `lab/rtl-fpga` of another checkout, to try the circuit that is on the branch today. HOST_V4_SOURCES: another folder with our
-src/, include/ and machines/, for the faults. HOST_V4_SAN=1: our C and the bench with the sanitizers."""
+src/ and include/, for the faults. HOST_V4_SAN=1: our C and the bench with the sanitizers."""
 import fcntl
 import hashlib
 import importlib.util
@@ -14,12 +14,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.normpath(os.path.join(HERE, '..', '..'))
 CIRCUIT = os.environ.get('HOST_V4_CIRCUIT', LAB)
 OURS = os.environ.get('HOST_V4_SOURCES', os.path.join(HERE, '..'))
+MACHINES = os.path.join(HERE, '..', 'machines')                      # the bench keeps its own map also when ours has a fault
 BUILD = os.path.join(os.environ.get('HOST_V4_CL_BUILD', '/tmp/host-v4'), 'cl')
 SAN = os.environ.get('HOST_V4_SAN') == '1'
 AWS = os.environ.get('AWS_FPGA_CL', '/home/claude/ext/aws-fpga-f3')
 SDK = os.path.join(os.environ.get('AWS_FPGA', '/home/claude/ext/aws-fpga'), 'sdk', 'userspace', 'include')
 SIZES = ('NX', 'NY', 'L', 'W', 'DP', 'DT', 'CP', 'XF', 'CN', 'NLOT', 'NAG', 'NRAC', 'NCON', 'NRIGHE')
-
 
 
 def run(*command):
@@ -57,18 +57,33 @@ def once(folder, result, make):
     return os.path.join(folder, result)
 
 
-def circuit(sizes):
-    """folder with the circuit translated by Verilator; `sizes`: a value for each of SIZES, and SENZA_MEM"""
+def verilator(sizes):
+    """(files, those that they include, sizes, options) for Verilator; `sizes`: a value for each of SIZES, and SENZA_MEM"""
     files, inc = sources()
     shell = os.path.join(AWS, 'hdk', 'common', 'shell_stable', 'design')
     stub = os.path.join(shell, 'sh_ddr', 'sh_ddr.stub.sv')
     folders = [os.path.join(shell, 'interfaces'), os.path.join(AWS, 'hdk', 'cl', 'examples', 'CL_TEMPLATE', 'design'), *dict.fromkeys(os.path.dirname(x) for x in inc)]
     par = [*(f'-G{k}={sizes[k]}' for k in SIZES), f"-GSENZA_MEM=2048'h{sizes.get('SENZA_MEM', 0):x}"]
-    folder = os.path.join(BUILD, 'circuit-' + key_of([stub, *files, *inc], par))
+    return [stub, *files], inc, par, ['--top-module', 'cl_top', '-Wno-fatal', *par, *('-I' + x for x in folders)]
+
+
+def can_be_built(sizes):
+    files, _inc, _par, options = verilator(sizes)
+    r = subprocess.run(['verilator', '--lint-only', *options, *files], capture_output=True, text=True)
+    refused = 'misure impossibili' in r.stderr                      # the text of fnx4_macchina.sv, that with these options is only a warning
+    if r.returncode and not refused:
+        raise RuntimeError(r.stderr[-2000:])
+    return not refused
+
+
+def circuit(sizes):
+    """folder with the circuit translated by Verilator"""
+    files, inc, par, options = verilator(sizes)
+    folder = os.path.join(BUILD, 'circuit-' + key_of([*files, *inc], par))
 
     def make(to):
-        run('verilator', '--cc', '--build', '-j', '2', '--Mdir', to, '--top-module', 'cl_top', '--prefix', 'Vfnx_cl', '-Wno-fatal', '--x-assign', 'unique',
-            '--x-initial', 'unique', *par, *('-I' + x for x in folders), '-CFLAGS', '-fPIC -O2', stub, *files)
+        run('verilator', '--cc', '--build', '-j', '2', '--Mdir', to, '--prefix', 'Vfnx_cl', '--x-assign', 'unique', '--x-initial', 'unique', '-CFLAGS', '-fPIC -O2',
+            *options, *files)
         for x in os.listdir(to):
             if x.endswith(('.o', '.gch')):
                 os.remove(os.path.join(to, x))
@@ -80,25 +95,31 @@ def library(sizes):
     """path of the library: circuit, bench and our src/cl.c, src/aws.c"""
     c = circuit(sizes)
     here = lambda *x: os.path.join(OURS, *x)
-    f3, exchange, host = os.path.join(LAB, 'fase3'), os.path.join(LAB, 'scambio-pcim'), os.path.join(LAB, 'exchange-shell', 'host')
-    c_files = [here('src', 'cl.c'), here('src', 'aws.c'), os.path.join(host, 'exchange_platform.c')]
-    cpp = [here('machines', 'cl.cpp'), os.path.join(f3, 'banco', 'piattaforma_cl.cpp')]
-    others = [here('src', 'aws.h'), here('machines', 'bench_redirect.h'), *(here('include', x) for x in ('fnx_cl.h', 'fnx_port.h', 'fnx_v4_map.h')),
-              os.path.join(exchange, 'bench', 'memory.h'), os.path.join(exchange, 'host', 'fnxs_host.h'), os.path.join(host, 'exchange_platform.h')]
-    san = ['-O1', '-g', '-fsanitize=address,undefined', '-fno-sanitize-recover=all'] if SAN else ['-O2']
-    folder = os.path.join(BUILD, 'bench-' + key_of([*c_files, *cpp, *others], os.path.basename(c), san))
+    f3, exchange, host = os.path.join(LAB, 'fase3'), os.path.join(LAB, 'scambio-pcim'), here('..', 'exchange-shell', 'host')
+    c_files = [here('src', 'cl.c'), here('src', 'aws.c'), os.path.join(host, 'exchange_platform.c')]          # and what it includes, from beside our folder
+    c_heads = [here('src', 'aws.h'), *(here('include', x) for x in ('fnx_cl.h', 'fnx_port.h', 'fnx_v4_map.h'))]
+    cpp = [os.path.join(MACHINES, 'cl.cpp'), os.path.join(f3, 'banco', 'piattaforma_cl.cpp')]
+    both = [os.path.join(MACHINES, 'bench_redirect.h')]
+    c_heads += [here('..', 'scambio-pcim', 'host', 'fnxs_host.h'), os.path.join(host, 'exchange_platform.h')]
+    heads = [os.path.join(exchange, 'bench', 'memory.h'), *(os.path.join(MACHINES, '..', 'include', x) for x in ('fnx_cl.h', 'fnx_port.h', 'fnx_v4_map.h')),
+             os.path.join(exchange, 'host', 'fnxs_host.h'), os.path.join(LAB, 'exchange-shell', 'host', 'exchange_platform.h')]
+    # our folder may be a copy: its "../../runtime-host" and "../../exchange-shell" are links there
+    flags = ['-fPIC', '-msse4.2', *(['-O1', '-g', '-fsanitize=address,undefined', '-fno-sanitize-recover=all'] if SAN else ['-O2']), '-isystem', SDK]
+    bench = os.path.join(BUILD, 'bench-' + key_of([*cpp, *heads, *both], os.path.basename(c), flags))
+    folder = os.path.join(BUILD, 'library-' + key_of([*c_files, *c_heads, *both], os.path.basename(bench)))
+
+    def make_bench(to):
+        verilated = os.path.join(run('verilator', '--getenv', 'VERILATOR_ROOT'), 'include')
+        run('g++', '-std=c++17', '-r', *flags, '-I', c, '-I', verilated, '-I', os.path.join(verilated, 'vltstd'), '-I', os.path.join(exchange, 'bench'),
+            '-I', os.path.join(f3, 'host'), '-I', os.path.join(f3, 'banco'), *cpp, '-o', os.path.join(to, 'part'))
+        os.replace(os.path.join(to, 'part'), os.path.join(to, 'bench.o'))
 
     def make(to):
-        verilated = os.path.join(run('verilator', '--getenv', 'VERILATOR_ROOT'), 'include')
-        # our folder may be a copy: its "../../runtime-host" and "../../exchange-shell" are links there
-        flags = ['-fPIC', '-msse4.2', *san, '-isystem', SDK]
         objects = []
         for x in c_files:
             objects.append(os.path.join(to, os.path.basename(x) + '.o'))
-            run('gcc', '-std=c11', '-Wall', '-Wextra', '-Werror', *flags, '-include', here('machines', 'bench_redirect.h'), *(['-DBENCH_DMA'] if x.endswith('aws.c') else []),
-                '-c', x, '-o', objects[-1])
-        run('g++', '-std=c++17', '-shared', *flags, '-I', c, '-I', verilated, '-I', os.path.join(verilated, 'vltstd'), '-I', os.path.join(exchange, 'bench'),
-            '-I', os.path.join(f3, 'host'), '-I', os.path.join(f3, 'banco'), *cpp, *objects, os.path.join(c, 'Vfnx_cl__ALL.a'), os.path.join(c, 'libverilated.a'),
+            run('gcc', '-std=c11', '-Wall', '-Wextra', '-Werror', *flags, '-include', both[0], *(['-DBENCH_DMA'] if x.endswith('aws.c') else []), '-c', x, '-o', objects[-1])
+        run('g++', '-shared', *flags, once(bench, 'bench.o', make_bench), *objects, os.path.join(c, 'Vfnx_cl__ALL.a'), os.path.join(c, 'libverilated.a'),
             '-Wl,-Bsymbolic', '-pthread', '-latomic', '-o', os.path.join(to, 'part'))
         for x in objects:
             os.remove(x)

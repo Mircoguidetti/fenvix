@@ -48,8 +48,8 @@ static int write_and_look(fnx_cl *c, uint32_t f, uint32_t offset, uint32_t v, ui
 }
 
 /* ---- words ---- */
-static int is_direct(uint32_t a) { return a >> 28 == 8 && (a & 0xfffffff) < DIRECT; }          /* V4_Z_REG, register 0-15 */
-static uint32_t direct(uint32_t a) { return V4_CL_DIRECT + 4 * (a & 0xfffffff); }
+static int is_direct(uint32_t a) { return a - V4_MACHINE(V4_Z_REG, 0) < DIRECT; }
+static uint32_t direct(uint32_t a) { return V4_CL_DIRECT + 4 * (a - V4_MACHINE(V4_Z_REG, 0)); }
 
 static int write_one(fnx_cl *c, uint32_t f, uint32_t a, uint64_t d, char *err) {
   if (is_direct(a) && !(d >> 32)) return poke(c, f, direct(a), (uint32_t)d, err);
@@ -162,7 +162,7 @@ static int count_rereads(fnx_cl *c, uint64_t *n, char *err) {           /* since
   for (uint32_t f = 0; f < (uint32_t)c->xs.host.n; f++) {
     uint32_t v = 0;
     TRY(peek(c, f, V4_CL_EXCHANGE + 4 * V4_X_REREADS, &v, err));
-    *n += v;
+    if (v != UINT32_MAX) *n += v;               /* a card that does not answer has nothing to tell */
   }
   return 0;
 }

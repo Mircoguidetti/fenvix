@@ -2,7 +2,7 @@
 that runs on the real machine. 1-3 FPGAs, others that the program does not use, slots without the exchange in front, a quick host and a slow
 one, runs that go wrong in the middle, loads that go wrong, a host program that dies and another one that takes its place.
 
-Usage: python3 cl.py [--sequences 200] [--first 0] [--steps 10] [--processes 4]"""
+Usage: python3 cl.py [--sequences 200] [--first 0] [--steps 10] [--processes 4] [--one]     (--one: it stops at the first difference)"""
 import argparse
 import collections
 import concurrent.futures
@@ -28,10 +28,11 @@ NOW = os.path.join(chip.programs.BUILD, f'cl-{os.getpid()}-')
 # the bridge of the CL counts on DT = 2
 CONFS = [dict(NX=2, NY=2, L=4, DP=2, DT=2), dict(NX=2, NY=3, L=7, DP=3, CN=2, DT=2)]
 SMALL = dict(NX=2, NY=1, L=3, DP=2, DT=2)
-STUCK, WRITE_ERROR, READ_ERROR, COMMAND, CL_ERROR, DEAD, REFUSED = range(1, 8)
+STUCK, WRITE_ERROR, READ_ERROR, COMMAND, CL_ERROR, DEAD, REFUSED, BELL = range(1, 9)
 TROUBLES = {STUCK: (lib.ETIMEOUT, 'nothing moves'), WRITE_ERROR: (lib.EMACHINE, 'of the exchange'), READ_ERROR: (lib.EMACHINE, 'of the exchange'),
             COMMAND: (lib.EMACHINE, 'a command while it was running'), CL_ERROR: (lib.EMACHINE, 'errors 0x1 of the CL'),
-            DEAD: (lib.EMACHINE, 'does not answer|the run ends at|errors ff'), REFUSED: (lib.EBACKEND, 'cannot be')}
+            DEAD: (lib.EMACHINE, 'does not answer|the run ends at|errors ff'), REFUSED: (lib.EBACKEND, 'cannot be'),
+            BELL: (lib.EMACHINE, 'a bell that cannot be')}
 ERR = 2048
 
 
@@ -44,10 +45,10 @@ def library(sizes):
     so = C.CDLL(circuit.library(dict(sizes)))
     V, I = C.c_void_p, C.c_int
     for name, returns, takes in (('bench_new', V, [I, I, I, I, I, u64, V, I]), ('bench_free', None, [V]), ('bench_wrong', C.c_char_p, [V]), ('bench_config', None, [V, V]),
-                                 ('bench_pace', None, [V, I]), ('bench_pass', None, [V, I]), ('bench_load_afi', None, [V]), ('bench_count', u64, [V, I]),
-                                 ('bench_lengths', C.c_long, [V, V, C.c_long]), ('bench_trouble', None, [V, I, I, I]), ('bench_happened', I, [V]),
-                                 ('bench_drop', None, [V, I]), ('bench_half', None, [V, I]), ('bench_register', u32, [V, I, u32]), ('bench_poke', None, [V, I, u32, u32]),
-                                 ('bench_fill', I, [V, C.c_int64]), ('bench_die', None, [V, V]),
+                                 ('bench_pace', None, [V, I]), ('bench_pass', None, [V, I]), ('bench_stagger', None, [V, I]), ('bench_load_afi', None, [V]), ('bench_count', u64, [V, I]),
+                                 ('bench_lengths', C.c_long, [V, V, C.c_long]), ('bench_trouble', None, [V, I, I, I]), ('bench_happened', I, [V]), ('bench_relax', None, [V]),
+                                 ('bench_drop', None, [V, I]), ('bench_half', None, [V, I]), ('bench_error', None, [V, I]), ('bench_identity', None, [V, u32]), ('bench_lost', None, [V, I]), ('bench_register', u32, [V, I, u32]), ('bench_poke', None, [V, I, u32, u32]),
+                                 ('bench_fill', I, [V, C.c_int64]), ('bench_fill_at_start', None, [V, C.c_int64]), ('bench_filled', I, [V]), ('bench_die', None, [V, V]),
                                  ('fnx_cl_open', I, [V, V, C.c_char_p]), ('fnx_cl_port', None, [V, V]), ('fnx_cl_close', I, [V, V, C.c_char_p])):
         f = getattr(so, name)
         f.restype, f.argtypes = returns, takes
@@ -82,14 +83,14 @@ class Machine:
     """the machine room: a host with its FPGAs, and the library on it. As `runs.Machine`, for `chip.Scenario`"""
     so = runs.SO                                                    # the reference is the C++ model
 
-    def __init__(self, r, used, sizes, a=None, wait_ns=20000000, all_=None, lead=None):
+    def __init__(self, r, used, sizes, a=None, wait_ns=20000000, all_=None, lead=None, times=None):
         self.r, self.used = r, used
         self.cl = library(tuple(sorted(sizes.items())))
         self.all = r.randint(used, 3) if all_ is None else all_
         self.lead = r.choice([0, 0, 1, 2]) if lead is None else lead
         self.a = r.choice([9, 9, 10, 11]) if a is None else a
         self.wait_ns = wait_ns
-        self.b = self.cl.bench_new(self.lead, r.random() < .5, self.all, used, self.a, r.getrandbits(60), (C.c_double * 7)(*random_times(r)), 1)
+        self.b = self.cl.bench_new(self.lead, r.random() < .5, self.all, used, self.a, r.getrandbits(60), (C.c_double * 7)(*(times or random_times(r))), 1)
         self.lengths = Lengths(self)
         self.rereads = 0
         self.new_pace()
@@ -99,6 +100,11 @@ class Machine:
         c, err, port = Config(), C.create_string_buffer(ERR), Port()
         self.h, self.v = C.c_void_p(), C.c_void_p()
         self.cl.bench_config(self.b, C.byref(c))
+        if self.r.random() < .3:                                    # the AFI of another program
+            self.cl.bench_identity(self.b, 0x464E5832)
+            e = self.cl.fnx_cl_open(C.byref(self.h), C.byref(c), err)
+            assert e == lib.EBACKEND and b'it is not the CL of this program' in err.value and not self.h, f'opening on another CL: {e} {err.value.decode()}'
+            self.cl.bench_identity(self.b, 0)
         e = self.cl.fnx_cl_open(C.byref(self.h), C.byref(c), err)
         assert e == 0, f'opening: {e} {err.value.decode()} {self.wrong()}'
         self.cl.fnx_cl_port(self.h, C.byref(port))
@@ -109,7 +115,8 @@ class Machine:
         L.fnx_v4_backend(self.v, C.byref(self.backend))
 
     def new_pace(self):
-        """a host that is always there, or one that does something else in between"""
+        """a host that is always there, or one that does something else in between, also between the start of an FPGA and that of the next"""
+        self.cl.bench_stagger(self.b, self.r.choice([0, 0, 0, 300, 3000]))
         self.cl.bench_pace(self.b, self.r.choice([4, 40, 40, 800, 5000]))
 
     def program(self, p):
@@ -147,7 +154,7 @@ class Machine:
         return ''
 
     def trouble(self, kind, countdown):
-        self.cl.bench_trouble(self.b, kind, countdown, self.r.randrange(self.used) if kind else 0)
+        self.cl.bench_trouble(self.b, kind, countdown, self.r.randrange(self.p.p.F if kind == BELL else self.used) if kind else 0)      # nobody looks at the bell of an FPGA not used
 
     def fired(self):
         return (False, True, 'perhaps')[self.cl.bench_happened(self.b)]
@@ -169,6 +176,7 @@ class Machine:
         e = self.cl.fnx_cl_close(self.h, C.byref(n), err)
         assert e == 0, f'closing: {e} {err.value.decode()} {self.wrong()}'
         self.rereads += n.value
+        assert n.value < 1 << 31, f'{n.value} messages read again'
         self.check()
 
     def close(self):
@@ -214,6 +222,21 @@ def life(seed, r, conf):
 def program(seed, r, conf):
     p = chip.Program(*life(seed, r, conf))
     return p, dict(sizes_of(p.car), DP=conf['DP'])
+
+
+def dead_load(s):
+    """a load on a card that has fallen off: it cannot even be stopped, and the text says which one it is"""
+    m, dead = s.f, s.r.randrange(s.f.used)
+    if s.broken:
+        s.load()
+    m.cl.bench_trouble(m.b, DEAD, 0, dead)
+    m.cl.bench_relax(m.b)
+    code, why = L.fnxrt_load(s.rt.r), L.fnxrt_error(s.rt.r).decode()
+    assert code == lib.EMACHINE and f'load the AFI again: slot {m.lead + dead}' in why, f'a load on a dead card: {code} {why}'
+    m.trouble(0, 0)
+    s.tally['loads on a dead card'] += 1
+    s.load()
+    s.check_same()
 
 
 def bad_loads(s, r):
@@ -277,6 +300,8 @@ def sequence(seed, steps):
                                       {TROUBLES[kind][0]}, TROUBLES[kind][1])
                         elif x < .17:
                             bad_loads(s, r)
+                        elif x < .18:
+                            dead_load(s)
                         elif x < .24:
                             s.bench_errors()
                         else:
@@ -314,16 +339,19 @@ def many(x):
         return collections.Counter(), str(e)
 
 
-def all_of(jobs, one, processes):
+def all_of(jobs, one, a):
     """(sum of the counts, errors) of `one` on every job, in several processes"""
     tally, bad = collections.Counter(), []
-    with concurrent.futures.ProcessPoolExecutor(processes, multiprocessing.get_context('fork'), max_tasks_per_child=None) as pool:
+    with concurrent.futures.ProcessPoolExecutor(a.processes, multiprocessing.get_context('fork'), max_tasks_per_child=None) as pool:
         waiting = [pool.submit(one, x) for x in jobs]
         try:
             for w in concurrent.futures.as_completed(waiting):
                 t, b = w.result()
                 tally += t
                 bad += [b] if b else []
+                if bad and a.one:
+                    pool.shutdown(wait=True, cancel_futures=True)
+                    break
         except concurrent.futures.process.BrokenProcessPool:
             bad.append('a process has died; they were at: ' + '; '.join(open(x).read() for x in glob.glob(NOW + '*')))
     for x in glob.glob(NOW + '*'):
@@ -347,10 +375,11 @@ def main():
     a.add_argument('--first', type=int, default=0)
     a.add_argument('--steps', type=int, default=10)
     a.add_argument('--processes', type=int, default=4)
+    a.add_argument('--one', action='store_true')
     a = a.parse_args()
     t0 = time.time()
     chip.motore4.libreria()                                         # built once, before the processes
-    return tell(*all_of([(i, a.steps) for i in range(a.first, a.first + a.sequences)], many, a.processes), t0)
+    return tell(*all_of([(i, a.steps) for i in range(a.first, a.first + a.sequences)], many, a), t0)
 
 
 if __name__ == '__main__':

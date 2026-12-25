@@ -78,6 +78,28 @@ def small():
         (15, lambda n: I('XSEND', slot=n, a=610 + n)))
         for n in range(3)]}, **dict(par, vcpl=80, **wide))))
     large = dict(memorie=dict(m=dict(fpga=0, core=0, base=300, w=16, parole_per_voce=1, profondita=1500)), W=2048)
+    doc, istr = copy.deepcopy(out[0][1:])
+    out.append(('names of conditions, and no batch for them', dict(doc, condizioni=['full']), istr))
+    # FPGA 0 tells the host, FPGA 1 tells nobody: only its registers say when it has finished
+    out.append(('one FPGA that tells nobody', *prove_v4.doc_a_mano({Z: [(0, I('ADD', rd=600, a=600, b=K)), (4, I('ADD', rd=610, a=600, b=K)), (9, I('XSEND', slot=0, a=610))],
+                                                                  (1, 1): [(3, I('SUB', rd=602, a=602, b=K))]}, **dict(
+        par, registri=two, F=2, uscite=dict(o=dict(w=16, parole=[[0, 0, 610]])), lotti=[dict(tipo='uscita', da=0, a='host', voci=[dict(casella=0, uscita=['o', 0])])]))))
+    each = [(0, I('ADD', rd=600, a=600, b=K)), (4, I('ADD', rd=610, a=600, b=K)), (9, I('XSEND', slot=0, a=610))]
+    out.append(('two FPGAs that tell the host, and not each other', *prove_v4.doc_a_mano({Z: each, (1, 0): each}, **dict(
+        par, registri=dict(q, p=dict(w=16, padrone=[[1, 0, 600]], copie=[])), F=2, uscite={f'o{f}': dict(w=16, parole=[[f, 0, 610]]) for f in range(2)},
+        lotti=[dict(tipo='uscita', da=f, a='host', voci=[dict(casella=0, uscita=[f'o{f}', 0])]) for f in range(2)]))))
+    # the three words of a register go to different mailboxes of two FPGAs; an output of each does not travel
+    places = (0, [5]), (1, [1, 7]), (2, [2])
+    there = [(40 + n, I('XRCV', rd=700 + n, posto=p)) for n, p in enumerate((5, 1, 7, 2))] + [(45 + n, I('ADD', rd=610 + n, a=700 + n, b=K)) for n in range(4)]
+    there += [(55 + n, I('XSEND', slot=n, a=610 + n)) for n in range(1, 4)]
+    out.append(('a wide register for two FPGAs', *prove_v4.doc_a_mano({
+        Z: [(t + n, x(n)) for t, x in ((2, lambda n: I('XRCV', rd=700 + n, posto=n)), (6, lambda n: I('ADD', rd=600 + n, a=600 + n, b=700 + n)),
+                                       (12, lambda n: I('XSEND', slot=n, a=600 + n))) for n in range(3)], (1, 0): there, (2, 1): there}, **dict(
+        par, F=3, vcpl=90, ingressi=dict(i=dict(w=48)), registri=dict(q=dict(w=48, padrone=[[0, 0, 600 + n] for n in range(3)], copie=[])),
+        uscite={n: x for f in (1, 2) for n, x in ((f'silent{f}', dict(w=16, parole=[[f, f - 1, 610]])), (f'o{f}', dict(w=48, parole=[[f, f - 1, 611 + n] for n in range(3)])))},
+        lotti=[dict(tipo='ingresso', da='host', a=0, scadenza=2, voci=[dict(ingresso=['i', n], posti=[[0, n]]) for n in range(3)])]
+        + [dict(tipo='stato', da=0, a=f, scadenza=38, voci=[dict(casella=n, stato=['q', n], posti=[[f - 1, p] for p in ps]) for n, ps in places]) for f in (1, 2)]
+        + [dict(tipo='uscita', da=f, a='host', voci=[dict(casella=n + 1, uscita=[f'o{f}', n]) for n in range(3)]) for f in (1, 2)]))))
     out.append(('large memory', *prove_v4.doc_a_mano({Z: [(0, I('ADD', rd=600, a=600, b=K))]}, **dict(par, **large))))
     return out
 
@@ -120,15 +142,14 @@ class Program:
         self.registers, self.packs, self.outputs = doc['registri'], doc.get('pacchi', {}), doc['uscite']
         self.memories = doc['memorie']
         self.inputs = {n: x['w'] for n, x in doc['ingressi'].items()}
-        self.conditions = doc.get('condizioni', []) if p.ferma else []
+        self.conditions = doc.get('condizioni', [])            # with no batch that carries them a run can only ask for none
         self.derived_names = {i: d['registro'] for i, d in enumerate(p.derivati)}
         there = {z['uscita'][0] for x in doc['lotti'] if x['tipo'] == 'uscita' for z in x['voci']}
         self.arrives = [n in there for n in self.outputs]
         self.streams = any(x['tipo'] == 'ingresso' for x in doc['lotti'])
 
     def write(self, name):
-        doc = self.doc if self.conditions else dict(self.doc, condizioni=[])
-        programs.write(name, doc, self.instructions)
+        programs.write(name, self.doc, self.instructions)
 
     def sizes(self):
         d, m = self.doc, self.car.lim
@@ -250,11 +271,22 @@ class Scenario(sequences.Scenario):
             self.ref = Reference(program, machine.so)
             self.b = Bench(program, seed + 2)
             self.ref.mode = lambda: self.b.mode
+            self.check_places()
             self.exact = True                                   # the registers without a name are those of the reference too
             self.rt.load()
         except BaseException:
             self.rt.close()
             raise
+
+    def check_places(self):
+        """the places that the library tells are those where the bench puts the inputs and looks for the outputs: one after the other"""
+        for scope, there in ((lib.INPUT, [True] * len(self.c.inputs)), (lib.OUTPUT, self.c.arrives)):
+            x, at = [x for x in self.rt.info if x['scope'] == scope], 0
+            assert len(x) == len(there)
+            for y, travels in zip(x, there):
+                want = at if travels else C.c_size_t(-1).value
+                assert y['place'] == want, f'{y["name"]}: place {y["place"]}, it should have been {want}'
+                at += lib.words(y['w']) if travels else 0
 
     def check_same(self):
         super().check_same()
@@ -265,11 +297,25 @@ class Scenario(sequences.Scenario):
         super().load()
         self.exact = True
 
-    def run(self, *a, **k):
-        got = super().run(*a, **k)
+    def run(self, n=None, mode=None, mask=None):
+        if self.c.conditions and not self.c.p.ferma:
+            if self.r.random() < .2:
+                self.nobody_carries()
+            mask = 0
+        got = super().run(n, mode, mask)
         if self.broken:                                         # the machine has gone on, by an unknown number of cycles
             self.exact = False
         return got
+
+    def nobody_carries(self):
+        """a mask, and no batch with the word of the conditions (ISA §2.6): not a run that never stops"""
+        self.rt.drop()
+        if self.c.inputs:
+            self.held_inputs()
+        code, done, *_ = self.rt.run(5, 1)
+        assert (code, done) == (lib.EBACKEND, 0) and 'no batch of the program' in L.fnxrt_error(self.rt.r).decode(), f'a mask that nobody looks at: {code}, {done} cycles'
+        self.tally['mask without its batch'] += 1
+        self.load()
 
     def wrong_calls(self):
         if len(self.c.conditions) < 16:                         # with 16 their mask with one bit too many does not fit in the argument

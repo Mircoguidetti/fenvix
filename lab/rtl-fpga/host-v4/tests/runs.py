@@ -2,7 +2,7 @@
 are the model of `machines/model.cpp`. After every action the state by name, the outputs, the word of the conditions, and every physical
 register, word of memory and mailbox are those of the reference.
 
-Usage: python3 runs.py [--sequences 1000] [--first 0] [--steps 25] [--processes 4]"""
+Usage: python3 runs.py [--sequences 1000] [--first 0] [--steps 25] [--processes 4] [--one]     (--one: it stops at the first difference)"""
 import argparse
 import collections
 import concurrent.futures
@@ -35,7 +35,7 @@ def model():
     for name, returns, takes in (('new', V, [u32, V, u32, I, I, I]), ('free', None, [V]), ('port', None, [V, V]), ('program', I, [V, V, C.c_long, V, V]),
                                  ('wanted', None, [V, I, V, V, C.c_long]), ('trouble', None, [V, I, I, I]), ('fired', I, [V]), ('wrong', C.c_char_p, [V]),
                                  ('calls', u64, [V]), ('resets', I, [V]), ('lengths', C.c_long, [V, V, C.c_long]), ('same', I, [V, V, C.c_char_p, C.c_size_t]),
-                                 ('pace', None, [V, I, I, I]), ('sizes', None, [V, V])):
+                                 ('pace', None, [V, I, I, I]), ('nap', None, [V, u32]), ('sizes', None, [V, V])):
         f = getattr(so, 'model_' + name)
         f.restype, f.argtypes = returns, takes
     return chip.motore4.tipi(so, chip.motore4.FUNZIONI)
@@ -148,10 +148,12 @@ def sequence(seed, steps):
                         if i % 6 == 5 and r.random() < .5:
                             s.bench_errors()
                         if r.random() < .04:
-                            kind = r.choice([k for k in TROUBLES if (k != 7 or p.streams) and (k != 11 or p.conditions)])
+                            kind = r.choice([k for k in TROUBLES if (k != 7 or p.streams) and (k != 11 or p.p.ferma)])
                             s.trouble(kind, r.randint(1, 12), {TROUBLES[kind][0], *([lib.ETIMEOUT] if kind == 11 else [])}, TROUBLES[kind][1], (1 << len(p.conditions)) - 1 if kind == 11 else 0)
                         else:
+                            SO.model_nap(machine.m, 30 if r.random() < .1 else 0)          # longer than the longest wait: nothing must change
                             s.step()
+                            SO.model_nap(machine.m, 0)
                     tally.update(s.tally)
                 finally:
                     s.close()
@@ -184,6 +186,7 @@ def main():
     a.add_argument('--first', type=int, default=0)
     a.add_argument('--steps', type=int, default=25)
     a.add_argument('--processes', type=int, default=4)
+    a.add_argument('--one', action='store_true')
     a = a.parse_args()
     t0, tally, bad = time.time(), collections.Counter(), []
     chip.motore4.libreria()                                     # built once, before the processes
@@ -194,6 +197,9 @@ def main():
                 t, b = w.result()
                 tally += t
                 bad += b
+                if bad and a.one:
+                    pool.shutdown(wait=True, cancel_futures=True)
+                    break
         except concurrent.futures.process.BrokenProcessPool:
             bad.append('a process has died; they were at: ' + '; '.join(open(x).read() for x in glob.glob(NOW + '*')))
     for x in glob.glob(NOW + '*'):

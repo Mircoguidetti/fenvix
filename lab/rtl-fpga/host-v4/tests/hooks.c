@@ -10,3 +10,4 @@ int v4_test_run_number(fnx_v4 *v, uint16_t run) {
   v->run = run;
   return e;
 }
+uint16_t v4_test_run_of(fnx_v4 *v) { return v->run; }

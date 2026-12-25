@@ -40,7 +40,7 @@ static int get(void *x, uint32_t f, uint32_t a, uint64_t *d, uint32_t n, char *e
   if (n != 1) return snprintf(err, FNX_TEXT, "read of %u words", n), FNXRT_EBACKEND;
   if (a >= 0x80000000u + V4_R_SIZES && a < 0x80000000u + V4_R_SIZES + 3) {
     *d = r->sizes[a - 0x80000000u - V4_R_SIZES];
-    if (a == 0x80000000u + V4_R_SIZES2 && r->odd_one == f + 1) *d ^= 1;
+    if (a == V4_MACHINE(V4_Z_REG, V4_R_SIZES + 1) && r->odd_one == f + 1) *d ^= 1;
   } else if (a == 0x80000000u + V4_R_ERRORS) *d = r->errors;
   else if (!(a >> 31) && (a & 0xfffff) == ((uint32_t)V4_SP_CTL << 18 | V4_CTL_MEMORY)) *d = r->no_memory >> (a >> 20) & 1 ? 0 : r->sizes[0] >> 24 & 0xffff;
   else if (a >> 28 == (8 | V4_Z_DEPARTURES)) *d = 0;             /* no copy on its way */

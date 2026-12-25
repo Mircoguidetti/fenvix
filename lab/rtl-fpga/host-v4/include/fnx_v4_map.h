@@ -5,22 +5,22 @@
 #define FNX_V4_MAP_H
 
 /* ---- host port of an FPGA: a 32-bit address, 64-bit words ---- */
-/* a core: core << 20 | space << 18 | place */
+enum { V4_CORE_SHIFT = 20, V4_SPACE_SHIFT = 18, V4_ZONE_SHIFT = 28 };
+#define V4_THE_MACHINE 0x80000000u                              /* not a core */
+#define V4_CORE(core, space, place) ((uint32_t)(core) << V4_CORE_SHIFT | (uint32_t)(space) << V4_SPACE_SHIFT | (uint32_t)(place))
+#define V4_MACHINE(zone, place) (V4_THE_MACHINE | (uint32_t)(zone) << V4_ZONE_SHIFT | (uint32_t)(place))
 enum { V4_SP_REG = 0, V4_SP_MEM = 1, V4_SP_PROG = 2, V4_SP_CTL = 3 };
 /* the control space of a core: the table of LUT at 0-31, then */
 enum { V4_CTL_LENGTH = 32, V4_CTL_RD = 33, V4_CTL_MEMORY = 34, V4_CTL_MAILBOX = 8192 };       /* mailbox: + 2 * place + copy */
-/* the machine: 1 << 31 | zone << 28 | place */
 enum { V4_Z_REG = 0, V4_Z_AGENDA = 1, V4_Z_COLLECT = 2, V4_Z_DELIVER = 3, V4_Z_ARRIVALS = 4, V4_Z_DEPARTURES = 5 };
 /* collect and deliver: 4 words for each step; arrivals and departures: 2 for each batch, and 2 * batch of the departures reads the
  * copies on their way */
 enum {
-  V4_R_VCPL = 0, V4_R_START = 1, V4_R_STATE = 2, V4_R_ERRORS = 3, V4_R_CYCLE = 4, V4_R_DONE = 5, V4_R_J = 6, V4_R_N = 7, V4_R_MASK = 8,
-  V4_R_RUN = 9, V4_R_HELD = 10, V4_R_WORD = 11, V4_R_HAS_STOP = 12, V4_R_NAGENDA = 13, V4_R_NCOLLECT = 14, V4_R_NSTATE = 15, V4_R_RND = 16,
-  V4_R_Q = 17, V4_R_SIZES = 18, V4_R_SIZES2 = 19, V4_R_SIZES3 = 20
+  V4_R_VCPL = 0, V4_R_START = 1, V4_R_STATE = 2, V4_R_ERRORS = 3, V4_R_CYCLE = 4, V4_R_J = 6, V4_R_N = 7, V4_R_MASK = 8, V4_R_RUN = 9,
+  V4_R_HELD = 10, V4_R_HAS_STOP = 12, V4_R_NAGENDA = 13, V4_R_NCOLLECT = 14, V4_R_NSTATE = 15, V4_R_RND = 16, V4_R_Q = 17,
+  V4_R_SIZES = 18               /* and the two after it; the errors, V4_R_ERRORS, are written at 1 to clear them: v4_errors() has their names */
 };
-enum { V4_STOPPED = 0, V4_PREPARING = 1, V4_RUNNING = 2, V4_DRAINING = 3 };                    /* V4_R_STATE */
-/* the bits of V4_R_ERRORS, written at 1 to clear them */
-enum { V4_E_COMMAND = 1, V4_E_LINK_X = 2, V4_E_LINK_Y = 4, V4_E_ARRIVAL = 8, V4_E_EMPTY = 16, V4_E_FULL = 32, V4_E_MISSING = 64, V4_E_OVER_Q = 128 };
+enum { V4_STOPPED = 0, V4_RUNNING = 2, V4_DRAINING = 3 };       /* V4_R_STATE; 1 is the preparation, 4 cycles that nobody sees from outside */
 
 /* ---- what no register tells ---- */
 #define V4_REGISTERS 2048u      /* registers of a core, */

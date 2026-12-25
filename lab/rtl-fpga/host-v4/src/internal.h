@@ -130,7 +130,5 @@ int v4_drain(fnx_v4 *v);        /* waits until no batch and no credit is on its 
 void v4_empty(fnx_v4 *v, struct cycle *s);
 int v4_errors(fnx_v4 *v);       /* 0 if neither the machines nor the transport have an error to tell */
 
-#define V4_CORE(c, space, place) ((uint32_t)(c) << 20 | (uint32_t)(space) << 18 | (uint32_t)(place))
-#define V4_MACHINE(zone, place) (1u << 31 | (uint32_t)(zone) << 28 | (uint32_t)(place))
 #define TRY(x) do { int e_ = (x); if (e_) return e_; } while (0)
 #endif

@@ -4,6 +4,8 @@
 #include <string.h>
 #include "internal.h"
 
+#define QUIET 10u               /* times poll_ns: a silence that is worth a look at the registers */
+
 struct run {
   fnx_v4 *v;
   const fnx_run *c;
@@ -14,6 +16,7 @@ struct run {
   uint32_t unsent;              /* batches of the last group that have not left yet: the first ones of from_host */
   uint64_t moved, polled;       /* when: something moved, the registers were read */
   int busy;                     /* 1: this loop has moved something */
+  int late;                     /* 1: the time is over, and one more loop has the last word */
   uint32_t seen[8][3];          /* state, j, t of each FPGA at the last look */
   uint32_t least;               /* cycles that all the FPGAs have finished, at the last look */
   int stopped;                  /* at the last look every FPGA was at the last cycle, and stopped */
@@ -181,6 +184,9 @@ static int look(struct run *r) {
   int change = 0, stopped = 1;
   uint32_t least = UINT32_MAX;
   if (now - r->polled < v->o.poll_ns) return v->port.relax(v->port.x), 0;
+  /* reading the registers of 8 FPGAs takes as long as a cycle, and nobody empties the rings meanwhile: not at the first silence, unless only the
+     registers can say what is missing */
+  if (v->nto_host && r->delivered < r->end && now - r->moved < QUIET * (uint64_t)v->o.poll_ns) return v->port.relax(v->port.x), 0;
   for (uint32_t f = 0; f < v->p.F; f++) {
     uint64_t x[3] = {0};
     uint32_t done;
@@ -200,8 +206,14 @@ static int look(struct run *r) {
   r->polled = v->port.now(v->port.x);
   r->least = least;
   r->stopped = stopped;
-  if (change) r->moved = r->polled;
-  else if (r->polled - r->moved > v->o.wait_ns) return too_long(r);
+  if (change) {
+    r->moved = r->polled;
+    r->late = 0;
+  } else if (r->polled - r->moved > v->o.wait_ns) {
+    if (r->late) return too_long(r);
+    r->late = 1;                                /* it may be this process that has been still: what has arrived meanwhile is in the rings */
+    r->polled -= v->o.poll_ns;
+  }
   return 0;
 }
 
@@ -210,6 +222,7 @@ static int all_of_it(struct run *r) {
   const uint32_t F = v->p.F;
   if (r->c->j0 != v->j || !r->c->N) return v4_fail(v, FNXRT_EBACKEND, "a run of %u cycles from %llu, the machine is at %llu", r->c->N,
                                                    (unsigned long long)r->c->j0, (unsigned long long)v->j);
+  if (r->c->mask && !v->p.has_stop) return v4_fail(v, FNXRT_EBACKEND, "a run that stops at a condition: no batch of the program carries them");       /* ISA §2.6 */
   v->run++;
   for (uint32_t f = 0; f < F; f++) {
     TRY(set(v, f, V4_R_N, r->c->N));
@@ -228,6 +241,7 @@ static int all_of_it(struct run *r) {
     TRY(v->port.flush(v->port.x, v->err));
     if (r->busy) {
       r->moved = v->port.now(v->port.x);
+      r->late = 0;
       continue;
     }
     r->stopped = 0;

@@ -1,0 +1,448 @@
+"""Test 6: every number of include/fnx_v4_map.h tried on the circuit in Verilator, by the library that uses it. First the library as it is,
+in groups of checks; then, with --change, the numbers one at a time: each is changed in a copy of our sources, the library is built again,
+and the group of that number must see it.
+
+Usage: python3 map.py [--groups G…]                          the numbers as they are
+       python3 map.py --change [--only NAME…] [--processes 4]"""
+import argparse
+import concurrent.futures
+import copy
+import ctypes as C
+import os
+import random
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HOST = os.path.dirname(HERE)
+OURS = os.environ.get('HOST_V4_SOURCES', HOST)
+WORK = os.path.join(os.environ.get('HOST_V4_BUILD', '/tmp/host-v4'), 'map')
+HEADER = os.path.join('include', 'fnx_v4_map.h')
+sys.path.insert(0, HERE)
+
+
+def numbers(folder):
+    """{name: value} of the header, as the compiler sees it: every name that it defines and that is a number"""
+    with open(os.path.join(folder, HEADER)) as f:
+        text = re.sub(r'/\*.*?\*/', '', f.read(), flags=re.S)
+    names = re.findall(r'\b(V4_\w+)\s*=', text) + re.findall(r'^#define\s+(V4_\w+) ', text, re.M)
+    with tempfile.TemporaryDirectory(prefix='host-v4-') as d:
+        with open(os.path.join(d, 'x.c'), 'w') as f:
+            f.write(f'#include "{os.path.join(folder, HEADER)}"\n#include <stdio.h>\nint main(void) {{\n'
+                    + ''.join(f'  printf("{n} %lld\\n", (long long)({n}));\n' for n in names) + '  return 0;\n}\n')
+        subprocess.run(['gcc', '-o', os.path.join(d, 'x'), os.path.join(d, 'x.c')], check=True)
+        out = subprocess.run([os.path.join(d, 'x')], check=True, capture_output=True, text=True).stdout
+    return {x.split()[0]: int(x.split()[1]) for x in out.splitlines()}
+
+
+# ---------------------------------------------------------------------------------------------- tools
+def tools():
+    global chip, cl, circuit, lib, L, prove4, programs, carica4, u32, V, I, K
+    import chip
+    import circuit
+    import cl
+    import programs
+    import prove_v4
+    from chip import L, lib, u32
+    from programs import carica4, prove4
+    I, K = prove_v4.I, prove_v4.K
+    V = numbers(OURS)
+    chip.motore4.libreria()
+
+
+SMALL = dict(NX=2, NY=1, L=3, DP=2, DT=2)
+QUICK = (5, 5, 0, 1, 0, 8, 0)                                       # times of the memory of the host: everything lands at once and in order
+REFERENCE = dict(XF=512)                                            # the reference has room for everything
+
+
+class Room:
+    """a program loaded by the library on the whole CL"""
+
+    def __init__(self, doc, istr, conf, ref=None, seed=1, **k):
+        r, lim = random.Random(seed), prove4.limiti(conf)
+        self.folder = tempfile.TemporaryDirectory(prefix='host-v4-')
+        self.p = p = chip.Program('map', *(ref or (doc, istr)), dict(lim, **REFERENCE))
+        if ref:                                                     # the library reads one document, the reference another that means the same
+            p.write = lambda path: programs.write(path, doc, istr)
+        sizes = dict(cl.sizes_of(p.car), DP=conf['DP'], W=doc['W'], XF=lim.get('XF', carica4.LIMITI['XF']))
+        self.m = cl.Machine(r, p.p.F, sizes, a=9, wait_ns=3000000, all_=p.p.F, lead=0, **k)
+        try:
+            self.s = cl.Scenario(seed, r, p, self.m, self.folder.name)
+        except BaseException:
+            self.shut(False)
+            raise
+
+    def shut(self, good):
+        if good:
+            self.s.close()
+            self.m.close()
+        else:                                                       # after a difference nothing is asked to work any more
+            self.m.cl.bench_free(self.m.b)
+        self.folder.cleanup()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, kind, *_):
+        self.shut(kind is None)
+
+    def write(self, f, a, *d):
+        err = C.create_string_buffer(cl.ERR)
+        e = C.CFUNCTYPE(C.c_int, C.c_void_p, u32, u32, C.c_void_p, u32, C.c_char_p)(self.m.port.f[0])(self.m.port.x, f, a, (C.c_uint64 * len(d))(*d), len(d), err)
+        assert e == 0, err.value.decode()
+
+    def register(self, f, r, *d):
+        """a register of the machine, read or written as the library does"""
+        a = V['V4_THE_MACHINE'] | V['V4_Z_REG'] << V['V4_ZONE_SHIFT'] | r
+        return self.write(f, a, *d) if d else self.m.read(f, a, 1)[0]
+
+    def start(self, number, n=1, held=1):
+        for f in range(self.p.p.F):
+            for r, x in ((V['V4_R_N'], n), (V['V4_R_MASK'], 0), (V['V4_R_HELD'], held)):
+                self.register(f, r, x)
+        for f in range(self.p.p.F):
+            self.register(f, V['V4_R_START'], number)
+
+    def bare_run(self, n, held):
+        """a run straight to the backend, with inputs at 0 if they are not held: (code, text)"""
+        run = lib.Run(0, n, 0, held, 0, None, lib.F_GROUP(lambda *_: 0), lib.F_OUTPUTS(lambda *_: 0))
+        done, err = u32(), C.create_string_buffer(cl.ERR)
+        return self.m.backend.run(self.m.backend.x, C.byref(run), C.byref(done), err), err.value.decode()
+
+
+def right(doc, istr, conf, runs=((3, 1), (4, 0), (2, 2)), pace=None, **k):
+    """the library runs the program on the circuit, and everything is as in the reference"""
+    with Room(doc, istr, conf, **k) as x:
+        for n, mode in runs:
+            if pace:
+                x.m.cl.bench_pace(x.m.b, pace)
+            x.s.run(n, mode if x.p.inputs else 0, 0)
+            x.s.check_same()
+        assert not (t := x.m.same(x.s.ref, always=True)), t
+
+
+def refused(f, *a, **k):
+    """the text of the library that refuses the program, or '' """
+    try:
+        f(*a, **k)
+    except lib.LibError as e:
+        if e.code == lib.EUNSUITABLE:
+            return e.text
+        raise AssertionError(f'{e.code} {e.text}') from e
+    return ''
+
+
+def limit(at, over, conf, ref, **k):
+    """the program `at` the limit runs well; the one over it is refused, or it runs well too: then the library is too severe, and says so"""
+    right(*at, conf, **k)
+    why = refused(right, *over, conf, ref=ref, **k)
+    assert why, 'one more than the limit runs well: the limit is not there'
+    print('   refused, one more:', why)
+
+
+# ---------------------------------------------------------------------------------------------- the groups of checks
+def group_runs():
+    """what is used all the time: addresses, registers, tables"""
+    for i in (0, 1, 2, 3, 4, 5, 7):
+        _tally, bad = cl.many((i, 10))
+        assert not bad, bad
+
+
+def group_vcpl():
+    car = programs.captured(prove4.limite_periodo)
+    doc, istr = car.p.doc, car.istr
+    limit((doc, istr), (dict(doc, vcpl=65536), istr), dict(prove4.CONF[0], DT=2), (doc, istr), runs=((2, 0), (1, 0)))
+
+
+def full(rows, Q):
+    cores = __import__('reset').cl_cores
+    before, cores.LINES = cores.LINES, rows
+    try:
+        doc, istr = cores.full_program(cl.CONFS[0], 1, False)
+    finally:
+        cores.LINES = before
+    return dict(doc, Q=Q), istr
+
+
+def group_q():
+    # a host that is slow enough to leave all the copies out at once
+    rows = (100, 3, 90)
+    limit(full(rows, 4), full(rows, 5), cl.CONFS[0], full(rows, 4), runs=((9, 0), (9, 1)), pace=60000)
+
+
+def group_rows():
+    limit(full((255,), 4), full((256,), 4), cl.CONFS[0], full((128, 128), 4), runs=((3, 0), (5, 1)))
+
+
+def group_built():
+    """how many batches and lanes the circuit can have: with one more it is not built"""
+    p = chip.Program('map', *full((1,), 1), prove4.limiti(cl.CONFS[0]))
+    sizes = dict(cl.sizes_of(p.car), DP=2)
+    for name, most in (('NLOT', V['V4_MAX_BATCHES']), ('CN', V['V4_MAX_LANES'])):
+        assert circuit.can_be_built(dict(sizes, **{name: most})), f'{name} = {most}: it is not built'
+        assert not circuit.can_be_built(dict(sizes, **{name: most + 1})), f'{name} = {most + 1}: it is built'
+
+
+def group_queue():
+    """the room that a queue of XSENDs needs: a program for which 8 places are just enough, and one that wants 9.
+    The first one wants 9 already if a place becomes free one cycle later: so the number is not larger than it has to be"""
+    conf = dict(SMALL, CN=1, XF=8)
+
+    def program(n, others):
+        code = {(0, 0): [(0, I('ADD', rd=600, a=600, b=K)), *((10 + q, I('XSEND', a=700 + q, slot=q)) for q in range(n))], (0, 1): [(10 + q, I('XSEND', a=700 + q, slot=100 + q)) for q in range(others)]}
+        words = [(0, q, q) for q in range(n)] + [(1, 100 + q, q) for q in range(others)]
+        return __import__('prove_v4').doc_a_mano(
+            code, voli=1, Rnd=0, NX=2, NY=1, L=3, memorie={}, vcpl=80, registri=dict(q=dict(w=16, padrone=[[0, 0, 600]], copie=[])),
+            uscite=dict(o=dict(w=16 * len(words), parole=[[0, c, 700 + q] for c, _s, q in words])),
+            lotti=[dict(tipo='uscita', da=0, a='host', voci=[dict(casella=s, uscita=['o', i]) for i, (_c, s, _q) in enumerate(words)])],
+            core_extra={(0, c): dict(init=[[700 + q, 1000 * c + q + 7] for q in range(30)]) for c in range(2)})
+    def peak(doc, istr, later=0):
+        carica4.MARGINE_CODA += later
+        try:
+            return max(carica4.Caricatore(doc, istr, dict(prove4.limiti(conf), XF=512)).picco.values())
+        finally:
+            carica4.MARGINE_CODA -= later
+    found = {}
+    for n in range(4, 30):
+        for others in range(0, 12):
+            p = program(n, others)
+            found.setdefault((peak(*p), peak(*p, later=1)), p)
+    limit(found[8, 9], found[9, 10], conf, found[9, 10], runs=((4, 0), (1, 0)))
+
+
+def group_deliver():
+    """the cycles to deliver a batch: the library says that an FPGA pauses all the time exactly when it does"""
+    import prove_v4
+    places = 200                                                    # of one core: a step for each, enough to hide the journey between two FPGAs
+    work = 0
+    for period in range(places + 2, places + 10):
+        doc, istr = prove_v4.doc_a_mano(
+            {(0, 0): [], (1, 0): [(0, I('ADD', rd=700, a=700, b=K)), (4, I('XSEND', a=700, slot=1))]}, voli=1, Rnd=0, NX=2, NY=1, L=3, F=2, Q=4, Cp=256, vcpl=period, memorie={},
+            registri=dict(r=dict(w=16, padrone=[[1, 0, 700]], copie=[])),
+            lotti=[dict(tipo='stato', da=1, a=0, scadenza=30, voci=[dict(casella=1, stato=['r', 0], posti=[[0, i] for i in range(places)])])])
+        with Room(doc, istr, SMALL, times=QUICK) as x:
+            says = 'pauses all the time' in L.fnxrt_warnings(x.s.rt.r).decode()
+            x.start(100, 100000)
+            x.m.cl.bench_pass(x.m.b, 4000)
+            j0, c0 = x.register(0, V['V4_R_J']), x.m.cl.bench_count(x.m.b, 1)
+            x.m.cl.bench_pass(x.m.b, 100000)
+            j1, c1 = x.register(0, V['V4_R_J']), x.m.cl.bench_count(x.m.b, 1)
+            real = (c1 - c0) / (j1 - j0)
+            work = work or int(real)                                # with the shortest period, that has no room for it
+            may = 'may pause' in L.fnxrt_warnings(x.s.rt.r).decode()
+            print(f'   period {period}: a cycle takes {real:.2f}, the library says that it {"pauses all the time" if says else "may pause" if may else "never pauses"}')
+            assert says == (period < work) and (says or may or real < period + .5), f'period {period}: a cycle takes {real:.2f}, the delivery {work}'
+
+
+def group_states():
+    """the four states, in order, and where the engine stands when it waits"""
+    doc, istr = next((d, i) for n, d, i in chip.small() if n == 'counter')
+    seen = []
+    with Room(dict(doc, W=64), istr, SMALL) as x:
+        for wait in range(120):
+            x.start(200 + wait)
+            x.m.cl.bench_pass(x.m.b, wait)
+            seen.append(x.register(0, V['V4_R_STATE']))
+            x.m.cl.bench_pass(x.m.b, 300)
+    want = [V[n] for n in ('V4_RUNNING', 'V4_DRAINING', 'V4_STOPPED')]
+    assert list(dict.fromkeys(seen)) == want and set(seen[60:]) == {V['V4_STOPPED']}, f'the states after the start: {seen}'      # the shell's times are a little random
+
+
+def group_cycle():
+    """the cycle of the period, on an FPGA that waits for its inputs at a known one"""
+    doc, istr = next((d, i) for n, d, i in chip.small() if n == 'sum of the inputs')
+    at = []
+    for deadline in (1, 2):
+        d = copy.deepcopy(dict(doc, W=64))
+        d['lotti'][0]['scadenza'] = deadline
+        with Room(d, istr, SMALL) as x:
+            x.start(9, held=0)
+            x.m.cl.bench_pass(x.m.b, 2000)
+            at.append(x.register(0, V['V4_R_CYCLE']))
+            x.m.cl.bench_pass(x.m.b, 100)
+            assert x.register(0, V['V4_R_CYCLE']) == at[-1] and x.register(0, V['V4_R_J']) == 0, 'it does not wait'
+    assert at[1] - at[0] == 1 and 0 <= at[0] <= 3, f'waiting for cycles 1 and 2 it stands at {at}'
+
+
+ERRORS = dict(x='two messages on a link x', y='two messages on a link y', arrivi='two arrivals in a core', vuota='a core without its program',
+              piena='a queue of XSENDs is full', secca='a value that was not there', arrivo='more than Q copies of a batch')
+
+
+def group_errors():
+    """each error of the machine, provoked as core-v4/prove4.py does: the library must say which one it is"""
+    conf = dict(NX=3, NY=3, L=4, DP=2, DT=2)
+
+    class Stop(Exception):
+        pass
+
+    class Recorder:                                                 # what that test writes on its machine, after the program
+        def __init__(self, doc, istr, conf, *_a, **_k):
+            self.doc, self.istr, self.writes = doc, istr, []
+            self.car = carica4.Caricatore(doc, istr, prove4.limiti(conf))
+            self.p, Recorder.last = self.car.p, self
+
+        def scrivi_host(self, f, pairs):
+            self.writes += [(f, a, d) for a, d in pairs]
+
+        def errori_ammessi(self, _yes):
+            pass
+
+        def solo_rtl(self, _n):
+            raise Stop
+
+        def corsa(self, *_a):
+            raise Stop
+    before, prove4.macchina = prove4.macchina, Recorder
+    try:
+        for kind, text in ERRORS.items():
+            try:
+                prove4.caso_errori(1, conf, kind)
+            except Stop:
+                pass
+            x = Recorder.last
+            with Room(x.doc, x.istr, conf) as room:
+                room.s.held_inputs()
+                for f, a, d in x.writes:
+                    room.write(f, a, d)
+                many = kind == 'arrivo'                             # the inputs are sent Q cycles ahead, and that FPGA believes that Q is 1
+                code, why = room.bare_run(20 if many else 2, not many)
+                assert code == lib.EMACHINE and text in why, f'{kind}: {code} {why}'
+                room.s.load()
+                print('  ', why)
+    finally:
+        prove4.macchina = before
+
+
+def group_cl():
+    """the errors of the CL are all cleared, those that only a reset can light too; the words that a DMA has written are counted"""
+    doc, istr = next((d, i) for n, d, i in chip.small() if n == 'counter')
+    with Room(dict(doc, W=64), istr, SMALL) as x:
+        b, m = x.m.cl, x.m.b
+        b.bench_lost(m, 0)
+        lit = b.bench_register(m, 0, V['V4_CL_ERRORS'])
+        assert lit >> 4 & 1, f'a request lost in a reset lights nothing: {lit:#x}'
+        b.bench_error(m, 0)
+        assert L.fnxrt_load(x.s.rt.r) in (lib.OK, lib.EMACHINE)     # it finds them and starts again from a reset
+        x.s.load()
+        assert b.bench_register(m, 0, V['V4_CL_ERRORS']) == 0
+        x.s.run(3, 0)
+        x.s.check_same()
+
+
+def group_rereads():
+    """the FPGAs count what they read again: nothing when every write lands in order, also if the host is so slow that nobody finds room (the
+    counter beside it); something when the lines of a message land one by one"""
+    doc, istr = __import__('reset').cl_cores.full_program(cl.CONFS[0], 3, True)
+    got = []
+    for times in (QUICK, (5, 600, 1500, 0, 1, 2, 0)):
+        with Room(doc, istr, cl.CONFS[0], times=times) as x:
+            for _ in range(3):
+                x.m.cl.bench_pace(x.m.b, 60000 if times is QUICK else 40)
+                x.s.run(6, 1)
+            if times is QUICK:
+                assert x.m.cl.bench_register(x.m.b, 0, V['V4_CL_EXCHANGE'] + 4 * 23), 'there was room for everything: this says nothing'
+            x.s.check_same()
+            got.append(x.m.count())
+            x.s.load()
+            assert x.m.count() >= got[-1], f'{x.m.count()} messages read again after a reset, {got[-1]} before'
+    print('   messages read again:', got)
+    assert got[0] == 0 < got[1], f'messages read again with writes in order and out of order: {got}'
+
+
+GROUPS = {n[6:]: f for n, f in list(globals().items()) if n.startswith('group_')}
+
+
+# ---------------------------------------------------------------------------------------------- the numbers changed one at a time
+# who must see a number: `runs`, if it is not here
+SEEN_BY = dict(V4_RUNNING='states', V4_DRAINING='states', V4_R_CYCLE='cycle', V4_MAX_VCPL='vcpl', V4_MAX_Q='q', V4_MAX_ROWS='rows', V4_ROW='rows', V4_MAX_BATCHES='built',
+               V4_MAX_LANES='built', V4_QUEUE_MARGIN='queue', V4_BATCH_CYCLES='deliver', V4_X_REREADS='rereads', V4_CL_ALL_ERRORS='cl', V4_R_ERRORS='errors')
+# not one more and one less: those that are not a number of the circuit, or that count by bits or by bytes
+INSTEAD = dict(V4_THE_MACHINE=(0, 1 << 30), V4_CL_ALL_ERRORS=(0x0F, 0x1E, 0x20), V4_DMA_BYTES=(4, 16),
+               V4_DMA_MOST=(16384,))                                # how much the driver takes in one call: with less there are only more calls
+
+
+def changes(name, v):
+    if name in INSTEAD:
+        return INSTEAD[name]
+    step = 4 if name.startswith('V4_CL_') and name not in ('V4_CL_READ', 'V4_CL_WRITE', 'V4_CL_IDENTITY', 'V4_CL_VERSION_1') else 1
+    return [x for x in (v - step, v + step) if x >= 0]
+
+
+def changed(job):
+    """(name, value, group, what happened, text)"""
+    name, v, group = job
+    d = os.path.join(WORK, f'{name}_{v}', 'host-v4')
+    shutil.rmtree(os.path.dirname(d), ignore_errors=True)
+    for part in ('src', 'include', 'tests'):
+        shutil.copytree(os.path.join(HOST, part), os.path.join(d, part), ignore=shutil.ignore_patterns('__pycache__'))
+    for x in ('runtime-host', 'exchange-shell', 'scambio-pcim'):
+        os.symlink(os.path.join(os.path.dirname(HOST), x), os.path.join(os.path.dirname(d), x))
+    shutil.copy(os.path.join(HOST, 'Makefile'), d)
+    path = os.path.join(d, HEADER)
+    with open(path) as f:
+        text = f.read()
+    text, n = re.subn(rf'(\b{name}\s*=\s*|#define {name} +)(0x\w+|\d+)', lambda m: m[1] + str(v), text)
+    with open(path, 'w') as f:
+        f.write(text)
+    if n != 1 or numbers(d)[name] != v:
+        return *job, 'not tried', f'{n} places in the header'
+    r = subprocess.run(['make', '-s', 'build/tests.so', 'CFLAGS=-std=c11 -O2 -fPIC'], cwd=d, capture_output=True, text=True)
+    if r.returncode:
+        return *job, 'not tried', 'it does not compile: ' + r.stderr[-300:]
+    env = dict(os.environ, HOST_V4_SOURCES=d, FNXRT_LIB=os.path.join(d, 'build', 'tests.so'), PYTHONDONTWRITEBYTECODE='1')
+    p = subprocess.Popen([sys.executable, os.path.abspath(__file__), '--groups', group], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+    try:
+        lines = p.communicate(timeout=240)[0].splitlines() or ['']
+        why = [x for x in lines if x.startswith('DIFFERENT')]
+        got = 'seen' if p.returncode == 1 and why or p.returncode < 0 else 'missed' if not p.returncode and lines[-1] == 'RIGHT' else 'the test has not worked'
+        why = why or [f'killed by signal {-p.returncode}' if p.returncode < 0 else lines[-1]]
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)                            # it and its own processes
+        p.wait()
+        got, why = 'seen', ['it never ends']
+    shutil.rmtree(os.path.dirname(d))
+    return *job, got, why[0]
+
+
+def all_changes(a):
+    values = numbers(HOST)
+    jobs = [(n, x, SEEN_BY.get(n, 'runs')) for n, v in values.items() for x in changes(n, v) if not a.only or n in a.only]
+    assert set(SEEN_BY) | set(INSTEAD) <= set(values), 'a name that the header does not have'
+    bad = 0
+    with concurrent.futures.ThreadPoolExecutor(a.processes) as pool:
+        for name, v, group, got, why in pool.map(changed, jobs):
+            bad += got != 'seen'
+            print(f'{got if got == "seen" else got.upper():6} {name} = {v}, not {values[name]} ({group}): {why[:170]}', flush=True)
+    print(f'{len(values)} numbers; {len(jobs) - bad} of {len(jobs)} changes seen')
+    print('WRONG' if bad or not jobs else 'RIGHT')
+    return bool(bad or not jobs)
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument('--groups', nargs='*', default=list(GROUPS), choices=list(GROUPS))
+    a.add_argument('--change', action='store_true')
+    a.add_argument('--only', nargs='*', default=[])
+    a.add_argument('--processes', type=int, default=4)
+    a = a.parse_args()
+    if a.change:
+        return all_changes(a)
+    tools()
+    bad = 0
+    for g in a.groups:
+        try:
+            GROUPS[g]()
+            print(f'right  {g}', flush=True)
+        except (AssertionError, lib.LibError) as e:
+            bad += 1
+            print(f'DIFFERENT: {g}: {type(e).__name__} {" ".join(str(e).split())[:600]}', flush=True)
+    print('RIGHT' if not bad else f'WRONG: {bad}')
+    return bool(bad)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

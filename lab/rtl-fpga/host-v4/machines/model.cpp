@@ -15,6 +15,7 @@
 
 namespace {
 
+constexpr int PREPARING = 1;                                        // the state between V4_STOPPED and V4_RUNNING
 enum Trouble { NONE, LOST, TWICE, OLD_RUN, NO_SUCH_BATCH, ROWS, FAR, EXTRA_CREDIT, ERROR_BIT, TRANSPORT, PAST_THE_END, STOP_WORD };
 
 struct Message { uint64_t at; uint16_t lot, run; uint32_t k; std::vector<uint16_t> d; int batch; };
@@ -26,6 +27,7 @@ struct Chip {
     uint16_t next_run = 0;
     uint64_t reg[32] = {};
     uint32_t errors = 0, j = 0, done = 0;
+    uint32_t left = 0;                                          // periods that nobody has collected, modulo 8 (rel in fnx4_raccolta.sv)
     int64_t total = 0;                                          // cycles since the program is there
     size_t segment = 0;
     std::vector<uint32_t> got;                                  // [batch]: copies that have entered in this run
@@ -40,6 +42,7 @@ struct Machine {
     std::mt19937 rnd;
     uint64_t time = 0;
     int delay = 1, pace = 1;                                    // longest journey; steps of the machines for each call
+    std::vector<uint32_t> slow;                                 // [FPGA]: it moves one time in so many
     bool hasty = true;                                          // an FPGA goes on up to the appointment that is missing
     std::vector<Chip> c;
     std::unique_ptr<Modello> m;
@@ -47,9 +50,11 @@ struct Machine {
     std::vector<std::unordered_map<uint32_t, uint64_t>> wanted; // [FPGA]: what the loader must have written
     std::vector<std::deque<Message>> way;                       // [batch]
     std::vector<std::deque<Credit>> back;
+    std::vector<int> kept;                                      // [batch]: credits given back by the host, that have not left yet
     std::vector<int> flying;                                    // [batch]: copies whose credit has not come back
     uint64_t calls = 0, rereads = 0;
     std::vector<uint32_t> lengths;
+    uint32_t nap = 0;                                           // one time in so many, whoever asks what time it is has been still for long
     int trouble = NONE, countdown = 0, fired = 0, bad_loads = 0, resets = 0;
     std::string wrong;                                          // something that the library should never do
 
@@ -71,16 +76,18 @@ struct Machine {
         for (auto &q : way) q.clear();
         for (auto &q : back) q.clear();
         std::fill(flying.begin(), flying.end(), 0);
+        std::fill(kept.begin(), kept.end(), 0);
         poison();
         resets++;
     }
     void program(const int64_t *block, long n) {
         for (size_t i = 0; i < way.size(); i++)
-            if (!way[i].empty() || !back[i].empty() || flying[i]) complain("another program with batch " + std::to_string(i) + " of the old one still on its way");
+            if (!way[i].empty() || !back[i].empty() || kept[i] || flying[i]) complain("another program with batch " + std::to_string(i) + " of the old one still on its way");
         m.reset(new Modello(block, n));
         way.assign(m->lotti.size(), {});
         back.assign(m->lotti.size(), {});
         flying.assign(m->lotti.size(), 0);
+        kept.assign(m->lotti.size(), 0);
         wanted.assign(m->F, {});
         for (auto &x : c) x.total = 0;
         poison();
@@ -145,6 +152,10 @@ struct Machine {
         way[i].push_back(std::move(x));
     }
     void credit(int i) { back[i].push_back({arrival(back[i].empty() ? 0 : back[i].back().at), i}); }
+    // the credits of the host for an FPGA leave with a batch for it, or when they are told to
+    void leave(int f) {
+        for (size_t i = 0; i < kept.size(); i++) if (m->lotti[i].da == f) for (; kept[i]; kept[i]--) credit((int)i);
+    }
     // ISA §5.2, §5.6: what is of an old run, or finds the engine stopped, is thrown away; what is of the next one waits
     void throw_away(int f) {
         for (size_t i = 0; i < way.size(); i++) {
@@ -190,12 +201,13 @@ struct Machine {
             x.start_at = 0;
             x.reg[V4_R_RUN] = x.next_run;
             x.done = 0;
+            x.left = 0;
             x.segment = 0;
             x.got.assign(m->lotti.size(), 0);
-            x.state = V4_PREPARING;
+            x.state = PREPARING;
             return true;
         }
-        if (x.state == V4_PREPARING) { x.state = V4_RUNNING; return true; }
+        if (x.state == PREPARING) { x.state = V4_RUNNING; return true; }
         if (x.state == V4_DRAINING) {
             for (size_t i = 0; i < way.size(); i++) if (m->lotti[i].a == f && m->lotti[i].tipo == STATO && missing((int)i)) return false;
             x.state = V4_STOPPED;
@@ -230,6 +242,7 @@ struct Machine {
                 }
         }
         x.segment = 0;
+        x.left += std::none_of(m->lotti.begin(), m->lotti.end(), [&](const Lotto &y) { return y.da == f; });
         x.total++;
         x.done++;
         x.j++;
@@ -241,7 +254,7 @@ struct Machine {
             time++;
             for (size_t i = 0; i < back.size(); i++)
                 if (m->lotti[i].da >= 0) for (; !back[i].empty() && back[i].front().at <= time; back[i].pop_front()) flying[i]--;
-            if (m) for (int f = 0; f < m->F; f++) if (upto(4)) step(f);
+            if (m) for (int f = 0; f < m->F; f++) if (upto(4) && !upto(slow[(size_t)f])) step(f);
         }
     }
 
@@ -254,10 +267,16 @@ struct Machine {
             const uint64_t w = d[i];
             if (x.state != V4_STOPPED || x.start_at) { x.errors |= 1; continue; }
             if (a >> 31) {
-                if (zone != V4_Z_REG) { x.image[a] = w; continue; }
+                if (zone != V4_Z_REG) {
+                    // ISA §5.6: a program is loaded with nothing on its way, not even a credit
+                    for (size_t q = 0; m && q < way.size(); q++) if (flying[q] && (m->lotti[q].da == (int)f || m->lotti[q].a == (int)f)) complain("tables written with batch " + std::to_string(q) + " on its way");
+                    x.image[a] = w;
+                    continue;
+                }
                 const uint32_t r = a & 31;
                 if (r == V4_R_ERRORS) { x.errors &= ~(uint32_t)w; continue; }
                 if (r == V4_R_START) { start(f, (uint16_t)w); continue; }
+                if (r == V4_R_NCOLLECT && w && x.left % 8 >= 1 && x.left % 8 <= 3) complain("the collection of FPGA " + std::to_string(f) + " starts during the loading");
                 if (r == V4_R_VCPL && bad_loads) { bad_loads--; x.errors |= 1; }
                 x.reg[r] = w;
                 if (r == V4_R_J) x.j = (uint32_t)w;
@@ -337,6 +356,7 @@ int p_send(void *x, uint32_t f, const fnx_batch *b, int *gone, char *) {
         if (y.da >= 0 || y.a != (int)f || y.loc_a != b->lot) continue;
         if (b->lines != (y.voci.size() + 31) / 32) m->complain("a batch with a wrong number of lines");
         for (size_t q = y.voci.size(); q < 32 * b->lines; q++) if (b->d[q]) m->complain("a word that belongs to nobody is not 0");
+        m->leave((int)f);
         if (m->flying[i] >= m->m->Q) m->c[f].errors |= 1u << 7;
         m->depart((int)i, b->run, b->k, std::vector<uint16_t>(b->d, b->d + y.voci.size()));
         return 0;
@@ -367,8 +387,8 @@ int p_give_back(void *x, uint32_t f, uint16_t lot, char *) {
     Machine *m = M(x);
     for (size_t i = 0; i < m->way.size(); i++)
         if (m->m->lotti[i].a < 0 && m->m->lotti[i].da == (int)f && m->m->lotti[i].loc_da == lot) {
-            if ((int)m->back[i].size() + (int)m->way[i].size() >= m->flying[i] && !m->fired) m->complain("a credit too many for batch " + std::to_string(i));
-            m->credit((int)i);
+            if ((int)m->back[i].size() + m->kept[i] + (int)m->way[i].size() >= m->flying[i] && !m->fired) m->complain("a credit too many for batch " + std::to_string(i));
+            m->kept[i]++;
             return 0;
         }
     m->complain("a credit for batch " + std::to_string(lot) + " of FPGA " + std::to_string(f));
@@ -386,14 +406,26 @@ int p_take_credit(void *x, uint32_t f, uint16_t *lot, int *got, char *) {
         }
     return 0;
 }
-int p_flush(void *x, char *) { M(x); return 0; }
+int p_flush(void *x, char *) {
+    Machine *m = M(x);
+    if (m->m) for (int f = 0; f < m->m->F; f++) if (m->upto(4)) m->leave(f);     // now and then there is no room
+    return 0;
+}
 int p_check(void *x, char *err) {
     if (M(x)->fired != -TRANSPORT) return 0;
     snprintf(err, FNX_TEXT, "the transport has an error");
     return FNXRT_EMACHINE;
 }
 int p_reset(void *x, char *) { Machine *m = M(x); m->fired = 0; m->trouble = NONE; m->reset(); return 0; }
-uint64_t p_now(void *x) { return 100 * ((Machine *)x)->time; }
+uint64_t p_now(void *x) {
+    Machine *m = (Machine *)x;
+    if (m->nap && !m->upto(m->nap)) {                           // the process of the host sleeps: the machines go on until they have to wait for it
+        m->pass(100);
+        m->time += 40000;
+        m->pass(1000);
+    }
+    return 100 * m->time;
+}
 void p_relax(void *x) { ((Machine *)x)->pass(1 + (int)((Machine *)x)->upto(40)); }
 int p_rereads(void *x, uint64_t *n, char *) { *n = M(x)->rereads; return 0; }
 
@@ -408,6 +440,7 @@ Machine *model_new(uint32_t fpgas, const uint64_t *sizes, uint32_t seed, int del
     m->rnd.seed(seed);
     m->delay = delay; m->pace = pace; m->hasty = hasty;
     m->c.resize(fpgas);
+    m->slow.assign(fpgas, 1);
     m->c[0].state = V4_RUNNING;                                 // whoever used it before has left it running
     m->c[0].errors = 0x10;
     return m;
@@ -452,7 +485,11 @@ void model_print(Machine *m) {                                  // to look at a 
         fprintf(stderr, "\n");
     }
 }
-void model_pace(Machine *m, int delay, int pace, int hasty) { m->delay = delay; m->pace = pace; m->hasty = hasty; }
+void model_pace(Machine *m, int delay, int pace, int hasty) {
+    m->delay = delay; m->pace = pace; m->hasty = hasty;
+    for (auto &x : m->slow) x = m->upto(3) ? 1 : 1u << m->upto(7);          // now and then one is left far behind
+}
+void model_nap(Machine *m, uint32_t one_in) { m->nap = one_in; }
 long model_lengths(Machine *m, uint32_t *out, long most) {      // the N of the runs, and forgets them
     long n = 0;
     for (uint32_t x : m->lengths) if (n < most) out[n++] = x;

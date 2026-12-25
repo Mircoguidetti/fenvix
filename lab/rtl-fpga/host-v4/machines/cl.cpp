@@ -27,7 +27,7 @@ namespace {
 constexpr int NS = 250;                                             // of a cycle
 constexpr int FILES = 100000;                                       // the first number of a file of the DMA: + 16 * slot + 1 if it comes from the card
 constexpr uint32_t EXCHANGE = V4_CL_EXCHANGE;
-enum { NONE, STUCK, WRITE_ERROR, READ_ERROR, COMMAND, CL_ERROR, DEAD, REFUSED };                // what can go wrong during a run
+enum { NONE, STUCK, WRITE_ERROR, READ_ERROR, COMMAND, CL_ERROR, DEAD, REFUSED, BELL };          // what can go wrong during a run
 
 struct Bench {
     int lead, all, used, a, pace;                                   // lead: slots before the first one, without the exchange
@@ -44,10 +44,15 @@ struct Bench {
     uint64_t held[8] = {};                                          // cycles in which the machine had a line for the exchange, which had no room
     std::vector<uint32_t> lengths;
     uint32_t n = 0;                                                 // the last N written in FPGA 0
-    uint64_t calls = 0, resets = 0, waited = 0;                     // waited: longest wait asked with the exchange off, ns
+    uint64_t calls = 0, resets = 0, cleaned = 0;                    // cleaned: when the errors of a CL were last cleared, ns
     int trouble = NONE, countdown = 0, victim = 0, drop = 0, half = 0;
+    uint32_t identity = 0;                                          // not 0: what every CL says it is
     uint64_t happened = 0, looked[8] = {};                          // cycle of the trouble; of the last look at the errors of the exchange
     bool dead[8] = {}, refused = false;
+    uint64_t false_bell = 0;
+    int64_t fill_at_start = 0;                                      // see bench_fill_at_start
+    int filled = -1;
+    int stagger = 0;                                                // cycles between the start of an FPGA and that of the next one
 
     Bench(int lead_, bool cleared_, int all_, int used_, int a_, uint64_t seed, const Timing &t, int pace_)
         : lead(lead_), all(all_), used(used_), a(a_), pace(pace_), cleared(cleared_), rng(seed), mem((size_t)9 * XS_PAGE, 0x4000000000ull, rng) {
@@ -115,6 +120,7 @@ struct Bench {
     }
     void step() {
         mem.advance();
+        if (trouble == BELL && happened) memcpy(&mem.m[(size_t)8 * XS_PAGE + fnxs_bell_offset(a) + 8 * (size_t)victim], &false_bell, 8);
         if (mem.on) for (int f = 0; f < used; f++) {                // the referee must know what the host has read
             uint64_t v;
             memcpy(&v, &mem.m[(size_t)f * XS_PAGE + fnxs_bell_offset(a) + 8 * (size_t)f], 8);
@@ -146,6 +152,12 @@ struct Bench {
         } else if (trouble == CL_ERROR) half_a_word(victim), happened = mem.cycle;
         else if (trouble == DEAD) dead[victim] = true, happened = mem.cycle;
         else if (trouble == REFUSED) refused = true, happened = mem.cycle;
+        else if (trouble == BELL) {                                 // the bell of the victim, in the memory of the host, says that it has sent more than a ring holds
+            memcpy(&false_bell, &mem.m[(size_t)8 * XS_PAGE + fnxs_bell_offset(a) + 8 * (size_t)victim], 8);
+            false_bell = (uint64_t)session << 48 | (false_bell & 0xffffff000000) | ((false_bell + (2u << a)) & 0xffffff);
+            happened = mem.cycle;
+            step();
+        }
     }
 
     // ---- what the program does
@@ -166,6 +178,7 @@ struct Bench {
         if (!wrong.empty() || refused) return 1;
         if (dead[f]) return *v = UINT32_MAX, 0;
         *v = access(f, offset);
+        if (offset == V4_CL_ID && identity) *v = identity;
         if (offset == EXCHANGE + 4 * FNXS_R_STATUS && (*v & ~(uint32_t)FNXS_IDLE) == FNXS_STOPPED) {
             if (!mem.is_empty(f)) bad("FPGA " + std::to_string(f) + " says it has stopped with something outstanding");
             stopped[f] = true;
@@ -186,6 +199,7 @@ struct Bench {
                 if (f >= used) bad("an FPGA that is not of this program is turned on");
                 if (!bus_master(f)) bad("bus master off");
                 if (std::count(on, on + all, true) == 0) {
+                    if (now() - cleaned < 1000000) bad("the exchange is turned on less than 1 ms after the last thing done to the cores");
                     uint64_t phys[9];
                     for (int i = 0; i < 9; i++) phys[i] = mem.base + (uint64_t)i * XS_PAGE;
                     mem.layout(used, a, 0, phys);
@@ -198,15 +212,35 @@ struct Bench {
         if (!f && offset == V4_CL_DIRECT + 4 * V4_R_N) n = v;
         if (!f && offset == V4_CL_DIRECT + 4 * V4_R_START) lengths.push_back(n);
         if (!f && offset == V4_CL_RESET && v) resets++;
+        if (offset == V4_CL_ERRORS || offset == V4_CL_RESET) cleaned = now();
         if (pf_scegli(f) || pf_ocl_scrivi(offset, v)) bad(std::string("OCL: ") + finta_errore());
+        if (fill_at_start && f == used - 1 && offset == V4_CL_DIRECT + 4 * V4_R_START) {
+            filled = fill(fill_at_start);
+            fill_at_start = 0;
+            return 1;
+        }
+        if (offset == V4_CL_DIRECT + 4 * V4_R_START && f < used - 1) for (int i = 0; i < stagger; i++) step();
         return !wrong.empty();
+    }
+    // every FPGA has a message for the host and no room (register 23 of the exchange grows) and its machine has waited for 200 cycles: 0 if
+    // it happens within `limit` cycles, with a host that does nothing
+    int fill(int64_t limit) {
+        const uint64_t end = mem.cycle + (uint64_t)limit;
+        std::fill(held, held + 8, 0);
+        for (int f = 0; f < used;) {
+            uint32_t c = access(f, EXCHANGE + 4 * 23);
+            for (int i = 0; i < 200; i++) step();
+            if (access(f, EXCHANGE + 4 * 23) >= c + 200 && held[f] >= 200) f++;
+            else if (mem.cycle > end || !wrong.empty()) return 1;
+        }
+        return 0;
     }
     // the driver: now and then a signal interrupts it, or it moves less than it should
     ssize_t dma(int file, void *data, size_t bytes, uint64_t address, bool from_card) {
         const int f = (file - FILES) / 16 - lead;
         calls++;
         if (f < 0 || f >= all || (file - FILES) % 16 != from_card) { bad("DMA on file " + std::to_string(file)); return -1; }
-        if (bytes > V4_DMA_MOST) bad("a DMA of " + std::to_string(bytes) + " bytes");
+        if (bytes > 8192) bad("a DMA of " + std::to_string(bytes) + " bytes");      // PIANO.md 3: written here again, so that V4_DMA_MOST is looked at
         if (address % 8 || address >> 21 != (address + bytes - 1) >> 21) bad("a DMA over two spaces");
         if (!wrong.empty() || refused || dead[f]) return errno = EIO, -1;
         if (rng.chance(1, 16)) return errno = EINTR, -1;
@@ -266,10 +300,9 @@ int fpga_dma_mem_unmap(uint64_t *va, size_t) { *va = 0; return 0; }
 int bench_fstatfs(int, struct statfs *fs) { memset(fs, 0, sizeof *fs); fs->f_type = HUGETLBFS_MAGIC; fs->f_bsize = XS_PAGE; return 0; }
 int bench_clock_gettime(clockid_t, struct timespec *t) { uint64_t n = B->now(); t->tv_sec = (time_t)(n / 1000000000); t->tv_nsec = (long)(n % 1000000000); return 0; }
 int bench_clock_nanosleep(clockid_t, int, const struct timespec *t, struct timespec *) {
-    const uint64_t until = (uint64_t)t->tv_sec * 1000000000 + (uint64_t)t->tv_nsec, before = B->now();
+    const uint64_t until = (uint64_t)t->tv_sec * 1000000000 + (uint64_t)t->tv_nsec;
     if (std::count(B->dead, B->dead + 8, true)) { B->step(); if (B->now() < until) B->jump += until - B->now(); }     // a whole second for each: skipped
     while (B->now() < until) B->step();
-    if (!B->mem.on) B->waited = std::max(B->waited, until - before);
     return 0;
 }
 ssize_t bench_pread(int fd, void *data, size_t n, off_t address) { return B->dma(fd, data, n, (uint64_t)address, true); }
@@ -295,10 +328,12 @@ void bench_config(Bench *b, struct xs_config *c) {
     c->lock_path = b->lock.c_str();
 }
 void bench_pace(Bench *b, int pace) { b->pace = pace; }
+void bench_relax(Bench *b) { b->relax(); }
+void bench_stagger(Bench *b, int cycles) { b->stagger = cycles; }
 void bench_pass(Bench *b, int cycles) { for (int i = 0; i < cycles; i++) b->step(); }
 void bench_load_afi(Bench *b) { b->load_afi(); }
-// 0: calls of the program; 1: cycles; 2: resets of the cores; 3: longest wait with the exchange off, ns
-uint64_t bench_count(Bench *b, int i) { return i == 0 ? b->calls : i == 1 ? b->mem.cycle : i == 2 ? b->resets : b->waited; }
+// 0: calls of the program; 1: cycles; 2: resets of the cores
+uint64_t bench_count(Bench *b, int i) { return i == 0 ? b->calls : i == 1 ? b->mem.cycle : b->resets; }
 long bench_lengths(Bench *b, uint32_t *out, long most) {
     long n = 0;
     for (uint32_t v : b->lengths) if (n < most) out[n++] = v;
@@ -322,21 +357,19 @@ int bench_happened(Bench *b) {
 }
 void bench_drop(Bench *b, int writes) { b->drop = writes; }         // the next blocks sent with the DMA are lost
 void bench_half(Bench *b, int writes) { b->half = writes; }         // before each of the next blocks: an error of the CL
+void bench_identity(Bench *b, uint32_t v) { b->identity = v; }
+void bench_error(Bench *b, int f) { b->half_a_word(f); }            // an error of the CL, now
+// a word for a core while the cores are being reset: bit 4 of the errors of the CL
+void bench_lost(Bench *b, int f) {
+    for (auto &x : std::initializer_list<std::pair<uint32_t, uint32_t>>{{V4_CL_RESET, 1}, {V4_CL_ADDRESS, 0}, {V4_CL_COMMAND, V4_CL_WRITE}, {V4_CL_RESET, 0}})
+        if (pf_scegli(f) || pf_ocl_scrivi(x.first, x.second)) b->bad("OCL");
+}
 uint32_t bench_register(Bench *b, int f, uint32_t offset) { return b->access(f, offset); }
 void bench_poke(Bench *b, int f, uint32_t offset, uint32_t v) { if (pf_scegli(f) || pf_ocl_scrivi(offset, v)) b->bad("OCL"); }
-// The host does nothing until every FPGA has a message for it and no room (register 23 of the exchange grows) and its machine has waited for
-// 200 cycles. 0 if it happens within `limit` cycles
-int bench_fill(Bench *b, int64_t limit) {
-    const uint64_t end = b->mem.cycle + (uint64_t)limit;
-    std::fill(b->held, b->held + 8, 0);
-    for (int f = 0; f < b->used;) {
-        uint32_t c = b->access(f, EXCHANGE + 4 * 23);
-        for (int i = 0; i < 200; i++) b->step();
-        if (b->access(f, EXCHANGE + 4 * 23) >= c + 200 && b->held[f] >= 200) f++;
-        else if (b->mem.cycle > end || !b->wrong.empty()) return 1;
-    }
-    return 0;
-}
+int bench_fill(Bench *b, int64_t limit) { return b->fill(limit); }
+// the same as soon as the next run has started, before the host looks at anything; the program sees a register that cannot be written, and stops
+void bench_fill_at_start(Bench *b, int64_t limit) { b->fill_at_start = limit; b->filled = -1; }
+int bench_filled(Bench *b) { return b->filled; }                    // -1: it has not happened
 // the program dies: the kernel closes its files, nobody turns off anything
 void bench_die(Bench *, fnx_cl *cl) {
     auto *m = (xs_machine *)(void *)cl;                             // the first member

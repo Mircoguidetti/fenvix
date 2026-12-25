@@ -14,7 +14,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 HOST = os.path.dirname(HERE)
 WORK = os.path.join(os.environ.get('HOST_V4_BUILD', '/tmp/host-v4'), 'faults')
 TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'machine', '--processes', '1'],
-         'runs': ['runs.py', '--sequences', '160', '--first', '20000', '--processes', '1']}
+         'runs': ['runs.py', '--sequences', '160', '--first', '20000', '--processes', '1', '--one'],
+         'cl': ['cl.py', '--sequences', '16', '--first', '30000', '--processes', '1', '--one'],
+         'reset': ['reset.py', '--cases', '6', '--processes', '1', '--one'],
+         'map': ['map.py', '--groups', 'cl', 'rereads']}
+OTHERS = 'fnxs_host.h'                                              # of scambio-pcim: not ours, but the clearing of the rings is there
 # name, test, file, text, instead (the text must be there exactly once)
 FAULTS = [
     ('only one period of the calendar', 'loader', 'image.c', 'if (periods++ && (delay == before || delay < V + s[0].when)) break;', 'periods++; break;'),
@@ -69,12 +73,54 @@ FAULTS = [
     # end, errors, between two programs
     ('error bits not read', 'runs', 'run.c', 'if (!e) continue;', 'continue;'),
     ('errors of the port not asked', 'runs', 'run.c', 'return v->port.check(v->port.x, v->err);', 'return 0;'),
-    ('it waits forever', 'runs', 'run.c', 'else if (r->polled - r->moved > v->o.wait_ns) return too_long(r);', ''),
+    ('it waits forever', 'runs', 'run.c', 'if (r->late) return too_long(r);', ''),
     ('it does not wait for the stop', 'runs', 'run.c', 'if (r->stopped && r->delivered == r->end) return 0;', 'if (r->delivered == r->end) return 0;'),
     ('the machine believed clean after an error', 'runs', 'run.c', 'if (e) v->clean = 0;\n  else v->j', 'if (!e) v->j'),
-    ('no wait before another program', 'runs', 'backend.c', 'if (v->clean && v4_drain(v)) v->clean = 0;\n  forget(v);', 'forget(v);'),
+    ('no reset before another program', 'runs', 'backend.c', ' && !(e = v->port.reset(v->port.x, err))) v->clean = 1;', ' && !(e = v4_drain(v))) v->clean = 1;'),
     ('no wait before loading', 'runs', 'backend.c', 'if (v->clean && v4_drain(v)) v->clean = 0;\n  for (int', 'for (int'),
+    ('the time is over at the first look', 'runs', 'run.c', 'if (r->late) return too_long(r);', 'return too_long(r);'),
+    ('the end without the last cycle', 'runs', 'run.c', 'if (done != r->end || x[0] != V4_STOPPED)', 'if (x[0] != V4_STOPPED)'),
+    ('a mask that nobody looks at', 'runs', 'run.c', 'if (r->c->mask && !v->p.has_stop) return', 'if (0) return'),
+    ('credits that do not leave, in a run', 'runs', 'run.c', '    TRY(v->port.flush(v->port.x, v->err));\n    if (r->busy)', '    if (r->busy)'),
+    ('credits that do not leave, between two programs', 'runs', 'run.c', '    TRY(v->port.flush(v->port.x, v->err));\n    TRY(nothing', '    TRY(nothing'),
+    ('mailboxes by register', 'runs', 'places.c', ': x->word < y->word ? -1 : x->word > y->word;', ': 0;'),
+    ('every output has a place', 'runs', 'places.c', 'return ((fnx_v4 *)x)->p.arrives[output];', 'return (void)x, (void)output, 1;'),
     ('it does not look at the departures', 'runs', 'run.c', 'if (n) return *nothing = 0;', ''),
+    # the port towards the real CL: words
+    ('high half of a word through the OCL', 'cl', 'cl.c', 'V4_CL_WRITE_HIGH, (uint32_t)(d >> 32)', 'V4_CL_WRITE_HIGH, 0'),
+    ('high half of a word read through the OCL', 'cl', 'cl.c', '*d = (uint64_t)high << 32 | low;', '*d = low;'),
+    ('blocks written in the same place', 'cl', 'cl.c', 'write_block(c, f, a + i, d + i,', 'write_block(c, f, a, d + i,'),
+    ('blocks read from the same place', 'cl', 'cl.c', '(uint64_t)(a + i) * V4_DMA_BYTES, d + i', '(uint64_t)a * V4_DMA_BYTES, d + i'),
+    ('words that have arrived not counted', 'cl', 'cl.c', 'if (now - before == n) return 0;', 'return 0;'),
+    ('lost words waited for ever', 'cl', 'cl.c', 'now - before > n || aws_now() - since > WRITES_LAND_NS', 'now - before > n'),
+    ('a DMA that moves less, writing', 'cl', 'aws.c', 'pwrite(b->to_card, (const char *)data + done, bytes - done, (off_t)(address + done))', 'pwrite(b->to_card, (const char *)data + done, bytes - done, (off_t)address)'),
+    ('a DMA that moves less, reading', 'cl', 'aws.c', 'pread(b->from_card, (char *)data + done, bytes - done, (off_t)(address + done))', 'pread(b->from_card, (char *)data, bytes - done, (off_t)(address + done))'),
+    ('a DMA interrupted while it writes', 'cl', 'aws.c', '(off_t)(address + done));\n    if (n < 0 && errno == EINTR) continue;\n    if (n <= 0) return -1;\n    done += (size_t)n;\n  }\n  return 0;\n}\nint',
+     '(off_t)(address + done));\n    if (n <= 0) return -1;\n    done += (size_t)n;\n  }\n  return 0;\n}\nint'),
+    ('the DMA of the first slot', 'cl', 'aws.c', 'b->to_card = fpga_dma_open_queue(FPGA_DMA_XDMA, slot, 0, false);', 'b->to_card = fpga_dma_open_queue(FPGA_DMA_XDMA, 0, 0, false);'),
+    ('the registers of the first slots', 'cl', 'cl.c', 'aws_attach(&c->b[f], c->xs.slot[f])', 'aws_attach(&c->b[f], (int)f)'),
+    # batches, credits, errors
+    ('rows of a batch', 'cl', 'cl.c', 'memcpy(b->d, c->lot.d, 64 * (size_t)c->lot.lines);', 'memcpy(b->d, c->lot.d, 64);'),
+    ('a batch that finds no room', 'cl', 'cl.c', 'b->lines, b->d) == 1;', 'b->lines, b->d) >= 0;'),
+    ('credits that do not leave by themselves', 'cl', 'cl.c', '  fnxs_flush(&c->xs.host);\n', ''),
+    ('errors of the exchange on the host', 'cl', 'cl.c', 'const uint32_t e = c->xs.host.error;', 'const uint32_t e = 0 * c->xs.host.error;'),
+    ('registers of the exchange that cannot be reached', 'cl', 'cl.c', 'if (c->xs.register_errors != c->refused)', 'if (0)'),
+    ('errors of the CL not read', 'cl', 'cl.c', 'if (cl | exchange)', 'if (exchange)'),
+    ('errors of the exchange not read', 'cl', 'cl.c', 'if (cl | exchange)', 'if (cl)'),
+    ('a dead card is one with errors', 'cl', 'cl.c', 'if (cl == UINT32_MAX) return', 'if (0) return'),
+    ('a dead card has read a lot', 'cl', 'cl.c', 'if (v != UINT32_MAX) *n += v;', '*n += v;'),
+    ('any CL is good', 'cl', 'cl.c', 'if (id != V4_CL_IDENTITY || version != V4_CL_VERSION_1)', 'if (0)'),
+    ('the slot that does not stop', 'cl', 'cl.c', 'if (fnxs_status(&c->xs.host, f) != FNXS_STOPPED) n +=', 'if (fnxs_status(&c->xs.host, f) == FNXS_STOPPED) n +='),
+    # reset
+    ('reset: the exchange is not waited for', 'reset', 'cl.c', 'if (fnxs_turn_off(h)) return does_not_stop(c, err);', 'for (uint32_t f = 0; f < all; f++) h->p.write(h->p.ctx, (int)f, FNXS_R_COMMAND, 0);\n  (void)does_not_stop;'),
+    ('reset: the exchange stays on', 'reset', 'cl.c', 'if (fnxs_turn_off(h)) return does_not_stop(c, err);', '(void)does_not_stop;'),
+    ('reset: the cores are not', 'reset', 'cl.c', 'TRY(write_and_look(c, f, V4_CL_RESET, 1, 1, err));', ''),
+    ('reset: the cores stay in it', 'reset', 'cl.c', 'TRY(write_and_look(c, f, V4_CL_RESET, 0, 0, err));', ''),
+    ('reset: only the first FPGA', 'reset', 'cl.c', 'TRY(write_and_look(c, f, V4_CL_RESET, 1, 1, err));', 'TRY(write_and_look(c, 0, V4_CL_RESET, 1, 1, err));\n    TRY(write_and_look(c, 0, V4_CL_RESET, 0, 0, err));'),
+    ('reset: the errors stay', 'reset', 'cl.c', 'TRY(write_and_look(c, f, V4_CL_ERRORS, V4_CL_ALL_ERRORS, 0, err));', ''),
+    ('reset: no millisecond', 'reset', 'cl.c', '  h->p.wait_us(h->p.ctx, 1000);\n', ''),
+    ('reset: the rings are not cleared', 'reset', OTHERS, 'for (int i = 0; i < 9; i++) if (i < h->n || i == FNXS_HOST) memset(h->virt[i], 0, fnxs_bell_offset(h->a) + 64);', ''),
+    ('reset: the messages read again are forgotten', 'map', 'cl.c', 'if (c->on && !count_rereads(c, &n, err)) c->rereads += n;', '(void)n;'),
 ]
 # Not in the list, because nobody could see them:
 # - run.c, a run from another cycle than the one of the machine is refused: the core of the host program never asks for it;
@@ -84,35 +130,39 @@ FAULTS = [
 
 
 def one(fault):
+    """(name, test, what happened, seen); without a text to change it is the library as it is"""
     name, test, file, old, new = fault
     d = os.path.join(WORK, name.replace(' ', '_'), 'host-v4')
     shutil.rmtree(os.path.dirname(d), ignore_errors=True)
     for part in ('src', 'include', 'tests'):
         shutil.copytree(os.path.join(HOST, part), os.path.join(d, part), ignore=shutil.ignore_patterns('__pycache__'))
     os.symlink(os.path.join(os.path.dirname(HOST), 'runtime-host'), os.path.join(os.path.dirname(d), 'runtime-host'))
+    for part in ('scambio-pcim', 'exchange-shell'):
+        shutil.copytree(os.path.join(os.path.dirname(HOST), part, 'host'), os.path.join(os.path.dirname(d), part, 'host'), ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copy(os.path.join(HOST, 'Makefile'), d)
-    path = os.path.join(d, 'src', file)
+    path = os.path.join(d, 'src', file) if file != OTHERS else os.path.join(os.path.dirname(d), 'scambio-pcim', 'host', file)
     with open(path) as f:
         text = f.read()
-    if text.count(old) != 1:
-        return name, test, False, f'the text to change is there {text.count(old)} times'
+    if old and text.count(old) != 1:
+        return name, test, 'a fault that cannot be tried', f'the text to change is there {text.count(old)} times'
     with open(path, 'w') as f:
-        f.write(text.replace(old, new))
+        f.write(text.replace(old, new) if old else text)
     r = subprocess.run(['make', '-s', 'build/tests.so', 'CFLAGS=-std=c11 -O2 -fPIC'], cwd=d, capture_output=True, text=True)
     if r.returncode:
-        return name, test, False, 'it does not compile: ' + r.stderr[-300:]
-    env = dict(os.environ, FNXRT_LIB=os.path.join(d, 'build', 'tests.so'), HOST_V4_BUILD=os.path.dirname(d), PYTHONDONTWRITEBYTECODE='1')
+        return name, test, 'a fault that cannot be tried', 'it does not compile: ' + r.stderr[-300:]
+    env = dict(os.environ, HOST_V4_SOURCES=d, FNXRT_LIB=os.path.join(d, 'build', 'tests.so'), HOST_V4_BUILD=os.path.dirname(d), PYTHONDONTWRITEBYTECODE='1')
     p = subprocess.Popen([sys.executable, os.path.join(HERE, TESTS[test][0]), *TESTS[test][1:]], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
     try:
-        out, _ = p.communicate(timeout=300)
-        code = p.returncode
-        why = [x for x in out.splitlines() if 'DIFFERENT' in x or 'Error' in x or 'WRONG' in x]
+        out, _ = p.communicate(timeout=240)
+        lines = out.splitlines() or ['']
+        why = [x for x in lines if x.startswith('DIFFERENT')]
+        got = 'seen' if p.returncode and why else 'missed' if not p.returncode and lines[-1] == 'RIGHT' else 'the test has not worked'
     except subprocess.TimeoutExpired:
         os.killpg(p.pid, signal.SIGKILL)                            # it and its own processes
         p.wait()
-        code, why = 1, ['it never ends']
+        got, why = 'seen', ['it never ends']
     shutil.rmtree(os.path.dirname(d))
-    return name, test, code != 0, (why or [f'code {code}'])[0][:150]
+    return name, test, got, (why or lines[-1:])[0][:150]
 
 
 def main():
@@ -121,14 +171,19 @@ def main():
     a.add_argument('--processes', type=int, default=4)
     a = a.parse_args()
     todo = [x for x in FAULTS if not a.only or any(t in x[0] or t == x[1] for t in a.only)]
-    missed = 0
+    bad = 0
     with concurrent.futures.ThreadPoolExecutor(a.processes) as pool:
-        for name, test, seen, why in pool.map(one, todo):
-            missed += not seen
-            print(f'{"seen  " if seen else "MISSED"} {test:7} {name}: {why}', flush=True)
-    print(f'{len(todo) - missed} of {len(todo)} seen')
-    print('WRONG' if missed or not todo else 'RIGHT')
-    return bool(missed or not todo)
+        # first the library without a fault: a test that fails anyway sees nothing
+        for name, test, got, why in pool.map(one, [('no fault ' + t, t, 'run.c', '', '') for t in sorted({x[1] for x in todo})]):
+            print(f'{"right" if got == "missed" else "WRONG: " + got:7} {test:7} {name}: {why}', flush=True)
+            if got != 'missed':
+                return 1
+        for name, test, got, why in pool.map(one, todo):
+            bad += got != 'seen'
+            print(f'{got if got == "seen" else got.upper():7} {test:7} {name}: {why}', flush=True)
+    print(f'{len(todo) - bad} of {len(todo)} seen')
+    print('WRONG' if bad or not todo else 'RIGHT')
+    return bool(bad or not todo)
 
 
 if __name__ == '__main__':

@@ -38,11 +38,12 @@ static int program(void *x, const struct fnx_json *doc, const uint64_t *instruct
   fnx_v4 *v = x;
   int e;
   v->err = err;
-  /* the batches of the program before are counted by its tables: with another one on the machine nobody could wait for them */
-  if (v->clean && v4_drain(v)) v->clean = 0;
+  /* always from a reset: the batches of the program before are counted by its tables; a program that collects nothing leaves behind a count of
+     periods (rel, fnx4_raccolta.sv) that would start the collection of this one while it is being loaded; and a core can be read only with the
+     engine stopped, while whoever used the machine before may have left it running */
+  v->clean = 0;
   forget(v);
-  /* a core can be read only with the engine stopped: whoever used the machine before may have left it running */
-  if (!(e = v4_check(v, doc, instructions, n)) && !v->clean && !(e = v->port.reset(v->port.x, err))) v->clean = 1;
+  if (!(e = v4_check(v, doc, instructions, n)) && !(e = v->port.reset(v->port.x, err))) v->clean = 1;
   if (!e && !(e = v4_tables(v)) && !(e = v4_places(v))) e = run_memory(v);
   if (e) forget(v);
   return e;
