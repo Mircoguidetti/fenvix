@@ -118,12 +118,7 @@ def worker(i):
 
         def stopped(real, rounds):
             rounds = min(rounds, cf.ROUNDS.get(kind, rounds))
-            try:
-                p = rr.Replay(rec, real, 100 * seed + 2 * real, every=1, broken='held', turn_on=False)
-            except rr.Difference as e:
-                if 'host port: no answer' in str(e):                              # the cores cannot be loaded. Any other reason is ours, not of the circuit
-                    return True
-                raise
+            p = rr.Replay(rec, real, 100 * seed + 2 * real, every=1, broken='held', turn_on=False)       # an error here is ours, not of the circuit: it ends the tool
             p.how('no referee', 0, 0, 1)
             try:
                 p.start()
@@ -304,7 +299,7 @@ KNOWN = [('code', 1, 'fnx4_passo.sv voce', 12, True), ('code', 0, 'fnx4_core.sv 
 
 
 def check():
-    """the reviews found the first four by hand (in circuit_faults.py they are cuts written one by one); the two that are not seen can only be right; the last three stop the circuit before the replay begins"""
+    """the reviews found the first four by hand (in circuit_faults.py they are cuts written one by one); the two that are not seen can only be right; the last three stop the circuit at its first steps"""
     import circuit_faults as cf
     at = {k: next(i for i, x in enumerate(cf.PROGRAMS) if x[0] == k) for k, *_ in KNOWN}
     number = {v: k for k, v in names()[0].items()}

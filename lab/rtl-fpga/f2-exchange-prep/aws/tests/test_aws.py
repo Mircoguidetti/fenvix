@@ -626,6 +626,22 @@ case $how in slow) echo half > "$2"; exec sleep 30;; fail) echo half > "$2"; exi
         list(pool.map(one, [(c, what) for c in cases for what in ("last", "hourly")]))
 
 
+def test_pack_nothing_out(w):
+    """No time for the first try, but all the files are under the limit: they are all there, and nobody says that some are lost."""
+    text = open(os.path.join(HERE, "..", "on_machine.sh"), encoding="utf-8").read()
+    pack = text[text.index("\nzip() {"):text.index("\nfinish() {")]
+    os.makedirs(w.dir + "/bin2")
+    os.makedirs(w.dir + "/out")
+    open(w.dir + "/out/small", "w").write("x")
+    open(w.dir + "/bin2/tar", "w").write('#!/bin/bash\n[[ " $* " == *" --exclude-from="* ]] || exec sleep 30\nexec /usr/bin/tar "$@"\n')
+    os.chmod(w.dir + "/bin2/tar", 0o755)
+    script = f'D={w.dir}; FNX_OUT=$D/out; S3_LIMIT=4000; T0=$(date +%s); now() {{ echo $(($(date +%s) - T0)); }}; say() {{ echo "$*"; }}\n{pack}\npack "$D/a.tar.gz" 8 last; echo rc=$?'
+    p = subprocess.run(["bash", "-uc", script], capture_output=True, text=True, timeout=60, env=dict(PATH=f"{w.dir}/bin2:/usr/bin:/bin"))
+    assert p.stdout == "rc=0\n", (p.stdout, p.stderr)
+    with tarfile.open(w.dir + "/a.tar.gz") as t:
+        assert sorted(t.getnames()) == ["out", "out/small"]
+
+
 def test_machine_too_much(w):
     """More than S3 takes in one file: the big files stay out, by name, and the rest is saved. A name with odd characters is only a name."""
     started(w)

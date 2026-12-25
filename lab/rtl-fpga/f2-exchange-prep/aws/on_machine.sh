@@ -42,10 +42,10 @@ pack() { # pack <archive> <second of the run when it must be over> last|hourly. 
       { size[NR] = $1 + 1024; all += $1 + 1024; sub(/^[0-9]+ /, ""); name[NR] = $0 }
       END { rate = 1.1 * full / all; if (way == "plain" || rate > 1) rate = 1
             for (i = 1; i <= NR; i++) { sum += size[i] * rate; if (sum > 0.98 * limit) print name[i] } }' > "$D/left-out.txt"
-    cp "$D/left-out.txt" "$FNX_OUT/"
+    [ ! -s "$D/left-out.txt" ] || cp "$D/left-out.txt" "$FNX_OUT/"
     zip "$2" "$1" -C "$D" --anchored --no-wildcards --exclude-from="$D/left-out.txt" out || { [ $? = 2 ] && continue; return 1; }
     [ "$(stat -c %s "$1")" -lt "$S3_LIMIT" ] || continue
-    say "ERRORE|risultati troppo grandi per S3 o per il tempo rimasto|restano fuori $(grep -c . "$D/left-out.txt") file, i più grandi: elenco in left-out.txt"; return 0
+    [ ! -s "$D/left-out.txt" ] || say "ERRORE|risultati troppo grandi per S3 o per il tempo rimasto|restano fuori $(grep -c . "$D/left-out.txt") file, i più grandi: elenco in left-out.txt"; return 0
   done
   return 1
 }
