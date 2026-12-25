@@ -1,5 +1,6 @@
 /* See board.h. */
 #include "board.h"
+#include "shape.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -125,6 +126,7 @@ static int same_circuit(struct small_board *s, const struct shape *want, int exa
   const struct shape circuit = {.l = v[0] & 0xFF, .nx = v[0] >> 8 & 0xFF, .ny = v[0] >> 16 & 0xFF, .w = v[0] >> 24 & 0xFFFF, .cp = v[0] >> 40 & 0xFFFF,
                                 .cn = v[1] & 0xFF, .nlot = v[1] >> 8 & 0xFF, .nag = v[1] >> 16 & 0xFFFF, .xf = v[1] >> 32 & 0xFFFF, .nrighe = (uint32_t)(v[1] >> 48),
                                 .nrac = v[2] & 0xFFFF, .ncon = v[2] >> 16 & 0xFFFF, .p = v[2] >> 32 & 0xFFFF, .dt = v[2] >> 48 & 0xFF};
+  if (exact && (v[2] >> 56) != THE_DP) return fail(s, "the circuit has DP = %u, it should be %u: another shape", (uint32_t)(v[2] >> 56), THE_DP);
   uint32_t is = 0, wants = 0;
   const char *size = shape_misfit(&circuit, want, exact, &is, &wants);
   if (size) return fail(s, "the circuit has %s = %u, it should be %u: another shape", size, is, wants);
@@ -275,6 +277,7 @@ static uint64_t now_us(void *ctx) {
   aws_relax();
   const uint64_t now = aws_now();
   if (s->loop_ns && now - s->loop_ns > s->longest_ns) s->longest_ns = now - s->loop_ns;
+  if (s->longest_ns > s->most_ns) s->most_ns = s->longest_ns;
   s->loop_ns = now;
   if (now - s->clock_ns >= CLOCK_EVERY_NS) {
     s->clock_ns = now;

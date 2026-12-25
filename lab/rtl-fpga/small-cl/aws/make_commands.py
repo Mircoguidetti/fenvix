@@ -89,6 +89,9 @@ SAVE = {
          "#        no|yes|checkpoint: the encryption that was asked for; checkpoint: sources in clear, the finished circuit encrypted afterwards\n", 1),
         ("in check/2|save/4|put/4)", "in check/2|save/6|put/4)", 1),
         ("save <bucket> <CL_DIR> <tag> |", "save <bucket> <CL_DIR> <tag> unproved|proved no|yes|checkpoint |", 1),
+        ("# Exit code 0 only if everything is on S3 with the right sha256 (S3 itself compares it).", "# Exit code 0 only if everything is on S3 with the right sha256 (S3 itself compares it); 3: S3 has not taken it, trying again later can help.", 1),
+        ("up to 4 times, as long as there is time\n  local i out\n  for i in 1 2 3 4; do", "again and again, as long as there is time: the file has been paid for\n  local i out\n  for ((i = 1; ; i++)); do", 1),
+        ('    say "dcp_riprova|$i|', '    [ $i -gt 3 ] && [ $((i % 20)) != 0 ] || say "dcp_riprova|$i|', 1),
         ("  CL=$3; TAG=$4; ", '  [[ "$5 $6" =~ ^(unproved|proved)\\ (no|yes|checkpoint)$ ]] || fail "save: $5 $6"\n  CL=$3; TAG=$4; ', 1),
         ("H=$(sha \"$TAR\"); KEY=dcp/$TAG-${H:0:12}/$TAG.Developer_CL.tar\n",
          "H=$(sha \"$TAR\"); KEY=dcp/$TAG-${H:0:12}/$TAG.Developer_CL.tar; [ \"$5\" = proved ] || KEY=dcp/unproved/${KEY#dcp/}\n"
@@ -100,8 +103,9 @@ SAVE = {
         ("  [ $TIMING = met ] || say \"ERRORE|dcp|tempi violati: make_afi.sh lo rifiuta se non lo si forza\"\n", "  [ $TIMING = met ] || say \"ERRORE|dcp|tempi violati: non se ne fa un'immagine\"\n", 1),
         ("  [ $ENCRYPTED = yes ] || say \"ERRORE|dcp|sorgenti non cifrati: AWS non ne fa un'immagine FPGA\"\n", "", 1),
         ("encrypted=%s\\ncl=%s", "encrypted=%s\\nconstraints=proved\\ncl=%s", 1),
-        ('  put "$TAR" "$KEY" "$H" && put "$W/info"', '  if [ "$5" = unproved ]; then put "$TAR" "$KEY" "$H" || fail "pacchetto NON salvato su S3"; say "dcp_salvato|s3://$B/$KEY|$(( $(date +%s) - T0 )) s"; exit 0; fi\n'
-         '  put "$TAR" "$KEY" "$H" && put "$W/info"', 1)],
+        ('  put "$TAR" "$KEY" "$H" && put "$W/info"', '  if [ "$5" = unproved ]; then put "$TAR" "$KEY" "$H" || { say "ERRORE|dcp|pacchetto NON salvato su S3"; exit 3; }; say "dcp_salvato|s3://$B/$KEY|$(( $(date +%s) - T0 )) s"; exit 0; fi\n'
+         '  put "$TAR" "$KEY" "$H" && put "$W/info"', 1),
+        ('"$(sha "$W/info")" || fail "pacchetto NON salvato su S3"', '"$(sha "$W/info")" || { say "ERRORE|dcp|pacchetto NON salvato su S3"; exit 3; }', 1)],
     "make_afi.sh": [
         ("# FNX_FORZA=si: also a file with violated timing or in clear. The image",
          "# FNX_CHIARO=si: also a file in clear. Violated timing or constraints not proved: never, there is no way to force it. The image", 1),

@@ -27,6 +27,7 @@ struct small_board {
   uint32_t next_look;                      /* the piece of the load that is read back in the next round; all of them in the first after board_words */
   int look_at_all;
   uint64_t loop_ns, longest_ns, clock_ns;  /* last call of now_us; the longest time between two in this round: how long this program has been still; last look at 0x34 */
+  uint64_t most_ns;                        /* the longest of the longest_ns since the caller has put it to 0 */
   int (*every_loop)(void *ctx, uint64_t now_ns);      /* called by now_us. Not 0: the round is given up */
   void *every_ctx;
   uint64_t *buffer;                        /* of one call of the DMA */

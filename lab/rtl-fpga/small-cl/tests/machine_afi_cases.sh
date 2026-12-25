@@ -23,8 +23,12 @@ case $c in
   interrotti) want=unproved; reason="i rapporti non sono arrivati in fondo"; export RAPPORTI=lento;;
   frequenza) want=unproved; reason="manca il controllo dei due clock (after the synthesis, $MHZ MHz)";;
   nascosti) want=nothing; enc=yes; reason="the encryption of the sources hides the names";;
-  salvataggio) want=nothing; reason="pacchetto NON salvato su S3";;
-  secondo) want=unproved; reason="pacchetto NON salvato su S3";;
+  salvataggio) want=nothing; reason="pacchetto NON salvato su S3"; export FNX_AFI_SAVE_S=8 FNX_AFI_LAST_MIN=5000;;
+  secondo) want=unproved; reason="pacchetto NON salvato su S3"; export FNX_AFI_SAVE_S=20 FNX_AFI_LAST_MIN=5000;;
+  torna) copy=yes; reason="ERRORE|dcp|pacchetto NON salvato su S3"; export FNX_AFI_SAVE_S=20;;          # S3 answers again when the reports begin
+  torna_tardi) copy=yes; reason="afi_aspetta|il deposito non risponde, riprovo"; export FNX_AFI_SAVE_S=20;;     # and here after the first save that follows them
+  taglia) want=unproved; reason="errore nei rapporti: taglia|il circuito non ha la taglia chiesta: core 11 assente";;
+  dopo) copy=yes; reason="afi_pacchetto|la build si è fermata (codice 1) dopo aver scritto il circuito finito";;
   copia) reason="afi_copia|NON riuscita (codice 1): resta il file in chiaro, già salvo";;
   tardi) reason="afi_copia|saltata: restano"; export FNX_COPY_MIN=5000;;
   *) echo "unknown case $c"; exit 1;;

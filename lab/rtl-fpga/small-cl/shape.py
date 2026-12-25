@@ -43,7 +43,7 @@ def header():
     names = dict(nx='NX', ny='NY', l='L', dt='DT', cn='CN', w='W', cp='CP', nlot='NLOT', nag='NAG', xf='XF', nrighe='NRIGHE', nrac='NRAC', ncon='NCON', p='P')
     values = ', '.join(f".{k} = {SHAPE[v]}" for k, v in names.items())
     return ('/* Written by ../shape.py --header from shape.json: do not change it here. */\n#ifndef SMALL_CL_SHAPE_H\n#define SMALL_CL_SHAPE_H\n'
-            f"#define THE_SHAPE {{{values}}}\nenum {{ THE_MHZ10 = {round(SHAPE['MHZ'] * 10)} }};\n#endif\n")
+            f"#define THE_SHAPE {{{values}}}\nenum {{ THE_MHZ10 = {round(SHAPE['MHZ'] * 10)}, THE_DP = {SHAPE['DP']} }};\n#endif\n")
 
 
 if __name__ == '__main__':

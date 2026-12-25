@@ -9,7 +9,7 @@
 # The machine needs the instance profile fnx-afi-writer (storage.sh). Prints one line FNX|... per fact, on the console of the machine too.
 # Writes dcp/<tag>-<first 12 characters of the sha256>/<tag>.Developer_CL.tar and, last, <same name>.info with what the package does not say:
 # whether timing is met and whether the sources were encrypted. No .info: the upload did not finish.
-# Exit code 0 only if everything is on S3 with the right sha256 (S3 itself compares it).
+# Exit code 0 only if everything is on S3 with the right sha256 (S3 itself compares it); 3: S3 has not taken it, trying again later can help.
 set -uo pipefail
 export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1 AWS_PAGER="" AWS_MAX_ATTEMPTS=5
 CON=${FNX_CON:-/dev/ttyS0}; [ -w "$CON" ] || CON=/dev/null
@@ -19,11 +19,11 @@ fail() { say "ERRORE|dcp|$*"; exit 1; }
 left() { local r=$((MAX_S - ($(date +%s) - T0))); [ $r -gt 0 ] && echo $r || echo 1; }
 base64_sha() { python3 -c 'import base64, sys; print(base64.b64encode(bytes.fromhex(sys.argv[1])).decode())' "$1"; }
 sha() { sha256sum "$@" | cut -c1-64; }
-put() { # put <file> <key> <sha256>: up to 4 times, as long as there is time
+put() { # put <file> <key> <sha256>: again and again, as long as there is time: the file has been paid for
   local i out
-  for i in 1 2 3 4; do
+  for ((i = 1; ; i++)); do
     out=$(timeout -k 5 "$(left)" aws s3api put-object --bucket "$B" --key "$2" --body "$1" --checksum-sha256 "$(base64_sha "$3")" 2>&1) && return 0
-    say "dcp_riprova|$i|$(tr '\n' ' ' <<<"$out" | cut -c1-200)"
+    [ $i -gt 3 ] && [ $((i % 20)) != 0 ] || say "dcp_riprova|$i|$(tr '\n' ' ' <<<"$out" | cut -c1-200)"
     [ "$(left)" -gt 5 ] || break
     sleep "${FNX_WAIT_S:-10}"
   done
@@ -68,8 +68,8 @@ save)
   say "dcp|$SIZE byte|sha256=${H:0:12}|timing=$TIMING|$5|encrypted=$ENCRYPTED ($PLAIN sorgenti in chiaro su $N)|shell=$(value shell_version)"
   [ $TIMING = met ] || say "ERRORE|dcp|tempi violati: non se ne fa un'immagine"
   printf 'sha256=%s\nsize=%s\ntiming=%s\nencrypted=%s\nconstraints=proved\ncl=%s\ntag=%s\ncommit=%s\n' "$H" "$SIZE" $TIMING $ENCRYPTED "$CL_NAME" "$TAG" "${FNX_SHA:-unknown}" > "$W/info"
-  if [ "$5" = unproved ]; then put "$TAR" "$KEY" "$H" || fail "pacchetto NON salvato su S3"; say "dcp_salvato|s3://$B/$KEY|$(( $(date +%s) - T0 )) s"; exit 0; fi
-  put "$TAR" "$KEY" "$H" && put "$W/info" "$KEY.info" "$(sha "$W/info")" || fail "pacchetto NON salvato su S3"
+  if [ "$5" = unproved ]; then put "$TAR" "$KEY" "$H" || { say "ERRORE|dcp|pacchetto NON salvato su S3"; exit 3; }; say "dcp_salvato|s3://$B/$KEY|$(( $(date +%s) - T0 )) s"; exit 0; fi
+  put "$TAR" "$KEY" "$H" && put "$W/info" "$KEY.info" "$(sha "$W/info")" || { say "ERRORE|dcp|pacchetto NON salvato su S3"; exit 3; }
   say "dcp_salvato|s3://$B/$KEY|$(( $(date +%s) - T0 )) s";;
 put)
   [ -f "$3" ] || fail "manca il file $3"

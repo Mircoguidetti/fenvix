@@ -25,7 +25,7 @@ import test_aws  # noqa: E402
 
 SHAPE = "4 3 32768 fff 210"
 ENV = {"FNX_CORE_X": "4", "FNX_CORE_Y": "3", "FNX_PAROLE": "32768", "FNX_MASCHERA": "2048'hfff", "FNX_MHZ": "210"}
-CASES = "chiaro cifrato muto non_cifrato cifrato_da_solo violata lento interrotti frequenza nascosti salvataggio secondo copia tardi".split()
+CASES = "chiaro cifrato muto non_cifrato cifrato_da_solo violata lento interrotti frequenza nascosti salvataggio secondo torna torna_tardi taglia dopo copia tardi".split()
 PATHS = ["core-v4-shell", "core-v4/rtl", "fase3", "scambio-pcim/rtl", "exchange-shell/rtl", "n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v", "small-cl/aws", "cl-v4-exchange/frozen",
          "cl-v4-clock/bench", "f2-exchange-prep/aws"]
 
@@ -60,7 +60,9 @@ FAKE_BUILD = r'''    c=$(cat $T/afi_case); post=$CL_DIR/build/src_post_encryptio
     [ $c != frequenza ] || sed -i 's/^fnxk_check_or_stop [0-9.]*/fnxk_check_or_stop 200/' $T/checks.tcl
     { [ $hidden = 1 ] && echo 'proc get_cells {args} {}' || echo 'rename source s; proc source {f} { s $f; proc fnxk_check {mhz} {} }'; cat $T/checks.tcl; } > $T/run_checks.tcl
     __TCLSH__ $T/run_checks.tcl >> $LOGF 2>&1 || { echo "ERROR: [Common 17-39] finto" >> $LOGF; exit 1; }
-    [ $c != salvataggio ] || touch $T/s3_down
+    case $c in salvataggio|torna|torna_tardi) touch $T/s3_down;; esac
+    # the build stops after the finished circuit is written, before the package
+    [ $c != dopo ] || { mkdir -p $CL_DIR/build/checkpoints; for s in post_synth post_link post_opt post_place post_phys_opt post_route; do echo "DCP $s" > $CL_DIR/build/checkpoints/fnx_cl_f2.$BUILD_TAG.$s.dcp; done; exit 1; }
 '''
 
 
@@ -73,15 +75,21 @@ def machine_script(lab):
     text = swap(text, line + "\n", FAKE_BUILD)
     text = swap(text, 's|__TCLSH__|$TCLSH|"', 's|__TCLSH__|$TCLSH|g"')
     text = swap(text, "proc fnxk_late {} {}", 'proc fnxk_late {} { set f [open __T__/afi_case]; set c [string trim [read $f]]; close $f; return [expr {$c eq "lento" ? "late" : ""}] }')
+    text = swap(text, "{$k < [misura NX] * [misura NY]}", "{$k < [misura NX] * [misura NY] - $::LESS}")
+    text = swap(text, "proc misura {n}", "set f [open __T__/afi_case]; set LESS [string match taglia* [read $f]]; close $f\nproc misura {n}")
     text = swap(text, "  */rapporti.tcl)\n", r'''  */afi_encrypt.tcl)
     [ $(cat $T/afi_case) != copia ] || { echo "ERROR: [Common 17-345] A valid license was not found for feature finto"; echo "FNX|afi_copia|Vivado: licenza"; exit 1; }
     { echo 'proc open_checkpoint {f} { set ::from $f }; proc write_checkpoint {args} { if {[lrange $args 0 1] ne "-force -encrypt"} {error usage}; set f [open [lindex $args 2] w]; puts $f "ENCRYPTED DCP"; close $f }'
       echo "set argv [list $*]"; echo "source $SRC"; } > $T/encrypt_run.tcl
     exec __TCLSH__ $T/encrypt_run.tcl;;
   */rapporti.tcl)
+    [ $(cat $T/afi_case) != torna ] || rm -f $T/s3_down
+    [ $(cat $T/afi_case) != torna_tardi ] || touch $T/s3_back_soon
 ''')
     text = swap(text, "chmod +x $T/bin/* ", "sed -i \"s|__T__|$T|\" $T/stub.tcl\n" + r'''cat > $T/bin/aws <<EOS
 #!/bin/bash
+[ -f $T/s3_back_soon ] && [ ! -f $T/last_save ] && touch $T/last_save
+[ -f $T/last_save ] && [ \$(( \$(date +%s) - \$(stat -c %Y $T/last_save) )) -gt 25 ] && rm -f $T/s3_down
 [ -f $T/s3_down ] || { [ \$(cat $T/afi_case) = secondo ] && [[ "\$*" == *"--key dcp/fnx-"* ]]; } && { echo "An error occurred (SlowDown)" >&2; exit 254; }
 [ \$(cat $T/afi_case) = muto ] && { echo "Could not connect to the endpoint URL" >&2; exit 255; }
 FAKE_AS=machine exec __F2X__/bin/aws "\$@"

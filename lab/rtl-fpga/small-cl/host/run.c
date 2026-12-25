@@ -12,7 +12,7 @@
  * Exit code: 0 all of it done and right; 1 something wrong; 2 nothing wrong, but it has been stopped before the end; 3 it could not begin.
  *
  * A round that fails is written with the registers of the circuit; then exchange off, cores reset, and on with the next recording: the outcome stays "FAILED". One
- * exception: only error 6 of the exchange (a message read again for more than 2 ms), and this program has been still for more than 1 ms in that round. Then it is
+ * exception: everything right but error 6 of the exchange (a message read again for more than 2 ms), and this program has been still for more than 1 ms in that round. Then it is
  * the computer that has stopped, in a round in which a wrong message was waiting to be put right (contract, 5): counted, written, and done again up to 3 times.
  * SIGTERM: exchange off, summary, end. */
 #define _GNU_SOURCE
@@ -220,18 +220,22 @@ static enum outcome call(struct job *j, uint32_t rounds, uint16_t first_run) {
   G.call_ns = aws_now();
   G.gave_up = 0;
   s->error[0] = 0;
+  s->most_ns = 0;
   done = replay_many(&G.replay, &b, rounds, first_run, G.stall_us);
   const double time = seconds(G.call_ns);
   if (done != rounds) {
     snprintf(error, sizeof error, "%s%s%s", G.replay.error, s->error[0] ? " | board: " : "", s->error);
     board_state(s, regs);
+    /* error 6 must be the only thing wrong: the round has gone to its end, every lot and the state were right. A wrong value in the same round is never excused */
+    static const char only_stuck[] = "errors 0x40 in register 4 of the real FPGA";
+    const size_t all = strlen(G.replay.error), tail = sizeof only_stuck - 1;
     /* what the program has been told to do is not a failure, unless the circuit says something else is wrong */
     const int clean = regs[0] == ((uint32_t)THE_MHZ10 << 16 | 1) && !regs[1] && !regs[2];
     if (G.gave_up && clean && !regs[3]) o = GIVEN_UP;
-    else if (clean && regs[3] == ERROR_STUCK && s->longest_ns > STILL_NS) o = DISTURBED;
+    else if (clean && regs[3] == ERROR_STUCK && s->longest_ns > STILL_NS && G.replay.teller >= 0 && !s->error[0] && !strcmp(G.replay.error + (tail < all ? all - tail : 0), only_stuck)) o = DISTURBED;
     else o = WRONG;
   }
-  if (s->longest_ns > G.longest_ns) G.longest_ns = s->longest_ns;
+  if (s->most_ns > G.longest_ns) G.longest_ns = s->most_ns;
   const uint64_t position = replay_positions(&G.replay), rereads = replay_rereads(&G.replay) - again;
   if (done > REPLAY_TRIALS && G.trials_ns) {
     const double after = (double)(aws_now() - G.trials_ns) / 1e9;
@@ -251,7 +255,7 @@ static enum outcome call(struct job *j, uint32_t rounds, uint16_t first_run) {
     quoted(G.results, j->name);
     fprintf(G.results, ", \"real\": %d, \"first_run\": %u, \"rounds\": %u, \"right\": %u, \"outcome\": \"%s\", \"seconds\": %.3f, \"lots\": %llu, \"words\": %llu, \"positions\": %llu, \"read_again\": %llu, "
             "\"longest_pause_ms\": %.3f, \"clock_0x34\": %u, \"cl_0x08\": %u, \"machine\": %u, \"exchange_4\": %u, \"error\": ", j->real, first_run, rounds, done, names[o], time,
-            (unsigned long long)(G.replay.lots_checked - lots), (unsigned long long)(G.replay.words_checked - compared), (unsigned long long)position, (unsigned long long)rereads, (double)s->longest_ns / 1e6,
+            (unsigned long long)(G.replay.lots_checked - lots), (unsigned long long)(G.replay.words_checked - compared), (unsigned long long)position, (unsigned long long)rereads, (double)s->most_ns / 1e6,
             regs[0], regs[1], regs[2], regs[3]);
     quoted(G.results, error);
     fprintf(G.results, "}\n");
@@ -396,6 +400,7 @@ int main(int argc, char **argv) {
     complete = !strcmp(argv[1], "short") ? !sweep(&before_the_wrap, 1, SHORT_ROUNDS) : long_run();
   }
   if (let_go()) failure("the exchange does not stop");
+  if (told_to_stop) complete = 0;                      /* its own --minutes is the end of a long run, a signal is not */
   const int code = summary(argv[1], complete);
   if (G.results) fclose(G.results);
   if (G.progress) fclose(G.progress);
