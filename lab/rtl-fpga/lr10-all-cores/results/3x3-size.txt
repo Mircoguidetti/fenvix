@@ -1,0 +1,9 @@
+# Container, 25/12/2026: 3x3, published chip in Verilator. Useful instructions of every core (make_program.py 6 2 512 --report, read_report.py), then the short program with the result of core 5 wrong on purpose
+@              232201: Test passed
+Finished after 232201 cycles in 37.356 seconds (6.216)
+N4A4 SIZE 8192 max_addr 8159 letture 12016 scritture 5416 ultimo_ciclo_scrittura 230521 impronta_scritture 9e19329c6fc59880 impronta_64KiB 8ee325c38afda80d
+6 cores, first mmio write at cycle 231336; cycles of a core 225178-228794; useful instructions 65096-65098; per cycle: lowest 0.285 (core 0), median 0.287, highest 0.289
+wrong.hex: code 1072 bytes, 6 cores, 2 laps, 32 repetitions, total 60, WRONG on purpose at 5
+@               82624: Test failed with toHost                    7
+%Error: src/SimMMIOToHostSnooper.sv:43: Verilog $stop
+exit 1

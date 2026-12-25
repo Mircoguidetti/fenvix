@@ -1,0 +1,40 @@
+# GitHub Actions run 51620239675, commit 889d1d62, job states (build_lr10.sh, states_lr10.sh)
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+FnxTop: 2456120 operazioni, 184875 registri, 9775 memorie, 4 ingressi, 43 uscite
+  rapporto di pulizia e annotazioni (S2, S8d, S8l): {'chiamate_vuote_tolte': 0}
+MISURA_ALBERO: uscita 0, 531 s, picco della memoria di tutti i processi insieme 5.19 GB, picco della macchina 6.28 GB (campioni ogni 0,2 s)
+warnings: 3276
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  10x10/chip.fnx
+same fingerprint as lr10-program: chip.fnx
+stato morto: operazioni 2456120 -> 2416819, registri 184875 -> 172243, memorie 9775 -> 9773
+divise le FPGA: km1 7521.0, operazioni [304792, 311943, 311955, 306855, 317478, 298013, 311904, 305940]
+fronte: parole lette 2932, non lette 0, caselle [466, 240, 240, 427, 288, 668, 240, 351]; 973 s
+  FPGA 1 seme 1 passi 2: VCPL 2567, ultimo XSEND 2465, urgenti 1743, registri (460, 61, 218), programma 1866, rimedi 0 giri (0 core ritardati, 0 istruzioni); 97 s, 5212 MiB
+  FPGA 0 seme 1 passi 2: VCPL 2549, ultimo XSEND 2339, urgenti 6447, registri (432, 139, 207), programma 1737, rimedi 0 giri (0 core ritardati, 0 istruzioni); 118 s, 4789 MiB
+  FPGA 2 seme 1 passi 2: VCPL 2529, ultimo XSEND 2464, urgenti 1527, registri (448, 69, 233), programma 1901, rimedi 0 giri (0 core ritardati, 0 istruzioni); 96 s, 5224 MiB
+  FPGA 3 seme 1 passi 2: VCPL 2443, ultimo XSEND 2315, urgenti 6258, registri (428, 93, 196), programma 1758, rimedi 0 giri (0 core ritardati, 0 istruzioni); 115 s, 4779 MiB
+  FPGA 4 seme 1 passi 2: VCPL 2862, ultimo XSEND 2789, urgenti 1698, registri (459, 149, 229), programma 1917, rimedi 0 giri (0 core ritardati, 0 istruzioni); 99 s, 5282 MiB
+  FPGA 5 seme 1 passi 2: VCPL 2512, ultimo XSEND 2009, urgenti 15911, registri (403, 141, 276), programma 1610, rimedi 0 giri (0 core ritardati, 0 istruzioni); 107 s, 4145 MiB
+  FPGA 6 seme 1 passi 2: VCPL 2535, ultimo XSEND 2486, urgenti 1527, registri (445, 83, 228), programma 1898, rimedi 0 giri (0 core ritardati, 0 istruzioni); 97 s, 5229 MiB
+  FPGA 7 seme 1 passi 2: VCPL 2408, ultimo XSEND 2311, urgenti 7094, registri (441, 111, 215), programma 1738, rimedi 0 giri (0 core ritardati, 0 istruzioni); 118 s, 4810 MiB
+controllo del programma finito: 0 errori, 4050304 istruzioni, 42 s
+VCPL 2862 (per FPGA [2549, 2567, 2529, 2443, 2862, 2512, 2535, 2408], semi [1, 1, 1, 1, 1, 1, 1, 1]); 1519 s
+MISURA_ALBERO: uscita 0, 1520 s, picco della memoria di tutti i processi insieme 22.83 GB, picco della macchina 10.92 GB (campioni ogni 0,2 s)
+compiled and exported in 1579 s
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  10x10/chip.fnx
+2e0420d3b3219374ab75c36d4f167f923d0acd61c7fa509332f1a453bc101a42  10x10/prog.fnxp.json
+1b68ec31680a91e21a61d7dbc1658e4a015e6ca2f7648d1985f740624f274a5a  10x10/prog.fnxp.bin
+c6680b8aef17b490d8ffe1ad74e4b16e540f079d3656940b720c3b6dc589b98b  10x10/prog.fnxm
+same fingerprint as lr10-program: prog.fnxp.json
+same fingerprint as lr10-program: prog.fnxp.bin
+same fingerprint as lr10-program: prog.fnxm
+bash $A/states_lr10.sh 60
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+  FNX_STRUMENTI: /home/runner/strumenti
+modello: VCPL 2862, F 8, core 2592; 129 s
+verita: 2456120 operazioni, 184875 registri, 9775 memorie; 127 s
+UGUALE all'interprete a ogni ciclo: {'cicli': 60, 'registri': 172243, 'registri_cambiati': 104157, 'memorie': 9773, 'memorie_cambiate': 5073, 'uscite': 43, 'uscite_cambiate': 29}
+reset low, 6 registers of the reset at 1
+modello: VCPL 2862, F 8, core 2592; 122 s
+verita: 2456120 operazioni, 184875 registri, 9775 memorie; 121 s
+UGUALE all'interprete a ogni ciclo: {'cicli': 60, 'registri': 172243, 'registri_cambiati': 97802, 'memorie': 9773, 'memorie_cambiate': 5729, 'uscite': 43, 'uscite_cambiate': 30}

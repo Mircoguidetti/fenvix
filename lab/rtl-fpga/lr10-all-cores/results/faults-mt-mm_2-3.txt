@@ -1,0 +1,56 @@
+# GitHub Actions run 51620239675, commit 889d1d62, job 3x3-checks
+no fault: NOT SEEN: outputs and final state equal
+instruction: slot 30, engine core 85, SEQ becomes SLTU: outputs equal, 31 words of the final state differ
+instruction: slot 34, engine core 153, XOR becomes OR: NOT SEEN: outputs and final state equal
+instruction: slot 70, engine core 61, MUX sides swapped: SEEN in the outputs: DIFFERENT: cycle 950 (reference 950), mem_a_valid: model 1, reference 0
+instruction: slot 93, engine core 243, LUT another table: NOT SEEN: outputs and final state equal
+instruction: slot 136, engine core 239, LUT another table: SEEN in the outputs: DIFFERENT: cycle 1238 (reference 1238), mem_a_valid: model 1, reference 0
+instruction: slot 139, engine core 266, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 270, engine core 89, LUT another table: NOT SEEN: outputs and final state equal
+instruction: slot 277, engine core 239, OR becomes AND: NOT SEEN: outputs and final state equal
+instruction: slot 312, engine core 260, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 315, engine core 0, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 330, engine core 138, LUT another table: NOT SEEN: outputs and final state equal
+instruction: slot 394, engine core 95, LUT another table: NOT SEEN: outputs and final state equal
+instruction: slot 468, engine core 113, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 472, engine core 194, ADD becomes SUB: NOT SEEN: outputs and final state equal
+instruction: slot 478, engine core 235, AND becomes OR: NOT SEEN: outputs and final state equal
+instruction: slot 518, engine core 206, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 538, engine core 1, XOR becomes OR: NOT SEEN: outputs and final state equal
+instruction: slot 597, engine core 1, AND becomes OR: outputs equal, 1 words of the final state differ
+instruction: slot 725, engine core 217, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 734, engine core 180, MUX sides swapped: SEEN in the outputs: DIFFERENT: cycle 3105 (reference 3105), mem_a_valid: model 0, reference 1
+instruction: slot 771, engine core 107, SEQ becomes SLTU: NOT SEEN: outputs and final state equal
+instruction: slot 775, engine core 265, MUX sides swapped: outputs equal, 1 words of the final state differ
+instruction: slot 786, engine core 177, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 790, engine core 269, OR becomes AND: NOT SEEN: outputs and final state equal
+instruction: slot 847, engine core 107, XOR becomes OR: NOT SEEN: outputs and final state equal
+instruction: slot 881, engine core 167, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 929, engine core 98, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 931, engine core 87, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 936, engine core 144, MUX sides swapped: outputs equal, 1018 words of the final state differ
+instruction: slot 938, engine core 271, LUT another table: NOT SEEN: outputs and final state equal
+instruction: slot 943, engine core 135, AND becomes OR: SEEN in the outputs: DIFFERENT: cycle 847 (reference 847), mem_a_valid: model 0, reference 1
+instruction: slot 1030, engine core 177, SEQ becomes SLTU: NOT SEEN: outputs and final state equal
+instruction: slot 1066, engine core 272, OR becomes AND: NOT SEEN: outputs and final state equal
+instruction: slot 1073, engine core 273, OR becomes AND: NOT SEEN: outputs and final state equal
+instruction: slot 1085, engine core 150, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 1088, engine core 146, LUT another table: NOT SEEN: outputs and final state equal
+instruction: slot 1144, engine core 161, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 1152, engine core 192, OR becomes AND: NOT SEEN: outputs and final state equal
+instruction: slot 1174, engine core 177, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 1177, engine core 246, MUX sides swapped: outputs equal, 1 words of the final state differ
+instruction: slot 1182, engine core 124, LUT another table: NOT SEEN: outputs and final state equal
+instruction: slot 1201, engine core 107, MUX sides swapped: SEEN in the outputs: DIFFERENT: cycle 610 (reference 610), mem_a_valid: model 1, reference 0
+instruction: slot 1204, engine core 243, AND becomes OR: outputs equal, 159 words of the final state differ
+instruction: slot 1252, engine core 128, LUT another table: SEEN in the outputs: DIFFERENT: cycle 595 (reference 595), mem_a_valid: model 1, reference 0
+instruction: slot 1276, engine core 103, MUX sides swapped: outputs equal, 1 words of the final state differ
+instruction: slot 1288, engine core 218, AND becomes OR: NOT SEEN: outputs and final state equal
+instruction: slot 1407, engine core 273, MUX sides swapped: NOT SEEN: outputs and final state equal
+instruction: slot 1822, engine core 281, MUX sides swapped: outputs equal, 23 words of the final state differ
+instruction: slot 1892, engine core 165, LUT another table: NOT SEEN: outputs and final state equal
+instruction: slot 1966, engine core 89, MUX sides swapped: SEEN in the outputs: DIFFERENT: cycle 950 (reference 950), mem_a_valid: model 1, reference 0
+word 0 of the program (read), bit 9: SEEN in the outputs: DIFFERENT: cycle 620 (reference 620), mem_d_bits_data: model 4201418141014281, reference 4201418141014081
+word 831 of the program (never read), bit 9: outputs equal, 1 words of the final state differ
+register: ex_reg_pc of core 0, bit 3, cycle 1952: SEEN in the outputs: DIFFERENT: cycle 2158 (reference 2158), mem_a_valid: model 0, reference 1
+15 of 50 changed instructions seen; 192 words of the program read over the bus
