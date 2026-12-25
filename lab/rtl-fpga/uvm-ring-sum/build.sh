@@ -6,7 +6,8 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); source "$HERE/base.sh"; UP=$BASE/uvm-packets; A=$BASE/uvm-attach; BU=$BASE/uvm-reference-bench/uvm; source "$FNX_STRUMENTI/ambiente.sh"
 if [ "$1" = engine ]; then
-  mkdir -p "$2"; g++ -std=c++20 -O2 -march=native -Wall -Wno-unused-function -I"$HERE" -I"$A" "$HERE/attach_engine.cpp" -rdynamic -ldl -pthread -o "$2/attach_engine"; exit
+  M=$(g++ -std=c++20 -M -I"$HERE" -I"$A" -I"$BASE" "$HERE/attach_engine.cpp" | grep -oE '[^ ]*fase3/modello/[^ ]*'); [ "$M" = "$BASE/fase3/modello/motore.cpp" ] || { echo "the engine model is not the fixed one: $M"; exit 1; }
+  mkdir -p "$2"; g++ -std=c++20 -O2 -march=native -Wall -Wno-unused-function -I"$HERE" -I"$A" -I"$BASE" "$HERE/attach_engine.cpp" -rdynamic -ldl -pthread -o "$2/attach_engine"; exit
 fi
 if [ "$1" = sums ]; then
   L=$(cd "$2" && pwd); NT=$3; mkdir -p "$4"; O=$(cd "$4" && pwd)

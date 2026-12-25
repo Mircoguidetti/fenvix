@@ -3,29 +3,43 @@
 # Usage: bash sum_mutants.sh LOGIC_DIR WORK_DIR      (LOGIC_DIR: rtl/convert.sh LOGIC_DIR 2)       Exit 0 only if every mistake is found
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); source "$HERE/base.sh"; L=$(cd "$1" && pwd); mkdir -p "$2"; export L W=$(cd "$2" && pwd) HERE
-one() {     # NAME FILE OLD NEW
-  d=$W/$1; rm -rf "$d"; mkdir -p "$d"; cp -r "$HERE"/{rtl,*.sh,*.h,*.cpp,*.sv} "$d/"
-  python3 -I - "$d/$2" "$3" "$4" <<'P' || { echo "$1: NOT PUT IN"; return; }
+one() {     # NAME, then for each change FILE OLD NEW
+  n=$1; shift
+  d=$W/$n; rm -rf "$d"; mkdir -p "$d"; cp -r "$HERE"/{rtl,*.sh,*.h,*.cpp,*.sv} "$d/"
+  python3 -I - "$d" "$@" <<'P' || { echo "$n: NOT PUT IN"; return; }
 import sys
-p, old, new = sys.argv[1:]
-s = open(p).read()
-sys.exit(1) if s.count(old) < 1 else open(p, 'w').write(s.replace(old, new, 1))
+d, a = sys.argv[1], sys.argv[2:]
+for f, old, new in zip(a[::3], a[1::3], a[2::3]):
+    if not f:
+        continue
+    s = open(f'{d}/{f}').read()
+    if s.count(old) != 1:
+        sys.exit(1)
+    open(f'{d}/{f}', 'w').write(s.replace(old, new))
 P
-  JOBS=2 bash "$d/build.sh" sums "$L" 2 "$d/out" > "$d/build.log" 2>&1 || { echo "$1: NOT BUILT"; return; }
-  r=
-  for m in 0 1 2 3; do "$d/out/sum_test" $m 3 $((m == 3 ? 400000 : 60000)) 3000 > "$d/$m.txt" 2>&1 && r="$r mode $m good" || r="$r mode $m FOUND ($(grep -c 'FALSE ALARM' "$d/$m.txt" || true) alarm, $(grep -cE 'MISSED [1-9]' "$d/$m.txt" || true) kinds missed)"; done
-  [[ "$r" == *FOUND* ]] && echo "$1: found |$r" || echo "$1: NOT FOUND |$r"
+  JOBS=2 bash "$d/build.sh" sums "$L" 2 "$d/out" > "$d/build.log" 2>&1 || { echo "$n: NOT BUILT"; return; }
+  r=; v="NOT FOUND"
+  for m in 0 1 2 3; do       # found: a false alarm or a missed fault, not a program that does not start; in mode 3 seed 5, where the table of a bus soon has no place left
+    "$d/out/sum_test" $m $((m == 3 ? 5 : 3)) 60000 3000 > "$d/$m.txt" 2>&1 || true
+    a=$(grep -c 'FALSE ALARM' "$d/$m.txt" || true); k=$(grep -cE 'MISSED [1-9]' "$d/$m.txt" || true); [ "$a$k" = 00 ] || v=found; r="$r mode $m: $a false alarms, $k kinds of fault missed;"
+  done
+  "$d/out/sum_test" vector < "$W/vector.txt" > /dev/null 2>&1 || r="$r check_sum.py not the same"
+  echo "$n: $v |$r"
 }
 export -f one
+python3 -I "$HERE/check_sum.py" | grep VECTOR > "$W/vector.txt"
 export BASE_DIR
 {
-printf '%s\0' "message_not_closed" rtl/pk_ring_sum.sv "first ? sum : run" "run"
-printf '%s\0' "long_message" rtl/pk_ring_sum.sv "over ? sum : words" "words"
-printf '%s\0' "long_request" rtl/pk_ring_sum.sv "over ? 64'd0 : words" "words"
-printf '%s\0' "no_bypass" rtl/pk_ring_sum.sv "now ? closed : stored" "stored"
-printf '%s\0' "no_name" rtl/pk_ring_sum.sv "{NAME, id, RING}" "{NAME, 16'd0}"
-printf '%s\0' "no_mask" ring_sum.h "add8(s, banks[3 * b + 2])" "after8(s)"
-printf '%s\0' "no_data_in_both" rtl/pk_ring_sum.sv "has ? add64(from, data) : from" "from"
-printf '%s\0' "capacity" pk_attach.cpp ">> 11 & 1" ">> 12 & 1"
-} | xargs -0 -n4 -P "${PAR:-2}" bash -c 'one "$@"' _ | sort | tee "$W/mutants.txt"
-[ "$(grep -c ': found' "$W/mutants.txt")" = 8 ]
+m() { printf '%s\0' "$@"; for ((i = $#; i < 7; i++)); do printf '\0'; done; }      # up to two changes
+m message_not_closed rtl/pk_ring_sum.sv "first ? sum : run" "run"
+m long_message rtl/pk_ring_sum.sv "over ? sum : words" "words"
+m long_request rtl/pk_ring_sum.sv "over ? 64'd0 : words" "words"
+m no_bypass rtl/pk_ring_sum.sv "now ? closed : stored" "stored"
+m capacity pk_attach.cpp ">> 11 & 1" ">> 12 & 1"
+# the same mistake in the logic and in the reader: no false alarm, the faults must say it
+m no_name rtl/pk_ring_sum.sv "{NAME, id, RING}" "{NAME, 16'd0}" ring_sum.h "(uint64_t)(agent & 255) << 8 | (uint64_t)ring" "0 * (uint64_t)(agent + ring)"
+m no_data rtl/pk_ring_sum.sv "has ? add64(from, data) : from" "from" ring_sum.h "if (mask >> j & 1) s = add64" "if (0) s = add64"
+m no_mask rtl/pk_ring_sum.sv "run, word[71:64])" "run, 8'd0)" ring_sum.h "add8(s, banks[3 * b + 2])" "add8(s, 0)"
+m no_order rtl/pk_ring_sum.sv "add64(from, data)" "from ^ data" ring_sum.h "s = add64(s, two(data + 2 * j))" "s ^= two(data + 2 * j)"
+} | xargs -0 -n7 -P "${PAR:-2}" bash -c 'one "$@"' _ | sort | tee "$W/mutants.txt"
+[ "$(grep -c ': found' "$W/mutants.txt")" = 9 ]

@@ -10,7 +10,7 @@
 //     [--break KIND:N]    a fault in the link, at question N (see Fault)      [--break-name END]  the memory or register it acts on
 //     [--die N]           ends without a word at question N
 // Exit: 0 the run was closed by the other side, 3 a difference, 4 the link broke, 1 anything else.
-#include "../fase3/modello/motore.cpp"        // found beside uvm-attach at the fixed commit (build.sh)
+#include "fase3/modello/motore.cpp"           // at the fixed commit: build.sh gives -I$BASE and checks it
 #include "link.h"
 #include "shadow.h"
 #include <atomic>

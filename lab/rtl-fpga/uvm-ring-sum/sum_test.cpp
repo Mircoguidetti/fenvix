@@ -2,7 +2,7 @@
 //   no false alarm    at every stop the sums must be equal, whatever goes by on the channels
 //   faults            at some stops the same state is read again with a fault in what is read; it must stop, or change nothing of what UVM gets
 // Usage: sum_test MODE SEED CYCLES FAULTS          MODE 0 good messages only, 1 a wrong bit now and then, 2 often, 3 as 1 with buses that do not take answers
-//        sum_test vector < the line VECTOR of check_sum.py
+//        sum_test vector < the lines VECTOR and VECTORBUS of check_sum.py
 // Exit 0: no false alarm, no fault missed. FAULTS: how many faults to try (0: none).
 #define TAPS_TEST                       // pk_attach.cpp without its socket
 #include "pk_attach.cpp"
@@ -145,10 +145,10 @@ std::string packets() {                 // everything UVM would get
 
 // ---- faults in what is read. A packet: where its words are in the answer to a READ
 struct Packet { uint32_t ring, slot; size_t at, words; int cycle_at; bool bus, data_unsummed; };     // cycle_at: first bit of the cycle
-enum Fault { BIT, BITS2, BURST, WORD, WORDS, SHIFT, PACKETS, REPEAT, OTHER, OTHER_NOW, LAP, LAP_NOW, SUM, MORE, FEWER, KINDS };
+enum Fault { BIT, BITS2, BURST, WORD, WORDS, SHIFT, PACKETS, REPEAT, OTHER, OTHER_NOW, LAP, LAP_NOW, SUM, MORE, FEWER, WHOLE_RING, KINDS };
 const char *KIND[KINDS] = {"one wrong bit", "two wrong bits", "wrong bits within 64 in a row", "a wrong word", "two words of a packet change places", "every word takes the next one", "two packets of a ring change places",
-    "a packet twice", "a packet of another ring", "a packet of another ring, with the right cycle", "a packet of the lap before", "a packet of the lap before, with the right cycle", "the sum itself, one bit", "pointer one more", "pointer one less"};
-std::map<std::pair<uint32_t, uint32_t>, std::vector<uint32_t>> lap[2];      // ring and slot: what was read there, now and one lap before
+    "a packet twice", "a packet of another ring", "a packet of another ring, with the right cycle", "a packet of the lap before", "a packet of the lap before, with the right cycle", "the sum itself, one bit", "pointer one more", "pointer one less", "a whole ring of another core, records, pointer and sum"};
+std::map<std::pair<uint32_t, uint32_t>, std::vector<uint32_t>> lap;         // ring and slot: what was read there last
 std::vector<Packet> find(const Message &q, const Message &a) {
     std::vector<Packet> v;
     size_t at = 0;
@@ -162,7 +162,7 @@ std::vector<Packet> find(const Message &q, const Message &a) {
     return v;
 }
 void set_bits(uint32_t *w, int at, int n, uint32_t x) { for (int i = 0; i < n; i++) { uint32_t &y = w[(at + i) / 32]; y = (y & ~(1u << (at + i) % 32)) | (x >> i & 1) << (at + i) % 32; } }
-bool strike(Fault k, const Message &q, Message &a, bool &unsummed) {         // false: not possible here
+bool strike(Fault k, const Message &q, Message &a, bool &unsummed) {         // false: not possible here. unsummed: the words of the message are not in the sum
     const auto v = find(q, a);
     if (v.empty()) return false;
     const Packet &p = v[dice() % v.size()];
@@ -209,7 +209,7 @@ bool strike(Fault k, const Message &q, Message &a, bool &unsummed) {         // 
         if (others.empty()) return false;
         const Packet &x = others[dice() % others.size()];
         put(p, copy_of(x), k == OTHER_NOW); unsummed |= x.data_unsummed; return true; }
-    case LAP: case LAP_NOW: { auto it = lap[1].find({p.ring, p.slot}); if (it == lap[1].end()) return false; put(p, it->second, k == LAP_NOW); return true; }
+    case LAP: case LAP_NOW: { auto it = lap.find({p.ring, p.slot}); if (it == lap.end()) return false; put(p, it->second, k == LAP_NOW); return true; }
     default: return false;
     }
 }
@@ -217,14 +217,23 @@ bool strike(Fault k, const Message &q, Message &a, bool &unsummed) {         // 
 
 int main(int argc, char **argv) {
     if (argc == 2 && std::string(argv[1]) == "vector") {
-        char what[16] = "";
-        unsigned long long v[12];
-        bool good = scanf("%15s", what) == 1 && std::string(what) == "VECTOR";
-        for (auto &x : v) good &= scanf("%llx", &x) == 1;
-        uint32_t h[3] = {(uint32_t)v[1], (uint32_t)(v[1] >> 32), (uint32_t)v[2]}, d[16];
-        for (int i = 0; i < 16; i++) d[i] = (uint32_t)(v[3 + i / 2] >> 32 * (i % 2));
-        good = good && ring_sum::tile_record(v[0], h, d) == v[11] && v[0] == ring_sum::start(9, 1);
-        printf("%s: ring_sum.h and check_sum.py\n", good ? "SAME" : "DIFFERENT");
+        auto numbers = [](const char *name, size_t n) {
+            char what[16] = "";
+            std::vector<uint64_t> v(n);
+            bool good = scanf("%15s", what) == 1 && std::string(what) == name;
+            for (auto &x : v) { unsigned long long y = 0; good &= scanf("%llx", &y) == 1; x = y; }
+            return good ? v : std::vector<uint64_t>{};
+        };
+        const auto b = numbers("VECTORBUS", 21), v = numbers("VECTOR", 12);
+        bool good = b.size() && v.size();
+        if (good) {
+            const uint32_t h[3] = {(uint32_t)v[1], (uint32_t)(v[1] >> 32), (uint32_t)v[2]}, e[2] = {(uint32_t)b[1], (uint32_t)(b[1] >> 32)}, g[3] = {(uint32_t)b[2], (uint32_t)(b[2] >> 32), (uint32_t)b[3]};
+            uint32_t d[16], w[24];
+            for (int i = 0; i < 16; i++) d[i] = (uint32_t)(v[3 + i / 2] >> 32 * (i % 2));
+            for (int i = 0; i < 8; i++) { w[3 * i] = (uint32_t)b[4 + 2 * i]; w[3 * i + 1] = (uint32_t)(b[4 + 2 * i] >> 32); w[3 * i + 2] = (uint32_t)b[5 + 2 * i]; }
+            good = ring_sum::tile_record(v[0], h, d) == v[11] && v[0] == ring_sum::start(9, 1) && ring_sum::bus_record(b[0], e, g, w) == b[20];
+        }
+        printf("%s: ring_sum.h and check_sum.py, a record of a core and one of a bus\n", good ? "SAME" : "DIFFERENT");
         return !good;
     }
     if (argc != 5) { fprintf(stderr, "usage: see sum_test.cpp\n"); return 2; }
@@ -281,6 +290,8 @@ int main(int argc, char **argv) {
         }
         return a;
     };
+    uint64_t wrong_name[NTILES][2][NTILES];                                  // the sum of ring r of core u for a reader that thinks it is core t
+    for (int u = 0; u < NTILES; u++) for (int r = 0; r < 2; r++) for (int t = 0; t < NTILES; t++) wrong_name[u][r][t] = ring_sum::start(t + 2, r);
     struct Count { long tried, harmless, seen, without, expected, missed; } count[KINDS] = {};
     long full = 0, bad = 0;
     uint64_t kinds[2] = {};
@@ -303,7 +314,9 @@ int main(int argc, char **argv) {
             A.every = one_in(4) ? -8 : one_in(3) ? -1000 : -60;
             const auto agents_before = A.agent;
             std::map<std::pair<uint32_t, uint32_t>, std::vector<uint32_t>> fresh;
-            spoil = [&](const Message &q, Message &a) { for (auto &p : find(q, a)) fresh[{p.ring, p.slot}] = {a.words.begin() + (long)p.at, a.words.begin() + (long)(p.at + p.words)}; };
+            std::vector<Packet> news;                                       // records of the cores, in order
+            std::vector<uint32_t> said;
+            spoil = [&](const Message &q, Message &a) { for (auto &p : find(q, a)) { fresh[{p.ring, p.slot}] = {a.words.begin() + (long)p.at, a.words.begin() + (long)(p.at + p.words)}; if (!p.bus) news.push_back(p), said.insert(said.end(), a.words.begin() + (long)p.at, a.words.begin() + (long)(p.at + p.words)); } };
             const uint64_t full0 = A.why[FULL];
             A.stop(&c, &d, &k, open_n, stats);                              // Broken: a false alarm
             full += A.why[FULL] != full0;
@@ -325,7 +338,24 @@ int main(int argc, char **argv) {
                     bool struck = false, unsummed = false, thrown[2], changed = false;
                     for (int sums = 0; sums < 2; sums++) {                  // the same fault, first without the sums of the rings
                         dice = from; A.agent = agents_before; A.ring_sums = sums; struck = unsummed = false;
-                        if (kind >= SUM) {
+                        if (kind == WHOLE_RING) {                                 // the names in the questions change places, so the answers do too; from the start on, as a reader that takes one ring for the other all the time
+                            const size_t t = 2 + dice() % NTILES, u = 2 + (t - 2 + 1 + dice() % (NTILES - 1)) % NTILES, r = dice() % 2;
+                            const std::string x = "u_logic/t" + std::to_string(t - 2) + (r ? "/d_" : "/c_"), y = "u_logic/t" + std::to_string(u - 2) + (r ? "/d_" : "/c_");
+                            // the reader has read ring u since the reset with the name of ring t: its sum differs from the one of ring u by the two names, moved on by the records
+                            auto &mine = A.agent[t], &other = A.agent[u];
+                            mine.seen[r] = other.seen[r]; mine.last[r] = other.last[r]; mine.sum[r] = wrong_name[u - 2][r][t - 2];
+                            const size_t p = A.status_at[A.line.at(x + "wp")], p2 = A.status_at[A.line.at(y + "wp")], q0 = A.status_at[A.line.at(x + "sum/sum")], q2 = A.status_at[A.line.at(y + "sum/sum")];
+                            A.status[p] = A.status[p2]; A.status[q0] = A.status[q2]; A.status[q0 + 1] = A.status[q2 + 1];
+                            struck = true;
+                            const uint32_t h = A.line.at(x + "head"), h2 = A.line.at(y + "head"), w = A.line.at(x + "data"), w2 = A.line.at(y + "data");
+                            spoil = [&, h, h2, w, w2](const Message &q, Message &a) {
+                                size_t i = 0;
+                                for (size_t k = 0; k < q.words.size(); k += 2) {
+                                    const uint32_t l = q.words[k], from = l == h ? h2 : l == w ? w2 : l;
+                                    for (int j = 0; 32 * j < at[l].bits; j++, i++) if (from != l) a.words[i] = at[from].word((int)q.words[k + 1], j);
+                                }
+                            };
+                        } else if (kind >= SUM) {
                             std::vector<size_t> w;
                             for (size_t l = 0; l < A.names.size(); l++) {
                                 const std::string &x = A.names[l].name, e = x.substr(x.rfind('/') + 1);
@@ -334,7 +364,8 @@ int main(int argc, char **argv) {
                             const size_t l = w[dice() % w.size()], x = A.status_at[l];
                             if (kind == SUM) A.status[x + dice() % 2] ^= 1u << dice() % 32; else A.status[x] = (A.status[x] + (kind == MORE ? 1 : ~0u)) & (uint32_t)low(A.names[l].width);
                             struck = true;
-                        } else spoil = [&](const Message &q, Message &a) { if (!struck) struck = strike(kind, q, a, unsummed); };
+                        } else spoil = [&](const Message &q, Message &a) { if (!struck) { const Message was = a; struck = strike(kind, q, a, unsummed);
+                            for (auto &p : find(q, was)) { const size_t h = p.at + (p.bus ? 5 : 3); if (!std::equal(was.words.begin() + (long)p.at, was.words.begin() + (long)h, a.words.begin() + (long)p.at)) unsummed = false; } } };
                         thrown[sums] = false;
                         pk_stop_begins((int)A.cycle);
                         try { A.collect(open_n, stats); } catch (Broken &) { thrown[sums] = true; }
@@ -347,12 +378,18 @@ int main(int argc, char **argv) {
                     Count &x = count[kind];
                     x.tried++;
                     x.without += thrown[0];
-                    if (thrown[1]) x.seen++; else if (!changed) x.harmless++; else if (unsummed) x.expected++; else { x.missed++; bad = 1; }
+                    if (thrown[1]) x.seen++; else if (kind == SUM) { x.missed++; bad = 1; } else if (!changed) x.harmless++; else if (unsummed) x.expected++; else { x.missed++; bad = 1; }
                 }
             }
-            for (auto &f : fresh) { auto &x = lap[0][f.first]; if (!x.empty()) lap[1][f.first] = x; x = f.second; }      // now what was read is one lap old for the next one
+            for (size_t i = 0; i < news.size(); i++) {
+                const std::string &n = A.names[news[i].ring].name;
+                const int u = std::stoi(n.substr(9)), r = n[n.size() - 6] == 'd';
+                for (int t = 0; t < NTILES; t++) wrong_name[u][r][t] = ring_sum::tile_record(wrong_name[u][r][t], &said[19 * i], &said[19 * i + 3]);
+            }
+            for (auto &f : fresh) lap[f.first] = f.second;      // now what was read is one lap old for the next one
         }
     } catch (Broken &x) { printf("FALSE ALARM at cycle %u: %s\n", A.cycle, x.text.c_str()); bad = 1; }
+    if (A.cycle < cycles || !A.compared || cycles < 1) bad = 1;              // nothing tried is not a good run
     printf("%s mode %d seed %s: %u cycles, %llu stops, %llu records summed, %llu sums compared | in the traffic: %ld stops with an error, %ld messages of a core and %ld of a bus too long, %ld answers in the cycle of the request, "
            "%ld stops with a full ring, stops halfway through a message C %ld D %ld, request %ld, answer %ld, %ld stops after CAPACITY, kinds of error: buses %llx, cores %llx\n", bad ? "BAD" : "GOOD", mode, argv[2], A.cycle, (unsigned long long)A.stops,
            (unsigned long long)A.summed, (unsigned long long)A.compared, errors, longs, long_puts, at_once, full, halves[0], halves[1], halves[2], halves[3], places, (unsigned long long)kinds[0], (unsigned long long)kinds[1]);

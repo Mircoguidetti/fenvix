@@ -1,6 +1,6 @@
 """The sum of rtl/pk_ring_sum.sv by itself: what it sees always. Usage: python3 -I check_sum.py      Exit 0 only if everything holds.
 A CRC is linear: a fault passes only if the sum of the wrong bits alone, from 0, is 0; so each guarantee is a statement on those bits, whatever the data are.
-Written again here from the polynomial, not from ring_sum.h: sum_test.cpp compares ring_sum.h with the logic, and sum_test makes the line VECTOR again and ties the two together."""
+Written again here from the polynomial, not from ring_sum.h: sum_test.cpp compares ring_sum.h with the logic, and sum_test makes the lines VECTOR and VECTORBUS again and ties the two together."""
 import math
 import random
 
@@ -63,6 +63,20 @@ short = min(blind)
 say(short == (5, 65), f'the shortest pattern that is never seen, among the first 4,095: {short[0]} bits, spread over {short[1]}')
 
 
+def after(s, x, room):                                  # x goes in behind s, in as many bits
+    return rem(s << room) ^ x
+
+
+def request(head, banks):                               # request() of ring_sum.h: banks {mask, data}, from the one of the address on
+    s, first, have = 0, head >> 3 & 7, head >> 45 & 255
+    if not ((head >> 42 & 7) < 2 and head >> 36 & 7 == 7):
+        for i in range(8):
+            if have >> (first + i & 7) & 1:
+                word = banks[first + i & 7]
+                s = after(after(s, word >> 64, 8), word & 2**64 - 1, 64)
+    return after(after(s, head >> 64, 32), head & 2**64 - 1, 64)
+
+
 def record(s, head, words, mask, over=0):               # tile_record of ring_sum.h, as one long division
     head |= over << 82
     for j in range(8):
@@ -93,5 +107,15 @@ for x, (j, b) in enumerate(bits):
         seen += record(start, head, w, mask) != good
         tried += 1
 say(seen == tried, f'one and two wrong bits, tried on a record: {seen} of {tried} seen')
+say(record(start ^ 1, head, words, mask) != good and all(times(power(64 * n), 1 ^ 2) for n in range(1, 2000)),
+    'another name at the start, same records: another sum, however many records')
+# the group of 5 wrong bits within 13 that passed when data went in before the mask (review of the plan)
+banks = [dice.getrandbits(72) for _ in range(8)]
+ask = (dice.getrandbits(88) & ~(7 << 42 | 7 << 36 | 255 << 45)) | 6 << 36 | 0b11111111 << 45
+event = dice.getrandbits(38)
+near = sum(1 << b for b in (56, 64, 65, 67, 68))
+say(request(ask, [w ^ (near if i == 2 else 0) for i, w in enumerate(banks)]) != request(ask, banks), 'five wrong bits across data and mask')
+bus = after(after(start, request(ask, banks), 64), event, 64)
+print('VECTORBUS', *(f'{x:x}' for x in (start, event, ask & 2**64 - 1, ask >> 64, *(y for w in banks for y in (w & 2**64 - 1, w >> 64)), bus)))
 print('VECTOR', *(f'{x:x}' for x in (start, head & 2**64 - 1, head >> 64, *words, good)))
 raise SystemExit(not ok)
