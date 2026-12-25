@@ -148,7 +148,7 @@ def limit(at, over, conf, ref, **k):
 def group_runs():
     """what is used all the time: addresses, registers, tables"""
     for i in (0, 1, 2, 3, 4, 5, 7):
-        _tally, bad = cl.many((i, 10))
+        _tally, bad = cl.many((i, 10, cl.sequence))
         assert not bad, bad
 
 
