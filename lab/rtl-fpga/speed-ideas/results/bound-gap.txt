@@ -1,0 +1,1 @@
+24 schedules with the lane, 315 cores: from 0.1 to 6.9 % above their bound

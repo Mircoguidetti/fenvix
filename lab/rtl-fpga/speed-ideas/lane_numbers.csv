@@ -1,0 +1,9 @@
+fpga,nodes,cycle,where
+0,539148,2185,lab/rtl-fpga/corsia-lr10/risultati/p0-k315-N4-s1.json: lr10 without memory, 315 cores and the lane, 14 stages, no exchange
+1,538770,2161,p1-k315-N4-s1.json
+2,423756,1624,p2-k315-N4-s1.json
+3,539399,2160,p3-k315-N4-s1.json
+4,539514,2163,p4-k315-N4-s1.json
+5,410683,1578,p5-k315-N4-s1.json
+6,551591,2194,p6-k315-N4-s1.json
+7,538768,2171,p7-k315-N4-s1.json

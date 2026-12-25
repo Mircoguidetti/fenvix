@@ -1,0 +1,15 @@
+weighted_split: weight words, epsilon 0.03
+stato morto: operazioni 2456120 -> 2416819, registri 184875 -> 172243, memorie 9775 -> 9773
+divise le FPGA: km1 7429.0, operazioni [313414, 314870, 318824, 291162, 289611, 317839, 306753, 316457]
+fronte: parole lette 2790, non lette 0, caselle [290, 317, 324, 224, 359, 423, 445, 396]; 1020 s
+  FPGA 1 seme 1 passi 2: VCPL 2570, ultimo XSEND 2332, urgenti 3974, registri (457, 114, 221), programma 1872, rimedi 0 giri (0 core ritardati, 0 istruzioni); 132 s, 5070 MiB
+  FPGA 0 seme 1 passi 2: VCPL 2461, ultimo XSEND 2411, urgenti 4791, registri (446, 86, 211), programma 1804, rimedi 0 giri (0 core ritardati, 0 istruzioni); 140 s, 5008 MiB
+  FPGA 3 seme 1 passi 2: VCPL 2490, ultimo XSEND 2335, urgenti 1670, registri (439, 72, 211), programma 1779, rimedi 0 giri (0 core ritardati, 0 istruzioni); 97 s, 4912 MiB
+  FPGA 2 seme 1 passi 2: VCPL 2453, ultimo XSEND 2296, urgenti 7129, registri (452, 120, 203), programma 1831, rimedi 0 giri (0 core ritardati, 0 istruzioni); 145 s, 4979 MiB
+  FPGA 4 seme 1 passi 2: VCPL 2369, ultimo XSEND 2243, urgenti 5270, registri (486, 93, 209), programma 1684, rimedi 0 giri (0 core ritardati, 0 istruzioni); 113 s, 4619 MiB
+  FPGA 5 seme 1 passi 2: VCPL 2505, ultimo XSEND 2467, urgenti 4052, registri (455, 108, 214), programma 1827, rimedi 0 giri (0 core ritardati, 0 istruzioni); 121 s, 5028 MiB
+  FPGA 6 seme 1 passi 2: VCPL 2488, ultimo XSEND 2394, urgenti 4213, registri (463, 136, 206), programma 1788, rimedi 0 giri (0 core ritardati, 0 istruzioni); 107 s, 5044 MiB
+  FPGA 7 seme 1 passi 2: VCPL 2922, ultimo XSEND 2306, urgenti 8137, registri (467, 89, 263), programma 1781, rimedi 0 giri (0 core ritardati, 0 istruzioni); 136 s, 4939 MiB
+controllo del programma finito: 0 errori, 4048495 istruzioni, 46 s
+VCPL 2922 (per FPGA [2461, 2570, 2453, 2490, 2369, 2505, 2488, 2922], semi [1, 1, 1, 1, 1, 1, 1, 1]); 1646 s
+MISURA_ALBERO: uscita 0, 1646 s, picco della memoria di tutti i processi insieme 22.59 GB, picco della macchina 11.05 GB (campioni ogni 0,2 s)

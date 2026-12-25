@@ -1,0 +1,132 @@
+== ops-L14 -> words-L14
+fullest FPGA: 540817 -> 520295 (-3.8 %); above the mean: 6.8 % -> 2.8 %
+calculation, best seed of each FPGA: 2862 -> 2922 (+2.1 %, +60 cycles)
+calculation, seed 1 alone: 2862 -> 2922 (+2.1 %)
+calculation, widest distance between the seeds of one FPGA, first: 0
+calculation, widest distance between the seeds of one FPGA, second: 0
+longest program of a core above the mean of its FPGA (324 cores), first: 13.4-22.3 %
+longest program of a core above the mean of its FPGA (324 cores), second: 12.6-16.6 %
+== ops-L5 -> words-L5
+fullest FPGA: 540598 -> 520295 (-3.8 %); above the mean: 6.8 % -> 2.8 %
+calculation, best seed of each FPGA: 2322 -> 2266 (-2.4 %, -56 cycles)
+calculation, seed 1 alone: 2620 -> 2392 (-8.7 %)
+calculation, seed 2 alone: 2322 -> 2494 (+7.4 %)
+calculation, seed 3 alone: 2676 -> 2557 (-4.4 %)
+calculation, widest distance between the seeds of one FPGA, first: 354
+calculation, widest distance between the seeds of one FPGA, second: 304
+longest program of a core above the mean of its FPGA (324 cores), first: 10.3-25.5 %
+longest program of a core above the mean of its FPGA (324 cores), second: 10.6-14.1 %
+period with the exchange: 2890 -> 2622 (-9.3 %, -268 cycles)
+period, seed 1 alone: 2890 -> 2641 (-8.6 %)
+period, seed 2 alone: 2950 -> 2688 (-8.9 %)
+period, seed 3 alone: 2923 -> 2622 (-10.3 %)
+first: longest exchange road 2890, period 2890; FPGAs held by their own calculation: 6
+second: longest exchange road 2622, period 2622; FPGAs held by their own calculation: none
+last sends, first, FPGA 0: 858 885 940
+last sends, first, FPGA 1: 695 662 662
+last sends, first, FPGA 2: 777 679 677
+last sends, first, FPGA 3: 609 566 608
+last sends, first, FPGA 4: 720 679 631
+last sends, first, FPGA 5: 605 590 604
+last sends, first, FPGA 6: 778 755 694
+last sends, first, FPGA 7: 966 1026 999
+last sends, first: all 566-1026; the two latest FPGAs 7 and 0: 858-1026; the other six: 566-778; from the latest to the other six: 188 with the best seed, 248 with the worst
+last sends, second, FPGA 0: 631 689 651
+last sends, second, FPGA 1: 635 672 671
+last sends, second, FPGA 2: 617 621 609
+last sends, second, FPGA 3: 717 764 698
+last sends, second, FPGA 4: 623 642 609
+last sends, second, FPGA 5: 618 604 628
+last sends, second, FPGA 6: 610 614 606
+last sends, second, FPGA 7: 623 597 582
+last sends, second: all 582-764; the two latest FPGAs 3 and 1: 635-764; the other six: 582-689; from the latest to the other six: 9 with the best seed, 75 with the worst
+== ops-L5-split2 -> words-L5-split2
+fullest FPGA: 533513 -> 531903 (-0.3 %); above the mean: 5.4 % -> 5.1 %
+calculation, best seed of each FPGA: 2680 -> 2576 (-3.9 %, -104 cycles)
+calculation, seed 1 alone: 2680 -> 2576 (-3.9 %)
+calculation, widest distance between the seeds of one FPGA, first: 0
+calculation, widest distance between the seeds of one FPGA, second: 0
+longest program of a core above the mean of its FPGA (324 cores), first: 9.9-14.4 %
+longest program of a core above the mean of its FPGA (324 cores), second: 10.4-13.7 %
+period with the exchange: 2679 -> 2971 (+10.9 %, +292 cycles)
+period, seed 1 alone: 2679 -> 2971 (+10.9 %)
+first: longest exchange road 2634, period 2679; FPGAs held by their own calculation: 1 3
+second: longest exchange road 2971, period 2971; FPGAs held by their own calculation: none
+last sends, first, FPGA 0: 526
+last sends, first, FPGA 1: 113
+last sends, first, FPGA 2: 626
+last sends, first, FPGA 3: 660
+last sends, first, FPGA 4: 707
+last sends, first, FPGA 5: 619
+last sends, first, FPGA 6: 668
+last sends, first, FPGA 7: 710
+last sends, first: all 113-710; the two latest FPGAs 7 and 4: 707-710; the other six: 113-668; from the latest to the other six: 42 with the best seed, 42 with the worst
+last sends, second, FPGA 0: 773
+last sends, second, FPGA 1: 611
+last sends, second, FPGA 2: 652
+last sends, second, FPGA 3: 867
+last sends, second, FPGA 4: 915
+last sends, second, FPGA 5: 1047
+last sends, second, FPGA 6: 612
+last sends, second, FPGA 7: 579
+last sends, second: all 579-1047; the two latest FPGAs 5 and 4: 915-1047; the other six: 579-867; from the latest to the other six: 180 with the best seed, 180 with the worst
+== ops-L5 -> ops-L5-split2
+fullest FPGA: 540598 -> 533513 (-1.3 %); above the mean: 6.8 % -> 5.4 %
+calculation, best seed of each FPGA: 2322 -> 2680 (+15.4 %, +358 cycles)
+calculation, seed 1 alone: 2620 -> 2680 (+2.3 %)
+calculation, widest distance between the seeds of one FPGA, first: 354
+calculation, widest distance between the seeds of one FPGA, second: 0
+longest program of a core above the mean of its FPGA (324 cores), first: 10.3-25.5 %
+longest program of a core above the mean of its FPGA (324 cores), second: 9.9-14.4 %
+period with the exchange: 2890 -> 2679 (-7.3 %, -211 cycles)
+period, seed 1 alone: 2890 -> 2679 (-7.3 %)
+first: longest exchange road 2890, period 2890; FPGAs held by their own calculation: 6
+second: longest exchange road 2634, period 2679; FPGAs held by their own calculation: 1 3
+last sends, first, FPGA 0: 858 885 940
+last sends, first, FPGA 1: 695 662 662
+last sends, first, FPGA 2: 777 679 677
+last sends, first, FPGA 3: 609 566 608
+last sends, first, FPGA 4: 720 679 631
+last sends, first, FPGA 5: 605 590 604
+last sends, first, FPGA 6: 778 755 694
+last sends, first, FPGA 7: 966 1026 999
+last sends, first: all 566-1026; the two latest FPGAs 7 and 0: 858-1026; the other six: 566-778; from the latest to the other six: 188 with the best seed, 248 with the worst
+last sends, second, FPGA 0: 526
+last sends, second, FPGA 1: 113
+last sends, second, FPGA 2: 626
+last sends, second, FPGA 3: 660
+last sends, second, FPGA 4: 707
+last sends, second, FPGA 5: 619
+last sends, second, FPGA 6: 668
+last sends, second, FPGA 7: 710
+last sends, second: all 113-710; the two latest FPGAs 7 and 4: 707-710; the other six: 113-668; from the latest to the other six: 42 with the best seed, 42 with the worst
+== words-L5 -> words-L5-split2
+fullest FPGA: 520295 -> 531903 (+2.2 %); above the mean: 2.8 % -> 5.1 %
+calculation, best seed of each FPGA: 2266 -> 2576 (+13.7 %, +310 cycles)
+calculation, seed 1 alone: 2392 -> 2576 (+7.7 %)
+calculation, widest distance between the seeds of one FPGA, first: 304
+calculation, widest distance between the seeds of one FPGA, second: 0
+longest program of a core above the mean of its FPGA (324 cores), first: 10.6-14.1 %
+longest program of a core above the mean of its FPGA (324 cores), second: 10.4-13.7 %
+period with the exchange: 2622 -> 2971 (+13.3 %, +349 cycles)
+period, seed 1 alone: 2641 -> 2971 (+12.5 %)
+first: longest exchange road 2622, period 2622; FPGAs held by their own calculation: none
+second: longest exchange road 2971, period 2971; FPGAs held by their own calculation: none
+last sends, first, FPGA 0: 631 689 651
+last sends, first, FPGA 1: 635 672 671
+last sends, first, FPGA 2: 617 621 609
+last sends, first, FPGA 3: 717 764 698
+last sends, first, FPGA 4: 623 642 609
+last sends, first, FPGA 5: 618 604 628
+last sends, first, FPGA 6: 610 614 606
+last sends, first, FPGA 7: 623 597 582
+last sends, first: all 582-764; the two latest FPGAs 3 and 1: 635-764; the other six: 582-689; from the latest to the other six: 9 with the best seed, 75 with the worst
+last sends, second, FPGA 0: 773
+last sends, second, FPGA 1: 611
+last sends, second, FPGA 2: 652
+last sends, second, FPGA 3: 867
+last sends, second, FPGA 4: 915
+last sends, second, FPGA 5: 1047
+last sends, second, FPGA 6: 612
+last sends, second, FPGA 7: 579
+last sends, second: all 579-1047; the two latest FPGAs 5 and 4: 915-1047; the other six: 579-867; from the latest to the other six: 180 with the best seed, 180 with the worst
