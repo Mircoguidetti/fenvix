@@ -1,8 +1,9 @@
 """Checks that the tests are enough: no rule and no check in the code can disappear without a test noticing.
 
-  rules    `rules.txt` holds §3 of the plan word for word, in pieces: each piece is either a rule, with the faults of `prove.py` that break it, or
-           says why it is not one. A changed or new sentence in the plan, a rule without a fault, or a fault that no rule names: fails.
-           (That the faults are caught is proved by `prove.py guasti`.)
+  rules    `rules.txt` holds §3 of the plan of the first part word for word, `rules_batches.txt` §2 of that of the batches, in pieces: each piece is
+           either a rule, with the faults of `prove.py` or `test_batches.py` that break it, or says why it is not one. A changed or new sentence in the
+           plan, a rule without a fault, or a fault that no rule names: fails.
+           (That the faults are caught is proved by `prove.py guasti` and `test_batches.py faults`.)
   errors   every error type written in `controlla4.py` really comes out when finished programs are damaged on purpose, and no damaged program
            that gives different results passes the check.
   mutants  every statement and every operation of the compiler is changed by machine, one at a time, in the ways listed in `Mutant`: either a test
@@ -32,29 +33,32 @@ import tempfile
 import time
 
 import prove as P
+import batches
+import check_batches
 import controlla4
 import golden
 import isa as ISA
 import modello_rif
 import processi as PR
+import test_batches as TB
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLAN = os.path.join(HERE, '..', '..', '..', 'docs', 'rtl-fpga', 'compilatore-v4', 'PIANO-compilatore-v4.md')
-MODULES = {m.__name__: m for m in (P.morti, P.fronte, P.dividi4, P.tempi, P.registri4, P.documento, P.C, PR, controlla4)}
+PLANS = os.path.join(HERE, '..', '..', '..', 'docs', 'rtl-fpga', 'compilatore-v4')
+MODULES = {m.__name__: m for m in (P.morti, P.fronte, P.dividi4, P.tempi, P.registri4, P.documento, P.C, PR, controlla4, batches, check_batches)}
 
 
 # ---- rules ----
 
-def _section_3():
-    with open(PLAN, encoding='utf-8') as h:
+def _section(plan, n):
+    with open(os.path.join(PLANS, plan), encoding='utf-8') as h:
         t = h.read()
-    return ' '.join(t[re.search(r'^## 3\.', t, re.M).start():re.search(r'^## 4\.', t, re.M).start()].split())
+    return ' '.join(t[re.search(rf'^## {n}\.', t, re.M).start():re.search(rf'^## {n + 1}\.', t, re.M).start()].split())
 
 
-def read_rules():
+def read_rules(file):
     """rules.txt -> [(faults or None, reason or None, text of the plan)]."""
     pieces = []
-    with open(os.path.join(HERE, 'rules.txt'), encoding='utf-8') as h:
+    with open(os.path.join(HERE, file), encoding='utf-8') as h:
         for line in h.read().splitlines():
             if line.startswith('[faults] '):
                 pieces.append((line[9:].split('; '), None, []))
@@ -63,30 +67,35 @@ def read_rules():
             elif line.startswith('> '):
                 pieces[-1][2].append(line[2:])
             elif line and not line.startswith('# '):
-                raise SystemExit(f'rules.txt: cannot parse this line: {line}')
+                raise SystemExit(f'{file}: cannot parse this line: {line}')
     return [(g, m, ' '.join(' '.join(x).split())) for g, m, x in pieces]
 
 
 def rules():
     """-> what is wrong."""
-    pieces, plan = read_rules(), _section_3()
+    return _rules('rules.txt', 'PIANO-compilatore-v4.md', 3, P.GUASTI, 'prove.py') + \
+        _rules('rules_batches.txt', 'PIANO-lotti-invii.md', 2, TB.FAULTS, 'test_batches.py')
+
+
+def _rules(file, plan_file, section, faults_, where):
+    pieces, plan = read_rules(file), _section(plan_file, section)
     wrong, at = [], 0
     for faults, why, x in pieces:                             # the pieces, one after the other, are §3
         if not x or not plan.startswith(x, at):
-            return [f'rules.txt is no longer §3 of the plan. In the plan: "{plan[at:at + 80]}", in rules.txt: "{x[:80]}"']
+            return [f'{file} is no longer §{section} of {plan_file}. In the plan: "{plan[at:at + 80]}", in {file}: "{x[:80]}"']
         at += len(x)
         at += plan[at:at + 1] == ' '
         if not faults and not why:
             wrong.append(f'neither a fault nor a reason: {x[:80]}')
     if at != len(plan):
-        wrong.append(f'the end of §3 is missing in rules.txt: "{plan[at:at + 80]}"')
-    known = {x[0]: x[1] for x in P.GUASTI}
-    if len(known) != len(P.GUASTI):
+        wrong.append(f'the end of §{section} is missing in {file}: "{plan[at:at + 80]}"')
+    known = {x[0]: x[1] for x in faults_}
+    if len(known) != len(faults_):
         wrong.append('two faults with the same name')
     used = {n for g, _m, _x in pieces for n in g or ()}
-    wrong += [f'fault not in prove.py: {n}' for n in sorted(used - set(known))]
-    wrong += [f'fault of §3 that no rule names: {n}' for n, r in known.items() if r.startswith('3') and n not in used]
-    print(f'rules: {len(pieces)} pieces of §3, {sum(bool(g) for g, _m, _x in pieces)} with their faults ({len(used)} different), '
+    wrong += [f'fault not in {where}: {n}' for n in sorted(used - set(known))]
+    wrong += [f'fault of §{section} that no rule names: {n}' for n, r in known.items() if r.startswith(str(section)) and n not in used]
+    print(f'rules: {len(pieces)} pieces of §{section} of {plan_file}, {sum(bool(g) for g, _m, _x in pieces)} with their faults ({len(used)} different), '
           f'{sum(bool(m) for _g, m, _x in pieces)} that are not rules')
     return wrong
 
@@ -878,6 +887,16 @@ def _tests(module):
             yield 'errors', lambda s=s: errors(range(s, s + 5), 1)
         yield 'command line', once(P.riga_di_comando)
         return
+    if module in ('batches', 'check_batches'):
+        first = (('cuts', TB.cuts, 60), ('pace', TB.pace, 6)) if module == 'batches' else (('every error', TB.every_error, 1), ('queues', TB.queues, 40), ('pace', TB.pace, 6))
+        for name, f, a in (*first, ('programs', TB.program, 20), ('check', TB.check_one, 30), ('one FPGA shorter', lambda _s: TB.one_fpga_shorter(), 1), ('command', TB.command, 1),
+                           ('programs', TB.with_moves, 60), ('disk', TB.disk, 10), ('cuts', TB.cuts, 600), ('queues', TB.queues, 200), ('pace', TB.pace, 60)):
+            for s in range(a):
+                yield name, lambda f=f, s=s: f(s)
+        for n in golden.names():
+            if n.startswith('early'):
+                yield 'golden', lambda n=n: golden.check([n])
+        return
     if module in ('fronte', 'dividi4', 'compila4'):             # short, and made for the memories
         for name, f in (('together', P.together), ('rooms', P.rooms), ('three ways', P.three_ways), ('own memories', P.own_memories), ('second partition', P.second_partition), ('sure splits', P.sure_splits), ('ceilings', P.ceilings), ('second try', P.second_try), ('busy', P.busy_cores)):
             yield name, once(f)
@@ -892,6 +911,11 @@ def _tests(module):
                            ('room', P.room_uno, 0, 20), ('disco', P.disco_uno, 0, 10), ('disco_ferma', P.disco_ferma, 0, 8)):
         for s in range(start, a):
             yield name, lambda f=f, s=s: f(s)
+    if module in ('compila4', 'tempi', 'registri4'):          # the lines for the batches
+        for name, f, a in (('roads', TB.roads, 200), ('programs', TB.program, 20), ('programs', TB.with_moves, 60), ('disk', TB.disk, 25), ('stopped', TB.stopped, 3),
+                           ('command', TB.command, 1)):
+            for s in range(a):
+                yield name, lambda f=f, s=s: f(s)
     for s in (105, 216, 238):                                 # network full: exactly full of copies; too many constants for delays to be enough; full to the last register
         yield 'riparto', lambda s=s: P.riparto_uno(s)
     for s in (16, 35):                                        # memories in the wrong cores, seen only on disk
@@ -993,9 +1017,9 @@ def mutants(processes, modules, include_listed=False, say=print, functions=(), p
 
 # ---- the reasons of mutants.txt, measured ----
 
-GROUND = {**dict.fromkeys(MODULES, [f'random {s}' for s in range(200, 9000)] + [f'rich {s}' for s in range(200, 1200)]),      # not those `golden` already has
+GROUND = {**dict.fromkeys(MODULES, [f'random {s}' for s in range(200, 9000)] + [f'rich {s}' for s in range(200, 1200)] + [f'early {s}' for s in range(150, 1150)]),      # not those `golden` already has
           'controlla4': [f'checker {s}' for s in range(60, 460)]}
-ON_DISK = [f'command {s}' for s in range(60, 140)]            # lines that only the command line runs
+ON_DISK = [f'command {s}' for s in range(60, 140)] + [f'early-command {s}' for s in range(40, 80)]            # lines that only the command line runs
 MOST, RARE = 1000, 2500                                       # chips for one line; all of them if no more than RARE reach it
 
 

@@ -2103,7 +2103,7 @@ def opzioni(_s=0):
                             '--L', 9, '--R', 1024, '--Rn', 128, '--processi', 3)
         guarda(used == [3], f'--processi 3: {used}')
         guarda(not e and r['opzioni'] == {'NX': 3, 'NY': 2, 'N': 5, 'semi': [2, 4], 'passi': [2, 1], 'L': 9, 'R': 1024, 'Rn': 128,
-                                          'tieni_parole': False, 'sposta': True}, f'opzioni: {e} {r and r["opzioni"]}')
+                                          'tieni_parole': False, 'sposta': True, 'exchange': 0, 'batches_per_pair': 2, 'row_cost': 0}, f'opzioni: {e} {r and r["opzioni"]}')
         guarda(r and r['F'] == 2 and {(c['p'], c['seme'], c['passi']) for c in r['candidati']} == {(p, s, q) for p in (0, 1) for s in (2, 4) for q in (1, 2)},
                'candidati diversi da quelli chiesti')
         guarda(tolti == ['morto', 'morto2'] and r['stato_tolto'] == 2, f'--osserva: tolti {tolti}')
@@ -2125,7 +2125,7 @@ def opzioni(_s=0):
         e, r, tolti = corri('--F', 1, '--toro', '3x2', '--tieni-stato-morto', '--processi', 1, '--passi', 2)
         guarda(not e and tolti == [] and r['F'] == 1, f'--tieni-stato-morto: {e} {tolti}')
         guarda(r and r['opzioni'] == {'NX': 3, 'NY': 2, 'N': 4, 'semi': [1, 2, 3], 'passi': [2], 'L': 14, 'R': 2048, 'Rn': 256, 'tieni_parole': False,
-                                      'sposta': False}, f'valori di serie: {r and r["opzioni"]}')
+                                      'sposta': False, 'exchange': 0, 'batches_per_pair': 2, 'row_cost': 0}, f'valori di serie: {r and r["opzioni"]}')
         e, r, _t = corri('--toro', '3x2')
         guarda(not e and r['F'] == 8, f'valore di serie di --F: {e} {r and r["F"]}')
         guarda(used[-1] == 2, f'default of --processi: {used[-1]}')
@@ -2531,8 +2531,8 @@ def dopo_nodi(cambia):
     def metti():
         vero = tempi.nodi
 
-        def nodi(W, div, L, esporta):
-            P = vero(W, div, L, esporta)
+        def nodi(W, div, L, esporta, exchange=0):
+            P = vero(W, div, L, esporta, exchange)
             cambia(P, W)
             return P
         tempi.nodi = nodi

@@ -6,7 +6,10 @@ After a change made on purpose: run `--write`, look at which cases changed, and 
 
 The fingerprints hold for the tools of `strumenti/ambiente.sh` (KaHyPar 1.3.7): another version may partition in another way.
 
-Usage: python golden.py [--write] [--processes 4]        exits with 1 if anything differs (a quarter of a minute with 4 processes)
+`--against FILE` compares with the fingerprints of before the batches (the `golden.txt` of the commit that closes the first part), leaving out only what
+is in `ADDED`: this is test L1 of PIANO-lotti-invii.md.
+
+Usage: python golden.py [--write | --against FILE] [--processes 4]        exits with 1 if anything differs (half a minute with 4 processes)
 """
 import argparse
 import collections
@@ -19,6 +22,7 @@ import random
 import re
 import sys
 import tempfile
+from fractions import Fraction
 
 import prove as P
 import controlla4
@@ -28,6 +32,11 @@ import processi as PR
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, 'golden.txt')
 TIMES = {'secondi', 'secondi_sposta', 'memoria', 't_div', 'tempo', 'secondi_div'}      # what changes from one run to the next
+
+
+# what the batches added to what comes out without --exchange: the options, the numbers of a candidate, the report and the file
+ADDED = {'exchange', 'batches_per_pair', 'row_cost', 'sends', 'period', 'batches', 'collection', 'out.batches.json'}
+left_out = set(TIMES)
 
 
 # ---- the chips ----
@@ -75,6 +84,14 @@ def rich_case(s):
     names = [d['nome'] for d in [*f.regs.values(), *f.mems.values()]]
     how = r.random()
     return f, F, o, dict(tieni_stato=how < .3, osserva=r.sample(names, min(2, len(names))) if how > .7 else [])
+
+
+def early_case(s):
+    """a rich chip with at least two FPGAs, --exchange, and batches that cost something three times out of four."""
+    f, F, o, kw = rich_case(s + 1000)
+    r = random.Random(7 * s + 1)
+    o.exchange, o.batches_per_pair, o.row_cost = r.choice([1, 7, 30, 150, 2000]), r.randint(1, 7), Fraction(r.choice([0, 1, Fraction(47, 10), 12]))
+    return f, max(F, r.choice([2, 3, 5, 8])), o, kw
 
 
 def sparse_reads():
@@ -135,13 +152,15 @@ def edges():
 def canonical(x):
     """the same value as plain lists and texts, without times and in an order that does not depend on the run."""
     if isinstance(x, dict):
-        return [[canonical(k), canonical(v)] for k, v in sorted(x.items(), key=lambda kv: str(kv[0])) if k not in TIMES]
+        return [[canonical(k), canonical(v)] for k, v in sorted(x.items(), key=lambda kv: str(kv[0])) if k not in left_out]
     if isinstance(x, (set, frozenset)):
         return sorted(map(canonical, x), key=str)
     if isinstance(x, (list, tuple)):
         return [canonical(y) for y in x]
     if x is None or isinstance(x, (int, float, str, bool)):
         return x
+    if isinstance(x, Fraction):
+        return str(x)
     if isinstance(x, dividi4.D.Divisione):
         return [x.NX, x.NY, x.km1, canonical(x.core), canonical(x.mem_core), getattr(x, 'urgenti', None)]
     raise TypeError(f'{type(x).__name__} in a result: say in `canonical` what to look at')
@@ -174,6 +193,8 @@ def in_memory(f, F, o, kw):
     front = info['fronte']
     rest = [said, info['tolti'], info['provate_a_spostare'], front.info, front.stati, [x and x.testo() for x in front.pezzi], front.chip.testo(),
             [q and [q.esporta, q.arrivi, q.non_lette] for q in front.fpga], info['conti'], info['candidati'], info['scelti'], info['prima_di_spostare']]
+    if 'batches' not in left_out:
+        rest += [info['batches'], info['batches_facts']]
     return sha([doc, sorted(prog.items())]), sha(canonical(rest))
 
 
@@ -186,6 +207,7 @@ def command_line(f, F, o, kw, processes):
         a = ['compila4.py', chip, '--F', F, '--toro', f'{o.NX}x{o.NY}', '--memorie-ogni', o.N, '--semi', *o.semi, '--passi', max(o.passi), '--L', o.L, '--R', o.R,
              '--Rn', o.Rn, '--processi', processes, '--uscita', out]
         a += ['--anche-un-passo'] * (len(o.passi) > 1) + ['--sposta'] * o.sposta + ['--tieni-parole'] * o.tieni_parole + ['--tieni-stato-morto'] * kw.get('tieni_stato', False)
+        a += ['--exchange', o.exchange, '--batches', o.batches_per_pair, '--row-cost', o.row_cost] if o.exchange else []
         a += ['--osserva', *kw['osserva']] if kw.get('osserva') else []
         before, sys.argv, said, code = sys.argv, list(map(str, a)), io.StringIO(), 0
         try:
@@ -233,7 +255,7 @@ def checker(s):
 
 def names():
     """the cases, those that see most first: `kind number`, or `edge name`."""
-    numbered = [[f'{kind} {s}' for kind, top in (('rich', 200), ('random', 200), ('command', 60)) for s in range(a, min(b, top))]
+    numbered = [[f'{kind} {s}' for kind, top in (('rich', 200), ('random', 200), ('command', 60), ('early', 150), ('early-command', 40)) for s in range(a, min(b, top))]
                 for a, b in ((0, 5), (5, 20), (20, 60), (60, 200))]
     return numbered[0] + [f'edge {n}' for n in edges()] + sum(numbered[1:], []) + FOUND
 
@@ -256,17 +278,21 @@ def fingerprint(name):
         return '/'.join(checker(s))
     if kind == 'random':
         return '/'.join(in_memory(*P.caso(s)))
+    if kind == 'early':
+        return '/'.join(in_memory(*early_case(s)))
+    if kind == 'early-command':
+        return '/'.join(command_line(*early_case(s + 500), 1 + s % 2))
     return '/'.join(in_memory(*rich_case(s)) if kind == 'rich' else command_line(*rich_case(s + 500), 1 + s % 2))
 
 
-def read():
-    with open(FILE, encoding='utf-8') as h:
+def read(file=None):
+    with open(file or FILE, encoding='utf-8') as h:
         return dict(line.rsplit(' | ', 1) for line in h.read().splitlines() if not line.startswith('#'))
 
 
-def check(some):
+def check(some, file=None):
     """-> counters, as every test of `prove.py`."""
-    fixed, count = read(), collections.Counter()
+    fixed, count = read(file), collections.Counter()
     for n in some:
         now = fingerprint(n)
         count['same as when they were fixed' if fixed.get(n) == now else 'SBAGLIATO'] += 1
@@ -274,11 +300,11 @@ def check(some):
     return count
 
 
-def check_all(processes):
-    todo, count = [*dict.fromkeys(names() + CHECKER)], collections.Counter()
-    for _a, c in PR.in_processi(check, [todo[i::40] for i in range(40)], processes):
+def check_all(processes, file=None):
+    todo, count = [n for n in dict.fromkeys(names() + CHECKER) if not file or not n.startswith('early')], collections.Counter()
+    for _a, c in PR.in_processi(lambda some: check(some, file), [todo[i::40] for i in range(40)], processes):
         count += c
-    for n in set(read()) - set(todo):
+    for n in set(read(file)) - set(todo):
         count['SBAGLIATO'] += 1
         count[f'{n}: fixed but no longer tried'] += 1
     return count
@@ -287,6 +313,7 @@ def check_all(processes):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--write', action='store_true', help='fix the fingerprints of today')
+    a.add_argument('--against', metavar='FILE', help='the fingerprints of before the batches: without what they added')
     a.add_argument('--processes', type=int, default=4)
     x = a.parse_args()
     P.tempi.libreria()
@@ -299,7 +326,9 @@ def main():
             h.write('# case | fingerprints (see golden.py). Written by `golden.py --write`: never by hand.\n' + ''.join(f'{n} | {now[n]}\n' for n in todo))
         print(f'{len(todo)} cases written, {sum(old.get(n) != now[n] for n in todo)} new or different: {[n for n in todo if old.get(n) != now[n]][:20]}')
         return
-    count = check_all(x.processes)
+    if x.against:
+        left_out.update(ADDED)
+    count = check_all(x.processes, x.against)
     for k, n in sorted(count.items()):
         print(f'   {n:6d}  {k}')
     print('ALL GOOD' if not count['SBAGLIATO'] else 'FAILED')

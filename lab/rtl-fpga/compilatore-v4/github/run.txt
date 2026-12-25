@@ -1,1 +1,1 @@
-round 20: a read left out twice, short searches
+round 20: first part and batches together
