@@ -1,0 +1,18 @@
+1-1 SEEN by directed:1 at cycle 33418
+1-8 SEEN by directed:1 at cycle 2923
+2-8 SEEN by directed:1 at cycle 46581
+2-12 SEEN by directed:2 at cycle 24191
+2-17 SEEN by directed:2 at cycle 22390
+2-18 SEEN by directed:2 at cycle 15073
+2-20 SEEN by directed:1 at cycle 438; directed:2 at cycle 465; wild:21 at cycle 6597; wild:22 at cycle 6614
+2-23 SEEN by directed:2 at cycle 30006
+2-30 SEEN by directed:1 at cycle 48642
+2-33 SEEN by directed:1 at cycle 12723
+3-3 SEEN by directed:2 at cycle 57612
+3-5 SEEN by directed:1 at cycle 50672
+3-12 SEEN by directed:1 at cycle 1960
+3-14 SEEN by directed:2 at cycle 38447
+3-18 SEEN by directed:2 at cycle 16006
+3-20 SEEN by wild:21 at cycle 17121
+3-24 SEEN by directed:2 at cycle 23128
+3-36 SEEN by directed:1 at cycle 25937

@@ -23,12 +23,14 @@ class ErroreInterprete(Exception):
 
 class Interprete:
     def __init__(self, fnx, modo="generato"):
+        fnx, contenuti = fnx.take_images()      # il contenuto iniziale delle memorie, per nome
         self.f = fnx
         self.modo = modo
         self.ingr_nome = {nome: (i, w) for i, nome, w in fnx.ingressi}
         self.I = {i: 0 for i, _n, _w in fnx.ingressi}
         self.R = {i: d["init"] for i, d in fnx.regs.items()}
-        self.M = {i: [0] * d["profondita"] for i, d in fnx.mems.items()}
+        self.M = {i: contenuti[d["nome"]].contents(d["profondita"]) if d["nome"] in contenuti else [0] * d["profondita"]
+                  for i, d in fnx.mems.items()}
         self._ultimo = None
         if modo == "generato":
             self._compila()

@@ -71,6 +71,8 @@ struct Ingresso {
 struct Memoria {
     std::string nome;
     int core, w, prof, ppv, base;
+    bool immagine = false;
+    std::vector<std::pair<long, uint16_t>> contenuto;   // (indirizzo nel core, valore) delle parole che non partono da 0
 };
 
 struct Scambio {
@@ -137,11 +139,14 @@ void limite(bool ok, const char *cosa) {
     if (!ok) throw Errore{std::string("file .fnxm: ") + cosa + " fuori dai limiti"};
 }
 
-Programma leggi(const std::string &testo) {
+// images: chi chiama carica anche il contenuto iniziale delle memorie; se no un file che ne ha uno è un errore
+Programma leggi(const std::string &testo, bool images = false) {
     Lettore r(testo);
     Programma p;
     r.parola("FNXM");
-    if (r.n() != 2) throw Errore{"file .fnxm: versione diversa da 2"};
+    long versione = r.n();
+    if (versione == 102 && !images) throw Errore{"file .fnxm 102: memorie con un contenuto iniziale (immagine), qui non gestito"};
+    if (versione != 2 && versione != 102) throw Errore{"file .fnxm: versione diversa da 2"};
     r.parola("P");
     p.F = r.n(); p.NX = r.n(); p.NY = r.n(); p.R = r.n(); p.W = r.n(); p.P = r.n_largo(); p.L = r.n(); p.vcpl = r.n();
     p.Rn = r.n();                               // 0: programma v1, senza parti
@@ -260,6 +265,33 @@ Programma leggi(const std::string &testo) {
         p.casella[{s.f, s.casella}] = (int)p.scambi.size();
         p.scambi.push_back(s);
     }
+    if (versione == 102) {
+        r.parola("IMAGES");
+        long ni = r.n();
+        limite(ni >= 1 && ni <= nm, "numero di immagini");
+        for (long i = 0; i < ni; i++) {
+            long q = r.n(), voci = r.n();
+            limite(q >= 0 && q < nm, "memoria di un'immagine");
+            Memoria &m = p.memorie[q];
+            limite(!m.immagine && voci >= 0 && voci <= m.prof, "voci di un'immagine");
+            m.immagine = true;
+            for (long j = 0, prima = -1; j < voci; j++) {
+                long e = r.n();
+                limite(e > prima && e < m.prof, "voce di un'immagine");
+                prima = e;
+                for (int k = 0; k < m.ppv; k++) {
+                    long x = r.n();
+                    int alti = m.w - 16 * k;
+                    limite(x >= 0 && x <= 0xFFFF && (alti >= 16 || x >> alti == 0), "valore di un'immagine");
+                    if (x) m.contenuto.push_back({m.base + e * m.ppv + k, (uint16_t)x});
+                }
+            }
+        }
+        r.parola("LOADABLE");
+        for (long i = r.n(); i > 0; i--) { long q = r.n(); limite(q >= 0 && q < nm, "memoria da riempire"); }
+        r.parola("DERIVED");
+        limite(r.n() >= 0, "letture anticipate");
+    }
     r.parola("FINE");
     for (auto &e : p.em) {                     // per il modo veloce: niente ricerche in una mappa a ogni istruzione
         if (e.op == SEND) {
@@ -306,6 +338,8 @@ struct Macchina {
         V.assign(n * p.R, 0); C.assign(n * p.R, 0); M.assign(n * (size_t)p.W, 0);
         for (size_t c = 0; c < n; c++)
             for (auto &iv : p.init[c]) V[c * p.R + iv.first] = (uint16_t)iv.second;
+        for (auto &mm : p.memorie)
+            for (auto &x : mm.contenuto) m(mm.core, (int)x.first) = x.second;
     }
     uint16_t &v(int core, int r) { return V[(size_t)core * p.R + r]; }
     uint8_t &c(int core, int r) { return C[(size_t)core * p.R + r]; }
@@ -650,9 +684,9 @@ const char *fnxm_sorgente() { return SORGENTE_SHA; }
 
 static thread_local std::string errore_caricamento;
 
-void *fnxm_carica(const char *testo) {
+static void *carica(const char *testo, bool images) {
     try {
-        return new Macchina(leggi(testo));
+        return new Macchina(leggi(testo, images));
     } catch (Errore &e) {
         errore_caricamento = e.testo;
     } catch (std::exception &e) {
@@ -660,6 +694,9 @@ void *fnxm_carica(const char *testo) {
     }
     return nullptr;
 }
+void *fnxm_carica(const char *testo) { return carica(testo, false); }
+// per chi sa che le memorie possono avere un contenuto iniziale
+void *fnxm_carica_images(const char *testo) { return carica(testo, true); }
 const char *fnxm_errore_caricamento() { return errore_caricamento.c_str(); }
 void fnxm_libera(void *mm) { delete (Macchina *)mm; }
 

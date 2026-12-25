@@ -1,0 +1,4 @@
+line of before: stops, No such file or directory: '/before/v4/lab/rtl-fpga/fase3/modello/../../../../docs/rtl-fpga/contratti/isa.csv
+line of now: same fingerprint, all.fnxp.json
+line of now: same fingerprint, all.fnxp.bin
+line of now: same fingerprint, all.fnxm

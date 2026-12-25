@@ -1,0 +1,200 @@
+11-0 SEEN by low many random
+11-1 NOT SEEN
+11-2 SEEN by low many random
+11-3 SEEN by many
+11-4 SEEN by low many random
+11-5 NOT SEEN
+11-6 NOT SEEN
+11-7 SEEN by mt-mm_2 short
+11-8 SEEN by low many random
+11-9 NOT SEEN
+11-10 SEEN by low many random
+11-11 SEEN by low many
+11-12 SEEN by low many random
+11-13 SEEN by low many
+11-14 NOT SEEN
+11-15 NOT SEEN
+11-16 SEEN by low many random
+11-17 SEEN by many
+11-18 SEEN by low many random
+11-19 SEEN by low many random
+11-20 SEEN by many
+11-21 SEEN by many
+11-22 NOT SEEN
+11-23 NOT SEEN
+11-24 NOT SEEN
+11-25 SEEN by low many random
+11-26 SEEN by low many random
+11-27 SEEN by low many
+11-28 SEEN by short
+11-29 SEEN by low many random
+11-30 SEEN by low many random
+11-31 SEEN by low many random
+11-32 NOT SEEN
+11-33 SEEN by low many
+11-34 SEEN by low many random
+11-35 NOT SEEN
+11-36 SEEN by low many
+11-37 SEEN by low many random
+11-38 NOT SEEN
+11-39 NOT SEEN
+11-40 NOT SEEN
+11-41 SEEN by many
+11-42 SEEN by low many random
+11-43 NOT SEEN
+11-44 SEEN by low many random
+11-45 SEEN by low many random
+11-46 SEEN by many
+11-47 SEEN by low many random
+11-48 SEEN by mt-mm_2 short
+11-49 SEEN by low many
+12-0 NOT SEEN
+12-1 SEEN by low many
+12-2 SEEN by low many random
+12-3 NOT SEEN
+12-4 SEEN by low many
+12-5 SEEN by many
+12-6 SEEN by many
+12-7 SEEN by many
+12-8 NOT SEEN
+12-9 SEEN by low many
+12-10 SEEN by many
+12-11 SEEN by many
+12-12 SEEN by low many
+12-13 SEEN by low many random
+12-14 NOT SEEN
+12-15 SEEN by low many
+12-16 NOT SEEN
+12-17 SEEN by low many random
+12-18 SEEN by low many random
+12-19 SEEN by many random
+12-20 SEEN by low many random
+12-21 NOT SEEN
+12-22 SEEN by low many
+12-23 SEEN by many random
+12-24 NOT SEEN
+12-25 NOT SEEN
+12-26 SEEN by low many random
+12-27 SEEN by low many random
+12-28 NOT SEEN
+12-29 NOT SEEN
+12-30 NOT SEEN
+12-31 SEEN by low many
+12-32 SEEN by low many random
+12-33 SEEN by low many random
+12-34 SEEN by many
+12-35 SEEN by short
+12-36 NOT SEEN
+12-37 NOT SEEN
+12-38 SEEN by low many random
+12-39 NOT SEEN
+12-40 SEEN by random
+12-41 SEEN by low many random
+12-42 SEEN by low many random
+12-43 SEEN by many random
+12-44 SEEN by low many
+12-45 SEEN by low many random
+12-46 SEEN by low many
+12-47 SEEN by short
+12-48 SEEN by short
+12-49 NOT SEEN
+13-0 SEEN by low many random
+13-1 SEEN by low many random
+13-2 SEEN by low many random
+13-3 SEEN by low many random
+13-4 NOT SEEN
+13-5 SEEN by low many random
+13-6 SEEN by many
+13-7 SEEN by low many random
+13-8 SEEN by short
+13-9 SEEN by low
+13-10 SEEN by short
+13-11 SEEN by low many
+13-12 NOT SEEN
+13-13 SEEN by short
+13-14 SEEN by many
+13-15 NOT SEEN
+13-16 NOT SEEN
+13-17 SEEN by low many random
+13-18 SEEN by low many random
+13-19 SEEN by low many random
+13-20 NOT SEEN
+13-21 NOT SEEN
+13-22 SEEN by low many random
+13-23 SEEN by many
+13-24 SEEN by low many
+13-25 NOT SEEN
+13-26 SEEN by low many random
+13-27 SEEN by many
+13-28 NOT SEEN
+13-29 NOT SEEN
+13-30 SEEN by low many
+13-31 SEEN by many
+13-32 NOT SEEN
+13-33 SEEN by low many random
+13-34 SEEN by low many random
+13-35 NOT SEEN
+13-36 NOT SEEN
+13-37 SEEN by low many random
+13-38 SEEN by low many random
+13-39 SEEN by random
+13-40 NOT SEEN
+13-41 SEEN by low many random
+13-42 NOT SEEN
+13-43 NOT SEEN
+13-44 SEEN by low many random
+13-45 SEEN by random
+13-46 SEEN by low many
+13-47 NOT SEEN
+13-48 SEEN by low many random
+13-49 NOT SEEN
+14-0 SEEN by low many random
+14-1 SEEN by many
+14-2 SEEN by many
+14-3 NOT SEEN
+14-4 SEEN by low many
+14-5 SEEN by many
+14-6 SEEN by many
+14-7 SEEN by low many random
+14-8 NOT SEEN
+14-9 SEEN by low many random
+14-10 NOT SEEN
+14-11 NOT SEEN
+14-12 SEEN by low many random
+14-13 NOT SEEN
+14-14 SEEN by low many random
+14-15 SEEN by low many random
+14-16 SEEN by short
+14-17 SEEN by low many random
+14-18 NOT SEEN
+14-19 SEEN by low many random
+14-20 SEEN by many
+14-21 SEEN by low many
+14-22 SEEN by many
+14-23 SEEN by many
+14-24 SEEN by low many random
+14-25 SEEN by low many random
+14-26 SEEN by low many
+14-27 SEEN by many
+14-28 SEEN by many random
+14-29 NOT SEEN
+14-30 SEEN by low many random
+14-31 NOT SEEN
+14-32 NOT SEEN
+14-33 SEEN by low many random
+14-34 NOT SEEN
+14-35 SEEN by low many random
+14-36 SEEN by low
+14-37 SEEN by low many random
+14-38 SEEN by low
+14-39 SEEN by low many random
+14-40 NOT SEEN
+14-41 SEEN by low many random
+14-42 SEEN by low many random
+14-43 SEEN by low many random
+14-44 NOT SEEN
+14-45 NOT SEEN
+14-46 SEEN by low many random
+14-47 SEEN by mt-mm_2 short
+14-48 SEEN by low many random
+14-49 SEEN by short
