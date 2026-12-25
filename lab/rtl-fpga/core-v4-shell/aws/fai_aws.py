@@ -46,7 +46,7 @@ if not bad:
     bad += ['la maschera non dà la memoria a nessun core'] * (not mask)
     bram = 4.5 * x * y + 102          # Yosys (cl-v4-merge/space_large.py controlla questi due numeri). Le LUT finiscono molto dopo
     bad += [f'servono {uram} URAM, e per noi il chip ne ha 800'] * (uram > 800)
-    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1680: al massimo 350 core'] * (bram > 1680)
+    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: al massimo 342 core'] * (bram > 1644)
 print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM e circa {bram:g} Block RAM')
 sys.exit(bool(bad))
 EOP
@@ -279,8 +279,8 @@ for v in 512 3000 65536; do taglia "$v parole per core: ci vuole una potenza di 
 M239="2048'h7$(printf 'f%.0s' $(seq 59))"        # 239 core con la memoria
 taglia "servono 801 URAM" FNX_CORE_X=17 FNX_CORE_Y=19 "FNX_MASCHERA=$M239"
 taglia "taglia: 14 x 23 core, 239 con la memoria di 32768 parole; 800 URAM" FNX_CORE_X=14 FNX_CORE_Y=23 "FNX_MASCHERA=$M239"
-taglia "servono circa 1681.5 Block RAM" FNX_CORE_X=13 FNX_CORE_Y=27 FNX_PAROLE=1024; taglia "servono circa 1902 Block RAM" FNX_CORE_X=20 FNX_CORE_Y=20 FNX_PAROLE=1024
-taglia "taglia: 14 x 25 core, 1 con la memoria di 1024 parole; 351 URAM e circa 1677 Block RAM" FNX_CORE_X=14 FNX_CORE_Y=25 FNX_PAROLE=1024 "FNX_MASCHERA=2048'h4"
+taglia "servono circa 1645.5 Block RAM" FNX_CORE_X=7 FNX_CORE_Y=49 FNX_PAROLE=1024; taglia "servono circa 1902 Block RAM" FNX_CORE_X=20 FNX_CORE_Y=20 FNX_PAROLE=1024
+taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM e circa 1641 Block RAM" FNX_CORE_X=18 FNX_CORE_Y=19 FNX_PAROLE=1024 "FNX_MASCHERA=2048'h4"
 taglia "taglia: 4 x 2 core, 8 con la memoria di 32768 parole; 24 URAM" "FNX_MASCHERA=2048'hff"
 # e arriva allo user-data come è stata scritta
 O=$(HOME=$T/home FNX_SHA=locale FNX_LOCALE=$RADICE FNX_SOLO_USERDATA=1 FNX_CARTELLA=$T bash $QUI/lancia.sh 2>&1)

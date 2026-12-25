@@ -26,7 +26,7 @@ YOSYS = os.environ.get('FNX_YOSYS', '/home/claude/strumenti/venv-yosys/bin/yowas
 V4 = [x.strip() for x in open(os.path.join(QUI, 'sorgenti.txt')) if x.strip() and x[0] != '#']
 OGGI = ['lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v', 'lab/rtl-fpga/fase3/rtl/fnx_core.sv']
 VOCI = ('LUT', 'LUTRAM', 'SRL', 'FF', 'BRAM36', 'URAM', 'DSP')
-LUT_CHIP, BRAM_CHIP, BRAM_LIBERE, URAM_LIBERE = 1303680, 2016, 1680, 800     # BRAM e URAM libere con la shell: CONFRONTO-D4.md; per le LUT si suppone la stessa parte (STIMATO)
+LUT_CHIP, LUT_LIBERE, BRAM_LIBERE, URAM_LIBERE = 1303680, 1034432, 1644, 800     # libere con la shell: contate da Vivado il 24/12 (lavori-lanciabili/synthesis_numbers.csv)
 SOGLIA = 0.90
 LIVELLI_COPIA = 3                                           # logica prima del filo che va a tutti i core
 # quanto può essere più lento del core di oggi, con ogni filo: quello che ha solo la v4 deve stare nel 95 % della regola; gli altri nel 10 %
@@ -251,8 +251,7 @@ if __name__ == '__main__':
     lut = t8['LUT'] + t8['LUTRAM'] + t8['SRL'] + resto['LUT'] + resto['LUTRAM'] + resto['SRL']
     bram, oggi = t8['BRAM36'] + max(0, resto['BRAM36']), ris['core di oggi'][0]
     uram = t8['URAM'] + max(0, resto['URAM'])
-    lut_libere = LUT_CHIP * BRAM_LIBERE / BRAM_CHIP
-    righe += ['', f'8 x 8: {lut:.0f} LUT in tutto ({100 * lut / LUT_CHIP:.1f} % del chip, {100 * lut / lut_libere:.1f} % di quelle libere, se la shell tiene delle LUT la stessa parte che delle BRAM)',
+    righe += ['', f'8 x 8: {lut:.0f} LUT in tutto ({100 * lut / LUT_CHIP:.1f} % del chip, {100 * lut / LUT_LIBERE:.1f} % di quelle libere)',
               f'8 x 8: {uram:g} URAM, {100 * uram / URAM_LIBERE:.1f} % delle {URAM_LIBERE} libere (soglia {100 * SOGLIA:.0f} %): {"ci sta" if uram <= SOGLIA * URAM_LIBERE else "SOPRA LA SOGLIA"}',
               f'8 x 8: {bram:g} BRAM36, {100 * bram / BRAM_LIBERE:.1f} % delle {BRAM_LIBERE} libere (soglia {100 * SOGLIA:.0f} %): {"ci sta" if bram <= SOGLIA * BRAM_LIBERE else "SOPRA LA SOGLIA"}',
               f'core di oggi, 64: {64 * (oggi["LUT"] + oggi["LUTRAM"] + oggi["SRL"])} LUT, {64 * oggi["BRAM36"]:g} BRAM36, senza nodi, ponte e macchina']

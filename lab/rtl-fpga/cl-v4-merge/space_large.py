@@ -19,8 +19,9 @@ import stima_yosys as stima  # noqa: E402
 SIZES = ((16, 16), (19, 14), (18, 18))                              # 256, 266, 324 cores
 # name: (words for each core, one core out of ... has its memory)
 MEMORY = {'16,384 words in every core': (16384, 1), '16,384 words in 1 core of 4': (16384, 4), '32,768 words in 1 core of 4': (32768, 4)}
-CHIP = dict(LUT=stima.LUT_CHIP, BRAM36=stima.BRAM_LIBERE, URAM=stima.URAM_LIBERE)      # BRAMs and URAMs: those that the shell of AWS leaves free
+CHIP = dict(LUT=stima.LUT_LIBERE, BRAM36=stima.BRAM_LIBERE, URAM=stima.URAM_LIBERE)      # those that the shell of AWS leaves free
 ASKED = 0.92                                                        # block RAMs with 324 cores: the estimate that the assignment asks to redo
+VIVADO = 32                                                         # block RAMs of collection and delivery together, counted by Vivado on 24/12 (32 + 32 halves)
 AGREE = 0.05                                                        # how far the two ways may be on the LUTs
 V4 = stima.V4
 P = {'core': (V4, 'fnx4_core', ''), 'core, 32,768 words': (V4, 'fnx4_core', '-GW=32768'), 'core without memory': (V4, 'fnx4_core', '-GMEM=0'),
@@ -120,7 +121,11 @@ def main():
             if any(abs(ways[0][k] - ways[1][k]) > 1e-9 for k in ('BRAM36', 'URAM')):
                 bad.append(f'{n} cores, {name}: the two ways do not have the same memories')
             if n == 324 and every == 1:
-                lines.append(f'  block RAMs: {100 * ways[0]["BRAM36"] / CHIP["BRAM36"]:.1f} % of the free ones; the estimate to redo was {100 * ASKED:.0f} %')
+                smaller = ways[0]['BRAM36'] - sum(central(p, n)['BRAM36'] for p in CENTRAL) + VIVADO
+                lines.append(f'  block RAMs: {100 * ways[0]["BRAM36"] / CHIP["BRAM36"]:.1f} % of the free ones; {100 * smaller / CHIP["BRAM36"]:.1f} % if collection and delivery take '
+                             f'{VIVADO}, as in Vivado on 24/12; the estimate to redo was {100 * ASKED:.0f} %')
+                if abs(smaller / CHIP['BRAM36'] - ASKED) > 0.01:
+                    bad.append(f'the {100 * ASKED:.0f} % of the assignment is not found again')
     # `lancia.sh` stops when these block RAMs are not there, and does not look at the LUTs
     launch = lambda n: 4.5 * n + 102
     most = max(n for n in range(1, 2049) if launch(n) <= CHIP['BRAM36'])
@@ -128,7 +133,7 @@ def main():
     lines.append(f'the largest that `lancia.sh` lets through, {most} cores: second way {", ".join(f"{k} {there[k]:.0f} = {100 * there[k] / CHIP[k]:.1f} %" for k in CHIP)}')
     if any(abs(add((1, line(n)), (1, r['exchange']))['BRAM36'] - launch(n)) > 1e-9 for n in (4, 256, most)) or there['LUT'] > CHIP['LUT']:
         bad.append('the count of `lancia.sh` is not this one, or the LUTs end before the block RAMs')
-    lines.append(f'percentages: of the {CHIP["LUT"]} LUTs of the whole chip (the shell takes some of them: how many is not known here), of the {CHIP["BRAM36"]} block RAMs and {CHIP["URAM"]} URAMs that the shell leaves free')
+    lines.append(f'percentages: of the {CHIP["LUT"]} LUTs, {CHIP["BRAM36"]} block RAMs and {CHIP["URAM"]} URAMs that the shell leaves free, counted by Vivado on 24/12')
     lines.append('NOT PASSED: ' + '; '.join(bad) if bad else f'the two ways agree: same memories, LUTs within {100 * AGREE:.0f} %')
     print('\n'.join(lines))
     if a.save:

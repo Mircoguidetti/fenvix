@@ -40,7 +40,7 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
 
 ## Lancio e raccolta (li fa Mirco, in AWS CloudShell; costi e tempi nel piano, §5)
 0. **Prima, Claude, gratis.** Con la taglia che si vuole pagare: `python3 aws/prova_design.py --taglia "<core in x> <core in y> <parole> <maschera senza 2048'h>"` (1-2 minuti anche con 266 core). Apre la cartella che Vivado leggerebbe e controlla
-   lati, parole ed elenco dei core con memoria: i rapporti della corsa non distinguono 4 × 2 da 2 × 4, né le parole fino a 16.384. `lancia.sh` guarda anche che ci stiano: al massimo 350 core (Block RAM) e 800 URAM.
+   lati, parole ed elenco dei core con memoria: i rapporti della corsa non distinguono 4 × 2 da 2 × 4, né le parole fino a 16.384. `lancia.sh` guarda anche che ci stiano: al massimo 342 core (Block RAM) e 800 URAM.
 1. **Lancio.** Fra le 18 e le 20 ora italiana: così l'ora limite e l'ultima ora cadono di giorno, il giorno dopo. CloudShell si apre nella regione us-east-1. `<commit>` è quello scritto nel messaggio a Mirco. I comandi con un commit di prima non si usano più.
    ```
    export FNX_SHA=<commit> FNX_CORE_X=<core in x> FNX_CORE_Y=<core in y> FNX_PAROLE=<parole per core> FNX_MASCHERA="<maschera>"; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/lancia.sh | bash

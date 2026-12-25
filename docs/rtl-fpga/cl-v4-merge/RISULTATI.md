@@ -21,12 +21,12 @@ Le modifiche di E2 sono nelle cartelle vere: il core con programma e dati nelle 
 | 2 | i 271 programmi dalla CL intera | **271 giusti, 0 sbagliati**; altri 29 non si compilano per queste misure, come in E2 |
 | 2 | `prove4.py`: contro il modello, affiancato al core di prima, con la memoria a caso | 2.022 programmi più 20 fatti apposta, tre volte, **0 sbagliati** |
 | 2 | ponte, registro 0x30, `rst` dei core, scambio pieno | tutte passate |
-| 2 | guasti della CL (`run_faults.py`) | **183 su 183 come devono essere: 179 presi, e 4 che non cambiano niente e infatti non si vedono** (il perché di ognuno è in `run_faults.py`, `SAME`), in 8 parti su GitHub (corsa 51682277577, circuito del commit 5d21c288, che dopo non è cambiato); le stesse prove senza guasto passano. Registri in `lab/rtl-fpga/cl-v4-exchange/results/` |
+| 2 | guasti della CL (`run_faults.py`) | **183 su 183 come devono essere: 179 presi, e 4 che non cambiano niente e infatti non si vedono** (il perché di ognuno è in `run_faults.py`, `SAME`), in 8 parti su GitHub (corsa 51682277577, circuito del commit 5d21c288, che non è cambiato fino a K1); le stesse prove senza guasto passano. Registri in `lab/rtl-fpga/cl-v4-exchange/results/` al commit 653ecef1 |
 | 2 | guasti del core, lista intera (`core-v4/guasti4.py`) | **179 presi su 179** |
-| 2 | un guasto messo nel **file vero**, una prova alla volta | **5 guasti nei quattro file, ognuno visto da solo da ogni prova che legge quel file** (12 prove); senza guasto le 11 prove passano (`fault_in_real_file.py`, esito in `lab/rtl-fpga/cl-v4-merge/results/faults.txt`) |
+| 2 | un guasto messo nel **file vero**, una prova alla volta | **5 guasti nei quattro file, ognuno visto da solo da ogni prova che legge quel file** (12 prove); senza guasto le 11 prove passano (`fault_in_real_file.py`, esito in `lab/rtl-fpga/cl-v4-merge/results/faults.txt` al commit 653ecef1) |
 | 3 | comandi AWS: `fai_aws.py --controlla`, `prova_rapporti.py`, `test_aws_finto.sh`, `test_macchina.sh`, `test_collect.py` | passano tutti. Nei file che la macchina scarica c'è lo scambio e non l'anello. Con il top, il ponte, l'involucro o il core di prima, o con un file vuoto, `lancia.sh` **si ferma prima di chiamare AWS** |
 | 3 | la cartella che leggerebbe Vivado, aperta con Yosys (`prova_design.py`) | lo scambio c'è, l'anello no; 4 errori messi apposta, visti |
-| 4 | `regola.py` legge le righe vecchie della sintesi pagata del 24/12 | sì; `--prova` passa e le frasi nei quattro documenti non sono cambiate |
+| 4 | `regola.py` legge le righe nel formato vecchio, quello della sintesi pagata del 24/12 | sì, con righe scritte per la prova: il file vero non è nel repository; `--prova` passa e le frasi nei quattro documenti non sono cambiate |
 | 5 | le prove di chi usa questi file da fuori | passano, lanciate da una copia fuori dal repository e senza cambiare i loro file: `exchange-shell/run_tests.py` (tutti i gruppi; i 271 programmi 2 volte, 0 sbagliati), i 271 programmi più 8 con l'errore apposta sui core veri di `scambio-pcim/all_tests.py real`, le prove brevi di `f2-exchange-prep/run_tests.py`, `prova_mappa` di `fase3/banco/test_cl.py` |
 
 **Due scelte da rivedere, prese qui o nell'incarico.** La memoria nelle URAM ha nei rapporti un numero suo, fuori dal confronto con la strada B; se è lei la più lenta, `regola.py` lo scrive. Per il conto della strada B quel caso non è nella tabella: si decide con gstack prima di cambiare strada o di pagare.
@@ -54,11 +54,11 @@ Un numero in un registro che non c'entra toglie il livello in più: lo sceglie Y
 Quindi nessuna classe è lenta per colpa del codice, ma il margine è poco: con questi numeri `passo` e scambio stanno sul limite, e con Vivado il percorso vero lo dice solo la sintesi. Una catena lunga scritta apposta si vede in tutte e quattro (`--prova-lenti`).
 
 ### Quanto costa (Yosys: MISURATO, per Vivado STIMATO)
-Con 8 × 8 core: 164.267 LUT (12,6 % del chip), 422 Block RAM (25,1 % di quelle libere), 128 URAM (16 %). Per core: 5 Block RAM e 2 URAM, come in E2; prima erano 21 e 0.
+Con 8 × 8 core: 164.267 LUT (12,6 % del chip), 422 Block RAM (25,7 % di quelle libere), 128 URAM (16 %). Per core: 5 Block RAM e 2 URAM, come in E2; prima erano 21 e 0.
 
 ## 2. K1
 **La coda.** La coda degli invii (`XSEND`) di ogni core stava in una Block RAM quasi vuota: 512 posti da 16 bit. Adesso sta nelle LUT. È cambiata una riga del core: la lettura ha ancora il suo registro, quindi i tempi in cicli sono gli stessi.
-**La taglia.** Core in x, core in y, parole di memoria per core e maschera delle memorie si scrivono nel comando di lancio. `lancia.sh` non ha valori di riserva: se un numero manca, è scritto male o la maschera nomina un core che non c'è, si ferma prima di chiamare AWS. La macchina li scrive in `fnx4_sizes.vh`, da cui il top prende le sue misure, e i rapporti li contano nel circuito costruito: se sono diversi da quelli chiesti è un errore, e la regola non decide. `lancia.sh` si ferma anche se i core chiesti non ci stanno: al massimo 350 core per le Block RAM, e 800 URAM.
+**La taglia.** Core in x, core in y, parole di memoria per core e maschera delle memorie si scrivono nel comando di lancio. `lancia.sh` non ha valori di riserva: se un numero manca, è scritto male o la maschera nomina un core che non c'è, si ferma prima di chiamare AWS. La macchina li scrive in `fnx4_sizes.vh`, da cui il top prende le sue misure, e i rapporti li contano nel circuito costruito: se sono diversi da quelli chiesti è un errore, e la regola non decide. `lancia.sh` si ferma anche se i core chiesti non ci stanno: al massimo 342 core per le Block RAM, e 800 URAM.
 Due cose i rapporti non le vedono, i lati (4 × 2 e 2 × 4 sono uguali) e le parole fino a 16.384: le guarda `prova_design.py --taglia`, da lanciare prima di pagare. Con 19 × 14 = 266 core è stata provata.
 **La regola** (`regola.py`) vale per 64 core. Con un altro numero di core dà i clock e dice che con la tabella non si decide: vale `CONFRONTO-D4.md` §5 punto 4.
 
@@ -66,13 +66,13 @@ Due cose i rapporti non le vedono, i lati (4 × 2 e 2 × 4 sono uguali) e le par
 | --- | --- | --- |
 | 3 | la cartella che leggerebbe Vivado, aperta con Yosys senza dargli parametri (`prova_design.py`) | due taglie, 4 × 2 core con 32.768 parole e 2 × 5 con 8.192: core in x e in y, parole, ed elenco dei core con memoria **sono quelli chiesti**; 12 errori messi apposta, visti. Fra questi il valore giusto nel file ma non usato dal top |
 | 3 | rapporti (`prova_rapporti.py`) | core, URAM e core con memoria contati nella rete; 16 errori messi apposta, visti, compreso il numero copiato dal comando |
-| 3 | comandi (`test_aws_finto.sh`, `test_macchina.sh`, `test_collect.py`) | passano tutti. 51 taglie mancanti, scritte male, impossibili o troppo grandi: si ferma ogni volta prima di chiamare AWS; 3 al limite partono (14 × 25 = 350 core parte, 13 × 27 = 351 no) |
-| 4 | `regola.py --prova` | passa; le righe della sintesi del 24/12 danno le stesse frasi di prima |
+| 3 | comandi (`test_aws_finto.sh`, `test_macchina.sh`, `test_collect.py`) | passano tutti. 51 taglie mancanti, scritte male, impossibili o troppo grandi: si ferma ogni volta prima di chiamare AWS; 3 al limite partono (18 × 19 = 342 core parte, 7 × 49 = 343 no) |
+| 4 | `regola.py --prova` | passa; le righe nel formato della sintesi del 24/12 danno le stesse frasi di prima |
 | 6 | i 2.022 programmi, contro il modello | 2.022 programmi più 20 fatti apposta, **0 sbagliati**; lo stesso affiancato al core di prima di E2 e con le memorie che partono a caso: 0 sbagliati |
 | 6 | il core affiancato a quello di E2, a ogni ciclo | gli stessi 2.042 programmi, 13,8 milioni di cicli, **nessuna differenza**; una coda sbagliata apposta si vede |
 | 6 | guasti del core, lista intera (`guasti4.py`) | **179 presi su 179** |
 | 6 | guasti della CL, 9 in più sulla coda, sulla taglia e su 32.768 parole | **192 su 192 come devono essere: 188 presi, e gli stessi 4 di prima che non cambiano niente** (8 parti su GitHub, corsa 51701565621, circuito del commit 9dc83739, che dopo non è cambiato); senza guasto le stesse prove passano |
-| 6 | un guasto messo nel **file vero** del core, una prova alla volta | la coda sbagliata, e 32.768 parole che diventano 16.384: visti da ogni prova che legge quel file |
+| 6 | un guasto messo nel **file vero**, una prova alla volta | 8 guasti nei cinque file, ognuno visto da solo da ogni prova che la lista di `fault_in_real_file.py` gli dà. I nuovi: la coda sbagliata (vista da `model` e `pair-e2`), 32.768 parole che diventano 16.384 (`wide-memory`), un altro numero di core in `fnx4_sizes.vh` (`large`). Senza guasto le 14 prove passano. Esito in `cl-v4-merge/results/faults.txt` |
 | 6 | Yosys, per core | **4,5 Block RAM** (erano 5) e 2 URAM; 1.380 LUT di logica invece di 1.324, e 640 LUT usate come memoria invece di 448: 248 LUT in più in tutto |
 | 7 | la maschera | uguale a quella di `memory_mask.py` in 3.523 casi, rifatta da capo dalla sua regola (`memory_mask_check.py`) |
 | 7 | URAM con 8 × 8 core, memoria in 1 su 4 | **80** con 16.384 parole e **96** con 32.768, come nel conto a mano (64 + 16, 64 + 32), e nei core giusti. Due errori apposta, visti |
@@ -94,21 +94,21 @@ Il core da solo è il 6-8 % più lento di quello di E2, e uguale a quello di pri
 I percorsi della coda arrivano a 1,81 / 2,41 / 3,01 ns, meno della metà del più lungo. `space.py` li controlla da soli: se crescono più del 2 % la prova fallisce. Due percorsi allungati apposta li vede. Il limite, 2 % più del circuito di prima, non è stato alzato.
 
 ### Quanto costa adesso, con 8 × 8 core
-MISURATO con Yosys, STIMATO per Vivado (`stima_yosys.py`): 180.127 LUT (13,8 % del chip; con il core di E2 erano 164.267), **390 Block RAM (23,2 % di quelle libere; erano 422)** e 128 URAM (16 %). Nessuna classe di percorsi è oltre il suo limite in tutte e quattro le CL gemelle.
+MISURATO con Yosys, STIMATO per Vivado (`stima_yosys.py`): 180.127 LUT (17,4 % di quelle libere; con il core di E2 erano 164.267), **390 Block RAM (23,7 % di quelle libere; erano 422)** e 128 URAM (16 %). Nessuna classe di percorsi è oltre il suo limite in tutte e quattro le CL gemelle.
 
 ### 256, 266 e 324 core
-MISURATO con Yosys sui pezzi, STIMATO per Vivado (`cl-v4-merge/space_large.py`, esito in `cl-v4-merge/results/space_large.txt`). Block RAM e URAM sono in percento di quelle che la shell di AWS lascia libere (1.680 e 800), le LUT di tutte quelle del chip: quante ne tiene la shell qui non si sa.
+MISURATO con Yosys sui pezzi, STIMATO per Vivado (`cl-v4-merge/space_large.py`, esito in `cl-v4-merge/results/space_large.txt`). Le percentuali sono di quello che la shell di AWS lascia a noi: 1.034.432 LUT, 1.644 Block RAM e 800 URAM, contate da Vivado nella sintesi del 24/12 (`lavori-lanciabili/SINTESI-V4-24-12.md`, RIPORTATO).
 
 | Core | LUT, due modi | Block RAM | URAM, memoria ovunque | URAM, memoria in 1 su 4 (16.384 / 32.768 parole) |
 | --- | --- | --- | --- | --- |
-| 16 × 16 = 256 | 48,9 % / 50,4 % | 1.254 = 74,6 % | 512 = 64,0 % | 320 = 40,0 % / 384 = 48,0 % |
-| 19 × 14 = 266 | 53,8 % / 52,3 % | 1.299 = 77,3 % | 532 = 66,5 % | 332 = 41,5 % / 398 = 49,8 % |
-| 18 × 18 = 324 | 64,5 % / 63,3 % | **1.560 = 92,9 %** | 648 = 81,0 % | 405 = 50,6 % / 486 = 60,8 % |
+| 16 × 16 = 256 | 61,6 % / 63,6 % | 1.254 = 76,3 % | 512 = 64,0 % | 320 = 40,0 % / 384 = 48,0 % |
+| 19 × 14 = 266 | 67,8 % / 66,0 % | 1.299 = 79,0 % | 532 = 66,5 % | 332 = 41,5 % / 398 = 49,8 % |
+| 18 × 18 = 324 | 81,3 % / 79,7 % | **1.560 = 94,9 %** | 648 = 81,0 % | 405 = 50,6 % / 486 = 60,8 % |
 
-- **Il 92 % dell'incarico, a 324 core, è confermato: 92,9 %.** Ci sta, ma sopra la soglia del 90 % che usiamo nelle nostre stime (`stima_yosys.py`): che Vivado ci riesca lo dice solo la sintesi. Il limite sono le Block RAM, non le URAM né le LUT.
+- **A 324 core le Block RAM sono al 94,9 %, contro il 92 % dell'incarico.** La differenza sta nella raccolta e nella consegna: Yosys ne conta 85, Vivado il 24/12 ne ha usate 32. Con quel numero si ritrova il 92 % (91,7 %). In tutti e due i casi ci stanno, ma sopra la soglia del 90 % che usiamo nelle nostre stime: che Vivado ci riesca lo dice solo la sintesi. Il limite sono le Block RAM, non le URAM né le LUT.
 - **I due modi.** Il primo somma i pezzi. Il secondo prolunga la retta fra due CL intere, 3 × 3 e 5 × 5. Danno le stesse memorie, e LUT entro il 3,2 %.
 - **Sono conti prolungati, non sintesi intere.** Yosys ha 4 GB e una CL di 6 × 6 non ci passa. Le rette ridanno i pezzi e le CL misurati a parte entro il 3,3 % sulle LUT, e uguali sulle memorie.
-- Il conto con cui `lancia.sh` si ferma (4,5 Block RAM per core più 102) è lo stesso di questa tabella. A 350 core, il massimo che lascia partire, le Block RAM sono al 99,8 %: per il conto ci stanno, che Vivado ci riesca non è detto.
+- Il conto con cui `lancia.sh` si ferma (4,5 Block RAM per core più 102) è lo stesso di questa tabella. A 342 core, il massimo che lascia partire, le Block RAM sono al 99,8 %: per il conto ci stanno, che Vivado ci riesca non è detto.
 
 **Una possibilità, non fatta:** Rocket e lr10 hanno usato al più 85 e 60 posti dei 512 della coda (RIPORTATO). Una coda più corta costerebbe meno LUT, ma varrebbe solo per i chip provati. Il valore resta 512.
 
@@ -124,3 +124,4 @@ Skill gstack `review` completa, e un revisore esterno nuovo ogni volta, con solo
 | K1 | 2, `187ee8ad` | 0 / 0 / 1 / 3 | 0 / 1 / 0 / 0 | non pulito per il revisore esterno, corretti tutti. L'alto, visto da tutti e due: con 324 core, se Vivado si ferma prima di piazzare, `regola.py` usava ancora la tabella dei 64 e poteva dire "strada B" |
 | K1 | 3, `1a405848`, solo le correzioni | 0 / 0 / 0 / 2 | 0 / 0 / 1 / 3 | **pulito per tutti e due**, corretti anche il medio e i bassi. Il medio: con uno spazio in più nella riga della taglia, `regola.py` tornava alla tabella dei 64 core |
 | K1 | 4, `5d2945c3`, solo le correzioni | 0 / 0 / 0 / 1 | 0 / 0 / 2 / 0 | **pulito per tutti e due**, corretti i medi e il basso. I medi: `regola.py` leggeva male anche le altre righe se una copia ne cambiava gli spazi; e nel conto delle taglie grandi una parte entrava uguale nei due modi, adesso la controllano due CL intere con la memoria in un core solo |
+| K1 | 5, `9ec866d0`, correzioni e numeri | 0 / 0 / 0 / 2 | 0 / 0 / 1 / 2 | **pulito per tutti e due**, corretti il medio e i bassi. Il medio: le percentuali usavano le Block RAM libere di una stima vecchia (1.680) e non quelle contate da Vivado il 24/12 (1.644); il massimo di `lancia.sh` scende da 350 a 342 core |

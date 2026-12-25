@@ -1,8 +1,12 @@
+# Every case of fault_in_real_file.py on the circuit of K1. On GitHub Actions, run 51701565621 (commit 9dc83739), but for "core, memory", which ran here: there Yosys stopped while it was starting
 no fault: every test must pass
   ok    model: passes
   ok    pair: passes
+  ok    pair-e2: passes
   ok    sizes:0: passes
   ok    faults: passes
+  ok    wide-memory:0: passes
+  ok    large:0: passes
   ok    space: passes
   ok    bridge: passes
   ok    reset: passes
@@ -11,12 +15,18 @@ no fault: every test must pass
   ok    mirror:0: passes
   ok    lint: passes
 fault in lab/rtl-fpga/core-v4/rtl/fnx4_core.sv: the quarters of a row upside down in the writes
-  ok    model: WRONG the core alone, model: 1 programs, 1 wrong (1 because  ... the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 125 s; quarters (0, {'NX': 3, 'NY': 2, 'L': 3, 'DP': 12, 'DT': 3}): DifferenzaRTL: stato diverso,
-  ok    pair: WRONG the core alone, pair: different: mem_q; different: h_r ... _rd; different: mem_q; different: h_rd; 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 143 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vc
+  ok    model: WRONG the core alone, model: 1 programs, 1 wrong (1 because  ... the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 42 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: stato diverso, FPGA 0 cor
+  ok    pair: WRONG the core alone, pair: 1 programs, 1 wrong (1 because t ... he circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 45 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vcy
+  ok    pair-e2: WRONG the core alone, pair-e2: 1 programs, 1 wrong (1 becaus ... e the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 37 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vcy
   ok    sizes:0: WRONG sizes 0: Difference: different state, FPGA 0 core 0, address 0x40008: machine 55417, model 48113
-  ok    faults: WRONG nothing changed, tests model pair: the core alone, mod ... el: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 220 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: stato diverso, FPGA 0 co
+  ok    faults: WRONG nothing changed, tests model pair: the core alone, mod ... el: 1 programs, 1 wrong (1 because the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 60 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: stato diverso, FPGA 0 cor
+fault in lab/rtl-fpga/core-v4/rtl/fnx4_core.sv: a bit of the queue of the XSENDs wrong
+  ok    model: WRONG the core alone, model: 55 programs, 1 wrong (1 because ...  the circuit differs), 587902 cycles, 63256 writes, 240 pairs of quarters, 156 s; limiti (): DifferenzaRTL: ciclo vero 2693, FPGA 0 (Vcycle 1 ciclo 845): lotto 0
+  ok    pair-e2: WRONG the core alone, pair-e2: 1 programs, 1 wrong (1 becaus ... e the circuit differs), 0 cycles, 0 writes, 0 pairs of quarters, 56 s; quarters (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): DifferenzaRTL: ciclo vero 0, FPGA 0 (Vcy
+fault in lab/rtl-fpga/core-v4/rtl/fnx4_core.sv: only 16,384 words, one URAM
+  ok    wide-memory:0: WRONG wide-memory 0: Difference: different state, FPGA 1 core 0, address 0x42f8f: machine 11552, model 0
 fault in lab/rtl-fpga/core-v4/rtl/fnx4_core.sv: the data are not sent to the URAMs
-  ok    space: NOT PASSED: core with the URAMs: over the limits; no ram_sty ... le on the data: it cannot be made from the real file: ('fnx4_core.sv', '(* ram_style = "ultra" *) logic [63:0] mem [', 0); the C
+  ok    space: NOT PASSED: core: over the limits; no ram_style on the data: ...  it cannot be made from the real file: ('fnx4_core.sv', '(* ram_style = "ultra" *) logic [63:0] mem [', 0); the C
 fault in lab/rtl-fpga/core-v4-shell/rtl/fnx4_cl.sv: the reset of the cores at another address
   ok    bridge: WRONG the tests of core-v4-shell/prove_ponte.py on the bridg ... ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^; AssertionError
   ok    reset: WRONG register 0x30 and bit 4 of 0x08: ERROR at cycle 121: 0x30 is 1, the reset of the machine 0
@@ -25,6 +35,8 @@ fault in lab/rtl-fpga/core-v4-shell/rtl/fnx4_per_cl.sv: the halves of a word exc
   ok    port: WRONG the host port of the machine: ERRORE al ciclo 80: registro del core dopo il reset letto 0, atteso 3d34
   ok    mirror:0: WRONG mirror 0: Difference: cycle 189493: machine stuck
 fault in lab/rtl-fpga/core-v4-shell/rtl/fnx_cl_f2.sv: a wire of the exchange too narrow
-  ok    lint: WRONG lint: the files of the CL and of the tests: as they sh ... ould be; %Warning-WIDTHEXPAND: /tmp/cl-v4-merge-teknhdj6/top/lab/rtl-fpga/core-v4-shell/rtl/fnx_cl_f2.sv:88:18: Input port connection 'tx_a' expects 8 bits on the pin connection, but pin connection's VARREF 'tx_a' generates 7 bits.; %Warning-WIDTH
+  ok    lint: WRONG lint: the files of the CL and of the tests: as they sh ... ould be; %Warning-WIDTHEXPAND: /tmp/cl-v4-merge-td7e6z0_/top/lab/rtl-fpga/core-v4-shell/rtl/fnx_cl_f2.sv:90:18: Input port connection 'tx_a' expects 8 bits on the pin connection, but pin connection's VARREF 'tx_a' generates 7 bits.; %Warning-WIDTH
   ok    mirror:0: WRONG mirror 0: Difference: cycle 189493: machine stuck
-every test sees the fault in the real file, alone, 3403 s
+fault in lab/rtl-fpga/core-v4-shell/rtl/fnx4_sizes.vh: another number of cores
+  ok    large:0: WRONG large 0: NonAdatto: il core costruito ha NX = 7, il programma è fatto per 8
+no fault: all the tests pass; with a fault: every test sees it in the real file, alone
