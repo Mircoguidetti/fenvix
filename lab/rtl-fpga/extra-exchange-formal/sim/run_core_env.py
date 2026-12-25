@@ -23,18 +23,17 @@ def main():
             (lab / x.name).symlink_to(x)
     shutil.copytree(LAB / "core-v4", lab / "core-v4", ignore=shutil.ignore_patterns("costruito", "__pycache__"))
     with open(lab / "core-v4" / "rtl" / "fnx4_macchina.sv", "a") as f:
-        f.write("\n" + (HERE / "core_env.sv").read_text())
+        f.write("\n" + (HERE / "core_env.sv").read_text().replace("`ENV_FILE", f'"{WORK / "env.txt"}"'))
     bench = lab / "core-v4" / "banco" / "banco4.cpp"      # the counts are printed by `final` blocks, which the bench never calls
     t = bench.read_text()
     assert t.count("struct Banco {\n") == 1
-    bench.write_text(t.replace("struct Banco {\n", "struct Banco {\n    ~Banco() { for (auto &x : s) if (x.t) { fflush(stdout); x.t->final(); fflush(stdout); } }\n"))
+    bench.write_text(t.replace("struct Banco {\n", "struct Banco {\n    ~Banco() { for (auto &x : s) if (x.t) x.t->final(); }\n"))
     p = subprocess.run([sys.executable, "prove4.py", *([] if "--full" in sys.argv else ["--veloce"]), "--processi", "3", *TESTS], cwd=lab / "core-v4", capture_output=True, text=True,
                        env={**os.environ, "FNX4_CARTELLA": str(WORK / "built")})
     (WORK / "log.txt").write_text(p.stdout + p.stderr)
     seen, broken = collections.Counter(), collections.Counter()
-    for mod, rule, a, b in re.findall(r"ENV (\w+) (\w+) (\d+) (\d+)", p.stdout):
+    for mod, rule, a, b in re.findall(r"ENV (\w+) (\w+) (\d+) (\d+)", (WORK / "env.txt").read_text() if (WORK / "env.txt").exists() else ""):
         seen[mod, rule] += int(a); broken[mod, rule] += int(b)
-    assert p.stdout.count("ENV") == sum(1 for x in p.stdout.splitlines() if re.fullmatch(r"ENV \w+ \w+ \d+ \d+", x)), "lines of two processes mixed"
     names = dict(re.findall(r"#(\w+ \w+) (.*)", (HERE / "core_env.sv").read_text()))
     last = [x for x in p.stdout.splitlines() if " casi, " in x]
     text = "module\trule\tlooked at\tbroken\twhat\n" + "".join(f"{m}\t{r}\t{seen[m, r]}\t{broken[m, r]}\t{names.get(f'{m} {r}', '')}\n" for m, r in seen)

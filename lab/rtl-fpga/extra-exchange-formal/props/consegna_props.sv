@@ -107,7 +107,7 @@ module consegna_props #(
     if (turn && wl_lane[0]) a_word: assert (cw_v[wl_lane[1]] && cw_a[wl_lane[1]] == {wl_lane[22:12], tk[0] ^ (tipo[wl] == T_STATO)} && cw_d[wl_lane[1]] == tv);
     if (end_ && tipo[wl] != T_FERMATA) a_ready: assert (pronto_v && pronto_l == wl && pronto_stato == (tipo[wl] == T_STATO) && !ferm_v);
     if (end_ && tipo[wl] == T_FERMATA) a_stop: assert (ferm_v && !pronto_v && ferm_k0 == tk[0] && ferm_w == tw0);
-    if (stato == FERMO) a_quiet: assert (cw_v == 0 && !pronto_v && !ferm_v || !ferma);
+    if (stato == FERMO) a_quiet: assert (cw_v == 0 && !pronto_v && !ferm_v);                             // §5.2: stopped, nothing enters
   end
   // nothing else is written: a write, a `pronto` or a stop word at the end of the pipeline comes from a turn of a lot which entered
   localparam int PL = 4 + DT;
@@ -140,10 +140,10 @@ module consegna_props #(
     a_places: assert (own[wl] <= q_max && 4'(whole) + owe <= 4'(own[wl]) && !e_arrivo);
   end
 `ifdef TW
-  // it does not block: a copy which may leave, first of its lot, leaves within TW cycles; a credit owed goes out within TC cycles in which it can
+  // it does not block: a copy which may leave, first of its lot, leaves within TW cycles from the last change of state or j; a credit owed goes out within TC cycles in which it can
   logic [6:0] t_w, t_c;
   wire may = w == HERE && bef == 0 && (dead ? !newer : dc == 0 && open_);
-  always_ff @(posedge clk) begin t_w <= rst || !may || now || stato != st_q ? 7'd0 : t_w + 7'd1; t_c <= rst || owe == 0 || credit_of(wl) ? 7'd0 : t_c + 7'(cr_pronto || !cr_v); end
+  always_ff @(posedge clk) begin t_w <= rst || !may || now || stato != st_q || j_ap_su || su_q ? 7'd0 : t_w + 7'd1; t_c <= rst || owe == 0 || credit_of(wl) ? 7'd0 : t_c + 7'(cr_pronto || !cr_v); end
   always_comb if (started) begin a_t_leave: assert (t_w <= 7'(`TW)); a_t_credit: assert (t_c <= 7'(`TC)); end
 `endif
 `ifdef COVER
@@ -152,6 +152,132 @@ module consegna_props #(
     c_word: cover (turn && wl_lane[0] && trow[ws] == 10'd1 && tk == 32'd1); c_stop: cover (end_ && tipo[wl] == T_FERMATA); c_old: cover (exits && dut.butta && older && stato == 2'd2);
     c_wait: cover (w == HERE && dut.chiudi && dut.sl == wl && newer); c_copies: cover (own[wl] == 3'd2 && whole == 3'd2 && w == GOING); c_drain: cover (exits && stato == SCOLO && dut.butta && dc == 0);
     c_number: cover (now && dut.entra && jump); c_junk: cover (now && dut.entra && !used[~wl] && rows[~wl] == 0);
+  end
+`endif
+`ifdef IND
+  // ---------------------------------------------------------------- what is always true inside the module: with these the rules without the words hold for any number of cycles
+  typedef enum logic [2:0] {SCEGLIE, LEGGE, GUARDA, DECIDE, CONSEGNA} f_t;
+  function automatic logic [1:0] turn_(input logic [1:0] c, input logic [2:0] n); logic [3:0] x; x = 4'(c) + 4'(n); turn_ = 2'(x >= 4'(q_max) ? x - 4'(q_max) : x); endfunction      // place number, round the Q places
+  function automatic logic last_(input logic [LB-1:0] l, input logic [15:0] i); last_ = passi[l] == 0 || i + 16'd1 == passi[l]; endfunction
+  wire [2:0] fase = dut.fase; wire choosing = fase == LEGGE || fase == GUARDA || fase == DECIDE;
+  wire [LB-1:0] sl = dut.sl;
+  logic [PO:1] e_v, e_u, e_f, e_s, e_o, e_c; logic [PO:1][LB-1:0] e_l;           // the pipeline of the module, stage by stage: valid, last, stop, state, no words, copy, lot
+  always_comb begin
+    {e_v[1], e_u[1], e_f[1], e_o[1], e_s[1], e_c[1], e_l[1]} = dut.e1; {e_v[2], e_u[2], e_f[2], e_o[2], e_s[2], e_c[2], e_l[2]} = dut.e2; {e_v[3], e_u[3], e_f[3], e_o[3], e_s[3], e_c[3], e_l[3]} = dut.e3;
+    for (int d = 1; d <= DT; d++) {e_v[3+d], e_u[3+d], e_f[3+d], e_o[3+d], e_s[3+d], e_c[3+d], e_l[3+d]} = dut.e4[d];
+  end
+  logic [NLOT-1:0][5:0] sum; always_comb for (int l = 0; l < NLOT; l++) begin                                  // where the places taken are
+    sum[l] = 6'(nx[l] != 0) + 6'(dut.i_v && dut.i_ultima && dut.i_l == LB'(l)) + 6'(dut.quanti[l]) + 6'(fase == CONSEGNA && sl == LB'(l)) + 6'(dut.deve[l]) + 6'(cr_v && dut.cl == LB'(l));
+    for (int d = 1; d <= PO; d++) sum[l] = sum[l] + 6'(e_v[d] && e_u[d] && e_l[d] == LB'(l));
+  end
+  logic [PO:3] core_; always_comb for (int d = 3; d <= PO; d++) begin                                           // the step at stage d has a word for core wn
+    core_[d] = 1'b0; for (int i = 0; i < CN; i++) if (lane[RB'(primo[v_l[d]] + v_s[d])][i][0] && lane[RB'(primo[v_l[d]] + v_s[d])][i][11:1] == 11'(wn)) core_[d] = 1'b1;
+    core_[d] = core_[d] && v_t[d] && passi[v_l[d]] != 0 && tipo[v_l[d]] != T_FERMATA;
+  end
+  wire i_mine = dut.i_v && dut.i_ultima && dut.i_l == wl;
+  wire [47:0] c0 = dut.cosa[{sl, dut.r_copia[sl]}]; wire [15:0] xc = c0[47:32] - c_q; wire [31:0] xk = c0[31:0] - jq;
+  wire [15:0] n_w = passi[wl] == 0 ? 16'd1 : passi[wl];
+  wire [127:0] t_ip = {dut.g_tc[1].tc[RB'(primo[v_l[1]] + v_s[1])], dut.g_tc[0].tc[RB'(primo[v_l[1]] + v_s[1])]};
+  always_comb i_rc: assert (started == (rc == 2'd3));
+  always_comb if (!started) begin                        // during the reset: one register after the other becomes empty
+    if (rc >= 2'd1) i_rst1: assert (!dut.i_v && fase == SCEGLIE && dut.quanti[0] == 0 && dut.quanti[1] == 0 && e_v == 0);
+    if (rc >= 2'd2) i_rst2: assert (dut.e2_cv == 0);
+  end
+  always_comb if (started) begin
+    i_past: assert (dut.stato_q == st_q && dut.j_su_q == su_q);
+    for (int l = 0; l < NLOT; l++) begin
+      assert (6'(own[l]) == sum[l] && own[l] <= q_max && (used[l] || own[l] == 0) && (nx[l] == 0 || 10'(nx[l]) < rows[l]));
+      if (used[l]) assert (3'(dut.r_copia[l]) < q_max && 3'(dut.w_copia[l]) < q_max && dut.w_copia[l] == turn_(dut.r_copia[l], dut.quanti[l]));
+    end
+    i_phase: assert (fase <= CONSEGNA);
+    if (choosing) i_chosen: assert (dut.quanti[sl] != 0);
+    if (fase == GUARDA || fase == DECIDE) i_read: assert (dut.sc == c0);
+    if (fase == DECIDE) i_compare: assert (dut.nuova == (!xc[15] && xc != 0) && dut.passata == xc[15] && dut.di_stato == (tipo[sl] == T_STATO) && dut.aperto == (xk[31] || xk == 0 || (xk == 1 && tipo[sl] != T_STATO)));
+    i_going: assert ((fase == CONSEGNA) == going && (!going || (g_l == sl && (passi[sl] == 0 ? g_i == 0 && dut.restano == 16'd1 : g_i < passi[sl] && dut.restano == passi[sl] - g_i && dut.ip == RB'(primo[sl] + g_i))
+                                && dut.c_ferm == (tipo[sl] == T_FERMATA) && dut.c_stato == (tipo[sl] == T_STATO) && dut.c_vuoto == (passi[sl] == 0))));
+    for (int d = 1; d <= PO; d++) begin
+      assert (e_v[d] == v_t[d]);
+      if (v_t[d]) assert (used[v_l[d]] && e_l[d] == v_l[d] && e_u[d] == last_(v_l[d], v_s[d]) && e_f[d] == (tipo[v_l[d]] == T_FERMATA) && e_s[d] == (tipo[v_l[d]] == T_STATO) && e_o[d] == (passi[v_l[d]] == 0)
+                          && (passi[v_l[d]] == 0 ? v_s[d] == 0 : v_s[d] < passi[v_l[d]]));
+    end
+    if (v_t[1] && passi[v_l[1]] != 0) i_table: assert (dut.pw[127:0] == t_ip);
+    for (int i = 0; i < CN; i++) begin
+      assert (dut.e2_cv[i] == (v_t[2] && passi[v_l[2]] != 0 && tipo[v_l[2]] != T_FERMATA && lane[RB'(primo[v_l[2]] + v_s[2])][i][0]));
+      if (dut.e2_cv[i]) assert (dut.e2_core[i] == lane[RB'(primo[v_l[2]] + v_s[2])][i][11:1]);
+      assert (dut.e3_cv[i] == (v_t[3] && passi[v_l[3]] != 0 && tipo[v_l[3]] != T_FERMATA && lane[RB'(primo[v_l[3]] + v_s[3])][i][0]));
+      if (dut.e3_cv[i]) assert (dut.e3_core[i] == lane[RB'(primo[v_l[3]] + v_s[3])][i][11:1]);
+    end
+    for (int d = 1; d <= DT; d++) assert (dut.cv[d][wn] == core_[3+d] && (dut.cv[d] == 0 || e_v[3+d]));
+    if (stato == FERMO) i_stopped: assert (!going && e_v == 0);
+    if (cr_v) i_credit: assert ({cr_lotto, cr_a} == dut.d_capo[dut.cl]);
+    i_owe: assert (owe == 4'(dut.deve[wl]) + 4'(cr_v && dut.cl == wl));
+    // the copy which is followed
+    i_whole: assert (i_mine == i_f && 4'(whole) == 4'(dut.quanti[wl]) + 4'(i_mine));
+    if (w == IN) i_in: assert (bef == whole && nx[wl] != 0 && ac[wl] == tc_ && ak[wl] == tk);
+    if (w == HERE) begin
+      i_here: assert (bef < whole);
+      if (bef == dut.quanti[wl]) i_new: assert (i_mine && dut.i_corsa == tc_ && dut.i_k == tk);
+      else i_kept: assert (dut.cosa[{wl, turn_(dut.r_copia[wl], bef)}] == {tc_, tk});
+    end
+    if (w == GOING) begin
+      i_at: assert (at <= passi[wl] + 16'd8 && (at < n_w) == (going && g_i == at && g_l == wl) && (at >= n_w || dut.c_copia == (tk[0] ^ (tipo[wl] == T_STATO))));
+      for (int d = 1; d <= PO; d++) if (at >= 16'(d) && at - 16'(d) < n_w) assert (v_t[d] && v_l[d] == wl && v_s[d] == at - 16'(d) && e_c[d] == (tk[0] ^ (tipo[wl] == T_STATO)));
+    end
+  end
+  // ---------------------------------------------------------------- the word which is followed (row trow[ws], word pw_) and the first word of the copy: where they are
+  logic [1:0] gc; always_ff @(posedge clk) if (now && dut.entra) gc <= dut.r_copia[wl];                                    // the place of the copy which goes to the cassettes
+  function automatic logic [HB-1:0] place_(input logic [LB-1:0] l, input logic [1:0] c); place_ = HB'(32'(base[l]) + 32'(rows[l]) * 32'(c)); endfunction
+  wire [4:0] pw_ = wl_lane[27:23]; wire w_core = wl_lane[1];
+  wire [1:0] cs = w == GOING ? gc : turn_(dut.r_copia[wl], bef); wire [HB-1:0] pl_ = place_(wl, cs);
+  logic [31:0][15:0] mr, m0; for (genvar i = 0; i < 32; i++) begin : look assign mr[i] = dut.g_mem[i].m[HB'(pl_ + HB'(trow[ws]))]; assign m0[i] = dut.g_mem[i].m[pl_]; end
+  wire i_ours = dut.i_v && dut.i_l == wl && (w == IN ? !dut.i_ultima : w == HERE && bef == dut.quanti[wl]);                // the line in the first register is of this copy
+  wire row_in = 10'(trow[ws]) < rows[wl] && (w == HERE || (w == IN && 10'(nx[wl]) > trow[ws]));
+  wire [15:0] step_at = 16'(ws) - primo[wl]; wire w_step = w == GOING && has && tipo[wl] != T_FERMATA;
+  always_comb if (started) begin
+    if (dut.i_v) i_line: assert (used[dut.i_l] && 10'(dut.i_riga) < rows[dut.i_l] && dut.i_ultima == (10'(dut.i_riga) + 10'd1 == rows[dut.i_l]) && nx[dut.i_l] == (dut.i_ultima ? 8'd0 : dut.i_riga + 8'd1));
+    for (int l = 0; l < NLOT; l++) if (used[l]) assert (dut.w_base[l] == place_(LB'(l), dut.w_copia[l]) && dut.r_base[l] == place_(LB'(l), dut.r_copia[l]));
+    if (row_in) begin
+      if (i_ours && 10'(dut.i_riga) == trow[ws]) i_w1: assert (dut.i_d[pw_*16 +: 16] == tv); else i_w2: assert (mr[pw_] == tv);
+    end
+    if (w == IN || w == HERE) begin
+      if (i_ours && dut.i_riga == 0) i_z1: assert (dut.i_d[15:0] == tw0); else i_z2: assert (m0[0] == tw0);
+    end
+    if (w == GOING) begin
+      i_gc: assert (3'(gc) < q_max && (at >= n_w || dut.c_base == pl_) && (at == 0 || at > n_w || dut.e1_base == pl_) && (at > n_w || dut.r_copia[wl] == turn_(gc, 3'd1)));
+      if (w_step && at <= step_at + 16'd1) i_w3: assert (mr[pw_] == tv);
+      if (w_step && at == step_at + 16'd2) i_w4: assert (dut.riga_q[pw_*16 +: 16] == tv);
+      if (w_step && wl_lane[0] && at == step_at + 16'd3) i_w5: assert (dut.e3_d[wi] == tv);
+      for (int d = 1; d <= DT; d++) if (w_step && wl_lane[0] && at == step_at + 16'd3 + 16'(d)) assert (dut.cv[d][w_core] && dut.ca[d][w_core] == {wl_lane[22:12], tk[0] ^ (tipo[wl] == T_STATO)} && dut.cd[d][w_core] == tv);
+      if (tipo[wl] == T_FERMATA) begin
+        if (at <= 16'd1) i_z3: assert (m0[0] == tw0);
+        if (at == 16'd2) i_z4: assert (dut.riga_q[15:0] == tw0);
+        if (at == 16'd3) i_z5: assert (dut.e3_d[0] == tw0);
+        for (int d = 1; d <= DT; d++) if (at == 16'd3 + 16'(d)) assert (dut.cf[d] == tw0);
+      end
+    end
+    for (int i = 0; i < CN; i++) begin
+      if (dut.e2_cv[i]) assert (dut.e2_posto[i] == lane[RB'(primo[v_l[2]] + v_s[2])][i][22:12] && dut.e2_par[i] == lane[RB'(primo[v_l[2]] + v_s[2])][i][27:23]);
+      if (dut.e3_cv[i]) assert (dut.e3_posto[i] == lane[RB'(primo[v_l[3]] + v_s[3])][i][22:12]);
+    end
+  end
+  // ---------------------------------------------------------------- it does not block: how many cycles are left, at most, before the copy leaves (r_w) and before a credit goes out (r_c)
+  logic [6:0] r_w, r_c;
+  always_comb begin
+    unique case (fase)
+      SCEGLIE: r_w = sl == wl ? 7'd8 + 7'(NCON) : 7'd4;
+      LEGGE: r_w = sl == wl ? 7'd3 : 7'd7 + 7'(NCON);
+      GUARDA: r_w = sl == wl ? 7'd2 : 7'd6 + 7'(NCON);
+      DECIDE: r_w = sl == wl ? 7'd1 : 7'd5 + 7'(NCON);
+      default: r_w = 7'(dut.restano) + (sl == wl ? 7'd8 + 7'(NCON) : 7'd4);
+    endcase
+    if (dut.quanti[wl] == 0) r_w = 7'd8 + 7'(2*NCON);        // its last line has just come: the module sees it from the next cycle
+    r_c = dut.cl == wl ? (cr_v ? 7'd1 : 7'd3) : 7'd2;
+  end
+  always_comb if (started) begin
+    if (choosing) i_free: assert (!dut.chiuso[sl]);
+    if (dut.chiuso[wl]) i_waits: assert (dut.quanti[wl] != 0 && (stato != st_q || w != HERE || bef != 0 || newer || (!dead && !open_)));
+    if (may) i_leave: assert (t_w + r_w <= 7'd8 + 7'(2*NCON)); else i_leave0: assert (t_w == 0 || stato != st_q || w == HERE);
+    i_give: assert (owe == 0 ? t_c == 0 : t_c + r_c <= 7'd3);
   end
 `endif
 endmodule

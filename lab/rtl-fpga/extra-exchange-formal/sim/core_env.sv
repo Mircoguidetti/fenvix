@@ -14,6 +14,8 @@
 //#passo 9 a credit comes back only after its lot has left
 //#passo 10 a stop word comes only after the preparation
 //#passo 11 the stop words come in order, that of k from period k - 1 on
+//#passo 12 while the run closes, no state lot of a Vcycle after the last one
+//#passo 13 `vuota` of raccolta says no while a lot whose cycles have landed has not left
 //#passo late_in (not a rule) input lots which entered while the run was closing
 //#passo early_stop (not a rule) stop words which came before the first cycle of their period
 //#raccolta 0 no more steps than the table holds, 1-4 copies
@@ -26,6 +28,9 @@
 //#raccolta 7 from the start of the first step which reads it, the head of a queue changes only after a pop
 //#raccolta 8 in a step: a row of its lot, cores which exist, each core and each word once
 //#raccolta 9 a preparation comes only when the steps of the run before are done
+//#raccolta 10 the steps are in order of cycle, and every step has its cycle in the period
+//#raccolta 11 in a period every lot starts once and ends with its last step
+//#raccolta 12 a word of a copy is written once
 //#raccolta runs (not a rule) runs
 //#raccolta runs_without_steps (not a rule) runs of an FPGA which sends nothing
 //#raccolta runs_with_lines_left (not a rule) runs prepared with lines of the run before still going out
@@ -44,8 +49,8 @@
 //#consegna resets_shorter_than_3 (not a rule) resets of 1 or 2 cycles
 `define RULE(N, C) begin seen[N]++; if (!(C)) broken[N]++; end
 
-module passo_env #(parameter int L = 14, parameter int NLOT = 64, parameter int NAG = 256) (
-  input logic clk, rst, avvio, fermi, ha_fermata, j_we, pronto_v, pronto_stato, partito_v, cred_v, ferm_v, ferm_k0, attivo, prep_inizio, via, via_fine,
+module passo_env #(parameter int L = 14, parameter int DP = 2, parameter int NLOT = 64, parameter int NAG = 256) (
+  input logic clk, rst, avvio, fermi, ha_fermata, j_we, pronto_v, pronto_stato, partito_v, cred_v, ferm_v, ferm_k0, racc_vuota, attivo, prep_inizio, via, via_fine,
   input logic [15:0] vcpl, maschera, t, input logic [31:0] n_vcycle, j, j_ap, input logic [2:0] q_max, input logic [$clog2(NAG):0] n_agenda, input logic [$clog2(NLOT):0] n_stato,
   input logic [$clog2(NLOT)-1:0] pronto_l, partito_l, cred_l, input logic [1:0] stato, input logic [23:0] ag [0:NAG-1]
 );
@@ -55,10 +60,11 @@ module passo_env #(parameter int L = 14, parameter int NLOT = 64, parameter int 
   logic [NLOT-1:0] arr = '0, sta = '0, lea = '0;
   int ent [NLOT], emi [NLOT], par [NLOT], crd [NLOT]; int per, fer; logic [31:0] j0; logic [1:0] sq = 0; logic aq = 0;
   logic [15:0] vq, mq; logic [31:0] nq; logic [2:0] qq; logic [$clog2(NAG):0] aaq; logic fq, hq;
+  int land [DP+L][NLOT];                          // lots started, as raccolta knows them: DP + L cycles later
   int unsigned late_in = 0, early_stop = 0;
   always_ff @(posedge clk) begin
     sq <= rst ? FERMO : stato; aq <= avvio; vq <= vcpl; mq <= maschera; nq <= n_vcycle; qq <= q_max; aaq <= n_agenda; fq <= fermi; hq <= ha_fermata;
-    if (rst) begin per <= 0; fer <= 0; j0 <= j; for (int l = 0; l < NLOT; l++) begin ent[l] <= 0; emi[l] <= 0; par[l] <= 0; crd[l] <= 0; end end
+    if (rst) begin per <= 0; fer <= 0; j0 <= j; for (int l = 0; l < NLOT; l++) begin ent[l] <= 0; emi[l] <= 0; par[l] <= 0; crd[l] <= 0; for (int i = 0; i < DP + L; i++) land[i][l] <= 0; end end
     else begin
       if (avvio) begin                            // the agenda is read here, once for every run
         automatic logic [NLOT-1:0] a = '0, s = '0, e = '0; automatic logic good = 1; automatic int n = 0;
@@ -78,7 +84,14 @@ module passo_env #(parameter int L = 14, parameter int NLOT = 64, parameter int 
       if (pronto_v) begin
         `RULE(6, stato != FERMO && !prep_inizio && arr[pronto_l] && pronto_stato == sta[pronto_l])
         `RULE(7, ent[pronto_l] <= int'(j_ap - j0) + 32'(!sta[pronto_l]))
+        if (stato == SCOLO && pronto_stato) `RULE(12, ent[pronto_l] < int'(j - j0))
         if (stato == SCOLO && !pronto_stato) late_in <= late_in + 1;
+      end
+      for (int l = 0; l < NLOT; l++) begin land[0][l] <= emi[l]; for (int i = 1; i < DP + L; i++) land[i][l] <= land[i-1][l]; end
+      if (racc_vuota) begin
+        automatic logic good = 1;
+        for (int l = 0; l < NLOT; l++) if (par[l] != land[DP+L-1][l]) good = 0;
+        `RULE(13, good)
       end
       if (partito_v) `RULE(8, lea[partito_l] && par[partito_l] != emi[partito_l])
       if (cred_v) `RULE(9, crd[cred_l] != par[cred_l])
@@ -98,18 +111,20 @@ module passo_env #(parameter int L = 14, parameter int NLOT = 64, parameter int 
       if (cred_v) crd[cred_l] <= crd[cred_l] + 1;
     end
   end
-  final begin
-    for (int i = 0; i < 12; i++) $display("ENV passo %0d %0d %0d", i, seen[i], broken[i]);
-    $display("ENV passo late_in %0d 0", late_in); $display("ENV passo early_stop %0d 0", early_stop);
-  end
+  int fd;
+  final begin fd = $fopen(`ENV_FILE, "a");
+    for (int i = 0; i < 14; i++) $fdisplay(fd, "ENV passo %0d %0d %0d", i, seen[i], broken[i]);
+    $fdisplay(fd, "ENV passo late_in %0d 0", late_in); $fdisplay(fd, "ENV passo early_stop %0d 0", early_stop);
+  $fclose(fd); end
 endmodule
 
 module raccolta_env #(parameter int N = 9, parameter int CN = 8, parameter int NLOT = 64, parameter int NRAC = 4096, parameter int NRIGHE = 1024) (
   input logic clk, rst, prep_inizio, atterra, atterra_fine, parte, tx_v, tx_pronto, tx_ultima, m_en, input logic [15:0] corsa, input logic [$clog2(NRAC):0] n_passi, input logic [2:0] q_max,
-  input logic [15:0] x_testa [N], input logic [N-1:0] x_togli, input logic [$clog2(NLOT)-1:0] fl_lotto, p_lotto, input logic p_ultimo, input logic [23:0] d_forma [0:NLOT-1], input logic [7:0] p_riga, input logic [18*CN-1:0] lanes, input logic vuota, dp_we, input logic [$clog2(NLOT):0] dp_wa
+  input logic [15:0] x_testa [N], input logic [N-1:0] x_togli, input logic [$clog2(NLOT)-1:0] fl_lotto, p_lotto, input logic p_ultimo, input logic [23:0] d_forma [0:NLOT-1], input logic [7:0] p_riga, input logic [18*CN-1:0] lanes, input logic vuota, dp_we, last_step, input logic [15:0] p_quando, input logic [$clog2(NLOT):0] dp_wa
 );
   int seen [0:19], broken [0:19]; int out [NLOT]; logic [NLOT-1:0] open_ = '0; logic run = 0; int land = 0; logic [15:0] cq; int runs = 0, none = 0, left = 0; logic [NLOT-1:0] used = '0; logic [2:0] qq; logic [$clog2(NRAC):0] nq;
   logic [15:0] hq [N]; logic [N-1:0] popq = '1, goodq = '0; logic [$clog2(NLOT)-1:0] tx_l; int asked [N], popped [N], rd [N];     // places of the queue: asked to pop, popped, last one read
+  logic [31:0] wr [NLOT][256]; logic [NLOT-1:0] ended; logic first = 1; logic [15:0] wq; int len = 0;      // words written of the copy being filled; lots which have ended in this period
   always_ff @(posedge clk) begin
     cq <= corsa; qq <= q_max; nq <= n_passi; hq <= x_testa; popq <= rst ? '1 : x_togli;
     if (m_en) tx_l <= fl_lotto;
@@ -117,14 +132,14 @@ module raccolta_env #(parameter int N = 9, parameter int CN = 8, parameter int N
     if (rst) begin run <= 0; land <= 0; open_ <= '0; goodq <= '0; for (int l = 0; l < NLOT; l++) out[l] <= 0; for (int n = 0; n < N; n++) begin asked[n] <= 0; popped[n] <= 0; rd[n] <= -1; end end
     else begin
       if (prep_inizio) begin
-        run <= 1; land <= 0; runs <= runs + 1; none <= none + 32'(n_passi == 0); left <= left + 32'(tx_v);
+        run <= 1; land <= 0; len <= 0; first <= 1; runs <= runs + 1; none <= none + 32'(n_passi == 0); left <= left + 32'(tx_v);
         `RULE(9, !run || (vuota && land == 0 && !atterra))
         `RULE(0, 32'(n_passi) <= NRAC && q_max >= 1 && q_max <= 4)
       end
       if (run && !prep_inizio && !(vuota && land == 0)) `RULE(2, corsa == cq && q_max == qq && n_passi == nq)
       if (atterra) begin
         `RULE(3, run)
-        land <= atterra_fine ? 0 : land + 1;
+        land <= atterra_fine ? 0 : land + 1; if (atterra_fine) len <= land + 1;
         if (atterra_fine) `RULE(4, 32'(n_passi) <= land + 1)
       end
       if (parte) begin
@@ -145,6 +160,22 @@ module raccolta_env #(parameter int N = 9, parameter int CN = 8, parameter int N
           end
           `RULE(8, good)
         end
+        `RULE(10, (first || p_quando >= wq) && (len == 0 || 32'(p_quando) < len))
+        first <= last_step; wq <= p_quando;
+        begin
+          automatic logic [NLOT-1:0] o = open_, e = first ? '0 : ended;
+          automatic logic good = !e[p_lotto];
+          o[p_lotto] = !p_ultimo; e[p_lotto] = p_ultimo;
+          `RULE(11, good && (!last_step || o == '0))
+          ended <= e;
+        end
+        begin
+          automatic logic [31:0] w = '0;
+          for (int i = 0; i < CN; i++) if (lanes[18*i]) w[lanes[18*i+13 +: 5]] = 1;
+          if (!open_[p_lotto]) for (int r = 0; r < 256; r++) wr[p_lotto][r] = '0;
+          `RULE(12, (wr[p_lotto][p_riga] & w) == '0)
+          wr[p_lotto][p_riga] = wr[p_lotto][p_riga] | w;
+        end
       end
       for (int l = 0; l < NLOT; l++) out[l] <= out[l] + 32'(parte && 32'(p_lotto) == l && !open_[l]) - 32'(tx_v && tx_pronto && tx_ultima && 32'(tx_l) == l);
       begin
@@ -161,7 +192,8 @@ module raccolta_env #(parameter int N = 9, parameter int CN = 8, parameter int N
       end
     end
   end
-  final begin for (int i = 0; i < 10; i++) $display("ENV raccolta %0d %0d %0d", i, seen[i], broken[i]); $display("ENV raccolta runs %0d 0", runs); $display("ENV raccolta runs_without_steps %0d 0", none); $display("ENV raccolta runs_with_lines_left %0d 0", left); end
+  int fd;
+  final begin fd = $fopen(`ENV_FILE, "a"); for (int i = 0; i < 13; i++) $fdisplay(fd, "ENV raccolta %0d %0d %0d", i, seen[i], broken[i]); $fdisplay(fd, "ENV raccolta runs %0d 0", runs); $fdisplay(fd, "ENV raccolta runs_without_steps %0d 0", none); $fdisplay(fd, "ENV raccolta runs_with_lines_left %0d 0", left); $fclose(fd); end
 endmodule
 
 module consegna_env #(parameter int N = 9, parameter int CN = 8, parameter int NLOT = 64, parameter int NCON = 4096, parameter int NRIGHE = 1024, localparam int LB = $clog2(NLOT)) (
@@ -214,9 +246,10 @@ module consegna_env #(parameter int N = 9, parameter int CN = 8, parameter int N
       end
     end
   end
-  final begin for (int i = 0; i < 10; i++) $display("ENV consegna %0d %0d %0d", i, seen[i], broken[i]); $display("ENV consegna number_alone %0d 0", alone); $display("ENV consegna resets %0d 0", resets); $display("ENV consegna resets_shorter_than_3 %0d 0", short_rst); end
+  int fd;
+  final begin fd = $fopen(`ENV_FILE, "a"); for (int i = 0; i < 10; i++) $fdisplay(fd, "ENV consegna %0d %0d %0d", i, seen[i], broken[i]); $fdisplay(fd, "ENV consegna number_alone %0d 0", alone); $fdisplay(fd, "ENV consegna resets %0d 0", resets); $fdisplay(fd, "ENV consegna resets_shorter_than_3 %0d 0", short_rst); $fclose(fd); end
 endmodule
 
-bind fnx4_passo passo_env #(.L(L), .NLOT(NLOT), .NAG(NAG)) env (.*);
-bind fnx4_raccolta raccolta_env #(.N(N), .CN(CN), .NLOT(NLOT), .NRAC(NRAC), .NRIGHE(NRIGHE)) env (.*, .lanes(pu[33 +: 18*CN]));
+bind fnx4_passo passo_env #(.L(L), .DP(DP), .NLOT(NLOT), .NAG(NAG)) env (.*);
+bind fnx4_raccolta raccolta_env #(.N(N), .CN(CN), .NLOT(NLOT), .NRAC(NRAC), .NRIGHE(NRIGHE)) env (.*, .lanes(pu[33 +: 18*CN]), .last_step(finale));
 bind fnx4_consegna consegna_env #(.N(N), .CN(CN), .NLOT(NLOT), .NCON(NCON), .NRIGHE(NRIGHE)) env (.*, .step_v(e1.v && !e1.ferm && !e1.vuoto), .step_l(e1.l), .step(pu[0 +: 10+28*CN]));

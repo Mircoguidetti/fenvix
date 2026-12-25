@@ -1,2 +1,47 @@
 module	rule	looked at	broken	what
-tests of the core: DID NOT RUN
+consegna	0	31782845	0	the state goes 0, 1, 2, 3, 0, and from 3 to 0 only when nothing is being written
+consegna	1	23348	0	the run number changes only while stopped, with the start or with no lot inside or on its way
+consegna	2	110224	0	j moves only when not stopped
+consegna	3	6960892	0	j moves by one, announced; the copies do not change during a run
+consegna	4	103107	0	the lines of a lot come in order, up to the last
+consegna	5	10174	0	the lines of a lot have one run number and one k
+consegna	6	92933	0	never more copies than the places
+consegna	7	2036	0	the tables of the lots which come are well formed
+consegna	8	2036	0	every lot which comes has its own number and sender
+consegna	9	361638	0	in a step: a row of its lot, cores which exist, each core once
+consegna	number_alone	20	0	(not a rule) run numbers written without a start
+consegna	resets	750	0	(not a rule) resets
+consegna	resets_shorter_than_3	750	0	(not a rule) resets of 1 or 2 cycles
+raccolta	0	23328	0	no more steps than the table holds, 1-4 copies
+raccolta	1	2444	0	the places of the lots which leave are inside the memory and apart
+raccolta	2	4290043	0	run number, copies and steps do not change from the preparation to the last step done
+raccolta	3	4155741	0	cycles land only after a start
+raccolta	4	110224	0	the steps are not more than the cycles of the period
+raccolta	5	77692	0	a lot starts again only when one of its places is free
+raccolta	6	183769	0	a step names a lot which exists
+raccolta	7	31783595	0	from the start of the first step which reads it, the head of a queue changes only after a pop
+raccolta	8	183769	0	in a step: a row of its lot, cores which exist, each core and each word once
+raccolta	9	23328	0	a preparation comes only when the steps of the run before are done
+raccolta	10	183769	0	the steps are in order of cycle, and every step has its cycle in the period
+raccolta	11	183769	0	in a period every lot starts once and ends with its last step
+raccolta	12	183769	0	a word of a copy is written once
+raccolta	runs	23328	0	(not a rule) runs
+raccolta	runs_without_steps	1589	0	(not a rule) runs of an FPGA which sends nothing
+raccolta	runs_with_lines_left	0	0	(not a rule) runs prepared with lines of the run before still going out
+passo	0	23328	0	the start comes only when the engine is still
+passo	1	23328	0	the agenda is in order of cycle, one entry per lot
+passo	2	23328	0	the period has at least L cycles, 1-4 copies, at least one Vcycle
+passo	3	23328	0	the number of state lots is that of the agenda
+passo	4	770	0	j is written only when stopped
+passo	5	6984220	0	the registers of the run do not change while it runs
+passo	6	55339	0	a lot enters only after the preparation, and is one of the agenda
+passo	7	55339	0	a state lot of k from period k on, an input lot from period k - 1 on
+passo	8	77692	0	a lot leaves only after its first cycle has been emitted
+passo	9	77692	0	a credit comes back only after its lot has left
+passo	10	24569	0	a stop word comes only after the preparation
+passo	11	24569	0	the stop words come in order, that of k from period k - 1 on
+passo	12	1287	0	while the run closes, no state lot of a Vcycle after the last one
+passo	13	29397770	0	`vuota` of raccolta says no while a lot whose cycles have landed has not left
+passo	late_in	80	0	(not a rule) input lots which entered while the run was closing
+passo	early_stop	10	0	(not a rule) stop words which came before the first cycle of their period
+tests of the core: 226 casi, 0 errori, 725 s

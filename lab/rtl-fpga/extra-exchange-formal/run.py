@@ -51,6 +51,8 @@ def run(job, fault=None):
     free = f"hierarchy -top {job['top']}\nproc\nsetundef -undriven -anyseq\n" if job.get("stubs") else ""
     script = (f"{read} {defs} -I. {' '.join(names)}\n{prm}{free}prep -flatten -top {job['top']}\n{only}"
               + "opt -full\nopt_clean -purge\nchtype -set $shift t:$shiftx\nsetundef -undriven -anyseq\nopt_clean -purge\n")
+    if job.get("regs"):                          # memories as registers (the solver writer sees a false loop when a small table is read and shown at the same time)
+        script += "memory_map -formal\nopt_clean -purge\n"       # -formal: a table which is never written holds any content, but always the same
     if job.get("zinit"):                         # registers and memories without a reset start at 0 (as they do in an FPGA), not at any value
         script += "memory_map\nopt -full\nsetundef -init -zero\nopt -full\nopt_clean -purge\n"
     sby = (f"[options]\nmode {mode}\n" + (f"depth {depth}\n" if mode != "prove" or "smtbmc" in engine else "")

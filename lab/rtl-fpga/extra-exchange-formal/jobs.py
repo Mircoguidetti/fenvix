@@ -237,20 +237,20 @@ job("send-again", top="send_again", files=[X + "fnxs_crc.svh", X + "fnxs_send.sv
 # ================================================================ the core v4: raccolta
 C4 = "core-v4/rtl/"
 RAC = dict(top="raccolta_props", files=[C4 + "fnx4_raccolta.sv", P + "raccolta_props.sv"], read="read_slang --threads 1 --top raccolta_props")
-job("raccolta-bmc", **RAC, mode="bmc", depth=30, engine="abc bmc3", timeout=1800)
-job("raccolta-ctl", **RAC, without=["a_word", "a_k", "a_stable"], mode="bmc", depth=40, engine="abc bmc3", timeout=1800)      # apart from the data: deeper
-job("raccolta-data", **RAC, only=["a_word", "a_k", "a_stable"], mode="bmc", depth=20, engine="smtbmc --nopresat bitwuzla", timeout=2700)
+job("raccolta-bmc", **RAC, mode="bmc", depth=12, engine="abc bmc3", timeout=1800)
+job("raccolta-ind", **dict(RAC, read=RAC["read"] + " -GDT=2"), regs=True, defs={"IND": 1}, mode="prove", depth=2, engine="smtbmc yices")      # ind.py raccolta-ind -k 1 -s yices: for any number of cycles
 job("raccolta-cover", **RAC, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine=BMC, timeout=3600)
 CON = dict(top="consegna_props", files=[C4 + "fnx4_consegna.sv", P + "consegna_props.sv"], read="read_slang --threads 1 --top consegna_props")
-job("consegna-bmc", **CON, mode="bmc", depth=30, engine="abc bmc3", timeout=1800)
-job("consegna-ctl", **CON, without=["a_word", "a_stop"], mode="bmc", depth=40, engine="abc bmc3", timeout=1800)      # apart from the data: deeper
-job("consegna-data", **CON, only=["a_word", "a_stop"], mode="bmc", depth=20, engine="smtbmc --nopresat bitwuzla", timeout=2700)
+job("consegna-bmc", **CON, mode="bmc", depth=12, engine="abc bmc3", timeout=1800)
+job("consegna-go", **CON, defs={"TW": 15, "TC": 2}, only=["a_t_leave", "a_t_credit"], mode="bmc", depth=16, engine="abc bmc3", timeout=1500)     # it does not block
+job("consegna-ind", **dict(CON, read=CON["read"] + " -GDT=2"), regs=True, defs={"IND": 1, "TW": 15, "TC": 2}, mode="prove", depth=2, engine="smtbmc yices")      # ind.py consegna-ind -k 1 -s yices: for any number of cycles
 job("consegna-cover", **CON, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine=BMC, timeout=3600)
 PAS = dict(top="passo_props", files=[C4 + "fnx4_passo.sv", P + "passo_props.sv"], read="read_slang --threads 1 --top passo_props")
-job("passo-bmc", **PAS, mode="bmc", depth=60, engine="abc bmc3", timeout=1800)
-for _p in ['a_state', 'a_order', 'a_arrived', 'a_credit', 'a_pause', 'a_fine', 'a_close', 'a_word', 'a_end', 'a_drained', 'a_ap', 'a_ready', 'a_active']:
-    job(f"passo-prove-{_p}", **PAS, only=[_p], mode="prove", depth=0, engine=PDR, timeout=400)       # for any number of cycles, one by one
-job("passo-cover", **PAS, defs={"COVER": 1}, without=["a_*"], mode="cover", depth=30, engine="smtbmc yices", timeout=3600)
+PA3 = dict(PAS, read=PAS["read"] + " -GDP=3")        # DP = 3 is the value of the real machine (core-v4-shell/rtl/fnx4_per_cl.sv)
+job("passo-bmc", **PA3, mode="bmc", depth=16, engine="abc bmc3", timeout=1500)
+job("passo-ind", **PA3, regs=True, defs={"IND": 1}, mode="prove", depth=2, engine="smtbmc yices")       # ind.py passo-ind -k 1 -s yices: for any number of cycles, with what is always true inside
+job("passo-ind-big", **dict(PAS, read=PAS["read"] + " -GDP=3 -GL=14 -GHMAX=6"), regs=True, defs={"IND": 1}, mode="prove", depth=2, engine="smtbmc yices")      # L = 14 as in the real machine, a larger grid
+job("passo-cover", **PA3, defs={"COVER": 1, "SHORT": 1}, without=["a_*"], mode="cover", depth=40, engine="smtbmc yices", timeout=3600)
 
 # faults of the three modules of the core v4: (job, file, [(name, text, broken text, property, depth)])
 for _job, _file, _list in [
@@ -268,7 +268,10 @@ for _job, _file, _list in [
         ("pops", " && pu[45 + 18*i]) togli", ") togli", "a_pops", 10),
         ("empty", "&& !in_viaggio && !a_v && !b_v;", "&& !in_viaggio && !a_v;", "a_empty", 12),
         ("run-number", "tx_corsa <= ft[LB+HB+32 +: 16];", "tx_corsa <= corsa;", "a_k", 16),
-        ("none", "assign vuota = (n_passi == 0 || (rel == 0 && ta == 0))", "assign vuota = ((rel == 0 && ta == 0))", "a_none", 8)]),
+        ("none", "assign vuota = (n_passi == 0 || (rel == 0 && ta == 0))", "assign vuota = ((rel == 0 && ta == 0))", "a_none", 8),
+        ("go", "(rel == 0 && ta > p_quando)", "(rel == 0 && ta > p_quando + 16'd1)", "a_go", 10),
+        ("part", "a_v <= p.v && !rst;", "a_v <= p.v && p.riga == 0 && !rst;", "a_part", 14),
+        ("out", "wire  c_e = fw != fr;", "wire  c_e = 1'b0;", "a_out", 14)]),
     ("consegna-bmc", "fnx4_consegna.sv", [
         ("exit-real", "assign ce[i] = quanti[i] != 0;", "assign ce[i] = 1'b1;", "a_exit_real", 10),
         ("whole", "wire i_fine = i_v && i_ultima;", "wire i_fine = i_v;", "a_whole", 12),
@@ -297,10 +300,14 @@ for _job, _file, _list in [
         ("close", "(!ha_fermata || f_v[j[0]]);", "1'b1;", "a_close", 16),
         ("word", "parola <= f_w[j[0]];", "parola <= f_w[!j[0]];", "a_word", 18),
         ("end", "(n_corsa + 1 == n_vcycle);", "(n_corsa == n_vcycle);", "a_end", 18),
-        ("drained", "&& cons_ferma && attesi == 0)", "&& cons_ferma)", "a_drained", 24),
+        ("drained", "&& cons_ferma && attesi == 0)", "&& cons_ferma)", "a_drained", 28),
         ("ap", "if (j_ap_su) j_ap <= j_ap + 1;", "", "a_ap", 24),
         ("ready", "else if (p_cnt != 0) p_cnt <= p_cnt - 1'b1;", "", "a_ready", 30),
-        ("active", "attivo <= attivo_d;", "attivo <= av_d;", "a_active", 14)])]:
+        ("active", "attivo <= attivo_d;", "attivo <= av_d;", "a_active", 14),
+        ("delay", "r_via[(DP > 1 ? DP : 2) - 2]);", "r_via[DP - 1]);", "a_delay", 14),
+        ("land", "assign atterra = r_via[D-1];", "assign atterra = r_via[D-2];", "a_land", 18)])]:
     for _name, _old, _new, _exp, _depth in _list:
         fault(_job, _name, _file, _old, _new, _exp, depth=_depth, engine="smtbmc yices")
+fault("consegna-go", "leave", "fnx4_consegna.sv", "if (riguarda) chiuso[i] <= 1'b0;", "if (1'b0) chiuso[i] <= 1'b0;", "a_t_leave", depth=40, engine="abc bmc3")
+fault("consegna-go", "credit", "fnx4_consegna.sv", "cr_v <= cc[LB];", "cr_v <= 1'b0;", "a_t_credit", depth=20, engine="smtbmc yices")
 fault("consegna-bmc", "word-row", "fnx4_consegna.sv", "HB'(pu[9:0]));", "HB'(0));", "a_word", depth=16, options="skip 15\n", engine="smtbmc --nopresat bitwuzla")
