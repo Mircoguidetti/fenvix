@@ -1,0 +1,967 @@
+diff --git a/docs/rtl-fpga/contratti/FNX-IR-v2.md b/docs/rtl-fpga/contratti/FNX-IR-v2.md
+index 10d985d5368fc0c06bde587bbf4400ec9924f164..a47df1f4a03ce3280f24b622cedd1ca9b570d4f8 100644
+--- a/docs/rtl-fpga/contratti/FNX-IR-v2.md
++++ b/docs/rtl-fpga/contratti/FNX-IR-v2.md
+@@ -71,6 +71,10 @@ periodo dispari o < 2; fase ≥ P/2; clock ripetuto o con lo stesso nome di un i
+ porta sul dominio `*`; `areset` con R o E non di 1 bit, V non costante o larghezza diversa; `memw` senza dominio;
+ righe fuori ordine; clock dichiarato e mai usato.
+ 
++**Memorie con un contenuto iniziale:** `fnxir 102`, con le righe `image` e `words` di `FNX-IR.md` §6 dopo le dichiarazioni. Senza immagini
++la versione resta 2 e il testo non cambia. `abbassa.py` porta le immagini nella v0, che diventa `fnxir 100`. Le immagini di `f.images` hanno
++per chiave il numero `%ID`, perché nella v2 anche le memorie si chiamano così; il secondo valore di `f.take_images()` va per nome.
++
+ ## 3. Da v2 a v0 (`abbassa.py`, D3)
+ 
+ L = numero di tick attivi in H; un registro `interno` `fnx_tick` di `max(1, ⌈log2 L⌉)` bit conta 0..L-1 (nessun
+diff --git a/docs/rtl-fpga/contratti/FNX-IR.md b/docs/rtl-fpga/contratti/FNX-IR.md
+index 6582c4ec3cf8512057bbcf9ad6028e62f11bc4c0..76137cbe3bed277c41af563c626c9ded6f1344f5 100644
+--- a/docs/rtl-fpga/contratti/FNX-IR.md
++++ b/docs/rtl-fpga/contratti/FNX-IR.md
+@@ -25,7 +25,7 @@ Un FNX-IR descrive un circuito sincrono con **un solo clock**. A ogni ciclo k:
+    testo** (a parità di indirizzo vince l'ultima). Una scrittura con indirizzo ≥ profondità si ignora.
+ 
+ Non esistono X e Z: ogni valore è un intero senza segno di larghezza fissa (1 bit o più, nessun limite superiore).
+-I registri partono dal valore `INIZIALE`; le memorie partono a 0.
++I registri partono dal valore `INIZIALE`; le memorie partono a 0, tranne quelle con un'immagine (§6).
+ 
+ ## 2. Testo
+ 
+@@ -131,7 +131,7 @@ su un array-registro (S8c-bis); tabelle costanti non piatte o con campi non prev
+ trasforma in registri; anelli combinatori; `==?`/`!=?` (predicati 12, 13); memorie con più porte che scrivono e
+ `writeUnderWrite` diverso da `port_order`, con porte che scrivono con valori di clock diversi nel modulo prima
+ dell'appiattimento, con una `read_write_port` insieme ad altre porte che scrivono (blocchi `always` separati nel
+-Verilog di firtool: ordine non definito), o con più porte che scrivono fuori dalla strada FIRRTL (S8i-bis); latenza di scrittura diversa da 1; memorie con contenuto iniziale da file (`$readmemh`, `MemoryFileInlineAnnotation`);
++Verilog di firtool: ordine non definito), o con più porte che scrivono fuori dalla strada FIRRTL (S8i-bis); latenza di scrittura diversa da 1; memorie con contenuto iniziale da file (`$readmemh`, `MemoryFileInlineAnnotation`: il convertitore `converti.py` si ferma ancora; le leggerà il traduttore di `traduttore-radice/front/`, §6, con l'ultimo innesto di `memory-images`: oggi si ferma anche lui);
+ memorie senza nome; reti con elementi senza assegnamento, assegnati due volte o con indice variabile;
+ valore iniziale nella dichiarazione di una porta, di una variabile di interface, di un array o di una struct
+ (circt-verilog 1.165 lo perde, Q2d); variabile statica locale di un blocco procedurale o di una funzione/task con
+@@ -190,3 +190,39 @@ Limiti noti dichiarati:
+   (n = 8..10), si fermano `-:` in parte fuori sotto (n = 0..2) e le selezioni tutte fuori. Nessun valore diverso da
+   Verilator è accettato. Con n numero scritto o `localparam`, ogni selezione in parte o tutta fuori si ferma già
+   nella conversione (circt-verilog: errore `-Wrange-oob`, MISURATO giro 28). Limite dichiarato: FNX-IR segue CIRCT, il riferimento del progetto è Verilator.
++
++## 6. Memorie con un contenuto iniziale (`fnxir 100`)
++
++Un circuito in cui almeno una memoria non parte da 0 si scrive con `fnxir 100`: è la versione 0 con le righe qui sotto. **Senza
++immagini la versione resta 0 e il testo è lo stesso di prima, carattere per carattere.** Chi legge solo la versione 0 rifiuta il
++numero 100, quindi si ferma invece di partire con la memoria a 0. (`fnxir 102` è lo stesso per la versione 2, `FNX-IR-v2.md`.)
++
++Le righe stanno dopo le dichiarazioni e prima delle operazioni, per ogni memoria con immagine:
++
++```
++image %MEM loadable|fixed hex|bin|- LSB START|- END|- SHA256|- PERCORSO|-
++words %MEM INDICE v0 v1 ... v15
++```
++
++- `loadable`: il contenuto si può cambiare senza rifare la traduzione. Vale solo se viene da una sola `$readmemh`/`$readmemb` eseguita
++  sempre, o se la memoria parte tutta a 0, **e** se nessun valore del circuito è stato calcolato da quel contenuto. In ogni altro caso
++  è `fixed`: il circuito è giusto con il suo contenuto, e un'immagine nuova si rifiuta. È `fixed` anche una memoria il cui file riempie
++  pure un'altra memoria che non si può cambiare, o che non è rimasta una memoria: cambierebbe una sola delle due, senza che si veda.
++- `LSB` è l'indirizzo più basso della memoria nel sorgente; `START` ed `END` sono quelli della chiamata (`END` è `-` se non c'è). Servono
++  a leggere un altro file con le stesse regole. Senza un file nel sorgente il formato e `START` sono `-`: il formato lo dice chi carica.
++- `PERCORSO`: assoluto (se nel sorgente lo stesso file ha due nomi, per un collegamento, vale per tutti il primo), con gli spazi e i caratteri speciali scritti `%20` e simili; `SHA256`: l'impronta del file. `-` se non c'è un file.
++- `words`: valori in esadecimale, sempre 16 per riga (0 oltre la fine della memoria), `INDICE` multiplo di 16 e contato da 0 (la voce 0 è quella
++  all'indirizzo `LSB`). Le righe tutte a 0 non si scrivono. Il lettore è stretto: righe in ordine, una volta sola, valori nella larghezza.
++
++**Per chi usa il codice.** `leggi_testo(testo)` rifiuta 100: chi conosce le immagini scrive `leggi_testo(testo, images=True)`. Sull'oggetto
++`Fnx` le immagini stanno in `f.images`; se ce n'è una, `f.mems` è un errore, così un passo che non le conosce si ferma da solo.
++`f.take_images()` dà il circuito senza contenuti e, a parte, i contenuti; `f.with_images(...)` li rimette.
++
++**Un'immagine data da fuori** (`load_image`), prima del ciclo 0: la memoria prende **solo** il contenuto del file nuovo, e vale 0
++dove il file non dice niente. È quello che fa Verilator rilanciato con quel file al posto del primo. Un caso diverso: se un `initial`
++scrive zeri in una memoria che si riempie solo da fuori, qui vince il file, perché entra dopo gli `initial`. E se lo stesso file riempie due
++memorie `loadable`, cambia solo quella nominata, con un avviso: chi vuole cambiarle tutte e due le nomina tutte e due.
++
++**Come si legge un file** (`images.read_file`): come Verilator 5.054, tranne che un file che manca e le cifre `x` e `z` fermano. Un file corto
++e una parola più larga della memoria passano, con un avviso. Uguale a Verilator su 4.000 file a caso e 23 casi strani
++(`lab/rtl-fpga/memory-images/proofs/prove_reader.py`).
+diff --git a/docs/rtl-fpga/contratti/ISA.md b/docs/rtl-fpga/contratti/ISA.md
+index d3e8c7625709bc50a9eec17ba1e5b2a099123f37..b772a183c937b6f8b56f7b75b96d5b58ab4bd54b 100644
+--- a/docs/rtl-fpga/contratti/ISA.md
++++ b/docs/rtl-fpga/contratti/ISA.md
+@@ -55,7 +55,8 @@ Cambi dalla versione 1: §9 in fondo (v2 del 19/12: banco dei registri diviso).
+ ## 2. Esecuzione (un ciclo RTL = un "Vcycle")
+ 
+ 1. **Caricamento (una volta):** registri `V`, `C` = 0; poi i valori iniziali del programma (costanti e stato
+-   iniziale dei registri RTL); tabella delle funzioni; memoria locale a 0.
++   iniziale dei registri RTL); tabella delle funzioni; memoria locale a 0,
++   tranne le parole delle immagini (§8.1).
+ 2. **Ogni Vcycle** dura VCPL cicli del core (cicli 0 ... VCPL − 1; numero scritto nel programma, uguale per tutta
+    la macchina). Ogni core esegue il suo programma dall'inizio, in ordine, senza salti: la prima istruzione è emessa
+    al ciclo 0 e ogni istruzione è emessa al ciclo dopo la fine della precedente (`NOP #n` dura n cicli, tutte le
+@@ -204,8 +205,29 @@ Due file con lo stesso nome:
+   Binario perché sul Rocket a 64 core le istruzioni sono milioni (STIMATO: 1,5 milioni di operazioni FNX-IR,
+   MISURATO in fase 1) e in JSON come testo occuperebbero decine di MB; è anche quello che la fase 3 carica nella FPGA.
+ 
++### 8.1 Programmi con immagini (`isa` + 100)
++Un programma in cui almeno una memoria RTL ha un contenuto iniziale ha `isa` + 100: 101, 102, 104, 105. **Senza immagini il numero e il file
++restano quelli di prima.** Le regole sono quelle della versione senza immagini; in più il documento ha tre chiavi, tutte obbligatorie:
++- `immagini`: per nome della memoria (almeno una): `format` (`"hex"`, `"bin"` o null), `lsb`, `start`, `end`, `path`, `sha256` (come in
++  `FNX-IR.md` §6, null al posto di `-`) e `words`, lista di [voce, valore esadecimale] con le sole voci diverse da 0;
++- `loadable`: i nomi delle memorie che si possono riscrivere. È una garanzia di chi scrive il programma: **ogni valore calcolato prima della
++  corsa dal contenuto di quelle memorie è in `derivati`**;
++- `derivati`: tutte le letture anticipate, nel formato di `ISA-v4.md` §8, con le operazioni di FNX-IR.
++
++I registri dei `derivati` partono già dalla parola giusta (`init` e, nella v4, `cassetta`). Le parole delle immagini **non** sono nelle istruzioni né in
++`init`: le scrive nella memoria locale chi carica, prima del ciclo 0. Chi carica un'immagine da fuori: controlla che il nome sia in `loadable`,
++mette a 0 tutta la memoria, scrive le parole nuove, poi rifà **tutti** i `derivati`, nell'ordine e in ogni copia. Se no si ferma. Se un'altra
++memoria ha lo stesso `path`, quella tiene il contenuto di prima: chi carica lo dice in un avviso (l'host in `fnxrt_warnings`, già all'apertura).
++
++**Per chi usa il codice.** `Programma(...)` e `da_file(...)` rifiutano da 100 in su se non ricevono `images=True`, e sull'oggetto `p.memorie` è un errore:
++chi conosce le immagini usa `p.memories_with_images()`. Nel testo dei modelli C++ (`.fnxm`) la prima riga è `FNXM 101` o `FNXM 102`, e in fondo
++ci sono le sezioni `IMAGES`, `LOADABLE` e `DERIVED`; `fnxm_carica` rifiuta quei numeri, `fnxm_carica_images` li accetta.
++
+ ## 9. Cambi di versione
+ 
++**Immagini (24/12/2026).** `isa` + 100, §8.1. Per i programmi senza immagini non cambia niente. **Che cosa c'è già (25/12/2026):** 101 e 102, nei compilatori e nei
++modelli delle fasi 2 e 3. Le versioni 104 e 105, la corsia, l'UVM e l'host arrivano con l'innesto dopo: fino ad allora si fermano davanti a un'immagine.
++
+ **Versione 2 (19/12/2026).** Decisione di Mirco (19/12, banco dei registri diviso): i registri di un core
+ sono divisi in due parti. I registri 0 ... R − Rn − 1 li scrive solo la pipeline, i registri R − Rn ... R − 1 solo la
+ rete (`SEND`) (§1, §2 punto 5, §4, §8). Rn = 256 l'ha proposto Claude e l'ha confermato Mirco il 19/12 (prima aveva
+diff --git a/lab/rtl-fpga/fase1/fnxir/derived.py b/lab/rtl-fpga/fase1/fnxir/derived.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..62981f00d00c4b269f1d8f57ab48d3f292ad1b56
+--- /dev/null
++++ b/lab/rtl-fpga/fase1/fnxir/derived.py
+@@ -0,0 +1,105 @@
++"""The values that the compiler works out from the first contents of the memories: the registers of the early reads (fase2/compilatore/anticipa.py).
++
++`derivati` of the program (ISA-v4.md §8): a list of {registro, memoria, nodi, indirizzo}, in an order such that an address only reads registers that come before it.
++`nodi` is the cone of the address: [FNX-IR operation, width, arguments, integers]; an argument, and `indirizzo`, is ["r", register], ["k", constant] or ["n", index].
++The constants are written as nodes, so each of them carries its width; "k" is accepted only as the address."""
++from ops import OPS, maschera
++
++
++class DerivedError(Exception):
++    pass
++
++
++def cones(f, reads):
++    """`derivati` of a circuit. f: the circuit BEFORE anticipa; reads: {read moved ahead: name of its register}, what anticipa has returned"""
++    out = []
++    for i in (i for i in f.nodi if i in reads):                 # the order of the circuit: a read in the cone of another comes first
++        nodes, where = [], {}
++        memory, address = f.nodi[i][2]
++
++        def argument(x):
++            return ['r', f.regs[x]['nome']] if x in f.regs else ['r', reads[x]] if x in reads else ['n', where[x]]
++        stack = [address]
++        while stack:
++            x = stack[-1]
++            if x in f.regs or x in reads or x in where:
++                stack.pop()
++                continue
++            if x not in f.nodi or f.nodi[x][0] == 'memr':
++                raise DerivedError(f'the address of %{i} depends on %{x}, that is not known before the run')
++            op, w, args, numbers = f.nodi[x]
++            missing = [a for a in args if not (a in f.regs or a in reads or a in where)]
++            if missing:
++                stack += missing
++                continue
++            where[x] = len(nodes)
++            nodes.append([op, w, [argument(a) for a in args], list(numbers)])
++            stack.pop()
++        out.append({'registro': reads[i], 'memoria': f.mems[memory]['nome'], 'nodi': nodes, 'indirizzo': argument(address)})
++    return out
++
++
++def check(derived, registers, memories, parts={}):
++    """registers: {name: width}; memories: {name: (width, depth)}; parts: {name: {registro, bit, w}}, pieces of a register (ISA v4 `pacchi`), which an
++    address may read. Whatever `values` could trip on is an error here"""
++    def want(ok, what):
++        if not ok:
++            raise DerivedError(f'derivati: {what}')
++    want(type(derived) is list, 'a list is needed')
++    want(all(type(d) is dict and set(d) == {'registro', 'memoria', 'nodi', 'indirizzo'} for d in derived), 'fields missing or unknown')
++    names = [d['registro'] for d in derived]
++    want(all(type(n) is str and n in registers for n in names) and len(set(names)) == len(names), 'a register that does not exist, or is there twice')
++    late = set(names)
++    for d in derived:
++        n, m = d['registro'], d['memoria']
++        want(type(m) is str and m in memories and memories[m][0] == registers[n], f'{n}: memory {m!r}')
++        widths = []
++
++        def width(a, where):
++            want(type(a) in (list, tuple) and len(a) == 2, f'{n}: argument {a!r}')
++            if a[0] == 'n':
++                want(type(a[1]) is int and 0 <= a[1] < len(widths), f'{n}: argument {a!r}')
++                return widths[a[1]]
++            if a[0] == 'k':
++                want(where == 'address' and type(a[1]) is int and a[1] >= 0, f'{n}: argument {a!r}')
++                return a[1].bit_length()
++            whole = parts[a[1]]['registro'] if a[0] == 'r' and type(a[1]) is str and a[1] in parts else a[1]
++            want(a[0] == 'r' and type(whole) is str and whole in registers and whole not in late, f'{n}: argument {a!r}, which is not a register or comes later')
++            return parts[a[1]]['w'] if a[1] in parts else registers[whole]
++        want(type(d['nodi']) is list, f'{n}: nodi')
++        for z in d['nodi']:
++            want(type(z) in (list, tuple) and len(z) == 4 and z[0] in OPS and z[0] != 'memr' and type(z[1]) is int and z[1] > 0 and type(z[2]) in (list, tuple) and
++                 type(z[3]) in (list, tuple) and all(type(x) is int and x >= 0 for x in z[3]), f'{n}: node {z!r}')
++            op, w, args, numbers = z
++            count, integers = OPS[op][:2]
++            want((len(args) == count if count >= 0 else args) and len(numbers) == integers, f'{n}: node {z!r}')
++            ws = [width(a, 'node') for a in args]
++            if op in ('and', 'or', 'xor', 'add', 'sub', 'mul', 'divu', 'divs', 'modu', 'mods'):
++                ok = ws == [w, w]
++            elif op in ('eq', 'ne', 'ult', 'ule', 'ugt', 'uge', 'slt', 'sle', 'sgt', 'sge'):
++                ok = w == 1 and ws[0] == ws[1]
++            else:
++                ok = {'shl': lambda: ws[0] == w, 'shru': lambda: ws[0] == w, 'shrs': lambda: ws[0] == w, 'mux': lambda: ws == [1, w, w], 'const': lambda: numbers[0] >> w == 0,
++                      'extract': lambda: numbers[0] + w <= ws[0], 'concat': lambda: sum(ws) == w, 'repl': lambda: w % ws[0] == 0}[op]()
++            want(ok, f'{n}: widths of {z!r}')
++            widths.append(w)
++        width(d['indirizzo'], 'address')
++        late.discard(n)
++
++
++def values(derived, registers, widths, word, parts={}):
++    """{register: value} of the derived registers. registers: {name: value now} of the others; widths: {name: width}; word(memory, address): the
++    word, 0 out of the memory; parts: as in `check`, for those whose register is one of the derived ones"""
++    known, out = dict(registers), {}
++    for d in derived:
++        calculated = []
++
++        def get(a):
++            return calculated[a[1]] if a[0] == 'n' else (known[a[1]], widths[a[1]]) if a[0] == 'r' else (a[1], a[1].bit_length())
++        for op, w, args, numbers in d['nodi']:
++            got = [get(a) for a in args]
++            calculated.append((OPS[op][2](w, [x[1] for x in got], [x[0] for x in got], list(numbers)) & maschera(w), w))
++        n = d['registro']
++        out[n] = known[n] = word(d['memoria'], get(d['indirizzo'])[0])
++        known.update({k: known[n] >> x['bit'] & maschera(x['w']) for k, x in parts.items() if x['registro'] == n})
++    return out
+diff --git a/lab/rtl-fpga/fase1/fnxir/fnx.py b/lab/rtl-fpga/fase1/fnxir/fnx.py
+index fd8cf1d45ff0c781bd3d267815583e9cfa7e9f97..dc3a4aff6507544a6a3969f4d1a06fa693e19f0a 100644
+--- a/lab/rtl-fpga/fase1/fnxir/fnx.py
++++ b/lab/rtl-fpga/fase1/fnxir/fnx.py
+@@ -7,16 +7,19 @@ Testo (una riga per elemento; prima le dichiarazioni, poi le operazioni in ordin
+   in %ID NOME LARGHEZZA
+   reg %ID NOME LARGHEZZA INIZIALE [interno]
+   mem %ID NOME LARGHEZZA PROFONDITA NOME_VERILOG
++  image %MEM ... / words %MEM ...        (solo `fnxir 100`: il contenuto iniziale, righe di images.py)
+   %ID = OP LARGHEZZA [argomenti %ID ...] [interi #N ...]
+   next %REG %VALORE
+   memw %MEM %ABILITAZIONE %INDIRIZZO %DATO
+   out NOME %VALORE
+ """
++import copy
+ import re
+ import os
+ import sys
+ 
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import images as _images  # noqa: E402
+ from ops import OPS  # noqa: E402
+ 
+ 
+@@ -31,12 +34,58 @@ class Fnx:
+         self.prossimo_id = 0
+         self.ingressi = []      # (id, nome, larghezza)
+         self.regs = {}          # id -> dict(nome, larghezza, init, next, interno)
+-        self.mems = {}          # id -> dict(nome, larghezza, profondita, vnome, scritture)
++        self._mems = {}         # id -> dict(nome, larghezza, profondita, vnome, scritture); da fuori: `mems`
++        self.images = {}        # id di una memoria -> images.Image (contenuto iniziale; chi non c'è parte a 0)
+         self.nodi = {}          # id -> (op, larghezza, argomenti, interi)   (ordine di inserimento = topologico)
+         self.uscite = []        # (nome, id)
+         self._nomi_ingressi, self._nomi_stato, self._nomi_uscite = set(), set(), set()
+         self.larghezze = {}     # id -> larghezza di ogni valore
+ 
++    # ---------- contenuto iniziale delle memorie ----------
++    @property
++    def mems(self):
++        """Le memorie, per chi non sa delle immagini: se ce n'è una ci si ferma, invece di partire da 0 in silenzio."""
++        if self.images:
++            raise ErroreFnx(f"{self.nome}: memorie con un contenuto iniziale (immagine), qui non gestito: "
++                            f"{', '.join(self._mems[i]['nome'] for i in self.images)}")
++        return self._mems
++
++    @mems.setter
++    def mems(self, nuove):
++        if self.images:
++            raise ErroreFnx(f"{self.nome}: memorie cambiate in un circuito con immagini")
++        self._mems = nuove
++
++    def take_images(self):
++        """-> (lo stesso circuito senza contenuti, {nome della memoria: Image}). Il circuito divide i suoi dati con questo: si legge soltanto."""
++        g = copy.copy(self)
++        g.images = {}
++        return g, {self._mems[i]["nome"]: x for i, x in self.images.items()}
++
++    def with_images(self, images):
++        """Lo stesso circuito (che non ne ha) con le immagini date per nome della memoria. Un nome che non c'è è un errore."""
++        ids = {d["nome"]: i for i, d in self.mems.items()}
++        for nome in images:
++            if nome not in ids:
++                raise ErroreFnx(f"immagine per {nome}: nel circuito non c'è una memoria con questo nome")
++        g = copy.copy(self)
++        g.images = {ids[n]: images[n].check(n, self._mems[ids[n]]["larghezza"], self._mems[ids[n]]["profondita"])
++                    for n in sorted(images, key=lambda n: ids[n])}
++        return g
++
++    def load_image(self, nome, percorso, form=None, warn=_images.tell):
++        """Lo stesso circuito con il file `percorso` al posto del contenuto della memoria `nome`."""
++        g, images = self.take_images()
++        if nome not in images:
++            ce = nome in {d["nome"] for d in self._mems.values()}
++            raise _images.ImageError(f"memoria {nome}: " + ("il circuito non dice che si può riempire da fuori" if ce else "non c'è nel circuito"))
++        d = next(d for d in self._mems.values() if d["nome"] == nome)
++        altre = [n for n, x in images.items() if n != nome and x.path is not None and x.path == images[nome].path]
++        if altre:
++            warn(f"{images[nome].path} riempie anche {', '.join(altre)}: lì il contenuto resta quello di prima")
++        images[nome] = images[nome].replaced(nome, d["larghezza"], d["profondita"], percorso, form, warn)
++        return g.with_images(images)
++
+     def _nuovo(self):
+         i = self.prossimo_id
+         self.prossimo_id += 1
+@@ -79,7 +128,7 @@ class Fnx:
+         if profondita < 1:
+             raise ErroreFnx(f"memoria {nome}: profondità {profondita} < 1")
+         i = self._nuovo()
+-        self.mems[i] = {"nome": nome, "larghezza": w, "profondita": profondita, "vnome": vnome, "scritture": []}
++        self._mems[i] = {"nome": nome, "larghezza": w, "profondita": profondita, "vnome": vnome, "scritture": []}
+         return i
+ 
+     def op(self, nome, w, args, interi=()):
+@@ -93,11 +142,11 @@ class Fnx:
+         if n_args >= 0 and len(args) != n_args:
+             raise ErroreFnx(f"{nome}: {len(args)} argomenti invece di {n_args}")
+         if nome == "memr":
+-            if args[0] not in self.mems:
++            if args[0] not in self._mems:
+                 raise ErroreFnx("memr senza memoria")
+             if args[1] not in self.larghezze:
+                 raise ErroreFnx(f"memr: indirizzo %{args[1]} non definito prima")
+-            if w != self.mems[args[0]]["larghezza"]:
++            if w != self._mems[args[0]]["larghezza"]:
+                 raise ErroreFnx("memr con larghezza diversa dalla memoria")
+         else:
+             for a in args:
+@@ -147,9 +196,9 @@ class Fnx:
+     def scrivi(self, mem, en, indirizzo, dato):
+         if indirizzo not in self.larghezze:
+             raise ErroreFnx(f"memw: indirizzo %{indirizzo} non definito")
+-        if self.larghezze[en] != 1 or self.larghezze[dato] != self.mems[mem]["larghezza"]:
+-            raise ErroreFnx(f"memw su {self.mems[mem]['nome']}: larghezze sbagliate")
+-        self.mems[mem]["scritture"].append((en, indirizzo, dato))
++        if self.larghezze[en] != 1 or self.larghezze[dato] != self._mems[mem]["larghezza"]:
++            raise ErroreFnx(f"memw su {self._mems[mem]['nome']}: larghezze sbagliate")
++        self._mems[mem]["scritture"].append((en, indirizzo, dato))
+ 
+     def uscita(self, nome, valore):
+         self._nome_nuovo(nome, 1, "uscita")
+@@ -157,22 +206,24 @@ class Fnx:
+ 
+     # ---------- testo ----------
+     def testo(self):
+-        r = ["fnxir 0", f"modulo {self.nome}"]
++        r = ["fnxir 100" if self.images else "fnxir 0", f"modulo {self.nome}"]
+         if self.clock:
+             r.append(f"clock {self.clock}")
+         for i, nome, w in self.ingressi:
+             r.append(f"in %{i} {nome} {w}")
+         for i, d in self.regs.items():
+             r.append(f"reg %{i} {d['nome']} {d['larghezza']} {d['init']}" + (" interno" if d["interno"] else ""))
+-        for i, d in self.mems.items():
++        for i, d in self._mems.items():
+             r.append(f"mem %{i} {d['nome']} {d['larghezza']} {d['profondita']} {d['vnome']}")
++        for i, x in self.images.items():
++            r += _images.lines(i, x.check(self._mems[i]["nome"], self._mems[i]["larghezza"], self._mems[i]["profondita"]))
+         for i, (nome, w, args, interi) in self.nodi.items():
+             r.append(f"%{i} = {nome} {w}" + "".join(f" %{a}" for a in args) + "".join(f" #{n}" for n in interi))
+         for i, d in self.regs.items():
+             if d["next"] is None:
+                 raise ErroreFnx(f"registro {d['nome']} senza valore futuro")
+             r.append(f"next %{i} %{d['next']}")
+-        for i, d in self.mems.items():
++        for i, d in self._mems.items():
+             for en, ind, dato in d["scritture"]:
+                 r.append(f"memw %{i} %{en} %{ind} %{dato}")
+         for nome, v in self.uscite:
+@@ -180,9 +231,10 @@ class Fnx:
+         return "\n".join(r) + "\n"
+ 
+ 
+-def leggi_testo(testo):
++def leggi_testo(testo, images=False):
+     """Legge il testo FNX-IR v0 in modo stretto: ogni cosa fuori dal contratto è un ErroreFnx (mai accettata in
+-    silenzio). Contratto: docs/rtl-fpga/contratti/FNX-IR.md."""
++    silenzio). Contratto: docs/rtl-fpga/contratti/FNX-IR.md. La versione 100 (la 0 con immagini) solo a chi dice, con
++    images=True, di saperle gestire."""
+     f = Fnx()
+     visti = set()
+ 
+@@ -220,10 +272,16 @@ def leggi_testo(testo):
+ 
+     righe = [(n, r.split("//")[0].strip()) for n, r in enumerate(testo.split("\n"), 1)]
+     righe = [(n, r) for n, r in righe if r]
+-    if not righe or righe[0][1].split() != ["fnxir", "0"]:
++    con_immagini = bool(righe) and righe[0][1].split() == ["fnxir", "100"]
++    if con_immagini and not images:
++        raise ErroreFnx("fnxir 100: memorie con un contenuto iniziale (immagine), qui non gestito")
++    if not con_immagini and (not righe or righe[0][1].split() != ["fnxir", "0"]):
+         raise ErroreFnx("la prima riga deve essere 'fnxir 0'")
++    lettore = None
+     # ordine delle sezioni (contratto §2): modulo, clock, dichiarazioni, operazioni, next, memw, out
+     rango = {"modulo": 1, "clock": 2, "in": 3, "reg": 3, "mem": 3, "next": 5, "memw": 6, "out": 7}
++    if con_immagini:
++        rango.update(image=3.5, words=3.5)      # dopo le dichiarazioni, prima delle operazioni
+     ultimo, visto_modulo = 0, False
+     for n, riga in righe[1:]:
+         p = riga.split()
+@@ -263,8 +321,12 @@ def leggi_testo(testo):
+                 campi(p, 6)
+                 i = nuovo_id(p[1])
+                 f._nome_nuovo(p[2], larghezza(p[3]), "memoria")
+-                f.mems[i] = {"nome": p[2], "larghezza": larghezza(p[3]), "profondita": larghezza(p[4]),
++                f._mems[i] = {"nome": p[2], "larghezza": larghezza(p[3]), "profondita": larghezza(p[4]),
+                              "vnome": p[5], "scritture": []}
++            elif p[0] in ("image", "words") and con_immagini:
++                if lettore is None:
++                    lettore = _images.Reader({i: (d["nome"], d["larghezza"], d["profondita"]) for i, d in f._mems.items()})
++                (lettore.image if p[0] == "image" else lettore.words)(p)
+             elif p[0] == "next":
+                 campi(p, 3)
+                 r, v = idv(p[1]), definito(idv(p[2]))
+@@ -274,7 +336,7 @@ def leggi_testo(testo):
+             elif p[0] == "memw":
+                 campi(p, 5)
+                 m = idv(p[1])
+-                if m not in f.mems:
++                if m not in f._mems:
+                     raise ErroreFnx(f"%{m} non è una memoria")
+                 f.scrivi(m, definito(idv(p[2])), definito(idv(p[3])), definito(idv(p[4])))
+             elif p[0] == "out":
+@@ -293,14 +355,21 @@ def leggi_testo(testo):
+                 f.op(p[2], larghezza(p[3]), args, interi)
+             else:
+                 raise ErroreFnx("riga non riconosciuta")
+-        except (ErroreFnx, IndexError, ValueError, KeyError) as e:
++        except (ErroreFnx, _images.ImageError, IndexError, ValueError, KeyError) as e:
+             raise ErroreFnx(f"riga {n}: {riga!r}: {e}")
+     if not visto_modulo:
+         raise ErroreFnx("manca la riga 'modulo'")
+     for d in f.regs.values():
+         if d["next"] is None:
+             raise ErroreFnx(f"registro {d['nome']} senza 'next'")
+-    if (f.regs or f.mems) and not f.clock:
++    if (f.regs or f._mems) and not f.clock:
+         raise ErroreFnx("registri o memorie senza riga 'clock'")
+     f.prossimo_id = max(visti) + 1 if visti else 0
++    if con_immagini:
++        if lettore is None:
++            raise ErroreFnx("fnxir 100 senza immagini: si scrive fnxir 0")
++        try:
++            f.images = lettore.end()
++        except _images.ImageError as e:
++            raise ErroreFnx(str(e))
+     return f
+diff --git a/lab/rtl-fpga/fase1/fnxir/images.py b/lab/rtl-fpga/fase1/fnxir/images.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..61c61f33db1fafc7dfc7ae86f41aa7fb42f865f6
+--- /dev/null
++++ b/lab/rtl-fpga/fase1/fnxir/images.py
+@@ -0,0 +1,349 @@
++"""Memory images: the first contents of a memory, from a $readmemh/$readmemb file or from the circuit itself.
++
++This module is the only place that knows
++- how a file is read (`read_file`): the same as Verilator 5.054 (`VL_READMEM_N` in verilated.cpp), except that a missing file and the digits
++  x and z are an error here: there Verilator goes on with values that depend on its options;
++- the lines of the FNX-IR text (`lines`, `Reader`): contract FNX-IR.md, versions 100 and 102;
++- the fields of the compiled program (`to_document`, `from_document`): contract ISA.md, `isa` 101, 102, 104, 105.
++"""
++import hashlib
++import os
++import re
++import sys
++import urllib.parse
++
++PER_LINE = 16
++NO_END = (1 << 64) - 1                  # what Verilator passes when the call has no end address
++
++
++class ImageError(Exception):
++    pass
++
++
++def tell(text):
++    """what happens to a warning when whoever loads an image does not ask for it: it is not lost"""
++    print(f'image: {text}', file=sys.stderr)
++
++
++class Image:
++    """`words`: {index from 0: value other than 0}. `form`: 'hex', 'bin' or None (no file in the circuit: whoever gives one says it).
++    `lsb`: lowest address of the array in the source. `start`, `end`: those of the call, None if there are none.
++    `loadable`: every value computed from the contents can be computed again (the plan, 1.3); if not the image cannot be replaced."""
++
++    def __init__(self, words, loadable, form=None, lsb=0, start=None, end=None, sha256=None, path=None):
++        self.words = {i: v for i, v in sorted(words.items()) if v}
++        self.loadable, self.form, self.lsb, self.start, self.end, self.sha256, self.path = loadable, form, lsb, start, end, sha256, path
++
++    def check(self, name, width, depth):
++        def want(ok, what):
++            if not ok:
++                raise ImageError(f'image of {name}: {what}')
++        want(type(self.loadable) is bool, 'loadable or fixed')
++        want(self.form in (None, 'hex', 'bin'), f'format {self.form!r}')
++        want(type(self.lsb) is int and self.lsb >= 0, f'lowest address {self.lsb!r}')
++        for x in (self.start, self.end):
++            want(x is None or type(x) is int and x >= 0, f'address {x!r}')
++        want((self.form is None) == (self.start is None), 'a format without a start address, or the contrary')
++        want(self.end is None or self.start is not None, 'an end address without a start')
++        want((self.path is None) == (self.sha256 is None), 'a path without its sha256, or the contrary')
++        want(self.path is None or self.path != '' and self.form is not None, 'a file without a format')
++        want(self.sha256 is None or re.fullmatch('[0-9a-f]{64}', self.sha256), 'sha256 malformed')
++        for i, v in self.words.items():
++            want(type(i) is int and 0 <= i < depth, f'word {i!r} out of the {depth} of the memory')
++            want(type(v) is int and 0 < v < 1 << width, f'word {i}: value out of {width} bits')
++        return self
++
++    def contents(self, depth):
++        out = [0] * depth
++        for i, v in self.words.items():
++            out[i] = v
++        return out
++
++    def fixed(self):
++        """the same image, for a circuit in which something has already been computed from it"""
++        return Image(self.words, False, self.form, self.lsb, self.start, self.end, self.sha256, self.path)
++
++    def replaced(self, name, width, depth, path, form=None, warn=tell):
++        """the image of another file, read as the call in the source would read it. All the contents are the new ones: 0 where the file says
++        nothing."""
++        if not self.loadable:
++            raise ImageError(f'memory {name}: its image is fixed, a value computed from the contents is already in the circuit')
++        if self.form is None:
++            if form is None:
++                raise ImageError(f'memory {name}: no file in the circuit, so the format must be given (hex or bin)')
++            start, end = self.lsb, None
++        else:
++            if form is not None and form != self.form:
++                raise ImageError(f'memory {name}: the circuit reads a {self.form} file, not {form}')
++            form, start, end = self.form, self.start, self.end
++        words, sha = read_file(path, form, width, depth, self.lsb, start, end, warn)
++        return Image(words, True, form, self.lsb, start, end, sha, os.path.abspath(path))
++
++
++# ---- the file
++
++HEX = frozenset(b'0123456789abcdefABCDEF')
++STATE4 = frozenset(b'01xXzZ')
++SPACE = frozenset(b'\t \r\f')
++
++
++def tokens(data, form, start, end):
++    """the (address, digits, line) of a file, in order: one character at a time, like `VlReadMem::get`. At the end `(None, last address, had an
++    `@`)`."""
++    if form not in ('hex', 'bin'):
++        raise ImageError(f'format {form!r}: hex or bin')
++    address, down, line, any_address = start, start > (NO_END if end is None else end), 1, False
++    word, reading, to_eol, to_comment, last, i = '', False, False, False, 32, 0
++    n = len(data)
++    while i < n:
++        c = data[i]
++        if c == 95:                                             # `_` counts nowhere, not even as the last character seen
++            i += 1
++            continue
++        digit = c in HEX or c in STATE4
++        if word and not digit:                                  # the word is over; this character is read again
++            yield address, word, line
++            address, word, last = (address + (-1 if down else 1)) & NO_END, '', 32
++            continue
++        i += 1
++        if c == 10:
++            line, to_eol, reading = line + 1, False, False
++        elif c in SPACE:
++            reading = False
++        elif to_comment and last == 42 and c == 47:
++            to_comment = reading = False
++        elif not to_eol and not to_comment:
++            if last == 47 and c == 42:
++                to_comment = True
++            elif last == 47 and c == 47:
++                to_eol = True
++            elif c == 47:
++                pass
++            elif c == 35:
++                to_eol = True
++            elif c == 64:
++                reading, any_address, address = True, True, 0
++            elif reading and c in HEX:
++                address = ((address << 4) + int(chr(c), 16)) & NO_END
++            elif reading and digit:
++                raise ImageError(f'line {line}: x or z in an address')
++            elif digit:
++                word += chr(c)
++                if form == 'bin' and c not in STATE4:
++                    raise ImageError(f'line {line}: digit {chr(c)!r} in a binary file')
++            else:
++                raise ImageError(f'line {line}: character {chr(c)!r} out of place')
++        last = c
++    if word:
++        yield address, word, line
++    yield None, address, any_address
++
++
++def read_data(data, form, width, depth, lsb=0, start=None, end=None, warn=tell):
++    """the words of an image file, {index from 0: value}: also the 0 that the file writes"""
++    start = lsb if start is None else max(start, lsb)
++    shift, words, cut = 4 if form == 'hex' else 1, {}, 0
++    for address, word, line in tokens(data, form, start, end):
++        if address is None:
++            last, any_address = word, line
++            before = last >= end if end is not None and start > end else end is not None and last <= end
++            if before and not any_address:
++                warn('the file ends before the last address asked for: the words after it stay as they were')
++            break
++        if not lsb <= address < lsb + depth:
++            raise ImageError(f'line {line}: address {address:#x} out of the memory ({lsb:#x} to {lsb + depth - 1:#x})')
++        if set(word) & set('xXzZ'):
++            raise ImageError(f'line {line}: digits x or z, whose value is not defined')
++        v = int(word, 1 << shift)
++        cut += v >> width != 0
++        words[address - lsb] = v & (1 << width) - 1
++    if cut:
++        warn(f'{cut} words wider than {width} bits: the high digits are lost, as in Verilator')
++    return words
++
++
++def read_file(path, form, width, depth, lsb=0, start=None, end=None, warn=tell):
++    """-> (words, sha256 of the file)"""
++    try:
++        with open(path, 'rb') as f:
++            data = f.read()
++    except OSError as e:
++        raise ImageError(f'{path}: {e.strerror}') from None
++    try:
++        return read_data(data, form, width, depth, lsb, start, end, lambda t: warn(f'{path}: {t}')), hashlib.sha256(data).hexdigest()
++    except ImageError as e:
++        raise ImageError(f'{path}: {e}') from None
++
++
++# ---- the FNX-IR text
++
++def lines(i, image):
++    """the lines of the image of memory %i"""
++    dash = lambda x: '-' if x is None else str(x)
++    path = '-' if image.path is None else urllib.parse.quote(image.path, safe='/', errors='surrogateescape').replace('//', '/%2F')    # `//` starts a comment
++    out = [f'image %{i} {"loadable" if image.loadable else "fixed"} {dash(image.form)} {image.lsb} {dash(image.start)} {dash(image.end)} '
++           f'{dash(image.sha256)} {path}']
++    for row in sorted({k // PER_LINE for k in image.words}):
++        out.append(f'words %{i} {row * PER_LINE} ' + ' '.join(f'{image.words.get(k, 0):x}' for k in range(row * PER_LINE, (row + 1) * PER_LINE)))
++    return out
++
++
++class Reader:
++    """reads those lines back, strictly: what `lines` would not write is an error. `memories`: {id: (name, width, depth)}"""
++
++    def __init__(self, memories):
++        self.memories, self.images, self.last = memories, {}, {}
++
++    @staticmethod
++    def _number(t):
++        if not re.fullmatch('0|[1-9][0-9]*', t):
++            raise ImageError(f'number expected, found {t!r}')
++        return int(t)
++
++    def _memory(self, t):
++        if not re.fullmatch('%[0-9]+', t) or int(t[1:]) not in self.memories:
++            raise ImageError(f'{t} is not a memory')
++        return int(t[1:])
++
++    def image(self, p):
++        if len(p) != 9:
++            raise ImageError(f'{len(p)} fields, 9 expected')
++        i = self._memory(p[1])
++        if i in self.images:
++            raise ImageError(f'{p[1]}: a second image')
++        if p[2] not in ('loadable', 'fixed'):
++            raise ImageError(f'{p[2]!r}: loadable or fixed expected')
++        number = lambda t: None if t == '-' else self._number(t)
++        path = None if p[8] == '-' else urllib.parse.unquote(p[8], errors='surrogateescape')
++        self.images[i] = Image({}, p[2] == 'loadable', None if p[3] == '-' else p[3], self._number(p[4]), number(p[5]), number(p[6]),
++                               None if p[7] == '-' else p[7], path)
++        self.last[i] = -PER_LINE
++        if lines(i, self.images[i])[0].split() != p:
++            raise ImageError('not written in the only way allowed')
++
++    def words(self, p):
++        i = self._memory(p[1]) if len(p) > 1 else None
++        if i not in self.images:
++            raise ImageError('words without their image')
++        name, width, depth = self.memories[i]
++        if len(p) != 3 + PER_LINE:
++            raise ImageError(f'{len(p) - 3} words, {PER_LINE} expected')
++        k = self._number(p[2])
++        if k % PER_LINE or k <= self.last[i]:
++            raise ImageError(f'words from {k}: not a multiple of {PER_LINE}, or not in order')
++        self.last[i] = k
++        if any(not re.fullmatch('0|[1-9a-f][0-9a-f]*', x) for x in p[3:]):
++            raise ImageError('a word that is not a hexadecimal number')
++        row = {k + j: int(x, 16) for j, x in enumerate(p[3:]) if x != '0'}
++        if not row:
++            raise ImageError('a line of zeros')
++        if max(row) >= depth or max(row.values()) >> width:
++            raise ImageError(f'word out of the memory {name}, or wider than its {width} bits')
++        self.images[i].words.update(row)
++
++    def end(self):
++        for i, image in self.images.items():
++            image.check(*self.memories[i])
++        return self.images
++
++
++# ---- the compiled program
++
++FIELDS = ('format', 'lsb', 'start', 'end', 'sha256', 'path', 'words')
++
++
++def to_document(image):
++    return {'format': image.form, 'lsb': image.lsb, 'start': image.start, 'end': image.end, 'sha256': image.sha256, 'path': image.path,
++            'words': [[i, f'{v:x}'] for i, v in image.words.items()]}
++
++
++def from_document(name, x, width, depth, loadable):
++    if type(x) is not dict or set(x) != set(FIELDS) or type(x['words']) is not list:
++        raise ImageError(f'image of {name}: fields missing or unknown')
++    words, last = {}, -1
++    for w in x['words']:
++        if type(w) not in (list, tuple) or len(w) != 2 or type(w[0]) is not int or w[0] <= last or type(w[1]) is not str or \
++                not re.fullmatch('[1-9a-f][0-9a-f]*', w[1]):
++            raise ImageError(f'image of {name}: word {w!r}')
++        last = w[0]
++        words[last] = int(w[1], 16)
++    return Image(words, loadable, x['format'], x['lsb'], x['start'], x['end'], x['sha256'], x['path']).check(name, width, depth)
++
++
++class ProgramImages:
++    """The part of a compiled program that is about images, read and checked: `images` {memory: Image}, `loadable` [memory], `derived` (derived.py).
++    `memories`: {name: (width, depth)}; `registers`: {name: width}. A program without images may only have `loadable` if its version allows deposits
++    (`deposits`: ISA v4 and v5), and there it says which memories may be written from outside."""
++
++    KEYS = ('immagini', 'loadable', 'derivati')
++
++    def __init__(self, doc, memories, registers, deposits=False):
++        import derived                                          # here: a program without images does not need the operations
++        self.images, self.derived = {}, []
++        with_images = doc['isa'] >= 100
++        missing, extra = [k for k in self.KEYS if k not in doc], [k for k in self.KEYS if k in doc and not (deposits and k != 'immagini')]
++        if with_images and missing or not with_images and extra:
++            raise ImageError(f'isa {doc["isa"]}: ' + (f'{missing} missing' if with_images else f'{extra} only from 100 on'))
++        self.loadable = doc.get('loadable', [])
++        if type(self.loadable) is not list or any(type(n) is not str or n not in memories for n in self.loadable) or len(set(self.loadable)) != len(self.loadable):
++            raise ImageError('loadable: a list of names of memories, each of them once')
++        if not with_images:
++            return
++        if type(doc['immagini']) is not dict or not doc['immagini'] or not set(doc['immagini']) <= set(memories):
++            raise ImageError('immagini: at least one, each with the name of a memory')
++        self.images = {n: from_document(n, x, *memories[n], n in self.loadable) for n, x in doc['immagini'].items()}
++        try:                                                    # ISA v4 §8: an address may also read a part of a register that has a name of its own
++            derived.check(doc['derivati'], registers, memories, doc.get('pacchi') or {})
++        except derived.DerivedError as e:
++            raise ImageError(str(e)) from None
++        self.derived = doc['derivati']
++
++
++def replace_in_document(doc, name, path, form=None, warn=tell):
++    """The same program with the file `path` in the memory `name` (the plan, 1.4), before cycle 0: the contents and every register of `derivati`, in all
++    its places. `doc`: a document that a model has accepted, of any version from 100 on; it is not changed."""
++    import derived
++    memories = {n: (d['w'], d['profondita']) for n, d in doc['memorie'].items()}
++    widths = {n: d['w'] for n, d in doc['registri'].items()}
++    p = ProgramImages(doc, memories, widths)
++    if name not in memories:
++        raise ImageError(f'memory {name}: not in the program (wrong name, or no output needs it and the compiler has taken it away)')
++    if name not in p.loadable or name not in p.images:
++        raise ImageError(f'memory {name}: the program does not say that its contents can be changed')
++    shared = [n for n, x in p.images.items() if n != name and x.path is not None and x.path == p.images[name].path]
++    if shared:
++        warn(f'{p.images[name].path} also fills {", ".join(shared)}: there the contents stay as they were')
++    p.images[name] = p.images[name].replaced(name, *memories[name], path, form, warn)
++    lane = doc['NX'] * doc['NY']                                 # ISA v5: the lane is the core with this number, and it has a list of its own
++    start = {(c['fpga'], c['core']): dict(c['init']) for c in doc['core']}
++    start.update({(c['fpga'], lane): dict(c['init']) for c in doc.get('corsie') or ()})
++    boxes = {(c['fpga'], c['core']): dict(c['cassetta']) for c in doc['core'] if 'cassetta' in c}
++    parts = doc.get('pacchi') or {}
++
++    def now(n):
++        if n in parts:
++            return now(parts[n]['registro']) >> parts[n]['bit'] & (1 << parts[n]['w']) - 1
++        return sum(start[f, c].get(r, 0) << 16 * j for j, (f, c, r) in enumerate(doc['registri'][n]['padrone']))
++    late = {d['registro'] for d in p.derived}
++    widths.update({n: x['w'] for n, x in parts.items()})
++    new = derived.values(p.derived, {n: now(n) for n in widths if n not in late and not (n in parts and parts[n]['registro'] in late)}, widths,
++                         lambda m, a: p.images[m].words.get(a, 0) if m in p.images else 0, parts)
++
++    def put(at, r, v):                                          # a value that was written stays written, also when it becomes 0
++        if v or r in at:
++            at[r] = v
++    for n, v in new.items():
++        for places in [doc['registri'][n]['padrone'], *doc['registri'][n].get('copie', [])]:
++            for j, (f, c, r) in enumerate(places):
++                put(start[f, c], r, v >> 16 * j & 0xFFFF)
++    for x in doc.get('lotti') or ():                             # ISA v4 §8: the box of another FPGA that receives the register starts from its value
++        for z in x['voci'] if x['tipo'] == 'stato' else ():
++            n, j = z['stato']
++            for c, place in z['posti'] if n in new else ():
++                put(boxes.setdefault((x['a'], c), {}), place, new[n] >> 16 * j & 0xFFFF)
++    pairs = lambda x: sorted([r, v] for r, v in x.items())
++    out = dict(doc, immagini=dict(doc['immagini'], **{name: to_document(p.images[name])}))
++    out['core'] = [dict(c, init=pairs(start[c['fpga'], c['core']]), **({'cassetta': pairs(boxes[c['fpga'], c['core']])} if boxes.get((c['fpga'], c['core'])) else {})) for c in doc['core']]
++    if doc.get('corsie'):
++        out['corsie'] = [dict(c, init=pairs(start[c['fpga'], lane])) for c in doc['corsie']]
++    return out
+diff --git a/lab/rtl-fpga/fase1/fnxir/interprete.py b/lab/rtl-fpga/fase1/fnxir/interprete.py
+index 27b562e1d60ae7e34ebb8e3e158bffbaa2a5f840..2d7e3fadf466efb954d3d8c2bbce2f4e317c3b76 100644
+--- a/lab/rtl-fpga/fase1/fnxir/interprete.py
++++ b/lab/rtl-fpga/fase1/fnxir/interprete.py
+@@ -23,12 +23,14 @@ class ErroreInterprete(Exception):
+ 
+ class Interprete:
+     def __init__(self, fnx, modo="generato"):
++        fnx, contenuti = fnx.take_images()      # il contenuto iniziale delle memorie, per nome
+         self.f = fnx
+         self.modo = modo
+         self.ingr_nome = {nome: (i, w) for i, nome, w in fnx.ingressi}
+         self.I = {i: 0 for i, _n, _w in fnx.ingressi}
+         self.R = {i: d["init"] for i, d in fnx.regs.items()}
+-        self.M = {i: [0] * d["profondita"] for i, d in fnx.mems.items()}
++        self.M = {i: contenuti[d["nome"]].contents(d["profondita"]) if d["nome"] in contenuti else [0] * d["profondita"]
++                  for i, d in fnx.mems.items()}
+         self._ultimo = None
+         if modo == "generato":
+             self._compila()
+diff --git a/lab/rtl-fpga/n5-clock/fnxir2/abbassa.py b/lab/rtl-fpga/n5-clock/fnxir2/abbassa.py
+index 8f589a005e488c940ac4f567d5f640535e41e574..a42313116938dca92031817c2656bfb4ca555b7d 100644
+--- a/lab/rtl-fpga/n5-clock/fnxir2/abbassa.py
++++ b/lab/rtl-fpga/n5-clock/fnxir2/abbassa.py
+@@ -27,6 +27,7 @@ def abbassa(f, abilitazioni="eq"):
+     """f: Fnx2 (già controllato). Ritorna (Fnx v0, informazioni).
+     abilitazioni: "eq" = OR di eq(fnx_tick, s) (D3); "maschera" = bit `fnx_tick` di una costante di L bit
+     (shru + extract: 2 operazioni per dominio qualunque sia il numero dei suoi tick; misura in T7)."""
++    f, contenuti = f.take_images()
+     f.controlla()
+     h, attivi = cal.tick_attivi(f.clocks, f.domini_usati())
+     n_att = len(attivi)
+@@ -119,8 +120,9 @@ def abbassa(f, abilitazioni="eq"):
+             g.scrivi(mappa[m], e, mappa[ind], mappa[dato])
+     for nome, v in f.uscite:
+         g.uscita(nome, mappa[v])
++    g = g.with_images(contenuti)            # stessi nomi di memoria: il contenuto passa com'è
+     testo = g.testo()
+-    g2 = fnx0.leggi_testo(testo)            # il risultato deve passare il lettore stretto della v0
++    g2 = fnx0.leggi_testo(testo, images=True)            # il risultato deve passare il lettore stretto della v0
+     if g2.testo() != testo:
+         raise fnx2.ErroreFnx2("abbassa: il testo v0 non torna uguale dal lettore (errore interno)")
+     info = {"abilitazioni": abilitazioni, "periodo_comune": h, "tick_attivi": n_att, "contatore_bit": g.larghezza(tick) if tick is not None else 0,
+@@ -135,7 +137,7 @@ def main(argv):
+     p.add_argument("-o", required=True)
+     a = p.parse_args(argv)
+     try:
+-        f = fnx2.leggi_testo(open(a.ingresso).read())
++        f = fnx2.leggi_testo(open(a.ingresso).read(), images=True)
+         g, info = abbassa(f)
+     except (fnx2.ErroreFnx2, fnx0.ErroreFnx, cal.ErroreCalendario) as e:
+         print(f"ERRORE: {e}", file=sys.stderr)
+diff --git a/lab/rtl-fpga/n5-clock/fnxir2/fnx2.py b/lab/rtl-fpga/n5-clock/fnxir2/fnx2.py
+index fb766d5f5a04203280b84f352385b9fa6c872ccc..ed82eacb671c9245c3bb8adf2e9b1dc698b8e477 100644
+--- a/lab/rtl-fpga/n5-clock/fnxir2/fnx2.py
++++ b/lab/rtl-fpga/n5-clock/fnxir2/fnx2.py
+@@ -111,21 +111,22 @@ class Fnx2(fnx0.Fnx):
+         senza = [d["nome"] for i, d in self.regs.items() if i not in self.dom_reg]
+         if senza:
+             raise ErroreFnx2(f"registri senza dominio: {senza[:5]}")
+-        for m, d in self.mems.items():
++        for m, d in self._mems.items():
+             if len(self.dom_memw.get(m, [])) != len(d["scritture"]):
+                 raise ErroreFnx2(f"memoria {d['nome']}: scritture senza dominio")
+         if not self.clocks:
+             raise ErroreFnx2("nessun clock")
+         inutili = set(self.clocks) - {x.rstrip("~") for x in self.domini_usati()}
+-        if inutili and (self.regs or self.mems):
++        if inutili and (self.regs or self._mems):
+             raise ErroreFnx2(f"clock dichiarati e mai usati: {sorted(inutili)}")
+ 
+     # ---------- testo ----------
+     def testo(self):
+         self.controlla()
+         v0 = super().testo().split("\n")
+-        assert v0[0] == "fnxir 0" and v0[1].startswith("modulo ")
+-        righe = ["fnxir 2", v0[1]] + [f"clock {n} {p} {f}" for n, (p, f) in self.clocks.items()]
++        versione = {"fnxir 0": "fnxir 2", "fnxir 100": "fnxir 102"}[v0[0]]      # 102: la 2 con immagini, le cui righe stanno nel corpo
++        assert v0[1].startswith("modulo ")
++        righe = [versione, v0[1]] + [f"clock {n} {p} {f}" for n, (p, f) in self.clocks.items()]
+         i = 2
+         if i < len(v0) and v0[i].startswith("clock "):
+             i += 1
+@@ -135,7 +136,7 @@ class Fnx2(fnx0.Fnx):
+             righe.append(f"dom %{reg} {dom}" + (f" %{porta}" if porta is not None else ""))
+         for reg, (r, v, e) in self.areset.items():
+             righe.append(f"areset %{reg} %{r} %{v} %{e}")
+-        for m, d in self.mems.items():
++        for m, d in self._mems.items():
+             for (en, ind, dato), (dom, porta) in zip(d["scritture"], self.dom_memw.get(m, [])):
+                 righe.append(f"memw %{m} %{en} %{ind} %{dato} {dom}" + (f" %{porta}" if porta is not None else ""))
+         for nome, v in self.uscite:
+@@ -143,20 +144,26 @@ class Fnx2(fnx0.Fnx):
+         return "\n".join(righe) + "\n"
+ 
+ 
+-def leggi_testo(testo):
+-    """Lettore stretto della v2: le righe v2 si leggono qui, il resto con il lettore stretto della v0."""
++def leggi_testo(testo, images=False):
++    """Lettore stretto della v2: le righe v2 si leggono qui, il resto con il lettore stretto della v0. La versione 102 (la 2 con
++    immagini) solo a chi dice, con images=True, di saperle gestire."""
+     righe = [(n, r.split("//")[0].strip()) for n, r in enumerate(testo.split("\n"), 1)]
+     righe = [(n, r) for n, r in righe if r]
+-    if not righe or righe[0][1].split() != ["fnxir", "2"]:
++    con_immagini = bool(righe) and righe[0][1].split() == ["fnxir", "102"]
++    if con_immagini and not images:
++        raise ErroreFnx2("fnxir 102: memorie con un contenuto iniziale (immagine), qui non gestito")
++    if not con_immagini and (not righe or righe[0][1].split() != ["fnxir", "2"]):
+         raise ErroreFnx2("la prima riga deve essere 'fnxir 2'")
+     clock, doms, aresets, memws = [], [], [], []
+     # parte v0 con gli stessi numeri di riga del testo v2: le righe solo v2 diventano vuote, la prima riga clock
+     # diventa un clock finto ("~" non sta nei nomi di clock v2, quindi non può scontrarsi con un nome vero)
+     v0 = testo.split("\n")
+-    v0[righe[0][0] - 1] = "fnxir 0"
++    v0[righe[0][0] - 1] = "fnxir 100" if con_immagini else "fnxir 0"
+     # ordine v2: modulo, clock, dichiarazioni, operazioni, next, dom, areset, memw, out
+     rango = {"modulo": 1, "clock": 2, "in": 3, "reg": 3, "mem": 3, "next": 5, "dom": 6, "areset": 7, "memw": 8,
+              "out": 9}
++    if con_immagini:
++        rango.update(image=3.5, words=3.5)
+     ultimo = 0
+     for n, r in righe[1:]:
+         p = r.split()
+@@ -184,7 +191,7 @@ def leggi_testo(testo):
+     if not clock:
+         raise ErroreFnx2("manca almeno una riga 'clock'")
+     try:
+-        f0 = fnx0.leggi_testo("\n".join(v0))
++        f0 = fnx0.leggi_testo("\n".join(v0), images=con_immagini)
+     except fnx0.ErroreFnx as e:
+         raise ErroreFnx2(f"parte v0: {e}")
+     f = Fnx2()
+diff --git a/lab/rtl-fpga/n5-clock/fnxir2/interprete2.py b/lab/rtl-fpga/n5-clock/fnxir2/interprete2.py
+index d27f8e29058a961c2b9921aa4495591d4226663e..12f897d77f124bfd974c03240a632d9149285477 100644
+--- a/lab/rtl-fpga/n5-clock/fnxir2/interprete2.py
++++ b/lab/rtl-fpga/n5-clock/fnxir2/interprete2.py
+@@ -26,6 +26,7 @@ class ErroreInterprete2(Exception):
+ 
+ class Interprete2:
+     def __init__(self, f):
++        f, contenuti = f.take_images()          # il contenuto iniziale delle memorie, per nome
+         f.controlla()
+         self.f = f
+         self.usati = f.domini_usati()
+@@ -34,7 +35,8 @@ class Interprete2:
+         self.ingr_nome = {nome: (i, w) for i, nome, w in f.ingressi}
+         self.I = {i: 0 for i, _n, _w in f.ingressi}
+         self.R = {i: d["init"] for i, d in f.regs.items()}
+-        self.M = {i: [0] * d["profondita"] for i, d in f.mems.items()}
++        self.M = {i: contenuti[d["nome"]].contents(d["profondita"]) if d["nome"] in contenuti else [0] * d["profondita"]
++                  for i, d in f.mems.items()}
+         self.t = -1
+         self._avanza()          # primo tick attivo
+         self._v = None

@@ -18,6 +18,7 @@ import make_rtl  # noqa: E402
 
 BUILD = os.environ.get('XCL_BUILD', '/tmp/cl-v4-exchange')
 RTL = os.environ.get('XCL_RTL')
+PLACES = int(os.environ.get('XCL_PLACES', 0))                          # places in the queue of the XSENDs, in the place of the 512 of the loader
 AWS = os.environ.get('AWS_FPGA_CL', '/home/claude/ext/aws-fpga-f3')
 os.environ['FNXS_BUILD'] = BUILD                                     # before anybody imports real_cores.py
 os.environ.setdefault('FNX4_CARTELLA', os.path.join(BUILD, 'model'))
@@ -26,10 +27,14 @@ import cores  # noqa: E402
 real_cores = cores.real_cores
 r4, prove4, C4 = real_cores.rtl4, real_cores.prove4, real_cores.C4
 F3 = os.path.join(patches.LAB, 'fase3')
+MODELS = os.path.join(patches.LAB, 'cl-v4-clock', 'bench', 'xilinx_models.sv')          # the generator of the clock of the cores: named by the top, and with CROSSING(0) not there
 INCLUDES = [*filter(None, [RTL]), os.path.join(patches.LAB, 'core-v4-shell', 'rtl'), os.path.join(AWS, 'hdk/common/shell_stable/design/interfaces'), os.path.join(AWS, 'hdk/cl/examples/CL_TEMPLATE/design'),
             os.path.join(F3, 'f2'), os.path.join(patches.EXCHANGE, 'rtl')]
 STUB = os.path.join(AWS, 'hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv')
 real_cores.FUNCTIONS.update(v_fill=(ctypes.c_int, [ctypes.c_void_p, ctypes.c_int64, ctypes.c_int]), v_rule7=(ctypes.c_int, [ctypes.c_void_p, ctypes.c_int, ctypes.c_int64]))
+if PLACES:
+    limits_of = prove4.limiti
+    prove4.limiti = lambda conf: dict(dict(XF=PLACES), **limits_of(conf))
 DEFAULTS = False                                                    # True: the top with its own sizes, no -G at all
 MORE = {}                                                           # sizes that `lim` does not have
 _LIB = {}
@@ -52,9 +57,9 @@ def build(conf, W, lim):
     with open(copy + '.lock', 'w') as f:
         fcntl.flock(f, fcntl.LOCK_EX)
         cl_patches.bench(copy)
-    sv = [*make_rtl.cl_files(RTL), os.path.join(cl_patches.HERE, 'cl_top.sv')]
+    sv = [*make_rtl.cl_files(RTL), MODELS, os.path.join(cl_patches.HERE, 'cl_top.sv')]
     host_c = [os.path.join(cores.HOST, 'exchange_platform.c'), os.path.join(F3, 'host', 'fnx_host.c')]
-    others = [make_rtl.file(make_rtl.SIZES, RTL), os.path.join(patches.EXCHANGE, 'rtl', 'fnxs_crc.svh'), *(os.path.join(copy, *n) for n in (('bench', 'real_cores.cpp'), ('bench', 'memory.h'), ('host', 'fnxs_host.h'))),
+    others = [*(make_rtl.file(n, RTL) for n in make_rtl.HEADERS), os.path.join(patches.EXCHANGE, 'rtl', 'fnxs_crc.svh'), *(os.path.join(copy, *n) for n in (('bench', 'real_cores.cpp'), ('bench', 'memory.h'), ('host', 'fnxs_host.h'))),
               *(os.path.join(patches.HERE, n) for n in ('cores_sdk.h', 'cores_redirect.h')), os.path.join(cores.HOST, 'exchange_platform.h'), *host_c,
               *(os.path.join(F3, *n) for n in (('banco', 'piattaforma_cl.cpp'), ('banco', 'piattaforma_cl.h'), ('host', 'fnx_host.h'), ('host', 'fnx_cl_mappa.h'), ('host', 'piattaforma.h')))]
     key = 'cl-' + real_cores.motore4.sha(*sv, *others) + '-' + ('-'.join(f'{k}{v}' for k, v in par.items()) or 'defaults')
@@ -274,7 +279,7 @@ def wide(k):
 def sizes(seed):
     """Every size different from the one of today: each must get to the machine. Two sizes that are the same with a seed are not with the other."""
     global MORE
-    want = dict(NX=2, NY=1, L=5, CP=128, CN=1, NLOT=32, NAG=(128, 512)[seed], XF=1024, NRIGHE=512, NRAC=(2048, 1024)[seed], NCON=(1024, 2048)[seed], DT=3)
+    want = dict(NX=2, NY=1, L=5, CP=128, CN=1, NLOT=32, NAG=(128, 512)[seed], XF=(1024, 256)[seed], NRIGHE=512, NRAC=(2048, 1024)[seed], NCON=(1024, 2048)[seed], DT=3)
     MORE = dict(P=2048)
     try:
         m = program('a_specchio', 7 + seed, dict(want, DP=6, SENZA_MEM=0b10), 2, CP=128)

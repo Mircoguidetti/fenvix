@@ -51,9 +51,10 @@ def urams(folder):
             shutil.copy(os.path.join(folder, f), t)
         for f in ('hdk/common/shell_stable/design/sh_ddr/sh_ddr.stub.sv', 'hdk/common/shell_stable/design/interfaces/cl_ports.vh'):
             shutil.copy(os.path.join(design.AWS, f), t)
+        shutil.copy(design.prova_rapporti.STUB_MMCM, t)        # the generator of the clock of the cores is a primitive of the chip
         files = ' '.join(sorted(f for f in os.listdir(t) if f.endswith(('.sv', '.v'))))
         # up to the memories and no further: no LUTs, which would take most of the time and say nothing here
-        script = f'read_slang --threads 1 --keep-hierarchy --top fnx_cl_f2 {files}; synth_xilinx -family xcup -run begin:map_ffram; tee -q -o a.json stat -json'
+        script = f'read_slang --threads 1 --keep-hierarchy --blackboxed-module MMCME4_ADV --blackboxed-module BUFG --top fnx_cl_f2 {files}; synth_xilinx -family xcup -run begin:map_ffram; tee -q -o a.json stat -json'
         r = subprocess.run([design.prova_rapporti.YOSYS, '-Q', '-T', '-p', script], cwd=t, capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError(r.stdout[-1500:] + r.stderr[-1500:])
@@ -87,9 +88,9 @@ def main():
     say(not wrong, f'{len(all_of_them)} masks, tori from 1 x 1 to 20 x 20, 1 core out of 1 to 9: the second way gives {"the same" if not wrong else wrong[:3]}')
     say(printed == f"2048'h{second(8, 8, 4):x}", f'8 x 8, 1 core out of 4: {printed}')
     straight = sum(1 << c for c in range(64) if c % 4 == 0)         # the fault: the memories one below the other, without the shift of the rows
-    jobs = {'8 x 8, 16,384 words': (f'8 8 16384 {second(8, 8, 4):x}', None), '8 x 8, 32,768 words': (f'8 8 32768 {second(8, 8, 4):x}', None),
-            'fault: the memories one below the other': (f'8 8 16384 {straight:x}', None),
-            'fault: the top does not use the mask': (f'8 8 16384 {second(8, 8, 4):x}', (design.TOP, '= `FNX4_MEM_MASK', "= '1"))}
+    jobs = {'8 x 8, 16,384 words': (f'8 8 16384 {second(8, 8, 4):x} 256 lut', None), '8 x 8, 32,768 words': (f'8 8 32768 {second(8, 8, 4):x} 256 lut', None),
+            'fault: the memories one below the other': (f'8 8 16384 {straight:x} 256 lut', None),
+            'fault: the top does not use the mask': (f'8 8 16384 {second(8, 8, 4):x} 256 lut', (design.TOP, '= `FNX4_MEM_MASK', "= '1"))}
 
     def count(name):
         size, fault = jobs[name]

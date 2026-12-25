@@ -1,0 +1,31 @@
+chip picorv32: clock clk, F = 1, k = 4, VCPL 635, core 4, scambi 0
+ingressi 8 (non usati dal motore: [])
+ports with an enum type of a chip package: none
+instance tree of the chip in the wrapper: copied
+uscite a registro 10; costanti: ['pcpi_insn', 'eoi', 'trace_data']; a X (--senza): []
+outputs computed in the wrapper (cone.py): ['mem_la_read', 'mem_la_write', 'mem_la_addr', 'mem_la_wdata', 'mem_la_wstrb']: 56 operations of 1870, 12 registers of 142 (138 bits of 1070), memories [], inputs ['resetn']; first values given in the `initial`: []; outputs kept as nets: []; with `~|x` for `x == 0`: []; whose number of changes at time 0 can be another one (RISULTATI-g3.md, limit 3): []
+porte signed: []; intervalli diversi da [w-1:0]: []
+uscite che cambiano con = nel chip (e nel guscio): []
+rapporto del convertitore: letto (al convertitore il chip senza `full_case`/`parallel_case` negli attributi, che il simulatore ignora: 0 tolti); controlli del sorgente (indici che possono uscire, unique e priority): fatti; niente che vada diverso; ATTENZIONE: 26 `full_case`/`parallel_case` tenuti negli attributi, perché senza il convertitore si ferma (operazione sconosciuta llhd.prb alla riga MLIR 173 ("../../../../strumenti/src-picorv32/picorv32.v":401:2) (J2)): dove nessuna voce di quei case vale, il motore fa come la sintesi (l'ultima voce) e il simulatore no (tiene il valore di prima); il confronto a ingressi a caso lo prova ma non arriva a uno stato raro
+confronto con Verilator a ingressi a caso: reset riconosciuti ['resetn'] (prima di ogni corsa 6 cicli non confrontati con i reset a 0 e poi a 1; per ogni verso una corsa con i reset rari in tutta la corsa e una con i reset rari solo fino al ciclo 2000); a caso: 8000 cicli uguali, 142 registri e 1 memorie a ogni fronte, bit-ciclo dello stato confrontati in modo stretto 39%, mai stretti (X in Verilator): 8 nomi: cpuregs, dbg_rs1val, dbg_rs2val, mem_wdata, reg_sh, uscita mem_wdata, uscita pcpi_insn, uscita trace_data; reset attivi alti: 8000 cicli uguali, 142 registri e 1 memorie a ogni fronte, bit-ciclo dello stato confrontati in modo stretto 22%, mai stretti (X in Verilator): 72 nomi: alu_out_0_q, cached_insn_imm, cached_insn_rd, cached_insn_rs1, cached_insn_rs2, compressed_instr, cpuregs, dbg_insn_addr, ...; reset attivi alti, reset rari solo nel primo quarto: 8000 cicli uguali, 142 registri e 1 memorie a ogni fronte, bit-ciclo dello stato confrontati in modo stretto 39%, mai stretti (X in Verilator): 15 nomi: alu_out_0_q, cpuregs, dbg_rs1val, dbg_rs2val, mem_wdata, reg_op1, reg_op2, reg_out, ...; reset attivi bassi: 8000 cicli uguali, 142 registri e 1 memorie a ogni fronte, bit-ciclo dello stato confrontati in modo stretto 43%, mai stretti (X in Verilator): 7 nomi: dbg_rs1val, dbg_rs2val, mem_wdata, reg_sh, uscita mem_wdata, uscita pcpi_insn, uscita trace_data; reset attivi bassi, reset rari solo nel primo quarto: 8000 cicli uguali, 142 registri e 1 memorie a ogni fronte, bit-ciclo dello stato confrontati in modo stretto 46%, mai stretti (X in Verilator): 6 nomi: dbg_rs2val, mem_wdata, reg_sh, uscita mem_wdata, uscita pcpi_insn, uscita trace_data
+direttive e `define del file del chip ripetuti nel guscio: as written, 22 macro texts compared; measured with the preprocessor in 161 bench contexts: 24 the same, 136 stopped because the chip changes, 0 stopped with the same chip text (none), 1 where the chip does not pass; macros whose text cannot be compared (their owner is): none
+file del chip letti da Verilator (il guscio vale per questi; il banco deve trovare gli stessi `include): /home/claude/strumenti/src-picorv32/picorv32.v (sha256 0836050971b3)
+stato del tempo e macro alla fine, misurati con Verilator e le sonde intorno al chip e al guscio: uguali in 6 prove (banco dopo; banco dopo con il suo timescale; banco prima; banco prima, niente dopo; file prima più fine; timescale prima)
+larghezze: [1, 4, 32, 36]
+file .fnxm /tmp/g3/pico2/gen/picorv32.fnxm, sha256 924658ef9f2808830ca0c0b5378d15547c93b2cc52e7508752c1250b1c0f08d0
+chip picorv32: clock clk, F = 2, k = 4, VCPL 583, core 8, scambi 91
+rtl-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre 232cf090af3908ad, logic f2789e4b7088e326, changes 000000000005bb86; 
+gus-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre 232cf090af3908ad, logic f2789e4b7088e326, changes 000000000005bb86; guscio picorv32: 621533 Vcycle
+gus2-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre 232cf090af3908ad, logic f2789e4b7088e326, changes 000000000005bb86; guscio picorv32: 621533 Vcycle
+ritardo-porte: uscita 1, G0 base: ERRORE, tutto , altre , logic , changes ; 
+rotto-porte: uscita 0, G0 base: OK, tutto 5ecfc5aeca77d195, altre 232cf090af3908ad, logic f2789e4b7088e326, changes 000000000005bb86; guscio picorv32: 621533 Vcycle
+gus-base: uscita 0, G0 base: OK
+gus-uvm17: uscita 0, UVM_ERROR : 0 UVM_FATAL : 0  [G0] cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta 68aff4b0567ced7e
+esito: 0
+
+P0 e P1 sullo stesso guscio (/tmp/g3/pico2/gen):
+picorv32: errors 0, unknown system functions 0 -> ok
+good: ok, 5 names from outside, of the simulator: svGetScope 
+bad: STOP, names that are not in the standard: VerilatedContext::VerilatedContext() VerilatedContext::~VerilatedContext() Verilated::s_lastContextp Verilated::s_lastContextp Verilated::t_s VerilatedContext::VerilatedContext()
+pico2_guscio_picorv32: ok, 86 names from outside, of the simulator: 
+exit 0

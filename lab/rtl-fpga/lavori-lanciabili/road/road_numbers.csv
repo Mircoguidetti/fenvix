@@ -1,0 +1,53 @@
+name,value,where
+verilator_khz,19.96,docs/rtl-fpga/verilator-lr10/RISULTATI-MISURA.md: MISURATO
+goal,5.5,decided by Mirco
+instructions,4050304,lr10-program/results/lr10-compile.txt: whole program of lr10 with memory, 8 x 324 cores
+fullest_words,1917,lr10-compile.txt: longest program of a core of FPGA 4, the slowest (some of these words are waits)
+vcpl_one_try,2862,lr10-compile.txt: one attempt
+vcpl_six_tries,2556,compilatore-v4/risultati: 6 attempts, lr10 without memory
+receive,1.024,lavori-lanciabili/speed_synthesis.py: the received words, not in the program yet
+receive_worst,1.07,same: LONGER, worst case
+early_period,3242,batches-measure.txt: exchange 2288, early sends, on the 2556
+load_331,1852,corsia-lr10/risultati/p6-k331-N4-s1-senza.json: heaviest core
+vcpl_331,2549,same file
+load_lane,1915,corsia-lr10/RISULTATI.md par. 3: heaviest core with 315 cores and the lane
+vcpl_lane,2200,corsia-lr10/RISULTATI.md: 315 cores and the lane, median of 3 seeds
+inside_high,693,core-v4/conti-d4: exchange inside one FPGA, high limit
+inside_low,410,core-v4/conti-d4/lr10_scambio.txt: highest of the four cases run on the circuit
+transport_eight,1226,exchange-shell/results/duration.txt: cycles of 4 ns, delays of 8 FPGAs ESTIMATED
+transport_one,663,exchange-shell/results/duration.txt: cycles of 4 ns, delays of one FPGA
+last_send,940,batches-measure.txt: last value sent, exchange 2288
+press_low,1.006,batches-measure.txt: 2571 / 2556, price of sending early with the fast exchange
+press_high,1.128,batches-measure.txt: 2884 / 2556, with the slow one
+six_load,2008,road/results/one-fpga.txt: 160 cores
+six_14,3756,same
+six_5,2441,same
+six_load_fused,1743,road/results/one-fpga-fused.txt: 160 cores
+six_5_fused,2165,same
+real_words_14,1971,road/results/real-compiler.txt: longest program of the slowest FPGA, 14 stages, no exchange
+real_14,2551,same
+real_words_5,1931,same, 5 stages
+real_5,2414,same
+real_send_14_best,488,same: last send of FPGA 5, exchange 1919
+real_send_5_best,212,same
+real_send_14_worst,1674,same: FPGA 0, 30 % of its work is for other FPGAs (at most 5 % on lr10)
+real_send_5_worst,1226,same
+cores,324,per FPGA
+program,4096,words of program per core
+most_cores,354,synthesis_speed.txt: most that fit with E2 and K1
+transport_old,1595,speed_synthesis.py: the older and slower estimate for 8 FPGAs, inside the exchange 2288 of batches-measure.txt
+send_tested,614,core-v4/PROGETTO-core-v4.md: earliest last send tried in the circuit, 20 % of 3074
+inside_tested,400,same: cycles inside one FPGA in that case
+real_words_7,1942,road/results/real-compiler.txt: 7 stages
+real_7,2449,same
+real_send_7_best,272,same: FPGA 5
+real_send_7_worst,1300,same: FPGA 0
+six_7,2488,road/results/one-fpga.txt: 160 cores
+send_plain,1812,road/results/eight-fpgas-exchange1933.txt: last send of FPGA 4, 14 stages
+send_fused,1406,road/results/eight-fpgas-exchange1933-fused.txt: the same with the richer instructions, the largest change
+send_plain_low,2196,eight-fpgas-exchange1933.txt: FPGA 7
+send_fused_low,2049,eight-fpgas-exchange1933-fused.txt: FPGA 7, the smallest change of the slow four
+send_plain_best,1295,road/results/eight-fpgas-lane-exchange1933.txt: FPGA 0, last send with 14 stages (VCPL - 1933 - 14)
+send_lane_best,363,same with the lane (VCPL - 1933 - 4): the largest change
+send_plain_worst,1365,same file: FPGA 5, 14 stages
+send_lane_worst,886,same with the lane: the smallest change

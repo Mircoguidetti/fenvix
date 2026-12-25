@@ -1,0 +1,123 @@
+diff --git a/lab/rtl-fpga/g1-g2/guscio_comune.cpp b/lab/rtl-fpga/g1-g2/guscio_comune.cpp
+index e2ad28a7cdea1eae7b1e9fe4e9ebc821902c9934..6e292f8d7601662841881516cc0e4e8bb2f8713a 100644
+--- a/lab/rtl-fpga/g1-g2/guscio_comune.cpp
++++ b/lab/rtl-fpga/g1-g2/guscio_comune.cpp
+@@ -28,7 +28,7 @@
+ #include "nomi.h"
+ 
+ extern "C" {
+-void *fnxm_carica(const char *testo);
++void *fnxm_carica_images(const char *testo);
+ const char *fnxm_errore_caricamento();
+ void fnxm_libera(void *m);
+ int fnxm_vcycle(void *m);
+@@ -173,7 +173,7 @@ void *fnxg_apri(const char *file, const char *chip, const char *sha_atteso, int
+     }
+     Guscio *g = new Guscio;
+     g->chip = chip;
+-    g->m = fnxm_carica(testo.c_str());
++    g->m = fnxm_carica_images(testo.c_str());    // il contenuto iniziale delle memorie, se c'è, è nel file
+     if (!g->m) { g_errore = fnxm_errore_caricamento(); delete g; return nullptr; }
+     g->n = fnxn_carica(testo.c_str());
+     if (!g->n) { g_errore = fnxn_errore_caricamento(); delete g; return nullptr; }
+diff --git a/lab/rtl-fpga/g1-g2/nomi.cpp b/lab/rtl-fpga/g1-g2/nomi.cpp
+index 262baca9511bb8df4873da1f832ab92e78e54730..d7b2f632cd394e7051584bd1c4417eeb104f0b9d 100644
+--- a/lab/rtl-fpga/g1-g2/nomi.cpp
++++ b/lab/rtl-fpga/g1-g2/nomi.cpp
+@@ -14,6 +14,9 @@
+ // - una memoria si legge dalla fotografia (fnxm_stato); **non si scrive**: il motore non ha una funzione C che scriva
+ //   le memorie (motore.cpp, extern "C": solo fnxm_scrivi_v e fnxm_scrivi_c, che scrivono i registri dei core).
+ //   Serve una funzione in più nel motore (dipendenza scritta in RISULTATI.md).
++// - un programma con il contenuto iniziale delle memorie (versione 101) e letture anticipate: **neanche i registri si
++//   scrivono**. Un registro di una lettura anticipata tiene la parola letta il ciclo prima: cambiando il registro da cui
++//   viene il suo indirizzo resterebbe quella vecchia, e qui non c'è come rifarla.
+ // Tre elenchi di nomi separati, come nel FNX-IR (fnx.py: ingressi, uscite, stato): ingressi (fnxn_trova_in), uscite
+ // (fnxn_trova_out) e stato, cioè registri e memorie (fnxn_trova). Così un ingresso, un'uscita e un registro possono
+ // avere lo stesso nome, qualunque sia il nome (revisioni gstack dei giri 1 e 2, B1).
+@@ -95,6 +98,7 @@ struct Nomi {
+     std::map<std::string, int> indice[3];          // 0 = stato (registri e memorie), 1 = ingressi, 2 = uscite
+     static int elenco(int tipo) { return tipo == FNXN_IN ? 1 : tipo == FNXN_OUT ? 2 : 0; }
+     long parole_stato = 0;
++    long anticipate = 0;                           // letture anticipate di un programma con immagini
+     int R = 0, ncore = 0;
+     std::string errore;
+     std::vector<uint16_t> foto;                    // buffer per fnxm_stato
+@@ -114,7 +118,8 @@ struct Nomi {
+     explicit Nomi(const std::string &testo) {
+         Lettore r(testo);
+         r.parola("FNXM");
+-        if (r.n() != 1) throw Errore{"file .fnxm: versione diversa da 1"};
++        long versione = r.n();
++        if (versione != 1 && versione != 101) throw Errore{"file .fnxm: versione diversa da 1 e 101"};
+         r.parola("P");
+         long P[8];
+         for (auto &x : P) x = r.n();               // F NX NY R W P L vcpl
+@@ -189,6 +194,21 @@ struct Nomi {
+             long nd = r.n();
+             for (long j = 0; j < nd; j++) { Posto p = posto(r); arrivi.insert({p.core, p.r}); }
+         }
++        if (versione == 101) {                     // il contenuto lo carica il motore: qui si salta con gli stessi conteggi
++            r.parola("IMAGES");
++            long ni = r.n();
++            if (ni < 1) throw Errore{"file .fnxm: versione 101 senza immagini"};
++            for (long i = 0; i < ni; i++) {
++                long m = r.n(), nv = r.n();
++                if (m < 0 || m >= nm) throw Errore{"file .fnxm: immagine di una memoria che non c'è"};
++                for (long j = 0; j < nv * (1 + voci[voci.size() - (size_t)(nm - m)].np); j++) r.n();
++            }
++            r.parola("LOADABLE");
++            long nl = r.n();
++            for (long i = 0; i < nl; i++) r.n();
++            r.parola("DERIVED");
++            anticipate = r.n();
++        }
+         r.parola("FINE");
+         for (auto &v : voci)
+             if (v.tipo == FNXN_REG)
+@@ -313,6 +333,10 @@ int fnxn_scrivi(void *nn, void *m, int i, const uint16_t *parole) {
+             for (auto &p : v.ingresso[j]) { fnxm_scrivi_v(m, p.core, p.r, parole[j]); fnxm_scrivi_c(m, p.core, p.r, 0); }
+         return 0;
+     }
++    if (n->anticipate) {
++        n->errore = v.nome + ": il programma ha il contenuto iniziale di una memoria (immagine) e letture anticipate: un registro non si scrive da fuori";
++        return 1;
++    }
+     for (int j = 0; j < v.np; j++) {
+         fnxm_scrivi_v(m, v.padrone[j].core, v.padrone[j].r, parole[j]);
+         fnxm_scrivi_c(m, v.padrone[j].core, v.padrone[j].r, 0);
+diff --git a/lab/rtl-fpga/g1-g2/programma.py b/lab/rtl-fpga/g1-g2/programma.py
+index 2bd1158805dc608df978b61f94c86a08d970f749..66056b3941eac1cf66d8b57127557e211bc8d59b 100644
+--- a/lab/rtl-fpga/g1-g2/programma.py
++++ b/lab/rtl-fpga/g1-g2/programma.py
+@@ -195,7 +195,7 @@ def fnx_da_verilog(file_v, top, definizioni=()):
+ 
+ 
+ def fnx_da_testo(testo):
+-    return FNX.leggi_testo(testo)
++    return FNX.leggi_testo(testo, images=True)     # prepara li porta nel programma
+ 
+ 
+ def prepara(f, cartella, nome, F=1, k=None):
+@@ -204,15 +204,18 @@ def prepara(f, cartella, nome, F=1, k=None):
+     os.makedirs(cartella, exist_ok=True)
+     tab = ISA.leggi_tabella()
+     if F == 1:
+-        doc, prog, info = compila.compila(compila_fpga.prepara(f), k=k, L=14, tab=tab)
++        g, images = f.take_images()
++        doc, prog, info = compila.compila(compila_fpga.prepara(g), k=k, L=14, tab=tab)
++        doc = compila_fpga.program_images.attach(doc, images, [])
++        compila_fpga.program_images.check(doc, g, images, {})
+     else:
+         doc, prog, info = compila_fpga.compila_fpga(f, F, k=k, L=14, tab=tab)
+     base = os.path.join(cartella, f'chip-{nome}')
+-    modello_rif.scrivi_file(base, doc, prog, tab)
+-    p = modello_rif.Programma.da_file(base, tab)
++    modello_rif.scrivi_file(base, doc, prog, tab, images=True)
++    p = modello_rif.Programma.da_file(base, tab, images=True)
+     percorso = os.path.join(cartella, f'{nome}.fnxm')
+     with open(percorso, 'w') as fh:
+-        fh.write(esporta.testo(p))
++        fh.write(esporta.testo(p, images=True))
+     with open(os.path.join(cartella, f'{nome}.fnx'), 'w') as fh:
+         fh.write(f.testo())
+     return p, percorso, info

@@ -2,8 +2,8 @@
 """Every test of f2-exchange-prep that runs without special hardware and without AWS (docs/rtl-fpga/f2-exchange-prep/PIANO.md).
    run_tests.py [--quick] [--processes 4] [group ...]          groups: lint aws platform peers replay sweep
 Writes results/tests.txt when it runs all of them and without --quick.
-Before: `source` the ambiente.sh of lab/rtl-fpga/installa.sh (Verilator); aws-fpga at commit c0671419 in $AWS_FPGA (SDK) and its CL files in
-$AWS_FPGA_CL; for the groups aws and sweep the real AWS CLI in $FNX_AWSCLI (aws/tests/bin/aws). What is built goes to $F2X_BUILD, never in the
+Before: `source` the ambiente.sh of lab/rtl-fpga/installa.sh (Verilator); aws-fpga at commit c0671419 in $AWS_FPGA (SDK);
+for the groups aws and sweep the real AWS CLI in $FNX_AWSCLI (aws/tests/bin/aws). What is built goes to $F2X_BUILD, never in the
 repository. The test on real huge pages is tests/huge_pages.sh."""
 import argparse
 import concurrent.futures
@@ -30,7 +30,7 @@ CASES = ('registers', 'wrong-address', 'bad-crc', 'old-session', 'bell-first', '
 QUICK_REPLAY = ('matrix circuit 1 2', 'matrix dense 3 3', 'matrix long 0 2', 'matrix many 0 8', 'sizes', 'faults 3 3', 'halfway 3 3', 'broken 1 4 0', 'broken 1 4 1', 'broken 22 2 3')
 REPLAY = (*QUICK_REPLAY, 'matrix circuit 3 2', 'matrix dense 0 2', 'matrix dense 1 4', 'matrix dense 7 5', 'matrix dense 5 6', 'matrix dense 9 7', 'matrix dense 4 8', 'matrix dense 6 8',
           'faults 5 6', 'halfway 5 6', *(f'broken 32 3 {i}' for i in (0, 4, 5, 6)), *(f'broken 1 4 {i}' for i in (2, 3, *range(7, 14), 15, 16)), 'broken early 2 0', 'broken early 2 14', 'broken 22 2 12', 'broken 32 3 12',
-          'broken 22 2 0', 'broken 22 2 1', *(f'broken {p} {i}' for p in ('3 3', '5 6') for i in (0, 1, 3)), 'matrix stop 0 2', 'matrix steps 0 2', 'far', 'broken stop 2 0', 'broken steps 2 0', 'broken many 8 0', 'matrix pauses 0 2', 'broken pauses 2 0', 'broken pauses 2 17', 'broken early 2 18', 'broken long 2 0', 'long 3 3 200', 'long 5 6 150')
+          'broken 22 2 0', 'broken 22 2 1', *(f'broken {p} {i}' for p in ('3 3', '5 6') for i in (0, 1, 3)), 'matrix stop 0 2', 'far', 'broken stop 2 0', 'broken many 8 0', 'matrix pauses 0 2', *(f'matrix l-{x} 0 2' for x in ('lines', 'tables', 'lots', 'outputs', 'first', 'queue', 'agenda', 'long', 'code', 'index', 'period')), 'broken pauses 2 0', 'broken pauses 2 17', 'broken early 2 18', 'broken long 2 0', 'long 3 3 200', 'long 5 6 150')
 GROUPS = ('lint', 'aws', 'platform', 'peers', 'replay', 'sweep')
 STRICT = ['-Wall', '-Wextra', '-Werror']
 

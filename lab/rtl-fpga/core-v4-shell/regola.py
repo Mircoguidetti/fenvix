@@ -10,10 +10,17 @@
            nel conto, perché la B non le ha uguali, ma entra nel clock vero; se è sotto il 95 % di C il programma dice di correggerla per prima.
            La sintesi del 24/12 non ha questo numero: le sue righe si leggono lo stesso
 
+  clock    la frequenza chiesta per i core: ogni numero qui sopra si conta al più quella, perché quando un percorso la tiene Vivado smette di
+           migliorarlo. La sintesi del 24/12 aveva un clock solo e non ha questo numero: vale 250
+  aws      peggiore sul clock di AWS, che è fisso a 250: lo scambio fra le FPGA, il lato AWS del passaggio, la shell
+  passaggio  ok, o lento se un percorso fra i due clock arriva dopo il suo limite. Con aws sotto 250 o il passaggio lento il circuito non si può
+           usare: si corregge lì, non si applica la tabella e la sintesi non conta come tentativo, perché la B li avrebbe uguali
+
 Il clock della B è C = min(oggi, scambio): i pezzi della v4 che la B avrebbe uguali. La corsa del core di oggi (P10) è finita a 112,9 MHz
 (MISURATO su AWS, RIPORTATO dal coordinatore il 23/12), ma il suo percorso peggiore è il filo fra il ponte dell'host e i core, che ora ha dei
 registri nella v4 e li avrebbe anche nella B: non è il clock della B. I suoi rapporti danno un percorso solo, quindi degli altri pezzi si sa
-solo che vanno almeno a 112,9. Così la regola vale come è scritta in PIANO-v4.md e in CONFRONTO-D4.md §5. Ogni clock conta al più 250 MHz.
+solo che vanno almeno a 112,9. Così la regola vale come è scritta in PIANO-v4.md e in CONFRONTO-D4.md §5. Ogni clock conta al più quello
+chiesto. Un V4 con un clock chiesto sotto 250 vale fino a quello, e il programma lo dice.
 
   regola          = min(S, C) / C                      è quella che decide: almeno 95 % v4, se no SOTTO
   conto severo    = S / oggi                           controlla che una raccolta lenta non nasconda una S lenta
@@ -29,7 +36,7 @@ ricerca ha trovato percorsi della sua porta, quindi non è lei la più lenta. La
 lr10 vale CONFRONTO-D4.md §5 punto 4.
 
 Uso: python3 regola.py --corsa FILE [rifatte]        FILE: quello che stampa raccogli.sh, anche incollato
-     python3 regola.py S oggi scambio host [rifatte] [memoria=MHZ]        python3 regola.py non-riesce [rifatte]        python3 regola.py senza-numeri
+     python3 regola.py S oggi scambio host [rifatte] [memoria=MHZ] [clock=MHZ] [aws=MHZ] [passaggio=ok|lento]        python3 regola.py non-riesce [rifatte]        python3 regola.py senza-numeri
      python3 regola.py --prova        python3 regola.py --tabella
      rifatte: sintesi fatte dopo la prima andata male (SOTTO o NON RIESCE), contando questa ma non quelle SENZA NUMERI: 0 finché nessuna prima di questa è andata male,
      poi 1, poi sempre 2
@@ -43,14 +50,14 @@ import sys
 import tempfile
 from fractions import Fraction
 
-TETTO, SOGLIA = 250, Fraction(95, 100)
+TETTO, SOGLIA = 250, Fraction(95, 100)                        # MHz: il clock di AWS, e quello dei core se la corsa non ne dice un altro
 P10 = 112.9                                                     # MHz, percorso peggiore del core di oggi: il filo dell'host
 SERVONO = 140                                                   # MHz, PIANO-v4.md passo 5
 
 
-def conti(s, oggi, scambio):
+def conti(s, oggi, scambio, clock=TETTO):
     """(regola, conto severo)"""
-    s, oggi, scambio = (min(Fraction(str(x)), TETTO) for x in (s, oggi, scambio))
+    s, oggi, scambio = (min(Fraction(str(x)), Fraction(str(clock))) for x in (s, oggi, scambio))
     c = min(oggi, scambio)
     return min(s, c) / c, s / oggi
 
@@ -59,8 +66,8 @@ def oggi_lento(oggi):
     return Fraction(str(oggi)) < SOGLIA * Fraction(str(P10))
 
 
-def esito(s, oggi, scambio):
-    regola, severo = conti(s, oggi, scambio)
+def esito(s, oggi, scambio, clock=TETTO):
+    regola, severo = conti(s, oggi, scambio, clock)
     return 'SOTTO' if regola < SOGLIA else 'V4' if severo >= SOGLIA and not oggi_lento(oggi) else 'INCERTO'
 
 
@@ -92,7 +99,8 @@ ORDER = ("Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifa
          'finale della regola manca, non ha i numeri o ha errori= diverso da 0, o la build è stata fermata dal tempo massimo: il programma si ferma e lo dice, '
          'non si decide niente; (2) build fermata dal tempo massimo: NON RIESCE; (3) la riga finale della regola con i numeri di un circuito instradato e '
          'collegato tutto ("post_route: collegato tutto" o "post_route.VIOLATED: collegato tutto"): V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC '
-         'UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA '
+         'UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE, tranne quando non riesce a piazzare i clock: '
+         "se l'unico errore di posto, piazzamento o instradamento è un generatore di clock dietro un altro (cascata di MMCM) ed era senza FNX_MMCM_CASCADE=1 è SENZA NUMERI, se no il programma si ferma e non si decide niente; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA "
          'NUMERI non si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.')
 # The exception to "one attempt, then B": the same words in the other two documents
 EXCEPTION = ("Una sola eccezione: se dopo la correzione la v4 è ancora sotto, ma il pezzo più lento di tutti è la porta dell'host, si corregge lei e si chiede a Mirco un'altra "
@@ -107,6 +115,8 @@ MEMORY_FIRST = ('prima si corregge la memoria nelle URAM, che va meno del 95 % d
                 'nella regola e non è un motivo per passare alla B')
 MEMORY_B = ('la memoria nelle URAM va meno del 95 % del clock della B, e la tabella non prevede questo caso insieme al passaggio alla B: prima di cambiare strada e prima di pagare '
             'un\'altra sintesi decide Claude con gstack')
+UNUSABLE = 'quel circuito non si può usare, qualunque sia il core. Si corregge lì, e questa sintesi non conta come tentativo. Senza questo problema la risposta sarebbe '
+AT_CLOCK = ('tiene tutta la frequenza chiesta: può andare anche più veloce, ma lo dice solo una sintesi con una frequenza più alta')
 MEMORY_NOTE = 'il pezzo più lento di tutti è la memoria nelle URAM'
 SCAMBIO_LENTO = ('raccolta o consegna vanno più piano dei pezzi di oggi e nascondono una S lenta. Proposta: si tiene la v4, si corregge prima quel pezzo, che '
                  'servirebbe anche alla B, insieme al peggiore solo v4, e si rifà il conto con la sintesi dopo')
@@ -114,9 +124,9 @@ OGGI_LENTO = ('i pezzi di oggi vanno più piano dentro la v4 che da soli. Propos
               'quello prima di decidere')
 
 
-def proposals(s, oggi, scambio):
+def proposals(s, oggi, scambio, clock=TETTO):
     """what to do in an INCERTO case"""
-    return [SCAMBIO_LENTO] * (conti(s, oggi, scambio)[1] < SOGLIA) + [OGGI_LENTO] * oggi_lento(oggi)
+    return [SCAMBIO_LENTO] * (conti(s, oggi, scambio, clock)[1] < SOGLIA) + [OGGI_LENTO] * oggi_lento(oggi)
 
 
 def next_step(verdict, host_slowest, repeats):
@@ -136,28 +146,42 @@ def count_used(repeats):
     return f'conto usato: {repeats} sintesi rifatte dopo la prima andata male, questa compresa (si cambia con il numero in fondo al comando)'
 
 
-def risposta(s, oggi, scambio, host, repeats=0, memoria=None):
+def not_usable(aws, passaggio):
+    """what is wrong around the cores, '' if nothing"""
+    slow = [] if aws is None or aws >= TETTO else [f'il clock di AWS arriva a {aws:g} MHz e deve tenerne {TETTO}']
+    return ' e '.join(slow + ['un percorso fra i due clock arriva dopo il suo limite (righe FNX|passaggio)'] * (passaggio == 'lento'))
+
+
+def risposta(s, oggi, scambio, host, repeats=0, memoria=None, clock=TETTO, aws=None, passaggio=None):
     """le righe da leggere"""
     n = (s, oggi, scambio)
-    e = esito(*n)
-    host_slowest = host is not None and host < min(*n, TETTO)
-    r = ['regola del 95 %: {:.2f} %, conto severo {:.2f} %'.format(*(100 * float(x) for x in conti(*n))), f'{e}: {next_step(e, host_slowest, repeats)}', count_used(repeats)]
-    memory_slowest = memoria is not None and memoria < min(*n, TETTO, *[host] * (host is not None))
+    clock = Fraction(str(clock))
+    e = esito(*n, clock)
+    where = not_usable(aws, passaggio)
+    # the shared pieces hold all that was asked: nobody knows how much more road B would do
+    only_up_to = e == V4 and clock < TETTO and max(oggi, scambio) >= clock and Fraction(str(s)) < SOGLIA * TETTO
+    host_slowest = host is not None and host < min(*n, clock)
+    r = ['regola del 95 %: {:.2f} %, conto severo {:.2f} %'.format(*(100 * float(x) for x in conti(*n, clock))), f'{e}: {next_step(e, host_slowest, repeats)}', count_used(repeats)]
+    if only_up_to:
+        r[1] = f'{e} fino a {float(clock):g} MHz: {next_step(e, host_slowest, repeats)}. Più su non si sa: i pezzi che avrebbe anche la B tengono tutta la frequenza chiesta, e Vivado lì smette'
+    if where:
+        r[1:3] = [f'{OTHER}: {STEPS[OTHER, None, None]}', f'{where}: {UNUSABLE}{e}']
+    memory_slowest = memoria is not None and memoria < min(*n, clock, *[host] * (host is not None))
     if memory_slowest:
         r.append(MEMORY_NOTE + (". Fra gli altri lo è la porta dell'host" if host_slowest else '') + ': Vivado lavora prima su quello, quindi gli altri numeri possono essere più bassi del vero')
     elif host_slowest:
         r.append(HOST_NOTE)
         if memoria is not None:
             r.append(HOST_URAM)
-    if memoria is not None and min(Fraction(str(memoria)), TETTO) < SOGLIA * min(*(Fraction(str(x)) for x in (oggi, scambio)), TETTO):
-        r.append(MEMORY_B if 'strada B' in next_step(e, host_slowest, repeats) else MEMORY_FIRST)
+    if memoria is not None and min(Fraction(str(memoria)), clock) < SOGLIA * min(*(Fraction(str(x)) for x in (oggi, scambio)), clock):
+        r.append(MEMORY_B if 'strada B' in r[1] else MEMORY_FIRST)
     if e == INCERTO:
-        r += ['proposta: ' + x for x in proposals(*n)]
+        r += ['proposta: ' + x for x in proposals(*n, clock)]
     if e == SOTTO:
         r.append(SOTTO_NOTE)
-    if e == 'V4' and scambio < float(SOGLIA) * min(oggi, TETTO):
+    if e == 'V4' and scambio < float(SOGLIA) * min(oggi, float(clock)):
         r.append('raccolta o consegna vanno più piano del core di oggi: la B le avrebbe uguali, ma si correggono comunque')
-    if e != 'SOTTO' and min(s, TETTO) < float(SOGLIA) * min(max(oggi, scambio), TETTO):
+    if e != 'SOTTO' and min(s, clock) < float(SOGLIA * min(Fraction(str(max(oggi, scambio))), clock)):
         r.append('la S è sotto il 95 % del pezzo più veloce fra gli altri: può essere stata tirata poco, si guarda anche lei')
     q = {'solo v4': s, 'pezzi di oggi': oggi, 'raccolta e consegna': scambio, "porta dell'host": host}
     letta = host is not None
@@ -165,8 +189,8 @@ def risposta(s, oggi, scambio, host, repeats=0, memoria=None):
         del q["porta dell'host"]                                # no search found a path of it (rapporti.tcl), so not the slowest
     if memoria is not None:
         q['memoria nelle URAM'] = memoria
-    vero = min(min(q.values()), TETTO)
-    chi = '' if vero == TETTO else ', per ' + ' e '.join(k for k, v in q.items() if v == vero)
+    vero = min(min(q.values()), float(clock))
+    chi = (f', {AT_CLOCK}' if clock < TETTO else '') if vero == clock else ', per ' + ' e '.join(k for k, v in q.items() if v == vero)
     r.append(f'clock vero di questa v4: {vero:g} MHz{chi}')
     if not letta:
         r.append("porta dell'host non trovata fra i percorsi: non è lei la più lenta")
@@ -178,6 +202,13 @@ def risposta(s, oggi, scambio, host, repeats=0, memoria=None):
     else:
         r.append(f'almeno {SERVONO} MHz: bastano per 3 volte Verilator con i numeri di oggi')
     return r
+
+
+# words of an error of placement that is about the clocks, and says nothing about the core
+CLOCK_WORDS = ('MMCM', 'BUFG', 'u_clock', 'clk_core', 'clk_main_a0', 'clk_hbm_ref', 'clock region', 'clock partition', 'clock nets?', 'clock placer')
+CIRCUIT_ERROR = r'ERROR: \[(Place |Route |DRC UTLZ-)'            # there was no room, or no way to connect it
+CLOCK_PLACE = rf'(?i)ERROR: \[Place .*({"|".join(CLOCK_WORDS)})'
+CASCADE_PAIR = r'ERROR: \[Place .*Sub-optimal placement for an? \S*MMCM\S*-\S*MMCM\S* '       # one generator that feeds another: the only one FNX_MMCM_CASCADE=1 is for
 
 
 class Unreadable(Exception):
@@ -196,8 +227,20 @@ def fingerprint(text):
     return hashlib.md5(''.join(re.sub('[^ -~]', '', re.sub('[ \t]+', ' ', x)).rstrip(' ') for x in rows).encode()).hexdigest()[:12]
 
 
+EXTRA = {'memoria': 'memoria nelle URAM {} MHz', 'clock': 'chiesti {} MHz', 'aws': 'clock di AWS {} MHz', 'passaggio': 'passaggio fra i due clock {}'}     # not in every run
+
+
+def other_circuit(text):
+    """what the reports have counted in the circuit and is not what was asked, '' if nothing"""
+    for what, said, line in (('taglia', 'core, memorie o URAM contati nel circuito non sono quelli chiesti', 'taglia_costruita'),
+                             ('forma', 'la cassetta o la coda degli invii dei core non sono fatte come chiesto', 'forma_costruita')):
+        if f'il circuito non ha la {what} chiesta' in text:
+            return f'{said} (riga FNX|{line}). I clock sono di un altro circuito, e si leggono solo nella riga FNX|regola|finale. Non si rilancia la sintesi: decide Claude con gstack'
+    return ''
+
+
 def read_run(text):
-    """(verdict or None if the numbers decide, [S, oggi, scambio, host, and memoria=... if the run has it] or None, why)"""
+    """(verdict or None if the numbers decide, [S, oggi, scambio, host, and what the run has of EXTRA, as name=value] or None, why)"""
     as_it_is, text = text, as_printed(text)
     lines = [m[1].strip().split('|') for m in re.finditer(r'^[ \t]*(FNX\|.*)', text, re.M)]
 
@@ -230,17 +273,48 @@ def read_run(text):
             raise Unreadable('la build si è fermata al tempo massimo, ma il circuito era già instradato: decide Claude con gstack')
         x = next((x for x in of('regola', 'finale') if x[-1].startswith('post_route')), [''])
         v = dict(y.split('=', 1) for y in x[3:] if '=' in y)
+        if other_circuit(text):
+            raise Unreadable(other_circuit(text))
         if 'S' not in v or v['errori'] != '0':
             raise Unreadable('il circuito c\'è, ma i suoi numeri mancano o sono parziali: i rapporti si sono fermati a metà o una ricerca è fallita (righe FNX|rapporti). Non si rilancia '
                              'la sintesi: decide Claude con gstack')
-        return None, [*(v[k] for k in ('S', 'oggi', 'scambio', 'host')), *(f'memoria={v[k]}' for k in v if k == 'memoria')], f'riga finale, {x[-1]}'
+        if 'clock' in v and (v.get('aws', '?') == '?' or v.get('passaggio') not in ('ok', 'lento')):
+            raise Unreadable('nella riga finale manca il clock di AWS o lo stato del passaggio fra i due clock (righe FNX|passaggio e FNX|percorso|aws). Non si rilancia la sintesi: decide '
+                             'Claude con gstack')
+        return None, [*(v[k] for k in ('S', 'oggi', 'scambio', 'host')), *(f'{k}={v[k]}' for k in v if k in EXTRA)], f'riga finale, {x[-1]}'
     if of('build', 'tempo_scaduto'):
         return FAILED, None, 'la build si è fermata al tempo massimo'
-    if any(re.match(r'ERROR: \[(Place |Route |DRC UTLZ-)', '|'.join(x[2:])) for x in of('build_errore')):
+    errors = ['|'.join(x[2:]) for x in of('build_errore')]
+    clocks = [x for x in errors if re.match(CLOCK_PLACE, x)]        # where the clocks go says nothing about the core
+    if clocks:
+        cascade = any('cascade of the MMCM on' in '|'.join(x) for x in of('clock_kit'))
+        # [Place 30-99] only repeats that there was an error
+        others = [x for x in errors if re.match(CIRCUIT_ERROR, x) and not re.match(CASCADE_PAIR + r'|ERROR: \[Place 30-99\]', x)]
+        if not others and not cascade and any(re.match(CASCADE_PAIR, x) for x in clocks):
+            return NO_NUMBERS, None, 'Vivado non riesce a piazzare il generatore del clock dei core: si rilancia con FNX_MMCM_CASCADE=1'
+        already = ' e FNX_MMCM_CASCADE=1 c\'era già' if cascade else ''
+        apart = [x for x in others if x not in clocks]
+        if apart:
+            raise Unreadable(f'Vivado dà insieme un errore dei clock{already} ({clocks[0][:150]}) e un altro ({apart[0][:150]}). Non si rilancia: decide Claude con gstack')
+        raise Unreadable(f'Vivado non riesce a piazzare i clock{already}: {(others or clocks)[0][:150]}. Non dice niente sul core e non conta come tentativo. '
+                         'La stessa corsa finirebbe uguale: non si rilancia, decide Claude con gstack')
+    if any(re.match(CIRCUIT_ERROR, x) for x in errors):
         return FAILED, None, 'Vivado dà un errore di posto, di piazzamento o di instradamento'
     if unrouted:
         return FAILED, None, 'il circuito instradato non è collegato tutto'
+    if of('build', 'memoria_finita'):
+        return NO_NUMBERS, None, ('la memoria della macchina è finita e il sistema ha fermato Vivado (riga FNX|memoria_finita): la stessa corsa finirebbe uguale, ci vuole una macchina con più '
+                                  'memoria o un circuito più piccolo')
     return NO_NUMBERS, None, 'la corsa è finita senza numeri validi'
+
+
+def hold_note(text):
+    """a path that arrives too early does not depend on the frequency: Vivado must have none"""
+    slack = re.findall(r'FNX\|tempi_tutto\|hold\|[^\n]*slack_ns=(-?[0-9.]+)', text)
+    if not slack:
+        # the lines of the synthesis of 24/12 have no clock=: nothing is said of them
+        return '\nATTENZIONE: i percorsi che arrivano troppo presto (hold) non si leggono in questa corsa: si guarda tempi.rpt prima di usare il circuito' if 'FNX|regola|finale|clock=' in text else ''
+    return f'\nATTENZIONE: un percorso arriva troppo presto (hold, {slack[-1]} ns): i numeri valgono per scegliere il core, ma questo circuito non funziona a nessuna frequenza e non si usa' if slack[-1][0] == '-' else ''
 
 
 def from_run(text, repeats):
@@ -252,14 +326,17 @@ def from_run(text, repeats):
     which = re.search(r'FNX\|INIZIO\|([^|\n]*)(?:.*(commit=\w+))?', text)
     head = f'corsa partita il {which[1]} (UTC), {which[2] or "commit non scritto"}\nletto dalla corsa: {why}\n'
     # the cores asked for are written before Vivado starts, those counted only if there is a placed circuit. In the lines of the synthesis of 24/12, which had 64, there are neither
-    if 'il circuito non ha la taglia chiesta' in text:
-        return head + 'NON SI DECIDE NIENTE: core, memorie o URAM contati nel circuito non sono quelli chiesti (riga FNX|taglia_costruita). Non si rilancia la sintesi: decide Claude con gstack'
+    if other_circuit(text):
+        return head + 'NON SI DECIDE NIENTE: ' + other_circuit(text)
     cores = {int(x) * int(y) for x, y in re.findall(r'FNX\|taglia\|(\d+) x (\d+) core\|', text)} | {int(n) for n in re.findall(r'FNX\|taglia_costruita\|[^\n]*\|contati (\d+) core', text)}
     if cores - {64} and verdict != NO_NUMBERS:
         named = zip(('solo v4', 'pezzi di oggi', 'scambio', "porta dell'host"), numbers or ())
-        clocks = [f'{n} {x} MHz' for n, x in named] + [x.replace('memoria=', 'memoria nelle URAM ') + ' MHz' for x in (numbers or ())[4:]]
-        return head + f'{", ".join(clocks) or verdict}\nNON SI DECIDE NIENTE CON LA TABELLA: vale per la prova a 64 core, e questa corsa ne ha {" o ".join(map(str, sorted(cores)))}. Vale CONFRONTO-D4.md §5 punto 4: decide Claude con gstack'
-    return head + main([*(numbers or [{FAILED: 'non-riesce', NO_NUMBERS: 'senza-numeri'}[verdict]]), *[repeats] * (verdict != NO_NUMBERS)])
+        extra = dict(y.split('=') for y in (numbers or ())[4:])
+        clocks = [f'{n} {x} MHz' for n, x in named] + [EXTRA[k].format(x) for k, x in extra.items()]
+        bad = not_usable(float(extra['aws']) if 'aws' in extra else None, extra.get('passaggio'))
+        bad = bad and f'\n{bad}: quel circuito non si può usare, qualunque sia il core. Si corregge lì'
+        return head + f'{", ".join(clocks) or verdict}{bad}{hold_note(text) * bool(numbers)}\nNON SI DECIDE NIENTE CON LA TABELLA: vale per la prova a 64 core, e questa corsa ne ha {" o ".join(map(str, sorted(cores)))}. Vale CONFRONTO-D4.md §5 punto 4: decide Claude con gstack'
+    return head + main([*(numbers or [{FAILED: 'non-riesce', NO_NUMBERS: 'senza-numeri'}[verdict]]), *[repeats] * (verdict != NO_NUMBERS)]) + hold_note(text) * bool(numbers)
 
 
 def check_runs():
@@ -339,6 +416,48 @@ def check_runs():
     assert from_run(run(final + numbers('190.0', routed, memory='|memoria=?')), '0').splitlines()[-1].startswith('memoria nelle URAM non trovata')
     # another number of cores: the clocks and no verdict. With 64, or with the lines of before, nothing changes
     built = lambda n: f'FNX|taglia_costruita|chiesti {n} core, 9 con la memoria di 32768 parole|contati {n} core, 9 con la memoria, 99 URAM\n'
+    # two clocks: every number up to the one asked for; the clock of AWS and the crossing apart
+    in_time = 'FNX|tempi_tutto|setup|gruppo=clk_core|slack_ns=-0.900\nFNX|tempi_tutto|hold|gruppo=clk_core|slack_ns=0.012\n'
+    two = lambda aws='250.0', crossing='ok', clock='200.0', s='190.0', times=in_time: times + good.replace('S=130.0', f'clock={clock}|S={s}').replace('host=190.0', f'memoria=200.0|host=200.0|aws={aws}|passaggio={crossing}')
+    for args, extra, wanted in (({}, (200, 250, 'ok'), 'V4 fino a 200 MHz: '), (dict(s='150.0'), (200, 250, 'ok'), 'SOTTO: '), (dict(aws='240.0'), (200, 240, 'ok'), OTHER), (dict(crossing='lento', s='150.0'), (200, 250, 'lento'), OTHER)):
+        out = from_run(run(two(**args)), '1')
+        assert out.endswith('\n'.join(risposta(float(args.get('s', 190)), 200, 210, 200, 1, 200, *extra))) and '\n' + wanted in out, out
+    for text in (two(aws='?'), two(crossing='?'), two().replace('|aws=250.0', ''), two().replace('|passaggio=ok', '')):
+        assert from_run(run(text), '1').startswith('NON SI DECIDE NIENTE: nella riga finale manca'), text
+    # an error of placement about the clocks. One text for each word that is looked for, with that word alone: if one is lost its text is read against the core
+    kit = 'FNX|clock_kit|constraints in cl_timing_user.xdc, check after the synthesis and before the placement, set_clock_groups removed, cascade of the MMCM on\n'
+    place, more = 'ERROR: [Place 30-', '\nFNX|build_errore|'
+    pair, generic = place + '718] Sub-optimal placement for an MMCM/PLL-BUFGCE-MMCM/PLL cascade pair', place + "99] Placer failed with error: 'IO Clock Placer failed'"
+    words = {'MMCM': 'x is a MMCME4_ADV', 'BUFG': '574] Poor placement for routing between an IO pin and BUFGCE', 'u_clock': 'cell CL/u_clock/x', 'clk_core': 'net clk_core', 'clk_main_a0': 'net clk_main_a0',
+             'clk_hbm_ref': 'net clk_hbm_ref', 'clock region': '678] Failed to do clock region x', 'clock partition': 'failed to resolve clock partition contention', 'clock placer': generic[len(place):],
+             'clock nets?': '838] The following clock nets need to use the same clock routing resource'}
+    assert tuple(sorted(words)) == tuple(sorted(CLOCK_WORDS)), words
+    for word, x in words.items():
+        assert [w for w in CLOCK_WORDS if re.search(w, x, re.I)] == [word], x
+        out = from_run(run(stopped + place + x), '1')
+        assert out.startswith('NON SI DECIDE NIENTE: Vivado non riesce a piazzare i clock: ') and 'non si rilancia' in out and 'CASCADE' not in out and 'strada B' not in out, out
+    track = place + '678] Failed to do clock region partitioning: Cannot find an available clock routing track for clock net WRAPPER/IO_SHIM/MMCM_CLK_HBM_REF/inst/clk_out1'
+    for text, advice in ((pair, True), (pair + more + generic, True), (generic + more + pair, True), (track, False), (pair + more + track, False), (pair.replace('MMCM/PLL cascade', 'BUFGCE'), False)):
+        out, again = from_run(run(stopped + text), '1'), from_run(run(kit + stopped + text), '1')
+        assert ('\nSENZA NUMERI: ' in out and 'si rilancia con FNX_MMCM_CASCADE=1' in out and 'strada B' not in out) if advice else out.startswith('NON SI DECIDE NIENTE: Vivado non riesce a piazzare i clock: '), out
+        assert again.startswith("NON SI DECIDE NIENTE: Vivado non riesce a piazzare i clock e FNX_MMCM_CASCADE=1 c'era già: ") and 'non si rilancia' in again, again
+    for other in ('ERROR: [DRC UTLZ-1] Resource utilization: LUT as Logic over-utilized', place + '640] Place Check : This design requires more CLB LUTs', 'ERROR: [Route 35-7] x'):
+        for text in (other + more + pair, pair + more + generic + more + other, track + more + other):
+            out = from_run(run(stopped + text), '1')
+            assert out.startswith('NON SI DECIDE NIENTE: Vivado dà insieme un errore dei clock (ERROR: [Place 30-') and other[:40] in out and 'CASCADE' not in out and 'strada B' not in out, out
+    # too early, or not read: said with every number of cores, and nothing else changes. A setup that is not met says nothing, nor do the lines of 24/12 or a run without numbers
+    for before in ('', built(324)):
+        plain = from_run(run(before + two()), '1')
+        assert 'ATTENZIONE' not in plain and 'ATTENZIONE' not in from_run(run(before + good), '1'), plain
+        for times, said in ((in_time.replace('=0.012', '=-0.350'), '(hold, -0.350 ns)'), ('', '(hold) non si leggono'), (in_time.splitlines()[0] + '\n', '(hold) non si leggono')):
+            out = from_run(run(before + two(times=times)), '1')
+            assert said in out and set(plain.splitlines()[1:]) < set(out.splitlines()) and len(out.splitlines()) == len(plain.splitlines()) + 1, out
+        assert 'ATTENZIONE' not in from_run(run(before + in_time.replace('=0.012', '=-0.350') + stopped + 'ERROR: [Place 30-487] x'), '1')
+    for args, said in ((dict(aws='215.0', crossing='lento'), ('215 MHz', 'FNX|passaggio')), (dict(aws='249.9'), ('249.9 MHz',)), ({}, ())):
+        out = from_run(run(built(324) + two(**args)), '1')
+        assert all(x in out for x in said) and ('quel circuito non si può usare' in out) == bool(said) and 'NON SI DECIDE NIENTE CON LA TABELLA' in out, out
+    out = from_run(run(built(324) + two()), '1')
+    assert 'chiesti 200.0 MHz' in out and 'clock di AWS 250.0 MHz' in out and 'passaggio fra i due clock ok' in out, out
     many, same = (from_run(run(built(n) + final + numbers('190.0', routed, memory='|memoria=150.0')), '1') for n in (324, 64))
     assert 'solo v4 130.0 MHz' in many and 'memoria nelle URAM 150.0 MHz' in many and 'NON SI DECIDE NIENTE' in many and not re.search('SOTTO|strada B|V4:', many), many
     assert same.endswith('\n'.join(risposta(130, 200, 210, 190, 1, 150))), same
@@ -352,6 +471,15 @@ def check_runs():
         assert 'ne ha 324.' in from_run(run(asked(18, 18).replace(old, new) + stopped + 'ERROR: [Place 30-487] x'), '1'), (old, new)
     wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|taglia|il circuito non ha la taglia chiesta: core 1: URAM 1+2, attese 1+0\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
     assert 'NON SI DECIDE NIENTE: core' in wrong and 'strada B' not in wrong, wrong
+    wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, 1 core: core 1: coda 256 in lut, cassetta in bram\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
+    assert 'NON SI DECIDE NIENTE: la cassetta' in wrong and 'strada B' not in wrong, wrong
+    for what, said in (('forma', 'la cassetta'), ('taglia', 'core, memorie')):          # also when the circuit is whole: the reason is this, not a failed search
+        wrong = from_run(run(asked(18, 18) + f'FNX|rapporti_errore|{what}|il circuito non ha la {what} chiesta\n' + final + numbers('190.0', routed, errors=1)), '1')
+        assert f'NON SI DECIDE NIENTE: {said}' in wrong and 'si sono fermati a metà' not in wrong, wrong
+    memory = asked(18, 18) + 'FNX|build|memoria_finita|300min|dcp: post_synth\nFNX|memoria_finita|build|Out of memory: Killed process 9 (vivado)'
+    for text, wanted in ((memory, True), (memory.replace('build|memoria_finita', 'build|codice_1'), False), (memory.replace('build|memoria_finita', 'build|tempo_scaduto'), False)):
+        said = from_run(run(text), '1')
+        assert ('ci vuole una macchina con più memoria' in said and 'SENZA NUMERI: si corregge' in said) == wanted, said
     assert 'ne ha 64 o 324.' in from_run(run(asked(18, 18) + built(64) + final + numbers('190.0', routed)), '1')
     assert 'SENZA NUMERI: si corregge' in from_run(run(asked(18, 18) + 'FNX|build|codice_1|3min|dcp:'), '1')
     with tempfile.TemporaryDirectory() as d:
@@ -385,6 +513,26 @@ def check_steps():
     for row in ("| SOTTO | sì | 1 | si corregge la porta dell'host e si chiede", '| SOTTO | no | 1 | strada B |', '| SOTTO | no | 0 | si corregge il', '| NON RIESCE | sì o no | 0 | si corregge',
                 '| SOTTO | sì o no | 2 o più | strada B |'):
         assert row in table(), row
+
+
+def check_clock():
+    """the frequency asked for, and the clock of AWS"""
+    grid = [150, 170, 185, 189, 190, 199, 200, 220, 240, 250, 260]
+    for *n, h in itertools.product(grid, repeat=4):
+        assert risposta(*n, h) == risposta(*n, h, clock=250, aws=250, passaggio='ok'), n
+        for f in (170, 187.5, 200, 225):
+            capped, r = [min(x, f) for x in n], risposta(*n, h, 1, clock=f, aws=250, passaggio='ok')
+            up, low = 20 * capped[0] >= 19 * min(capped[1:]), 20 * capped[0] >= 19 * capped[1]        # the rule a second time
+            wanted = V4 if low else INCERTO if up else SOTTO
+            real = esito(*n)                                    # what it would be with nothing asked for: a V4 that is not one there is always said to be up to f
+            assert r[1].startswith(wanted) and (wanted != SOTTO or real == SOTTO) and (wanted != V4 or real == V4 or r[1].startswith(f'V4 fino a {f:g} MHz: ')), (n, f, r)
+            assert any(f'clock vero di questa v4: {min(*capped, h):g} MHz' in x and (AT_CLOCK in x) == (min(*capped, h) == f) for x in r), (n, f, r)
+    for aws, crossing in ((249.9, 'ok'), (250, 'lento'), (215, 'lento')):
+        for n in ((185, 200, 200, 200, 1), (200, 200, 200, 200, 1), (130, 200, 210, 120, 1, 110)):
+            text = '\n'.join(risposta(*(*n, None)[:6], 200, aws, crossing))
+            assert f'\n{OTHER}: non si paga niente' in text and 'strada B' not in text and 'non conta come tentativo' in text and ('250' in text) == (aws < 250) and ('FNX|passaggio' in text) == (crossing == 'lento'), text
+    out = subprocess.run([sys.executable, os.path.abspath(__file__), '185', '200', '200', '200', '1', 'clock=200', 'aws=215', 'passaggio=lento'], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == '\n'.join(risposta(185, 200, 200, 200, 1, None, 200, 215, 'lento')), out
 
 
 def prova():
@@ -439,6 +587,7 @@ def prova():
                              ((230, 230, 230, 240, 0, 225), ['V4: ', MEMORY_NOTE, '225 MHz'], [MEMORY_FIRST]), ((230, 230, 230, 240, 0, 260), ['230 MHz'], [MEMORY_FIRST, MEMORY_NOTE])]:
         t = '\n'.join(risposta(*n))
         assert all(y in t for y in dentro) and not any(y in t for y in fuori), (n, t)
+    check_clock()
     # with a step that goes to road B it must not say the opposite two lines below
     for *n, k, m in itertools.product(range(100, 291, 38), range(100, 291, 38), range(100, 291, 38), range(100, 291, 38), range(3), range(100, 291, 38)):
         b = risposta(*n, k, m)
@@ -468,14 +617,14 @@ def main(args):
     if args[:1] == ['non-riesce'] and args[1:] in ([], ['0'], ['1'], ['2']):
         n = int((args[1:] or [0])[0])
         return f'{FAILED}: {next_step(FAILED, False, n)}\n{count_used(n)}'
-    memory = [x.removeprefix('memoria=') for x in args if x.startswith('memoria=')]
-    args = [x for x in args if not x.startswith('memoria=')]
-    assert len(args) in (4, 5) and args[4:] in ([], ['0'], ['1'], ['2']) and len(memory) < 2, __doc__
+    extra = dict(x.split('=', 1) for x in args if '=' in x)
+    args = [x for x in args if '=' not in x]
+    assert len(args) in (4, 5) and args[4:] in ([], ['0'], ['1'], ['2']) and not set(extra) - set(EXTRA) and extra.get('passaggio', 'ok') in ('ok', 'lento'), __doc__
     n = [None if (i, x) == (3, '?') else float(x) for i, x in enumerate(args[:4])]
-    m = None if memory in ([], ['?']) else float(memory[0])
-    assert all(x is None or 0 < x < 10000 for x in (*n, m)), __doc__
-    out = risposta(*n, *map(int, args[4:] or ['0']), m)
-    return '\n'.join(out + ['memoria nelle URAM non trovata fra i percorsi: il clock vero può essere più basso, si guardano le righe FNX|memorie'] * (memory == ['?']))
+    m, clock, aws = (None if extra.get(k, '?') == '?' else float(extra[k]) for k in ('memoria', 'clock', 'aws'))
+    assert all(x is None or 0 < x < 10000 for x in (*n, m, clock, aws)) and (clock is None or clock <= TETTO), __doc__
+    out = risposta(*n, *map(int, args[4:] or ['0']), m, clock or TETTO, aws, extra.get('passaggio'))
+    return '\n'.join(out + ['memoria nelle URAM non trovata fra i percorsi: il clock vero può essere più basso, si guardano le righe FNX|memorie'] * (extra.get('memoria') == '?'))
 
 
 if __name__ == '__main__':

@@ -7,14 +7,14 @@ Large names (logic cells; * is not in the 31 names of the plan):
     Rocket, 64 cores 468,772; Snitch 212,299
   large, published only: 6
     NVDLA 500,000; Nyuzi 400,000; Eyeriss v2 300,000; NNgen network 170,000; Coral NPU 157,000; Vortex 156,000
-  measured, large: 10
-    OpenC910 3,634,308; Gemmini 1,288,459; h265-encoder 780,799 *; CVA6 470,941; OpenC906 412,781 *; Project Zipline 344,620 *; VeeR EH2 291,950; VeeR EL2 257,960 *; Ternip 254,690 *; BlackParrot 199,089
+  measured, large: 13
+    OpenC910 3,634,308; MemPool 2,374,759; Gemmini 1,288,459; Ara 1,235,379; h265-encoder 780,799 *; CVA6 470,941; OpenC906 412,781 *; PULPissimo 396,444; Project Zipline 344,620 *; VeeR EH2 291,950; VeeR EL2 257,960 *; Ternip 254,690 *; BlackParrot 199,089
   measured, large by memory: 1
     VeeR EH1 148,042 *
   measured, large, kept apart: 1
     fabric_team fpga250 463,985 *
   measured, medium: 1
     VeriGPU 21,147
-  not known: 18
-    Ara; BOOM; Caliptra; ESP; HERO; MemPool; OpenPiton; OpenTitan; PULPissimo; RedMulE *; Tenstorrent; VTA; X-HEEP; XiangShan; bsg_manycore; garnet; openwifi; vroom
-  large for sure 12, with the published ones 18; needed 28, with spares 32: 14 missing, to find among 18 names not known yet and new ones
+  not known: 15
+    BOOM; Caliptra; ESP; HERO; OpenPiton; OpenTitan; RedMulE *; Tenstorrent; VTA; X-HEEP; XiangShan; bsg_manycore; garnet; openwifi; vroom
+  large for sure 15, with the published ones 21; needed 28, with spares 32: 11 missing, to find among 15 names not known yet and new ones

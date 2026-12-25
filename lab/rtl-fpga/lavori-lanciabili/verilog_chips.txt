@@ -1,0 +1,24 @@
+Chips given only in Verilog, 25/12/2026, one run each. Time and memory only: the translations were NOT compared with Verilator.
+UART: OpenTitan 77efd231 (mercato/uvm/prepara.sh), 83 files. Rocket: BigRocket3x3CoreMeshConfig made by lr10-program/convert.sh, 447 files, top FnxTop.
+
+== UART, converti2.py with light_convert.py
+ERRORE: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (riga 11708 colonna 34: valore con segno (CONST ?32?sh0) esteso con zeri da Verilator, con il segno da circt-verilog; riga 11709 colonna 34: valore con segno (CONST ?32?sh0) esteso con zeri da Verilator, con il segno da circt-verilog; riga 11897 colonna 189: valore con segno (CONST ?32?sh0) esteso con zeri da Verilator, con il segno da circt-verilog; scrittura con indice variabile fuori misura, H6-bis
+peak memory, converter: 0.07 GB
+peak memory, largest tool: 0.07 GB
+
+== UART, new translator at 2f3b5b1d (new_translator_size.py)
+translated: 2253 operations 184 registers 0 memories
+2 s
+translator 0.10 GB
+Verilator 0.05 GB
+
+== Rocket, converti.py with light_convert.py
+ERRORE: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: DCache.s2_req_mask (e,12215:20,12215:31)): circt-verilog lo sostituisce con una costante (il valore di reset o l'unico valore scritto) anche prima della prima scrittura, dove Verilator dà X; dare un valore iniziale nella dichiarazione (per un array packed o una struct: scriverlo come vettore di bit con un valore iniziale) (Q5)
+peak memory, converter: 0.63 GB
+peak memory, largest tool: 0.63 GB
+
+== Rocket, new translator at 2f3b5b1d
+translated: 165341 operations 13797 registers 782 memories
+194 s
+translator 4.91 GB
+Verilator 1.22 GB

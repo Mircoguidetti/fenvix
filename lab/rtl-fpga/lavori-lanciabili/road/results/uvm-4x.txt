@@ -1,0 +1,50 @@
+== analyze.sh (awk)
+agents 22: today 56.912 fixed 17.054 L 21.883 Ua 1.788 Ub 10.515 alone 0.828 | engine 3.0x: 2.03-2.47 | engine 5.5x: 2.87-3.42 | only (a) 3.0x: 2.45-3.63 | only (a) 5.5x: 4.19-6.15 | alone 3.0x: 2.52-3.83 | alone 5.5x: 4.46-6.75
+  ranges: today 48.652-83.740 fixed 13.796-26.565 L 19.719-35.003 Ua 1.374-2.271 Ub 2.149-25.390 alone 0.785-0.861
+  noise 6.438; worst | engine 3.0x: 1.76-1.90 | engine 5.5x: 2.32-2.45 | only (a) 3.0x: 2.42-3.37 | only (a) 5.5x: 4.07-5.61 | alone 3.0x: 2.51-3.64 | alone 5.5x: 4.45-6.40
+  4x, engine 3.0x: rule 2.03-2.47 / 1.76-1.90; only (a) 2.45-3.63 / 2.42-3.37; alone 2.52-3.83 / 2.51-3.64; UVM up to -9.17
+  4x, engine 5.5x: rule 2.87-3.42 / 2.32-2.45; only (a) 4.19-6.15 / 4.07-5.61; alone 4.46-6.75 / 4.45-6.40; UVM up to 2.58
+  4x, engine 7.8x: rule 3.37-3.96 / 2.62-2.73; only (a) 5.60-8.16 / 5.38-7.34; alone 6.14-9.24 / 6.12-8.75; UVM up to 6.74
+  4x, engine 10.5x: rule 3.77-4.39 / 2.84-2.94; only (a) 7.07-10.22 / 6.69-9.06; alone 7.98-11.96 / 7.94-11.32; UVM up to 9.29
+== analyze.py
+22 agents, 10 repetitions, load of the machine 0.6 - 1.2
+  engine  5.0x UVM alone         22 agents: middle 4.08-6.18 yes, worst 4.07-5.86 yes
+  engine  5.0x only (a)          22 agents: middle 3.86-5.68 open, worst 3.76-5.19 open
+  engine  5.0x rule of the plan  22 agents: middle 2.73-3.27 no, worst 2.26-2.39 no
+  engine  5.2x UVM alone         22 agents: middle 4.23-6.41 yes, worst 4.22-6.08 yes
+  engine  5.2x only (a)          22 agents: middle 3.99-5.87 open, worst 3.89-5.36 open
+  engine  5.2x rule of the plan  22 agents: middle 2.79-3.33 no, worst 2.29-2.43 no
+  engine  5.5x UVM alone         22 agents: middle 4.46-6.75 yes, worst 4.45-6.40 yes
+  engine  5.5x only (a)          22 agents: middle 4.19-6.15 yes, worst 4.07-5.61 yes
+  engine  5.5x rule of the plan  22 agents: middle 2.87-3.42 no, worst 2.34-2.48 no
+  engine  7.8x UVM alone         22 agents: middle 6.14-9.24 yes, worst 6.12-8.75 yes
+  engine  7.8x only (a)          22 agents: middle 5.60-8.16 yes, worst 5.38-7.34 yes
+  engine  7.8x rule of the plan  22 agents: middle 3.37-3.96 no, worst 2.65-2.76 no
+  engine 10.5x UVM alone         22 agents: middle 7.98-11.96 yes, worst 7.94-11.32 yes
+  engine 10.5x only (a)          22 agents: middle 7.07-10.22 yes, worst 6.69-9.06 yes
+  engine 10.5x rule of the plan  22 agents: middle 3.77-4.39 open, worst 2.87-2.98 no
+  engine  5.0x  1 agents: 4.0x holds with UVM up to 1.31 us per cycle
+  engine  5.0x  4 agents: 4.0x holds with UVM up to 1.29 us per cycle
+  engine  5.0x  8 agents: 4.0x holds with UVM up to 1.27 us per cycle
+  engine  5.0x 14 agents: 4.0x holds with UVM up to 1.22 us per cycle
+  engine  5.0x 22 agents: 4.0x holds with UVM up to 1.17 us per cycle
+  engine  5.2x  1 agents: 4.0x holds with UVM up to 1.90 us per cycle
+  engine  5.2x  4 agents: 4.0x holds with UVM up to 1.89 us per cycle
+  engine  5.2x  8 agents: 4.0x holds with UVM up to 1.86 us per cycle
+  engine  5.2x 14 agents: 4.0x holds with UVM up to 1.82 us per cycle
+  engine  5.2x 22 agents: 4.0x holds with UVM up to 1.76 us per cycle
+  engine  5.5x  1 agents: 4.0x holds with UVM up to 2.71 us per cycle
+  engine  5.5x  4 agents: 4.0x holds with UVM up to 2.69 us per cycle
+  engine  5.5x  8 agents: 4.0x holds with UVM up to 2.67 us per cycle
+  engine  5.5x 14 agents: 4.0x holds with UVM up to 2.63 us per cycle
+  engine  5.5x 22 agents: 4.0x holds with UVM up to 2.58 us per cycle
+  engine  7.8x  1 agents: 4.0x holds with UVM up to 6.83 us per cycle
+  engine  7.8x  4 agents: 4.0x holds with UVM up to 6.82 us per cycle
+  engine  7.8x  8 agents: 4.0x holds with UVM up to 6.80 us per cycle
+  engine  7.8x 14 agents: 4.0x holds with UVM up to 6.77 us per cycle
+  engine  7.8x 22 agents: 4.0x holds with UVM up to 6.74 us per cycle
+  engine 10.5x  1 agents: 4.0x holds with UVM up to 9.36 us per cycle
+  engine 10.5x  4 agents: 4.0x holds with UVM up to 9.36 us per cycle
+  engine 10.5x  8 agents: 4.0x holds with UVM up to 9.34 us per cycle
+  engine 10.5x 14 agents: 4.0x holds with UVM up to 9.32 us per cycle
+  engine 10.5x 22 agents: 4.0x holds with UVM up to 9.29 us per cycle

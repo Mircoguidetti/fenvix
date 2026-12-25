@@ -16,5 +16,10 @@ lab/rtl-fpga/scambio-pcim/rtl/fnxs_exchange.sv
 lab/rtl-fpga/exchange-shell/rtl/exchange_skid.sv
 lab/rtl-fpga/exchange-shell/rtl/exchange_ocl_tap.sv
 lab/rtl-fpga/exchange-shell/rtl/exchange_shell.sv
+lab/rtl-fpga/core-v4-shell/rtl/fnxk_cross.sv
+lab/rtl-fpga/core-v4-shell/rtl/fnxk_control.sv
+lab/rtl-fpga/core-v4-shell/rtl/fnxk_flush.sv
+lab/rtl-fpga/core-v4-shell/rtl/fnxk_crossing.sv
+lab/rtl-fpga/core-v4-shell/rtl/fnxk_clock.sv
 lab/rtl-fpga/core-v4-shell/rtl/fnx4_per_cl.sv
 lab/rtl-fpga/core-v4-shell/rtl/fnx4_cl.sv

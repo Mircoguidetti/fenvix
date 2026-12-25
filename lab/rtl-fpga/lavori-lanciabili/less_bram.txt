@@ -1,0 +1,21 @@
+today: per core LUT +0 (in the CL 2 x 2 +0), BRAM36 +0 (+0)
+    256 cores: BRAM36 1254 = 76.3 %, LUT 637712 = 61.6 %
+    266 cores: BRAM36 1299 = 79.0 %, LUT 701192 = 67.8 %
+    324 cores: BRAM36 1560 = 94.9 %, LUT 841005 = 81.3 %
+queue of 128: per core LUT -191 (in the CL 2 x 2 -116), BRAM36 +0 (+0)
+    256 cores: BRAM36 1254 = 76.3 %, LUT 588816 = 56.9 %
+    266 cores: BRAM36 1299 = 79.0 %, LUT 650386 = 62.9 %
+    324 cores: BRAM36 1560 = 94.9 %, LUT 779121 = 75.3 %
+mailbox in the LUTs: per core LUT +258 (in the CL 2 x 2 +293), BRAM36 -0.5 (-0.5)
+    256 cores: BRAM36 1126 = 68.5 %, LUT 703760 = 68.0 %
+    266 cores: BRAM36 1166 = 70.9 %, LUT 769820 = 74.4 %
+    324 cores: BRAM36 1398 = 85.0 %, LUT 924597 = 89.4 %
+mailbox in the LUTs, queue of 256: per core LUT +138 (in the CL 2 x 2 +206), BRAM36 -0.5 (-0.5)
+    256 cores: BRAM36 1126 = 68.5 %, LUT 673040 = 65.1 %
+    266 cores: BRAM36 1166 = 70.9 %, LUT 737900 = 71.3 %
+    324 cores: BRAM36 1398 = 85.0 %, LUT 885717 = 85.6 %
+mailbox in the LUTs, queue of 128: per core LUT +82 (in the CL 2 x 2 +82), BRAM36 -0.5 (-0.5)
+    256 cores: BRAM36 1126 = 68.5 %, LUT 658704 = 63.7 %
+    266 cores: BRAM36 1166 = 70.9 %, LUT 723004 = 69.9 %
+    324 cores: BRAM36 1398 = 85.0 %, LUT 867573 = 83.9 %
+the two ways agree

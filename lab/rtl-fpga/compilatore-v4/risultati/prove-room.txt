@@ -1,0 +1,8 @@
+# python prove.py room --quanti 1600
+P2, chips made to have room for their memories: 37 s
+      160  compiled and equal
+P2, groups of memories that have room in the FPGAs: 5 s
+     1600  found
+P2, the same mix of memories in every core: 0 s
+      400  found
+TUTTO BENE

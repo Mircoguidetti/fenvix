@@ -1,0 +1,16 @@
+# One machine for each line, at most 4 together (.github/workflows/memory-images.yml). A push that changes this file on the branch of the work starts them.
+# The kinds are those of run.sh, where the commits of the day are too. Everything, for a graft:
+#   exchange: --part K/3 cores (3), --part K/2 rest (2), --part K/2 model (2), lint bridge reset port whole; lane: tests.py, proofs.py p2 p3 p5 p6 p9;
+#   g4: small; host: cl.py reset.py map.py pico.py
+# Run 5: graft A on the common branch with the batches of the compiler (73e28dc2), what run 51746072490 has not done on the same files of the exchange.
+g4 small
+exchange --part 1/2 model
+exchange --part 0/2 pair
+exchange --part 1/2 pair
+exchange --part 0/2 pair-e2
+exchange --part 1/2 pair-e2
+exchange --part 0/2 random
+exchange --part 1/2 random
+lane proofs.py p1
+lane proofs.py p2
+lane proofs.py p9

@@ -283,7 +283,8 @@ class Caricatore:
             v = leggi(a_macchina(Z_REG, reg))
             for nome, bit in campi:
                 c[nome], v = v & (1 << bit) - 1, v >> bit
-        vuole = dict(lim, L=p.L, NX=p.NX, NY=p.NY, W=p.W, P=max(map(len, self.istr.values()), default=0))
+        vuole = dict(lim, L=p.L, NX=p.NX, NY=p.NY, W=p.W, P=max(map(len, self.istr.values()), default=0),
+                     XF=max(self.picco.values(), default=0))         # the places that this program needs, not the limit of the loader: the circuit has 256 or 512
         for n, x in c.items():
             if n == 'DP':                                       # non cambia i valori: serve a scegliere X (`scambio_massimo`)
                 continue

@@ -21,7 +21,7 @@ module fnx_cl #(
   parameter int NPREP = 4,
   parameter int DP = 3, parameter int DT = 2,
   parameter int CP = 256, parameter int XF = 512, parameter int CN = 8, parameter int NLOT = 64, parameter int NAG = 256,
-  parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter int P = 4096
+  parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter int P = 4096, parameter CAS_STYLE = "block"
 ) (
   input  logic          clk,
   input  logic          rst_n,
@@ -81,6 +81,8 @@ module fnx_cl #(
   input  logic [7:0]    rx_riga, input logic rx_ultima, input logic [511:0] rx_d,
   output logic          cr_v, input logic cr_pronto, output logic [7:0] cr_a, output logic [15:0] cr_lotto,
   input  logic          cred_v, input logic [15:0] cred_lotto,
+  output logic          o_rst_core,            // register 0x30, bit 0: who carries the lots must forget the ones of before
+  input  logic          write_ahead,           // with the OCL write in progress: before it a PCIS write was waiting or not finished, out of our sight
   // traccia del banco di prova (le stesse uscite di fnx_macchina; il top F2 le lascia scollegate)
   output logic        o_corre,
   output logic [1:0]  o_stato,
@@ -106,6 +108,7 @@ module fnx_cl #(
   // reset of the machine and its cores only (register 0x30, bit 0): bridge and exchange go on. A level: the host writes 1, reads it back,
   // writes 0, reads it back. Only with the exchange off and `stopped` (SCAMBIO.md §4, rule 7): nothing here checks it
   logic rst_core;
+  assign o_rst_core = rst_core;
 
   // ---------------------------------------------------------------- porta dell'host e arbitro
   logic        h_req, h_we, h_ack;
@@ -124,7 +127,8 @@ module fnx_cl #(
   // per il PCIS p_va segue le letture in viaggio, una per ciclo al più)
 
   fnx_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(MEM_MASK), .NPREP(NPREP),
-                 .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P)) u_m (
+                 .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P),
+                 .CAS_STYLE(CAS_STYLE)) u_m (
     .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k), .tx_riga(tx_riga), .tx_ultima(tx_ultima),
     .tx_d(tx_d), .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
     .cr_v(cr_v), .cr_pronto(cr_pronto), .cr_a(cr_a), .cr_lotto(cr_lotto), .cred_v(cred_v), .cred_lotto(cred_lotto),
@@ -282,7 +286,7 @@ module fnx_cl #(
   end
 
   // una scrittura PCIS accettata e non finita, o il cui indirizzo è preso in questo ciclo (per `avvio` dall'OCL)
-  wire p_scrittura_in_corso = (ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP;
+  wire p_scrittura_in_corso = (ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP || write_ahead;
 
   // ---------------------------------------------------------------- ponte OCL
   typedef enum logic [2:0] {O_LIBERO, O_PORTA, O_RISPOSTA, O_BRESP, O_RRESP} o_stato_t;

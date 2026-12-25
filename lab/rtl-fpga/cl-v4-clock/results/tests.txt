@@ -1,0 +1,339 @@
+# GitHub Actions, run 51726161447, commit 7160daa7: the real files of core-v4-shell with K1 inside. Copied from the logs, one block for each machine
+
+== run_tests.py --mhz 187.5 --part 0/2 cores rest
+ok    make_rtl.py --check, make_clock.py --check: clock of the cores: 200 MHz, crossing 1
+ok    187.5 MHz, circuits: 14 programs, 16 skipped (they do not compile for these sizes), 0 wrong, 522640 cycles, 1203 lots with the host
+ok    187.5 MHz, clock lost: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1754931 cycles, 2223 lots with the host
+ok    187.5 MHz, commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 340895 cycles, 438 lots with the host
+ok    187.5 MHz, crashes: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2180025 cycles, 3619 lots with the host
+ok    187.5 MHz, crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 462666 cycles, 408 lots with the host
+ok    187.5 MHz, dense: 50 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2499727 cycles, 5970 lots with the host
+ok    187.5 MHz, full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 9173167 cycles, 605 lots with the host
+ok    187.5 MHz, fault, full no rst: 8 times seen, 0 not
+ok    187.5 MHz, held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 4361515 cycles, 877 lots with the host
+ok    187.5 MHz, inputs: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1054684 cycles, 1040 lots with the host
+ok    187.5 MHz, large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 883653 cycles, 160 lots with the host
+ok    187.5 MHz, mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 614517 cycles, 1296 lots with the host
+ok    187.5 MHz, no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 55683 cycles, 112 lots with the host
+ok    187.5 MHz, fault, no rst: 4 times seen, 0 not
+ok    187.5 MHz, outputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 319935 cycles, 411 lots with the host
+ok    187.5 MHz, shell reset: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1735920 cycles, 2223 lots with the host
+ok    187.5 MHz, sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 58747 cycles, 84 lots with the host
+ok    187.5 MHz, starts: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 725140 cycles, 1203 lots with the host
+ok    187.5 MHz, stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 362976 cycles, 594 lots with the host
+ok    187.5 MHz, wide-memory: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 458233 cycles, 324 lots with the host
+ALL PASSED, part 0/2: cores rest, 486 s
+
+== run_tests.py --mhz 187.5 --part 1/2 cores rest
+ok    make_rtl.py --check, make_clock.py --check: clock of the cores: 200 MHz, crossing 1
+ok    187.5 MHz, circuits: 17 programs, 13 skipped (they do not compile for these sizes), 0 wrong, 867810 cycles, 1836 lots with the host
+ok    187.5 MHz, clock lost: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2116699 cycles, 3634 lots with the host
+ok    187.5 MHz, commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 441996 cycles, 663 lots with the host
+ok    187.5 MHz, crashes: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2738209 cycles, 5002 lots with the host
+ok    187.5 MHz, crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 459605 cycles, 384 lots with the host
+ok    187.5 MHz, dense: 50 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2913604 cycles, 7572 lots with the host
+ok    187.5 MHz, full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 10391647 cycles, 567 lots with the host
+ok    187.5 MHz, fault, full no rst: 8 times seen, 0 not
+ok    187.5 MHz, held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 5091684 cycles, 839 lots with the host
+ok    187.5 MHz, inputs: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1109228 cycles, 1035 lots with the host
+ok    187.5 MHz, large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 427823 cycles, 10 lots with the host
+ok    187.5 MHz, mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 641763 cycles, 1322 lots with the host
+ok    187.5 MHz, no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 41993 cycles, 89 lots with the host
+ok    187.5 MHz, fault, no rst: 4 times seen, 0 not
+ok    187.5 MHz, outputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 409964 cycles, 459 lots with the host
+ok    187.5 MHz, shell reset: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2127883 cycles, 3634 lots with the host
+ok    187.5 MHz, sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 50827 cycles, 90 lots with the host
+ok    187.5 MHz, starts: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 768760 cycles, 1709 lots with the host
+ok    187.5 MHz, stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 292998 cycles, 516 lots with the host
+ok    187.5 MHz, wide-memory: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 274962 cycles, 330 lots with the host
+ALL PASSED, part 1/2: cores rest, 551 s
+
+== run_tests.py --mhz 200 --part 0/2 cores rest
+ok    make_rtl.py --check, make_clock.py --check: clock of the cores: 200 MHz, crossing 1
+ok    200 MHz, circuits: 14 programs, 16 skipped (they do not compile for these sizes), 0 wrong, 522685 cycles, 1203 lots with the host
+ok    200 MHz, clock lost: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1698492 cycles, 2220 lots with the host
+ok    200 MHz, commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 339497 cycles, 443 lots with the host
+ok    200 MHz, crashes: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2171201 cycles, 3616 lots with the host
+ok    200 MHz, crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 414712 cycles, 408 lots with the host
+ok    200 MHz, dense: 50 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2540879 cycles, 5967 lots with the host
+ok    200 MHz, full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 8800157 cycles, 605 lots with the host
+ok    200 MHz, fault, full no rst: 8 times seen, 0 not
+ok    200 MHz, held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 4177269 cycles, 877 lots with the host
+ok    200 MHz, inputs: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1047034 cycles, 1036 lots with the host
+ok    200 MHz, large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 820310 cycles, 160 lots with the host
+ok    200 MHz, mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 608171 cycles, 1296 lots with the host
+ok    200 MHz, no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 52899 cycles, 112 lots with the host
+ok    200 MHz, fault, no rst: 4 times seen, 0 not
+ok    200 MHz, outputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 320388 cycles, 411 lots with the host
+ok    200 MHz, shell reset: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1737824 cycles, 2220 lots with the host
+ok    200 MHz, sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 62989 cycles, 84 lots with the host
+ok    200 MHz, starts: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 717505 cycles, 1203 lots with the host
+ok    200 MHz, stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 340678 cycles, 594 lots with the host
+ok    200 MHz, wide-memory: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 480767 cycles, 324 lots with the host
+ALL PASSED, part 0/2: cores rest, 477 s
+
+== run_tests.py --mhz 200 --part 1/2 cores rest
+ok    make_rtl.py --check, make_clock.py --check: clock of the cores: 200 MHz, crossing 1
+ok    200 MHz, circuits: 17 programs, 13 skipped (they do not compile for these sizes), 0 wrong, 824807 cycles, 1836 lots with the host
+ok    200 MHz, clock lost: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2111318 cycles, 3658 lots with the host
+ok    200 MHz, commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 419564 cycles, 672 lots with the host
+ok    200 MHz, crashes: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2715710 cycles, 5026 lots with the host
+ok    200 MHz, crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 473272 cycles, 384 lots with the host
+ok    200 MHz, dense: 50 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2872500 cycles, 7572 lots with the host
+ok    200 MHz, full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 10105836 cycles, 567 lots with the host
+ok    200 MHz, fault, full no rst: 8 times seen, 0 not
+ok    200 MHz, held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 4863491 cycles, 839 lots with the host
+ok    200 MHz, inputs: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1068950 cycles, 1035 lots with the host
+ok    200 MHz, large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 440535 cycles, 10 lots with the host
+ok    200 MHz, mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 661383 cycles, 1322 lots with the host
+ok    200 MHz, no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 42038 cycles, 89 lots with the host
+ok    200 MHz, fault, no rst: 4 times seen, 0 not
+ok    200 MHz, outputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 378742 cycles, 459 lots with the host
+ok    200 MHz, shell reset: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2149602 cycles, 3658 lots with the host
+ok    200 MHz, sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 50833 cycles, 90 lots with the host
+ok    200 MHz, starts: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 769539 cycles, 1709 lots with the host
+ok    200 MHz, stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 327069 cycles, 516 lots with the host
+ok    200 MHz, wide-memory: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 333663 cycles, 330 lots with the host
+ALL PASSED, part 1/2: cores rest, 538 s
+
+== run_tests.py --mhz 225 --part 0/2 cores rest
+ok    make_rtl.py --check, make_clock.py --check: clock of the cores: 200 MHz, crossing 1
+ok    225 MHz, circuits: 14 programs, 16 skipped (they do not compile for these sizes), 0 wrong, 504406 cycles, 1203 lots with the host
+ok    225 MHz, clock lost: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1662712 cycles, 2223 lots with the host
+ok    225 MHz, commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 315199 cycles, 469 lots with the host
+ok    225 MHz, crashes: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2127434 cycles, 3613 lots with the host
+ok    225 MHz, crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 390134 cycles, 408 lots with the host
+ok    225 MHz, dense: 50 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2455612 cycles, 5968 lots with the host
+ok    225 MHz, full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 8451218 cycles, 605 lots with the host
+ok    225 MHz, fault, full no rst: 8 times seen, 0 not
+ok    225 MHz, held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 4002181 cycles, 877 lots with the host
+ok    225 MHz, inputs: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 999904 cycles, 1038 lots with the host
+ok    225 MHz, large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 674123 cycles, 160 lots with the host
+ok    225 MHz, mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 581810 cycles, 1296 lots with the host
+ok    225 MHz, no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 53751 cycles, 112 lots with the host
+ok    225 MHz, fault, no rst: 4 times seen, 0 not
+ok    225 MHz, outputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 311265 cycles, 411 lots with the host
+ok    225 MHz, shell reset: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1589634 cycles, 2223 lots with the host
+ok    225 MHz, sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 60840 cycles, 84 lots with the host
+ok    225 MHz, starts: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 723027 cycles, 1203 lots with the host
+ok    225 MHz, stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 339958 cycles, 594 lots with the host
+ok    225 MHz, wide-memory: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 725515 cycles, 324 lots with the host
+ALL PASSED, part 0/2: cores rest, 871 s
+
+== run_tests.py --mhz 225 --part 1/2 cores rest
+ok    make_rtl.py --check, make_clock.py --check: clock of the cores: 200 MHz, crossing 1
+ok    225 MHz, circuits: 17 programs, 13 skipped (they do not compile for these sizes), 0 wrong, 826803 cycles, 1836 lots with the host
+ok    225 MHz, clock lost: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2008295 cycles, 3638 lots with the host
+ok    225 MHz, commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 428268 cycles, 693 lots with the host
+ok    225 MHz, crashes: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2578320 cycles, 5006 lots with the host
+ok    225 MHz, crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 463214 cycles, 384 lots with the host
+ok    225 MHz, dense: 50 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2669477 cycles, 7572 lots with the host
+ok    225 MHz, full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 9501326 cycles, 567 lots with the host
+ok    225 MHz, fault, full no rst: 8 times seen, 0 not
+ok    225 MHz, held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 4524479 cycles, 839 lots with the host
+ok    225 MHz, inputs: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1021975 cycles, 1037 lots with the host
+ok    225 MHz, large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 344653 cycles, 10 lots with the host
+ok    225 MHz, mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 596592 cycles, 1322 lots with the host
+ok    225 MHz, no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 36664 cycles, 89 lots with the host
+ok    225 MHz, fault, no rst: 4 times seen, 0 not
+ok    225 MHz, outputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 366691 cycles, 459 lots with the host
+ok    225 MHz, shell reset: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2065724 cycles, 3638 lots with the host
+ok    225 MHz, sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 48601 cycles, 90 lots with the host
+ok    225 MHz, starts: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 702180 cycles, 1709 lots with the host
+ok    225 MHz, stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 303404 cycles, 516 lots with the host
+ok    225 MHz, wide-memory: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 292946 cycles, 330 lots with the host
+ALL PASSED, part 1/2: cores rest, 532 s
+
+== run_tests.py --mhz 250 --part 0/2 cores rest
+ok    make_rtl.py --check, make_clock.py --check: clock of the cores: 200 MHz, crossing 1
+ok    250 MHz, circuits: 14 programs, 16 skipped (they do not compile for these sizes), 0 wrong, 492115 cycles, 1203 lots with the host
+ok    250 MHz, clock lost: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1655991 cycles, 2215 lots with the host
+ok    250 MHz, commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 333024 cycles, 480 lots with the host
+ok    250 MHz, crashes: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2070503 cycles, 3605 lots with the host
+ok    250 MHz, crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 355078 cycles, 408 lots with the host
+ok    250 MHz, dense: 50 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2349158 cycles, 5967 lots with the host
+ok    250 MHz, full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 8109480 cycles, 605 lots with the host
+ok    250 MHz, fault, full no rst: 8 times seen, 0 not
+ok    250 MHz, held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 3791220 cycles, 877 lots with the host
+ok    250 MHz, inputs: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 980820 cycles, 1036 lots with the host
+ok    250 MHz, large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 709026 cycles, 160 lots with the host
+ok    250 MHz, mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 589732 cycles, 1296 lots with the host
+ok    250 MHz, no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 55658 cycles, 112 lots with the host
+ok    250 MHz, fault, no rst: 4 times seen, 0 not
+ok    250 MHz, outputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 288668 cycles, 411 lots with the host
+ok    250 MHz, shell reset: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1584594 cycles, 2215 lots with the host
+ok    250 MHz, sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 60562 cycles, 84 lots with the host
+ok    250 MHz, starts: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 690989 cycles, 1203 lots with the host
+ok    250 MHz, stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 338431 cycles, 594 lots with the host
+ok    250 MHz, wide-memory: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 473821 cycles, 324 lots with the host
+ALL PASSED, part 0/2: cores rest, 631 s
+
+== run_tests.py --mhz 250 --part 1/2 cores rest
+ok    make_rtl.py --check, make_clock.py --check: clock of the cores: 200 MHz, crossing 1
+ok    250 MHz, circuits: 17 programs, 13 skipped (they do not compile for these sizes), 0 wrong, 796490 cycles, 1836 lots with the host
+ok    250 MHz, clock lost: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1992146 cycles, 3651 lots with the host
+ok    250 MHz, commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 390981 cycles, 695 lots with the host
+ok    250 MHz, crashes: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2550376 cycles, 5019 lots with the host
+ok    250 MHz, crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 409705 cycles, 384 lots with the host
+ok    250 MHz, dense: 50 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2640245 cycles, 7570 lots with the host
+ok    250 MHz, full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 9176030 cycles, 567 lots with the host
+ok    250 MHz, fault, full no rst: 8 times seen, 0 not
+ok    250 MHz, held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 4385333 cycles, 839 lots with the host
+ok    250 MHz, inputs: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1009562 cycles, 1039 lots with the host
+ok    250 MHz, large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 444872 cycles, 10 lots with the host
+ok    250 MHz, mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 606524 cycles, 1322 lots with the host
+ok    250 MHz, no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 38497 cycles, 89 lots with the host
+ok    250 MHz, fault, no rst: 4 times seen, 0 not
+ok    250 MHz, outputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 357150 cycles, 459 lots with the host
+ok    250 MHz, shell reset: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2023902 cycles, 3651 lots with the host
+ok    250 MHz, sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 51239 cycles, 90 lots with the host
+ok    250 MHz, starts: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 710803 cycles, 1709 lots with the host
+ok    250 MHz, stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 279656 cycles, 515 lots with the host
+ok    250 MHz, wide-memory: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 249012 cycles, 330 lots with the host
+ALL PASSED, part 1/2: cores rest, 987 s
+
+== run_tests.py --mhz random --part 0/2 cores rest
+ok    make_rtl.py --check, make_clock.py --check: clock of the cores: 200 MHz, crossing 1
+ok    random MHz, circuits: 14 programs, 16 skipped (they do not compile for these sizes), 0 wrong, 498880 cycles, 1203 lots with the host
+ok    random MHz, clock lost: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1713524 cycles, 2217 lots with the host
+ok    random MHz, commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 320426 cycles, 466 lots with the host
+ok    random MHz, crashes: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2153494 cycles, 3607 lots with the host
+ok    random MHz, crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 409076 cycles, 408 lots with the host
+ok    random MHz, dense: 50 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2444426 cycles, 5959 lots with the host
+ok    random MHz, full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 8655712 cycles, 605 lots with the host
+ok    random MHz, fault, full no rst: 8 times seen, 0 not
+ok    random MHz, held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 4096070 cycles, 877 lots with the host
+ok    random MHz, inputs: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1030007 cycles, 1036 lots with the host
+ok    random MHz, large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1030903 cycles, 160 lots with the host
+ok    random MHz, mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 585582 cycles, 1296 lots with the host
+ok    random MHz, no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 58517 cycles, 112 lots with the host
+ok    random MHz, fault, no rst: 4 times seen, 0 not
+ok    random MHz, outputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 320954 cycles, 411 lots with the host
+ok    random MHz, shell reset: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1697710 cycles, 2217 lots with the host
+ok    random MHz, sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 63850 cycles, 84 lots with the host
+ok    random MHz, starts: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 709787 cycles, 1203 lots with the host
+ok    random MHz, stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 374400 cycles, 594 lots with the host
+ok    random MHz, wide-memory: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 253697 cycles, 324 lots with the host
+ALL PASSED, part 0/2: cores rest, 604 s
+
+== run_tests.py --mhz random --part 1/2 cores rest
+ok    make_rtl.py --check, make_clock.py --check: clock of the cores: 200 MHz, crossing 1
+ok    random MHz, circuits: 17 programs, 13 skipped (they do not compile for these sizes), 0 wrong, 824037 cycles, 1836 lots with the host
+ok    random MHz, clock lost: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2107449 cycles, 3658 lots with the host
+ok    random MHz, commands: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 406811 cycles, 666 lots with the host
+ok    random MHz, crashes: 30 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2711444 cycles, 5026 lots with the host
+ok    random MHz, crowded: 6 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 457935 cycles, 384 lots with the host
+ok    random MHz, dense: 50 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2813666 cycles, 7568 lots with the host
+ok    random MHz, full: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 9857465 cycles, 567 lots with the host
+ok    random MHz, fault, full no rst: 8 times seen, 0 not
+ok    random MHz, held: 16 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 4834189 cycles, 839 lots with the host
+ok    random MHz, inputs: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 1061930 cycles, 1039 lots with the host
+ok    random MHz, large: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 372614 cycles, 10 lots with the host
+ok    random MHz, mirror: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 633740 cycles, 1322 lots with the host
+ok    random MHz, no memory: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 43916 cycles, 89 lots with the host
+ok    random MHz, fault, no rst: 4 times seen, 0 not
+ok    random MHz, outputs: 10 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 379710 cycles, 459 lots with the host
+ok    random MHz, shell reset: 20 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 2137311 cycles, 3658 lots with the host
+ok    random MHz, sizes: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 48155 cycles, 90 lots with the host
+ok    random MHz, starts: 15 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 755243 cycles, 1709 lots with the host
+ok    random MHz, stop: 12 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 296574 cycles, 515 lots with the host
+ok    random MHz, wide-memory: 3 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 542633 cycles, 330 lots with the host
+ALL PASSED, part 1/2: cores rest, 988 s
+
+== run_tests.py fifo crossing control
+ok    make_rtl.py --check, make_clock.py --check: clock of the cores: 200 MHz, crossing 1
+ok    fifo alone: fifo_alone seed 0: 8021664 cycles of the faster clock, 420 cases, rows 1900665 and 2142117, full 2283681 and 1860827, empty 2164535 and 1943346, wrong 0
+ok    fifo alone: fifo_alone seed 1: 8033698 cycles of the faster clock, 444 cases, rows 1763119 and 2022470, full 2612091 and 2174954, empty 2102010 and 1887416, wrong 0
+ok    fifo alone: fifo_alone seed 2: 8001653 cycles of the faster clock, 407 cases, rows 1897529 and 2123304, full 2514547 and 2088834, empty 2021060 and 1824845, wrong 0
+ok    fifo alone: fifo_alone seed 3: 8030216 cycles of the faster clock, 416 cases, rows 1809800 and 2015354, full 2466212 and 2097219, empty 2073484 and 1907996, wrong 0
+ok    fifo alone: fifo_alone seed 4: 8014887 cycles of the faster clock, 411 cases, rows 1838177 and 2062523, full 2401056 and 2015805, empty 2161460 and 1972058, wrong 0
+ok    fifo alone: fifo_alone seed 5: 8013788 cycles of the faster clock, 428 cases, rows 1800251 and 2008547, full 2002542 and 1619549, empty 2517676 and 2339972, wrong 0
+ok    fifo alone: fifo_alone seed 6: 8005605 cycles of the faster clock, 412 cases, rows 1816503 and 2047827, full 2305142 and 1913966, empty 2312433 and 2088032, wrong 0
+ok    fifo alone: fifo_alone seed 7: 8009848 cycles of the faster clock, 422 cases, rows 2019682 and 2275917, full 2199801 and 1793230, empty 2263592 and 2042237, wrong 0
+ok    fifo alone: fifo_alone seed 8: 8022756 cycles of the faster clock, 431 cases, rows 1917414 and 2111754, full 2394387 and 2024705, empty 2245913 and 2103009, wrong 0
+ok    fifo alone: fifo_alone seed 9: 8001408 cycles of the faster clock, 427 cases, rows 2011672 and 2267483, full 2348818 and 1901096, empty 1997505 and 1776915, wrong 0
+ok    fifo alone: fifo_alone seed 10: 8011732 cycles of the faster clock, 412 cases, rows 1905818 and 2122765, full 2446955 and 2058190, empty 2056455 and 1864714, wrong 0
+ok    fifo alone: fifo_alone seed 11: 8029714 cycles of the faster clock, 405 cases, rows 1898717 and 2153078, full 2243528 and 1851317, empty 2231224 and 1997638, wrong 0
+ok    fifo alone: fifo_alone seed 12: 8006663 cycles of the faster clock, 428 cases, rows 1903994 and 2172703, full 2343356 and 1883691, empty 2057600 and 1812103, wrong 0
+ok    fifo alone: fifo_alone seed 13: 8034899 cycles of the faster clock, 418 cases, rows 1904052 and 2128390, full 2302487 and 1874544, empty 2060275 and 1882301, wrong 0
+ok    fifo alone: fifo_alone seed 14: 8030726 cycles of the faster clock, 430 cases, rows 2015180 and 2237832, full 2420778 and 2044249, empty 2269372 and 2083248, wrong 0
+ok    fifo alone: fifo_alone seed 15: 8016611 cycles of the faster clock, 433 cases, rows 1779966 and 2019429, full 2936370 and 2505078, empty 1805698 and 1613200, wrong 0
+ok    crossing alone: crossing_alone seed 0: 8010643 cycles, 516 cases, rows tx 551965 cr 1225155 rx 1955545 cred 1915633, PCIS 210543, OCL 895096; resets of the cores 2162, clock lost 622, `locked` low for a moment 151, no clock with `locked` high 222, shell resets 1533, generator started again after a loss near one 346, clock lost during a start 52; answered with the clock lost: OCL 667802, PCIS 418251; tx queue fu
+ok    crossing alone: crossing_alone seed 1: 8012359 cycles, 499 cases, rows tx 361772 cr 1077487 rx 1901764 cred 1880777, PCIS 210797, OCL 901938; resets of the cores 2087, clock lost 633, `locked` low for a moment 165, no clock with `locked` high 208, shell resets 1549, generator started again after a loss near one 345, clock lost during a start 62; answered with the clock lost: OCL 674588, PCIS 426593; tx queue fu
+ok    crossing alone: crossing_alone seed 2: 8008126 cycles, 497 cases, rows tx 446594 cr 1151518 rx 1850408 cred 1892197, PCIS 203863, OCL 866883; resets of the cores 2185, clock lost 616, `locked` low for a moment 162, no clock with `locked` high 207, shell resets 1547, generator started again after a loss near one 337, clock lost during a start 56; answered with the clock lost: OCL 636779, PCIS 405728; tx queue fu
+ok    crossing alone: crossing_alone seed 3: 8001995 cycles, 495 cases, rows tx 453861 cr 1091305 rx 1937156 cred 1907053, PCIS 203995, OCL 819137; resets of the cores 2203, clock lost 635, `locked` low for a moment 140, no clock with `locked` high 196, shell resets 1554, generator started again after a loss near one 357, clock lost during a start 62; answered with the clock lost: OCL 597600, PCIS 404344; tx queue fu
+ok    crossing alone: crossing_alone seed 4: 8010469 cycles, 508 cases, rows tx 435150 cr 1133439 rx 1968809 cred 1886671, PCIS 213417, OCL 931444; resets of the cores 2098, clock lost 648, `locked` low for a moment 159, no clock with `locked` high 193, shell resets 1479, generator started again after a loss near one 323, clock lost during a start 66; answered with the clock lost: OCL 704597, PCIS 437738; tx queue fu
+ok    crossing alone: crossing_alone seed 5: 8006457 cycles, 509 cases, rows tx 496824 cr 1263534 rx 1958141 cred 2042267, PCIS 212642, OCL 866551; resets of the cores 2191, clock lost 646, `locked` low for a moment 141, no clock with `locked` high 207, shell resets 1582, generator started again after a loss near one 334, clock lost during a start 53; answered with the clock lost: OCL 637179, PCIS 429153; tx queue fu
+ok    crossing alone: crossing_alone seed 6: 8006873 cycles, 499 cases, rows tx 433470 cr 1098804 rx 1866486 cred 1802742, PCIS 219352, OCL 881097; resets of the cores 2126, clock lost 642, `locked` low for a moment 156, no clock with `locked` high 192, shell resets 1512, generator started again after a loss near one 369, clock lost during a start 62; answered with the clock lost: OCL 653521, PCIS 441994; tx queue fu
+ok    crossing alone: crossing_alone seed 7: 8005891 cycles, 502 cases, rows tx 471175 cr 1113360 rx 1922938 cred 1973998, PCIS 211183, OCL 833539; resets of the cores 2123, clock lost 637, `locked` low for a moment 137, no clock with `locked` high 197, shell resets 1477, generator started again after a loss near one 328, clock lost during a start 65; answered with the clock lost: OCL 609214, PCIS 423673; tx queue fu
+ok    crossing alone: crossing_alone seed 8: 8010291 cycles, 514 cases, rows tx 421953 cr 1104570 rx 1954580 cred 1955558, PCIS 204576, OCL 845490; resets of the cores 2181, clock lost 636, `locked` low for a moment 141, no clock with `locked` high 198, shell resets 1457, generator started again after a loss near one 319, clock lost during a start 63; answered with the clock lost: OCL 624897, PCIS 409989; tx queue fu
+ok    crossing alone: crossing_alone seed 9: 8013808 cycles, 502 cases, rows tx 493683 cr 1087422 rx 1876084 cred 1993499, PCIS 212292, OCL 890148; resets of the cores 2107, clock lost 645, `locked` low for a moment 158, no clock with `locked` high 208, shell resets 1498, generator started again after a loss near one 358, clock lost during a start 67; answered with the clock lost: OCL 663373, PCIS 428907; tx queue fu
+ok    crossing alone: crossing_alone seed 10: 8008443 cycles, 491 cases, rows tx 376224 cr 1099825 rx 1885820 cred 1960297, PCIS 206949, OCL 891547; resets of the cores 2062, clock lost 644, `locked` low for a moment 154, no clock with `locked` high 195, shell resets 1492, generator started again after a loss near one 330, clock lost during a start 57; answered with the clock lost: OCL 668059, PCIS 420337; tx queue f
+ok    crossing alone: crossing_alone seed 11: 8003951 cycles, 517 cases, rows tx 381195 cr 1061497 rx 1786457 cred 1976239, PCIS 211820, OCL 930738; resets of the cores 2016, clock lost 642, `locked` low for a moment 155, no clock with `locked` high 219, shell resets 1493, generator started again after a loss near one 347, clock lost during a start 54; answered with the clock lost: OCL 702860, PCIS 432948; tx queue f
+ok    crossing alone: crossing_alone seed 12: 8001629 cycles, 499 cases, rows tx 496368 cr 1210399 rx 1895640 cred 1912700, PCIS 201845, OCL 809388; resets of the cores 2196, clock lost 639, `locked` low for a moment 150, no clock with `locked` high 194, shell resets 1537, generator started again after a loss near one 347, clock lost during a start 50; answered with the clock lost: OCL 584888, PCIS 393551; tx queue f
+ok    crossing alone: crossing_alone seed 13: 8015140 cycles, 500 cases, rows tx 422949 cr 1175119 rx 1894894 cred 1928356, PCIS 212182, OCL 877433; resets of the cores 2136, clock lost 597, `locked` low for a moment 151, no clock with `locked` high 181, shell resets 1461, generator started again after a loss near one 326, clock lost during a start 58; answered with the clock lost: OCL 646633, PCIS 428774; tx queue f
+ok    crossing alone: crossing_alone seed 14: 8000525 cycles, 515 cases, rows tx 421271 cr 1131835 rx 1890354 cred 1911146, PCIS 214873, OCL 843540; resets of the cores 2058, clock lost 633, `locked` low for a moment 162, no clock with `locked` high 181, shell resets 1504, generator started again after a loss near one 349, clock lost during a start 61; answered with the clock lost: OCL 625053, PCIS 437913; tx queue f
+ok    crossing alone: crossing_alone seed 15: 8003723 cycles, 508 cases, rows tx 433817 cr 1197908 rx 1916686 cred 1996040, PCIS 213719, OCL 880001; resets of the cores 2169, clock lost 639, `locked` low for a moment 157, no clock with `locked` high 219, shell resets 1592, generator started again after a loss near one 354, clock lost during a start 59; answered with the clock lost: OCL 652365, PCIS 429677; tx queue f
+ok    the clock lost at every cycle around a reset of the shell: control_sweep part 0 of 4: 3954 cases, 23724000 cycles; generator started again 3953 times, told as lost 1654 times, of which 36 with the clock gone in the 4 cycles before the queues opened; wrong 0
+ok    the clock lost at every cycle around a reset of the shell: control_sweep part 1 of 4: 3954 cases, 23724000 cycles; generator started again 3953 times, told as lost 1652 times, of which 42 with the clock gone in the 4 cycles before the queues opened; wrong 0
+ok    the clock lost at every cycle around a reset of the shell: control_sweep part 2 of 4: 3954 cases, 23724000 cycles; generator started again 3953 times, told as lost 1654 times, of which 41 with the clock gone in the 4 cycles before the queues opened; wrong 0
+ok    the clock lost at every cycle around a reset of the shell: control_sweep part 3 of 4: 3954 cases, 23724000 cycles; generator started again 3953 times, told as lost 1649 times, of which 39 with the clock gone in the 4 cycles before the queues opened; wrong 0
+ALL PASSED, part 0/1: fifo crossing control, 141 s
+
+== run_tests.py lint wires connections constraints bridge start same
+ok    make_rtl.py --check, make_clock.py --check: clock of the cores: 200 MHz, crossing 1
+ok    lint: lint of the F2 top, crossing 1: passed (0 warnings, all in the files of AWS or in the N4 register file); lint of the F2 top, crossing 0: passed (0 warnings, all in the files of AWS or in the N4 register file)
+ok    wires: 2672 bits cross, 36 groups, 25 receiving chains; registers and memories: 416 on clk_main_a0, 732 on clk_core; 0 wrong
+ok    wires --faults: 21 of 21 wires and registers put wrong on purpose are found
+ok    connections: 205 connections of the top around the crossing, 7071 bits: each goes where it must
+ok    constraints: ALL PASSED: 49 cases
+ok    the tests of core-v4-shell/prove_ponte.py on the bridge: a caso: 104715 letture (5076649 battute), 52888 scritture, 9755547 accessi OCL, 5442 reset, tutto giusto; 18 prove dirette passate; w 4096 B 527 cicli, w 8192 B 1042 cicli, r 4096 B 563 cicli, r 8192 B 1125 cicli; prove a caso: 28 programmi x 3 Vcycle uguali al modello (traccia, stato, XDMA), tempo massimo di una transazione dal suo invio 1138 cicli (limi
+ok    starts with PCIS writes under way: 25000 cases, 6129081 cycles: 8584 starts left, 11402 refused (with 1-5 writes: 1711 2089 2289 2554 2759), 10308 of them had to be; 5014 resets of the cores, 2949 with a warning; asked at 400 of the first 400 cycles, 9671 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6122190 cycles: 8551 starts left, 11427 refused (with 1-5 writes: 1682 2167 2409 2444 2725), 10300 of them had to be; 5022 resets of the cores, 2873 with a warning; asked at 400 of the first 400 cycles, 9571 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6128557 cycles: 8623 starts left, 11268 refused (with 1-5 writes: 1696 2110 2277 2465 2720), 10124 of them had to be; 5109 resets of the cores, 2943 with a warning; asked at 400 of the first 400 cycles, 9460 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6127810 cycles: 8483 starts left, 11371 refused (with 1-5 writes: 1646 2143 2312 2521 2749), 10302 of them had to be; 5146 resets of the cores, 2884 with a warning; asked at 400 of the first 400 cycles, 9583 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6120902 cycles: 8632 starts left, 11380 refused (with 1-5 writes: 1691 2089 2354 2460 2786), 10321 of them had to be; 4988 resets of the cores, 2857 with a warning; asked at 400 of the first 400 cycles, 9561 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6086282 cycles: 8491 starts left, 11458 refused (with 1-5 writes: 1761 2117 2284 2482 2814), 10363 of them had to be; 5051 resets of the cores, 2849 with a warning; asked at 400 of the first 400 cycles, 9533 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6107434 cycles: 8698 starts left, 11300 refused (with 1-5 writes: 1626 2029 2346 2533 2766), 10160 of them had to be; 5002 resets of the cores, 2888 with a warning; asked at 400 of the first 400 cycles, 9502 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6079481 cycles: 8573 starts left, 11513 refused (with 1-5 writes: 1678 2186 2415 2551 2683), 10424 of them had to be; 4914 resets of the cores, 2781 with a warning; asked at 400 of the first 400 cycles, 9566 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6124575 cycles: 8558 starts left, 11347 refused (with 1-5 writes: 1684 2095 2288 2586 2694), 10268 of them had to be; 5095 resets of the cores, 2906 with a warning; asked at 400 of the first 400 cycles, 9571 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6111596 cycles: 8536 starts left, 11477 refused (with 1-5 writes: 1681 2077 2389 2532 2798), 10411 of them had to be; 4987 resets of the cores, 2813 with a warning; asked at 400 of the first 400 cycles, 9490 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6087584 cycles: 8533 starts left, 11476 refused (with 1-5 writes: 1628 2187 2351 2508 2802), 10325 of them had to be; 4991 resets of the cores, 2837 with a warning; asked at 400 of the first 400 cycles, 9620 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6112906 cycles: 8495 starts left, 11527 refused (with 1-5 writes: 1682 2157 2346 2572 2770), 10381 of them had to be; 4978 resets of the cores, 2867 with a warning; asked at 400 of the first 400 cycles, 9670 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6113664 cycles: 8488 starts left, 11527 refused (with 1-5 writes: 1689 2108 2445 2543 2742), 10406 of them had to be; 4985 resets of the cores, 2862 with a warning; asked at 400 of the first 400 cycles, 9626 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6134490 cycles: 8710 starts left, 11394 refused (with 1-5 writes: 1747 2125 2238 2560 2724), 10248 of them had to be; 4896 resets of the cores, 2824 with a warning; asked at 400 of the first 400 cycles, 9439 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6139757 cycles: 8511 starts left, 11537 refused (with 1-5 writes: 1733 2043 2331 2625 2805), 10397 of them had to be; 4952 resets of the cores, 2834 with a warning; asked at 400 of the first 400 cycles, 9645 times with a write still waiting at the port
+ok    starts with PCIS writes under way: 25000 cases, 6116262 cycles: 8561 starts left, 11505 refused (with 1-5 writes: 1733 2092 2295 2614 2771), 10376 of them had to be; 4934 resets of the cores, 2789 with a warning; asked at 400 of the first 400 cycles, 9542 times with a write still waiting at the port
+ok    crossing off, as before the graft: mirror 0: 67276 cycles
+ok    crossing off, as before the graft: mirror 1: 36134 cycles
+ok    crossing off, as before the graft: circuits 0: 45907 cycles
+ok    crossing off, as before the graft: circuits 1: 34371 cycles
+ok    crossing off, as before the graft: dense 0: 35059 cycles
+ok    crossing off, as before the graft: dense 1: 50819 cycles
+ok    crossing off, as before the graft: crashes 0: 79257 cycles
+ok    crossing off, as before the graft: crashes 1: 42658 cycles
+ok    crossing off, as before the graft: starts 0: 60094 cycles
+ok    crossing off, as before the graft: full 0: 293910 cycles
+ok    crossing off, as before the graft: full 8: 259918 cycles
+ok    crossing off, as before the graft: held 0: 139307 cycles
+ok    crossing off, as before the graft: commands 0: 112669 cycles
+ok    crossing off, as before the graft: commands 1: 126038 cycles
+ok    crossing off, as before the graft: stop 0: 102686 cycles
+ok    crossing off, as before the graft: crowded 0: 65933 cycles
+ALL PASSED, part 0/1: lint wires connections constraints bridge start same, 729 s
+
+== run_tests.py reset headers
+ok    make_rtl.py --check, make_clock.py --check: clock of the cores: 200 MHz, crossing 1
+ok    register 0x30 and bit 4 of 0x08, the bridge alone: 79375 resets of the cores, 17755 with something lost and 2457 with an open write, all seen, 28826 with nothing around, 95439 reads of 0x30, 18840 of registers and 38288 of errors that must stay, 232 resets of the shell, 952618 OCL accesses, 149147 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08, the bridge alone: 79096 resets of the cores, 17486 with something lost and 2563 with an open write, all seen, 29315 with nothing around, 94373 reads of 0x30, 18396 of registers and 38947 of errors that must stay, 248 resets of the shell, 946876 OCL accesses, 146831 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08, the bridge alone: 79083 resets of the cores, 17644 with something lost and 2503 with an open write, all seen, 28839 with nothing around, 94546 reads of 0x30, 18271 of registers and 37928 of errors that must stay, 260 resets of the shell, 946787 OCL accesses, 148004 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08, the bridge alone: 79778 resets of the cores, 17609 with something lost and 2547 with an open write, all seen, 27482 with nothing around, 95899 reads of 0x30, 18574 of registers and 39663 of errors that must stay, 242 resets of the shell, 954976 OCL accesses, 152634 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08, the bridge alone: 80070 resets of the cores, 17682 with something lost and 2589 with an open write, all seen, 29678 with nothing around, 96413 reads of 0x30, 18720 of registers and 39259 of errors that must stay, 267 resets of the shell, 961877 OCL accesses, 145341 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08, the bridge alone: 79962 resets of the cores, 17856 with something lost and 2655 with an open write, all seen, 27987 with nothing around, 96359 reads of 0x30, 18694 of registers and 38240 of errors that must stay, 223 resets of the shell, 960806 OCL accesses, 150424 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08, the bridge alone: 81369 resets of the cores, 18069 with something lost and 2589 with an open write, all seen, 29730 with nothing around, 98035 reads of 0x30, 19059 of registers and 38833 of errors that must stay, 253 resets of the shell, 977244 OCL accesses, 147467 PCIS bursts
+ok    register 0x30 and bit 4 of 0x08, the bridge alone: 79161 resets of the cores, 17623 with something lost and 2581 with an open write, all seen, 28737 with nothing around, 95032 reads of 0x30, 18452 of registers and 38196 of errors that must stay, 239 resets of the shell, 953042 OCL accesses, 148176 PCIS bursts
+ok    the top built for another frequency: ok    170 MHz, shell reset: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 137847 cycles, 96 lots with the host
+ok    the top built for another frequency: ok    187.5 MHz, shell reset: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 142201 cycles, 96 lots with the host
+ok    the top built for another frequency: ok    225 MHz, shell reset: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 114752 cycles, 96 lots with the host
+ok    the top built for another frequency: ok    250 MHz, shell reset: 1 programs, 0 skipped (they do not compile for these sizes), 0 wrong, 114685 cycles, 96 lots with the host
+ALL PASSED, part 0/1: reset headers, 68 s

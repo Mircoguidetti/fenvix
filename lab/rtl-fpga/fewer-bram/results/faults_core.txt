@@ -1,0 +1,186 @@
+guasti4.py, the faults of the core, 25/12/2026. Run 51738864761: graft.patch of 8af49cfb on base 18214cd9; the 12 done here: base 73e28dc2. core-v4/ is identical in the two, and in the graft
+GitHub Actions, run 51738864761, 4 processes: the first 167 lines. Then the four processes stood still together for two hours, until the limit of 3 hours.
+The other 12 one process at a time, here: the four that stood still are caught too, in 29-182 s each: it was the test program, not the circuit.
+
+preso ADD senza riporto: caso_circuito (9, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 718, FPGA 1 (Vcycle 1 ciclo 30): effetti diversi dal model
+preso ADDC senza C[c]: caso_denso (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 261, FPGA 0 (Vcycle 0 ciclo 33): effetti diversi dal modello: m
+preso SET: caso_denso (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 174, FPGA 2 (Vcycle 0 ciclo 22): effetti diversi dal modello: modello [n co
+preso SUB prestito: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 34, FPGA 1 (Vcycle 0 ciclo 23): effetti diversi dal modello: mo
+preso GETC dal registro c: caso_denso (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 290, FPGA 0 (Vcycle 0 ciclo 62): effetti diversi dal modell
+preso SUBB senza C[c]: caso_denso (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 934, FPGA 0 (Vcycle 2 ciclo 30): effetti diversi dal modello: m
+preso MUL bit spostati: caso_circuito (13, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 24, FPGA 0 (Vcycle 0 ciclo 9): effetti diversi dal modello
+preso AND come OR: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 19, FPGA 1 (Vcycle 0 ciclo 8): effetti diversi dal modello: mode
+preso MULH bit spostati: caso_circuito (9, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 97, FPGA 1 (Vcycle 0 ciclo 40): effetti diversi dal modell
+preso OR come XOR: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 12, FPGA 2 (Vcycle 0 ciclo 4): effetti diversi dal modello: mode
+preso SHL con il k di FSHR: caso_circuito (19, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 154, FPGA 0 (Vcycle 0 ciclo 22): effetti diversi dal m
+preso SRA senza segno: caso_denso (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 185, FPGA 2 (Vcycle 0 ciclo 33): effetti diversi dal modello: m
+preso SLICE maschera: caso_circuito (10, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 139, FPGA 0 (Vcycle 1 ciclo 21): effetti diversi dal modello
+preso FSHR parole scambiate: caso_denso (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 155, FPGA 0 (Vcycle 0 ciclo 5): effetti diversi dal model
+preso SLTU minore o uguale: caso_denso (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 242, FPGA 0 (Vcycle 0 ciclo 14): effetti diversi dal model
+preso SLTS senza segno: caso_circuito (8, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 1885, FPGA 1 (Vcycle 3 ciclo 33): effetti diversi dal model
+preso LUT ingressi scambiati: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 20, FPGA 1 (Vcycle 0 ciclo 9): effetti diversi dal mo
+preso LLD prende la ALU: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 26, FPGA 1 (Vcycle 0 ciclo 15): effetti diversi dal modell
+preso XRCV prende la ALU: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 12, FPGA 2 (Vcycle 0 ciclo 4): effetti diversi dal modell
+preso LST senza predicato: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 85, FPGA 1 (Vcycle 0 ciclo 74): effetti diversi dal mode
+preso LST valore di a: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 96, FPGA 1 (Vcycle 0 ciclo 85): effetti diversi dal modello:
+preso SEND registro: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 19, FPGA 2 (Vcycle 0 ciclo 11): effetti diversi dal modello: m
+preso XSEND come NOP: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 13, FPGA 2 (Vcycle 0 ciclo 5): effetti diversi dal modello: m
+preso Rd compreso: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 328, FPGA 2 (Vcycle 1 ciclo 4): effetti diversi dal modello: mod
+preso Rnd compreso: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 338, FPGA 1 (Vcycle 1 ciclo 4): effetti diversi dal modello: mo
+preso zona della rete mai doppia: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 328, FPGA 2 (Vcycle 1 ciclo 4): effetti diversi d
+preso campo a: anche SET: caso_denso (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 422, FPGA 1 (Vcycle 1 ciclo 4): effetti diversi dal modello:
+preso campo a: anche XRCV: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 328, FPGA 2 (Vcycle 1 ciclo 4): effetti diversi dal mode
+preso campo b: anche SLICE: caso_circuito (10, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 115, FPGA 0 (Vcycle 1 ciclo 1): effetti diversi dal mo
+senza guasti: 204 prove passano
+preso campo b: anche SEND: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 335, FPGA 2 (Vcycle 1 ciclo 11): effetti diversi dal mod
+preso campo c: non la LST: caso_circuito (17, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 3762, FPGA 1 (Vcycle 27 ciclo 40): effetti diversi dal 
+preso campo c: non la MUX: caso_circuito (10, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 315, FPGA 0 (Vcycle 3 ciclo 10): effetti diversi dal mo
+preso campo d mai: caso_circuito (19, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 498, FPGA 0 (Vcycle 1 ciclo 9): effetti diversi dal modello: mo
+preso parità di partenza: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 328, FPGA 2 (Vcycle 1 ciclo 4): effetti diversi dal mode
+preso parità mai girata: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 12, FPGA 2 (Vcycle 0 ciclo 4): effetti diversi dal modell
+preso parità in ritardo di un periodo: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 12, FPGA 2 (Vcycle 0 ciclo 4): effetti dive
+preso XRCV: copia sbagliata: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 12, FPGA 2 (Vcycle 0 ciclo 4): effetti diversi dal mod
+preso il programma non riparte: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 14, FPGA 2 (Vcycle 0 ciclo 6): effetti diversi dal 
+preso la prima parola non aspetta il periodo: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 14, FPGA 2 (Vcycle 0 ciclo 6): effett
+preso coda del programma corta: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 13, FPGA 2 (Vcycle 0 ciclo 5): errore acceso nella 
+preso coda del programma lunga: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 16, FPGA 2 (Vcycle 0 ciclo 8): effetti diversi dal 
+preso NOP un ciclo in più: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 16, FPGA 2 (Vcycle 0 ciclo 8): effetti diversi dal mode
+preso NOP scorre in pausa: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 13, FPGA 2 (Vcycle 0 ciclo 5): effetti diversi dal model
+preso emette in pausa: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 3, FPGA 2 (Vcycle 0 ciclo 0): effetti diversi dal modello: m
+preso carica in pausa: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 0, FPGA 1 (Vcycle 0 ciclo 0): errore acceso nella macchina  
+preso pausa di un ciclo solo: caso_circuito (8, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 3595, FPGA 0 (Vcycle 7 ciclo 2): pausa di 1 cicli, il
+preso pausa: il conto non si carica: caso_circuito (8, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 3595, FPGA 0 (Vcycle 7 ciclo 2): pausa di 1 ci
+preso fine del periodo un ciclo prima: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 98, FPGA 2 (Vcycle 0 ciclo 89): segnale di f
+preso preparazione corta: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 8, FPGA 2 (Vcycle 0 ciclo 1): errore acceso nella macchin
+preso coda degli XSEND: non si toglie: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 68, FPGA 0 (Vcycle 0 ciclo 54): lotto 5 del 
+preso scadenza ignorata: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 328, FPGA 1 (Vcycle 1 ciclo 4): effetti diversi dal modell
+preso credito ignorato: caso_circuito (6, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): lotto 5: più di Q copie in viaggio  (19 s)
+preso credito: Q + 1: caso_circuito (6, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): lotto 5: più di Q copie in viaggio  (21 s)
+preso stato non dato per buono nel primo periodo: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 809,
+preso stato mai aspettato: caso_denso (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 318, FPGA 2 (Vcycle 1 ciclo 5): effetti diversi dal modello
+preso ingressi dati per buoni nel primo periodo: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 328, FPGA 1 (Vcycle 1 ciclo 4): ef
+preso ingressi fermi aspettati: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 803, FPGA 0 (Vcycle 0 
+preso ingressi mai aspettati: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 328, FPGA 1 (Vcycle 1 ciclo 4): effetti diversi dal m
+preso il lotto non si consuma: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 427, FPGA 0 (Vcycle 2 ciclo 4): effetti diversi dal 
+preso prenotazioni non rese all'avvio: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 1069, FPGA 0 (V
+preso pronti non azzerati all'avvio: caso_denso (5, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 543, FPGA 0 (Vcycle 2 ciclo 4): effetti diversi d
+preso copie in viaggio perse all'avvio: caso_circuito (6, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 11358, FPGA 0 
+preso agenda: non blocca: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 328, FPGA 1 (Vcycle 1 ciclo 4): effetti diversi dal model
+preso agenda: due periodi avanti: caso_denso (1, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 15893, FPGA 0 (Vcycle 2
+preso agenda: blocca un ciclo dopo: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 328, FPGA 1 (Vcycle 1 ciclo 1): effetti diversi
+preso fermata senza maschera: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, ferma, uscite che non arrivano: ciclo vero 12
+preso fermata: posto sbagliato: caso_circuito (19, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 2503, FPGA 0 (Vcycle 5 ciclo 0): appena ferma il l
+preso fermata: resta per dopo: caso_denso (1, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 9635, FPGA 0 (Vcycle 32 ciclo 0): parola della fermata 
+preso parola della fermata non tenuta: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 119, FPGA 0 (Vcycle 1 ciclo 0): parola della
+preso un Vcycle in più: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 100, FPGA 2 (Vcycle 1 ciclo 0): l'RTL fa il Vcycle 1, che 
+preso j fermo: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 119, FPGA 0 (Vcycle 1 ciclo 0): si è fermata con j = 0, il modello 
+preso scolo: non aspetta la pipeline: caso_circuito (6, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 20623, FPGA 0 (V
+preso scolo: non aspetta la raccolta: caso_uscite (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 320, FPGA 0 (Vcycle 1 ciclo 0): ferma con valor
+preso apertura prima del tempo: caso_anticipo (0, {'NX': 2, 'NY': 1, 'L': 3, 'DP': 16, 'DT': 1}): ciclo vero 1087, FPGA 1 (Vcycle 15 ciclo 34): effett
+preso scolo: non aspetta gli stati: caso_denso (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): stato diverso, FPGA 0 core 2 cassetta 254  (15 s)
+preso scolo: non aspetta la consegna: caso_attimo_avvio (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 14178, FPGA 0 (Vcycle 106 ciclo 4): effet
+preso conti del credito letti sbagliati: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 119, FPGA 0 (Vcycle 1 ciclo 0): appena fer
+preso raccolta un ciclo prima: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 108, FPGA 2 (Vcycle 1 ciclo 0): errore acceso nella 
+preso raccolta: `quando` compreso: caso_circuito (6, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 10941, FPGA 0 (Vcycle 23 ciclo 17): errore acces
+preso raccolta: non aspetta il periodo: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 8, FPGA 2 (Vcycle 0 ciclo 0): errore acceso
+preso raccolta: Vcycle fermo: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 428, FPGA 2 (Vcycle 2 ciclo 13): lotto 11 del Vcycle 
+preso raccolta: il valore non esce: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 68, FPGA 0 (Vcycle 0 ciclo 54): lotto 5 del Vcy
+preso raccolta: vuota con un passo in viaggio: limite_ritorno (): ciclo vero 37, FPGA 0 (Vcycle 1 ciclo 0): ferma con valori ancora nelle code degli X
+preso raccolta: reset della riga che manca: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 21, FPGA 2 (Vcycle 0 ciclo 13): riga fu
+preso raccolta: fila dei lotti corta: limite_uscite (): macchina bloccata, ferma, uscite che non arrivano: ciclo vero 17569, FPGA 0 (Vcycle 12 ciclo 0
+preso raccolta: riga a 3 bit: limite_fila (): ciclo vero 906, FPGA 0 (Vcycle 0 ciclo 900): lotto 3 del Vcycle 0, parola 0: RTL 6, modello 3  (54 s)
+preso raccolta: lotto a 4 bit: limite_lotti (0,): ciclo vero 107, FPGA 0 (Vcycle 0 ciclo 29): lotto 18 del Vcycle 0, parola 0: RTL 257, modello 264  (
+preso raccolta: esce sempre: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 67, FPGA 0 (Vcycle 0 ciclo 53): errore acceso nella ma
+preso raccolta: parola spostata: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 21, FPGA 2 (Vcycle 0 ciclo 13): lotto 11 del Vcycl
+preso raccolta: riga 0 sempre: caso_uscite (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 453, FPGA 0 (Vcycle 1 ciclo 0): lotto 1 del Vcycle 0, 
+preso raccolta: una copia sola: caso_uscite (3, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 742, FPGA 0 (Vcycle 2 ciclo 136): lotto 0 del Vcycle 
+preso raccolta: copie oltre Q: caso_uscite (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 970, FPGA 0 (Vcycle 2 ciclo 128): lotto 1 del Vcycle 1
+preso uscita: riga persa se la porta non è pronta: caso_circuito (8, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 65
+preso uscita: numero di corsa vivo: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 21, FPGA 2 (Vcycle 0 ciclo 13): lotto 11: mitte
+preso uscita: riga non azzerata: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 26, FPGA 2 (Vcycle 0 ciclo 18): riga fuori ordine 
+preso consegna: butta la corsa nuova: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 2383, FPGA 0 (Vc
+preso consegna: prende la corsa nuova: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 2383, FPGA 0 (V
+preso consegna: prende la corsa vecchia: caso_attimo_avvio (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 1030, FPGA 0 (Vcycle 6 ciclo 4): effet
+preso consegna: numero di corsa senza giro: caso_partenza (1, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}, 4294967291, 65535): ciclo vero 765, FPGA 1 (Vcycle 
+preso consegna: prende da ferma: caso_attimo_avvio (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 1399, FPGA 0 (Vcycle 8 ciclo 4): effetti diver
+preso consegna: apre subito: caso_circuito (6, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 12979, FPGA 0 (Vcycle 29 ciclo 4): effetti diversi dal
+preso consegna: apre lo stato un periodo prima: caso_denso (5, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 1777, FPGA 0 (Vcycle 8 ciclo 69): effe
+preso consegna: apre gli ingressi un periodo dopo: caso_attimo_ingresso (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): trasporto 25: 23 pause: un gruppo ar
+preso consegna: k senza giro: caso_partenza (3, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}, 4294967294, 5): ciclo vero 990, FPGA 1 (Vcycle 4294967294 ciclo 1
+preso consegna: copia sbagliata: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): stato diverso, FPGA 1 core 2 cassetta 1  (12 s)
+preso consegna: non riguarda chi aspetta (j): caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 1480, FP
+preso consegna: non riguarda chi aspetta (stato, avvio): caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo ve
+preso consegna: il posto non si libera: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 809, FPGA 0 (V
+preso consegna: un passo in meno: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): stato diverso, FPGA 1 core 0 cassetta 1  (11 s)
+preso consegna: posto spostato: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): stato diverso, FPGA 1 core 2 cassetta 1  (11 s)
+preso consegna: riga 0 sempre: caso_attimo_avvio (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 117, FPGA 0 (Vcycle 0 ciclo 5): effetti diversi 
+preso consegna: fermata del Vcycle sbagliato: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 809, FPG
+preso consegna: pronto prima di scrivere: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 809, FPGA 0 
+preso consegna: ferma a metà dei passi: caso_ingressi (3, {'NX': 3, 'NY': 2, 'L': 3, 'DP': 12, 'DT': 3}, False): ciclo vero 4387, FPGA 0 (Vcycle 13 c
+preso consegna: ferma non guarda i registri verso i core: caso_attimo_avvio (3, {'NX': 2, 'NY': 1, 'L': 3, 'DP': 1, 'DT': 12}): ciclo vero 20554, FPGA
+preso consegna: decide coi confronti di prima (j): caso_attimo_j (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): 7 pause: un lotto arrivato in tempo è entr
+preso consegna: decide coi confronti di prima (j, ingressi): caso_attimo_ingresso (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): trasporto 76: 1 pause: un 
+preso consegna: decide coi confronti di prima (stato, corsa): caso_attimo_avvio (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 2629, FPGA 0 (Vcy
+preso consegna: copie oltre Q: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 1130, FPGA 0 (Vcycle 2 
+preso consegna: mai in scolo: caso_circuito (9, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 9380, FPGA 0 (Vcycle 7 c
+preso credito mai reso: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 1079, FPGA 0 (Vcycle 1 ciclo 4
+preso credito non reso per chi è buttato: caso_denso (1, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): il trasporto non si vuota: crediti che non tornano  (1
+preso credito reso due volte: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 119, FPGA 0 (Vcycle 1 ciclo 0): appena ferma il lotto
+preso credito perso se la porta non è pronta: caso_circuito (8, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 7181, F
+preso credito al lotto sbagliato: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 119, FPGA 0 (Vcycle 1 ciclo 0): appena ferma il l
+preso consegna: riga in arrivo a 3 bit: limite_righe (): ciclo vero 420, FPGA 0 (Vcycle 0 ciclo 14): effetti diversi dal modello: modello [p core 0 1 
+preso consegna: lotto a 4 bit: limite_lotti (0,): macchina bloccata, in corsa: ciclo vero 7621, FPGA 0 (Vcycle 1 ciclo 0): stato 2 ciclo vero 7621, FP
+preso consegna: lotto senza posti: limite_senza_posti (1,): ciclo vero 30, FPGA 0 (Vcycle 0 ciclo 6): effetti diversi dal modello: modello [p core 0 3
+preso memoria: 6 bit di indirizzo: limite_memoria (32768,): stato diverso, FPGA 0 core 0 memoria 64  (112 s)
+preso programma: 10 bit di pc: limite_programma (): ciclo vero 1034, FPGA 0 (Vcycle 0 ciclo 1028): effetti diversi dal modello: modello [p core 0 1034
+preso NOP a 12 bit: limite_periodo (): ciclo vero 4100, FPGA 0 (Vcycle 0 ciclo 4094): effetti diversi dal modello: modello; RTL [p core 0 6 = 3]  (37 
+preso memoria: V[a] a 6 bit: limite_indice (): ciclo vero 38, FPGA 0 (Vcycle 0 ciclo 32): effetti diversi dal modello: modello [m core 1 64 = 3]; RTL 
+preso N a 6 bit: limite_corsa (): ciclo vero 212, FPGA 0 (Vcycle 48 ciclo 0): si è fermata con j = 48, il modello con 70000  (38 s)
+preso N a 16 bit: limite_corsa (): ciclo vero 17876, FPGA 0 (Vcycle 4464 ciclo 0): si è fermata con j = 4464, il modello con 70000  (40 s)
+preso raccolta: 2.048 passi: limite_tabelle (): ciclo vero 6298, FPGA 0 (Vcycle 0 ciclo 3280): errore acceso nella macchina  (95 s)
+preso consegna: 1.024 passi: limite_tabelle (): ciclo vero 3032, FPGA 0 (Vcycle 0 ciclo 14): effetti diversi dal modello: modello [p core 0 100 = 4044
+preso raccolta: fine del periodo e ultimo passo insieme: limite_coda (1,): ciclo vero 25, FPGA 0 (Vcycle 1 ciclo 9): errore acceso nella macchina  (48
+preso raccolta: quando a 12 bit: limite_lungo (): ciclo vero 3822, FPGA 1 (Vcycle 0 ciclo 3801): errore acceso nella macchina  (37 s)
+preso host: maschera riletta sbagliata: caso_comandi (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}):   (20 s)
+preso host: ciclo riletto sbagliato: caso_comandi (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): (161, 161)  (20 s)
+preso host: ingressi fermi riletti sbagliati: caso_comandi (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}):   (20 s)
+preso agenda: ciclo a 10 bit: limite_agenda (): ciclo vero 6040, FPGA 1 (Vcycle 1 ciclo 1034): effetti diversi dal modello: modello [p core 0 21 = 207
+preso coda degli XSEND da 256: caso_uscite (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 2476, FPGA 0 (Vcycle 7 ciclo 128): lotto 1 del Vcycle 
+preso consegna: primo passo a 8 bit: limite_primi (): ciclo vero 1208, FPGA 0 (Vcycle 0 ciclo 304): effetti diversi dal modello: modello [p core 0 100
+preso periodo a 12 bit: limite_programma (): ciclo vero 9, FPGA 0 (Vcycle 0 ciclo 2): segnale di fine periodo al ciclo sbagliato  (37 s)
+preso core senza memoria che dice di averla: caso_denso (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2, 'SENZA_MEM': 6}): memoria dichiarata dal core 1  (129 
+preso NOP oltre la fine del periodo non segnalato: caso_errori (1, {'NX': 4, 'NY': 3, 'L': 14, 'DP': 2}, 'lunga'): lunga: errori 0x0, atteso il bit 4 
+preso reset dei crediti che manca: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): macchina bloccata, in corsa: ciclo vero 809, FPGA 0 (Vcycle
+preso reset dello stato che manca: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): stato diverso, FPGA 0 core 0 registro 0: RTL 4879, modello 
+preso reset della consegna che manca: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): banco: vector::_M_range_check: __n (which is 126) >= thi
+preso reset dei crediti da rendere che manca: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): banco: vector::_M_range_check: __n (which is 126
+preso host: scrive i core in corsa: caso_comandi (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 212, FPGA 0 (Vcycle 1 ciclo 9): effetti diversi 
+preso host: scrive i registri in corsa: caso_comandi (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 266, FPGA 0 (Vcycle 1 ciclo 63): effetti div
+preso host: comando vietato non segnalato: caso_comandi (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): comando vietato non segnalato  (18 s)
+preso host: lettura in corsa segnalata: caso_comandi (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 10, FPGA 0 (Vcycle 0 ciclo 0): errore acceso
+preso host: gli errori si spengono tutti: caso_comandi (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): il bit 0 si è spento scrivendo gli altri  (18 s)
+preso host: errore x muto: caso_errori (1, {'NX': 4, 'NY': 3, 'L': 14, 'DP': 2}, 'x'): x: errori 0x0, atteso il bit 1  (86 s)
+preso host: errore y muto: caso_errori (1, {'NX': 4, 'NY': 3, 'L': 14, 'DP': 2}, 'y'): y: errori 0x0, atteso il bit 2  (86 s)
+preso host: due arrivi muto: caso_errori (1, {'NX': 4, 'NY': 3, 'L': 14, 'DP': 2}, 'arrivi'): arrivi: errori 0x0, atteso il bit 3  (84 s)
+preso host: coda vuota muto: caso_errori (1, {'NX': 4, 'NY': 3, 'L': 14, 'DP': 2}, 'vuota'): vuota: errori 0x0, atteso il bit 4  (87 s)
+preso host: coda piena muto: caso_errori (1, {'NX': 4, 'NY': 3, 'L': 14, 'DP': 2}, 'piena'): piena: errori 0x0, atteso il bit 5  (93 s)
+preso host: raccolta a vuoto muto: caso_errori (1, {'NX': 4, 'NY': 3, 'L': 14, 'DP': 2}, 'secca'): secca: errori 0x0, atteso il bit 6  (97 s)
+preso host: lotto oltre Q muto: caso_errori (1, {'NX': 4, 'NY': 3, 'L': 14, 'DP': 2}, 'arrivo'): un lotto oltre Q non è segnalato  (97 s)
+preso host: errori della prima riga di core muti: caso_errori (1, {'NX': 4, 'NY': 3, 'L': 14, 'DP': 2}, 'x'): x: errori 0x0, atteso il bit 1  (91 s)
+preso host: fermo un ciclo prima dei core: caso_circuito (8, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 4740, FPGA 1 (Vcycle 9 ciclo 0): errore 
+preso copie: attivo un ciclo dopo: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 1469, FPGA 1 (Vcycle 8 ciclo 4): effetti diversi
+preso copie: periodo che non finisce: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 99, FPGA 2 (Vcycle 0 ciclo 90): segnale di fi
+
+== here, --processi 1 --solo ...
+preso MUX bit 1: caso_circuito (6, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 273, FPGA 0 (Vcycle 0 ciclo 2): effetti diversi dal modello: model
+preso copie: emissione un ciclo dopo: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 99, FPGA 2 (Vcycle 0 ciclo 89): segnale di fi
+preso copie: Rnd: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 328, FPGA 2 (Vcycle 1 ciclo 4): effetti diversi dal modello: mode
+preso copie: parità di partenza: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 328, FPGA 2 (Vcycle 1 ciclo 4): effetti diversi d
+preso copie: testa caricata un ciclo prima: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 8, FPGA 2 (Vcycle 0 ciclo 0): errore ac
+preso fermata non aspettata: caso_circuito (9, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): ciclo vero 2373, FPGA 0 (Vcycle 7 ciclo 0): parola della fermata 
+preso raccolta: ritorno dei valori un ciclo prima: caso_denso (0, {'NX': 3, 'NY': 2, 'L': 3, 'DP': 12, 'DT': 3}): ciclo vero 128, FPGA 0 (Vcycle 0 cic
+preso host: riporto non scritto: caso_comandi (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): stato diverso, FPGA 0 core 0 registro 276: RTL 23574, modello 
+preso host: parte della rete non scritta: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): stato diverso, FPGA 0 core 0 registro 1792: RTL 1102
+preso host: cassetta letta dal posto di dopo: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): porta dell'host: FPGA 0 core 1 cassetta 0  (55 s
+preso host: cassetta, copie scambiate: caso_circuito (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}): stato diverso, FPGA 1 core 2 cassetta 0  (20 s)
+preso host: j non scritto nell'apertura: caso_partenza (0, {'NX': 2, 'NY': 2, 'L': 4, 'DP': 2}, 7, 65533): macchina bloccata, in corsa: ciclo vero 108

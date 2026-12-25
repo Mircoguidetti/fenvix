@@ -1,0 +1,4 @@
+directed:1 EQUAL: 60000 states from 0, style run:/tmp/f/new/reach.directed:1.hex, seed 1, 249773 words at each; change 6840 of 13847 registers and 344 of 780 memories; 30.6 states per second
+directed:2 EQUAL: 60000 states from 0, style run:/tmp/f/new/reach.directed:2.hex, seed 1, 249773 words at each; change 9805 of 13847 registers and 538 of 780 memories; 31.1 states per second
+wild:21 EQUAL: 60000 states from 0, style run:/tmp/f/new/reach.wild:21.hex, seed 1, 249773 words at each; change 8830 of 13847 registers and 629 of 780 memories; 32.2 states per second
+wild:22 EQUAL: 60000 states from 0, style run:/tmp/f/new/reach.wild:22.hex, seed 1, 249773 words at each; change 8835 of 13847 registers and 631 of 780 memories; 58.4 states per second

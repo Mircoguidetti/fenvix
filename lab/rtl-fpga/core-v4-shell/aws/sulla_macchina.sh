@@ -43,7 +43,7 @@ for c in "${COPPIE[@]}"; do
   [ "$(sha256sum $b 2>/dev/null | cut -c1-64)" = "$h" ] || { dice "ERRORE|file $f mancante o diverso dal commit"; fine file; }
   N=$((N+1))
 done
-[ $N -ge 22 ] || { dice "ERRORE|solo $N file nelle impronte (attesi 22)"; fine file; }
+[ $N -ge 31 ] || { dice "ERRORE|solo $N file nelle impronte (attesi 31)"; fine file; }
 for v in TETTO_MIN KIT_MAX_MIN; do grep -qE "^$v=[0-9]+$" $D/file/tetto.sh || { dice "ERRORE|tetto.sh illeggibile ($v)"; fine file; }; done
 for v in CL_MAX_MIN BUILD_MAX_MIN RAPPORTI_MAX_MIN; do grep -qE "^$v=[0-9.]+$" $D/file/tetto.sh || { dice "ERRORE|tetto.sh illeggibile ($v)"; fine file; }; done
 . $D/file/tetto.sh
@@ -55,6 +55,17 @@ for c in "NX $FNX_CORE_X" "NY $FNX_CORE_Y" "W $FNX_PAROLE" "MEM_MASK 2048'h$M"; 
   [ "$(grep -cxF "\`define FNX4_$c" $D/file/fnx4_sizes.vh)" = 1 ] || { dice "ERRORE|taglia non scritta: $c"; fine file; }
 done
 dice "taglia|$FNX_CORE_X x $FNX_CORE_Y core|$FNX_PAROLE parole|maschera $M"
+case "${FNX_CASSETTA:-}" in lut) STILE='"distributed"';; bram) STILE='"block"';; *) STILE="";; esac
+[[ "${FNX_CODA:-}" =~ ^(256|512)$ && -n "$STILE" ]] || { dice "ERRORE|forma dei core non arrivata: coda ${FNX_CODA:-}, cassetta ${FNX_CASSETTA:-}"; fine file; }
+for c in "XF $FNX_CODA" "CAS_STYLE $STILE"; do
+  sed -i "s/^\`define FNX4_${c% *} .*/\`define FNX4_$c/" $D/file/fnx4_sizes.vh
+  [ "$(grep -cxF "\`define FNX4_$c" $D/file/fnx4_sizes.vh)" = 1 ] || { dice "ERRORE|forma non scritta: $c"; fine file; }
+done
+dice "forma|coda $FNX_CODA|cassetta $FNX_CASSETTA"
+# la frequenza: un programma solo scrive il file che legge il circuito e i vincoli che legge Vivado
+[[ "${FNX_MHZ:-}" =~ ^[1-9][0-9.]*$ ]] || { dice "ERRORE|frequenza dei core non arrivata: ${FNX_MHZ:-}"; fine file; }
+{ python3 $D/file/make_clock.py --mhz $FNX_MHZ --out $D/file && python3 $D/file/make_clock.py --check --out $D/file; } > $D/clock.log 2>&1 || { dice "ERRORE|frequenza dei core non scritta: $(tail -1 $D/clock.log)"; fine file; }
+dice "clock|chiesti $FNX_MHZ MHz per i core|$(grep -o 'FNXK_[A-Z0-9]* [0-9.]*' $D/file/fnxk_clock_cfg.vh | tr '\n' ' ')"
 
 # 2. Vivado, Python, kit AWS: tutto il passo (dnf, clone, hdk_setup.sh) sta in KIT_MAX_MIN
 K0=$(date +%s); resto2() { local r=$(( KIT_MAX_MIN*60 - ($(date +%s) - K0) )); [ $r -gt 600 ] && r=600; [ $r -gt 0 ] || r=1; echo ${r}s; }
@@ -115,11 +126,27 @@ if [ "$LFS" != 0 ] || [ "$LFS_TOT" = 0 ]; then
 timeout -k 1m ${CL_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; cd '$A/hdk/cl/examples' && python3 create_new_cl.py --new_cl_name fnx_cl_f2" > $D/cl.log 2>&1
 [ -f $CL/design/fnx_cl_f2.sv ] && [ -f $CL/build/scripts/aws_build_dcp_from_cl.py ] \
   || { dice "ERRORE|cl|create_new_cl.py non ha creato la cartella: $(tail -1 $D/cl.log | cut -c1-150)"; fine cl; }
-for f in exchange_ocl_tap.sv exchange_shell.sv exchange_skid.sv fnx4_alu.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx4_sizes.vh fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv fnxs_crc.svh fnxs_exchange.sv fnxs_receive.sv fnxs_send.sv rf_diviso_rete256_lutram.v; do
+for f in exchange_ocl_tap.sv exchange_shell.sv exchange_skid.sv fnx4_alu.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx4_sizes.vh fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv fnxk_clock.sv fnxk_clock_cfg.vh fnxk_control.sv fnxk_cross.sv fnxk_crossing.sv fnxk_flush.sv fnxs_crc.svh fnxs_exchange.sv fnxs_receive.sv fnxs_send.sv rf_diviso_rete256_lutram.v; do
   cp $D/file/$f $CL/design/ || { dice "ERRORE|cl|copia di $f"; fine cl; }
 done
 dice "cl|$CL|$(minuti)min"
 (cd $CL/design && ls | tr '\n' ' ' | fold -sw 240; echo) | while read -r r; do dice "design|$r"; done
+
+# la memoria: quanta ne resta libera al minimo, il picco che Vivado scrive nel suo log, e i programmi che il sistema ha fermato perché era finita
+uccisi() { dmesg 2>/dev/null | grep -aiE 'out of memory: killed process'; }
+UCCISI=$(uccisi | wc -l)
+libera() { local a m=""; while :; do
+  a=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo); [ -z "$m" ] || [ "$a" -lt "$m" ] && { m=$a; echo $m > $D/libera.txt; }
+  sleep 5; done; }
+memoria() { # $1 passo, $2 log di Vivado; esce con 0 se in questo passo il sistema ha fermato un programma per la memoria
+  local p n; p=$(grep -aho 'Memory (MB): peak = [0-9]*' "$2" 2>/dev/null | awk '$5 + 0 > m {m = $5 + 0} END {print m ? m : "non letto"}')
+  dice "memoria_vivado|$1|picco scritto da Vivado, MB: $p|libera al minimo durante la build, MB: $(cat $D/libera.txt 2>/dev/null || echo non letta)|totale, MB: $(awk '/^MemTotal:/{print int($2/1024)}' /proc/meminfo)"
+  n=$(uccisi | wc -l); [ $n -gt $UCCISI ] || return 1
+  copia <(uccisi | tail -n +$((UCCISI+1))) "memoria_finita|$1" 3; UCCISI=$n; }
+
+# i vincoli del clock dei core dove il kit li legge, e il controllo dentro i suoi script: se manca qualcosa Vivado si ferma, prima di piazzare
+python3 $D/file/kit_clock.py $A $CL $D/file $FNX_MHZ $([ "${FNX_MMCM_CASCADE:-0}" = 1 ] && echo cascade) > $D/kit_clock.log 2>&1 || { dice "ERRORE|clock_kit|kit_clock.py: $(tail -1 $D/kit_clock.log)"; fine cl; }
+dice "clock_kit|$(tail -1 $D/kit_clock.log)"
 
 # avanzamento di un passo lungo: ogni FNX_PASSO_S secondi, se è cambiato, l'esito di un comando
 sorveglia() { # $1 pid, $2 etichetta, $3 comando
@@ -135,26 +162,30 @@ sorveglia() { # $1 pid, $2 etichetta, $3 comando
 K=$CL/build/checkpoints; B=saltata
 if true; then
   dice "build_inizio|$(minuti)min|massimo ${BUILD_MAX_MIN}min"
+  libera & LV=$!
   timeout -k 2m ${BUILD_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; cd '$A' && source hdk_setup.sh -s >/dev/null 2>&1; export CL_DIR='$CL'; cd '$CL/build/scripts' && ./aws_build_dcp_from_cl.py -c fnx_cl_f2 -m xdma_shell --no-encrypt -t fnx" > $D/build.log 2>&1 &
   P=$!; sorveglia $P build_avanzamento "ls -t $K/*.dcp | head -1 | xargs -r basename" & SV=$!
   wait $P; rc=$?; kill $SV 2>/dev/null
   FATTI=$(for s in post_synth post_link post_opt post_place post_phys_opt post_route post_route.VIOLATED; do [ -f $K/fnx_cl_f2.fnx.$s.dcp ] && printf '%s ' $s; done)
-  B=codice_$rc; [ $rc = 124 ] || [ $rc = 137 ] && B=tempo_scaduto
+  kill $LV 2>/dev/null; B=codice_$rc; [ $rc = 124 ] || [ $rc = 137 ] && B=tempo_scaduto
+  memoria build $CL/build/scripts/fnx.vivado.log && [ $rc != 0 ] && [ $B != tempo_scaduto ] && B=memoria_finita
   dice "build|$B|$(minuti)min|dcp: ${FATTI:-nessuno}"
   copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null | awk '/^ERROR/{print; next} /\[(Route|Place) /{a[m++] = $0; next} {r[n++] = $0} END {for (i = 0; i < m; i++) print a[i]; for (i = 0; i < n; i++) print r[i]}') build_errore 15
+  copia <(grep -ah '^FNXK CROSSING' $CL/build/scripts/fnx.vivado.log 2>/dev/null) passaggio 12
   [ $rc = 0 ] || copia <(tail -n 15 $D/build.log) build_uscita 15
 fi
 
 # 5. rapporti sui DCP che ci sono (anche se la build è stata fermata dal tempo massimo); mai due Vivado insieme
 if ls $K/fnx_cl_f2.fnx.*.dcp >/dev/null 2>&1; then
   mkdir -p $D/rapporti
-  timeout -k 2m ${RAPPORTI_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; cd '$D' && vivado -mode batch -nojournal -log '$D/rapporti.vivado.log' -source '$D/file/rapporti.tcl' -tclargs '$K' fnx_cl_f2 fnx '$D/rapporti' $TAGLIA" > $D/rapporti.out 2>&1
+  timeout -k 2m ${RAPPORTI_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; cd '$D' && vivado -mode batch -nojournal -log '$D/rapporti.vivado.log' -source '$D/file/rapporti.tcl' -tclargs '$K' fnx_cl_f2 fnx '$D/rapporti' $TAGLIA $FNX_MHZ $FNX_CODA $FNX_CASSETTA" > $D/rapporti.out 2>&1
   rc=$?
   grep -a '^FNX|' $D/rapporti.out | cut -c1-300 | tee -a $LOG >> $CON
   dice "rapporti|codice=$rc|$(minuti)min"
   for r in util_synth util_cl; do
     copia <(grep -E '^\| +(CLB LUTs|CLB Registers|LUT as Logic|LUT as Memory|Block RAM Tile|URAM|DSPs)' $D/rapporti/$r.rpt 2>/dev/null | tr -s ' ') $r 12
   done
+  memoria rapporti $D/rapporti.vivado.log
   copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $D/rapporti.vivado.log 2>/dev/null) rapporti_errore 15
 fi
 # le risorse pezzo per pezzo, dalla gerarchia: nome | modulo | LUT | logica | LUTRAM | SRL | FF | RAMB36 | RAMB18 | ...; dei 64 core uno solo

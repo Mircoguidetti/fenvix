@@ -3,7 +3,8 @@
 # +CEILING_MIN and poweroff -f) and checked the sha256 of this file. Plan: docs/rtl-fpga/verilator-lr10/PIANO.md.
 # Installs the tools, builds Verilator 5.054, downloads the chip, runs bench.sh stage by stage, each with its time limit. Writes lines "FNX|..."
 # on the serial console, which collect.sh reads. After FNX|END it stays on until collect.sh or the ceiling.
-# From the user-data: FNX_SHA, FNX_SUMS ("sha256 path;" of the files at the commit), FNX_T0 (start of the user-data).
+# From the user-data: FNX_SHA, FNX_SUMS ("sha256 path;" of the files at the commit), FNX_EXTRA (the same for the files of the last stage, which may
+# be missing: PIANO-97-CORE.md), FNX_T0 (start of the user-data).
 # Only for the tests here (test_machine.sh): FNX_DIR, FNX_CON, FNX_SOURCE (root of the repository to copy from), FNX_MINUTE_S (seconds in a
 # "minute" of the limits), FNX_GIT_VERILATOR and FNX_GIT_PARENDI (other addresses), FNX_KEEP_TOOLS (tools already there: folder with bin/, verilator in it;
 # system services are not touched), FNX_APT (a fake apt-get), FNX_RETRY_S.
@@ -20,17 +21,19 @@ say() { echo "FNX|$*" | cut -c1-300 | tee -a "$FNX_LINES" >> "$CON"; }
 minutes() { echo $(( ($(date +%s) - T0) / 60 )); }
 left() { local s=$(( T0 + $1 * MINUTE - $(date +%s) )); [ $s -gt 0 ] || s=1; echo $s; }   # seconds to minute $1 of the run
 end() { local n e; n=$(grep -c '^FNX|' "$FNX_LINES"); e=$(grep -c '^FNX|ERROR' "$FNX_LINES")   # collect.sh compares the number of lines
-  say "END|$(minutes)min|$1|lines=$((n+1))|errors=$e"; exit 0; }
+  say "END|$(minutes)min|$1|lines=$((n+1))|errors=$e|allcores_errors=$(grep -c '^FNX|ALLCORES|ERROR' "$FNX_LINES")"; exit 0; }
 say "START|$(date -u +%FT%TZ)|$(curl -sf -m 2 http://169.254.169.254/latest/meta-data/instance-type 2>/dev/null || echo '?')|commit=${FNX_SHA:0:12}"
 
 # 1. files at the commit, checked with the sums of launch.sh
+get() { # $1 sha256, $2 path: into files/
+  local b; b=$D/files/$(basename "$2")
+  if [ -n "${FNX_SOURCE:-}" ]; then cp "$FNX_SOURCE/$2" "$b"
+  else timeout -k 5 100 curl -fsSL --retry 3 -m 30 "https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/$2" -o "$b"; fi
+  [ "$(sha256sum "$b" 2>/dev/null | cut -c1-64)" = "$1" ]; }
 N=0; IFS=';' read -ra PAIRS <<<"${FNX_SUMS:-}"
 for pair in "${PAIRS[@]}"; do
   read -r h f <<<"$pair"; [ -n "${f:-}" ] || continue
-  b=$D/files/$(basename "$f")
-  if [ -n "${FNX_SOURCE:-}" ]; then cp "$FNX_SOURCE/$f" "$b"
-  else timeout -k 5 100 curl -fsSL --retry 3 -m 30 "https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/$f" -o "$b"; fi
-  [ "$(sha256sum "$b" 2>/dev/null | cut -c1-64)" = "$h" ] || { say "ERROR|file $f missing or different from the commit"; end files; }
+  get "$h" "$f" || { say "ERROR|file $f missing or different from the commit"; end files; }
   N=$((N+1))
 done
 [ $N = 6 ] || { say "ERROR|$N files in the sums (6 expected)"; end files; }
@@ -69,4 +72,21 @@ stage() { # $1 name, $2 minute when it must have ended
 stage prepare "$SETUP_END_MIN" || end prepare
 stage build "$BUILD_END_MIN"; stage scan "$SCAN_END_MIN"; stage select "$SELECT_END_MIN"; stage options "$OPTIONS_END_MIN"; stage final "$FINAL_END_MIN"
 grep -q '^FNX|NUMBER|' "$FNX_LINES" || stage report $((FINAL_END_MIN+2))   # "final" was stopped: what there is, and what is missing
-grep -q '^FNX|NUMBER|[0-9]' "$FNX_LINES" && end number || end no-number
+grep -q '^FNX|NUMBER|[0-9]' "$FNX_LINES" || end no-number
+
+# 4. the program where every core works, in the time that the final runs have left. The number is already on the console: nothing here can change it.
+allcores() {
+  local h f n=0 rc extra
+  [ $(( T0 + FINAL_END_MIN * MINUTE )) -gt "$(date +%s)" ] || { say "ALLCORES|ERROR|time|none left"; return; }
+  IFS=';' read -ra extra <<<"${FNX_EXTRA:-}"
+  for pair in "${extra[@]}"; do
+    read -r h f <<<"$pair"; [ -n "${f:-}" ] || continue
+    get "$h" "$f" || { say "ALLCORES|ERROR|file $f missing or different from the commit"; return; }; n=$((n+1)); done
+  [ $n = 3 ] || { say "ALLCORES|ERROR|$n files in the sums (3 expected)"; return; }
+  # its runs stop at FINAL_END_MIN; two minutes more for its report, as for the report above
+  ALL_END=$(( T0 + FINAL_END_MIN * MINUTE )) timeout -k 20 "$(left $((FINAL_END_MIN+2)))" bash "$D/files/bench.sh" allcores; rc=$?
+  if [ $rc = 124 ] || [ $rc = 137 ]; then say "ALLCORES|ERROR|time|stopped at its limit"; fi
+  say "ALLCORES|stage|rc=$rc|$(minutes)min"; }
+allcores
+grep -q '^FNX|ALLCORES|MISSING|' "$FNX_LINES" || say "ALLCORES|MISSING|everything"
+end number

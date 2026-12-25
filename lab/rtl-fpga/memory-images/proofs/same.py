@@ -5,6 +5,8 @@
 The circuits are one in N of traduttore-radice/casi (circuits written for the reviews of the translator, in the order of their paths). In TREE and in BASE each of them
 goes through the translator (text of version 2 and of version 0, or the message with which it stops), then without a word about images, as somebody who does not
 know them would do, through the compilers of phase 2 (2 FPGAs), of the v4 (1 and 2 FPGAs) and of the lane (1 FPGA): documents, instructions and .fnxm files.
+In each compiler at least one circuit must get to the end in BASE: if they all stop in the same way nothing has been compared, and that is an error. This is what happens
+on the common branch before the translator is grafted, without `build_tree.py --front`, or without KaHyPar.
 The only difference allowed: BASE stops because of the first contents of a memory; TREE gives a circuit with images, or says what is wrong with the file."""
 import argparse
 import concurrent.futures
@@ -19,6 +21,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+COMPILERS = 'phase 2', 'v4, 1 FPGA', 'v4, 2 FPGAs', 'lane'
 CLOCKS = 'clk', 'clka', 'clock', 'clk_i', 'c', 'ck'
 
 
@@ -148,6 +151,7 @@ def main():
                 count.setdefault(k, [0, 0])[not good] += same
                 if not same or str(old.get(k)).startswith('died'):
                     wrong.append(f'{c}: {k}: {str(old.get(k))[:200]!r} -> {str(new.get(k))[:200]!r}')
+    wrong += [f'{k}: no circuit gets to the end, nothing compared' for k in (('front',) if a.front_only else COMPILERS) if not count.get(k, [0])[0]]
     print(f'{len(cases)} circuits, {opened} that stopped before because of the contents of a memory')
     print(*(f'  {k}: {g} equal, {s} stopped with the same message' for k, (g, s) in count.items()), sep='\n')
     print(f'{len(wrong)} different', *wrong[:20], sep='\n  ')

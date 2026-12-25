@@ -103,3 +103,14 @@ It tried 4,000 pairs of random traces against a comparison of its own, and flipp
 |---|---|---|
 | medium | the lines changed in Ara are about 120, not few | written |
 | low | the number of rounds was old; the input stage of PULPissimo in its version without clock gates was not declared | written |
+
+## Round 9 (25/12/2026, results of the GitHub run 51701980950; gstack review in full mode with all specialists, and a new reviewer from outside): both "pulito", 0 critical, 0 high, 1 medium, 1 low, the same two
+
+| Grade | Finding | What was done |
+|---|---|---|
+| medium | README: "a misread number cannot give a false medium" is false. Two counterexamples (400 memories of 32,768 bits: 67,682 cells instead of more than ten million) | the sentence is out; the rows are checked in another way: in the 113 rows with a complete run the cells are never less than logic plus memory bits, and in the false mediums they are (an indication, not a proof: the JPEG chip of the 25 is counted well and has fewer; found by the next reader) |
+| low | the number of rounds was not the same in the documents | corrected |
+
+## Round 10 (25/12/2026, Ara and MemPool from the GitHub run 51754433742): read together with the roadmap (`docs/rtl-fpga/tabella-di-marcia/gstack/26`)
+
+gstack review and a new reviewer from outside: the two rows are the same as in the logs, the totals (13 measured, 15 sure, 21 in all, 11 missing) add up. Nothing found on this folder.
