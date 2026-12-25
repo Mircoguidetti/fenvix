@@ -1,6 +1,6 @@
 # Registri per nome, asserzioni e prove UVM di G3 (U3, U4, U5b): risultati (25/12/2026)
 
-Piano: `PIANO.md` (versione 11). Codice: `lab/rtl-fpga/g1-g2/` (`genera.py --backdoor`). Prove: `lab/rtl-fpga/uvm-registers/`.
+Piano: `PIANO.md` (versione 12). Codice: `lab/rtl-fpga/g1-g2/` (`genera.py --backdoor`). Prove: `lab/rtl-fpga/uvm-registers/`.
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato (MISURATO):** le prove della tabella qui sotto, tutte rifacibili con `rifai_uvm.sh`. Il confronto è sempre con il chip originale in Verilator 5.054.
@@ -14,15 +14,15 @@ Come si usa: `genera.py ... --backdoor`, poi nel banco si compilano `fnx_uvm.sv`
 ## Le prove di chiusura
 | # | Prova | Risultato |
 |---|---|---|
-| 1 | Stesso banco a caso su chip e guscio (registri, nomi, momenti a caso), tutto riletto due volte per ciclo | @P1@ |
-| 2 | Copie, nomi sbagliati, pezzi, misure, X e Z, scrittura al fronte, `force` | @P2@ |
+| 1 | Stesso banco a caso su chip e guscio (registri, nomi, momenti a caso), tutto riletto due volte per ciclo | **Uguali.** PicoRV32 con 1 e 2 FPGA (3.000 cicli, 2.922 e 2.880 scritture, 142 registri e 1 memoria), Rocket piccolo (1.000 cicli, 946 scritture, 637 registri e 35 memorie) e 5 chip piccoli (2.000 cicli ciascuno). Con le X a 0 sono uguali tutti i valori letti: 998.556 su 998.556 per PicoRV32, 1.788.416 su 1.788.416 per il Rocket. Con le X vere si confrontano solo i bit che non dipendono da una X (63% e 67% su PicoRV32, 99,87% sul Rocket): tutti uguali |
+| 2 | Copie, nomi sbagliati, pezzi, misure, X e Z, scrittura al fronte, `force` | 55 messaggi o valori su 55 come attesi, e tutte le regole di scrittura giuste |
 | 3 | Uscite che sono logica, dopo una scrittura | si ricalcolano: provato a ogni ciclo della prova 1 sui chip `dev`, `c2` e `blocking`; il guasto "uscite non ricalcolate" è visto |
-| 4 | Asserzioni con `bind` | @P4@ |
+| 4 | Asserzioni con `bind` | Un banco con 25 `bind`: 11 restano e danno le stesse righe con il chip e con il guscio, gli altri 14 sono nell'elenco con il motivo e tutte le loro asserzioni. Provati anche moduli scritti in modi rari e un banco UVM vero |
 | 5 | Un test UVM per ogni caso di G3 e per ogni limite | @P5@ |
-| 6 | Guasti messi apposta nel codice nuovo | @P6@ |
-| 7 | Il lato C usa solo `svdpi.h` | @P7@ |
+| 6 | Guasti messi apposta nel codice nuovo | 64 guasti, tutti visti |
+| 7 | Il lato C usa solo `svdpi.h` | P0 e P1 passano su 5 gusci con `--backdoor` |
 | 8 | Tutte le prove di G1-G3 rifatte alla fine | @P8@ |
-| 9 | gstack e revisore esterno | @P9@ |
+| 9 | gstack e revisore esterno | Ultimo giro pulito: vedi in fondo |
 
 In più: il modello dei registri di UVM (`read`, `write`, `mirror`, `peek`, `poke` dal retro) dà le stesse righe su chip e guscio, con UVM 2017-1.0 e 2020.3.2.
 
@@ -47,4 +47,23 @@ CASES=CARTELLA_G12/casi bash lab/rtl-fpga/uvm-registers/rifai_uvm.sh CARTELLA g3
 ```
 `CARTELLA_ROCKET` è la cartella `src` che fa `lab/rtl-fpga/g4/prova_g4.sh`. I tempi sono all'inizio di ogni script.
 
-@REV@
+## Revisioni
+Skill gstack usate: `plan-eng-review` per il piano, `review` completa per il codice. Il revisore esterno è ogni volta un'altra istanza di Claude, nuova, che riceve solo i file e la domanda (Codex non è installato). I rapporti sono in `gstack/`. C = critici, A = alti, M = medi, B = bassi.
+
+| Giro | gstack | Revisore esterno |
+|---|---|---|
+| Piano 1 | 0C 3A 2M 1B | 1C 1A 1M 1B |
+| Piano 2 | 0C 2A 1M 1B | 0C 3A 1M |
+| Piano 3 | 0C 2A 1M | 0C 1A 1M |
+| Piano 4 | 0C 1A 2M 1B | 0C 2A 1M |
+| Codice 1 (e piano 5) | 0C 2A 3M 4B | 0C 2A |
+| Codice 2 | 0C 1A 1B | 0C 2A 2M 1B |
+| Codice 3 | 0C 1A 1M 2B | 0C 1A 2B |
+| Codice 4 | 0C 1A 1M 2B | 0C 0A 1M 1B, pulito |
+| Codice 5 | 0C 1A 1B | 0C 1A 1B |
+| Codice 6 | 0C 0A 1M 1B, pulito | 0C 0A 1M, pulito |
+| Riletture dell'elenco delle asserzioni | | 0C 1A 1M; 0C 1A 1M 1B; 0C 1A 2M 3B; 0C 0A 2M 2B, pulito; 0C 0A 2M 1B, pulito |
+@FIN@
+
+I rilievi alti e medi sono tutti corretti. Due volte lo stesso punto è tornato e il metodo è cambiato: i nomi dei registri si costruiscono dalla struttura del chip invece di confrontare testi, e le asserzioni del testo si confrontano con quelle dell'albero di Verilator. Rifacendo tutte le prove di G1 è uscito anche che una prova vecchia (`prova_x.sh`) non si costruiva più con il guscio nuovo: mancavano due funzioni finte nella prova, aggiunte.
+
