@@ -4,7 +4,8 @@
 //     [--shadow S.so]     the same chip in Verilator (shadow.sh), side by side: outputs and registers at every cycle, memories every 1,000 cycles, at every
 //                         cycle for the first 3,000 after the first run, and at the end
 //     [--flip CYCLE]      with --shadow: changes one bit of the engine, that the comparison must see
-//     [--twin FROM:N]     N cycles from FROM also with Macchina::vcycle() from the same state: same registers and copies, outputs, memories, and words between the FPGAs
+//     [--twin FROM:N]     N cycles from FROM also with Macchina::vcycle() from the same state: same registers and copies, outputs, memories, and words between the FPGAs; the constants
+//                         kept in registers without a name still have the value of the program
 //     [--break KIND:N]    a fault in the link, at question N (see Fault)      [--break-name END]  the memory or register it acts on
 //     [--die N]           ends without a word at question N
 // Exit: 0 the run was closed by the other side, 3 a difference, 4 the link broke, 1 anything else.
@@ -14,7 +15,9 @@
 #include <atomic>
 #include <cinttypes>
 #include <dlfcn.h>
+#include <set>
 #include <thread>
+#include <tuple>
 using namespace fnx_link;
 
 static const Macchina *g_machine = nullptr;
@@ -219,6 +222,7 @@ struct Server {
     Engine e;
     std::unique_ptr<Compare> c;
     std::unique_ptr<Macchina> twin;
+    std::vector<std::tuple<int, int, int>> constants;       // core, register, value
     long twins = 0;
     struct Line { char kind; int at; };             // i input, s status register, r register, m memory
     std::vector<Line> lines;
@@ -261,11 +265,16 @@ struct Server {
         if (e.m.k == o.twin_from) {
             twin = std::make_unique<Macchina>(Programma(e.m.p));
             twin->k = 1;                            // the first cycle has already been checked
+            std::set<std::pair<int, int>> named;
+            for (auto &x : e.m.p.registri) { for (auto &q : x.parole) named.insert({q.core, q.r}); for (auto &y : x.copie) for (auto &q : y) named.insert({q.core, q.r}); }
+            for (auto &x : e.m.p.scambi) for (auto &q : x.dest) named.insert({q.core, q.r});
+            for (size_t i = 0; i < e.m.p.init.size(); i++) for (auto &[r, value] : e.m.p.init[i]) if (!named.count({(int)i, r})) constants.push_back({(int)i, r, value});
         }
         if (twin) { twin->V = e.m.V; twin->M = e.m.M; twin->C = e.m.C; }        // from the same state, the same state
         e.cycle();
         if (twin) {
             twin->vcycle();
+            for (auto &[core, r, value] : constants) if (e.m.v(core, r) != value) throw Different{"twin: a constant without a name, register " + std::to_string(r) + " of core " + std::to_string(core)};
             for (auto &x : e.m.p.registri) for (auto &q : x.parole) if (e.m.v(q.core, q.r) != twin->v(q.core, q.r)) throw Different{"twin: register " + x.nome};
             size_t i = 0;
             for (auto &x : e.m.p.registri) i += x.parole.size();
@@ -337,7 +346,8 @@ struct Server {
 
     // ---- faults in the link. lost: no answer; twice: the answer two times; old: the answer before this one; dirty: one bit, after the sum;
     // Before the sum, on a memory or register whose name ends with fault_name: swapped: two places the other way round; double: a place has what the place
-    // before it has; shifted: every place has what the next one has; more, fewer: the status register says one more or one less; early: the state of the stop before.
+    // before it has; shifted: every place has what the next one has; more, fewer: the status register says one more or one less; early: the state of the stop before;
+    // crossed: the first new places of two rings with the same name in two cores, one in place of the other.
     bool done = false;
     int struck = 0;
     Message last;
@@ -356,19 +366,19 @@ struct Server {
                 at += (size_t)(x.w + 31) / 32;
             }
         }
-        if (q.head.kind == READ && (f == "swapped" || f == "double" || f == "shifted")) {
+        if (q.head.kind == READ && (f == "swapped" || f == "double" || f == "shifted" || f == "crossed")) {
             struct Item { uint32_t line, place; size_t at, words; };
             std::vector<Item> v;
             size_t at = 0;
             for (size_t i = 0; i < q.words.size(); i += 2) {
                 const Line l = lines[q.words[i]];
                 const size_t n = (size_t)((l.kind == 'm' ? e.m.p.memorie[l.at].w : e.m.p.registri[l.at].w) + 31) / 32;
-                if (l.kind == 'm' && ends(e.m.p.memorie[l.at].nome) && (v.empty() || v[0].line == q.words[i])) v.push_back({q.words[i], q.words[i + 1], at, n});
+                if (l.kind == 'm' && ends(e.m.p.memorie[l.at].nome) && (v.empty() || (v[0].line == q.words[i]) == (f != "crossed"))) v.push_back({q.words[i], q.words[i + 1], at, n});
                 at += n;
             }
             if (v.size() < 2) return;
             auto copy = [&](size_t to, size_t from) { std::copy_n(a.words.begin() + (long)v[from].at, v[0].words, a.words.begin() + (long)v[to].at); };
-            if (f == "swapped") std::swap_ranges(a.words.begin() + (long)v[0].at, a.words.begin() + (long)(v[0].at + v[0].words), a.words.begin() + (long)v[1].at);
+            if (f == "swapped" || f == "crossed") std::swap_ranges(a.words.begin() + (long)v[0].at, a.words.begin() + (long)(v[0].at + v[0].words), a.words.begin() + (long)v[1].at);
             if (f == "double") copy(1, 0);
             if (f == "shifted") for (size_t i = 0; i + 1 < v.size(); i++) copy(i, i + 1);
             done = true; struck++;
@@ -416,7 +426,7 @@ struct Server {
                 printf("ENGINE cycles %ld questions %ld seconds %.1f threads %d\n", e.m.k, questions, t, o.threads);
                 if (c) printf("SAME cycles %ld registers %zu (%ld words) memories %zu (%ld words, %ld times) outputs %zu, not in Verilator %ld, constant 0 %zu\n", c->cycles, c->regs.size(), c->words,
                               c->mems.size(), c->memory_words, c->memory_times, c->before.size() - (c->stop >= 0), c->early, c->zero.size());
-                if (twins) printf("TWIN cycles %ld\n", twins);
+                if (twins) printf("TWIN cycles %ld, constants without a name %zu\n", twins, constants.size());
                 if (twins != o.twin_n) throw Different{"twin: " + std::to_string(twins) + " cycles of " + std::to_string(o.twin_n)};
                 return 0;
             }
@@ -444,7 +454,7 @@ int main(int argc, char **argv) {
         else if (k == "--die") o.die = std::stol(v);
         else { fprintf(stderr, "unknown option %s\n", k.c_str()); return 2; }
     }
-    if (o.program.empty() || o.native.empty() || o.socket.empty() || argc % 2 == 0 || o.threads < 1) { fprintf(stderr, "usage: see attach_engine.cpp\n"); return 2; }
+    if (o.program.empty() || o.native.empty() || o.socket.empty() || argc % 2 == 0 || o.threads < 1 || (o.flip >= 0 && o.shadow.empty())) { fprintf(stderr, "usage: see attach_engine.cpp\n"); return 2; }
     setvbuf(stdout, nullptr, _IOLBF, 0);
     std::unique_ptr<Server> server;
     Socket s;

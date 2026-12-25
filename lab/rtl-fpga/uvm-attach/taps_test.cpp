@@ -112,6 +112,6 @@ int main(int argc, char **argv) {
     } catch (Broken &x) { printf("BROKEN: %s\n", x.text.c_str()); return 1; }
     int kinds = 0;
     for (int b = 0; b < 40; b++) kinds += (bits_lit[1][b] > 0) + (b < 12 && bits_lit[0][b] > 0);
-    printf("%s: %ld trials, %zu packets, %d kinds of error lit of 52, %ld questions%s\n", broken ? "BREAK" : "SAME", trials, given, kinds, asked, broken ? (", noticed " + std::to_string(noticed)).c_str() : "");
-    return broken ? noticed == 0 : 0;
+    printf("%s%s: %ld trials, %zu packets, %d kinds of error lit of 52, %ld questions%s\n", !broken && kinds != 52 ? "NOT ENOUGH TRIALS, " : "", broken ? "BREAK" : "SAME", trials, given, kinds, asked, broken ? (", noticed " + std::to_string(noticed)).c_str() : "");
+    return broken ? noticed == 0 : kinds != 52;      // SAME only if every kind of error has been seen
 }

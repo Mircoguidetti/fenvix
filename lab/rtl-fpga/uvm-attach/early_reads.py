@@ -29,5 +29,7 @@ for r in f.regs.values():
 print(f"reads done one cycle early: {found['early']}, of the packet logic: {found['logic']}")
 if not any('u_logic' in m['nome'] for m in f.mems.values()):
     bad.append('no memory of the packet logic in this program')
+if not found['early']:
+    bad.append('no early read: this is not the file that the compiler leaves in WORK_DIR')
 print(*bad[:5], sep='\n', end='')
 sys.exit(bool(bad or found['logic']))

@@ -2,7 +2,8 @@
   MEASURE_CSV  written by measure.sh      RATIO  how much slower the machine of uvm-packets was than this one (clock.txt); used only if above 1
 The formula is uvm-packets/uvm_verdict.py, not changed. Today's bench and the logic are the measures of uvm-packets (results/measure.csv), not made again.
 UVM, by the rule written before measuring (PIANO.md, section 5): (d), processor time of the whole UVM program; middle = median; worst = highest repetition
-with today's bench at its lowest. (a), the work at the stops only, is printed beside. Trips and bytes are the measured ones of this link.
+with today's bench at its lowest. (a), the work at the stops only, is printed beside. Trips and bytes are the measured ones of this link,
+plus one trip for each stop: in the FPGA the cycle with ack = 1 may need a trip of its own.
 Two values for Verilator on lr10 without a bench: 107.87 us per cycle (9.27 kHz, from a paper) and 50.25 (19.9 kHz, measured on AWS with 64 cores on 25/12/2026).
 """
 import csv
@@ -45,9 +46,9 @@ def main(path, ratio):
         logic = max(0, st.median([per(r['logic']) - float(r['logic']['host_ns']) / float(r['logic']['all_cycles']) / 1e3 - per(r['base']) for r in R]))
         bench = min(st.median(today), st.median(fixed)), max(0, min(today + fixed))
         x = rows[0]
-        trips, travel = x['trips'] / x['cycles'], x['up'] / x['cycles'] / READ + x['down'] / x['cycles'] / WRITE
+        trips, travel = (x['trips'] + x['stops']) / x['cycles'], x['up'] / x['cycles'] / READ + x['down'] / x['cycles'] / WRITE
         growth = 1 + ops[max(0, n - 2)] / OPS_LR10
-        print(f"\n{n} agents, {len(rows)} repetitions, {x['cycles']:.0f} cycles, one stop every {x['cycles'] / x['stops']:.0f}, {x['trips'] / x['stops']:.2f} trips a stop, "
+        print(f"\n{n} agents, {len(rows)} repetitions, {x['cycles']:.0f} cycles, one stop every {x['cycles'] / x['stops']:.0f}, {x['trips'] / x['stops']:.2f} trips a stop (one more in the calculation), "
               f"bytes per cycle up {x['up'] / x['cycles']:.2f} down {x['down'] / x['cycles']:.2f}, load {min(r['load'] for r in rows)}-{max(r['load'] for r in rows)}")
         for name, key in (('(d) processor time', 'cpu_ns'), ('(a) work at the stops', 'work_ns')):
             u = [r[key] / r['cycles'] / 1e3 * ratio for r in rows]
