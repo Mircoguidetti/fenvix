@@ -15,7 +15,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(LAB))
-PROOFS = (('rules', 0, 150), ('same', 0, 20), ('spoiled', 0, 14), ('random', 0, 24), ('circuit', 0, 12), ('random', 24, 60))     # until the first that does not pass
+PROOFS = (('rules', 0, 150), ('same', 0, 20), ('spoiled', 0, 14), ('random', 0, 24), ('circuit', 0, 12), ('random', 24, 60), ('random', 84, 120))     # until the first that does not pass
 M, C, D, E, V, H = 'multi_graph.py', 'compile_multi.py', 'deadlines.py', 'emit_multi.py', 'verify_multi.py', 'lane.py'
 FAULTS = (                                                  # (what is wrong, file, text, its replacement)
     ('the XRCV does not wait for its batch', M, "self.deadline.get(where[z.scrive], 0) if self.arrives(z) else 0", "0"),
@@ -40,10 +40,17 @@ FAULTS = (                                                  # (what is wrong, fi
     ('the deadlines are never tried', C, "for share in o.shares:", "for share in ():"),
     ('the longest program is kept', C, "worst < best[1]", "worst > best[1]"),
     ('the Vcycle is as long as the shortest FPGA', C, "max([q.cycles for q in parts] + [o.L])", "min([q.cycles for q in parts])"),
-    ('the credit is not looked at', C, "if held <= Q * cycles:", "if True:"),
-    ('the credit forgets the way back', C, "o.exchange + o.back + (o.L", "o.exchange + (o.L"),
-    ('the credit forgets the spread of the sends', C, "o.L + max(ts) - min(ts)", "o.L"),
+    ('the credit is not looked at', C, "max(shortest, -(-held // Q))", "shortest"),
+    ('the credit is short of one cycle', C, "-(-held // Q)", "held // Q"),
+    ('the credit forgets the way back', C, "o.exchange + o.back + spread if", "o.exchange + spread if"),
+    ('the credit forgets the spread of the sends', C, "o.L + max(ts) - min(ts) if ts", "o.L if ts"),
     ('the exchange tolerated is one too long', C, "late = [cycles + b['scadenza'] - o.L", "late = [cycles + b['scadenza'] + 1 - o.L"),
+    ('the exchange tolerated forgets the credit', C, "(room - spread) // 2)", "room)"),
+    ('the Vcycle is always guaranteed', C, "guaranteed=bound is not None and bound <= o.exchange and", "guaranteed=bound is not None and"),
+    ('the longest exchange is short', C, "loader.scambio_massimo(o.transport, o.ports)", "loader.scambio_massimo(0, o.ports)"),
+    ('the engine may have too much work', C, "if not loader.lavoro_di_troppo:", "if True:"),
+    ('a program that is too short is refused', C, "longer = max(doc['vcpl'] + 1, needed(loader))", "raise CompileError('too short')"),
+    ('the first values in the lane are not looked for', C, "cores = [*out.doc['core'], *(", "cores = [*out.doc['core'], *() and ("),
     ('the second number forgets an exchange', C, "2 * o.exchange + HOST - first_input", "o.exchange + HOST - first_input"),
     ('the second number forgets the steps of a pause', C, "else reactive + step - 1", "else reactive"),
     ('a batch has the deadline of its last reader', E, "scadenza=min(to.received[w][0] for", "scadenza=max(to.received[w][0] for"),

@@ -15,6 +15,7 @@ The output is an `isa` = 4 program, or 5 with the lane. It uses `compilatore-v4/
 | `deadlines.py` | the latest deadline of every word |
 | `emit_multi.py` | one document for all the FPGAs, with the batches |
 | `verify_multi.py` | the check of the finished program, written apart: it follows the name of every value through the batches too |
+| `placement.py` | one FPGA split between its cores and the lane |
 | `compile_multi.py` | everything together, and the report |
 | `fast_multi.py`, `run_chip.py` | a finished program run fast, against the interpreter of the chip |
 | `tests.py`, `faults.py` | the proofs: `python tests.py random`, `spoiled`, `circuit` (Verilator), `rules`, `same`; `python faults.py` |

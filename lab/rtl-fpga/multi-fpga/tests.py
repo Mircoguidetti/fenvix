@@ -28,6 +28,7 @@ import circuits
 import compile_multi as C
 import deadlines
 import fast_multi
+import images
 import interprete
 import modello_v5 as V5
 import verify_multi
@@ -59,7 +60,8 @@ def machine_of(p, seed, **kw):
 def compare(f, p, seed, m, runs):
     """the program in the machine `m` against the interpreter: outputs of every Vcycle, state at the end of every run -> pauses in each run"""
     r, rif, pauses = random.Random(seed), interprete.Interprete(f), []
-    names = {d['nome']: i for i, d in f.regs.items()}, {d['nome']: i for i, d in f.mems.items()}
+    plain = f.take_images()[0]
+    names = {d['nome']: i for i, d in plain.regs.items()}, {d['nome']: i for i, d in plain.mems.items()}
     k = 0
     for n in runs:
         steps = {k + i: {x: circuits.biased(r, w) for _i, x, w in f.ingressi} for i in range(n)}
@@ -124,6 +126,7 @@ def fast(f, p, seed, r):
     """the fast machine of `run_chip.py` against the interpreter, with new registers at some cycles"""
     if p.doc['isa'] > 100:                                  # first contents of the memories: not in the fast machine
         return
+    f = f.take_images()[0]                                  # there may be some, in memories that no output needs
     m, rif = fast_multi.Machine(p.doc, p.words, p.data), interprete.Interprete(f)
     early = {n for n in p.doc['registri'] if n not in {d['nome'] for d in f.regs.values()}}       # reads made one cycle before: not in the chip
     for k in range(8):
@@ -149,6 +152,8 @@ def random_case(seed):
     f, F, with_lane = circuits.circuit(seed), r.choice([1, 2, 2, 3, 4, 4, 6, 8]), seed % 2 == 1
     if seed % 40 == 7 and F == 1:
         F = 2
+    if seed % 7 == 2 and f.mems:
+        f = f.with_images({d['nome']: images.Image({i: r.getrandbits(d['larghezza']) for i in range(d['profondita'])}, r.random() < .5) for d in f.mems.values() if r.random() < .8})
     try:
         o = options(r, with_lane)
         p = C.compile_chip(f, F, o, keep_dead_state=seed % 3 > 0)
@@ -157,34 +162,29 @@ def random_case(seed):
     situations(p, seen)
     seen['cores with SENDs that wait for a register'] += p.delayed
     seen['programs with the lane' if p.doc['isa'] % 100 == 5 else 'programs without the lane'] += 1
+    seen['memories with a first content'] += p.doc['isa'] > 100
+    seen['memories with a first content, the lane and early reads'] += p.doc['isa'] == 105 and p.report['early_reads'] > 0
     X, facts = p.doc['X'], p.report
     same('X', X, o.exchange)
     compare(f, p, seed, machine_of(p, seed, ritardo=(X, X)), (3, 1, 4))
-    if facts['credit']['held'] <= facts['credit']['room']:
-        same('6 Vcycles more with the transport as long as X: (cycles, pauses)', six_more(p, seed, X), (6 * p.doc['vcpl'], 0))
-        seen['no pause with the transport as long as X'] += 1
-    else:
-        seen['not enough copies for this X'] += 1
-        if p.doc['Q'] < 4:                                  # then one copy more does not fit in the core we built
-            try:
-                C.load(dict(p.doc, Q=p.doc['Q'] + 1), p.words, p.data)
-            except C.CompileError:
-                pass
-            else:
-                raise Different(f'{facts["credit"]} with {p.doc["Q"]} copies, and there is room for one more')
-    if p.doc['ingressi'] and p.doc['uscite'] and facts['credit']['held'] <= facts['credit']['room']:
+    work = p.doc['isa'] < 100 and C.compile_lane.load(p.doc, p.words, p.data)[1].lavoro_di_troppo
+    if facts['credit']['held'] > facts['credit']['room'] or work:
+        raise Different(f'the engine cannot keep this pace: {facts["credit"]}, {work}')
+    same('6 Vcycles more with the transport as long as X: (cycles, pauses)', six_more(p, seed, X), (6 * p.doc['vcpl'], 0))
+    seen['a Vcycle longer for the batches'] += facts['longer_for_the_batches'] > 0
+    if p.doc['ingressi'] and p.doc['uscite']:
         took = six_more(p, seed, X, True)[0]
         if took > 6 * facts['cycles_reactive']:
             raise Different(f'{took} cycles for 6 Vcycles with a test bench that answers, at most {facts["cycles_reactive"]} each were said')
         seen['a test bench that answers to the outputs'] += 1
         seen['a test bench that answers takes just the cycles said'] += took == 6 * facts['cycles_reactive']
     late = facts['exchange_tolerated']
-    if late is not None and facts['credit']['held'] + 2 * (late + 1 - X) <= facts['credit']['room']:
+    if late is not None:
         for t, any_pause in ((late, False), (late + 1, True)):
             m = machine_of(p, seed, ritardo=(t, t))
             if p.doc['ingressi']:
                 m.scrivi_ingressi_fermi(dict.fromkeys(p.doc['ingressi'], 0))
-            m.corsa(4)
+            m.corsa(8)
             same(f'is there a pause with the transport at {t}, when the latest is {late}', any(g.pause for g in m.fpga), any_pause)
         seen['one cycle more than the latest makes a pause'] += 1
     fast(f, p, seed, r)
@@ -299,7 +299,7 @@ def spoiled_case(seed):
         seen['spoiled programs'] += 1
         errors, _n = verify_multi.check(doc, words, p.data, p.front.parts, p.first, p.every)
         try:
-            q = types.SimpleNamespace(doc=doc, machine=C.load(doc, words, p.data)[0])
+            q = types.SimpleNamespace(doc=doc, machine=C.compile_lane.load(doc, words, p.data)[0])
         except (C.CheckFailed, C.CompileError) as e:
             seen[f'{kind}: seen by the contract'] += 1
             q = None
@@ -377,7 +377,7 @@ def rules_case(seed):
         return seen
     for at, x in p.placed.items():
         part = p.front.parts[at]
-        graph = C.Search(part, C.compila4.senza_non_lette(part), x.div, o, o.exchange, p.deadline).graph(x.fast)
+        graph = C.placement.Search(part, C.placement.compila4.senza_non_lette(part), x.div, o, o.exchange, p.deadline).graph(x.fast)
         far = {}
 
         def walk(i):
@@ -419,7 +419,7 @@ def circuit_case(seed):
     limits = {k: v for k, v in core.items() if k in rtl4.C4.LIMITI}
     X, seen = transport + 60, collections.Counter()
     for _ in range(12):
-        o = C.Options(core['NX'], core['NY'], 1, (r.randint(1, 5),), X, core['L'], levels=r.choice([1, 3, 7]), search=SHORT)
+        o = C.Options(core['NX'], core['NY'], 1, (r.randint(1, 5),), X, core['L'], levels=r.choice([1, 3, 7]), search=SHORT, transport=transport, ports=core['DP'])
         try:
             p = C.compile_chip(f, F, o, keep_dead_state=True)
             doc = dict(p.doc, W=WORDS, Q=r.choice([p.doc['Q'], 4]))
@@ -429,6 +429,11 @@ def circuit_case(seed):
             bound = car.scambio_massimo(transport, core['DP'])
         except (C.CompileError, rtl4.C4.NonAdatto) as e:
             return {f'refused: {re.sub("[0-9]+", "#", str(e))[:70]}': 1}
+        if core is CORES[0]:                                # its other sizes are those of the built core: the report has to say the same
+            same('the longest exchange', p.report['exchange_bound'], bound)
+            same('is the Vcycle guaranteed', p.report['guaranteed'], bound <= X)
+            seen['guaranteed'] += bound <= X
+            seen['not guaranteed'] += bound > X
         if bound <= X:
             break
         X = bound
@@ -439,9 +444,6 @@ def circuit_case(seed):
     m = rtl4.Macchina(car, seed, DP=core['DP'], ritardo=(transport, transport))
     if car.p.ingressi:
         m.scrivi_ingressi_fermi({n: r.getrandbits(x['w']) for n, x in car.p.ingressi.items()})
-    # the batches of the outputs hold a place of the queue too: with a slow transport and a short Vcycle Q = 4 is not enough for them
-    held = max([max(ts) - min(ts) + doc['L'] + X + transport for b in doc['lotti'] if b['tipo'] != 'ingresso'
-                for ts in [[car.xsend[b['da']][v['casella']] for v in b['voci']]]], default=0)
     m.corsa(1)
     once = m.conti['pause']
     m.corsa(12)
@@ -450,11 +452,8 @@ def circuit_case(seed):
     n = m.conti
     if n['scambio_max'] > X:
         raise Different(f'the exchange took {n["scambio_max"]} cycles, X is {X}')
-    if held <= doc['Q'] * doc['vcpl']:
-        same('pauses after the first Vcycle', n['pause'], 2 * once)
-        seen['no pause after the first Vcycle'] += 1
-    else:
-        seen['the queue is too short for this transport'] += 1
+    same('pauses after the first Vcycle', n['pause'], 2 * once)
+    seen['no pause after the first Vcycle'] += 1
     # the values: a slower and uneven transport, against the interpreter; `rtl4` compares circuit and model at every cycle
     m = rtl4.Macchina(car, seed, DP=core['DP'], ritardo=(1, r.choice([5, 100, 2 * X])), sfalsa=r.choice([0, 40]), pronta=r.choice([1, .5]))
     compare(f, p, seed, m, (1, 6, 3))
@@ -540,7 +539,7 @@ def files_case(seed):
             for a, b in zip(m.programs, ours.programs, strict=True):
                 same('instructions', a.tolist(), b.tolist())
         run = subprocess.run([sys.executable, '-B', os.path.join(lane.HERE, 'run_chip.py'), chip, name, '--cycles', '12', '--every', '5'], capture_output=True, text=True)
-        if run.returncode and 'non cambia niente' not in run.stderr and 'letture anticipate' not in run.stderr and not reports[-1]['early_reads']:
+        if run.returncode and 'non cambia niente' not in run.stderr and not (reports[-1]['early_reads'] and 'early reads' in run.stderr):
             raise Different(f'run_chip.py: {(run.stdout + run.stderr)[-300:]}')
         seen['programs that run_chip.py says equal'] += not run.returncode
         seen['compilations with files'] += 3
@@ -550,14 +549,15 @@ def files_case(seed):
 CASES = {'files': (files_case, 12), 'random': (random_case, 2000), 'spoiled': (spoiled_case, 400), 'rules': (rules_case, 3000), 'same': (same_case, 300), 'circuit': (circuit_case, 200)}
 NEEDS = {'random': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
                     'the lane sends to another FPGA', 'a word of another FPGA enters the lane', 'programs with the lane', 'programs without the lane',
-                    'no pause with the transport as long as X', 'pauses with a slower transport', '8 FPGAs', 'one cycle more than the latest makes a pause',
-                    'cores with SENDs that wait for a register', 'a test bench that answers to the outputs', 'a test bench that answers takes just the cycles said'),
+                    'pauses with a slower transport', '8 FPGAs', 'one cycle more than the latest makes a pause',
+                    'cores with SENDs that wait for a register', 'a test bench that answers to the outputs', 'a test bench that answers takes just the cycles said',
+                    'a Vcycle longer for the batches', 'memories with a first content, the lane and early reads'),
          'spoiled': ('spoiled programs', *(f'{k}: seen by the check' for k in KINDS)),
          'files': ('programs that run_chip.py says equal', 'compilations with files'),
          'same': ('the same', 'schedules with a first cycle'),
          'rules': ('deadlines that fit', 'deadlines that do not fit', 'words that arrive', 'deadlines make the program shorter', 'cores with SENDs that wait for a register'),
          'circuit': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
-                     'no pause after the first Vcycle')}
+                     'no pause after the first Vcycle', 'guaranteed', 'not guaranteed')}
 
 
 def _guarded(a):

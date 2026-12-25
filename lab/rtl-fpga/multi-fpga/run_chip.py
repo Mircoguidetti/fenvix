@@ -4,7 +4,7 @@
 
 Every output, register and memory of every cycle. Inputs are random at every cycle, registers every `--every` cycles (0: only at the start); a value depends
 only on seed, cycle and name. CHIP.fnx is the chip given to the compiler. The registers of the chip that are not in the program have to be in
-NAME.removed.txt. `--held`: {name: value} of inputs and registers that keep that value (lr10: a reset that stays low, `lr10-all-cores/random_states.py`).
+NAME.removed.txt. A program with early reads (`early_reads` in its report) is refused: `tests.py random` runs those. `--held`: {name: value} of inputs and registers that keep that value (lr10: a reset that stays low, `lr10-all-cores/random_states.py`).
 The two runs go one after the other, each in a process of its own; the comparison is `compilatore-v4/esegui_grande.py`, which fails also when nothing changes.
 """
 import argparse
@@ -16,6 +16,7 @@ import tempfile
 import time
 
 import lane  # noqa: F401  (it puts every other folder in the path)
+import anticipa
 import esegui
 import esegui_grande as big
 import fast_multi
@@ -30,6 +31,9 @@ def hold(held):
 def program(name, out, cycles, seed, every, held):
     hold(held)
     m = fast_multi.Machine.from_files(name)
+    early = [n for n in m.doc['registri'] if n.startswith(anticipa.PREFISSO)]
+    if early:                                               # random registers would not agree with them
+        sys.exit(f'{len(early)} early reads of memories are registers that the chip does not have: this comparison cannot be made')
 
     def step(inputs):
         outputs = m.vcycle(inputs)
