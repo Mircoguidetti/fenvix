@@ -1,5 +1,5 @@
 diff --git a/lab/rtl-fpga/compilatore-v4/compila4.py b/lab/rtl-fpga/compilatore-v4/compila4.py
-index 5f92340bf8dcd47b0c3a565dab4cb256d03e488a..00fc37cdf0642f61ca985139c959e236eb624654 100644
+index 091e1450ba968cc4b5058f0c3c9dfc50c5c6e970..8eff0210376bfbe0c8aa92ffa8fb780f5eb16a7e 100644
 --- a/lab/rtl-fpga/compilatore-v4/compila4.py
 +++ b/lab/rtl-fpga/compilatore-v4/compila4.py
 @@ -38,6 +38,7 @@ import documento
@@ -220,7 +220,7 @@ index 7a57d9440115b9210a8e0f139c56578abcb46b88..6496c1012e56e6bc4204d77c6a933cfe
  
  
 diff --git a/lab/rtl-fpga/compilatore-v4/mutants.txt b/lab/rtl-fpga/compilatore-v4/mutants.txt
-index 023a3e5213cdb9fb16d84ca433c289a687ca1ce3..bded39b8a629d1bf5622b50cedef48b6a3c9560b 100644
+index 6121332e57b49cffc68fc4fd79afa39a536058bf..4a59d337d3efe616b2704c654b05e75a444be4ef 100644
 --- a/lab/rtl-fpga/compilatore-v4/mutants.txt
 +++ b/lab/rtl-fpga/compilatore-v4/mutants.txt
 @@ -127,8 +127,8 @@ controlla4 | controlla_fpga.valore | if always | (p, c, r) in host | if (p, c, r
@@ -260,7 +260,7 @@ index 023a3e5213cdb9fb16d84ca433c289a687ca1ce3..bded39b8a629d1bf5622b50cedef48b6
  
  # Same result: how many processes, by default; `processi` checks the numbers that the command line passes.
  compila4 | compila_su_disco | constant + 1 | 1 | def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divisione=None, processi=1, detto=print, f=None):
-@@ -482,3 +483,9 @@ check_batches | _own_pace | constant + 1 | 1 | for n in range(2, len(vcpls) + 1)
+@@ -475,3 +476,9 @@ check_batches | _own_pace | constant + 1 | 1 | for n in range(2, len(vcpls) + 1)
  # Vcycle, which these changes do not touch, and an earlier step can only empty a queue sooner: the largest number stays that of the first Vcycle.
  check_batches | collection | Mult: only the left side | k * period | free = max(free + 1, r + k * period)
  check_batches | collection | Add -> Sub | r + k * period | free = max(free + 1, r + k * period)
@@ -444,7 +444,7 @@ index ebd5009a32ce9995169a2aa90249ec85e189edc6..c2f735e03d17d0c0a79310852e0d6366
          print('P2, killed process:', dict(+c))
          male += ['killed process'] * bool(c['SBAGLIATO'])
 diff --git a/lab/rtl-fpga/compilatore-v4/rules_batches.txt b/lab/rtl-fpga/compilatore-v4/rules_batches.txt
-index ed15b8a78e4b1205362626b20e6ef87fa6b4e10b..866b0a1d10a64e60bf43af9179813671133df95c 100644
+index 953a8d3c06d81e70f3560addd4280f4a7b98f124..f8f8c92f00103a8021ffaae433c10adbde23c1be 100644
 --- a/lab/rtl-fpga/compilatore-v4/rules_batches.txt
 +++ b/lab/rtl-fpga/compilatore-v4/rules_batches.txt
 @@ -154,5 +154,5 @@
@@ -455,7 +455,7 @@ index ed15b8a78e4b1205362626b20e6ef87fa6b4e10b..866b0a1d10a64e60bf43af9179813671
 +[faults] beyond the limits of the v4 core, the program of today is not tried; the same, on disk; an error of the batches gives way to the program of today; any other error gives way to the program of today; the program tried instead is not that of today; the program of today without the first contents of the memories; the program of today without the first contents of the memories, on disk
  > Con X > 0, se il programma scelto supera solo questi limiti, prima di rifiutare si prova quello che uscirebbe con X = 0.
 diff --git a/lab/rtl-fpga/compilatore-v4/test_batches.py b/lab/rtl-fpga/compilatore-v4/test_batches.py
-index 78c1350ba08fb106e3fd7af9329c942a4a4b496b..cfbf82c38af50085a18987b399e107f46fb53ba6 100644
+index 77ea1aa7c333d096b010862eb1f746d641d050e0..731c2c35a85aa88702a09736a1ef3c64ccf3952b 100644
 --- a/lab/rtl-fpga/compilatore-v4/test_batches.py
 +++ b/lab/rtl-fpga/compilatore-v4/test_batches.py
 @@ -290,6 +290,17 @@ def awkward(_s=0):
@@ -476,7 +476,7 @@ index 78c1350ba08fb106e3fd7af9329c942a4a4b496b..cfbf82c38af50085a18987b399e107f4
      return count
  
  
-@@ -867,6 +878,11 @@ def every_error(s):
+@@ -885,6 +896,11 @@ def every_error(s):
      return count
  
  
@@ -488,7 +488,7 @@ index 78c1350ba08fb106e3fd7af9329c942a4a4b496b..cfbf82c38af50085a18987b399e107f4
  def put(module, old, new):
      """a fault: one line of the code changed."""
      return P.testo(module, old, new)
-@@ -937,6 +953,8 @@ FAULTS = [                                                    # (name, rule of t
+@@ -955,6 +971,8 @@ FAULTS = [                                                    # (name, rule of t
      ('the second arrangement covers the files of the first', '2.4', put(C, '''{"-again" if r.get("again") else ""}''', ''), awkward),
      ('beyond the limits of the v4 core, the program of today is not tried', '2.8', put(C, 'if only_today or not only_v4(errori) or not today_fits(ris, vive):\n            break\n        detto', 'if True:\n            break\n        detto'), awkward),
      ('the same, on disk', '2.8', put(C, 'if only_today or not only_v4(errori) or not today_fits(ris, vive):\n                break', 'if True:\n                break'), awkward),
@@ -550,7 +550,7 @@ index 90267d498bf65065bf6ad8a98db54386c27d024d..03e1def6d934c4ffb82988166939a536
          mp[i] = g.memoria(d['nome'], d['larghezza'], d['profondita'], d['vnome'])
      for i, (op, w, args, interi) in f.nodi.items():
 diff --git a/lab/rtl-fpga/fase2/compilatore/compila_fpga.py b/lab/rtl-fpga/fase2/compilatore/compila_fpga.py
-index bfec7794451d009f62a010d169537c185d5899bd..5f08747a613d351537a8921f22634df62d1145cb 100644
+index bfec7794451d009f62a010d169537c185d5899bd..05db48634add0c3a6b5bcd15206559a9f5defe07 100644
 --- a/lab/rtl-fpga/fase2/compilatore/compila_fpga.py
 +++ b/lab/rtl-fpga/fase2/compilatore/compila_fpga.py
 @@ -38,6 +38,8 @@ import dividi_fpga as DF  # noqa: E402
@@ -562,9 +562,13 @@ index bfec7794451d009f62a010d169537c185d5899bd..5f08747a613d351537a8921f22634df6
  
  COPIA = 'x:'                 # prefisso degli ingressi che portano un registro di un'altra FPGA
  
-@@ -196,9 +198,13 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+@@ -194,11 +196,16 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+                  lut=True, bil=True, divisione=None, solo_tagliate=True, catene=True, sposta=True):
+     """divisione: una funzione g -> DivisioneFpga (le prove dividono anche a caso) o una DivisioneFpga già fatta sul
      FNX-IR con TUTTE le letture anticipate dopo le catene: `anticipa.anticipa(catene_mux.catene_mux(f)[0])` (con
-     catene=False: `anticipa.anticipa(f)`); se None, X2. Una divisione fatta su un altro FNX-IR dà errore (impronta)."""
+-    catene=False: `anticipa.anticipa(f)`); se None, X2. Una divisione fatta su un altro FNX-IR dà errore (impronta)."""
++    catene=False: `anticipa.anticipa(f)`); se None, X2. Una divisione fatta su un altro FNX-IR dà errore (impronta).
++    Con memorie che hanno un contenuto iniziale va bene solo la funzione: l'impronta dipende dal contenuto."""
      tab = tab or ISA.leggi_tabella()
 +    f, images = f.take_images()                              # il contenuto delle memorie torna nel documento alla fine
      if F == 1:
@@ -578,7 +582,7 @@ index bfec7794451d009f62a010d169537c185d5899bd..5f08747a613d351537a8921f22634df6
      nomi_x = [n for _i, n, _w in f.ingressi if n.startswith(COPIA)]
      if nomi_x:
          raise ErroreCompilaFpga(f'ingressi del chip con il prefisso {COPIA!r}, riservato alle copie fra FPGA: {nomi_x[:3]}')
-@@ -207,7 +213,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+@@ -207,7 +214,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
      info_catene = {'catene': 0, 'mux': 0, 'piu_lunga': 0}
      if catene:
          f, info_catene = catene_mux.catene_mux(f)
@@ -587,7 +591,7 @@ index bfec7794451d009f62a010d169537c185d5899bd..5f08747a613d351537a8921f22634df6
      t1 = time.time()
      if divisione is None:
          d = DF.dividi_fpga(g, F, alfa=alfa)
-@@ -225,7 +231,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+@@ -225,7 +232,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
          id_d = {r['nome']: i for i, r in g.regs.items()}
          tagliate = [nome_d[n] for n in nome_d
                      if any(id_d[n] in d.letti[p] for p in range(F) if p != d.fpga_reg[id_d[n]])]
@@ -596,7 +600,7 @@ index bfec7794451d009f62a010d169537c185d5899bd..5f08747a613d351537a8921f22634df6
          d = DF.dividi_fpga(g, F, alfa=alfa, fissa=d.blocco_pozzo)
      t2 = time.time()
      pezzi = [pezzo(g, d, p) for p in range(F)]
-@@ -276,6 +282,8 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+@@ -276,6 +283,8 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
      spostate = sposta_piu_lente(Ws, risultati, k, L, tab, lut) if sposta else []
      t3 = time.time()
      doc, prog, scambi = unisci(g, d, pezzi, risultati, caselle)
@@ -605,7 +609,7 @@ index bfec7794451d009f62a010d169537c185d5899bd..5f08747a613d351537a8921f22634df6
      coppie = collections.Counter()
      for (o, s), dest in scambi.items():
          for p in {x[0] for x in dest}:
-@@ -291,5 +299,5 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
+@@ -291,5 +300,5 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
              'sposta': spostate,
              'riparto_registri': {p: r[2]['riparto_registri'] for p, r in enumerate(risultati)
                                   if r and 'riparto_registri' in r[2]},     # REGISTRI.md §2 punto 8
