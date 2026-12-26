@@ -53,24 +53,26 @@ class Machine(rtl5.Machine):
         self.car.controlla_misure(lambda a: self.leggi_host(f, a))
         self.scrivi_host(f, self.car.scritture(f, self.corsa_n))
 
+    kept = None
+
+    def deposit(self, values):
+        """`deposita` of the contract (registers, copies, and the mailboxes of the FPGAs that read them), with one long write for each FPGA in the circuit"""
+        self.kept = collections.defaultdict(list)
+        try:
+            self.deposita(values)
+            kept = self.kept
+        finally:
+            self.kept = None
+        for f, pairs in kept.items():
+            self.scrivi_host(f, pairs)
+
     def scrivi_host(self, f, pairs):
+        if self.kept is not None:
+            self.kept[f] += pairs
+            return
         super().scrivi_host(f, pairs)
         if len(pairs) > 10000:
             say(f'FPGA {f}: {len(pairs)} writes through the host port')
-
-
-def deposit(m, values):
-    """registers of the chip in all their places, in the model and, through the host port, in the circuit"""
-    pairs = collections.defaultdict(list)
-    for name, v in values.items():
-        d = m.p.registri[name]
-        for places in [d['padrone']] + d['copie']:
-            for q, (f, c, r) in enumerate(places):
-                x = (v >> 16 * q) & 0xFFFF
-                rtl5.motore4.Macchina._scrivi_reg(m, f, c, r, x)
-                pairs[f].append((C4.a_core(c, C4.SP_REG, r), x))
-    for f, some in pairs.items():
-        m.scrivi_host(f, some)
 
 
 def main():
@@ -100,7 +102,7 @@ def main():
     first = {d['nome']: value(0, d['nome'], d['larghezza']) for d in chip.regs.values()}
     for n, v in first.items():
         ref.R[where[n]] = v
-    deposit(m, {n: v for n, v in first.items() if n in p.registri})
+    m.deposit({n: v for n, v in first.items() if n in p.registri})
     say(f'the interpreter of the chip: {len(chip.nodi)} operations; {len(p.registri)} random registers deposited')
     k, counts = 0, m.conti
     changed = collections.Counter()

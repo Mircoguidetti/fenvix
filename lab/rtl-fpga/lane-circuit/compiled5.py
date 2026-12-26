@@ -49,7 +49,7 @@ def case(seed):
                       search=r.choice([T.SHORT, T.NATIVE]), transport=transport, ports=conf['DP'])
         try:
             p = C.compile_chip(f, F, o, keep_dead_state=True)
-            doc = dict(p.doc, W=WORDS, Q=r.choice([p.doc['Q'], 4]))
+            doc = dict(p.doc, W=WORDS, Q=r.choice([p.doc['Q'], 4]), **({'Pc': P5.words_of(conf)} if p.doc['isa'] == 5 else {}))
             if any(m['base'] + m['parole_per_voce'] * m['profondita'] > WORDS for m in doc['memorie'].values()):
                 return {'refused: memories too big for this circuit': 1}
             car = loader5.lane(V5.Programma(doc, p.words, p.data), sizes) if doc['isa'] == 5 else loader5.lane((doc, p.words), sizes)

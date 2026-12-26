@@ -1,5 +1,5 @@
 # One command for each machine, from lab/rtl-fpga. A change of this file starts .github/workflows/lane-circuit.yml
-# run 2: everything again after the first review of the circuit (more cores, more faults), and the tests of the CL, of the exchange and of the two clocks
+# run 3 (run 2 stopped: a new shape of the proofs gave its programs the wrong size of the lane): everything again after the first review of the circuit (more cores, more faults), and the tests of the CL, of the exchange and of the two clocks
 lane-circuit/prove5.py --part 1/4
 lane-circuit/prove5.py --part 2/4
 lane-circuit/prove5.py --part 3/4

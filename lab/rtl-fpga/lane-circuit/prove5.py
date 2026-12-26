@@ -38,8 +38,15 @@ def sizes(conf):
     return dict({k: v for k, v in conf.items() if k in C4.LIMITI or k == 'LPC'}, LF=conf['Lf'], SC=conf['Sc'])
 
 
+def words_of(conf):
+    """words of program of a slot of the lane"""
+    return conf.get('LPC', loader5.SIZES['LPC'])
+
+
 def machine(program, conf, seed, runs=2, **par):
     """the program in the circuit; before, a few Vcycles of the C++ model against the interpreter: outputs and every register"""
+    if not isinstance(program, tuple):
+        program.doc['Pc'] = words_of(conf)                      # of the machine (K1); the loader looks at the words that the program has
     car = loader5.lane(program, sizes(conf))
     if CHECK:
         a = P4.MV.Macchina(P4.MV.Programma(*program), seed) if isinstance(program, tuple) else V5.Macchina(car.p, seed)
@@ -177,7 +184,7 @@ def case_host(seed, conf):
     base, r = conf['NX'] * conf['NY'], random.Random(f'host {seed}')
     at = lambda space, off: C4.a_core(base, space, off)
     lane = m.car.lanes[0]
-    assert m.leggi_host(0, C4.a_macchina(0, 21)) == conf['Lf'] | conf['Sc'] << 8 | 4096 << 16
+    assert m.leggi_host(0, C4.a_macchina(0, 21)) == conf['Lf'] | conf['Sc'] << 8 | words_of(conf) << 16
 
     def programs():
         for s, words in enumerate(lane['posti']):
@@ -212,8 +219,9 @@ def case_host(seed, conf):
         m._scrivi_reg(0, base, x, 0x1FFFF)
     for off in (4096, 4096 + 0xFFF, 8192 + 77, 65536, 262143):
         assert m.leggi_host(0, at(0, off)) == 0, off
-    m.scrivi_host(0, [(at(2, loader5.a_program(3, 4095, 0)), 0x0123456789ABCDEF), (at(2, loader5.a_program(3, 4095, 1)), 0xA5)])
-    assert (m.leggi_host(0, at(2, loader5.a_program(3, 4095, 0))), m.leggi_host(0, at(2, loader5.a_program(3, 4095, 1)))) == (0x0123456789ABCDEF, 0xA5)
+    end = [at(2, loader5.a_program(3, words_of(conf) - 1, h)) for h in (0, 1)]
+    m.scrivi_host(0, [(end[0], 0x0123456789ABCDEF), (end[1], 0xA5)])
+    assert (m.leggi_host(0, end[0]), m.leggi_host(0, end[1])) == (0x0123456789ABCDEF, 0xA5)
     return done(m)
 
 
