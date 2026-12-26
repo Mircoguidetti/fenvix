@@ -1,7 +1,8 @@
 # The faults that no program of circuit_faults.py shows. This, and that the programs go right with them on all the FPGAs too, is what the test proves: one that is not shown and is not here
-# makes it fail, and so does one that is here and is seen. The groups only say how we read the circuit: they are not proven. Each fault is seen by the benches of the list it comes from: scambio-pcim/faults.py for the exchange, core-v4/guasti4.py for the core.
+# makes it fail, and so does one that is here and is seen. The groups only say how we read the circuit: they are not proven. Each fault is seen by the benches of the list it comes from: scambio-pcim/faults.py for the exchange, core-v4/guasti4.py for the core. Those called `ours` come from no list: next to them is what shows them.
 
-[wrong partner] acts only when the core, another participant or the bus does something wrong: here they are all right
+[wrong partner] acts only when the core, another participant, the host or the bus does something wrong: here nobody makes these mistakes (the fake FPGAs are wrong only in CRC, session and position)
+core, host: comando vietato non segnalato
 exchange, a header with SLVERR believed
 exchange, a line with SLVERR believed
 exchange, a poll with SLVERR believed
@@ -28,6 +29,15 @@ exchange, turning on before `stopped`
 exchange, lines for a participant that is off
 exchange, credits for a participant that is off
 exchange, error 6 never
+core, NOP oltre la fine del periodo non segnalato
+core, host: errore x muto
+core, host: errore y muto
+core, host: due arrivi muto
+core, host: coda vuota muto
+core, host: coda piena muto
+core, host: raccolta a vuoto muto
+core, host: lotto oltre Q muto
+core, host: errori della prima riga di core muti
 
 [halfway] acts only when the exchange or the cores are stopped with something on its way: the replay stops when nothing moves, and loads the cores again
 exchange, `idle` in the middle of a lot
@@ -56,23 +66,16 @@ exchange, one credit more than 16
 exchange, more than 8 polls
 exchange, writes in flight without a limit
 exchange, outgoing buffer without margin
-exchange, queue of the lots without margin
 exchange, queue towards itself without margin
 exchange, queue towards the delivery that overflows
-exchange, read with an ID still in flight
-exchange, read without room in the buffer
 core, agenda: due periodi avanti
 core, raccolta: copie oltre Q
-core, raccolta: una copia sola
-core, raccolta: fila dei lotti corta
-core, uscita: riga persa se la porta non è pronta
 
 [only slower] the values and the order stay right: only the times or the counters change
 exchange, `head` given back at half a ring and not at a quarter
 exchange, `head` given back only with the repetition
 exchange, bells repeated every 256 cycles and not 512
 exchange, message without a bell right after
-exchange, right position only for the first line of a read
 exchange, cadence of register 7 ignored
 exchange, wait of register 7 ignored
 exchange, myself like any other participant
@@ -89,6 +92,8 @@ exchange, WLAST out of place
 exchange, address of the bell aligned to 64 bytes
 
 [a coincidence] goes wrong only when two things fall in the same cycle, and in these programs they do not
+core, host: fermo un ciclo prima dei core
+core, copie: attivo un ciclo dopo
 core, apertura prima del tempo
 core, consegna: decide coi confronti di prima (j)
 core, consegna: decide coi confronti di prima (j, ingressi)
@@ -103,10 +108,22 @@ core, consegna: k senza giro
 # here `replay_tests.py far` shows it with 200 rounds
 ours, 16 bits of the position in the ring
 
-[not used] the replay never uses or never reads it: still inputs; the register with the stop word, that the host already has from its lot; a signal that is always 1 with this core
+[not used] the replay never uses or never reads it: still inputs; four registers that the host can read back and the replay does not; the start from an odd Vcycle (every recording starts from 0); writes and reads of the memories from the host during a run; errors cleared one by one; the register with the stop word, that the host already has from its lot; a signal that is always 1 with this core
 core, ingressi fermi aspettati
 core, parola della fermata non tenuta
 exchange, `rx_pronto` ignored at the output
+core, copie: parità di partenza
+core, parità di partenza
+core, host: scrive i core in corsa
+# the bit 16 of a register that the host writes: every register starts from a value of 16 bits
+core, host: riporto non scritto
+core, host: gli errori si spengono tutti
+core, host: lettura in corsa segnalata
+core, host: ciclo riletto sbagliato
+core, host: scrive i registri in corsa
+core, host: ingressi fermi riletti sbagliati
+core, host: maschera riletta sbagliata
+core, core senza memoria che dice di averla
 
 [outside our pages] writes where no page of ours is: on a real machine nobody looks there (RISULTATI.md §5)
 exchange, bells repeated also to who is not there
