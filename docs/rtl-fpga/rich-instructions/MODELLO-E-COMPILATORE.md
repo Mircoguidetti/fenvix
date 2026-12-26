@@ -30,7 +30,7 @@ Tutto in `lab/rtl-fpga/rich-instructions/`, senza toccare nessun file dell'altro
 | 4 | Guasti messi apposta | 200 casi: nei programmi finiti, nel compilatore, nei due interpreti, **tutti visti**. Nei circuiti: 17 su 17 (`results/circuit-faults.txt`) |
 | 5 | lr10 intero | §3 |
 | 6 | Istruzioni nuove spente | 200 casi: 179 programmi identici a quelli di oggi, 21 rifiutati da tutti e due |
-| in più | File: scritti, riletti, rovinati | @@FILE@@ |
+| in più | File: scritti, riletti, rovinati | 18 casi: 17 programmi riletti uguali; 238 documenti rovinati e 17 file con un bit sbagliato, tutti rifiutati; una coda troppo piena rifiutata, anche con le memorie già piene |
 
 - **Un guasto che non era un guasto.** Il primo giro nei circuiti ne ha lasciato uno non visto. Toglieva un controllo che nella corsia non serve: il bit scelto lo guarda solo un MUX. Al suo posto adesso c'è un guasto vero, il MUX che guarda sempre il bit 0, ed è visto.
 - **I valori a caso da soli non bastano.** Nelle prove 4, 28 fusioni sbagliate su 190 passano il confronto sui valori a caso, e le ferma il controllo dei nomi.
@@ -56,4 +56,6 @@ python rich_model.py CHIP.fnx NOME --cycles 30 --held HELD.json
 | Giro | Chi | Critici / alti / medi / bassi |
 | --- | --- | --- |
 | piano | gstack `plan-eng-review` | 3 critici e 1 informativo, tutti messi nel piano prima di scrivere il codice (`gstack/01-plan-eng-review-lavoro.md`) |
-@@REVISIONI@@
+| programmi nuovi | gstack `review`, dieci specialisti e la caccia ai casi limite | 0 critici, 20 informativi, corretti tranne uno. I più utili: il comando che confronta con il chip non rifaceva i controlli del contratto sul file; con le memorie già piene la coda da 256 non era controllata; con 3 stadi il circuito non esiste e il compilatore non lo diceva; a due guasti del piano mancava la prova. La caccia ai casi limite ha confrontato 61.774 coppie di espressioni con lo stesso nome: valori sempre uguali |
+| *non corretto, con il motivo* | | `fused()` si rifà a ogni compilazione anche con la cartella di lavoro: circa 160 secondi su 40-60 minuti (stima dello specialista). Tenerlo da parte aggiunge un file da invalidare: non conviene adesso |
+@@ESTERNO@@

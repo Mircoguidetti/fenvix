@@ -316,3 +316,42 @@ faults: 200 cases, 0 wrong; 90 s
      179  the program of today
 today: 10 cases, 0 wrong; 72 s
 
+# rich_tests.py files
+1 early reads of memories are registers that the chip does not have: this comparison cannot be made
+program: 99 cycles, 2 FPGAs, 91 instructions, isa 4
+chip: 42 operazioni, 4 registri, 0 memorie
+program: 17 cycles, 2 FPGAs, 12 instructions, isa 4
+chip: 37 operazioni, 4 registri, 3 memorie
+program: 41 cycles, 2 FPGAs, 51 instructions, isa 5
+chip: 28 operazioni, 5 registri, 0 memorie
+program: 64 cycles, 2 FPGAs, 27 instructions, isa 4
+chip: 33 operazioni, 2 registri, 1 memorie
+program: 88 cycles, 2 FPGAs, 107 instructions, isa 4
+chip: 55 operazioni, 4 registri, 1 memorie
+program: 288 cycles, 2 FPGAs, 2641 instructions, isa 5
+chip: 634 operazioni, 159 registri, 0 memorie
+1 early reads of memories are registers that the chip does not have: this comparison cannot be made
+program: 59 cycles, 2 FPGAs, 42 instructions, isa 5
+chip: 43 operazioni, 5 registri, 1 memorie
+program: 36 cycles, 2 FPGAs, 40 instructions, isa 5
+chip: 13 operazioni, 5 registri, 0 memorie
+program: 51 cycles, 2 FPGAs, 79 instructions, isa 5
+chip: 87 operazioni, 9 registri, 1 memorie
+program: 74 cycles, 2 FPGAs, 70 instructions, isa 4
+chip: 58 operazioni, 6 registri, 0 memorie
+program: 39 cycles, 2 FPGAs, 38 instructions, isa 5
+chip: 18 operazioni, 2 registri, 0 memorie
+program: 54 cycles, 2 FPGAs, 28 instructions, isa 4
+chip: 26 operazioni, 4 registri, 1 memorie
+      16  --today, then without it
+      17  a file with a wrong bit: refused
+       1  a queue that is too full, memories with a first content: refused
+       6  a queue that is too full: refused
+      17  a reader of today refuses isa 6
+     238  a wrong document: refused
+      18  other compilations
+      12  programs equal to the chip
+       2  programs with early reads: not compared
+      17  programs written and read
+       1  refused
+files: 18 cases, 0 wrong; 194 s
