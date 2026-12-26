@@ -2,7 +2,7 @@
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** i due alti del giro 13 (`gstack/13`, `gstack/13b`); il prototipo `tests/stuck.py` si costruisce, e il circuito giusto passa le ripetizioni con ogni registro mascherato.
-- **NON verificato:** la durata della prova intera (stima sotto), e se l'elenco che ne esce chiude davvero questo tipo di rilievo: **Com'è andata (26/12):** l'elenco è stato finito dopo il giro 14 e controllato nel giro 19; la durata è in `PASSAGGIO.md`, paragrafo 3; i numeri in `RISULTATI.md`, paragrafo 7.
+- **NON verificato:** la durata della prova intera (stima sotto), e se l'elenco che ne esce chiude davvero questo tipo di rilievo. **Com'è andata (26/12):** l'elenco è stato finito dopo il giro 18 e controllato nel giro 19; la durata è in `PASSAGGIO.md`, paragrafo 3; i numeri in `RISULTATI.md`, paragrafo 7.
 
 ## Il problema
 Dal giro 8 al 13 gli alti sono quasi tutti dello stesso tipo: un revisore taglia un contatore, un indirizzo o un confronto di qualche bit, nessuno dei programmi registrati se ne accorge, e nessun elenco lo dice. `not_moved.txt` non basta: "mosso" non vuol dire "guardato", e per tre volte il conto è risultato sbagliato (accensione, prima FPGA, istanze diverse unite).

@@ -1,7 +1,7 @@
 # The faults that no program of circuit_faults.py shows. This, and that the programs go right with them on all the FPGAs too, is what the test proves: one that is not shown and is not here
 # makes it fail, and so does one that is here and is seen. The groups only say how we read the circuit: they are not proven. Each fault is seen by the benches of the list it comes from: scambio-pcim/faults.py for the exchange, core-v4/guasti4.py for the core. Those called `ours` come from no list: next to them is what shows them.
 
-[wrong partner] acts only when the core, another participant, the host or the bus does something wrong: here they are all right
+[wrong partner] acts only when the core, another participant, the host or the bus does something wrong: here nobody makes these mistakes (the fake FPGAs are wrong only in CRC, session and position)
 core, host: comando vietato non segnalato
 exchange, a header with SLVERR believed
 exchange, a line with SLVERR believed
