@@ -193,6 +193,7 @@ struct Banco {
         x.risposte.pop_front();
     }
     void aspetta(int f, const char *che) {
+        s[f].t->h_req = s[f].t->h_we = 0;                       // the last cycle of a run may have left a command there
         for (int i = 0; !s[f].risposte.empty(); i++) {
             if (i == CFG_ATTESA) throw Errore{std::string("porta dell'host: manca la risposta a una ") + che};
             batti(f);

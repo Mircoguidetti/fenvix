@@ -73,6 +73,8 @@ FILE="$P/aws/tetto.sh
   lab/rtl-fpga/core-v4/rtl/fnx4_passo.sv
   lab/rtl-fpga/core-v4/rtl/fnx4_raccolta.sv
   lab/rtl-fpga/core-v4/rtl/fnx4_consegna.sv
+  lab/rtl-fpga/lane-circuit/rtl/fnx5_lane.sv
+  lab/rtl-fpga/lane-circuit/rtl/fnx5_crossing.sv
   lab/rtl-fpga/core-v4/rtl/fnx4_macchina.sv
   lab/rtl-fpga/scambio-pcim/rtl/fnxs_crc.svh
   lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv

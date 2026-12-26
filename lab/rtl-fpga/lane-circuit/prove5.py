@@ -200,6 +200,8 @@ def case_host(seed, conf):
     m.errori_ammessi(False)
     programs()
     m.confronta_n1()
+    m._scrivi_reg(0, base, 18, 0x1FFFF)                         # an address of the machine that has the number of the lane where a core would have its own
+    assert m.leggi_host(0, C4.a_macchina(0, 18) | base << 20) == m.leggi_host(0, C4.a_macchina(0, 18))
     for off in (65536, 65537, 131072):                          # places that are not there
         assert m.leggi_host(0, at(2, off)) == 0, off
     for off in (4096, 8192, 65536, 262143):
@@ -210,6 +212,22 @@ def case_host(seed, conf):
     m.confronta_n1()
     m.scrivi_host(0, [(at(2, loader5.a_program(3, 4095, 0)), 0x0123456789ABCDEF), (at(2, loader5.a_program(3, 4095, 1)), 0xA5)])
     assert (m.leggi_host(0, at(2, loader5.a_program(3, 4095, 0))), m.leggi_host(0, at(2, loader5.a_program(3, 4095, 1)))) == (0x0123456789ABCDEF, 0xA5)
+    return done(m)
+
+
+def case_first_read(conf, half):
+    """T4: the host reads the lane as soon as the engine says that it is stopped, when the first instruction of the next period is already in the heads: here the
+    eight of them read the register 0xF0 of eight banks, and the host 0x0F. Nothing leaves the FPGA, so the bench has nothing to wait for before the read"""
+    L, Sc = conf['L'], conf['Sc']
+    slots = {s: [(0, 'ADD', dict(rd=256 * (8 + s) + 9, a=256 * (s + 8 * half) + 0xF0, b=256 * (s + 8 * half) + 0xF0))] for s in range(8)}
+    init = [(256 * b + x, 4096 * b + x) for b in range(16) for x in (0x0F, 0xF0, 0xFF)]
+    doc, ist, data = PV.a_mano({}, slots, L + Sc + 9, conf['NX'], conf['NY'], L=L, Lf=conf['Lf'], Sc=Sc, W=64, Cp=64, init=init)
+    m = machine(V5.Programma(doc, ist, data), conf, 1)
+    for k in range(64):                                         # half of the runs end on a cycle in which the bench looks at the machine first
+        b = 8 * half + k % 8
+        m.corsa(1 + k // 8 % 2)
+        got = m.leggi_host(0, C4.a_core(conf['NX'] * conf['NY'], 0, 256 * b + 0x0F))
+        assert got == 4096 * b + 0x0F, f'the first read after the end: register {256 * b + 0x0F} is {got:#x}'
     return done(m)
 
 
@@ -357,6 +375,7 @@ def proofs(f=1.0):
     P['reset'] = [(case_reset_stops_the_lane, (c,)) for c in CONF]
     P['same cycles'] = [(case_same_cycles, (s, CONF[0])) for s in range(n(20))]
     P['host'] = [(case_host, (s, each(s))) for s in range(max(5, n(15)))]
+    P['first read'] = [(case_first_read, (c, h)) for c in CONF for h in (0, 1)]
     P['pictures'] = [(case_pictures, (s, each(s))) for s in range(n(30)) if s % 5 != 3]
     P['limits'] = [(case_limits, (c, w)) for c in (CONF[0], CONF[2]) for w in ('words', 'nops', 'short')]
     P['errors'] = [(case_errors, (c, w)) for c in (CONF[0], CONF[1], CONF[2]) for w in ERRORS] + \

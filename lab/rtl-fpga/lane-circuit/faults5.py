@@ -153,7 +153,7 @@ C0, C1, C2, C3, C4 = P.CONF
 # the proofs, the fastest and those that see most first
 PROOFS = [(P.case_dense, (s, C0)) for s in range(6)] + [(P.case_random, (s, C0)) for s in range(6)] + [(P.case_host, (0, C0)), (P.case_one_at_a_time, (C0,))]
 PROOFS += [(P.case_errors, (C0, w)) for w in P.ERRORS] + [(P.case_limits, (C0, w)) for w in ('short', 'nops', 'words')]
-PROOFS += [(P.case_reset_stops_the_lane, (C0,)), (P.case_refused, (C0,)), (P.case_reload, (0, C0)), (P.case_pictures, (0, C0))]
+PROOFS += [(P.case_reset_stops_the_lane, (C0,)), (P.case_refused, (C0,)), (P.case_reload, (0, C0)), (P.case_pictures, (0, C0)), (P.case_first_read, (C0, 0)), (P.case_first_read, (C0, 1))]
 PROOFS += [(P.case_after_a_lane, (s, C0, bool(s % 2))) for s in range(6)] + [(P.case_same_cycles, (0, C0))]
 PROOFS += [(P.case_one_at_a_time, (C4,)), (P.case_errors, (C4, 'port, two groups')), (P.case_errors, (C4, 'port, two clusters'))]
 PROOFS += [(P.case_dense, (s, C4)) for s in range(4)] + [(P.case_one_at_a_time, (C2,))] + [(P.case_dense, (s, C2)) for s in range(6)] + [(P.case_random, (s, C2)) for s in range(6)]
@@ -191,7 +191,7 @@ def one(name):
             for f, arg in PROOFS:
                 try:
                     f(*arg)
-                except (rtl4.DifferenzaRTL, AssertionError, P.C4.NonAdatto) as e:
+                except (rtl4.DifferenzaRTL, AssertionError, P.C4.NonAdatto, P.V5.Errore) as e:
                     return name, f'{f.__name__} {arg}', str(e)[:200], time.time() - t0
             return name, None, '', time.time() - t0
         finally:
