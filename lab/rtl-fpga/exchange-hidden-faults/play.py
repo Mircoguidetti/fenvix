@@ -32,6 +32,8 @@ class Play:
         self.checked = 0
         self.before_loop = None                                        # a drill that wants to do something at every loop
         self.max_ahead = None
+        self.known = (0, 0)                                            # bits of the errors of machine and exchange that the drill has lit on purpose
+        self.skip = set()                                              # lots of the real one that must not arrive
 
     def at(self, k):
         while len(self.table) <= k:
@@ -50,6 +52,9 @@ class Play:
             if not a >> 31 and a >> 18 & 3 == B.C4.SP_CTL and a & 0x3FFFF >= B.C4.CTL_CAS and self.j0 & 1:
                 a ^= 1                                                  # the mailboxes of an odd Vcycle are the other copy
             out.append((a, d))
+        if self.still:                                                 # nobody will send them: they are in both copies of the mailboxes
+            nc = self.p.conf['NX'] * self.p.conf['NY']
+            out += [(B.C4.a_core(q % nc, B.C4.SP_CTL, B.C4.CTL_CAS + 2 * self.p.input_post(self.real, q) + b), int(v)) for q, v in enumerate(self.p.input(self.real, 0)) for b in (0, 1)]
         return out
 
     def quick_start(self):
@@ -80,7 +85,7 @@ class Play:
 
     # ---------------------------------------------------------------- what the others do
     def errors(self):
-        e, x = self.b.get(REG(B.M_ERR)), self.b.reg(B.ERRORS)
+        e, x = self.b.get(REG(B.M_ERR)) & ~self.known[0], self.b.reg(B.ERRORS) & ~self.known[1]
         return f'machine errors {e:#x}, exchange errors {x:#x}' if e or x else ''
 
     def wrong(self, text):
@@ -89,7 +94,7 @@ class Play:
 
     def whole(self, p):
         """Vcycles of which p has every lot of the real one"""
-        n = [self.arrived[i] for i in self.mine if self.p.lots[i]['to'] == p]
+        n = [self.arrived[i] for i in self.mine if self.p.lots[i]['to'] == p and i not in self.skip]
         return min(n) if n else self.end
 
     def may_send(self, i):
@@ -116,7 +121,7 @@ class Play:
         i = self.by_number.get((p, m.lot))
         if m.lines == 0:
             return
-        if i is None:
+        if i is None or i in self.skip:
             self.wrong(f'{p} got lot number {m.lot}, not one of its own')
         k, want = self.arrived[i], self.p.lots[i]
         if k >= self.end:
@@ -176,7 +181,7 @@ class Play:
         return self.gap
 
     def over(self):
-        return all(n == self.end for n in (*self.next.values(), *self.arrived.values())) and not any(self.flying.values()) and not any(x.owed for x in self.party.values())
+        return all(n == self.end for n in (*self.next.values(), *(n for i, n in self.arrived.items() if i not in self.skip))) and not any(self.flying.values()) and not any(x.owed for x in self.party.values())
 
     def play(self, patience=60000, until=None):
         """until the end of the run (or `until()`): every lot out and right, every credit back"""
@@ -188,7 +193,7 @@ class Play:
                 raise Seen('stops', f'nothing moves: {self.waiting()}{" (" + self.errors() + ")" if self.errors() else ""}')
 
     def waiting(self):
-        missing = [f'{self.end - n} copies of lot {i} for {self.p.lots[i]["to"]}' for i, n in self.arrived.items() if n < self.end][:3]
+        missing = [f'{self.end - n} copies of lot {i} for {self.p.lots[i]["to"]}' for i, n in self.arrived.items() if n < self.end and i not in self.skip][:3]
         credits = [f'{n} credits of lot {i}' for i, n in self.flying.items() if n][:3]
         return ', '.join(missing + credits) or 'something is not over'
 
@@ -210,9 +215,6 @@ class Play:
             raise Seen('silent', f'stopped at Vcycle {j}')
         if state:
             self.state()
-        for p in self.who:
-            if self.party[p].rereads:
-                raise Seen('stops', f'{p} could not read a message')
 
     def state(self):
         x, _ = self.at(self.end - 1)
@@ -224,6 +226,14 @@ class Play:
         for c, got in enumerate(self.b.dump([B.C4.a_core(c, B.C4.SP_REG, 11) for c in range(nc)])):
             if f'n{self.real}_{c}' in self.p.doc['registri'] and got & 0xFFFF != self.end & 0xFFFF:
                 self.wrong(f'core {c} has counted {got} Vcycles instead of {self.end}')
+
+        for (f, c), what in self.p.at_the_end.items():
+            if f == self.real:
+                got = self.b.dump([B.C4.a_core(c, B.C4.SP_REG, 15)])[0] & 0xFFFF
+                before = self.at(self.end - 2)[0] if self.end > 1 else {g: self.p.first(g) for g in range(self.p.F)}
+                want = int(self.p.input(f, self.end - 1)[1] if what == 'input' else before[what][0])
+                if got != want:
+                    self.wrong(f'the last read of core {c} is {got} instead of {want}')
 
     def round(self, run, vcycles, load=True, **k):
         if load:

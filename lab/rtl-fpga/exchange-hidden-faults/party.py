@@ -34,7 +34,8 @@ class Party:
     def start(self):
         self.session = self.b.session
         self.tail = self.freed = self.head = self.told = self.seen = 0
-        self.keep_head = self.deaf = False                              # reads but does not say so; does not read
+        self.cap = None                                                 # reads, but says so only up to this position
+        self.deaf = False                                               # does not read
         self.owed, self.got = deque(), deque()                          # credits to give back; credits received
         self.rereads = self.sent = self.received = 0
 
@@ -42,7 +43,7 @@ class Party:
     def ring(self, tail=None, head=None, session=None):
         tail, session = self.tail if tail is None else tail, self.session if session is None else session
         if head is None:
-            head = self.told if self.keep_head else self.head
+            head = self.head if self.cap is None else max(self.told, min(self.head, self.cap))
             self.told = head
         self.bell_out[0] = (tail & MASK) | (head & MASK) << 24 | session << 48
 
@@ -64,7 +65,7 @@ class Party:
     room = property(lambda self: self.size - ((self.tail - self.freed) & MASK))
 
     def message(self, lot, run, k, words, credits=(), pos=None, magic=0x5846, session=None, sender=None, lines=None, count=None):
-        data = np.zeros(0, np.uint8) if words is None else np.asarray(words, np.uint16).view(np.uint8)
+        data = np.zeros(0, np.uint8) if words is None else np.ascontiguousarray(words, np.uint16).view(np.uint8)
         n = (len(data) + 63) // 64
         body = np.full(n * 64, 0xAD, np.uint8)
         body[:len(data)] = data
@@ -122,7 +123,7 @@ class Party:
             self.received += 1
             credits = struct.unpack('<16H', cr)[:n]
             self.got.extend(credits)
-            if not self.keep_head and (self.head - self.told) & MASK >= self.size // 4:
+            if self.cap is None and (self.head - self.told) & MASK >= self.size // 4:
                 self.ring()
             out.append(Message(lot, run, k, lines, credits, np.frombuffer(body, np.uint16)))
         return out

@@ -1,0 +1,821 @@
+"""The drills: what a program does to one real FPGA among fakes, and what it must see. Each one has the names of the faults it must see (`sees`), what it asks of the
+shape (`needs`) and one ingredient (`cut`): without it those faults must not be seen any more.
+
+A drill touches only what a program on the board can touch: registers, the host port, the pages of the rings, time. Names:
+  timing_...  needs a moment that the host cannot choose: it goes by attempts;
+  bus_...     needs something that only the shell can do (SLVERR on a good address, a channel that stands still): on a real FPGA nobody can ask for it."""
+import functools
+import random
+
+import board as B
+import family
+import shape
+from board import HOST, REG
+from party import MASK
+from play import U32, Play, Seen
+
+DRILLS = {}
+Prog = functools.lru_cache(None)(lambda **k: family.Program(shape.CONF, **k))
+QUIET = (50, 150, 0, 1, 0, 8, 0)                                       # an easy memory: the drills that count cycles
+C4, Z = B.C4, B.C4
+ISA, TAB = B.real_cores.prove4.ISA, B.real_cores.prove4.TAB
+FALSE_CLOCK = 3 * (1 << 18)                                            # error 6 comes after 2-3 times 2^18 cycles
+IMPOSSIBLE = 1 << 50                                                   # an address where there is nothing
+
+
+def drill(sees, needs, cut, F=3, long=False, nowhere=False):
+    """long: many cycles; nowhere: it gives addresses where there is nothing, and the referee of the bus says so"""
+    def keep(f):
+        f.sees, f.needs, f.cut, f.F, f.long, f.nowhere = [sees] if isinstance(sees, str) else list(sees), needs, cut, F, long, nowhere
+        DRILLS[f.__name__] = f
+        return f
+    return keep
+
+
+def expect(good, kind, text):
+    if not good:
+        raise Seen(kind, text)
+
+
+class Trial:
+    """one time of one drill: the circuit (fault), the place of the real FPGA, the seed of the times, the first run number; cut: without the ingredient"""
+
+    def __init__(self, name, fault=None, real=0, seed=1, run=65527, cut=False):
+        self.name, self.fault, self.real, self.seed, self.run, self.cut = name, fault, real, seed, run, cut
+        self.r = random.Random(f'{name} {seed} {real} {run}')
+        self.b = None
+
+    def play(self, prog, a=9, times=None, **k):
+        if self.b:
+            self.b.close()
+        self.b = B.Board(shape.CONF, shape.W, shape.LIM, prog.F, self.real, self.r.getrandbits(40), times or B.real_cores.random_times(self.r), a, self.fault)
+        return Play(self.b, prog, **k)
+
+    def next_run(self):
+        self.run = (self.run + 1) & 0xFFFF
+        return self.run
+
+
+def run(name, **k):
+    """(None or Seen, trial). A board that cannot go on is a bug of the drill with the right circuit, and a machine that stops with a broken one"""
+    t = Trial(name, **k)
+    try:
+        DRILLS[name](t)
+    except Seen as e:
+        return e, t
+    except B.BoardFailure as e:
+        return Seen('stops', f'the board: {e}'), t
+    return None, t
+
+
+# ---------------------------------------------------------------------- small things that many drills do
+def regs(b, *numbers):
+    return [b.reg(n) for n in numbers]
+
+
+def machine(b, n):
+    return b.get(REG(n))
+
+
+def inputs_of(pl):
+    return [i for i in pl.theirs if pl.p.lots[i]['type'] == 'ingresso']
+
+
+def loops(pl, cycles):
+    """the others go on for this long, whatever happens"""
+    end = pl.b.cycle + cycles
+    pl.play(patience=1 << 60, until=lambda: pl.b.cycle >= end)
+
+
+def calm(pl, quiet=6000, limit=3_000_000):
+    """until nothing has moved for a while"""
+    last = start = pl.b.cycle
+    while pl.b.cycle - last < quiet:
+        if pl.loop():
+            last = pl.b.cycle
+        if pl.b.cycle - start > limit:
+            raise Seen('stops', 'it never calms down')
+
+
+def departure(pl, i, lines=None, to=None, tag=None):
+    """rewrites the line of the table of the departures for lot i (machine stopped)"""
+    n = pl.p.lots[i]['at_from']
+    words = [d for a, d in pl.car.scritture(pl.real, 0) if a in (C4.a_macchina(Z.Z_PARTENZE, 2 * n), C4.a_macchina(Z.Z_PARTENZE, 2 * n + 1))]
+    if lines is not None:
+        pl.b.put(C4.a_macchina(Z.Z_PARTENZE, 2 * n), words[0] & 0xFFFF | lines << 16)
+    if to is not None or tag is not None:
+        pl.b.put(C4.a_macchina(Z.Z_PARTENZE, 2 * n + 1), (words[1] & 0xFF if to is None else to) | (words[1] >> 8 if tag is None else tag) << 8)
+
+
+def wait_stop(pl, patience=400):
+    for _ in range(patience):
+        if machine(pl.b, B.M_STATE) == 0:
+            return
+        pl.b.wait(50)
+    raise Seen('stops', 'the machine does not stop')
+
+
+# ====================================================================== the host port of the machine
+@drill(['core, host: comando vietato non segnalato', 'core, host: scrive i core in corsa', 'core, host: scrive i registri in corsa', 'core, host: lettura in corsa segnalata'],
+       'any shape', 'the host gives no command while the machine runs')
+def commands_while_running(t):
+    pl = t.play(Prog())
+    b = pl.b
+    pl.load(t.run)
+    pl.start(t.run, 12)
+    pl.late = set(inputs_of(pl))                                       # the machine waits for its inputs: it runs, and stands still
+    loops(pl, 3000)
+    word = C4.a_core(0, C4.SP_PROG, 1)
+    before = next(d for a, d in pl.image(t.run) if a == word)
+    if not t.cut:
+        expect(machine(b, B.M_STATE) == 2, 'mute', 'the machine waits for its inputs and does not say that it runs')
+        for n in (B.M_T, B.M_J, B.M_N, B.M_RUN, B.M_ERR):
+            machine(b, n)
+        expect(machine(b, B.M_ERR) == 0, 'stops', 'a read of the registers of the machine, allowed at any time, lights an error')
+        b.put(REG(B.M_N), 3)
+        pl.known = (1, 0)
+        expect(machine(b, B.M_ERR) == 1, 'mute', f'a write while it runs is not refused with error 0: errors {machine(b, B.M_ERR):#x}')
+        expect(machine(b, B.M_N) == 12, 'mute', 'a write while it runs is told as refused, and it has been done')
+        b.put(REG(B.M_ERR), 1)
+        expect(machine(b, B.M_ERR) == 1, 'mute', 'the errors are cleared while it runs')
+        b.put(word, 0)
+    pl.late = set()
+    pl.play()
+    pl.finish()
+    got = b.dump([word])[0]
+    expect(got == before, 'mute', f'a write in a core while it runs is told as refused, and it has been done: {got:#x} instead of {before:#x}')
+    if not t.cut:
+        b.put(REG(B.M_ERR), 1)
+        expect(machine(b, B.M_ERR) == 0, 'mute', 'error 0 does not go off')
+
+
+BAD = {'x': 1, 'y': 2, 'arrivals': 3, 'empty': 4, 'long': 4, 'full': 5, 'dry': 6}
+
+
+def bad_program(pl, run, what):
+    """programs that the loader would refuse (as caso_errori of core-v4/prove4.py): two Vcycles without lots"""
+    b, L, nx = pl.b, shape.CONF['L'], shape.CONF['NX']
+    pl.load(run)
+    code = {c: [] for c in range(nx * shape.CONF['NY'])}
+    send = lambda t, to: [ISA.codifica(TAB, 'NOP', n=x) for x in (t,) if x] + [ISA.codifica(TAB, 'SEND', core=to, rd=2000, a=1, u=0)]
+    set_, vcpl, steps = lambda r: ISA.codifica(TAB, 'SET', rd=r, v=1, u=0), None, 0
+    if what == 'x':                                                    # 0 -> 2 and 1 -> 2 on the same link in the same cycle, all in the first row of cores
+        code[0], code[1] = send(0, 2), send(1, 2)
+    elif what == 'y':
+        code[0], code[nx] = send(0, 2 * nx), send(1, 2 * nx)
+    elif what == 'arrivals':
+        code[0], code[1] = send(0, 1), send(1, 1)
+    elif what == 'empty':
+        code[0], vcpl = [ISA.codifica(TAB, 'NOP', n=1)] * 40, 30
+    elif what == 'long':                                               # the period ends inside a NOP
+        code[0], vcpl = [set_(1), ISA.codifica(TAB, 'NOP', n=39), set_(2)], 30
+    elif what == 'full':
+        code[0] = [ISA.codifica(TAB, 'XSEND', slot=0, a=0, u=0)] * (pl.car.lim['XF'] + 1)
+    elif what == 'dry':
+        steps = 1
+        for k, w in enumerate(pl.car.parole_raccolta((0, 0, 0, False, [(0, True, 0)]))):
+            b.put(C4.a_macchina(C4.Z_RACCOLTA, k), w)
+    b.load([(C4.a_core(c, C4.SP_PROG, i), x) for c, w in code.items() for i, x in enumerate(w)] + [(C4.a_core(c, C4.SP_CTL, C4.CTL_PLEN), len(w)) for c, w in code.items()])
+    for r, v in ((C4.M_NRACCOLTA, steps), (C4.M_NAGENDA, 0), (C4.M_NSTATO, 0), (C4.M_FERMATA, 0), (C4.M_VCPL, vcpl or max(map(len, code.values())) + L + 8), (B.M_N, 2), (B.M_STILL, 0), (B.M_MASK, 0)):
+        b.put(REG(r), v)
+    b.put(REG(B.M_START), run)
+
+
+def bad(what, *sees):
+    def one(t):
+        pl = t.play(Prog())
+        if t.cut:
+            return pl.round(t.run, 2)
+        bad_program(pl, t.run, what)
+        pl.b.wait(200)
+        wait_stop(pl)
+        e = machine(pl.b, B.M_ERR)
+        expect(e != 0, 'mute', f'a wrong program ({what}) lights no error')
+        expect(e == 1 << BAD[what], 'stops', f'a wrong program ({what}) lights errors {e:#x} instead of {1 << BAD[what]:#x}')
+    one.__name__ = 'bad_program_' + what
+    drill(sees, 'at least 3 x 3 cores; the queue of the XSENDs shorter than the program memory', 'a good program')(one)
+
+
+bad('x', 'core, host: errore x muto', 'core, host: errori della prima riga di core muti')
+bad('y', 'core, host: errore y muto')
+bad('arrivals', 'core, host: due arrivi muto', 'core, host: errori della prima riga di core muti')
+bad('empty', 'core, host: coda vuota muto')
+bad('long', 'core, NOP oltre la fine del periodo non segnalato', 'core, host: coda vuota muto')
+bad('full', 'core, host: coda piena muto')
+bad('dry', 'core, host: raccolta a vuoto muto')
+
+
+@drill('core, host: gli errori si spengono tutti', 'at least 3 cores in a row', 'only one error is lit')
+def errors_go_off_one_by_one(t):
+    pl = t.play(Prog())
+    bad_program(pl, t.run, 'x')
+    if not t.cut:
+        pl.b.put(REG(B.M_MASK), 0)                                     # refused: it runs
+    pl.b.wait(300)
+    wait_stop(pl)
+    want = 2 if t.cut else 3
+    expect(machine(pl.b, B.M_ERR) == want, 'mute', f'errors {machine(pl.b, B.M_ERR):#x} instead of {want:#x}')
+    if not t.cut:
+        pl.b.put(REG(B.M_ERR), 1)
+    expect(machine(pl.b, B.M_ERR) == 2, 'mute', f'error 0 goes off, and with it also those that nobody has cleared: {machine(pl.b, B.M_ERR):#x} instead of 0x2')
+    pl.b.put(REG(B.M_ERR), 2)
+    expect(machine(pl.b, B.M_ERR) == 0, 'mute', 'error 1 does not go off')
+
+
+@drill('core, host: lotto oltre Q muto', 'any shape', 'as many copies as the credits allow')
+def lot_beyond_the_credits(t):
+    pl = t.play(Prog())
+    pl.load(t.run)                                                     # the run has not started: the lots of the next run wait in their places
+    i = inputs_of(pl)[0]
+    for k in range(pl.p.Q + (0 if t.cut else 1)):
+        pl.party[HOST].send(pl.p.lots[i]['at_to'], t.run, k, pl.p.lot_words(i, k, None, 0))
+    pl.b.wait(6000)
+    e = machine(pl.b, B.M_ERR)
+    expect(e == (0 if t.cut else 0x80), 'mute', f'{pl.p.Q + 1} copies of a lot with {pl.p.Q} credits: errors {e:#x} instead of 0x80')
+
+
+@drill(['core, host: maschera riletta sbagliata', 'core, host: ingressi fermi riletti sbagliati', 'core, host: ciclo riletto sbagliato', 'core, host: riporto non scritto', 'core, core senza memoria che dice di averla'],
+       'a core without memory, to see that it says so', 'nobody reads the registers back')
+def registers_read_back(t):
+    pl = t.play(Prog())
+    b = pl.b
+    pl.round(t.run, 3)
+    if t.cut:
+        return
+    for n, v in ((B.M_MASK, 0xA5C3), (B.M_MASK, 0x5A3C), (B.M_STILL, 1), (B.M_STILL, 0), (B.M_N, 0x87654321), (B.M_RUN, 0x9ABC), (B.M_J, 0xFEDCBA98)):
+        b.put(REG(n), v)
+        expect(machine(b, n) == v, 'mute', f'register {n} of the machine is {machine(b, n):#x} after a write of {v:#x}')
+    expect(machine(b, B.M_T) == 0, 'mute', f'the machine is stopped and says it is at cycle {machine(b, B.M_T)} of the period')
+    for c in range(shape.CONF['NX'] * shape.CONF['NY']):
+        r, v = C4.a_core(c, C4.SP_REG, 700), 0x1ABCD
+        b.put(r, v)
+        expect(b.get(r) == v, 'silent', f'a register of core {c} is {b.get(r):#x} after a write of {v:#x}: the carry is lost')
+        m = b.get(C4.a_core(c, C4.SP_CTL, C4.CTL_MEM))
+        want = 0 if shape.NO_MEMORY >> c & 1 else shape.W
+        expect(m == want, 'mute', f'core {c} says it has {m} words of memory, it has {want}')
+
+
+# ====================================================================== starts that are not from Vcycle 0, and lengths
+def a_run(t, prog, vcycles, **k):
+    ask, mask = k.pop('ask', None), k.pop('mask', 0)
+    pl = t.play(prog, mask=mask, **k)
+    pl.load(t.run)
+    pl.start(t.run, vcycles, ask=ask)
+    pl.play()
+    pl.finish()
+    return pl
+
+
+@drill(['core, copie: parità di partenza', 'core, parità di partenza'], 'any shape', 'the first Vcycle is even')
+def start_from_an_odd_vcycle(t):
+    a_run(t, Prog(), 7, j0=0 if t.cut else 1)
+
+
+@drill('core, consegna: k senza giro', 'any shape', 'the number of the Vcycle does not go over 2^32')
+def vcycles_over_2_to_32(t):
+    a_run(t, Prog(Q=4, deadline=600), 9, j0=0 if t.cut else U32 - 4)            # the inputs are read late: those of two Vcycles later are already there
+
+
+@drill('core, N a 16 bit', 'a program with a stop word: it ends the run long before N', 'N below 65,536')
+def more_than_65536_vcycles_asked(t):
+    a_run(t, Prog(stop=8), 8, mask=1, ask=100 if t.cut else 65541)
+
+
+@drill('core, parola della fermata non tenuta', 'a program with a stop word', 'the run ends where the word is like the one before')
+def last_stop_word(t):
+    n = 7 if t.cut else 8
+    pl = a_run(t, Prog(stop=8), n, mask=1, ask=None if t.cut else 100)
+    expect(machine(pl.b, B.M_WORD) == (n == 8), 'mute', f'the run ended for the stop word 1, and the register that keeps it says {machine(pl.b, B.M_WORD)}')
+
+
+@drill('core, ingressi fermi aspettati', 'any shape', 'the inputs are sent')
+def still_inputs(t):
+    a_run(t, Prog(still=True), 6, still=not t.cut)
+
+
+# ====================================================================== messages and bells that are wrong, with a right CRC
+def wrong_message(what, sees, cut_text, **change):
+    def one(t):
+        pl = t.play(Prog())
+        host, i = pl.party[HOST], inputs_of(pl)[0]
+        pl.load(t.run)
+        pl.start(t.run, 10)
+        if not t.cut:
+            wrong = pl.p.lot_words(i, 0, None, 0) ^ 0x55
+            lines = host.message(pl.p.lots[i]['at_to'], t.run, pl.j0, wrong, **change)
+            host.write(lines)
+            host.ring(tail=host.tail + len(lines))
+            pl.b.wait(6000)
+            got, again = regs(pl.b, B.RECEIVED, B.REREADS)
+            if not got:
+                expect(again > 0, 'mute', f'a message with a wrong {what} is not read again, and nobody says so')
+        pl.play()                                                      # the right one goes over the wrong one
+        pl.finish()
+    one.__name__ = 'message_with_a_wrong_' + what
+    drill(sees, 'any shape', cut_text)(one)
+
+
+wrong_message('magic', 'exchange, magic not checked', 'the magic is right', magic=0x1234)
+wrong_message('sender', 'exchange, sender not checked', 'the sender is right', sender=6)
+wrong_message('number_of_credits', 'exchange, more than 16 credits in a header', 'at most 16 credits', count=17)
+
+
+@drill('exchange, message longer than the span', 'any shape', 'the bell tells the whole message')
+def message_longer_than_the_bell_says(t):
+    pl = t.play(Prog(words=40, inputs=40))
+    host, i = pl.party[HOST], inputs_of(pl)[0]
+    pl.load(t.run)
+    pl.start(t.run, 6)
+    if not t.cut:
+        lines = host.message(pl.p.lots[i]['at_to'], t.run, pl.j0, pl.p.lot_words(i, 0, None, 0))
+        host.write(lines)
+        host.out[(host.tail + len(lines) - 1) & (host.size - 1)] = 0xEE
+        host.ring(tail=host.tail + len(lines) - 1)                     # the last line is not there yet
+        pl.b.wait(8000)
+        got, again = regs(pl.b, B.RECEIVED, B.REREADS)
+        expect(got == 0, 'silent', 'a message has been taken before its last line')
+        expect(again > 0, 'mute', 'a message that goes beyond the bell is waited for in silence: no reread is counted, and error 6 would never come')
+    pl.play()
+    pl.finish()
+
+
+@drill(['exchange, impossible `head` accepted', 'exchange, impossible `tail` accepted', 'exchange, bell of another session'], 'any shape', 'every bell is a good one')
+def impossible_bells(t):
+    pl = t.play(Prog())
+    b, x = pl.b, pl.party[pl.who[0]]
+    pl.round(t.run, 4)
+    if t.cut:
+        return
+    for what, bell in (('tail', dict(tail=x.tail + x.size + 9)), ('head', dict(head=x.head + 9))):
+        x.ring(**bell)
+        b.wait(6000)
+        e = b.reg(B.ERRORS)
+        expect(e == 0x20, 'mute' if not e & 0x20 else 'stops', f'a bell with an impossible {what} (beyond the ring): errors {e:#x} instead of 0x20')
+        x.told = x.head
+        x.ring()
+        b.wait(6000)
+        b.set_reg(B.ERRORS, 0x7F)
+        expect(b.reg(B.ERRORS) == 0, 'mute', 'error 5 does not go off')
+    again = b.reg(B.REREADS)
+    x.ring(tail=x.tail + 3, session=x.session - 1 & 0xFFFF)
+    b.wait(6000)
+    x.ring()
+    e, more = regs(b, B.ERRORS, B.REREADS)
+    expect(e == 0 and more == again, 'stops', f'a bell of the session before is taken for a new one: errors {e:#x}, {more - again} rereads of lines that nobody has written')
+    pl.round(t.next_run(), 6, load=False)
+
+
+# ====================================================================== registers of the exchange
+@drill('exchange, registers written while on', 'any shape', 'nobody writes them')
+def exchange_registers_written_while_on(t):
+    pl = t.play(Prog())
+    b = pl.b
+    pl.load(t.run)
+    pl.start(t.run, 12)
+    pl.late = set(inputs_of(pl))
+    loops(pl, 2000)
+    for r in () if t.cut else (B.SESSION, B.NUMBER, B.BELL, B.word(HOST) + 6, B.word(pl.who[0]) + 4):
+        v = b.reg(r)
+        b.set_reg(r, v ^ 1)
+        expect(b.reg(r) == v, 'mute', f'register {r} of the exchange, written while it is on, has changed')
+        expect(b.reg(B.ERRORS) == 1, 'mute', f'register {r} of the exchange, written while it is on: errors {b.reg(B.ERRORS):#x} instead of 0x1')
+        b.set_reg(B.ERRORS, 1)
+    pl.late = set()
+    pl.play()
+    pl.finish()
+
+
+@drill(['exchange, turning on before `stopped`', 'exchange, `stopped` with reads in flight'], 'any shape', 'the host waits for `stopped`')
+def on_again_at_once(t):
+    pl = t.play(Prog(), times=(300, 400, 0, 1, 0, 8, 0))                # as on the board: a read of the memory of the host lasts about 300 cycles (phase 3a)
+    b = pl.b
+    pl.round(t.run, 3)
+    b.set_reg(B.CADENCE, 1 | 64 << 16)                                 # bells looked at without a pause: there is always a read in flight
+    b.wait(2000)
+    if t.cut:
+        return b.off()
+    for i in range(20):
+        b.set_reg(B.COMMAND, 0)
+        b.set_reg(B.COMMAND, 1)
+        on, e = b.reg(B.STATUS) & B.ON, b.reg(B.ERRORS)
+        expect(not on and e & 1, 'mute', f'turned on again with reads in flight, and it is not refused: on {on}, errors {e:#x}')
+        b.off()
+        b.on()
+        b.wait(1000 + t.r.randrange(100))
+
+
+@drill('exchange, `stopped` before the confirmations', 'any shape', 'the host waits 2,000 cycles between off and on', nowhere=True)
+def timing_on_again_with_writes_in_flight(t):
+    """The bells for the host go to an address where there is nothing: the shell answers SLVERR, error 1. Off and on again: either it is refused, or nothing was in flight, and
+    then the errors, cleared by turning on, stay clear. One bell every 1,536 cycles at most: the moment is taken by attempts."""
+    pl = t.play(Prog(), times=(50, 100, 0, 1, 0, 8, 0))
+    b, bell = pl.b, B.word(HOST) + 4
+    taken = 0
+    b.off()
+    for i in range(400):
+        b.set_reg(bell + 1, IMPOSSIBLE >> 32)
+        b.set_reg(B.CADENCE, 0xFFFF | 64 << 16)
+        b.on()
+        b.wait(1500 + t.r.randrange(600))
+        b.set_reg(B.COMMAND, 0)
+        if t.cut:
+            b.wait(2000)
+        b.set_reg(B.COMMAND, 1)
+        on, e = b.reg(B.STATUS) & B.ON, b.reg(B.ERRORS)
+        taken += not on
+        expect(not on or e == 0, 'mute', f'attempt {i + 1}: `stopped` with a write in flight: turned on again without a refusal, and then errors {e:#x} of the session before')
+        b.off()
+    expect(t.cut or taken, 'mute', 'in 400 attempts it has never been refused')
+
+
+@drill('exchange, errors and counters not cleared', 'any shape', 'it has done nothing before')
+def errors_and_counters_start_again(t):
+    pl = t.play(Prog())
+    b = pl.b
+    if not t.cut:
+        pl.round(t.run, 5)
+        b.set_reg(B.SESSION, 5)                                        # refused: error 0
+        expect(b.reg(B.ERRORS) == 1 and b.reg(B.SENT) and b.reg(B.RECEIVED), 'mute', 'after a run the counters are at 0, or a refused write lights no error')
+    b.off()
+    b.on()
+    c = regs(b, B.ERRORS, B.SENT, B.LINES, B.CREDITS_ONLY, B.BELLS, B.RECEIVED, B.LINES_IN, B.REREADS, B.NO_ROOM)
+    expect(not any(c), 'mute', f'turned on again, errors and counters are {c} instead of 0')
+
+
+def with_absent(t, prog, tables, words=None):
+    """the exchange with registers for who is not there (number 5: its addresses are pages of guard) and for itself; tables(pl): the tables that name it"""
+    pl = t.play(prog)
+    b, guard, own = pl.b, 5, 6
+    b.off()
+    put = lambda r, v: (b.set_reg(r, v & U32), b.set_reg(r + 1, v >> 32))
+    for r in (0, 4):
+        put(B.word(guard) + r, b.phys[guard])
+        put(B.word(b.real) + r, b.phys[own])
+    put(B.word(guard) + 2, b.phys[b.real])
+    b.set_reg(B.word(b.real) + 6, 1)                                   # its own bit: the contract says it is ignored (rule 6)
+    b.on()
+    for x in pl.party.values():
+        x.start()
+    pl.load(t.run)
+    tables(pl)
+    for p in (guard, own):
+        b.pages[p][:] = 0
+    return pl, lambda: [p for p in (guard, own) if b.pages[p].any()]
+
+
+@drill('exchange, lines for a participant that is off', 'any shape', 'no lot goes there')
+def lot_for_who_is_not_there(t):
+    pl, dirty = with_absent(t, Prog(), lambda pl: None if t.cut else departure(pl, pl.mine[-1], to=5))
+    pl.start(t.run, 2)
+    loops(pl, 12000)
+    e = pl.b.reg(B.ERRORS)
+    expect(e == (0 if t.cut else 8), 'mute', f'a lot for an FPGA that is not there: errors {e:#x} instead of 0x8, pages written {dirty()}')
+    expect(not dirty(), 'silent', f'pages written: {dirty()}')
+
+
+@drill('exchange, credits for a participant that is off', 'any shape', 'no credit goes there')
+def credit_for_who_is_not_there(t):
+    def tables(pl):
+        n = pl.p.lots[inputs_of(pl)[0]]['at_to']
+        if not t.cut:
+            pl.b.put(C4.a_macchina(C4.Z_ARRIVI, 2 * n + 1), 5 | 7 << 8)
+    pl, dirty = with_absent(t, Prog(), tables)
+    pl.start(t.run, 2)
+    loops(pl, 12000)
+    e = pl.b.reg(B.ERRORS)
+    expect(e == (0 if t.cut else 8), 'mute', f'a credit for an FPGA that is not there: errors {e:#x} instead of 0x8, pages written {dirty()}')
+    expect(not dirty(), 'silent', f'pages written: {dirty()}')
+
+
+@drill(['exchange, bells repeated also to who is not there', 'exchange, myself like any other participant'], 'fewer than 8 FPGAs', 'nobody waits for the repetition')
+def bells_only_for_who_is_there(t):
+    pl, dirty = with_absent(t, Prog(), lambda pl: None)
+    pl.b.wait(100 if t.cut else 12000)
+    expect(not dirty(), 'silent', f'a bell written in a page of nobody (5: an FPGA that is not there, 6: the address that the registers give for itself): {dirty()}')
+
+
+@drill('exchange, BRESP ignored', 'any shape', 'the address is good', nowhere=True)
+def write_where_there_is_nothing(t):
+    pl = t.play(Prog())
+    b = pl.b
+    b.off()
+    if not t.cut:
+        b.set_reg(B.word(HOST) + 5, IMPOSSIBLE >> 32)
+    b.on()
+    b.wait(12000)
+    e = b.reg(B.ERRORS)
+    expect(e == (0 if t.cut else 2), 'mute', f'bells written where there is nothing (the shell answers SLVERR): errors {e:#x} instead of 0x2')
+
+
+@drill('exchange, RRESP ignored', 'any shape', 'the address is good', nowhere=True)
+def read_where_there_is_nothing(t):
+    pl = t.play(Prog())
+    b = pl.b
+    b.off()
+    if not t.cut:
+        b.set_reg(B.BELL + 1, IMPOSSIBLE >> 32)
+    b.on()
+    b.wait(6000)
+    e = b.reg(B.ERRORS)
+    expect(e == (0 if t.cut else 4), 'mute', f'bells read where there is nothing (the shell answers SLVERR): errors {e:#x} instead of 0x4')
+
+
+@drill('exchange, error 6 never', 'any shape', 'the message is good', long=True)
+def message_that_never_comes_good(t):
+    pl = t.play(Prog())
+    x = pl.party[HOST]
+    lines = x.message(0, t.run, 0, None).copy()
+    if not t.cut:
+        lines[0][20] ^= 1                                              # the CRC
+    x.write(lines)
+    x.ring(tail=x.tail + 1)
+    pl.b.wait(20000 if t.cut else FALSE_CLOCK + 20000)
+    e = pl.b.reg(B.ERRORS)
+    expect(e == (0 if t.cut else 0x40), 'mute', f'a message that is wrong for more than {FALSE_CLOCK} cycles: errors {e:#x} instead of 0x40, {pl.b.reg(B.REREADS)} rereads')
+
+
+@drill('exchange, false error 6: who went ahead stays marked', 'any shape', 'no message has been read again', long=True)
+def message_repaired_and_then_silence(t):
+    pl = t.play(Prog())
+    x = pl.party[HOST]
+    lines = x.message(0, t.run, 0, None).copy()
+    if not t.cut:
+        x.write(lines ^ 1)
+        x.ring(tail=x.tail + 1)
+        pl.b.wait(3000)
+        expect(pl.b.reg(B.REREADS) > 0, 'mute', 'a wrong message is not read again')
+    x.write(lines)
+    x.tail += 1
+    x.ring()
+    pl.b.wait(FALSE_CLOCK + 20000)
+    e = pl.b.reg(B.ERRORS)
+    expect(e == 0, 'stops', f'the message was repaired at once, and after a long silence there are errors {e:#x}')
+
+
+# ====================================================================== a ring that is full, a lot that stops halfway
+WIDE = dict(F=2, state=False, words=1184, outs=1184, outputs=4, Q=4)    # four lots of 37 lines each Vcycle: 7 Vcycles are more than the ring (512) and the buffer (508) can hold
+
+
+def stuck_halfway(t, vcycles=7, **k):
+    """the host does not free the ring: it fills, then the buffer of the exchange, and the machine, that has finished its run, keeps lines to send, in the middle of a lot"""
+    pl = t.play(Prog(**{**WIDE, **k}))
+    pl.load(t.run)
+    pl.party[HOST].cap = 0
+    pl.start(t.run, vcycles)
+    calm(pl)
+    wait_stop(pl)
+    pl.halfway = sum(pl.arrived.values()) + 510 // max(pl.p.lines)      # its number, in the order in which they leave
+    return pl
+
+
+def that_lot(pl):
+    """the lot that has stopped halfway: (which of the table, Vcycle)"""
+    order = [i for i in pl.mine if pl.p.lots[i]['type'] == 'uscita']
+    return order[pl.halfway % len(order)], pl.halfway // len(order)
+
+
+def what_comes(pl, cycles=30000):
+    """the messages that come out of a machine whose lots do not follow the program any more: [(to, message)]. All good ones: who reads throws the others away"""
+    out, last = [], pl.b.cycle
+    pl.party[HOST].cap = None
+    while pl.b.cycle - last < cycles:
+        for p, x in pl.party.items():
+            got = [m for m in x.read() if m.lines]
+            out += [(p, m) for m in got]
+            if got:
+                last = pl.b.cycle
+            x.got.clear()
+            x.ring()
+        pl.b.wait(20)
+    return out
+
+
+@drill('exchange, outgoing buffer without margin', 'the lots in flight of one FPGA (Q copies) are more than a ring of 512 lines and the buffer of the exchange', 'the ring has always room', F=2)
+def everything_full_and_then_free(t):
+    pl = stuck_halfway(t) if not t.cut else t.play(Prog(**WIDE))
+    if t.cut:
+        pl.load(t.run)
+        pl.start(t.run, 7)
+    pl.party[HOST].cap = None
+    pl.play()
+    pl.finish()
+
+
+@drill(['exchange, lot number that changes halfway', 'exchange, destination that changes in the middle of a lot'], 'as everything_full_and_then_free', 'the table changes for a lot that has not begun', F=2)
+def table_rewritten_in_the_middle_of_a_lot(t):
+    for what in ('number', 'destination'):
+        pl = stuck_halfway(t)
+        i, k = that_lot(pl)
+        other = next(p for p in pl.who if p != HOST)
+        if t.cut:                                                      # the one before is already in the buffer: nobody is halfway there
+            i = pl.mine[pl.mine.index(i) - 1]
+        departure(pl, i, **(dict(tag=60) if what == 'number' else dict(to=other)))
+        got = what_comes(pl)
+        e = pl.b.reg(B.ERRORS)
+        mixed = [(p, m.lot, m.k) for p, m in got if m.k == k and (m.lot == 60 or p == other)]
+        expect(not mixed, 'silent', f'a lot has changed {what} halfway, and it arrives as a good one: {mixed}; errors {e:#x}')
+        expect(e == (0 if t.cut else 0x10), 'mute', f'a lot changes {what} halfway: errors {e:#x} instead of 0x10')
+
+
+@drill(['exchange, a lot that does not start from line 0', 'exchange, a wrong lot starts again halfway'], 'as everything_full_and_then_free', 'the cores are reset too, as the contract says', F=2)
+def exchange_off_and_on_in_the_middle_of_a_lot(t):
+    pl = stuck_halfway(t)
+    b = pl.b
+    i, k = that_lot(pl)
+    b.off()
+    if t.cut:
+        b.reset_cores()
+    b.on()
+    for x in pl.party.values():
+        x.start()
+    got = what_comes(pl)
+    e, again = regs(b, B.ERRORS, B.REREADS)
+    left = 4 * 7 - pl.halfway - 1
+    stuck = [p for p, x in pl.party.items() if x.head != x.seen]
+    expect(e == (0 if t.cut else 0x10), 'mute', f'the rest of a lot, without its beginning: errors {e:#x} instead of 0x10')
+    expect(not stuck, 'stops', f'the rest of a lot, without its beginning, has been sent: {stuck} cannot read it, and stays there')
+    expect(len(got) == (0 if t.cut else left), 'stops', f'{len(got)} lots after that one instead of {left}')
+    for p, m in got:
+        i = pl.by_number[p, m.lot]
+        words = pl.p.lot_words(i, m.k, *pl.at(m.k))
+        expect((m.data[:len(words)] == words).all(), 'silent', f'lot {i} of Vcycle {m.k} has wrong words')
+
+
+@drill('exchange, `idle` in the middle of a lot', 'as everything_full_and_then_free', 'the cores are not reset', F=2)
+def idle_with_half_a_lot(t):
+    """the cores are reset with a lot halfway: the exchange has lines that it will never be able to send, and must not say that there is nothing left"""
+    pl = stuck_halfway(t)
+    if not t.cut:
+        pl.b.reset_cores()
+        what_comes(pl)
+    s = pl.b.reg(B.STATUS)
+    expect(not s & B.IDLE, 'mute', f'half a lot is still in the exchange, and the status says that there is nothing to send: {s:#x}')
+
+
+def false_credits(pl, upto):
+    """the host gives back copies that it has not read: the machine goes on, and its queue of lots goes all the way round"""
+    given, x = 0, pl.party[HOST]
+    begin = pl.b.cycle
+    while True:
+        done = machine(pl.b, B.M_DONE) - pl.done_before
+        while given < min(done - 1, upto):
+            x.send(0, 0, 0, None, [pl.p.lots[i]['at_from'] for i in pl.mine])
+            given += 1
+        if done >= pl.end and machine(pl.b, B.M_STATE) == 0:
+            return
+        expect(pl.b.cycle - begin < 2_000_000, 'stops', 'the machine does not go on with its credits')
+        pl.b.wait(200)
+
+
+@drill(['exchange, k that changes halfway', 'exchange, run that changes halfway'], 'as everything_full_and_then_free, and lots per Vcycle that divide the queue of the lots (256)',
+       'no credit is false', long=True, F=2)
+def queue_of_lots_that_goes_round(t):
+    """A host that lies about its credits. The queue of the lots to send (256 places) is written over while the first one is halfway: the second half has the Vcycle, or the run, of
+    another. The exchange is the last one that can say so."""
+    each = 4
+    for what in ('k', 'run'):
+        pl = t.play(Prog(**{**WIDE, 'inputs': 0}), j0=200)
+        pl.load(t.run)
+        x = pl.party[HOST]
+        x.cap = 0
+        first = 13 + 510 // 37                                         # 13 messages fill the ring, then the buffer
+        k = first // each
+        more = 0 if t.cut else 256 // each
+        if what == 'k':
+            pl.start(t.run, 7 if t.cut else k + more + 1)
+            if t.cut:
+                calm(pl)
+            else:
+                false_credits(pl, 1 << 30)
+        else:
+            pl.start(t.run, 7)
+            calm(pl)
+            wait_stop(pl)
+            if not t.cut:
+                other = t.next_run()
+                x.send(0, 0, 0, None, [pl.p.lots[i]['at_from'] for i in pl.mine])
+                begun = pl.b.get(REG(B.M_DONE))
+                back = 7 - (k + more) + k                               # the Vcycle from which the new run starts, so that its lot number first + 256 has the same k
+                pl.b.put(REG(B.M_J), pl.j0 + back)
+                pl.b.load([(a, d) for a, d in pl.image(other) if a == REG(B.M_RUN)])
+                pl.done_before, pl.end, pl.runs = begun, k + more + 1 - 7, []
+                pl.b.put(REG(B.M_N), pl.end)
+                pl.b.put(REG(B.M_START), other)
+                for _ in range(2):
+                    x.send(0, 0, 0, None, [pl.p.lots[i]['at_from'] for i in pl.mine])
+                false_credits(pl, 1 << 30)
+        x.cap = None
+        for _ in range(3000):
+            x.read()
+            x.ring()
+            pl.b.wait(20)
+        e = pl.b.reg(B.ERRORS)
+        expect(e == (0 if t.cut else 0x10), 'mute', f'a lot with lines of two different {"Vcycles" if what == "k" else "runs"}: errors {e:#x} instead of 0x10')
+
+
+@drill(['exchange, a lot of 256 lines goes through', 'exchange, the lines of a discarded lot stay in the buffer'], 'any shape', 'the lot has its lines')
+def lot_of_no_lines(t):
+    """a line of the table of the departures with 0 lines: the machine counts 256 of them, and the exchange throws them away, and says so. The other lots go on"""
+    pl = t.play(Prog(outputs=2, Q=2))
+    pl.load(t.run)
+    i = [i for i in pl.mine if pl.p.lots[i]['type'] == 'uscita'][0]
+    if not t.cut:
+        departure(pl, i, lines=0)
+        pl.skip, pl.known = {i}, (0, 0x10)
+    pl.start(t.run, 2)
+    pl.play()
+    pl.finish()
+    e = pl.b.reg(B.ERRORS)
+    expect(e == (0 if t.cut else 0x10), 'mute', f'a lot of 256 lines: errors {e:#x} instead of 0x10')
+
+
+@drill('exchange, a wrong line for itself goes through', 'any shape', 'the lot goes to the host')
+def wrong_lot_for_itself(t):
+    """the same, and the lot is for the FPGA itself: its last line must not come in, so the machine must not get a whole lot, nor give a credit for it"""
+    pl = t.play(Prog())
+    pl.load(t.run)
+    i = [i for i in pl.mine if pl.p.lots[i]['type'] == 'uscita'][0]
+    theirs = inputs_of(pl)[0]
+    departure(pl, i, lines=0, **({} if t.cut else dict(to=pl.real, tag=pl.p.lots[theirs]['at_to'])))
+    pl.skip, pl.known = {i}, (0, 0x10)
+    pl.start(t.run, 1)
+    pl.play()
+    pl.finish(state=False)
+    loops(pl, 6000)                                                    # a credit too many is seen here
+    e = pl.b.reg(B.ERRORS)
+    expect(e == 0x10, 'mute', f'a lot of 256 lines: errors {e:#x} instead of 0x10')
+
+
+@drill(['exchange, message without room in the ring', 'exchange, register 23: one cycle out of four', 'exchange, register 19 always 0'],
+       'as everything_full_and_then_free', 'the host reads', F=2)
+def host_that_does_not_read(t):
+    pl = t.play(Prog(**WIDE), times=QUIET)
+    host = pl.party[HOST]
+    pl.load(t.run)
+    host.deaf = not t.cut
+    pl.start(t.run, 4)
+    for _ in range(0 if t.cut else 1500):
+        pl.loop()
+        host.look()                                                    # it raises Broken if the bell goes beyond the ring
+    if not t.cut:
+        a = pl.b.reg(B.NO_ROOM)
+        begin = pl.b.cycle
+        pl.b.wait(8000)
+        b, cycles = pl.b.reg(B.NO_ROOM), pl.b.cycle - begin
+        expect((b - a) > 0.9 * cycles, 'mute', f'a message without room for {cycles} cycles, and register 23 has counted {b - a} of them')
+        expect(pl.b.reg(B.BELLS) > 0, 'mute', 'the bells have rung, and register 19 has counted none')
+    host.deaf = False
+    pl.play()
+    pl.finish()
+
+
+@drill('core, raccolta: copie oltre Q', '64 output lots; the exchange that takes at most about 60 of them in advance', 'the host always reads', F=2)
+def copies_beyond_q(t):
+    """Q = 2. The ring fills just after lot 0 of Vcycle 3: lot 0 gets its credits and goes on, and lot 1, the last one to leave, is still in the memory of the machine two Vcycles
+    later. A copy of lot 0 beyond the second place is written over it."""
+    pl = t.play(Prog(F=2, state=False, inputs=0, words=40, outs=40, outputs=64, order=(0, *range(2, 64), 1)), times=QUIET)
+    pl.load(t.run)
+    host = pl.party[HOST]
+    if not t.cut:
+        host.cap = 3 * (64 * 3 + 1) - host.size                        # 3 lines each message
+    pl.start(t.run, 7)
+    calm(pl)
+    host.cap = None
+    pl.play()
+    pl.finish()
+
+
+@drill('exchange, one credit more than 16', '5 input lots for one FPGA, Q = 4', 'the host always gives the ring back', F=2)
+def more_than_16_credits_waiting(t):
+    pl = t.play(Prog(F=2, state=False, words=288, inputs=10, split=5, outs=288, Q=4))
+    pl.load(t.run)
+    pl.start(t.run, 70)
+    if not t.cut:
+        pl.party[HOST].cap = 0
+        calm(pl)
+    pl.party[HOST].cap = None
+    pl.play()
+    pl.finish()
+
+
+@drill(['exchange, the credits alone leave only when there are no lots', 'exchange, the credits for who has no room stop the others'], '3 FPGAs', 'every ring has room')
+def one_ring_full_and_credits_for_the_others(t):
+    """the first of the fakes does not free its ring. The lots stop (they are in one queue), but the credits of the lots already used must still get to the others"""
+    pl = t.play(Prog(words=288, inputs=2, outs=2))
+    first = pl.who[0]
+    pl.load(t.run)
+    if not t.cut:
+        pl.party[first].cap = 0
+    pl.start(t.run, 90)
+    if t.cut:
+        pl.play()
+        return pl.finish()
+    calm(pl)
+    j = machine(pl.b, B.M_J)
+    for i in pl.theirs:
+        owed = pl.flying[i] - max(0, pl.next[i] - j)                   # the lots of the Vcycles before j have been used
+        if pl.p.lots[i]['frm'] != first:
+            expect(owed <= 0, 'stops', f'the ring of {first} is full, and {owed} credits for {pl.p.lots[i]["frm"]} do not leave: it would wait for them for ever')
+    pl.party[first].cap = None
+    pl.play()
+    pl.finish()

@@ -38,9 +38,15 @@ int b_open(void *b, int a) {
 }
 uint8_t *b_page(void *b, int reader) { auto &x = *(RealCores *)b; return reader == 8 || reader < x.N ? x.m.host.virt[reader] : &x.mem.m[(size_t)reader * XS_PAGE]; }
 uint64_t b_phys(void *b, int reader) { auto &x = *(RealCores *)b; return x.mem.base + (uint64_t)(b_page(b, reader) - x.mem.m.data()); }
+// the exchange has been turned on again: the referee starts again too
+void b_again(void *b, int session) {
+  auto &x = *(RealCores *)b; auto zones = x.mem.zone_of; int n = x.mem.n;
+  x.m.host.session = (uint16_t)session; uint64_t phys[9]; for (int i = 0; i < 9; i++) phys[i] = zones[i];
+  x.mem.layout(n, x.m.host.a, 0, phys);
+}
 int b_session(void *b) { return ((RealCores *)b)->m.host.session; }
 uint32_t b_crc(uint32_t s, const uint8_t *d, long n) { return fnxs_crc(s, d, (size_t)n); }
-int b_steps(void *b, long n) { return attempt((RealCores *)b, [&](RealCores &x) { while (n-- > 0) go(x); return 0; }); }
+int b_steps(void *b, long n) { return attempt((RealCores *)b, [&](RealCores &x) { x.referee(); while (n-- > 0) go(x); return 0; }); }
 uint64_t b_cycle(void *b) { return ((RealCores *)b)->mem.cycle; }
 // one access to the host port of the machine, with everything else going on. Three cycles in between, at least: one access at a time
 int b_port(void *b, uint32_t a, int we, uint64_t d, uint64_t *out) {
@@ -57,7 +63,11 @@ int b_reg(void *b, int reg, int we, uint32_t v, uint32_t *out) {
   return attempt((RealCores *)b, [&](RealCores &x) { *out = ocl_access(*x.x, 0x200 + 4 * (uint32_t)reg, we, v, [&] { go(x); }); return 0; });
 }
 int b_core_reset(void *b, int cycles) { return attempt((RealCores *)b, [&](RealCores &x) { x.x->rst_core = 1; while (cycles-- > 0) go(x); x.x->rst_core = 0; go(x); return 0; }); }
-int b_load(void *b, long n, const uint32_t *a, const uint64_t *d) { return attempt((RealCores *)b, [&](RealCores &x) { for (long i = 0; i < n; i++) x.port(a[i], true, d[i]); return 0; }); }
+int b_load(void *b, long n, const uint32_t *a, const uint64_t *d) { return attempt((RealCores *)b, [&](RealCores &x) {                             // one write per cycle, as the window of the shell gives them
+    for (long i = 0; i < n; i++) { x.x->h_req = x.x->h_we = 1; x.x->h_addr = a[i]; x.x->h_wd = d[i]; x.alone(); }
+    quiet_port(x); for (int i = 0; i < 12; i++) x.alone();
+    return 0; });
+}
 int b_dump(void *b, long n, const uint32_t *a, uint64_t *d) { return attempt((RealCores *)b, [&](RealCores &x) { for (long i = 0; i < n; i++) d[i] = x.port(a[i], false, 0); return 0; }); }
 // what only the bus can do: 0 no write address taken, 1 no write data taken, 2 longest wait of the answer to a write, 3 reads taken at once, 4 `ready` in how many cycles out of 8
 void b_bus(void *b, int what, int v) {

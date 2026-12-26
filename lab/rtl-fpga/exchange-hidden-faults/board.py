@@ -22,7 +22,7 @@ BUILD = os.path.join(rr.BUILD, 'hidden')
 FAULTS = circuit_faults.all_faults()
 HIDDEN = circuit_faults.not_shown()                        # {name: group}: the 106
 FUNCTIONS = {'b_new': (P, [I, I, U64, P]), 'b_free': (None, [P]), 'b_error': (ctypes.c_char_p, []), 'b_open': (I, [P, I]), 'b_page': (P, [P, I]), 'b_phys': (U64, [P, I]),
-             'b_session': (I, [P]), 'b_crc': (U32, [U32, P, L]), 'b_steps': (I, [P, L]), 'b_cycle': (U64, [P]), 'b_port': (I, [P, U32, I, U64, P]), 'b_posts': (I, [P, L, P, P, I]),
+             'b_session': (I, [P]), 'b_again': (None, [P, I]), 'b_crc': (U32, [U32, P, L]), 'b_steps': (I, [P, L]), 'b_cycle': (U64, [P]), 'b_port': (I, [P, U32, I, U64, P]), 'b_posts': (I, [P, L, P, P, I]),
              'b_reg': (I, [P, I, I, U32, P]), 'b_core_reset': (I, [P, I]), 'b_load': (I, [P, L, P, P]), 'b_dump': (I, [P, L, P, P]), 'b_bus': (None, [P, I, I]), 'b_lie': (None, [P, I, I]),
              'b_referee': (I, [P, ctypes.c_char_p, I]), 'b_trace': (None, [P, I]), 'b_hash': (U64, [P]), 'b_count': (U64, [P, I])}
 # what the AWS shell does with a wrong address or a wrong length (AWS_Shell_Interface_Specification.md, AXI4 Error Handling): SLVERR, and nothing reaches the memory
@@ -115,6 +115,7 @@ class Board:
         self.pages = {r: np.ctypeslib.as_array(ctypes.cast(self.v.b_page(self.b, r), ctypes.POINTER(ctypes.c_uint8)), (2 << 20,)) for r in range(9)}
         self.phys = {r: self.v.b_phys(self.b, r) for r in range(9)}
         self.spare = list(range(n, 8))
+        self.session = self.v.b_session(self.b)
         self._out, self._out32 = U64(), U32()
 
     def close(self):
@@ -129,7 +130,6 @@ class Board:
         if r:
             raise BoardFailure(self.v.b_error().decode('utf-8', 'replace'))
 
-    session = property(lambda self: self.v.b_session(self.b))
     cycle = property(lambda self: self.v.b_cycle(self.b))
 
     def wait(self, cycles):
@@ -184,9 +184,12 @@ class Board:
         if wait:
             raise BoardFailure('the exchange does not stop')
 
-    def on(self, session):
+    def on(self, session=None):
         """as fnxs_turn_on, with the memory cleared, but only for the real one"""
+        session = session or self.reg(SESSION) % 0xFFFF + 1
         for r in (*range(self.n), HOST):
             self.pages[r][:8 * (64 << self.a) + 64] = 0
+        self.session = session
+        self.v.b_again(self.b, session)
         self.set_reg(SESSION, session)
         self.set_reg(COMMAND, 1)
