@@ -66,7 +66,7 @@ lr10 su 8 FPGA, i 30 programmi con lo scambio previsto; sempre il valore di mezz
 | **Nella FPGA**, 12 programmi senza corsia (2.400 cicli) | pacchetti, 1,29-2,29 µs | **4,4-4,7×** | 4,1-4,4× |
 | | lo stesso, motore più lento del 15% | 3,9-4,2× | 3,7-3,9× |
 
-- **Con i programmi scelti in `../multi-fpga/RISULTATI.md`,** i più corti dei primi 3 semi (2.064 cicli con corsia, 2.228 senza), sono 5,0-5,4× e 4,7-5,0×; 4,4-4,8× e 4,2-4,5× con il 15%.
+- **Con i programmi scelti in `../multi-fpga/RISULTATI.md`,** i più corti dei primi 3 semi con 306 e 324 core (2.064 cicli con corsia, 2.228 senza), sono 5,0-5,4× e 4,7-5,0×; 4,4-4,8× e 4,2-4,5× con il 15%.
 - **Da dove viene il tempo dei banchi.** 17,1 e 56,9 µs sono MISURATI sul 5×5 con 22 agenti (`../uvm-packets/RISULTATI.md` §4), 36 su PicoRV32 (`lab/rtl-fpga/cocotb-k0/RISULTATI.md`), 1,29 sul 5×5 con i pacchetti (`../uvm-attach/RISULTATI.md` §5). 2,29 è 1,29 riportato alla macchina delle altre misure: è un conto. Le macchine sono diverse, e su lr10 sono tutte stime.
 - **Il tempo del banco conta da tutte e due le parti,** anche in Verilator. Con lo scambio lento (2.700 cicli) il 2,4× diventa 1,9×.
 - **Il 15%** è la vecchia stima di `../uvm-packets/` per la logica dei pacchetti. Non è misurato.
@@ -111,5 +111,6 @@ Rapporti in `gstack/`. Ogni rilievo provato è stato corretto. Pulito vuol dire 
 | 2, **pulito** | gstack `review`, con dentro la lettura cross-cutting | 0 | 0 | 1 | 4 |
 | 2, **pulito** | revisore esterno nuovo | 0 | 0 | 6 | 2 |
 | 3, solo le correzioni, **pulito** | revisore esterno nuovo | 0 | 0 | 1 | 4 |
+| 4, solo le ultime correzioni, **pulito** | revisore esterno nuovo | 0 | 0 | 1 | 1 |
 
-Gli ultimi giri hanno trovato solo dettagli. Invece di un altro giro uguale, un programma (`check_sheet.py`) rifà dai dati i numeri di questo foglio e si ferma se uno non torna.
+Gli ultimi giri hanno trovato solo dettagli. Invece di un altro giro uguale, un programma (`check_sheet.py`) rifà dai dati i numeri principali di questo foglio, tabelle comprese, e si ferma se uno non torna. Non controlla la tabella delle riletture (la rifà `sample.py`), le funzioni cocotb senza pilota (le conta `check.py`) e i numeri presi da altri fogli.

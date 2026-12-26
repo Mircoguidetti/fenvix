@@ -76,7 +76,7 @@ Pulito, con rilievi medi e bassi, corretti così:
 - **La velocità con la risposta nella FPGA** usa anch'essa il valore di mezzo dei programmi, con corsia e senza; i programmi scelti in `../multi-fpga/` sono a parte. Aggiunto lo scambio più basso stimato, 1.636 cicli.
 
 - **Che cosa vuol dire "fuori dai test"**, uguale per tutti: le cartelle `tests/`, `test/`, `seq_lib/`, i file `test_*.py` e `*_test.py`, le classi `TB`, `BaseTest`, `Test*`. Per questo `ClkenDriver` di VeeR esce: restano 204 piloti. Una sola eccezione: `test/sim/cocotb.py` di coreblocks, che è la sua libreria di banco.
-- **Numeri del foglio:** `check_sheet.py` li rifà dai dati, al posto di un altro giro di lettura.
+- **Numeri del foglio:** `check_sheet.py` rifà dai dati quelli principali, al posto di un altro giro di lettura.
 
 ## 5. Il conto della velocità
 - **Cicli:** `cycles` e `cycles_reactive` presi dalle 60 righe vere di `lab/rtl-fpga/multi-fpga/github/results/run2-86c3a8fd2.txt`. `cycles_reactive` è STIMATO dal compilatore: ultima uscita + stadi + 2 scambi + 1 − primo ingresso, più un passo di pausa non pieno. Mediana ed estremi, separati per lo scambio previsto (1.919, i numeri principali) e lento (2.700).

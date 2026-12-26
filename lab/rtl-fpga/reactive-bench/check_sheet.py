@@ -1,4 +1,4 @@
-"""Recomputes from the data the numbers written in RISULTATI.md and stops at the first sentence or row that is not there.
+"""Recomputes from the data the main numbers written in RISULTATI.md and stops at the first sentence or row that is not there.
 
 usage: python check_sheet.py   -> "N pieces of the sheet agree with the data", or the pieces that do not
 """
@@ -87,6 +87,21 @@ def pieces():
         lr10 = middle - 2 * (1919 - exchange)
         yield (f'| {name} | {it(times(2 * exchange, 250))}× | {it(times(2 * exchange - 288, 250))}-{it(times(2 * exchange - 533, 250))}× '
                f'| {it(times(lr10 - 288, 250))}-{it(times(lr10 - 533, 250))}× |')
+    computer = f'{it(times(middle, 250, 56.9))}-{it(times(middle, 250, 17.1))}'
+    lanes = [data['F answer in the FPGA', '-', f'median, {lane} 0 us, clock / 1', '250.0'] for lane in ('none', 'lane')]
+    best, slower = (f'{it(times(lanes[0], c, 2.29))}-{it(times(lanes[1], c, 1.29))}' for c in (250, 250 / 1.15))
+    yield f'porta da {computer} volte Verilator a {best}.** Le {computer} volte sono'
+    yield f'({it(times(middle, 250))} senza contarlo). Le {best} diventano {slower} se'
+    bell = f'da {it(times(middle, 250))} a {it(times(middle - 288, 250))}-{it(times(middle - 533, 250))}'
+    yield f'Leggere senza campanello porta {bell}. Con la stima più bassa dello scambio si arriva a {it(times(middle - 566 - 533, 250))}. E con un banco UVM da 17,1 µs per ciclo il tetto è {it((VERILATOR + 17.1) / 17.1)} volte'
+    yield f'di quei {enough} piloti'
+    yield f'il {it(times(middle, 250))}× diventa {it(times(data["A cycles_reactive", "2700", "median", "250.0"], 250))}×'
+    yield f'da {it(times(middle, 250, 17.1))}× a {slower.split("-")[0]}-{best.split("-")[1]}×'
+    yield f'Da {bell[3:].replace(" a ", "× a ")}× senza contare il banco; contandolo resta a {it(times(middle - 288, 250, 17.1))}-{it(times(middle - 533, 250, 17.1))}×'
+    yield (f'si tolgono 500 cicli, da {it(times(middle, 250))}× a {it(times(middle - 500, 250))}×; con il campanello tolto, '
+           f'{it(times(middle - 788, 250))}-{it(times(middle - 1033, 250))}×')
+    yield f'perdere altri {round((middle - 1099 - VERILATOR / 4 * 250) / 10) * 10} cicli circa'
+    yield f'al clock più alto visto, è {it(times(middle, 229.9, 56.9))}-{it(times(middle, 229.9, 17.1))}×'
     for aim in 4, 5.5:
         yield f'per {it(aim, 1) if aim % 1 else aim}×' + (' servono al massimo ' if aim == 4 else ' ') + dot(int(VERILATOR / aim * 250)).replace(',', '.')
 
