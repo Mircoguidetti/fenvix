@@ -168,8 +168,8 @@ def _constant(x):
 def not_safe(f, cases, engine, memories=False):
     """The registers of f (with memories, its memories too) that a bench must not write because of the cases of kept_cases: all the ones that can have a part, at
     once or after any number of cycles, in the choice of a branch. One exception, with a proof: if the only values that ever
-    enter the selector (first value, and every arm of the muxes in front of it) are constants with a branch or the selector
-    itself, no other register can give it a value without a branch, and only the selector is in the list. The rule was wider
+    enter the selector (first value, and every arm of the muxes in front of it) are the selector itself, constants with a branch, or constant
+    bits put together with bits that can be anything (_possible) where every value that comes out has a branch, no other register can give it a value without a branch, and only the selector is in the list. The rule was wider
     three times and every time a chip was found that broke it: what has no proof is not written.
     engine: {path: name in f}. A variable that is not a register: every register."""
     every, of = {r['nome'] for r in [*f.regs.values(), *(f.mems.values() if memories else ())]}, {r['nome']: i for i, r in f.regs.items()}
@@ -188,9 +188,24 @@ def not_safe(f, cases, engine, memories=False):
                 if op == 'mux':
                     todo += arguments[1:]
                 else:
-                    constant = op == 'const' and numbers[0] in values
+                    constant = _possible(f, x) <= values if op == 'concat' else op == 'const' and numbers[0] in values
             got |= {f.regs[sel]['nome']} if constant else _behind(f, sel)
     return got if memories else got & {r['nome'] for r in f.regs.values()}
+
+
+def _possible(f, x):
+    """the values that node x can have if the ones that are not constants can have any, or more than those; for a wide one {None}"""
+    op, w, arguments, numbers = f.nodi.get(x, ('', f.larghezze[x], (), ()))
+    if op == 'const':
+        return {numbers[0]}
+    if w > 6:
+        return {None}
+    if op != 'concat':
+        return set(range(1 << w))
+    got = {0}
+    for a in arguments:         # the first one has the high bits
+        got = {v << f.larghezze[a] | y for v in got for y in _possible(f, a)}
+    return got
 
 
 def _behind(f, x):

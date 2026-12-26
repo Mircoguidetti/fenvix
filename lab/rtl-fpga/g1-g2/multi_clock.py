@@ -65,7 +65,8 @@ def _with_edges(f):
     """A register with an active-high reset is read as mux(R, V, q) by the converter of N5: right only if the chip saw the edge of a reset that is 1. A
     reset that is 1 from its declaration has no edge, and the register keeps its first value until its clock. So, for each such reset with a
     register whose first value is not V, E becomes `R and not R at the tick before (1 at the start)`, the form of an active-low one. Done here,
-    before abbassa.py: where E is not R it keeps `R at the edge of the clock gives V` in the next value. f as it is, if no reset needs it."""
+    before abbassa.py: where E is not R it keeps `R at the edge of the clock gives V` in the next value. f as it is, if no reset needs it.
+    The circuits with a memory filled from a file do not come here: the converter of N5 does not take them."""
     ports = {i: n for i, n, _w in f.ingressi}
     high = {q: r for q, (r, _v, e) in f.areset.items() if r in ports and e == r}
     need = dict.fromkeys(r for q, r in high.items() if f.nodi[f.areset[q][1]][3][0] % (1 << f.regs[q]['larghezza']) != f.regs[q]['init'])
@@ -87,11 +88,11 @@ def _with_edges(f):
         x = line.split()
         e = reads.get(x[0]) if line.startswith('%') else resets.get(x[1]) if x[:1] == ['areset'] else None
         out.append(line if e is None else ' '.join([*x[:4], f'%{e}', *x[5:]]))
-    # the new lines in front of the first one of their kind; `reg` before the images, which come after all the registers
+    # the new lines in front of the first one of their kind; `reg` before the operations
     for first, lines in (('reg ', registers), ('%', operations), ('next ', nexts), ('dom ', domains)):
         at = next(i for i, x in enumerate(out) if x.startswith(first))
         out[at:at] = lines
-    return FNX2.leggi_testo('\n'.join(out), images=True)
+    return FNX2.leggi_testo('\n'.join(out))
 
 
 class Multi:

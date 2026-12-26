@@ -1,5 +1,5 @@
 """What must not be written, and why:
-- kept.v and every.v: a word of `m` chooses the branch of a `full_case` that the converter needs, so `m` can only be read; `free` can be
+- kept.v, every.v and part.v: a word of `m` chooses the branch of a `full_case` that the converter needs, so `m` can only be read; `free` can be
   written only where the selector is a register. Without that rule the random check of deposit_check.cpp must find `m` alone;
 - a memory filled from a file: refused; the other memories of that program: written, but refused if it has reads done one cycle before too;
 - a program with those reads and without their addresses (fnxn_early): refused; with a wrong address: refused before anything is written;
@@ -67,7 +67,7 @@ def written(e, name, entry, value):
 def main():
     work = os.path.abspath(sys.argv[1])
     os.makedirs(work, exist_ok=True)
-    for top, closed in (('kept', {'m'}), ('every', {'m', 'free'})):
+    for top, closed in (('kept', {'m'}), ('every', {'m', 'free'}), ('part', {'m'})):
         chip = os.path.join(HERE, 'chips', f'{top}.v')
         f, _r, places = PR.fewest_kept(chip, top)
         p, fnxm, _i = PR.prepara(f, f'{work}/{top}', top)
@@ -108,9 +108,11 @@ def main():
         check(isinstance(x, ER.EarlyError), f'early_reads.py with another circuit: {x}')
     # the same chip with a memory filled from a file
     number = next(i for i, m in f.mems.items() if m['nome'] == 'c')
-    lines = f.testo().replace('fnxir 0\n', 'fnxir 100\n').split('\n')
+    lines = f.testo().split('\n')
+    assert lines[0].split()[1] == '0'
+    lines[0] = lines[0][:-1] + '100'       # the version with images
     at = max(i for i, x in enumerate(lines) if x.startswith(('mem ', 'reg ', 'in '))) + 1
-    lines[at:at] = [f'image %{number} loadable hex 0 - - - -', f'words %{number} 0 ' + ' '.join(str(k % 10) for k in range(16))]
+    lines[at:at] = [f'image %{number} loadable hex 0 0 - - -', f'words %{number} 0 ' + ' '.join(str(k % 10) for k in range(16))]
     for n in (1, 2):
         g = PR.fnx_da_testo('\n'.join(lines))
         p, fnxm, info = PR.prepara(g, f'{work}/image{n}', 'chain', F=n)

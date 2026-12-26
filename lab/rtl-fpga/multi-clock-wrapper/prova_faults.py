@@ -44,7 +44,7 @@ FAULTS = {
     'a reset at 1 from the start is taken for one that has just come':
         (M, "    if not need:\n        return f\n", "    return f\n", 'l,declared_1'),
     'an early fall of a reset does not reach the engine':
-        (M, "if (fnx_a_{k} && fnxg_{top}_reset(", "if (0 && fnxg_{top}_reset(", 'n1,falls_early'),
+        (M, "if (fnx_a_{k} && fnxg_{top}_reset(", "if (0 && fnxg_{top}_reset(", 'falls_early'),
     'a reset given and taken away before the first edge is not seen':
         (M, "f\"fnx_a_{k} && {x.port} !== ", "f\"0 && {x.port} !== ", 'pulse_early,pulse_early_low'),
     'a change with the edge is not seen when time does not go on':

@@ -68,9 +68,10 @@ def expected(first, data):
     return got
 
 
-def run(command, log):
-    with open(log, 'w') as fh:
-        return subprocess.Popen(command, stdout=fh, stderr=subprocess.STDOUT)
+def run(command, log, errors=None):
+    """errors: another file for stderr, where the wrapper writes its messages: in the same file they can cut a line of the bench"""
+    with open(log, 'w') as fh, open(errors or os.devnull, 'w') as other:
+        return subprocess.Popen(command, stdout=fh, stderr=other if errors else subprocess.STDOUT)
 
 
 def main():
@@ -97,7 +98,7 @@ def main():
     for k, p in going.items():
         if p.wait():
             sys.exit(f'{k} does not build, see {work}/{k}.log')
-    going = {k: run([f'{work}/{k}/Vtb', '+UVM_NO_RELNOTES', f'+PROGRAM={work}/p'], f'{work}/{k}.txt') for k in builds}
+    going = {k: run([f'{work}/{k}/Vtb', '+UVM_NO_RELNOTES', f'+PROGRAM={work}/p'], f'{work}/{k}.txt', f'{work}/{k}.err') for k in builds}
     lines, wrong = {}, 0
     for k, p in going.items():
         rc, text = p.wait(), open(f'{work}/{k}.txt').read()
