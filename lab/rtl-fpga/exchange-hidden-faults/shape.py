@@ -7,6 +7,6 @@ W, NO_MEMORY = 64, 1 << 8
 LIM = dict(board.C4.LIMITI, DT=CONF['DT'], SENZA_MEM=NO_MEMORY)
 
 
-def build(fault):
-    board.library(CONF, W, LIM, fault)
+def build(fault, crossing=False):
+    board.library(CONF, W, LIM, fault, crossing)
     return fault

@@ -16,7 +16,7 @@ def one(job):
     seen, t = drills.run(name, fault=fault, real=real, seed=seed, run=run, cut=kind == 'cut')
     referee = t.b.referee() if t.b else (0, '')
     row = dict(kind=kind, drill=name, fault=fault, real=real, seed=seed, run=run, seen=seen and seen.kind, text=seen and seen.text, referee=referee[1] if referee[0] else None,
-               cycles=t.b.cycle if t.b else 0, seconds=round(time.time() - begin, 1), programs=t.programs)
+               cycles=t.b.cycle if t.b else 0, seconds=round(time.time() - begin, 1), programs=t.programs, version=drills.version())
     return row
 
 

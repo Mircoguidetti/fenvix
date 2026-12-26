@@ -325,7 +325,7 @@ def one(job):
         seen, t = drills.run(name, fault=f, real=real, seed=seed, run=run, trace=True)
         out.append((seen and f'{seen.kind}: {seen.text}', t.traces + [t.b.trace()], t.b.cycle, t.b.referee()))
     (r, a, _, ref), (f, b, cycles, _) = out
-    return dict(fault=fault, stimulus=name, real=real, seed=seed, run=run, right=r or (f'referee: {ref[1]}' if ref[0] else None), seen=f, same=a == b, cycles=cycles, programs=t.programs, seconds=round(time.time() - begin, 1))
+    return dict(fault=fault, stimulus=name, real=real, seed=seed, run=run, right=r or (f'referee: {ref[1]}' if ref[0] else None), seen=f, same=a == b, cycles=cycles, programs=t.programs, version=drills.version(), seconds=round(time.time() - begin, 1))
 
 
 def jobs(words=(), seeds=2):

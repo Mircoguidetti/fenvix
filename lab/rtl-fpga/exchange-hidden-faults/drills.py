@@ -6,6 +6,7 @@ A drill touches only what a program on the board can touch: registers, the host 
   bus_...     needs something that only the shell can do (SLVERR on a good address, a channel that stands still): on a real FPGA nobody can ask for it;
   clocks_...  needs a circuit whose cores have a slower clock than the exchange (CROSSING = 1): with one clock its faults do nothing."""
 import functools
+import os
 import random
 
 import board as B
@@ -40,6 +41,14 @@ def drill(sees, needs, cut, F=3, long=False, nowhere=False, blind=()):
         DRILLS[f.__name__] = f
         return f
     return keep
+
+
+@functools.lru_cache(None)
+def version():
+    """of the drills and of the bench, and of the circuit: a saved run says something only about these"""
+    sha = B.real_cores.motore4.sha
+    ours = [os.path.join(B.HERE, n) for n in ('board.py', 'party.py', 'play.py', 'family.py', 'shape.py', 'drills.py', 'refute.py', os.path.join('bench', 'board.cpp'))]
+    return f'{sha(*ours)} {sha(*B.sources(None, B.BUILD))}'
 
 
 def expect(good, kind, text):
@@ -510,10 +519,15 @@ def credit_for_who_is_not_there(t):
     expect(not dirty(), 'silent', f'pages written: {dirty()}')
 
 
-@drill(['exchange, bells repeated also to who is not there', 'exchange, myself like any other participant'], 'fewer than 8 FPGAs', 'nobody waits for the repetition')
+@drill(['exchange, bells repeated also to who is not there', 'exchange, myself like any other participant'], 'fewer than 8 FPGAs', 'the exchange is off')
 def bells_only_for_who_is_there(t):
     pl, dirty = with_absent(t, Prog(), lambda pl: None)
-    pl.b.wait(100 if t.cut else 12000)
+    if t.cut:
+        pl.b.off()
+        pl.b.wait(3000)
+        for p in (5, 6):
+            pl.b.pages[p][:] = 0
+    pl.b.wait(12000)
     expect(not dirty(), 'silent', f'a bell written in a page of nobody (5: an FPGA that is not there, 6: the address that the registers give for itself): {dirty()}')
 
 
@@ -837,7 +851,7 @@ def one_ring_full_and_credits_for_the_others(t):
     if t.cut:
         pl.play()
         return pl.finish()
-    calm(pl)
+    calm(pl, 15000)                                                    # the machine goes on for a few Vcycles more, unseen, and then the credits wait 5,000 cycles
     j = machine(pl.b, B.M_J)
     for i in pl.theirs:
         owed = pl.flying[i] - max(0, pl.next[i] - j)                   # the lots of the Vcycles before j have been used

@@ -9,7 +9,8 @@ Rules: 1. every fault of not_shown.txt has a row, and nobody else;
           can do: they do not count, and their faults go in the exceptions;
        4. that drill sees it in every run, except those `timing_`: these go by attempts, and the table says in how many runs out of how many;
        5. without its ingredient the drill does not see the fault, in any run;
-       6. the right circuit passes every drill, with and without the ingredient, with every FPGA in the place of the real one, from both starts, without a word from the referee of the bus."""
+       6. the runs are of the drills and of the circuit that are in the repository now;
+       7. the right circuit passes every drill, with and without the ingredient, with every FPGA in the place of the real one, from both starts, without a word from the referee of the bus."""
 import argparse
 import collections
 import json
@@ -135,7 +136,11 @@ if __name__ == '__main__':
         sys.exit(print(f'ok: {len(B.HIDDEN)} faults, {len(B.HIDDEN) - len(refute.REASONS)} in {len(drills.DRILLS) - len(refute.STIMULI)} drills, {len(refute.REASONS)} with a reason and {len(refute.STIMULI)} stimuli against it'))
     if not a.refutations:
         p.error('both files are needed')
-    t = table(read(a.results), read(a.refutations))
+    rows, tries = read(a.results), read(a.refutations)
+    old = {x['version'] for x in rows + tries} - {drills.version()}
+    if old:
+        stop(f'runs of another version of the drills or of the circuit: {old}, today it is {drills.version()}')
+    t = table(rows, tries)
     if a.table:
         with open(a.table, 'w', encoding='utf-8') as f:
             f.write(markdown(t))
