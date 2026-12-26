@@ -1,12 +1,13 @@
 """multi-fpga/run_chip.py for programs with early reads too: a program of `compile_multi.py --keep-dead-state` against the chip it comes from, from random states.
 
-    python run_early.py CHIP.fnx NAME --work FOLDER [--cycles 30] [--seed 1] [--every 10] [--fault stale|bit]
+    python run_early.py CHIP.fnx NAME --work FOLDER [--cycles 30] [--seed 1] [--every 10] [--fault stale|bit] [--whole WHOLE.fnx]
 
 A register `anticipa/N` holds the word that a read of the chip will ask for in this cycle. The chip does not have it, so when the other registers are set at random it
 is worked out again, as a host has to do (ISA-v4.md 6.3): `derived.cones` of the circuit that the reads were taken from, `derived.values` on the registers and memories
 of the PROGRAM. After every cycle each of them has to hold the word that its address says. FOLDER: `--work` of the compiler, for its list of reads.
 --fault: a mistake put in on purpose, that must be seen. stale: the early reads are left as they were at one random state (one alone is often
 not looked at by the chip in that cycle); bit: one bit of one register after cycle 5.
+--whole: the chip that CHIP.fnx was cut from by trim.py. The program is checked against it; only the names of CHIP.fnx.removed.txt may be missing.
 Says also which memories are read early: one of the packet logic, that UVM writes while the engine stands still, is refused.
 """
 import argparse
@@ -33,7 +34,7 @@ import work_folder  # noqa: E402
 class Early:
     """the early reads of a finished program: how to work them out, and whether they are right"""
 
-    def __init__(self, chip, work, m, trimmed):
+    def __init__(self, chip, work, m, trimmed=False):
         self.m, names = m, [n for n in m.doc['registri'] if n.startswith(anticipa.PREFISSO)]
         reads = work_folder.read(os.path.join(work, 'front.pkl'))[1].reads
         if sorted(reads.values()) != sorted(names):
@@ -112,12 +113,17 @@ def main():
     a.add_argument('--every', type=int, default=10)
     a.add_argument('--fault', choices=('stale', 'bit'))
     a.add_argument('--keep', help='the run of the chip: written there if it is missing, used again if it is there (same chip, cycles, seed and --every)')
+    a.add_argument('--whole')
     x = a.parse_args()
     with open(x.name + '.removed.txt', encoding='utf-8') as f:
         removed = set(f.read().split('\n')) - {''}
+    trimmed = bool(removed)
+    if x.whole:
+        with open(x.chip + '.removed.txt', encoding='utf-8') as f:
+            removed |= set(f.read().split('\n')) - {''}
     with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(x.name))) as d:
         ours, theirs = os.path.join(d, 'program'), x.keep or os.path.join(d, 'chip')
-        jobs = [(program, (x.chip, x.name, x.work, ours, x.cycles, x.seed, x.every, x.fault, bool(removed))), (run_chip.chip, (x.chip, theirs + '.new', x.cycles, x.seed, x.every, {}))]
+        jobs = [(program, (x.chip, x.name, x.work, ours, x.cycles, x.seed, x.every, x.fault, trimmed)), (run_chip.chip, (x.whole or x.chip, theirs + '.new', x.cycles, x.seed, x.every, {}))]
         for f, args in jobs:
             if f is run_chip.chip and os.path.exists(theirs):
                 continue

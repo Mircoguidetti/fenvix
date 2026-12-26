@@ -14,13 +14,14 @@ L'esito con la corsia vale quando il suo circuito c'è: il 26/12 è su `claude/a
 **I chip.** Una sola conversione per ogni numero di agenti (`chip.sh`): 1 agente = solo i due bus, 8 = 6 core guardati, 22 = 20 core guardati, tutti su lr10 con 97 core. 0 agenti = lr10 di sempre (`219896a3`). La logica riceve `cores` = 97, i core del chip e non quelli guardati, come nella corsa di Verilator.
 **I programmi.** 8 FPGA, core a 5 stadi, scambio 1.919, `--levels 3`, memorie in un core su 4, corsia 18x17 (306 core) e senza 18x18 (324), semi 1, 2, 3 uno alla volta. Il compilatore è quello di `multi-fpga/`, non cambiato.
 **Lo stato morto.** UVM legge gli anelli per nome, quindi tutti i programmi si compilano con `--keep-dead-state`, anche quello con 0 agenti. Il programma con 0 agenti e senza stato morto è già misurato: la differenza fra i due è il costo dello stato tenuto, e si scrive a parte.
+**Cambiato il 26/12 alle 22:18 UTC, prima di leggere un solo numero di cicli con gli agenti dentro.** Il primo programma con 22 agenti e tutto lo stato morto si è fermato a metà (l'ho fermato io): il front end diceva 17.910 parole fra le FPGA contro 2.790 del chip già misurato, e una FPGA sola ne riceveva 12.827, quasi tutte dai registri del centro del chip (`system_bus_noc`), per calcolare registri che nessuno legge. MISURATO. I numeri già pubblicati (2.064 e 2.228) sono senza quello stato, quindi il confronto non sarebbe stato alla pari. Adesso `trim.py` toglie solo lo stato che **né le uscite né UVM** chiedono: tutti i registri e le memorie della logica dei pacchetti (`u_logic/`) contano come uscite. È `morti.togli` del compilatore, con la lista delle cose da osservare. Su 22 agenti toglie 12.631 fra registri e memorie; il peso della divisione scende da 88.759 a 10.201 parole. Il programma si compila con `--keep-dead-state` dal chip così ridotto e **si controlla contro il chip intero**. Con 0 agenti non c'è logica da tenere, quindi il chip ridotto è quello già misurato: i suoi 6 programmi si prendono da `lab/rtl-fpga/multi-fpga/github/results/run2-86c3a8fd2.txt` e non si rifanno (riga 3 della tabella). Le soglie e la regola non cambiano. Per chi usa il motore: un registro tolto non si può guardare per nome da UVM; se serve, si aggiunge alla lista.
 **La divisione fra le FPGA:** `words-1`. `github/split.py` toglie lo stato morto prima di dividere, quindi non va bene qui. `split_all.py` fa gli stessi passi senza toglierlo; con l'opzione per toglierlo deve ridare la divisione di `split.py`, byte per byte (`bfb3fb4a…`).
 
 | Ordine | Programmi | Quanti |
 | --- | --- | --- |
 | 1 | prova dello strumento: 0 agenti, stato morto tolto, seme 3 con la corsia (2.064) e seme 2 senza (2.228) | 2 |
 | 2 | **22 agenti**, con e senza corsia: la regola si applica qui | 6 |
-| 3 | 0 agenti, stato tenuto | 6 |
+| 3 | 0 agenti: già misurati, non si rifanno | 0 |
 | 4 | 8 e 1 agenti | 12 |
 
 Se la prova dello strumento non ridà gli stessi cicli ci si ferma e si cerca la causa. L'esito della regola si dice a Mirco appena c'è la riga 2, dicendo che le righe 3 e 4 mancano.

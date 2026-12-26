@@ -91,7 +91,7 @@ def main():
     seen = collections.defaultdict(dict)
     with open(sys.argv[1]) as h:
         for r in csv.DictReader(h):
-            if r['state'] != 'kept':                        # only the control of the instrument
+            if r['state'] != ('trim' if int(r['agents']) else 'dead'):      # without agents there is no packet logic to keep: the two are the same chip
                 continue
             seen[int(r['agents']), r['kind']][int(r['seed'])] = int(r['cycles'])
     for (n, kind), x in sorted(seen.items()):
