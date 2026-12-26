@@ -3,7 +3,7 @@
 Piano e limiti completi: `PIANO.md`. Codice: `lab/rtl-fpga/g1-g2/` (`genera.py --clock`, `multi_clock.py`). Prove: `lab/rtl-fpga/multi-clock-wrapper/`.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato (MISURATO):** le prove della tabella, fatte sul codice finale (commit @COMMIT@). Il confronto è sempre con il chip originale in Verilator 5.054.
+- **Verificato (MISURATO):** le prove della tabella, fatte sul codice finale (commit `addbe0ac`). Quattro prove (1, 3, 9 e gli ordini mescolati) sono state fatte sul commit prima, `9c4b6b72`: la sola differenza è dove il guscio con `--clock` e `--backdoor` insieme dichiara alcune variabili, e senza `--backdoor` il guscio è identico (controllato). Il confronto è sempre con il chip originale in Verilator 5.054.
 - **NON verificato:** altri simulatori oltre a Verilator; chip con più orologi più grandi di due PicoRV32; una FPGA vera (qui il motore è simulato in C++); un banco con reset asincrono e più orologi preso da un cliente.
 
 ## Che cosa fa
@@ -18,15 +18,15 @@ Le due scomodità di prima:
 ## Le prove di chiusura
 | # | Prova | Risultato |
 |---|---|---|
-| 1 | Stesso banco su chip e guscio, uscite confrontate ogni volta che qualcosa cambia, reset a caso anche fra i fronti | **Uguali** su 6 chip: sommatore pubblico (16 corse), `due.v` (16), `tre.v` (9, altre 7 fermate con un messaggio), `async_fifo` (4, altre 12 fermate), due PicoRV32 su due orologi (16), Rocket piccolo **originale** con i suoi reset asincroni (16). @TREFIFO@ |
-| 2 | Banco UVM pubblico del sommatore, non cambiato | @UVM@ |
+| 1 | Stesso banco su chip e guscio, uscite confrontate ogni volta che qualcosa cambia, reset a caso anche fra i fronti | **Uguali** su 6 chip: sommatore pubblico (16 corse), `due.v` (16), `tre.v` (9, altre 7 fermate con un messaggio), `async_fifo` (4, altre 12 fermate), due PicoRV32 su due orologi (16), Rocket piccolo **originale** con i suoi reset asincroni (16). Le fermate sono giuste: quel banco cambia a caso un ingresso con `=` nel fronte che lo legge (limite 1) |
+| 2 | Banco UVM pubblico del sommatore, non cambiato | Con 3 semi le stesse 57 righe di messaggi del chip, 0 errori; con il chip guasto 18 errori, come il chip vero |
 | 3 | Le 25 forme di banco di N5, più 21 chieste dai revisori | 46 su 46 giuste: le 13 buone di N5 danno i valori del chip, le 12 da fermare si fermano |
-| 4 | Chip a caso con 1, 2 e 3 orologi | @FUZZ@ Il confronto a caso di `genera.py` copre questi chip e resta acceso |
+| 4 | Chip a caso con 1, 2 e 3 orologi | 60 chip, 316.907 istanti confrontati: 378 corse uguali e 66 fermate con un messaggio, su 56 chip; 3 chip rifiutati dal traduttore e 1 fermato in tutte le corse. **Mai un valore diverso senza messaggio.** Il confronto a caso di `genera.py` copre questi chip e resta acceso |
 | 5 | Accesso per nome | Rocket originale: 1.000 cicli, 943 scritture, 640 registri e 35 memorie riletti due volte per ciclo, tutto uguale al chip. Ora anche i 3 registri con reset asincrono hanno un nome |
 | 6 | Un chip a un orologio non cambia | @SAME@ |
-| 7 | Lettura veloce e `-D` | @READ@ `-D`: 7 prove su 7 |
-| 8 | Guasti messi apposta nel codice nuovo | @FAULTS@ |
-| 9 | Prove di G1-G3, registri per nome, P0 e P1 | @NINE@ |
+| 7 | Lettura veloce e `-D` | Stesso esito di prima su 4 chip, buoni e con un guasto (8 prove su 8). Con 1.500 registri rileggere lo stato costa 1,4 ms invece di 3,9 (misurato con la macchina occupata, le due versioni insieme); sui chip piccoli il tempo totale non cambia, perché lo decide la costruzione di Verilator. `-D`: 7 prove su 7 |
+| 8 | Guasti messi apposta nel codice nuovo | 23 guasti, 23 visti |
+| 9 | Prove di G1-G3, registri per nome, P0 e P1 | `rifai_g12.sh`: 17 passi su 17, 216 casi su 216 come attesi. `rifai_uvm.sh`: tutte le parti giuste, 73 guasti su 73 visti, 60 prove con i chip di G3 su 60. P0 e P1 su 9 gusci nuovi, compreso Rocket: 0 sbagliati |
 | 10 | gstack e revisore esterno | Ultimo giro pulito per tutti e due: vedi sotto |
 
 In più:
@@ -51,7 +51,6 @@ Gli errori gravi, tutti corretti e con una prova che li vede se tornano:
 1. Un banco C++ che non fa avanzare il tempo riceveva un valore sbagliato senza messaggio.
 2. Una memoria azzerata da un reset asincrono: il traduttore perde quel reset senza dirlo. Ora `genera.py` si ferma e dice come scrivere il chip.
 3. Un reset dato e tolto nello stesso istante, in tre forme diverse.
-
 4. Trovato dalle prove finali, non dai revisori: con reset asincrono e accesso per nome insieme, il guscio usava alcune variabili prima di dichiararle. Verilator lo accetta, lo standard no. Corretto, con una prova nuova (`prova_p0_p1.py`).
 
 **Metodo cambiato dopo il giro 3.** I rilievi erano tutti dello stesso tipo, quindi ho scritto `prova_orders.py`: mescola a caso orologi, reset e ingressi nello stesso istante, in migliaia di corse brevi. Ha trovato da sola un errore che i revisori non avevano visto: un reset e un orologio che salgono insieme al tempo 0.
@@ -92,4 +91,4 @@ python3 -I prova_orders.py CARTELLA 1000   # orologi, reset e ingressi mescolati
 python3 -I fuzz_multi.py CARTELLA 1:60 300 # chip a caso
 python3 -I prova_faults.py CARTELLA        # i guasti messi apposta
 ```
-Le altre: `prova_outputs.py`, `prova_uvm_adder.sh`, `prova_rocket.py`, `prova_same.py`, `prova_reading.py`, `prova_defines.sh`, `prova_wall.py`, `prova_eval.py`; l'uso è nella prima riga di ognuna.
+Le altre: `prova_p0_p1.py`, `prova_outputs.py`, `prova_uvm_adder.sh`, `prova_rocket.py`, `prova_same.py`, `prova_reading.py`, `prova_defines.sh`, `prova_wall.py`, `prova_eval.py`; l'uso è nella prima riga di ognuna.
