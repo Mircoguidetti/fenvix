@@ -1,0 +1,5 @@
+sum_all.sh with the new reader, same arguments as in uvm-ring-sum (3 cores, 3,000,000 cycles, 40,000 faults, 3 seeds): its output is identical, byte for byte, to uvm-ring-sum/results/sum-test.txt
+e30b69726b69e4be09579c4b566e99d5e6c82687e7c92f3ce9c98c80f2b0ca85  -
+sum_mutants.sh: identical to uvm-ring-sum/results/sum-mutants.txt, 19 mistakes found of 19 (one looked for with the new text of its line, stage.sh)
+taps_test 1000: SAME: 1000 trials, 321331 packets, 52 kinds of error lit of 52, 3085 questions
+taps_test 1000 with one bit changed: BREAK: 1000 trials, 322377 packets, 52 kinds of error lit of 52, 3088 questions, noticed 418
