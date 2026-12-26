@@ -61,6 +61,7 @@ D = {
     'two lanes for the same core are put together': ("e3_cv <= rst ? '0 : e2_cv & ~e2_doppia;", "e3_cv <= rst ? '0 : e2_cv;"),
     'of two lanes for the same core the first one stays': ('for (int k = i + 1; k < CN; k++)', 'for (int k = 0; k < i; k++)'),
     'an empty lane counts as double': ("if (e2_cv[k] && e2_core[k] == e2_core[i])", "if (e2_core[k] == e2_core[i])"),
+    'the cassettes are still being written and it says it is still': ("for (int d = 1; d <= DT; d++) scrive |= e4[d].v;", "for (int d = 1; d < DT; d++) scrive |= e4[d].v;"),
     # reset
     'the words of the first register are not reset': ("e2_cv[i] <= !rst && e1.v", "e2_cv[i] <= e1.v"),
     'the words of the second register are not reset': ("e3_cv <= rst ? '0 : e2_cv", "e3_cv <= e2_cv"),
@@ -78,4 +79,37 @@ D = {
     'the credits are not forgotten by the reset': ("deve[i] <= rst ? 3'd0 : deve[i]", "deve[i] <= deve[i]"),
     'the credit chosen is not forgotten by the reset': ("begin cr_v <= 1'b0; cs_v <= 1'b0;", "begin cr_v <= 1'b0;"),
 }
-FAULTS = {'collection': C, 'delivery': D}
+B = {
+    # the lanes of the beat
+    'a lane with some bytes counts as whole': ("p_piena <= p_piena >> 1;", "p_piena <= {p_piena[0], p_piena[7:1]} | ~p_vuota >> 1;"),
+    'the lanes do not move on': ("p_piena <= p_piena >> 1;", ""),
+    'an empty lane is an error': ("p_vuota <= p_vuota >> 1;", ""),
+    'a lane goes to the port over the window': ("wire        w_corsia_va = p_dentro && p_piena[0];", "wire        w_corsia_va = !p_cattivo && p_piena[0];"),
+    'a lane goes to the port in a wrong burst': ("wire        w_corsia_va = p_dentro && p_piena[0];", "wire        w_corsia_va = !p_fuori && p_piena[0];"),
+    # the address
+    'the row after is the same row': ("p_riga_dopo <= p_riga + 1;", "p_riga_dopo <= p_riga;"),
+    'the end of the window is not seen between two beats': ("p_fuori_dopo <= p_riga_dopo[57:29] != 0;", "p_fuori_dopo <= p_fuori;"),
+    'the end of the window is seen one row early': ("p_fuori_dopo <= p_riga_dopo[57:29] != 0;", "p_fuori_dopo <= p_riga_dopo[57:29] != 0 || &p_riga_dopo[28:0];"),
+    'a write over the window is not seen': ("p_fuori <= pcis_awaddr[63:35] != 0;", "p_fuori <= pcis_awaddr[62:35] != 0;"),
+    'a write over the window goes to the port': ("pcis_awsize != SIZE64 || pcis_awaddr[63:35] != 0);", "pcis_awsize != SIZE64 || pcis_awaddr[63:36] != 0);"),
+    'a read over the window is not an error': ("p_fuori <= pcis_araddr[63:35] != 0;", "p_fuori <= 1'b0;"),
+    'a read over the window goes to the port': ("pcis_arsize != SIZE64 || pcis_araddr[63:35] != 0);", "pcis_arsize != SIZE64);"),
+    'a write that is not INCR goes to the port': ("p_dentro <= !(pcis_awburst != INCR ||", "p_dentro <= !("),
+    # the beat after, taken without a pause
+    'the beat after waits for one more cycle': ("p_finisce <= p_corsia == 3'd6 && !p_ultima;", "p_finisce <= 1'b0;"),
+    'after the last beat another one is taken': ("p_finisce <= p_corsia == 3'd6 && !p_ultima;", "p_finisce <= p_corsia == 3'd6;"),
+    'the beat after is taken while the OCL has the port': ("(p_finisce && !(p_dentro && p_piena[0] && o_req));", "p_finisce;"),
+    'the beat after always waits for the OCL': ("(p_finisce && !(p_dentro && p_piena[0] && o_req));", "(p_finisce && !o_req);"),
+    # errors
+    'a lane with some bytes is not an error': ("p_dentro && !p_piena[0] && !p_vuota[0]) err_set[0]", "1'b0) err_set[0]"),
+    'a lane over the window is an error also if empty': ("!p_cattivo && p_fuori && !p_vuota[0]) err_set[1]", "!p_cattivo && p_fuori) err_set[1]"),
+    # OCL
+    'an address with a bit too many is a register of the machine': ("aw_macch <= e_macch(ocl_awaddr);", "aw_macch <= ocl_awaddr[6];"),
+    'a read with a bit too many is a register of the machine': ("ar_macch <= e_macch(ocl_araddr);", "ar_macch <= ocl_araddr[6];"),
+    'an address with a bit too many is a register of the bridge': ("aw_a <= basso(ocl_awaddr);", "aw_a <= ocl_awaddr[5:0];"),
+    'a read with a bit too many is a register of the bridge': ("ar_a <= basso(ocl_araddr);", "ar_a <= ocl_araddr[5:0];"),
+    'a register of the machine turns the errors off': ("!aw_macch && aw_a == OCL_ERRORI[5:0])", "aw_a == OCL_ERRORI[5:0])"),
+    'a register of the machine resets the cores': ("!aw_macch && aw_a == OCL_RST_CORE[5:0] &&", "aw_a == OCL_RST_CORE[5:0] &&"),
+    'a register of the machine is a command': ("(!aw_macch && aw_a == OCL_IND_CMD[5:0] &&", "(aw_a == OCL_IND_CMD[5:0] &&"),
+}
+FAULTS = {'collection': C, 'delivery': D, 'bridge': B}

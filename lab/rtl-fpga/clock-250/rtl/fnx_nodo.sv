@@ -36,7 +36,7 @@ module fnx_nodo #(
   endfunction
   // solo la riga: quello che arriva da y-1 ha già finito x, e la sua colonna non si guarda
   function automatic logic serve_y(input logic [10:0] d);
-    serve_y = 32'(d) < Y * NX || 32'(d) >= (Y + 1) * NX;
+    serve_y = int'(d) < Y * NX || int'(d) >= (Y + 1) * NX;
   endfunction
   // il numero di questo core: con la colonna giusta, "serve y" vuol dire che non è lui
   function automatic logic qui(input logic [10:0] d);

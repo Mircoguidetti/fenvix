@@ -20,11 +20,11 @@ LAB = os.path.normpath(os.path.join(HERE, '..'))
 ROOT = os.path.normpath(os.path.join(LAB, '..', '..'))
 MARK = '.made_by_stages_copy'
 S = 5
-OTHER = S + 1                                                        # the group `sizes` wants a machine where every size is another one: also the stages
+OTHER = S + 1                                                        # the group `sizes` wants a machine where every size is another one: also the stages. No test of today has 6
 RTL = {'fnx4_raccolta.sv': 'core-v4/rtl', 'fnx4_consegna.sv': 'core-v4/rtl', 'fnx_nodo.sv': 'fase3/rtl', 'fnx4_cl.sv': 'core-v4-shell/rtl'}
 
 # a module that is not there: with some of the options that the tests give to Verilator, $fatal is only a warning
-GUARD = f'  if (L != {S} && !(L == {OTHER} && CP == 128)) begin : g_guard  clock_250_wrong_number_of_stages u_guard ();  end\n'
+GUARD = f'  if (L != {S} && L != {OTHER}) begin : g_guard  clock_250_wrong_number_of_stages u_guard ();  end\n'
 # the programs of `circuits` that do not compile at 5 stages (they keep the results of random tests waiting for less than the core needs): no other may be skipped
 SKIPPED = {0, 2, 4, 7, 9, 13, 14, 16, 18, 19, 20, 24, 25, 26, 27, 28, 29, 32, 34, 35, 36, 37, 38, 39, 40, 43, 44, 45, 48, 50, 54, 55, 56, 59}
 DEFAULT = ('parameter int L = 14,', f'parameter int L = {S},')
@@ -42,9 +42,12 @@ CHANGES = {
         ('dict(NX=4, NY=3, L=14, DP=2), dict(NX=2, NY=3, L=7, DP=3, CN=2)', f'dict(NX=4, NY=3, L={S}, DP=2), dict(NX=2, NY=3, L={S}, DP=3, CN=2)'),
         ('LONTANI = dict(NX=2, NY=1, L=3,', f'LONTANI = dict(NX=2, NY=1, L={S},'), ('LENTI = dict(NX=2, NY=1, L=3,', f'LENTI = dict(NX=2, NY=1, L={S},'),
         ('SENZA = dict(NX=2, NY=2, L=4,', f'SENZA = dict(NX=2, NY=2, L={S},'), ('GRANDE = dict(NX=12, NY=8, L=14,', f'GRANDE = dict(NX=12, NY=8, L={S},'),
+        ('[(caso_attimo_avvio, (3, LONTANI))]', '[(caso_attimo_avvio, (s, LONTANI)) for s in (3, 0, 1, 2)]'),
         ("(3, 'ADD', dict(rd=11, a=10, b=1)), (17, 'XSEND', dict(slot=0, a=11))]", f"({S}, 'ADD', dict(rd=11, a=10, b=1)), (17, 'XSEND', dict(slot=0, a=11))]"),
         ("voci=[dict(casella=0, uscita=['o', 0])])], Q=4, vcpl=20,", f"voci=[dict(casella=0, uscita=['o', 0])])], Q=4, vcpl={17 + S},"),       # the last value still on its way, as with 3 stages and 20
         ('F=8, NX=2, NY=2, L=4, registri=10', f'F=8, NX=2, NY=2, L={S}, registri=10')],
+    # whether a stop that does not wait for the delivery is seen depends on the instant, so on the seed: with 3 stages the seed 3 sees it, with 5 the seeds 0, 1 and 2 (11 of the first 30)
+    'core-v4/guasti4.py': [('PROVE += [(P.caso_attimo_avvio, (3, P.LONTANI), {})]', 'PROVE += [(P.caso_attimo_avvio, (s, P.LONTANI), {}) for s in (3, 0, 1, 2)]')],
     'core-v4-shell/prove_cl4.py': [('CONF = [dict(NX=2, NY=2, L=4), dict(NX=3, NY=2, L=14)]', f'CONF = [dict(NX=2, NY=2, L={S}), dict(NX=3, NY=2, L={S})]'),
                                    ('GRANDE = dict(NX=8, NY=8, L=14,', f'GRANDE = dict(NX=8, NY=8, L={S},')],
     'core-v4-shell/banco/cl4.py': [("'-GL=4'", f"'-GL={S}'")],

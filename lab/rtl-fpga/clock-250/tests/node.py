@@ -10,8 +10,8 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 OLD, NEW = (os.path.join(HERE, *p, 'fnx_nodo.sv') for p in (('..', '..', 'fase3', 'rtl'), ('..', 'rtl')))
 GRIDS = ((8, 8), (12, 8), (16, 16), (18, 17), (17, 18), (18, 18), (19, 14), (1, 4), (4, 1))
-FAULTS = {'the rest of the low bits': ('8\'(k % NX)', '8\'(k & (NX - 1))'), 'the high bits forgotten': ('(X + NX - (64 * k) % NX) % NX', 'X'), 'the last column of a row': ('32\'(d) >= (Y + 1) * NX', '32\'(d) > (Y + 1) * NX'),
-          'the first column of a row': ('32\'(d) < Y * NX', '32\'(d) <= Y * NX'), 'the column looked at on the y input': ('ya = iy_v && !serve_y(iy_dst)', 'ya = iy_v && qui(iy_dst)'),
+FAULTS = {'the rest of the low bits': ('8\'(k % NX)', '8\'(k & (NX - 1))'), 'the high bits forgotten': ('(X + NX - (64 * k) % NX) % NX', 'X'), 'the last column of a row': ('int\'(d) >= (Y + 1) * NX', 'int\'(d) > (Y + 1) * NX'),
+          'the first column of a row': ('int\'(d) < Y * NX', 'int\'(d) <= Y * NX'), 'the column looked at on the y input': ('ya = iy_v && !serve_y(iy_dst)', 'ya = iy_v && qui(iy_dst)'),
           'the core after this one': ('== Y * NX + X;', '== Y * NX + X + 1;'), 'from x to y without looking at the core': ('xy = ix_v && !serve_x(ix_dst) && !qui(ix_dst)', 'xy = ix_v && !serve_x(ix_dst)')}
 
 
