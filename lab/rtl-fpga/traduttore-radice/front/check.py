@@ -158,9 +158,10 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
             if not left: break
         again = [x for x in found if x[2] in left]
         try:
-            if again and left <= alone and not undefined:
+            hidden = lambda n: any(models == {PUBLIC} and re.sub(r"\[\d+\]$", "", n) in net.affected(vs) for _, vs, models in net.remarks())   # noqa: E731   the note says that only the model with public variables gets this register wrong, and no output shows it (a copy whose inputs never change), or only from a state chosen at random
+            if again and all(n in alone or hidden(n) for n in left) and not undefined:
                 wrong = {x[2] for x in outputs_only([], True)}; seen = lambda n: net.affected({v for v, x in net.names.items() if x == re.sub(r"\[\d+\]$", "", n)} | {v for v, x in net.outputs.items() if x == n}) & wrong   # noqa: E731
-                if {x[2] for x in found if x[1] == "output"} <= wrong and all(map(seen, left)) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not. It has nothing to say about a register that no output shows
+                if {x[2] for x in found if x[1] == "output"} <= wrong and all(seen(n) or hidden(n) for n in left) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not. It has nothing to say about a register that no output shows, unless the note does
         except tree.NoReference: pass
     elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
     theirs = None   # the outputs where the model of a customer, once it has been looked at, is not worth what ours is

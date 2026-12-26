@@ -489,3 +489,27 @@ round12/pass28/reviewer_c/d3/w40_3.sv:w40_3	Icarus: -1 to a power below 0 on mor
 round12/pass28/reviewer_c/d3/w64_0.sv:w64_0	Icarus: -1 to a power below 0 on more than 32 bits is 0, the standard says 1 or -1 (table 11-4)
 round12/pass28/reviewer_c/d3/w64_2.sv:w64_2	Icarus: -1 to a power below 0 on more than 32 bits is 0, the standard says 1 or -1 (table 11-4)
 round12/pass28/reviewer_c/d3/w64_3.sv:w64_3	Icarus: -1 to a power below 0 on more than 32 bits is 0, the standard says 1 or -1 (table 11-4)
+round12/pass29/reviewer_a/f/k20.sv:k20	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/l/l1_14.sv:l1_14	race: a latch whose value and whose opening come from the same signal: in one instant the standard lets each simulator choose what comes first
+round12/pass29/reviewer_a/l/l1_2.sv:l1_2	race: a latch whose value and whose opening come from the same signal: in one instant the standard lets each simulator choose what comes first
+round12/pass29/reviewer_a/l/l1_63.sv:l1_63	race: a latch whose value and whose opening come from the same signal: in one instant the standard lets each simulator choose what comes first
+round12/pass29/reviewer_a/l/l1_78.sv:l1_78	race: a latch whose value and whose opening come from the same signal: in one instant the standard lets each simulator choose what comes first
+round12/pass29/reviewer_a/m3/v14.sv:v14	Icarus: `if (X)` of a `generate` with a digit 1 and a digit x is false there; in the `if` of a process Icarus itself takes the same number as true, as Verilator and we do
+round12/pass29/reviewer_a/m3/v36.sv:v36	Icarus: `if (X)` of a `generate` with a digit 1 and a digit x is false there; in the `if` of a process Icarus itself takes the same number as true, as Verilator and we do
+round12/pass29/reviewer_a/t/t72.sv:t72	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/t/t78.sv:t78	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/x/y7_71.sv:y7_71	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/x/y9_101.sv:y9_101	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/y/y33.sv:y33	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/y/y39.sv:y39	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/y/y53.sv:y53	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/y/y57.sv:y57	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/y/y59.sv:y59	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/y/y60.sv:y60	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/l/l1_22.sv:l1_22	race: a latch whose value and whose opening come from the same signal: in one instant the standard lets each simulator choose what comes first
+round12/pass29/reviewer_a/m3/v28.sv:v28	Icarus: `if (X)` of a `generate` with a digit 1 and a digit x is false there; in the `if` of a process Icarus itself takes the same number as true, as Verilator and we do
+round12/pass29/reviewer_a/t/t66.sv:t66	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/x/y8_182.sv:y8_182	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/y/y27.sv:y27	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/y/y45.sv:y45	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass29/reviewer_a/y/y54.sv:y54	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here

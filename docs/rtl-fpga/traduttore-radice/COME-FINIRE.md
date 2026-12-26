@@ -78,3 +78,5 @@ Con questa regola, delle letture dalla 13 alla 25 sarebbero passate solo la 20 e
 
 ## 6. Decisione
 **Presa da Mirco il 26/12/2026: S2 e P2.** Prima si salva su `claude/agenti` una versione con scritto NON FINITO, dopo una corsa corta a zero. Dalla ventiseiesima lettura "pulito" vuol dire due letture di fila senza difetti nostri, con le quattro condizioni del paragrafo 4, e poi la corsa intera a zero.
+
+**Il conto delle letture di fila senza difetti nostri** (aggiornato a ogni lettura): 26, 27, 28 e 29 non pulite. Il conto è a zero.

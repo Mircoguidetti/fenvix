@@ -24,6 +24,7 @@ MINUS = "a power (**) with a sign whose base has another number of bits than the
 PAST = "bits past the width of a calculation of more than 64 bits, that the C++ of Verilator does not take away"
 TURNED = "`{<<N{x}}` with N wider than all of x: the C++ of Verilator 5.054 loses some of the bits (for the standard, and here, x stays as it is)"
 DIRTY = "a word of a vector that is read before it is written: Verilator leaves there whatever was in memory"
+PIECES = "a variable of Verilator's own (often the result of a function without `automatic`) that is written one piece at a time: the C++ of Verilator never clears it, and what it has past its width is whatever was in memory"
 
 
 class Reader:
@@ -32,8 +33,13 @@ class Reader:
 
     def __init__(self, tree):
         self.tree, self.bad, self.target, self.types, self.readers = tree, {}, None, {}, {}; self.decided, self.opened = set(), set()   # decided: the names of what the conditions decide; opened: see leaves. readers: {variable: {(place of a statement that reads it, what it goes into)}}
+        short = {v for v, x in tree.at.items() if x["type"] == "VAR" and x.get("noReset") and self.kind(x)[0] != "w" and self.width(x) not in (1, 8, 16, 32, 64)}
+        anywhere = {x["addr"] for f in tree.at.values() if f["type"] == "CFUNC" for x in T.walk(f) if x["type"] == "VAR"}   # those that a C function declares
+        anywhere |= {x["lhsp"][0]["varp"] for x in tree.at.values() if x["type"].startswith("ASSIGN") and "lhsp" in x and x["lhsp"][0]["type"] == "VARREF" and not any(y["type"] == "VARREF" and y["varp"] == x["lhsp"][0]["varp"] for y in T.walk(x["rhsp"][0]))} if short else set()   # and those written in one time, by any of them
+        anywhere |= {x["varp"] for c in tree.at.values() if c["type"] == "CCALL" for y in c.get("argsp", []) for x in T.walk(y) if x["type"] == "VARREF" and x.get("access") != "RD"} if short else set()   # and those given to another function, that writes them there
         for f in (n for n in tree.at.values() if n["type"] == "CFUNC"):
             self.dirty = {}   # (local vector, word) -> its bits that still hold what was in memory
+            self.fresh = {x["addr"] for x in T.walk(f) if x["type"] == "VAR" and x["addr"] in short} | (short - anywhere)   # the same for those of not more than 64 bits, until something is written in all of their bits
             self.stale = set()   # vectors of Verilator's own that nothing clears (`noReset`), written a piece at a time: what is past their width is what was in memory
             self.past = {}    # local vector -> the bits of its last word that are right, when what is above them may be anything
             self.locals = {x["addr"] for x in T.walk(f) if x["type"] == "VAR" and x.get("direction", "NONE") == "NONE" and self.kind(x)[0] == "w"}
@@ -86,7 +92,7 @@ class Reader:
 
     def reads(self, n, x):
         """statement n reads what is inside of x"""
-        parts = {id(y["fromp"][0]) for y in T.walk(x) if y["type"] == "SEL"}   # they take their own bits only
+        parts = {id(y["fromp"][0]) for y in T.walk(x) if y["type"] in ("SEL", "WORDSEL")}   # they take their own bits only; of a word `value` knows how many are right
         for y in T.walk(x):
             if y["type"] == "VARREF" and y.get("varp") in self.stale and id(y) not in parts: self.report(n, DIRTY)
             if y["type"] == "VARREF": self.readers.setdefault(self.key(y["varp"]), set()).add((T.place(n), self.target))
@@ -119,7 +125,7 @@ class Reader:
 
     def need(self, n, v, bits, sign=False):
         """v is used in a place where all its `bits` count, and its sign too"""
-        if v[0] != "w" and (v[3] < bits or sign and v[1] < 0): self.report(n, PAST if self.spilled else POWER if self.powered else SIGN)
+        if v[0] != "w" and (v[3] < bits or sign and v[1] < 0): self.report(n, PIECES if self.unclean else PAST if self.spilled else POWER if self.powered else SIGN)
 
     def made(self, n, kind, low, high, right):
         """the result of an operation, that may not fit in its kind"""
@@ -137,10 +143,14 @@ class Reader:
             x, w = T.number(n), n["name"].split("'")[0]   # the C++ has the width of the number, that may be less than the one of its place
             if x is None or not 0 < int(w) <= 64: return self.kind(n)
             return "u" if int(w) <= 32 else "q", x, x, ALL
-        if t == "VARREF": return self.kind(self.tree.at[n["varp"]])
+        if t == "VARREF":
+            k = self.kind(self.tree.at[n["varp"]])
+            if n["varp"] in self.fresh: self.unclean = True; return k[0], 0, FULL[k[0]][1], self.width(self.tree.at[n["varp"]])
+            return k
         if t == "ARRAYSEL": self.value(n["fromp"][0]); self.need(n, self.value(n["bitp"][0]), 32, True); return self.element(n)
         if t == "WORDSEL":
-            x, k = n["fromp"][0], n["bitp"][0]; self.need(n, self.value(k), 32, True); right = self.past.get(x.get("varp"), ALL) if k["type"] != "CONST" or T.number(k) == (self.width(x) - 1) // 32 else ALL; self.spilled |= right < ALL
+            x, k = n["fromp"][0], n["bitp"][0]; self.need(n, self.value(k), 32, True); right = self.past.get(x.get("varp"), ALL) if (top := k["type"] != "CONST" or T.number(k) == (self.width(x) - 1) // 32) else ALL; self.spilled |= right < ALL
+            if top and x["type"] == "VARREF" and x["varp"] in self.stale: right = min(right, self.last(x["varp"])); self.unclean = True
             end = 32
             if right == ALL and k["type"] == "CONST" and T.number(k) == (self.width(x) - 1) // 32:
                 if x["type"] == "VARREF" and x["varp"] not in self.stale: end = self.last(x["varp"])
@@ -268,15 +278,15 @@ class Reader:
         for x in sides: found |= self.stains(x, own)
         return found if t in ("AND", "OR", "XOR", "NOT", "CCAST", "COND") or not found else FULL["u"][1]
 
-    def state(self): return dict(self.dirty), dict(self.past), set(self.stale)
+    def state(self): return dict(self.dirty), dict(self.past), set(self.stale), set(self.fresh)
 
     def merge(self, other):
-        dirty, past, stale = other; self.stale |= stale
+        dirty, past, stale, fresh = other; self.stale |= stale; self.fresh |= fresh
         for k, x in dirty.items(): self.dirty[k] = self.dirty.get(k, 0) | x
         for k, x in past.items(): self.past[k] = min(self.past.get(k, x), x)
 
     def run(self, n, again=False):
-        t = n["type"]; self.spilled = self.powered = False   # one of the values of this statement has something past its width
+        t = n["type"]; self.spilled = self.powered = self.unclean = False   # one of the values of this statement has something past its width
         if t.startswith("ASSIGN") and "rhsp" in n:
             left, right = n["lhsp"][0], n["rhsp"][0]; self.target = next((x["varp"] for x in T.walk(left) if x["type"] == "VARREF"), None); self.reads(n, right); v = self.value(right)
             if left["type"] in ("WORDSEL", "ARRAYSEL"): self.need(left, self.value(left["bitp"][0]), 32, True)
@@ -287,12 +297,17 @@ class Reader:
                 if self.loose(right) if w is None else v[1] < 0 or v[2] >> end or v[3] < ALL: self.past[own] = min(end, v[3])
                 if w: bits = end
             if own not in self.locals and left["type"] != "WORDSEL" and self.soiled(right): self.report(n, PAST)
-            if size[0] != "w" and v[0] != "w": self.need(n, self.to(v, "q") if size[0] == "q" else v, bits)
+            if left["type"] == "VARREF" and own in self.fresh:
+                if v[3] >= bits: self.fresh.discard(own)
+            elif size[0] != "w" and v[0] != "w": self.need(n, self.to(v, "q") if size[0] == "q" else v, bits)
             if self.stains(right, w) and not w: self.report(n, DIRTY)
             if left["type"] == "VARREF": self.stale.discard(own)
             if left["type"] == "SEL" and left["fromp"][0]["type"] == "VARREF":
                 v = left["fromp"][0]["varp"]
                 if self.tree.at[v].get("noReset") and self.kind(self.tree.at[v])[0] == "w" and self.last(v) < ALL: self.stale.add(v)
+            if left["type"] == "WORDSEL" and own and self.tree.at[own].get("noReset") and self.last(own) < ALL and (left["bitp"][0]["type"] != "CONST" or T.number(left["bitp"][0]) == (self.width(left["fromp"][0]) - 1) // 32):   # some bits of the last word: the others stay as they are
+                if any(x["type"] == "VARREF" and x["varp"] == own for x in T.walk(right)): self.stale.add(own)
+                elif left["bitp"][0]["type"] == "CONST": self.stale.discard(own)
             if w: self.dirty[w] = self.stains(right, w)
             else: self.dirty = {k: x for k, x in self.dirty.items() if k[0] != left.get("varp")}
             return
@@ -300,7 +315,7 @@ class Reader:
         if t in ("IF", "LOOP") and not again:   # whichever way it goes: what one of them leaves behind stays
             before = self.state()
             if t == "LOOP": self.run(n, True); self.merge(before); self.run(n, True); return self.merge(before)
-            self.run({**n, "elsesp": [], "whole": n}, True); after = self.state(); self.dirty, self.past, self.stale = before
+            self.run({**n, "elsesp": [], "whole": n}, True); after = self.state(); self.dirty, self.past, self.stale, self.fresh = before
             self.run({**n, "condp": [], "thensp": []}, True); return self.merge(after)
         whole = n.get("whole", n)
         for k, v in n.items():

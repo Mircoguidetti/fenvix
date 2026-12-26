@@ -1,0 +1,14 @@
+module pass #(parameter W=1)(input [W-1:0] i, output [W-1:0] o); assign o = i; endmodule
+module lt221(input clk, input a, input g, input [7:0] d, output logic [7:0] q, output logic [3:0] z, output [31:0] y);
+ logic [0:0] l0,l1,l2; wire e0,e1,e2;
+ assign e2 = (clk) & (l0 != 0);
+ wire [5:0] s0 = {l0,e1,e2,l1,l2,e0};
+ assign z = 0;
+ always_latch if (s0[4]) l1 <= (d[0:0] ^ {1{e1}});
+ always_ff @(posedge clk) q <= q ^ s0;
+ always_latch if (e0) l0 = q[0:0];
+ assign e0 = !clk;
+ assign e1 = g;
+ always @* if (e2) l2 = (a ^ d[0:0] ^ s0[3]);
+ assign y = {s0};
+endmodule

@@ -252,12 +252,12 @@ class Netlist:
             name, where = x; found = called_so.get(bare(name), ()); path = "." + spoken(name)
             return {v for v in found if "." in path[1:] and ("." + self.names[v]).endswith(path)} or {v for v in found if where and self.tree.variables[v][1].get("loc") == where} or {v for v in found if v in written(lines.get(line, ()))} or set(found)
         for (line, what), (models, names, copies) in self.tree.doubts().items():
-            known = {x for x in names if x}; about = set().union(*(meant(x, line) for x in known)); alike = set().union(*(meant(x, line) for x in copies)) if copies else set()
+            known = {x for x in names if x}; about = set().union(*(meant(x, line) for x in known)); about = about.union(*map(self.other_names, about)); alike = set().union(*(meant(x, line) for x in copies)) if copies else set()
             if alike: alike -= self.downstream(about or written(lines.get(line, ())), False)   # what is made from the wrong value is known already; what is left are other calculations equal to this one
             if alike: what += f"; the same calculation is also in {first(self.names[v] for v in alike)}"; about = (about or written(lines.get(line, ()))) | alike
             for v in about: wrong.setdefault(v, set()).update(models)
             out.append((f"{line}: {what}" + (EVERYWHERE if len(models) == 3 else f" ({models[0]})" if "" not in models else ""), about or (written(lines.get(line, ())) if known else about), set(models)))   # names: None is what goes into no variable, as what is printed. The line only for the variables that Verilator has made for itself: other things may be written on it
-        self.wrong = {v for v, models in wrong.items() if len(models) == 3} | kept; texts = {}
+        self.wrong = {v for v, models in wrong.items() if len(models) == 3} | kept | set(close) | set(reopened); texts = {}   # these latches may keep a passing value in all of them
         for p in everybody:
             if any(x.endswith(SMALLEST) for x in p.runner.odd) or any(x and place({"loc": x}) in self.overflowing for x in self.places(p)): self.wrong |= p.runner.writes.keys()
         apart = {}   # where Verilator and this circuit do the same thing, and the standard says another one: these explain no difference
@@ -378,6 +378,16 @@ class Netlist:
                     w = g.width(a); y = always(b)
                     if x is None and y is None or x not in (None, 1 << w - 1) or y not in (None, (1 << w) - 1): continue
                 out.setdefault(kind, []).append((place(n), self.same_writes(p.node) | {ours[y] for v in other.downstream(other.written(p.node), False) if (y := other.names.get(v)) in ours}))
+        return out
+
+    def other_names(self, v):
+        """v, and what it is only another name of (an output, a wire between two modules): Verilator keeps one variable for all of them, and may call it with any of their names"""
+        out = []
+        while v is not None and v not in out and (s := self.shape(v)):
+            out.append(v)
+            try: node = self.g.nodes[self.definition(v, 0, s.width * s.words())]
+            except (Stop, Loop): break
+            v = node[3][0] if node[0] == "ref" and node[3][1] == 0 and (r := self.shape(node[3][0])) and r.width * r.words() == s.width * s.words() else None
         return out
 
     def called(self, name, at):

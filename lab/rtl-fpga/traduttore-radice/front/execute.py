@@ -404,6 +404,9 @@ class Runner:
             if here and not always and standard.number(index["lsbp"][0]) == 0 and standard.intact(self.tree, n["loc"], here):   # Verilator may have simplified what it cuts (`4 + x` is x for an array of 4), and nothing of it is left to look at
                 a = self.expr(here, st)
                 if g.width(a) <= w or g.never(g.both(st.path, g.true(g.extract(a, w, g.width(a) - w)))): continue
+            if here and not always and here["type"] == "VARREF" and (low := standard.number(index["lsbp"][0])) and (many := standard.taken_from(self.tree, n["loc"], low)):
+                a = self.expr(here, st); a = g.extract(a, low, min(many, g.width(a) - low))
+                if g.width(a) <= w or g.within(st.path, a)[1] < 1 << w: continue
             places.add(place(n)); return
 
     def outside(self, n, at, st, what):
@@ -568,7 +571,7 @@ class Runner:
         t, g, s = n["type"], self.g, self.tree.shape(n.get("dtypep"))
         if s is None or not s.dims or s.words() > MAX_WHOLE: raise Stop(f"{place(n)}: whole array {n.get('name', t)} used as a value")
         if t == "CRESET": return [g.const(0, s.width)] * s.words()   # --x-initial 0
-        if t == "VARREF":
+        if t == "VARREF" or t == "ARRAYSEL" and self.fixed(n):
             var, places = self.places(n); self.looked(var, places, st)
             if self.logic and var in self.writes and var not in st.array_now: self.elsewhere.add(var)
             return [self.element(st, var, a) for a in places]
@@ -582,6 +585,11 @@ class Runner:
                 return made[x["addr"]]
             return [y for k in range(s.dims[0]) for y in part(given.get(k, rest))]
         raise Stop(f"{place(n)}: array made by a {t}")
+
+    def fixed(self, n):
+        """a row of an array that is always the same one (`m[1]` of a `logic [7:0] m [2][1024]`)"""
+        while n["type"] == "ARRAYSEL" and number(n["bitp"][0]) is not None: n = n["fromp"][0]
+        return n["type"] == "VARREF"
 
     def places(self, n):
         """(variable, address of every element) of a whole array, or of a row of it that is always the same one"""

@@ -1,0 +1,67 @@
+"""What graph.py says about the values that a node may have (`within`, `ranged`, `never`, `most`, `lowest`, `highest`) against all the values of its leaves: random expressions
+on few bits, where the same signal, or a piece of it, comes back in more than one place, under paths that grow one condition at a time as those of an `else if` do.
+
+  python3 -I test_bounds.py [COUNT] [SEED]"""
+import os
+import random
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import graph  # noqa: E402
+
+COMPARES = ("ult", "ule", "ugt", "uge", "slt", "sle", "sgt", "sge", "eq", "ne")
+
+
+class Few:
+    """expressions made of variables of few bits"""
+    def __init__(self, g, r):
+        self.g, self.r = g, r; self.leaves = [g.make("ref", r.choice((1, 2, 2, 3, 4)), (), (k, 0)) for k in range(r.choice((1, 2, 3, 3)))]; self.made = list(self.leaves)
+
+    def number(self, w): return self.g.const(self.r.choice((0, 1, graph.ones(w), self.r.getrandbits(w), self.r.getrandbits(w), self.r.getrandbits(w))), w)
+
+    def node(self, deep):
+        g, r = self.g, self.r
+        if not deep or r.random() < 0.2: return r.choice(self.made)
+        k = r.choice(("concat", "concat", "again", "wide", "signed", "extract", "extract", "add", "add", "sub", "mul", "and", "or", "xor", "mux", "modu", "divu")); a = self.node(deep - 1); w = g.width(a)
+        if w > 12: k = "extract"
+        if k == "extract": low = r.randrange(w); out = g.extract(a, low, r.randint(1, w - low))
+        elif k == "wide": out = g.extend(a, w + r.randint(1, 3))
+        elif k == "signed": out = g.extend(a, w + r.randint(1, 3), True)
+        elif k == "again": out = g.concat([a, *r.choice(((), (self.node(deep - 1),), (self.number(r.randint(1, 3)),))), a])
+        elif k == "concat": out = g.concat([a, self.node(deep - 1)][::r.choice((1, -1))])
+        else:
+            b = self.number(w) if r.random() < 0.6 else g.fit(self.node(deep - 1), w); pair = [a, b] if k in ("modu", "divu") or r.random() < 0.7 else [b, a]
+            if k in ("modu", "divu") and not g.value(b): pair = [a, g.const(r.randint(1, graph.ones(w)), w)]
+            out = g.mux(self.test(deep - 1), *pair) if k == "mux" else g.op(k, w, pair)
+        if len(self.made) < 12: self.made.append(out)
+        return out
+
+    def test(self, deep):
+        """a condition"""
+        g, r = self.g, self.r; k = r.random()
+        if deep and k < 0.45: return g.op("and" if k < 0.2 else "or", 1, [self.test(deep - 1), self.test(deep - 1)])
+        if deep and k < 0.55: return g.invert(self.test(deep - 1))
+        a = self.node(r.randint(0, 2)); return g.op(r.choice(COMPARES), 1, [a, self.number(g.width(a))][::r.choice((1, 1, 1, -1))])
+
+
+def main(a):
+    count, seed = int(a[0]) if a else 2000, int(a[1]) if len(a) > 1 else 1; asked = wrong = 0; tried = graph.TRIED
+    for s in range(seed, seed + count):
+        r = random.Random(s); g = graph.Graph(); p = Few(g, r); graph.TRIED = r.choice((0, 0, tried, 3)); path, bad = g.const(1, 1), None   # with 0 only the rules are left, without trying the values
+        bits = sum(g.width(i) for i in p.leaves); at = [sum(g.width(i) for i in p.leaves[:k]) for k in range(len(p.leaves))]; memos = [({}, lambda i, n=n: n >> at[g.nodes[i][3][0]] + g.nodes[i][3][1]) for n in range(1 << bits)]   # noqa: B023
+        values = lambda i: [g.compute(i, *x) for x in memos]   # noqa: B023, E731
+        for _ in range(r.randint(1, 4)):   # an `else if` more
+            here = p.test(2); path_ = g.both(path, here); path = g.both(path, g.invert(here)); there = values(path_)
+            for i in dict.fromkeys([p.node(2), p.node(2), r.choice(p.made), *p.leaves]):
+                all_ = values(i); some = [x for x, y in zip(all_, there) if y]; asked += 1
+                said = {"lowest": (g.lowest(i), None), "highest": (0, g.highest(i)), "most": (0, g.most(i))}
+                if some: said |= {"within": g.within(path_, i), "ranged": g.ranged(path_, i)}
+                for name, (low, high) in said.items():
+                    seen = some if name in ("within", "ranged") else all_
+                    if min(seen) < low or high is not None and max(seen) > high: bad = name, i, low, high, min(seen), max(seen)
+            if g.never(path_) and any(there): bad = "never", path_
+        if bad: wrong += 1; print("WRONG seed", s, *bad)
+    print(f"COUNT bounds | {count} graphs, {asked} expressions, wrong: {wrong}"); return 1 if wrong else 0
+
+
+if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

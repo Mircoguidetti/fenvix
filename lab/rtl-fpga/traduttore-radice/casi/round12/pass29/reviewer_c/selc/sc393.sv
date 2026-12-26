@@ -1,0 +1,8 @@
+module sc393(input clk, input c, input [31:0] a, output logic [39:0] o0, output logic [39:0] o1, output logic [39:0] o2, output logic [39:0] o3, output logic [39:0] o4, output logic [39:0] o5); wire zero = 0;
+ localparam int P0 = 58; wire [7:0] z0 = 58; function automatic int g0(int x); return x; endfunction wire [64:0] v0 = {65{1'b1}}; always_comb begin o0 = 0; for (int j = 0; j < 3; j++) o0 = o0 ^ (v0[58 + j +: 8] << j); end
+ localparam int P1 = 33; wire [7:0] z1 = 33; function automatic int g1(int x); return x; endfunction wire [32:0] v1 = {4{a}}; function automatic logic [39:0] f1(input logic [32:0] x, input [7:0] q); return x[q +: 1]; endfunction assign o1 = f1(v1, P1);
+ localparam int P2 = 0; wire [7:0] z2 = 0; function automatic int g2(int x); return x; endfunction logic [7:0] v2; always_comb begin v2 = '1; v2[7:0] = a[7:0]; end assign o2 = v2[g2(0) +: 3];
+ localparam int P3 = 32; wire [7:0] z3 = 32; function automatic int g3(int x); return x; endfunction logic [39:0] v3; always_comb begin v3 = '1; v3[7:0] = a[7:0]; end always_comb begin o3 = 0; for (int j = 0; j < 3; j++) o3 = o3 ^ (v3[P3 + j +: 40] << j); end
+ localparam int P4 = 32; wire [7:0] z4 = 32; function automatic int g4(int x); return x; endfunction logic [32:0] v4; always_ff @(posedge clk) v4 <= {v4, a[7:0]}; assign o4 = {v4[P4 +: 3], a[2:0]} >> 1;
+ localparam int P5 = 131; wire [7:0] z5 = 131; function automatic int g5(int x); return x; endfunction logic [129:0] v5; always_ff @(posedge clk) v5 <= {v5, a[7:0]}; always_comb begin o5 = 0; for (int j = 0; j < 3; j++) o5 = o5 ^ (v5[g5(131) + j +: 33] << j); end
+endmodule

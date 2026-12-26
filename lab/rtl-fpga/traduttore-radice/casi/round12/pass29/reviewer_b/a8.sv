@@ -1,0 +1,8 @@
+module a8up (input clk, input [4:0] d, input [4:0] e, output y); logic [3:0] s; initial s[0] = 1; for (genvar g = 1; g <= 4; g++) always_ff @(posedge clk) if (e[g]) s[g] <= d[g]; assign y = s[0]; endmodule
+module a8one (input clk, input d, e, output y); logic [3:0] s; initial s[0] = 1; always_ff @(posedge clk) if (e) s[4] <= d; assign y = s[0]; endmodule
+module a8for (input clk, input [4:0] d, input [4:0] e, output y); logic [3:0] s; initial s[0] = 1; always_ff @(posedge clk) for (int g = 4; g >= 1; g--) if (e[g]) s[g] <= d[g]; assign y = s[0]; endmodule
+module a8par #(parameter G = 4) (input clk, input d, e, output y); logic [3:0] s; initial s[0] = 1; always_ff @(posedge clk) if (e) s[G] <= d; assign y = s[0]; endmodule
+module a8pk (input clk, input [4:0][1:0] d, input [4:0] e, output [1:0] y); logic [3:0][1:0] s; initial s[0] = 1; for (genvar g = 4; g >= 1; g--) always_ff @(posedge clk) if (e[g]) s[g] <= d[g]; assign y = s[0]; endmodule
+module a8pu (input clk, input [4:0][1:0] d, input [4:0] e, output [1:0] y); logic [3:0][1:0] s; initial s[0] = 1; for (genvar g = 1; g <= 4; g++) always_ff @(posedge clk) if (e[g]) s[g] <= d[g]; assign y = s[0]; endmodule
+module a8two (input clk, input [4:0][1:0] d, input [4:0] e, output [1:0] y); logic [1:0] s [2][4]; initial s[1][0] = 1; for (genvar g = 4; g >= 1; g--) always_ff @(posedge clk) if (e[g]) s[1][g] <= d[g]; assign y = s[1][0]; endmodule
+module a8arrfor (input clk, input [4:0][1:0] d, input [4:0] e, output [1:0] y); logic [1:0] s [4]; initial s[0] = 1; always_ff @(posedge clk) for (int g = 4; g >= 1; g--) if (e[g]) s[g] <= d[g]; assign y = s[0]; endmodule

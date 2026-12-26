@@ -1,0 +1,6 @@
+module c4(input clk, input [7:0] x, input [249:0] v, output reg [1:0] q);
+  always @(posedge clk) begin
+    q <= 2'b0;
+    if ({2{x}} > 16'd6) q <= v[8'(x - 8'd7) +: 2];
+  end
+endmodule

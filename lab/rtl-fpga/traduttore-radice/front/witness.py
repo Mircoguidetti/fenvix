@@ -1,4 +1,4 @@
-"""Where every model of Verilator has the same mistake (outcome "no witness" of check.py) our value is asked to someone else, for a circuit of one module. The pieces of `{<<N{x}}`, that Icarus does not read and Verilator gets wrong when N
+"""Where every model of Verilator has the same mistake (outcome "no witness" of check.py) our value is asked to someone else, for a circuit of one module, or with others in it (those of the file that are not in it are left out). The pieces of `{<<N{x}}`, that Icarus does not read and Verilator gets wrong when N
 is wider than x, are written out one by one: Icarus runs that text, with the variables in question brought out as outputs; where it cannot, Verilator runs it, next to the translation of the text as it was.
 
   ICARUS=FOLDER python3 -I witness.py FILE TOP CLOCKS|- NAME,NAME...        0: it knows them, and has the same values as ours, on them; the others have a model of Verilator that agrees"""
@@ -40,19 +40,24 @@ def beside(path, top, clocks, other):
 
 
 def shown(path, top, names, folder):
-    """(a copy of the circuit where these are outputs too, their names there, the circuit with the pieces written out or None), or None if they are not plain variables of its only module"""
+    """(a copy of the circuit where these are outputs too, their names there, the circuit with the pieces written out or None), or None if they are not plain variables of the module itself"""
     with open(path) as h: first = h.read()
+    each = {m[1]: m[0] for m in re.finditer(r"\bmodule\s+(\w+).*?\bendmodule\b", first, re.S)}
+    if len(each) > 1 and top in each:   # with the modules that are in it; the others of the file are other circuits
+        need, todo = [top], [top]
+        while todo: todo = [x for x in each if x not in need and any(re.search(rf"\b{x}\b", each[y]) for y in todo)]; need += todo
+        first = first[:first.index("module")] + "\n".join(each[x] for x in need[::-1]) + "\n"
     os.mkdir(folder + "/v"); tree.verilator([path], top, folder + "/v"); t = tree.load(folder + "/v", ([path], top, ())); widths = {n: s.width for n, d in t.variables.values() if (s := t.shape(d["dtypep"]))}
     text = pieces(first, top, widths); plain = os.path.join(folder, "plain.sv") if text != first else None
     if plain:
         with open(plain, "w") as h: h.write(text)
-    head = re.search(rf"\bmodule {top}\((.*?)\);", text, re.S); ports, wires, wanted = [], [], []
-    if not head or len(re.findall(r"\bendmodule\b", text)) != 1: return None
+    head = re.search(rf"\bmodule\s+{top}\s*\((.*?)\);", text, re.S); ports, wires, wanted = [], [], []
+    if not head or not each: return None
     for k, n in enumerate(names):
         m = re.fullmatch(rf"(?:{top}\.)?(\w+)(\[\d+\])?", n); w = m and next((widths[x] for x in (f"{top}.{m[1]}", m[1]) if x in widths), None)
         if not w: return None
         ports.append(f", output [{w - 1}:0] fnx_w{k}"); wires.append(f"assign fnx_w{k} = {m[1]}{m[2] or ''};\n"); wanted.append(f"fnx_w{k}")
-    text = text[:head.end(1)] + "".join(ports) + text[head.end(1):]; at = text.rindex("endmodule"); out = os.path.join(folder, "shown.sv")
+    text = text[:head.end(1)] + "".join(ports) + text[head.end(1):]; at = text.index("endmodule", head.end(1)); out = os.path.join(folder, "shown.sv")
     with open(out, "w") as h: h.write(text[:at] + "".join(wires) + text[at:])
     return out, wanted, plain
 

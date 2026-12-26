@@ -28,6 +28,16 @@ from tree import NoReference  # noqa: E402
 LIBRARY = r"""
 #include "Vt__pch.h"
 %(files)s
+// memory that is not all zeros, as in a program that has been working for a while: what Verilator never clears (`noReset`) is seen every time, and is the same every time
+void* operator new(std::size_t n) { void* p = std::malloc(n ? n : 1); if (!p) throw std::bad_alloc{}; return std::memset(p, 0xaa, n); }
+void* operator new[](std::size_t n) { return operator new(n); }
+void* operator new(std::size_t n, std::align_val_t a) { auto k = static_cast<std::size_t>(a); void* p = std::aligned_alloc(k, (n + k - 1) / k * k); if (!p) throw std::bad_alloc{}; return std::memset(p, 0xaa, n); }
+void operator delete(void* p) noexcept { std::free(p); }
+void operator delete[](void* p) noexcept { std::free(p); }
+void operator delete(void* p, std::size_t) noexcept { std::free(p); }
+void operator delete[](void* p, std::size_t) noexcept { std::free(p); }
+void operator delete(void* p, std::align_val_t) noexcept { std::free(p); }
+void operator delete(void* p, std::size_t, std::align_val_t) noexcept { std::free(p); }
 namespace {
 template <class T> void out(uint32_t*& p, const T& v) { if constexpr (sizeof(T) <= 4) { *p++ = static_cast<uint32_t>(v); } else { *p++ = static_cast<uint32_t>(v); *p++ = static_cast<uint32_t>(v >> 32); } }
 template <std::size_t N> void out(uint32_t*& p, const VlWide<N>& v) { for (std::size_t i = 0; i < N; ++i) *p++ = v[i]; }
@@ -72,7 +82,7 @@ def runtime(cache):
 
 LARGE_SOURCE = 4 << 20   # bytes of C++
 LARGE = 1024   # elements of a memory that is filled with random values only once
-FLAGS = ["-std=c++17", "-fcoroutines", "-O0", "-fPIC", "-fno-gnu-unique"]
+FLAGS = ["-std=c++17", "-fcoroutines", "-O0", "-fPIC", "-fno-gnu-unique", "-ftrivial-auto-var-init=pattern"]   # the last one: a variable of a C++ function that Verilator never clears starts from 0xfe everywhere, not from what the stack has (as `new` in LIBRARY)
 
 
 def pretty(name):

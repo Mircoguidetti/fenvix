@@ -6,6 +6,7 @@ Verilator began), those of Moment, and "junk" (Runner.junk)."""
 import bisect
 import functools
 import itertools
+import operator
 import os
 import sys
 
@@ -14,7 +15,9 @@ from ops import OPS  # noqa: E402
 
 MAX_CELLS = 1 << 22   # values that Graph.tables keeps, more or less
 TRIED = 10   # bits of the leaves, at most, when all their values are tried
-SIDES = 16   # and of so many conditions with `||` between them
+TOGETHER = {"and": operator.and_, "or": operator.or_, "xor": operator.xor}
+TURNED = {"ult": "ugt", "ule": "uge", "ugt": "ult", "uge": "ule", "slt": "sgt", "sle": "sge", "sgt": "slt", "sge": "sle", "eq": "eq", "ne": "ne"}   # the same comparison with its operands exchanged
+OPPOSITE = {"ult": "uge", "ule": "ugt", "ugt": "ule", "uge": "ult", "slt": "sge", "sle": "sgt", "sgt": "sle", "sge": "slt", "eq": "ne", "ne": "eq"}
 CHOICES = 8  # bits of a position, at most, when all the places that it can take are listed
 COMMUTATIVE = {"and", "or", "xor", "add", "mul", "eq", "ne"}
 
@@ -42,7 +45,7 @@ class Graph:
     room = None   # how many nodes, besides constants, may still be made: only inside of `inner`
 
     def __init__(self):
-        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps = {}, 0, {}, {}; self.leaves, self.ranges, self.known = {}, {}, {}
+        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps = {}, 0, {}, {}; self.leaves, self.ranges, self.known, self.surely, self.abouts = {}, {}, {}, {}, {}
         self.holding, self.held = bytearray(), False   # for each node, 1 if one of its leaves is the old value of a latch ("held")
 
     def make(self, op, w, args=(), numbers=()):
@@ -393,85 +396,102 @@ class Graph:
         """the largest value of a node, tried with all the values of its leaves when they are few (`b < 90 ? b : 3` is at most 89); otherwise as `highest` says"""
         few = self.few(node); return max(self.table(node, few[0], few[2])) if few else self.highest(node)
 
+    def about(self, i):
+        """(its leaves, the variables that they are pieces of, True if one of them is an element of an array or a value that was kept) of a node: `within` asks it of every condition of a path, for every index"""
+        if i not in self.abouts: seen = set(); leaves = frozenset(self.support(i, seen)); self.abouts[i] = leaves, frozenset(self.piece(x)[0] for x in leaves), any(self.nodes[x][0] in ("memr", "aref", "sampled") for x in seen)
+        return self.abouts[i]
+
     def within(self, path, node):
         """(smallest, largest) value of a node where `path`, 1 bit, is 1. Of a path made of more conditions, only those that say something about the variables of the node count, as long as all the values can be tried"""
         key = path, node
         if key not in self.ranges:
             few = self.few(node); parts, stack, low, high = [], [path], *self.ranged(path, node)
             if few:
-                about = lambda i: {self.piece(x)[0] for x in self.support(i)}; mine = about(node); whole = node   # noqa: E731
+                mine = self.about(node)[1]; whole, leaves = node, self.about(node)[0]
                 while stack:
                     i = stack.pop()
                     if self.nodes[i][0] == "and": stack += self.nodes[i][2]
-                    elif self.value(i) is None and (a := about(i)) & mine: parts.append((bool(a - mine), len(a), i))
+                    elif self.value(i) is None and (a := self.about(i)[1]) & mine and not self.about(i)[2]: parts.append((bool(a - mine), len(a), i))
                 parts, held = [i for *_, i in sorted(parts)], None
                 for i in parts:   # first those about nothing else
-                    more = i if held is None else self.both(held, i); tried = self.op("concat", self.width(node) + 1, [more, node])
-                    if found := self.few(tried): held, whole, few = more, tried, found
+                    more = self.about(i)[0]
+                    if not more <= leaves:
+                        if self.spread(more | leaves)[1] > TRIED: continue
+                        leaves |= more
+                    held = i if held is None else self.both(held, i)
+                if held is not None: whole = self.op("concat", self.width(node) + 1, [held, node]); few = self.few(whole)
                 found = self.table(whole, few[0], few[2])
                 if held is not None: found = [x & ones(self.width(node)) for x in found if x >> self.width(node)]
                 if found: low, high = max(low, min(found)), min(high, max(found))
             self.ranges[key] = (low, high) if low <= high else (self.lowest(node), self.highest(node))   # nothing gets there
         return self.ranges[key]
 
-    def facts(self, path, deep=0):
+    def facts(self, path):
         """{node: (smallest, largest)} from the comparisons with a number that the path is made of, and {variable: [(first bit, bits, smallest, largest)]} for its pieces, and what `ranged` has found already"""
-        if path in self.known: return self.known[path]
-        if deep >= 4: return {}, {}, {}
-        turned = {"ult": "ugt", "ule": "uge", "ugt": "ult", "uge": "ule", "slt": "sgt", "sle": "sge", "sgt": "slt", "sge": "sle", "eq": "eq", "ne": "ne"}
-        opposite = {"ult": "uge", "ule": "ugt", "ugt": "ule", "uge": "ult", "slt": "sge", "sle": "sgt", "sgt": "sle", "sge": "slt", "eq": "ne", "ne": "eq"}
-        stack, sides, bounds, seen = [(path, True)], {}, {}, set()
+        if path not in self.known:
+            bounds = self.sure(path, True)[0]; pieces = {}
+            for i, (a, b) in bounds.items():
+                v, low, w = self.piece(i); pieces.setdefault(v, []).append((low, w, a, b))
+            self.known[path] = bounds, pieces, {}
+        return self.known[path]
 
-        def learn(node, low, high):
-            """the node is between low and high, and so what it is made of"""
-            todo = [(node, low, high)]
-            while todo:
-                i, low, high = todo.pop(); op, w, args, _ = self.nodes[i]; a, b = bounds.get(i, (0, ones(w))); a, b = max(a, low), min(b, high)
-                if a > b or op == "const": continue
-                bounds[i] = a, b
-                if op == "concat":
-                    for x in reversed(args):   # from the lowest bits
-                        n = self.width(x)
-                        if a >> n == b >> n: todo.append((x, a & ones(n), b & ones(n)))
-                        elif x == args[0]: todo.append((x, a, b))
-                        a, b = a >> n, b >> n
-                elif op == "add" and len(args) == 2:
-                    for x, y in (args, args[::-1]):
-                        if (k := self.value(y)) is not None and (a - k) >> w == (b - k) >> w: todo.append((x, a - k & ones(w), b - k & ones(w)))
-                elif op == "sub" and (k := self.value(args[1])) is not None and (a + k) >> w == (b + k) >> w: todo.append((args[0], a + k & ones(w), b + k & ones(w)))
+    def learn(self, bounds, node, low, high):
+        """the node is between low and high, and so what it is made of"""
+        todo = [(node, low, high)]
+        while todo:
+            i, low, high = todo.pop(); op, w, args, _ = self.nodes[i]; a, b = bounds.get(i, (0, ones(w))); low, high = max(a, low), min(b, high)
+            if low > high or op == "const" or (low, high) == (a, b) and i in bounds: continue
+            a, b = bounds[i] = low, high
+            if op == "concat":
+                for left, x in zip(range(len(args) - 1, -1, -1), reversed(args)):   # from the lowest bits. left: how many are above it (the same node may be there more than once)
+                    n = self.width(x)
+                    if a >> n == b >> n: todo.append((x, a & ones(n), b & ones(n)))
+                    elif not left: todo.append((x, a, b))
+                    a, b = a >> n, b >> n
+            elif op == "add" and len(args) == 2:
+                for x, y in (args, args[::-1]):
+                    if (k := self.value(y)) is not None and (a - k) >> w == (b - k) >> w: todo.append((x, a - k & ones(w), b - k & ones(w)))
+            elif op == "sub" and (k := self.value(args[1])) is not None and (a + k) >> w == (b + k) >> w: todo.append((args[0], a + k & ones(w), b + k & ones(w)))
 
+    def sure(self, path, true):
+        """({node: (smallest, largest)}, {node: the same with a sign}) where a condition is true, or false. A path is the one before it and one condition more: what was found for that one is kept"""
+        stack = [(path, true)]
         while stack:
-            i, yes = stack.pop()
-            if (i, yes) in seen: continue
-            seen.add((i, yes)); op, w, args, _ = self.nodes[i]
-            if op == ("and" if yes else "or") and w == 1: stack += [(a, yes) for a in args]
-            elif op == ("or" if yes else "and") and w == 1:   # one of these: what is true in all of them
-                sides_, todo = [], [i]
-                while todo and len(sides_) <= SIDES: k = todo.pop(); todo += self.nodes[k][2] if self.nodes[k][0] == op else (); sides_ += () if self.nodes[k][0] == op else (k,)
-                each = [self.facts(k if yes else self.op("xor", 1, [k, self.const(1, 1)]), deep + 1)[0] for k in sides_] if len(sides_) <= SIDES and deep < 4 else [{}]
-                for k in set(each[0]).intersection(*each[1:]): learn(k, min(x[k][0] for x in each), max(x[k][1] for x in each))
-            elif op == "xor" and w == 1 and self.value(args[1]) == 1: stack.append((args[0], not yes))
-            elif op in turned:
-                a, b = args; op = op if yes else opposite[op]
-                if self.value(b) is None: a, b, op = b, a, turned[op]
-                if (k := self.value(b)) is None or self.value(a) is not None: continue
-                w = self.width(a); s = k - (k >> w - 1 << w)
-                if op[0] == "s" and self.nodes[a][0] == "concat":   # made wider with its sign: the number without the bits in front
-                    more, *left = self.nodes[a][2]; x = left[0] if len(left) == 1 else None
-                    if x is not None and self.nodes[more][2][:1] == (self.extract(x, self.width(x) - 1, 1),) and self.nodes[more][0] == "repl" and -(1 << self.width(x) - 1) <= s < 1 << self.width(x) - 1: a, w = x, self.width(x)
-                if op == "eq": learn(a, k, k)
-                elif op in ("ult", "ule"): learn(a, 0, k - (op == "ult"))
-                elif op in ("ugt", "uge"): learn(a, k + (op == "ugt"), ones(w))
-                elif op != "ne":
-                    least, most = sides.get(a, (-(1 << w - 1), (1 << w - 1) - 1))
-                    sides[a] = (least, min(most, s - (op == "slt"))) if op in ("slt", "sle") else (max(least, s + (op == "sgt")), most)
-        for a, (least, most) in sides.items():
-            if least >= 0 or most < 0: w = self.width(a); learn(a, least & ones(w), most & ones(w))
-            elif min(self.highest(a), bounds.get(a, (0, ones(self.width(a))))[1]) >> self.width(a) - 1 == 0: learn(a, 0, max(most, 0))
-        pieces = {}
-        for i, (a, b) in bounds.items():
-            v, low, w = self.piece(i); pieces.setdefault(v, []).append((low, w, a, b))
-        self.known[path] = bounds, pieces, {}; return self.known[path]
+            i, yes = key = stack[-1]
+            if key in self.surely: stack.pop(); continue
+            op, w, args, _ = self.nodes[i]; bounds, sides = {}, {}; each = []
+            if op == "xor" and w == 1 and self.value(args[1]) == 1: each = [(args[0], not yes)]
+            elif op in ("and", "or") and w == 1: each = [(a, yes) for a in args]
+            if missing := [x for x in each if x not in self.surely]: stack += missing; continue
+            stack.pop(); each = [self.surely[x] for x in each]
+            if op in OPPOSITE and w == 1:
+                a, b = args; op = op if yes else OPPOSITE[op]
+                if self.value(b) is None: a, b, op = b, a, TURNED[op]
+                if (k := self.value(b)) is not None and self.value(a) is None:
+                    w = self.width(a); s = k - (k >> w - 1 << w)
+                    if op[0] == "s" and self.nodes[a][0] == "concat":   # made wider with its sign: the number without the bits in front
+                        more, *left = self.nodes[a][2]; x = left[0] if len(left) == 1 else None
+                        if x is not None and self.nodes[more][2][:1] == (self.extract(x, self.width(x) - 1, 1),) and self.nodes[more][0] == "repl" and -(1 << self.width(x) - 1) <= s < 1 << self.width(x) - 1: a, w = x, self.width(x)
+                    if op == "eq": self.learn(bounds, a, k, k)
+                    elif op in ("ult", "ule"): self.learn(bounds, a, 0, k - (op == "ult"))
+                    elif op in ("ugt", "uge"): self.learn(bounds, a, k + (op == "ugt"), ones(w))
+                    elif op != "ne": sides[a] = (-(1 << w - 1), s - (op == "slt")) if op in ("slt", "sle") else (s + (op == "sgt"), (1 << w - 1) - 1)
+            elif len(each) == 1: bounds, sides = each[0]
+            elif each and op == ("and" if yes else "or"):
+                (one, first), (two, second) = sorted(each, key=lambda x: -len(x[0])); bounds, sides = dict(one), dict(first)
+                for k, x in two.items(): self.learn(bounds, k, *x)
+                for k, (a, b) in second.items(): c, d = sides.get(k, (a, b)); sides[k] = max(a, c), min(b, d)
+            elif each:   # one of these: what is true in both of them
+                (one, first), (two, second) = each
+                for k in one.keys() & two.keys(): self.learn(bounds, k, min(one[k][0], two[k][0]), max(one[k][1], two[k][1]))
+                sides = {k: (min(first[k][0], second[k][0]), max(first[k][1], second[k][1])) for k in first.keys() & second.keys()}
+            for a, (least, most) in sides.items():
+                w = self.width(a)
+                if least > most: continue
+                if least >= 0 or most < 0: self.learn(bounds, a, least & ones(w), most & ones(w))
+                elif min(self.highest(a), bounds.get(a, (0, ones(w)))[1]) >> w - 1 == 0: self.learn(bounds, a, 0, max(most, 0))
+            self.surely[key] = bounds, sides
+        return self.surely[path, true]
 
     def ranged(self, path, node, deep=24):
         """as `within`, when the values are too many to be tried: from the comparisons with a number that the path is made of, through what the node is made of"""
@@ -502,14 +522,17 @@ class Graph:
         """the values of a node for all the values of its leaves. They are kept, because the condition of a round of a loop is made of the one of the round before"""
         if self.cells > MAX_CELLS: self.tables, self.cells = {}, 0
         memo = self.tables.setdefault(leaves, {}); stack = [node]
-        for i, low in self.spread(leaves)[0].items(): w = self.width(i); memo[i] = [n >> low & ones(w) for n in range(1 << bits)]
+        for i, low in self.spread(leaves)[0].items(): w = self.width(i); memo[i] = (bytes if w <= 8 else list)(n >> low & ones(w) for n in range(1 << bits))
         while stack:
             i = stack[-1]
             if i in memo: stack.pop(); continue
             op, w, args, numbers = self.nodes[i]; missing = [a for a in args if a not in memo]
             if missing: stack += missing; continue
-            widths, numbers = [self.width(a) for a in args], list(numbers); self.cells += 1 << bits
-            memo[i] = numbers * (1 << bits) if op == "const" else [OPS[op][2](w, widths, list(x), numbers) for x in zip(*(memo[a] for a in args))]; stack.pop()
+            widths, numbers = [self.width(a) for a in args], list(numbers); self.cells += 1 << bits if w > 8 else 1 << max(bits - 3, 0); stack.pop()
+            if op in TOGETHER and w <= 8 and len(args) == 2:   # the conditions of a long path: all the values at once
+                a, b = (int.from_bytes(memo[x], "little") for x in args); memo[i] = TOGETHER[op](a, b).to_bytes(1 << bits, "little"); continue
+            found = numbers * (1 << bits) if op == "const" else [OPS[op][2](w, widths, list(x), numbers) for x in zip(*(memo[a] for a in args))]
+            memo[i] = bytes(found) if w <= 8 else found
         return memo[node]
 
     def aimed(self, node, goal, mask, r, budget=300):

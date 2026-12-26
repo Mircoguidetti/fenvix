@@ -1,0 +1,3 @@
+module h3(input clk, input [7:0] a, input [7:0] b, output [7:0] o);
+  wire en; assign en = 1'b0; function automatic logic [7:0] f(input logic [7:0] p, input logic [7:0] q); return ~(p % q); endfunction assign o = f(a, {8{en}} & b);
+endmodule

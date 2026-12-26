@@ -1,0 +1,8 @@
+module sc264(input clk, input c, input [31:0] a, output logic [39:0] o0, output logic [39:0] o1, output logic [39:0] o2, output logic [39:0] o3, output logic [39:0] o4, output logic [39:0] o5); wire zero = 0;
+ localparam int P0 = 64; wire [7:0] z0 = 64; function automatic int g0(int x); return x; endfunction logic [63:0] v0; always_comb begin v0 = '1; v0[7:0] = a[7:0]; end always_ff @(posedge clk) o0 <= c ? v0[P0 +: 40] : a;
+ localparam int P1 = 39; wire [7:0] z1 = 39; function automatic int g1(int x); return x; endfunction logic [39:0] v1; always_comb begin v1 = '1; v1[7:0] = a[7:0]; end function automatic logic [39:0] f1(input logic [39:0] x, input [7:0] q); return x[q +: 1]; endfunction assign o1 = f1(v1, (P1 + zero));
+ localparam int P2 = 128; wire [7:0] z2 = 128; function automatic int g2(int x); return x; endfunction wire [129:0] v2 = {130{1'b1}}; always_comb begin o2 = 0; for (int j = 0; j < 3; j++) o2 = o2 ^ (v2[(P2 + zero) + j +: 8] << j); end
+ localparam int P3 = 1; wire [7:0] z3 = 1; function automatic int g3(int x); return x; endfunction wire [39:0] v3 = {40{1'b1}}; function automatic logic [39:0] f3(input logic [39:0] x, input [7:0] q); return x[q +: 40]; endfunction assign o3 = f3(v3, 1);
+ localparam int P4 = 93; wire [7:0] z4 = 93; function automatic int g4(int x); return x; endfunction logic [99:0] v4; always_ff @(posedge clk) v4 <= {v4, a[7:0]}; function automatic logic [39:0] f4(input logic [99:0] x, input [7:0] q); return x[q +: 8]; endfunction assign o4 = f4(v4, P4);
+ localparam int P5 = 0; wire [7:0] z5 = 0; function automatic int g5(int x); return x; endfunction logic [39:0] v5; always_comb begin v5 = '1; v5[7:0] = a[7:0]; end assign o5 = v5[0 +: 40];
+endmodule

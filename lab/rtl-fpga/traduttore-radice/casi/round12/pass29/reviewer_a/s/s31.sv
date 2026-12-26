@@ -1,0 +1,4 @@
+// 40 p[q + 3 +: 4] | assign o = f(v, en ? 7'd36 : b[6:0]);
+module s31(input clk, input [7:0] a, input [7:0] b, input [39:0] v, input [1:0] c, output logic [7:0] o);
+  wire en; assign en = 1'b1; function automatic logic [7:0] f(input logic [39:0] p, input logic [6:0] q); f = 8'(p[q + 3 +: 4]); endfunction assign o = f(v, en ? 7'd36 : b[6:0]);
+endmodule

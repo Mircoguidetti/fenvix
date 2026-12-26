@@ -1,0 +1,8 @@
+module sc292(input clk, input c, input [31:0] a, output logic [39:0] o0, output logic [39:0] o1, output logic [39:0] o2, output logic [39:0] o3, output logic [39:0] o4, output logic [39:0] o5); wire zero = 0;
+ localparam int P0 = 26; wire [7:0] z0 = 26; function automatic int g0(int x); return x; endfunction logic [32:0] v0; always_ff @(posedge clk) v0 <= {v0, a[7:0]}; assign o0 = {v0[P0 +: 8], a[2:0]} >> 1;
+ localparam int P1 = 65; wire [7:0] z1 = 65; function automatic int g1(int x); return x; endfunction wire [64:0] v1 = 65'h5a5a5a5a5; always_comb begin automatic logic [7:0] q = (P1 + zero); o1 = v1[q +: 8]; if (c) begin q = q - 1; o1 = v1[q +: 8] + 1; end end
+ localparam int P2 = 7; wire [7:0] z2 = 7; function automatic int g2(int x); return x; endfunction logic [7:0] v2; always_comb begin v2 = '1; v2[7:0] = a[7:0]; end always_comb begin o2 = 0; for (int j = 0; j < 3; j++) o2 = o2 ^ (v2[g2(7) + j +: 1] << j); end
+ localparam int P3 = 32; wire [7:0] z3 = 32; function automatic int g3(int x); return x; endfunction logic [32:0] v3; always_comb begin v3 = '1; v3[7:0] = a[7:0]; end always_comb begin automatic logic [7:0] q = P3; o3 = v3[q +: 3]; if (c) begin q = q - 1; o3 = v3[q +: 3] + 1; end end
+ localparam int P4 = 39; wire [7:0] z4 = 39; function automatic int g4(int x); return x; endfunction wire [39:0] v4 = {4{a}}; always_comb begin automatic logic [7:0] q = P4; o4 = v4[q +: 1]; if (c) begin q = q - 1; o4 = v4[q +: 1] + 1; end end
+ localparam int P5 = 62; wire [7:0] z5 = 62; function automatic int g5(int x); return x; endfunction logic [63:0] v5; always_comb begin v5 = '1; v5[7:0] = a[7:0]; end always_comb begin automatic logic [7:0] q = z5; o5 = v5[q +: 3]; if (c) begin q = q - 1; o5 = v5[q +: 3] + 1; end end
+endmodule

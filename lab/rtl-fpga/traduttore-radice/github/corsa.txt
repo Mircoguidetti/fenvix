@@ -1,55 +1,91 @@
 # one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | past COUNT SEED | variants | other known | other COUNT SEED GENERATOR | standard KIND SEED FILES | typed KIND SEED COUNT | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# thirty-second run (26/12/2026), quick: the corrections of the twenty-seventh reading. The whole one is corsa_intera.txt
+# thirty-third run (26/12/2026), quick: the corrections of the twenty-ninth reading. The whole one is corsa_intera.txt
 plain all
 known
 scale
-past 480 370000000
+past 480 380000000
 variants
 other known
-other 200 370100000 r_forms
-standard all 370200000 2
-standard place 370250000 6
-standard name 370260000 6
-standard path 370270000 4
-standard cast 370280000 6
-standard early 370290000 6
-standard default 370295000 12
-standard twice 370220000 12
-standard truth 370230000 12
+other 200 380100000 r_forms
+standard all 380200000 2
+standard place 380250000 6
+standard name 380260000 6
+standard path 380270000 4
+standard cast 380280000 6
+standard early 380290000 6
+standard default 380295000 12
+standard twice 380220000 12
+standard truth 380230000 12
 table all
-value constants 373000000 12
-value running 373100000 12
-value functions 373200000 12
-typed all 372000000 80
-fuzz 4000 370300000 r_empty
-fuzz 2000 370400000 r_whole
-fuzz 1000 370500000 r_forms
-fuzz 1500 370600000 r_const
-fuzz 1000 370700000 w16b
-fuzz 1000 370800000 p_ring
-fuzz 2000 370900000 p_start
-fuzz 1000 371000000 p_same
-fuzz 1000 371100000 p_soc
-fuzz 1000 371200000 p_begin
-fuzz 1000 371300000 init
-fuzz 1000 371400000 p_div
-fuzz 1000 371500000 p_mem
-fuzz 1000 371600000
-fuzz 1000 371800000 first
-fuzz 3000 374000000 idle
-fuzz 3000 374500000 given
-fuzz 1000 374510000 n_pow
-fuzz 1000 374520000 hb
-fuzz 1000 374530000 hc
-fuzz 1000 374540000 hd
-fuzz 1000 374550000 hs
-fuzz 1000 374560000 hz
-fuzz 1000 374570000 g_d
-fuzz 1000 374580000 g_e
-fuzz 3000 375000000 beyond
-fuzz 1000 375100000 s_core
-fuzz 1000 375200000 s_idle
-fuzz 1000 375300000 s_still
-fuzz 1000 375400000 s_wide
+table copies
+value constants 383000000 12
+value running 383100000 12
+value functions 383200000 12
+typed all 382000000 80
+fuzz 4000 380300000 r_empty
+fuzz 2000 380400000 r_whole
+fuzz 1000 380500000 r_forms
+fuzz 1500 380600000 r_const
+fuzz 1000 380700000 w16b
+fuzz 1000 380800000 p_ring
+fuzz 2000 380900000 p_start
+fuzz 1000 381000000 p_same
+fuzz 1000 381100000 p_soc
+fuzz 1000 381200000 p_begin
+fuzz 1000 381300000 init
+fuzz 1000 381400000 p_div
+fuzz 1000 381500000 p_mem
+fuzz 1000 381600000
+fuzz 1000 381800000 first
+fuzz 3000 384000000 idle
+fuzz 3000 384500000 given
+fuzz 1000 384510000 n_pow
+fuzz 1000 384520000 hb
+fuzz 1000 384530000 hc
+fuzz 1000 384540000 hd
+fuzz 1000 384550000 hs
+fuzz 1000 384560000 hz
+fuzz 1000 384570000 g_d
+fuzz 1000 384580000 g_e
+fuzz 600 384600000 ka
+fuzz 600 384610000 kb
+fuzz 600 384620000 kc
+fuzz 600 384630000 kd
+fuzz 600 384640000 ke
+fuzz 600 384650000 kf
+fuzz 600 384660000 kg
+fuzz 600 384670000 kh
+fuzz 600 384680000 ki
+fuzz 600 384690000 km
+fuzz 600 384700000 kc_a
+fuzz 600 384710000 i_port
+fuzz 600 384720000 i_guard
+fuzz 600 384730000 i_enum
+fuzz 600 384740000 i_early
+fuzz 600 384750000 i_mixed
+fuzz 600 384760000 i_clk2
+fuzz 600 384770000 i_pw
+fuzz 600 384800000 m_lat
+fuzz 600 384810000 m_rows
+fuzz 600 384820000 m_idx
+fuzz 600 384830000 m_hier
+fuzz 600 384840000 m_glob
+fuzz 600 384850000 m_cdc
+fuzz 600 384860000 m_sig
+fuzz 600 384870000 m_old
+fuzz 600 384880000 m_oldw
+fuzz 600 384890000 m_fsm
+fuzz 600 384900000 m_wrap
+fuzz 600 384910000 n_lat
+fuzz 600 384920000 n_lat2
+fuzz 600 384930000 n_lanes
+fuzz 600 384940000 n_argc
+fuzz 600 384950000 n_selc
+fuzz 3000 385000000 beyond
+fuzz 1000 385100000 s_core
+fuzz 1000 385200000 s_idle
+fuzz 1000 385300000 s_still
+fuzz 1000 385400000 s_wide
 plain on
-graph 1500 371700000
+graph 1500 381700000
+bounds 20000 381750000
