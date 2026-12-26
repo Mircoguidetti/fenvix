@@ -30,7 +30,7 @@ COLLECT = 'export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent
 
 
 # spazio che serve, da Yosys: per ogni core e una volta sola. Block RAM: cassetta nelle Block RAM o nelle LUT. LUT: secondo la coda e la cassetta.
-# cl-v4-merge/space_large.py controlla che siano quelli che misura lui
+# cl-v4-merge/space_large.py controlla che siano quelli che misura lui, entro il 2 %: una forma vicina al 100 % può non starci anche se qui passa
 BRAM_CORE, BRAM_FISSE = {'bram': 4.5, 'lut': 4}, 102
 LUT_CORE, LUT_FISSE = {('256', 'bram'): 2220, ('512', 'bram'): 2340, ('256', 'lut'): 2450, ('512', 'lut'): 2580}, 33000
 # la corsia e i suoi due passaggi con i core (lane-circuit/results/space.txt: 25.782 LUT, e 54.930 per 306 core)

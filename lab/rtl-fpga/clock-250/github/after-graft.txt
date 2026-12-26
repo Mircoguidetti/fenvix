@@ -1,7 +1,7 @@
-# The tests to run again AFTER the graft (docs/rtl-fpga/clock-250/RISULTATI.md, point 4): put these lines in run.txt, commit and push. They are the whole lists, on the lane and the new
+# The tests to run again AFTER the graft (docs/rtl-fpga/clock-250/RISULTATI.md, point 5): put these lines in run.txt, commit and push. They are the whole lists, on the lane and the new
 # pieces together, at the stages of today (`real`) and at 5 (`five`). `new` and `new5` do not work any more: they would graft again. side_by_side.py and node.py compare the new files
 # with those of today, that after the graft are the same: nothing to see there. The last 32 lines, of the recorded exchange, take hours each and use the lists not_shown.txt and
-# not_seen.txt, to be made again first (point 4). lane-circuit/same_net.py is not here: it asks for the network of before the lane, and the graft changes it on purpose.
+# not_seen.txt, to be made again first (point 5). lane-circuit/same_net.py is not here: it asks for the network of before the lane, and the graft changes it on purpose.
 real clock-250 python3 tests/core_beside.py --seeds 40
 real clock-250 python3 tests/same_core.py
 real cl-v4-merge python3 space_large.py --fewer 256 --stages 5

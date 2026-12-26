@@ -23,12 +23,12 @@ Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-2
 | Circuito a 5 stadi, con lo scambio | tutte passate, guasti compresi (corse 1, 2, 4, 5 e 6); 34 circuiti a caso su cui il compilatore rinuncia (oggi 29) |
 | Circuito a 5 stadi, con due clock | tutte passate, con i core a 200 MHz; 260 guasti su 260 trovati, con i file di oggi e con quelli nuovi (altri 7 non cambiano niente, e infatti non si vedono) |
 | Forma da 324 core (18 × 18) e da 306 (18 × 17) | i comandi li stampa `python3 clock-250/forms.py`: **pronte** tutte e due, 324 senza corsia e 306 con la corsia. Pronte per misurare il clock: il programma dell'host rifiuta ancora i programmi con la corsia |
-| Spazio (STIMATO) | con le memorie di lr10, cassetta nelle LUT e coda da 256. 324 core: Block RAM 85,0%, LUT 78,8%, URAM 60,8%. 306 core con la corsia: 80,7%, 82,4%, 58,2%. Il circuito nuovo usa circa 180 LUT in meno per core di quello di prima, e i comandi di sintesi, che ne contavano troppe, sono corretti (`cl-v4-merge/results/`) |
+| Spazio (STIMATO) | con le memorie di lr10, cassetta nelle LUT e coda da 256. 324 core: Block RAM 85,0%, LUT 78,8%, URAM 60,8%. 306 core con la corsia: 80,7%, 82,4%, 58,2%. Il circuito nuovo usa circa 150 LUT in meno per core di quello di prima (83,4% → 78,8% con 324 core). I comandi di sintesi ne contavano fino al 7% in più: ora il conto è entro il 2% di quello di Yosys (`cl-v4-merge/results/`), quindi vicino al 100% dice poco. Le due forme sono lontane da lì |
 | `small-cl` (il circuito piccolo, a 14 stadi) | la modifica è applicata: anche i suoi comandi chiedono gli stadi e li contano nel circuito finito. Le sue 34 prove passano, sulla versione del 26/12 delle 13:57 UTC |
 
 Le prove a 5 stadi girano in una copia fatta da `clock-250/stages_copy.py`: lì un core con più di 6 stadi non si costruisce, quindi una prova rimasta a 14 si ferma invece di passare. Fanno eccezione i circuiti vecchi tenuti fermi per confronto (`frozen/`).
 
-`prova_design.py --taglia` ora vuole sette valori invece di sei: corretti anche `fewer-bram/short_tests.sh` e i due comandi scritti in `docs/rtl-fpga/small-cl/`.
+`prova_design.py --taglia` ora vuole otto valori invece di sei, con gli stadi e la corsia: corretti anche `fewer-bram/short_tests.sh` e i due comandi scritti in `docs/rtl-fpga/small-cl/`.
 
 ## 2. Parte B: i quattro pezzi, ora nel circuito
 | Pezzo | Uguale a oggi | Guasti trovati |
@@ -90,10 +90,11 @@ A 5 stadi, dopo la scelta del valore c'erano due cicli che aspettavano e basta (
 | Un core, STIMATO | 1.347 LUT e 579 registri; prima 1.356 e 424 |
 
 - **`FNX_CORSIA`** è obbligatoria, 0 o 1. Con 1 servono almeno 5 stadi e al più 2.047 core. Viene scritta nel circuito, riletta, contata nel circuito finito (8 URAM e i suoi registri) e confrontata con quella chiesta: diversa è un errore, anche nell'ultimo controllo prima dell'immagine FPGA di `small-cl`, che chiede 0.
-- **Resta da accorciare:** `lv`, il percorso del nodo qui sopra, e i fili fra la macchina e i core, fra 234,5 e 242,5 MHz: porta dell'host, reset, inizio del Vcycle.
+- **Resta da accorciare:** `lv`, il percorso del nodo qui sopra, e i fili fra la macchina e i core, fra 234,5 e 242,5 MHz: porta dell'host, reset, inizio del Vcycle. Il reset è un registro solo (`m_rst`) che arriva direttamente, come già prima, agli ultimi registri di raccolta e consegna, due per core: 648 con 324 core.
 - **Riserve:** un sesto stadio, oppure un registro in più fra consegna e core (`DT` = 3). Tutti e due cambiano la compilazione.
 
 ## 5. Per chi tocca il core dopo di noi
+- **Che cosa rilanciare:** tutte le righe di `clock-250/github/after-graft.txt`, messe in `github/run.txt`: a ogni push che cambia quel file parte una macchina per riga. Le ultime 32 sono lunghe. **Prima** le 12 di `stuck.py`, che con `stuck.py --merge` e i file con quello che le 12 hanno scritto, più `--write`, rifanno `not_seen.txt` e `not_shown.txt` (contengono nomi di registri), poi le 20 di `circuit_faults.py`, che le leggono.
 - `SPLIT = L >= 5`. Nel ciclo t+1 si leggono solo i registri (`rd0..rd3`), che entrano in `v0..v3`; in t+2 lavorano calcolo e indirizzo della memoria, dai registri `s2_*` e `v0..v3`; la catena `st_*` comincia dalla casella `F` = 3 e la parola della memoria entra alla `M` = 4. **Fra `rd` e `v` c'è posto per altra logica**, ed è lì che può stare un passo su una sorgente.
 - La memoria si legge un ciclo dopo, alla fine di t+2. Va bene perché `ISA-v4` §2 vieta di leggere una parola con una scrittura in volo.
 - Le liste dei guasti cercano righe di testo: `tests/fault_texts.py` dice subito quali non si trovano più. Dopo ogni modifica dei file del circuito va rifatta la lista delle impronte, `cl-v4-exchange/make_rtl.py`, altrimenti le sue prove si fermano prima di cominciare.
@@ -114,4 +115,4 @@ Gli esiti di ogni prova su GitHub sono in `lab/rtl-fpga/clock-250/results/github
 | 9 | la proposta per il core, versione di adesso (la 8 l'ho fermata prima che partisse) | 8 su 8 | niente |
 
 ## 7. Revisioni
-Otto giri con revisori esterni, sempre nuovi; la skill gstack nei giri 1, 2 e 7 (nel 7 su tutto quello che è cambiato dopo il giro 1). **Ultimo esito: pulito, 0 critici, 0 alti.** Nei quattro circuiti nuovi e nel core diviso nessun giro ha trovato un errore. I rilievi, giro per giro, sono in `gstack/03-revisioni.md`; quelli sul piano in `gstack/02-revisore-esterno.md`.
+@GIRI@ giri con revisori esterni, sempre nuovi; la skill gstack nei giri 1, 2, 7 e 9 (nel 7 e nel 9 su tutto quello che era cambiato). **Ultimo esito: pulito, 0 critici, 0 alti.** Nei quattro circuiti nuovi e nel core diviso nessun giro ha trovato un errore. I rilievi, giro per giro, sono in `gstack/03-revisioni.md`; quelli sul piano in `gstack/02-revisore-esterno.md`.

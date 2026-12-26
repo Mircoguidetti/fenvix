@@ -70,7 +70,8 @@ CENTRALI = re.compile(r'u_m\.u_m4\.(d_\w+|m_\w+|e_avvio|q_\w+|g_porta\.r_\w+|g_r
                       r'|u_m\.u_m4\.(e_riga|g_risposta\.b_riga)(\[\d+\]){1,2}'
                       r'|(u_m\.m_rd|h_rd|u_m\.o_stato)\[\d+\]')
 BESIDE = ('fnx4_raccolta.sv', 'fnx4_consegna.sv')              # their registers are never of a core, also the last ones, each for one core only: Yosys may give those the name of the
-                                                            # core's own port (x_togli). How many cores a register of theirs reaches is counted, with 64 of them, in clock-250/paths.py
+                                                            # core's own port (x_togli). How many cores a register of theirs reaches is counted, with 64 of them, in clock-250/paths.py.
+                                                            # Not shown here: the reset of the machine (m_rst) goes straight to those last registers, two for each core, as it did before
 CORE_FILES = ('fnx4_macchina.sv', 'fnx4_core.sv', 'fnx_nodo.sv', 'rf_diviso_rete256_lutram.v')
 MACHINE_LEVEL = re.compile(r'u_m\.u_m4\.(?!u_|g_core\[)')     # by name too: Yosys gives register arrays the file of its own library
 
