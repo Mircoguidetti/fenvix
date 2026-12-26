@@ -1,7 +1,6 @@
-# run 5: processors and network even each on its own, and the job of run 4 whose download failed; with the lane, on the seeds of the choice (docs/rtl-fpga/more-splits/PIANO.md)
+# run 6: the sixth partition, with the lane, on the seeds of the choice (docs/rtl-fpga/more-splits/PIANO.md)
 # partition WEIGHT-SEED-EPSILON, first characters of its sha256, seed of the split between the cores, lane or none
-machines 4
-even-1-0.03 f70940d0b8ba4131 1 lane
-time-4-0.005 cee1b0bb2607049a 1 lane
-even-1-0.03 f70940d0b8ba4131 2 lane
-even-1-0.03 f70940d0b8ba4131 3 lane
+machines 3
+time2-2-0.005 32597aa904587392 1 lane
+time2-2-0.005 32597aa904587392 2 lane
+time2-2-0.005 32597aa904587392 3 lane
