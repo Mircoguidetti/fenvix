@@ -1,0 +1,20 @@
+# One machine for each line (.github/workflows/clock-250.yml): which files, the folder of lab/rtl-fpga, the command. At most 8 together.
+#   real   the files as they are       five   a copy where every core has 5 stages (stages_copy.py)
+#   new, new5   the same two with the whole graft of part B inside (graft.py): the new files of the circuit, and the faults that look for their lines
+# Run 1 (51923476535): part A, `real` and `five`.
+# Run 2 (51936082563): the graft of part B, tried before doing it, at 5 stages and at those of today: 30 of 32 passed; the other two had four faults that were no longer seen, rewritten since.
+# Run 3 (51949730532): two clocks with their faults at 5 stages, and what had changed after run 2. The pairs of cores did not start (a count of the programs was that of today).
+# Run 4 (51953975524): those, with the count of the copy; the delivery with large programs; the graft that writes everything or nothing; the faults of fase3 on the new node.
+# Run 5 (51956302931): the parts of run 1 with a fault not seen on the circuit of today at 5 stages: seen since then with the new files, here again without them.
+# Run 6 (51961702731): the new queue beside the old one, that in run 4 compared a signal before the first start (stages_copy.py).
+# Run 7 (51964736440): `split5`, the proposal for the core (core_split.py), only in the copy. The group `sizes` wants 6 stages, and it was only for 5.
+# Run 8: the same, now for 5 stages or more.
+# After the graft the list is another one: after-graft.txt. What each run said: results/github-runs.txt (collect.py).
+split5 core-v4 python3 prove4.py
+split5 cl-v4-exchange python3 run_tests.py --part 0/2 cores
+split5 cl-v4-exchange python3 run_tests.py --part 1/2 cores
+split5 cl-v4-exchange python3 run_tests.py --part 0/2 rest
+split5 cl-v4-exchange python3 run_tests.py --part 1/2 rest
+split5 cl-v4-exchange python3 run_tests.py reset port form places whole
+split5 cl-v4-clock python3 run_tests.py --mhz 200 cores rest
+real clock-250 python3 tests/core_beside.py --seeds 40

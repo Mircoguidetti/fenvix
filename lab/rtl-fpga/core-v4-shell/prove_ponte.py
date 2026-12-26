@@ -42,13 +42,16 @@ RIT = int(re.search(r'localparam int RIT = (\d+);', open(PONTE).read())[1])
 OGGI = {'w': {4096: 540, 8192: 1070}, 'r': {4096: 660, 8192: 1310}}      # cicli al più: CL.md §3 dice 527 e 648 per 4 KB
 # quelli di oggi che nominano righe riscritte: qui sotto ci sono i loro gemelli
 RISCRITTI = {'lettura: dato nella corsia sbagliata', 'lettura: riga della battuta dopo uguale', 'rlast una battuta prima', 'arready alto mentre aspetta rready',
-             'errori: si spengono tutti'}
+             'errori: si spengono tutti', "avvio dall'OCL bloccato solo durante le corsie", "avvio dall'OCL non bloccato"}
+CORSO = 'wire p_scrittura_in_corso = (ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP || write_ahead;'
 NUOVI = {
     'lettura: dato nella corsia sbagliata': ('p_componi[p_va_corsia[RIT]*64 +: 64]', 'p_componi[p_corsia*64 +: 64]'),
     'lettura: riga della battuta dopo uguale': ("p_riga <= p_riga + 1; p_battuta <= p_battuta + 1;\n                if (aperte_n", "p_battuta <= p_battuta + 1;\n                if (aperte_n"),
     'rlast una battuta prima': ('pcis_rlast = p_uscita == p_len;', 'pcis_rlast = p_uscita + 1 == p_len || p_len == 0;'),
     'arready alto mentre aspetta rready': ('pcis_arready = ps == P_LIBERO && !pcis_awvalid && !rst;', 'pcis_arready = (ps == P_LIBERO || p_rv) && !pcis_awvalid && !rst;'),
     'errori: si spengono tutti': ('aw_a == OCL_ERRORI) err_spegni = w_d[4:0];', "aw_a == OCL_ERRORI) err_spegni = 5'h1F;"),
+    "avvio dall'OCL bloccato solo durante le corsie": (CORSO, 'wire p_scrittura_in_corso = ps == P_WCORSIE;'),
+    "avvio dall'OCL non bloccato": (CORSO, "wire p_scrittura_in_corso = 1'b0;"),
     'lettura: risposta presa un ciclo prima': ('if (p_va[RIT]) p_componi[p_va_corsia[RIT]', 'if (p_va[RIT-1]) p_componi[p_va_corsia[RIT-1]'),
     'lettura: corsia fuori finestra non a zero': ("p_va_porta[RIT] ? h_rd : 64'b0", 'h_rd'),
     'lettura: battuta mandata prima che sia intera': ("if (p_va[RIT] && p_va_corsia[RIT] == 3'd7)", "if (p_va[RIT] && p_va_corsia[RIT] == 3'd6)"),
