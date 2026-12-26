@@ -1,27 +1,34 @@
 """Two runs of lr10 made on two machines, from their logs: the same marks of the registers and of the memories (`mark_blocks.py`)?
 
-    python3 -I compare_logs.py LOG LOG [--first]
+    python3 -I compare_logs.py LOG LOG                  two whole runs, of the program without the lane and of the one with it: every line of marks
+    python3 -I compare_logs.py WHOLE LOG --first        LOG is a run of the same program that stops before (`windows_lr10.sh`, `first_lr10.sh`): its whole blocks of 10,000 cycles
 
-The program without the lane and the one with it: every line of marks, the last one too, that of the whole run. `--first`: one of the two is only the beginning of a run
-(`windows_lr10.sh`): the whole blocks of 10,000 cycles that both have.
+What was run is in the line `RUN OF` of `run_lr10.sh`: lane or none, then the fingerprints of the program, of its input and of the engine (built on that machine: not compared).
 """
 import re
 import sys
 
 
-def marks(file):
+def read(file):
     with open(file, encoding='utf-8', errors='replace') as f:
-        return re.findall(r'\bmarks (\d+-\d+|of \d+ cycles) ([0-9a-f]{64})$', f.read(), re.M)
+        text = f.read()
+    runs = re.findall(r'RUN OF (lane|none) ([0-9a-f]{64}) ([0-9a-f]{64}) ', text)
+    if len(set(runs)) != 1:
+        sys.exit(f'{file}: {len(set(runs))} runs, not one')
+    return runs[0], 'THE WHOLE RUN IS RIGHT' in text, re.findall(r'\bmarks (\d+-\d+|of \d+ cycles) ([0-9a-f]{64})$', text, re.M)
 
 
-a, b = marks(sys.argv[1]), marks(sys.argv[2])
+(ra, whole_a, a), (rb, whole_b, b) = read(sys.argv[1]), read(sys.argv[2])
+if not whole_a or ra[2] != rb[2]:
+    sys.exit('the first log is not of a whole run, or the inputs are not the same')
 if sys.argv[3:] == ['--first']:
-    a, b = ([(n, x) for n, x in m if re.fullmatch(r'\d*0000-\d*9999|0-9999', n)] for m in (a, b))
-    k = min(len(a), len(b))
-    a, b = a[:k], b[:k]
-elif len(sys.argv) != 3 or not all(m and m[-1][0].startswith('of ') for m in (a, b)):
-    sys.exit('there is no whole run in both')
-if not a:
+    if ra != rb:
+        sys.exit('two programs')
+    b = [x for x in b if re.fullmatch(r'(\d+)-(\d+)', x[0]) and (int(x[0].split('-')[1]) + 1) % 10000 == 0]
+    a = a[:len(b)]
+elif len(sys.argv) != 3 or not whole_b or {ra[0], rb[0]} != {'lane', 'none'}:
+    sys.exit('these are not two whole runs, one with the lane and one without')
+if not b:
     sys.exit('nothing to compare')
 if a != b:
     sys.exit(f'DIFFERENT: first in {next((x[0] for x, y in zip(a, b) if x != y), "the number of blocks")}')

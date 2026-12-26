@@ -3,7 +3,7 @@
 #   whole SPLIT SEED lane|none LEVELS     lr10 compiled, then the whole run (run_lr10.sh)
 #   windows SPLIT SEED lane|none LEVELS CYCLE   the same program, compiled again: from CYCLE with delays and against the interpreter of the chip (windows_lr10.sh)
 #   first SPLIT SEED lane|none LEVELS     the same program: faults that have to be seen; without the lane the host program too (first_lr10.sh)
-#   six delays | six host | six faults lane|none     the proofs on the 6-core chip; each one begins with the whole comparison (check_3x3.sh)
+#   six delays | six host (and the test of run_lr10.sh) | six faults lane|none     the proofs on the 6-core chip; each one begins with the whole comparison (check_3x3.sh)
 #   random                              the random circuits
 set -euo pipefail
 A=$(cd "$(dirname "$0")/.." && pwd); mkdir -p "$W"
@@ -20,6 +20,7 @@ case "$1" in
     case "$2" in
       delays) for kind in none lane; do CHIP=$d/chip.fnx WORDS=$d/short.hex bash "$A/windows.sh" "$d/$kind" "$d/short.$kind" 100 4 8000 24000 40000 56000 72000; date -u; done;;
       host)
+        bash "$A/test_run_lr10.sh"; date -u
         make -s -C "$A/../host-v4" build/tests.so build/model.so
         for seed in 1 2 3; do echo "$A/host_run.py $d/none $d/short.hex $d/short.none.txt $d/short.none.state --cycles $(wc -l < "$d/short.none.marks") --seed $seed"; done | xargs -P 3 -I{} bash -c "$PY {} || { echo 'WRONG: {}'; exit 1; }";;
       faults) $PY "$A/faults.py" "$3";;

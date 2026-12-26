@@ -125,11 +125,12 @@ def stops(p, r, seen):
             return
         f, i = r.choice(rows)
         q = m.programs[f]
+        alone = (q[:, 1] != N['LST']) | (q[:, 7] // W != q[i, 7] // W) | (np.arange(len(q)) == i)      # the other writes of its core use the registers changed here too: one of them could stop first
         if what.startswith('an address'):
             q[i, 7] = q[i, 7] // W * W + W - 1                      # the last word of the memory of its core, as the base
             core = {v: n for n, v in m.memory_at.items()}[int(q[i, 7]) // W * W]
             m.V[int(q[i, 2])] = 1
-            q = q[(q[:, 6] != q[i, 2]) | (q[:, 1] == N['LST'])]     # and nobody writes the register of the address any more
+            q = q[alone & ((q[:, 6] != q[i, 2]) | np.isin(q[:, 1], (N['LST'], N['XSEND'])))]     # and nobody writes the register of the address any more
             m.programs[f], want = q, f'FPGA {f} core .*: outside the memory, {W}$'
         elif what.startswith('a write'):
             core = {v: n for n, v in m.memory_at.items()}[int(q[i, 7]) // W * W]
@@ -139,7 +140,7 @@ def stops(p, r, seen):
                 continue
             place, word = q[i, 4], r.choice(free)                   # the condition of the write is the address too: it is always 1
             q[i, 2], q[i, 7], m.V[int(place)] = place, q[i, 7] // W * W + word - 1, 1
-            m.programs[f], want = q[(q[:, 6] != place) | (q[:, 1] == N['LST'])], f'FPGA {f} core .*: writes a word of no memory, {word}$'
+            m.programs[f], want = q[alone & ((q[:, 6] != place) | np.isin(q[:, 1], (N['LST'], N['XSEND'])))], f'FPGA {f} core .*: writes a word of no memory, {word}$'
         else:
             first = export.STRIDE * 0 + min((m.at(*at, 0) for at in m.memory_at if m.at(*at, 0) <= q[i, 2]), key=lambda b: q[i, 2] - b)
             size = fast_multi.NORMAL

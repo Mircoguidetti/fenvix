@@ -6,7 +6,8 @@ HERE=$(cd "$(dirname "$0")" && pwd); source "$HERE/env.sh"; P=$LAB/lr10-program;
 [ -f "$d/chip.fnx" ] || bash "$P/convert.sh" BigRocket3x3CoreMeshConfig "$d" | cut -c1-300
 right=$(awk '$2 == "/tmp/lr10p/3x3/chip.fnx" {print $1}' "$P/results/3x3-convert.txt")
 [ -n "$right" ] && [ "$(sha256sum < "$d/chip.fnx" | cut -d' ' -f1)" = "$right" ] || { echo "DIFFERENT fingerprint: chip.fnx"; exit 1; }
-compiler=$( (find "$LAB" -name '*.py' -not -path "$HERE/*" | LC_ALL=C sort | xargs cat; cat "$d/chip.fnx") | sha256sum)      # a program is kept as long as these are the same
+compiler=$( (find "$LAB" "$LAB/../../docs/rtl-fpga" -type f \( -name '*.py' -o -name '*.cpp' -o -name '*.h' \) -not -path "*/lr10-v4-run/*" -not -path '*/build/*' | LC_ALL=C sort | xargs -d '\n' cat
+  cat "$HERE/build_3x3.sh" "$d/chip.fnx") | sha256sum)               # a program is kept as long as these are the same
 for kind in none lane; do
   [ "$(cat "$d/$kind.compiler" 2>/dev/null)" = "$compiler" ] || $PY "$LAB/multi-fpga/compile_multi.py" "$d/chip.fnx" --fpgas 8 --torus 6x6 --memories-every 4 --seeds 1 --exchange 1919 --transport 2032 --levels 3 --L 5 \
     $([ $kind = none ] || echo --lane) --keep-dead-state --work "$d/work" --processes 2 --out "$d/$kind" | cut -c1-600
