@@ -181,24 +181,32 @@ def needed(loader):
 
 
 def fit(doc, words, data):
-    """-> (document, contract program, loader), with a longer Vcycle when the batches need it"""
-    longest = None
-    while True:
+    """-> (document, contract program, loader), with a longer Vcycle when the batches need it: the shortest one that is enough"""
+    longest, short, found = None, doc['vcpl'] - 1, None     # `short`: cycles that are not enough
+    while found is None or found[0]['vcpl'] - short > 1:
+        loader = None
         try:
             p, loader = compile_lane.load(doc, words, data)
-            if not loader.lavoro_di_troppo:
-                return doc, p, loader
             why = loader.lavoro_di_troppo
         except CompileError as e:
             why = e
-            longest = longest or compile_lane.load(dict(doc, vcpl=compile_lane.LONGEST), words, data)[1]         # too big whatever its length? If not, this does not raise
-            loader = longest
-        cycles = max(needed(loader), doc['vcpl'])
-        if cycles == doc['vcpl']:                           # a queue is too full, for example: nobody says how many cycles empty it
-            cycles += cycles // 16 + 1
-        if cycles > compile_lane.LONGEST:
-            raise CompileError(f'no Vcycle is long enough for the batches: {why}')
+        if not why:
+            found = doc, p, loader
+        else:
+            short = doc['vcpl']
+        if found:                                           # half way between the two
+            cycles = (short + found[0]['vcpl']) // 2
+        else:
+            if not loader:
+                longest = longest or compile_lane.load(dict(doc, vcpl=compile_lane.LONGEST), words, data)[1]     # too big whatever its length? If not, this does not raise
+                loader = longest
+            cycles = needed(loader)
+            if cycles <= short:                             # a queue is too full, for example: nobody says how many cycles empty it
+                cycles = short + short // 16 + 1
+            if cycles > compile_lane.LONGEST:
+                raise CompileError(f'no Vcycle is long enough for the batches: {why}')
         doc = dict(doc, vcpl=cycles)
+    return found
 
 
 def assemble(parts, F, deadline, o):

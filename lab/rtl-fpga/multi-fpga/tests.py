@@ -396,13 +396,13 @@ def burst(F, outputs, late, chain):
     return fnx.leggi_testo(f.testo()), lambda g: dividi_fpga.dividi_fpga(g, F, fissa=at)
 
 
-def table(cycles, compared=lambda key: True, stamp='2026-12-25T22:05:31.8881805Z '):
+def table(cycles, compared=lambda key: True, stamp='2026-12-25T22:05:31.8881805Z ', exchange=lambda key: 1919, compiler=lambda key: 'ab'):
     """what github/table.py says of these programs, {(split, seed, kind, torus): cycles}"""
     with tempfile.TemporaryDirectory() as folder:
         for i, ((split, seed, kind, torus), n) in enumerate(cycles.items()):
-            report = json.dumps(dict(cycles=n, computation={0: n - 1}, counts=dict(in_the_lane=0), exchange=1919, exchange_tolerated=1919, exchange_bound=2500))
+            report = json.dumps(dict(cycles=n, computation={0: n - 1}, counts=dict(in_the_lane=0), exchange=exchange((split, seed, kind, torus)), exchange_tolerated=1919, exchange_bound=2500))
             with open(os.path.join(folder, f'{i:03}.log'), 'w', encoding='utf-8') as f:
-                f.write(f'{stamp}{"ab" * 20}\n{stamp}RESULT {split} {seed} {kind} {torus} {report}\n' + f'{stamp}EQUAL to the interpreter\n' * compared((split, seed, kind, torus)))
+                f.write(f'{stamp}{compiler((split, seed, kind, torus)) * 20}\n{stamp}RESULT {split} {seed} {kind} {torus} {report}\n' + f'{stamp}EQUAL to the interpreter\n' * compared((split, seed, kind, torus)))
         run = subprocess.run([sys.executable, '-B', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'github', 'table.py'), *sorted(os.path.join(folder, x) for x in os.listdir(folder))], capture_output=True, text=True)
     if run.returncode:
         raise Different(f'table.py: {run.stderr[-300:]}')
@@ -411,16 +411,17 @@ def table(cycles, compared=lambda key: True, stamp='2026-12-25T22:05:31.8881805Z
 
 def table_case():
     """the rules of the test on lr10, on numbers made for them"""
-    lengths = {'ops-1': (2200, 2500, 2400), 'words-1': (2100, 2150, 2140)}                          # with the lane, and without on the two toruses
+    lengths = {'ops-1': (2200, 2500, 2400), 'words-1': (2100, 2150, 2140), 'ops-2': (2210, 2300, 2300), 'words-2': (2120, 2300, 2300)}       # with the lane, and without on the two toruses
     all_of = {(s, n, kind, torus): c for s, x in lengths.items() for n in (1, 2, 3) for (kind, torus), c in zip((('lane', '18x17'), ('none', '18x18'), ('none', '22x15')), x)}
     lane_passes = 'the lane, ops-1: seeds 1: 1.091 2: 1.091 3: 1.091; median 1.091, passes'
     later = {('ops-1', n, kind, torus): c for n in (4, 5, 6) for kind, torus, c in (('lane', '18x17', 2200), ('none', '18x18', 2000), ('none', '22x15', 2000))}
     for what, cycles, wanted in (
-            ('three seeds', all_of, (lane_passes, 'with the lane: words-1', 'words-1 against ops-1: seeds none; not all of')),
+            ('three seeds', all_of, (lane_passes, '2200 cycles, 2199 of computation, 0 in the lane, exchange 1919 tolerated and at most 2500 in the circuit (MORE THAN ASKED FOR); compiler ababababa 5.69x at 250 MHz 5.24x', 'with the lane: words-1', 'words-1 against ops-1: seeds none; not all of')),
             ('six seeds', {**all_of, **later, **{('words-1', n, 'lane', '18x17'): 2130 for n in (4, 5, 6)}}, (lane_passes, 'words-1 against ops-1: seeds 4: 1.033 5: 1.033 6: 1.033; median 1.033, passes')),
             ('the new split is not better', {**all_of, **later, **{('words-1', n, 'lane', '18x17'): 2150 for n in (4, 5, 6)}}, ('median 1.023, does not pass',)),
             ('one seed is worse', {**all_of, ('ops-1', 2, 'none', '22x15'): 2190}, ('the lane, ops-1: seeds 1: 1.091 2: 0.995 3: 1.091; median 1.091, does not pass',)),
-            ('a program is missing', {k: c for k, c in all_of.items() if k != ('ops-1', 2, 'none', '22x15')}, ('the lane, ops-1: seeds 1: 1.091 3: 1.091; not all of',))):
+            ('a program is missing', {k: c for k, c in all_of.items() if k != ('ops-1', 2, 'none', '22x15')}, ('the lane, ops-1: seeds 1: 1.091 3: 1.091; not all of',)),
+            ('a split is missing', {**{k: c for k, c in all_of.items() if k[0] != 'words-2'}, **later, **{('words-1', n, 'lane', '18x17'): 2130 for n in (4, 5, 6)}}, (lane_passes, 'no choice yet'))):
         for stamp in ('2026-12-25T22:05:31.8881805Z ', ''):
             said = table(cycles, stamp=stamp)
             for x in wanted:
@@ -429,6 +430,11 @@ def table_case():
     said = table(all_of, lambda key: key != ('ops-1', 3, 'lane', '18x17'))
     if 'left out' not in said or 'the lane, ops-1: seeds 1: 1.091 2: 1.091; not all of' not in said:
         raise Different(f'table.py counts a program that nobody compared with the chip: {said}')
+    if 'MORE THAN ONE COMPILER' in table(all_of) or 'MORE THAN ONE COMPILER: ababababa cdcdcdcdc' not in table(all_of, compiler=lambda key: 'cd' if key[2] == 'none' else 'ab'):
+        raise Different('table.py does not say that the programs come from two compilers')
+    said = table(all_of, exchange=lambda key: 2700 if key[1] == 3 else 1919)
+    if '--- exchange 1919\n' not in said or '--- exchange 2700: beside, the rules are read at 1919\n' not in said or ' passes' in said:
+        raise Different(f'table.py puts two exchanges together: {said}')
 
 
 KNOWN = {1: ((ring, 64), 1, (8, 4), 5, 32, 3),              # the engine wants 32 cycles to collect and deliver, the computation 29
@@ -517,7 +523,7 @@ def rules_case(seed):
     if seed == 14:                                          # the engine has the time (2,160 cycles), but the queue of the words that leave is full: only a longer Vcycle helps
         f, split = burst(8, 900, 180, 300)
         p = C.compile_chip(f, 8, C.Options(1, 1, 1, (1,), 1, 5, 2, 4, rounds=2, transport=5, search=SHORT), keep_dead_state=True, partition=split)
-        same('cycles, and how many for the batches', [p.report['cycles'], p.report['longer_for_the_batches']], [2296, 251])
+        same('cycles, and how many for the batches', [p.report['cycles'], p.report['longer_for_the_batches']], [2292, 247])
         compare(f, p, seed, machine_of(p, seed, ritardo=(1, 1)), (3, 2))
         seen['a full queue makes the Vcycle longer'] += 1
     if seed == 15:
