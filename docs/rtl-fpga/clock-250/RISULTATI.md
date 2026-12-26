@@ -92,7 +92,7 @@ A 5 stadi, dopo la scelta del valore ci sono due cicli che aspettano e basta (a 
 | Che cosa | Esito |
 | --- | --- |
 | Prova corta del core, a 5 stadi | 308 casi, 0 errori (MISURATO) |
-| Prova intera del core e del circuito | @@SPLIT@@ |
+| Prova intera del core e del circuito | in corso su GitHub (corsa 8) |
 | Confronto fianco a fianco con il core di oggi, a 5, 6 e 14 stadi, programmi a caso (`tests/core_beside.py`) | 0 differenze in 33 milioni di cicli; 8 guasti su 8 visti (MISURATO). Il revisore ne ha provati altri 107 milioni a 5 stadi |
 | Percorso più lungo del core, STIMATO con Yosys nel circuito da 4 core, con il filo da 0,2 / 0,3 / 0,4 ns | da 5,02 / 5,82 / 6,62 a 3,78 / 4,48 / 5,18 ns |
 | Percorso più lungo di tutto il circuito, stesso modo | da 5,02 / 5,82 / 6,93 a 4,53 / 5,73 / 6,93 ns. È `lv` in `fnx4_passo.sv`, che con il filo da 0,4 era già il più lungo. Anche quel file è della corsia |
@@ -119,8 +119,8 @@ Gli esiti di ogni prova su GitHub sono in `lab/rtl-fpga/clock-250/results/github
 | 4 (51953975524) | le prove corrette, consegna con programmi grandi, guasti della fase 3 sul nodo nuovo | 10 su 12 | un programma su 2.045 vedeva una differenza fra il core di oggi e quello vecchio, a 5 stadi, con e senza i file nuovi. Era un falso allarme: confrontava il segnale "coda piena" all'accensione, prima del primo avvio, quando i contatori sono a caso. Ora si guarda dal primo avvio: quel programma passa, e il gruppo intero è rifatto nella corsa 6 |
 | 5 (51956302931) | i pezzi della corsa 1 con guasti non visti | 6 su 6 | niente |
 | 6 (51961702731) | il gruppo corretto dopo la corsa 4 | 2 su 2 | niente |
-| 7 (51964736440) | la proposta per il core, prima versione | @@R7@@ | un gruppo vuole una macchina a 6 stadi, e quella versione accettava solo 5: allargata, corsa 8 |
-| 8 | la proposta per il core, versione di adesso | @@R8@@ | @@R8B@@ |
+| 7 (51964736440) | la proposta per il core, prima versione | una parte non passata | un gruppo vuole una macchina a 6 stadi, e quella versione accettava solo 5: allargata, corsa 8 |
+| 8 | la proposta per il core, versione di adesso | in corso | |
 
 ## 7. Revisioni
 Cinque giri con gstack e revisori esterni, sempre nuovi. **Ultimo esito: pulito, 0 critici, 0 alti.** Nei quattro circuiti nuovi nessun giro ha trovato un errore. I rilievi, giro per giro, sono in `gstack/03-revisioni.md`; quelli sul piano in `gstack/02-revisore-esterno.md`.
