@@ -1,36 +1,52 @@
-plan,F2,Q2,29.5 days
+plan,F2,LC,0.0 days
+plan,F2,KA,5.0 days
+plan,F2,KB,5.0 days
+plan,F2,L1,7.0 days
+plan,F2,HL,1.0 days
+plan,F2,HM,100 days or more, or never moves it
+plan,F2,PL,100 days or more, or never moves it
+plan,F2,Q2,20.0 days
 plan,F2,R1,100 days or more, or never moves it
 plan,F2,C1,100 days or more, or never moves it
-plan,F2,A3,7.5 days
 plan,F2,GC,100 days or more, or never moves it
-plan,F2,BJ,100 days or more, or never moves it
-plan,F2,U3,100 days or more, or never moves it
+plan,F2,XS,100 days or more, or never moves it
 plan,F2,D1,100 days or more, or never moves it
-plan,F2,LC,0.0 days
-plan,P2,Q2,29.5 days
-plan,P2,R1,35.5 days
-plan,P2,C1,35.5 days
-plan,P2,A3,7.5 days
-plan,P2,GC,46.5 days
-plan,P2,BJ,54.0 days
-plan,P2,U3,47.5 days
-plan,P2,D1,47.5 days
 plan,P2,LC,0.0 days
-trouble,F2,Q2,23.5 days
+plan,P2,KA,5.0 days
+plan,P2,KB,5.0 days
+plan,P2,L1,7.0 days
+plan,P2,HL,1.0 days
+plan,P2,HM,45.5 days
+plan,P2,PL,48.0 days
+plan,P2,Q2,20.0 days
+plan,P2,R1,26.0 days
+plan,P2,C1,26.0 days
+plan,P2,GC,37.0 days
+plan,P2,XS,51.0 days
+plan,P2,D1,38.0 days
+trouble,F2,LC,0.0 days
+trouble,F2,KA,7.0 days
+trouble,F2,KB,7.0 days
+trouble,F2,L1,11.0 days
+trouble,F2,HL,1.0 days
+trouble,F2,HM,100 days or more, or never moves it
+trouble,F2,PL,100 days or more, or never moves it
+trouble,F2,Q2,10.5 days
 trouble,F2,R1,100 days or more, or never moves it
 trouble,F2,C1,100 days or more, or never moves it
-trouble,F2,A3,14.0 days
 trouble,F2,GC,100 days or more, or never moves it
-trouble,F2,BJ,100 days or more, or never moves it
-trouble,F2,U3,100 days or more, or never moves it
+trouble,F2,XS,100 days or more, or never moves it
 trouble,F2,D1,100 days or more, or never moves it
-trouble,F2,LC,0.0 days
-trouble,P2,Q2,23.5 days
-trouble,P2,R1,29.5 days
-trouble,P2,C1,29.5 days
-trouble,P2,A3,14.0 days
-trouble,P2,GC,45.0 days
-trouble,P2,BJ,59.0 days
-trouble,P2,U3,49.0 days
-trouble,P2,D1,82.0 days
 trouble,P2,LC,0.0 days
+trouble,P2,KA,7.0 days
+trouble,P2,KB,7.0 days
+trouble,P2,L1,11.0 days
+trouble,P2,HL,1.0 days
+trouble,P2,HM,63.0 days
+trouble,P2,PL,75.0 days
+trouble,P2,Q2,10.5 days
+trouble,P2,R1,16.5 days
+trouble,P2,C1,16.5 days
+trouble,P2,GC,32.0 days
+trouble,P2,XS,81.0 days
+trouble,P2,D1,69.0 days

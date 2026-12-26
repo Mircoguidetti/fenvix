@@ -88,7 +88,7 @@ class Machine(test_aws.World):
 
 def whole(w):
     """from an empty folder: everything that the machine downloads, unpacks and builds; then a run to its own end"""
-    w.small('whole', 'END|ok|salvato', sdk='real', minutes=0.12, run_max=500)
+    w.small('whole', 'END|ok|salvato', sdk='real', only='random-3-2.0', minutes=0.12, run_max=500)
     for name in 'files pages sdk_files sdk program image driver card memory short'.split():
         assert f'FNX|prepare|{name}|codice=0|' in w.lines, w.lines
     assert 'warning' not in w.text('prepare/program.log'), w.text('prepare/program.log')
@@ -101,7 +101,7 @@ def whole(w):
     assert re.search(r'FNX\|SMALL\|positions\|\d+ lines', w.lines) and re.search(r'FNX\|SMALL\|messages read again\|\d+', w.lines), w.lines
     assert abs(float(open(os.path.join(w.dir, 'card', 'minutes')).read()) - (500 - 10) / 60) < 0.001, 'the minutes that small_run gets'
     runs = w.results()
-    assert {(x['recording'], x['first_run']) for x in runs} >= {('early-0-2.0', f) for f in (65527, 32759, 1)} and all(x['outcome'] == 'right' for x in runs), runs
+    assert {(x['recording'], x['first_run']) for x in runs} >= {('random-3-2.0', f) for f in (65527, 32759, 1)} and all(x['outcome'] == 'right' for x in runs), runs
     done = next(k for k in w.objects() if k.endswith('results.tar.gz'))
     with tarfile.open(test_aws.blob(w, done)) as t:
         assert {'out/summary.txt', 'out/results.jsonl', 'out/progress.txt', 'out/prepare/short.log', 'out/prepare/machine.txt'} <= set(t.getnames())

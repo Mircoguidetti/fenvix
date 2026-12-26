@@ -1,0 +1,10 @@
+# One command for each machine, from lab/rtl-fpga. A change of this file starts .github/workflows/lane-circuit.yml
+# run 6: the faults of the core and one part of those of the lane, now that their processes are opened without threads: in runs 3 and 5 one process, a different one each time, never ended
+core-v4/guasti4.py --parte 0/6
+core-v4/guasti4.py --parte 1/6
+core-v4/guasti4.py --parte 2/6
+core-v4/guasti4.py --parte 3/6
+core-v4/guasti4.py --parte 4/6
+core-v4/guasti4.py --parte 5/6
+lane-circuit/faults5.py --part 1/7
+lane-circuit/faults5.py --part 7/7

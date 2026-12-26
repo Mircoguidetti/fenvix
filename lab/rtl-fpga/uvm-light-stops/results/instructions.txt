@@ -1,0 +1,8 @@
+callgrind, 22 agents on the 5x5, the tape in place of the engine: instructions inside each function and what it calls. Program total includes the start (reading files, building UVM), the same in both.
+function      | reader of uvm-ring-sum | lighter reader
+attach_stop   | 250,733,297 | 55,529,009    all the work of the link at the stops
+pk_next       |   3,298,626 |  3,298,454    pk_host.cpp, called by UVM
+attach_open   |   7,372,985 |  7,830,068    once, before the time that is measured: here the names become numbers
+attach_reset  |     331,992 |     59,649    once, before the time that is measured
+attach_close  |      67,804 |     64,797
+whole program | 797,144,210 | 601,450,325

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""K1: do 256, 266 and 324 cores fit in the FPGA? LUTs, block RAMs and URAMs, counted in two ways. Yosys, not Vivado: only an estimate.
-   space_large.py [--save] [--processes 3] [--fewer 256]        about 20 minutes; rc 1 if the two ways do not agree
+"""K1: do 256, 266, 306 and 324 cores fit in the FPGA? LUTs, block RAMs and URAMs, counted in two ways. Yosys, not Vivado: only an estimate.
+   space_large.py [--save] [--processes 3] [--fewer 256] [--stages 5]        about 20 minutes; rc 1 if the two ways do not agree
 --fewer: the form with the mailbox in LUTs and a queue of 256 or 512 places (fnx4_sizes.vh). With 324 cores it must stay below 90 % of LUTs and block RAMs, both ways.
+--stages: the stages of a core; without it, the ones of the parameters in the files.
 First way: every piece synthesized alone, times how many there are, plus what is left of the whole CL 2 x 2 when its pieces are taken away. The collection
 and the delivery grow with the cores: they are measured with 64 and 128, and the straight line goes on (it must give back the delivery with 32 and the
 collection with 256; Yosys has no memory left for the delivery with 256). Second way: only whole CLs; the straight line through 3 x 3 and 5 x 5 goes on up to N cores. It
@@ -20,7 +21,7 @@ sys.path[:0] = [os.path.join(HERE, '..', 'core-v4-shell'), os.path.join(HERE, '.
 import fai_aws  # noqa: E402
 import stima_yosys as stima  # noqa: E402
 
-SIZES = ((16, 16), (19, 14), (18, 18))                              # 256, 266, 324 cores
+SIZES = ((16, 16), (19, 14), (18, 17), (18, 18))                    # 256, 266, 306, 324 cores
 # name: (words for each core, one core out of ... has its memory)
 MEMORY = {'16,384 words in every core': (16384, 1), '16,384 words in 1 core of 4': (16384, 4), '32,768 words in 1 core of 4': (32768, 4)}
 CHIP = dict(LUT=stima.LUT_LIBERE, BRAM36=stima.BRAM_LIBERE, URAM=stima.URAM_LIBERE, LUTMEM=474024)      # those that the shell of AWS leaves free; LUTMEM: the LUTs that can
@@ -72,15 +73,16 @@ def main():
     a.add_argument('--save', action='store_true')
     a.add_argument('--processes', type=int, default=3)
     a.add_argument('--fewer', type=int, choices=(256, 512), help='places in the queue; and the mailbox in LUTs')
+    a.add_argument('--stages', type=int, choices=range(3, 15), help='stages of a core')
     a = a.parse_args()
-    form = f'-GXF={a.fewer} -GCAS_STYLE="distributed"' if a.fewer else ''
+    form = ' '.join([f'-GXF={a.fewer} -GCAS_STYLE="distributed"'] * bool(a.fewer) + [f'-GL={a.stages}'] * bool(a.stages))
     order = sorted(P, key=lambda n: ('CL 5' not in n, 'CL 4' not in n, 'collection' not in n and 'delivery' not in n))
     with multiprocessing.get_context('fork').Pool(a.processes) as pool:
         r = {}
         for n, v in pool.imap_unordered(functools.partial(one, form=form), order, chunksize=1):
             r[n] = v
             print(n, v, file=sys.stderr, flush=True)
-    lines, bad = ['# Yosys 0.72: MEASURED with Yosys, an ESTIMATE for Vivado. LUT: also those used as memories and shift registers, which LUTMEM counts apart' + f'. Mailbox in LUTs, queue of {a.fewer}' * bool(a.fewer),
+    lines, bad = ['# Yosys 0.72: MEASURED with Yosys, an ESTIMATE for Vivado. LUT: also those used as memories and shift registers, which LUTMEM counts apart' + f'. Mailbox in LUTs, queue of {a.fewer}' * bool(a.fewer) + f'. {a.stages} stages' * bool(a.stages),
                   f'{"":24s}' + ''.join(f'{k:>10s}' for k in CHIP)], []
     row = lambda n, v: f'{n:24s}' + ''.join(f'{v[k]:10g}' for k in CHIP)
     lines += [row(n, r[n]) for n in P]
@@ -162,7 +164,7 @@ def main():
     print('\n'.join(lines))
     if a.save:
         os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
-        with open(os.path.join(HERE, 'results', f'space_large{f"_fewer_{a.fewer}" if a.fewer else ""}.txt'), 'w', encoding='utf-8') as f:
+        with open(os.path.join(HERE, 'results', f'space_large{f"_fewer_{a.fewer}" if a.fewer else ""}{f"_stages_{a.stages}" if a.stages else ""}.txt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(lines) + '\n')
     sys.exit(bool(bad))
 

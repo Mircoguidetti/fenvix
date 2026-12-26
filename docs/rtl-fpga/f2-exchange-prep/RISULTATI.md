@@ -1,6 +1,6 @@
 # Risultati: tutto pronto per provare lo scambio su una sola FPGA vera (24/12/2026)
 
-**Lavoro non ancora chiuso (25/12/2026).** Il giro 12 di revisione ha trovato 3 alti nelle prove della ripetizione, da correggere. Lo stato e i prossimi passi sono in `PASSAGGIO.md`. I segni `@@…@@` sono numeri ancora da scrivere.
+**Lavoro chiuso il 26/12/2026.** Le prove sono passate e l'ultima revisione è pulita: zero critici e zero alti.
 
 **Sì, i tre pezzi ci sono e passano le prove che si possono fare senza AWS e senza una FPGA.** Sono i comandi per ottenere la nostra immagine FPGA, i freni di spesa per una corsa di circa 20 ore, e il programma che fa la parte delle altre 1-7 FPGA. Spesa: 0 €. Non è stato creato niente su AWS.
 Codice, in inglese: `lab/rtl-fpga/f2-exchange-prep/` (parte da `README.md`). Piano: `PIANO.md`. Le scelte sono "decise da Claude, da rivedere".
@@ -43,25 +43,25 @@ Calcolato in due modi (`cost.py` in dollari al minuto, `cost.awk` in centesimi v
 | Corsa intera, con preparazione e salvataggio | 1.270 | 48,00 € |
 | Peggior caso, fino al tetto | 1.345 | 50,84 € |
 
-Il limite di QA era 68 €. I freni, dal più vicino: tempo massimo di ogni passo; corsa ferma da 20 minuti; spegnimento a fine lavoro; due spegnimenti programmati al tetto; allarme di AWS da fuori. Una copia parziale dei risultati va su S3 ogni ora.
+S3 non è nel conto: sono centesimi al mese per ogni GB tenuto. I file della sintesi scadono dopo 30 giorni, i risultati delle corse restano finché non si lancia `storage.sh delete`. Il limite di QA era 68 €. I freni, dal più vicino: tempo massimo di ogni passo; corsa ferma da 20 minuti; spegnimento a fine lavoro; due spegnimenti programmati al tetto; allarme di AWS da fuori. Una copia parziale dei risultati va su S3 ogni ora.
 
 ## 3. Risultati delle prove
 Righe stampate: `lab/rtl-fpga/f2-exchange-prep/results/`.
 
 | Prova dell'incarico | Esito |
 | --- | --- |
-| 1. Un modulo vero e 1-7 finte, lotti e crediti a caso | @@PEERS@@ |
-| 2. Corsa registrata e ripetuta: 25 programmi, 2-8 FPGA, ogni FPGA a turno fa la vera | @@REPLAY@@ |
-| 2. La stessa registrazione ripetuta di fila, senza spegnere, con il numero di corsa che fa il giro dei 16 bit | @@LONG@@ |
+| 1. Un modulo vero e 1-7 finte, lotti e crediti a caso | 960 corse (4 modi per 240), 0 fallite. In ogni modo circa 89.000 lotti e 86.000 crediti. In due modi i contatori fanno il giro |
+| 2. Corsa registrata e ripetuta: 27 programmi, 2-8 FPGA, ogni FPGA a turno fa la vera | 27 su 27: ogni valore mandato e ogni stato finale uguale alla registrazione |
+| 2. La stessa registrazione ripetuta di fila, senza spegnere, con il numero di corsa che fa il giro dei 16 bit | 200 giri con 3 FPGA e 150 con 6: 6.000 e 4.500 Vcycle di fila, 82.500 lotti controllati, 0 errori |
 | 3. La piattaforma con 1 FPGA elencata e 1-7 finte: accende, scambia, spegne, viene uccisa a metà | 14 casi su 14, con i controlli di memoria del compilatore (ASan, UBSan) |
-| 3. La stessa su pagine grandi vere (GitHub Actions, corsa @@RUN@@) | tutto a posto: 9 pagine ritrovate uguali dopo un `kill -9`; 2 difetti su 2 visti |
+| 3. La stessa su pagine grandi vere (GitHub Actions, corsa 51805479202) | tutto a posto: 9 pagine ritrovate uguali dopo un `kill -9`; 2 difetti su 2 visti |
 | 4. Guasti: CRC sbagliato, sessione vecchia, credito perso, finta lenta, spegnimento a metà, più altri 6 | tutti visti; la finta lenta rallenta e basta |
-| 4. Il circuito vero rotto apposta, un difetto alla volta: 301, cioè tutti i 286 delle liste già fatte che stanno dentro la FPGA (179 del core e 107 dello scambio) più 15 trovati dai revisori, con 21 programmi da 2, 3 e 8 FPGA. Gli altri 30 della lista dello scambio stanno nel programma del computer, non nella FPGA. "Visto" vuol dire che almeno un programma, con una delle FPGA al posto della vera, fa fermare la ripetizione. Se passa, si rifà la stessa corsa con tutte le FPGA simulate, per sapere se quel difetto fa danni | @@BROKEN@@ |
-| 5. Comandi AWS e freni | 25 prove, 0 fallite |
-| 5. Un errore di AWS a ogni chiamata di ogni comando, prima e dopo che abbia effetto | @@SWEEP@@ |
-| 6. Un difetto alla volta nel nostro codice | 114 difetti, 114 visti |
+| 4. Il circuito vero rotto apposta, un difetto alla volta: 305, cioè tutti i 286 delle liste già fatte che stanno dentro la FPGA (179 del core e 107 dello scambio) più 19 trovati dai revisori, con 24 programmi da 2, 3 e 8 FPGA. Gli altri 30 della lista dello scambio stanno nel programma del computer, non nella FPGA. "Visto" vuol dire che almeno un programma, con una delle FPGA al posto della vera, fa fermare la ripetizione. Se passa, si rifà la stessa corsa con tutte le FPGA simulate, per sapere se quel difetto fa danni | corsa 51805479202: 199 visti su 305. Gli altri 106 non li fa vedere nessun programma e sono tutti dichiarati (paragrafo 7). Nessun difetto che fa danni in questi programmi passa la ripetizione. Righe in `results/circuit_faults.txt` |
+| 5. Comandi AWS e freni | 27 prove, 0 fallite |
+| 5. Un errore di AWS a ogni chiamata di ogni comando, prima e dopo che abbia effetto | 214 prove, 0 fallite |
+| 6. Un difetto alla volta nel nostro codice | 115 difetti, 115 visti |
 
-**Quanto copre e quanta memoria usa la registrazione:** @@COVER@@
+**Quanto copre e quanta memoria usa la registrazione:** la registrazione sta in memoria una volta sola e si ripete. Con 3 FPGA pesa 8.820 byte, e 200 giri coprono 3.071.589 cicli della macchina; con 6 FPGA pesa 31.176 byte, e 150 giri ne coprono 1.315.442. La più pesante delle prove, 300 Vcycle con lotti lunghi, è di 668.118 byte. La memoria quindi non cresce con la durata della corsa.
 
 Un errore di AWS "prima" vuol dire che il comando non ha avuto effetto; "dopo" che ha avuto effetto ma la risposta si è persa. In tutti i casi rilanciare lo stesso comando arriva alla stessa fine, senza doppioni e senza niente di dimenticato.
 
@@ -72,7 +72,7 @@ Senza queste righe la sintesi resta una misura e **non** può diventare un'immag
 3. Nella riga della build: togliere `--no-encrypt`. AWS non fa un'immagine da un file in chiaro.
 4. Subito dopo la build, prima dello spegnimento: `bash save_dcp.sh save <deposito> $CL fnx`.
 
-La sintesi di prova in programma il 25/12 usa `--no-encrypt` e non salva il file: resta valida come misura.
+Le sintesi di prova usano `--no-encrypt` e non salvano il file: restano valide come misura.
 
 ## 5. Limiti
 - Le FPGA finte ripetono una corsa registrata, non calcolano. Venti ore si coprono ripetendo molte volte una corsa corta: un errore che nasce solo dopo milioni di cicli diversi non si vede.
@@ -81,11 +81,12 @@ La sintesi di prova in programma il 25/12 usa `--no-encrypt` e non salva il file
 - Un bit sbagliato in un valore che il programma non usa non si vede a metà corsa. Nei valori mandati dalla FPGA vera si vede sempre.
 - Una corsa vera deve fare almeno 24 giri. Nei primi 24 un partecipante trattiene i crediti, uno, di solito un altro, manda tardi, anche solo il lotto di fine corsa. In un giro su tre tutte le finte mandano all'ultimo momento, in metà dei giri i primi lotti arrivano prima della partenza e in 12 giri una finta manda un messaggio sbagliato (CRC, sessione o posizione, in tre giri in un messaggio di soli crediti) che poi corregge. È così che si vede una FPGA che non aspetta o non controlla. Per questo il registro 22 della FPGA vera (le riletture) non è 0 dopo quei giri.
 - Quello che si vede dipende dal programma registrato: una sola registrazione non basta. La prova con la FPGA vera va fatta con tutte le registrazioni della prova larga e, per ognuna, dando alla FPGA vera ogni numero a turno, almeno 24 giri ogni volta, partendo una volta dalla corsa 65527 e una dalla 32759: così il numero di corsa, che ha 16 bit, fa il giro. Se la FPGA vera riceve lotti solo dall'host, i messaggi sbagliati non ci sono: li mandano le finte.
-- **Le registrazioni di qui non si caricano su una FPGA vera.** Sono fatte per quattro forme piccole del circuito (da 4 a 12 core) e un'immagine FPGA ha una forma sola: il caricatore rifiuta le altre e lo dice. Quando la forma dell'immagine è decisa, i 21 programmi si rifanno per quella e si ripassano `sizes` e `moved.py`. È un lavoro ancora da fare.
-- @@HOLES@@
+- **Le registrazioni di qui non si caricano su una FPGA vera.** Sono fatte per quattro forme piccole del circuito (da 4 a 12 core) e un'immagine FPGA ha una forma sola: il caricatore rifiuta le altre e lo dice. Quando la forma dell'immagine è decisa, i 24 programmi si rifanno per quella e si ripassano `sizes` e `stuck.py`. È un lavoro ancora da fare.
+- **La prova larga su GitHub è del commit `cfb1ab14`.** Dopo, nel core è cambiato solo dove Vivado mette una memoria, non il comportamento: `run_tests.py`, rifatto sul core nuovo, dà gli stessi cicli. Due parti dei bit dei registri (0 e 5) si erano fermate su GitHub per un errore dello strumento: corretto, e rifatte qui.
+- **106 difetti del circuito su 305 e 6.693 bit dei registri su 20.191 la ripetizione non li vede** con questi programmi. Gli elenchi sono `not_shown.txt` e `not_seen.txt`.
 - La posizione negli anelli ha 24 bit e va avanti da un giro all'altro. Per provarla tutta, almeno una corsa vera deve continuare finché `replay_positions` supera 16.777.216 righe. Qui una prova di 200 giri arriva solo oltre i 16 bit.
 - **La ripetizione non sostituisce le prove simulate.** Dice se la FPGA vera si comporta come il circuito simulato, con programmi grandi fin dove dice la tabella del paragrafo 7. Oltre quelle misure, e per i difetti elencati in `not_shown.txt`, valgono solo le prove simulate del core e dello scambio.
-- I risultati di una corsa stanno in un archivio solo, al massimo 5 GB. Se è più grande, i file più grandi restano fuori finché il resto ci sta, e si perdono con la macchina: i loro nomi finiscono in un elenco e `collect.sh` lo dice.
+- I risultati di una corsa stanno in un archivio solo, al massimo 5 GB. Se è più grande, o se comprimere tutto non sta in metà del tempo rimasto, i file più grandi restano fuori finché il resto ci sta, e si perdono con la macchina: i loro nomi finiscono in un elenco e `collect.sh` lo dice. La copia di ogni ora si salta, e la macchina lo scrive, quando 3 minuti non bastano a comprimerla (qui sono circa 5 GB di testo) o quando supera i 5 GB.
 - Se la FPGA vera scrive nei campanelli di altri, o negli anelli dove leggono le altre, la ripetizione la ferma. Non guarda gli anelli dove legge la vera stessa: se copre una riga non ancora letta se ne accorge il CRC, se è già letta non cambia niente. Non guarda nemmeno la parte della pagina grande che il contratto non usa, né la memoria del computer fuori dalle nostre pagine: su una FPGA vera nessuno segnala una scrittura fuori posto.
 - I campi a 0 della testata si controllano nei messaggi per le finte, non in quelli per l'host.
 - Se si cambia core (strada B) si rifà la registrazione.
@@ -110,8 +111,14 @@ Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore est
 | 9, codice | `review` completa: 0 / 1 / 0 / 2, **non pulito** | 0 / 2 / 1 / 0, **non pulito** | corretti tutti, ognuno con una prova nuova; **le misure dei programmi hanno una prova loro** |
 | 10, codice | `review` completa: 0 / 2 / 2 / 1, **non pulito** | 0 / 3 / 0 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova; **scritto fin dove arriva la ripetizione** |
 | 11, codice | `review` completa: 0 / 1 / 2 / 1, **non pulito** | 0 / 2 / 0 / 4, **non pulito** | corretti tutti, ognuno con una prova nuova; **i limiti li elenca il simulatore** |
-| 12, codice | `review` completa: 0 / 2 / 0 / 2, **non pulito** | 0 / 1 / 1 / 1, **non pulito** | **da correggere**: `PASSAGGIO.md` |
-@@ROUND13@@
+| 12, codice | `review` completa: 0 / 2 / 0 / 2, **non pulito** | 0 / 1 / 1 / 1, **non pulito** | corretti tutti, ognuno con una prova nuova; **l'elenco dei bit conta solo i movimenti dopo il reset, di tutte le FPGA** |
+| 13, codice | `review` completa: 0 / 1 / 0 / 2, **non pulito** | 0 / 1 / 0 / 4, **non pulito** | corretti tutti, ognuno con una prova nuova; **cambiato metodo**: ogni bit dei registri tenuto a 0, uno alla volta. Il metodo è passato da `plan-eng-review`: 0 / 1 / 5 / 3, corretti prima di usarlo |
+| 14, codice | `review` completa: 0 / 1 / 1 / 3, **non pulito** | 0 / 0 / 3 / 3, pulito | corretti; l'alto: con molti risultati il salvataggio finale aveva solo 5 minuti e si perdeva tutto |
+| 15, codice | `review` completa: 0 / 0 / 1 / 1, pulito | 0 / 0 / 1 / 2, pulito | corretti |
+| 16, solo il salvataggio dei risultati | non fatta: era la rilettura di una correzione | 0 / 1 / 1 / 1, **non pulito** | l'alto era nella correzione del giro 15: la copia di ogni ora poteva prendere il posto di una migliore. **Cambiato metodo**: una prova passa per tutti i casi del salvataggio |
+| 17, codice | `review` completa: 0 / 0 / 1 / 3, pulito | 0 / 0 / 1 / 1, pulito | corretti |
+| 18, codice | `review` completa: 0 / 0 / 0 / 2, pulito | 0 / 0 / 0 / 6, pulito | tre corretti, tre scritti con il motivo nel rapporto |
+| 19, documenti, elenchi e merge | `review` completa: 0 / 0 / 2 / 2, pulito | 0 / 0 / 1 / 4, pulito | corretti tutti: lo stato del lavoro, le durate, la riga sul commit della prova larga, le righe della prova larga in `results/`, e un commento di `host/replay.h` rimesso com'era perché cambiava l'archivio di `small-cl`. Rilettura delle correzioni (`gstack/21`): 0 / 0 / 1 / 2, pulito, corretti: i motivi dei 106 difetti, le righe intere in `results/circuit_faults.txt`, una frase di `PIANO-metodo.md`. Rilettura di queste: 0 / 0 / 0 / 2, pulito; due frasi cambiate con le parole proposte dal revisore, senza un altro giro |
 
 **Il critico del giro 2:** `collect.sh`, il comando che raccoglie i risultati, poteva spegnere una corsa sana se la console di AWS non mostrava le nostre righe. Adesso la macchina lascia un segno anche su S3 appena parte. Il comando la ferma come "mai partita" solo se mancano tutti e due i segni e AWS ha risposto a tutte e due le domande.
 
@@ -138,15 +145,30 @@ Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore est
 | Copie dello stesso lotto | 4 | 4 |
 | Passi della tabella per ricevere, e per mandare | 2.912 e 3.000 | 4.096; i circuiti grandi ne hanno fino a 2.666 e 3.685 |
 | Cicli di un Vcycle | 65.535 | 65.535 |
-| Vcycle di una corsa registrata, anche con la fermata decisa dal programma | 300 | 2³² |
+| Vcycle di una corsa che finisce con il numero chiesto | 300 | 2³² |
+| Vcycle di una corsa che finisce con la fermata decisa dal programma | 300 | 2³² |
+| Parole del programma di un core | 3.008, e 4.096 in un altro programma | 4.096 |
+| Lotti in tutto, di tutte le FPGA | 520 | 1.024: 64 in arrivo e 64 in partenza per ognuna delle 8 FPGA |
+| Scadenza più lontana di cui si vede il taglio | 4.104 | 65.535: per i tagli a 13-15 bit nessun programma |
 | Righe passate in un anello, nella prova da 200 giri | più di 65.536 | contatore a 24 bit |
 
-**Attenzione: l'elenco e i numeri di questo paragrafo sono sbagliati** (giro 12). I bit che non vanno su e giù sono circa 24.400, non 9.483, e tre rotture semplici passano ancora. Vanno rifatti: `PASSAGGIO.md`.
+La tabella dice fin dove arrivano le misure, una alla volta.
 
-La tabella dice fin dove arrivano le misure, una alla volta. Che cosa non viene mosso affatto lo elenca il simulatore, bit per bit, in `tests/not_moved.txt`: le ripetizioni muovono 71.291 bit su 80.774. I 9.483 che restano sono soprattutto posti di tabelle e di code: la coda dei crediti da mandare (2.908) e le descrizioni dei lotti (4.011) non si riempiono con ogni valore possibile. Gli altri sono fili sempre fermi, bit degli indirizzi delle pagine, e registri che la ripetizione usa con un valore solo, per esempio la grandezza degli anelli (sempre 2.048 righe). Un bit mosso non è un bit provato in ogni combinazione: una rottura che chiede due cose insieme, che nessun programma fa accadere insieme, può ancora passare. Per tutto questo, per le corse più lunghe e per i difetti di `not_shown.txt` valgono solo le prove simulate del core e dello scambio.
+**Che cosa la ripetizione non prova lo scrive la macchina, in `tests/not_seen.txt`.** `stuck.py` tiene a 0 ogni bit di ogni registro del circuito, uno alla volta, e rifà le ripetizioni: se nessuna si ferma, il bit va nell'elenco. Un registro scritto un posto o un bit alla volta (nell'elenco ha `[]` nel nome) è tenuto a 0 in tutti i suoi posti insieme: un posto solo guasto non è provato. **Dei 20.191 bit, 13.498 si vedono e 6.693 no.** Di questi, 2.291 non valgono mai 1 con i nostri programmi, quindi tenerli a 0 non cambia niente; gli altri 4.402 cambiano, ma nessuno se ne accorge. Stanno soprattutto nello scambio: invio 2.283, ricezione 1.371, resto dello scambio 951. Poi i registri che lo collegano alla shell 961 e il core 1.127. Undici voci non vengono mai scritte. Le parti 1-4 e 6-11 della prova vengono dalla corsa GitHub 51805479202; la 0 e la 5 le ho rifatte qui, perché lì si erano fermate per un errore dello strumento, poi corretto. La correzione riguarda solo i bit che bloccano il circuito nei primi cicli, quindi le altre parti restano valide.
+- L'elenco sbaglia per eccesso: ogni bit ha 6 giri invece di 24 (2 per `l-code`, `l-index` e `l-period`), e al posto della vera ci sono solo la prima e l'ultima FPGA. Un bit che risulta visto è stato provato da solo.
+- "Visto" vuol dire che almeno un programma si ferma. Non vuol dire provato con ogni valore.
+- **L'elenco non dice niente su:** bit fermi a 1; due guasti insieme; una copia sola fra tante (il guasto è messo in tutti i core, le corsie o i posti di una tabella); confronti che ignorano dei bit; fili e ingressi che non passano da un registro. Quattro registri non sono provati, e nell'elenco c'è scritto: `e1`, `passo[1]` e `testa` (due stadi).
+- Vale per le forme piccole del circuito e per questi 24 programmi: per la forma dell'immagine vera si rifà.
+- Per tutto questo, per le corse più lunghe e per i difetti di `not_shown.txt` valgono solo le prove simulate del core e dello scambio.
+
+`not_moved.txt`, l'elenco di prima, è superato: contava come movimento una parte dell'accensione.
 
 **I cinque alti del giro 10:** ancora misure. Le tabelle dei programmi erano corte, nessuna corsa si fermava dopo tanti cicli, nessun messaggio di soli crediti arrivava sbagliato, e nessuna prova andava oltre i 16 bit della posizione. Tre programmi nuovi e una prova lunga li coprono. Uno dei tre fa vedere anche due rotture della pausa dei core che sembravano fuori portata.
 
 **I tre alti del giro 11 e il terzo cambio di metodo:** ancora misure mancanti (due memorie usate solo in piccola parte), e una rottura dichiarata con un motivo falso. Non aggiungo più una misura alla volta. La ripetizione usa adesso anche i programmi con cui il core prova i propri limiti, che arrivano al massimo del circuito. E l'elenco di quello che non viene provato non lo scrivo più io: lo scrive il simulatore, bit per bit.
 
-**Quello che nessun programma fa vedere.** @@HARMLESS@@ L'elenco è in `tests/not_shown.txt`. I gruppi in cui è diviso dicono come leggiamo il circuito, non sono provati. Se ne compare una fuori dall'elenco, o se una dell'elenco si vede, la prova fallisce. Tutte sono viste dalle prove simulate da cui vengono le liste (179 su 179 per il core, 137 su 137 per lo scambio, 30 dei quali nel programma del computer), ma non lo sarebbero sulla FPGA vera.
+**I tre alti del giro 12:** l'elenco dei bit mai mossi era sbagliato, perché contava anche il salto dell'accensione e solo la prima FPGA di ogni programma: ne dichiarava 9.483 invece di 23.968. E tre rotture semplici passavano: il contatore dei Vcycle della corsa tagliato a 8 bit, un bit della lunghezza del programma, un bit del numero del lotto. Adesso le fanno vedere `early` allungato e due programmi nuovi, `code` e `host`. Con `code` si vede anche una rottura dell'agenda della lista del core (ciclo a 10 bit), che prima non si vedeva.
+
+**I due alti del giro 13 e il quarto cambio di metodo:** una FPGA che taglia a 12 bit le scadenze dell'agenda passava tutti i programmi, e l'elenco dei bit mai mossi contava ancora come movimento il primo caricamento delle tabelle. Il primo lo fa vedere `code`, con una scadenza al ciclo 4.104. Per il secondo non ho corretto il conto un'altra volta: "mosso" non vuol dire "guardato". Adesso ogni bit si guasta davvero e si vede se qualcuno se ne accorge. Lo strumento ritrova da solo i tagli che i revisori avevano trovato a mano (`stuck.py --check`).
+
+**Quello che nessun programma fa vedere.** Sono 106 difetti su 305. Rifatta la corsa con tutte le FPGA simulate, non fanno danni in nessuno dei 24 programmi: per questo non si vedono. Con altri programmi potrebbero farne. Per motivo: 36 un controllo che serve solo per errori del core, di un'altra FPGA, del computer o del bus che questi programmi non fanno (le FPGA finte sbagliano solo CRC, sessione e posizione), 19 si vedono solo fermando tutto con qualcosa ancora in viaggio, 14 rallentano soltanto, 14 toccano pezzi che i programmi non usano, 9 chiedono memorie più piene, 7 una coincidenza di tempi, 2 regole del bus, 2 corse troppo lunghe, e uno ciascuno: molti giri, fuori dalle nostre pagine, un messaggio che resta sbagliato per 2 millesimi di secondo. L'elenco è in `tests/not_shown.txt`. I gruppi in cui è diviso dicono come leggiamo il circuito, non sono provati. Se ne compare una fuori dall'elenco, o se una dell'elenco si vede, la prova fallisce. Quelle che vengono dalle liste sono viste dalle prove simulate del core e dello scambio (179 su 179 per il core, 137 su 137 per lo scambio, 30 dei quali nel programma del computer), ma non lo sarebbero sulla FPGA vera.

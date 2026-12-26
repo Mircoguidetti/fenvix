@@ -1,5 +1,5 @@
 """Cost of a long run on one f2.6xlarge (STIMATO), first way. What is counted: one on-demand f2.6xlarge in us-east-1 from when it is turned on to when
-it deletes itself, its 300 GB gp3 disk and its public IPv4 address, in euro with 22% VAT. Not counted: S3 (see s3 below) and the synthesis.
+it deletes itself, its 300 GB gp3 disk and its public IPv4 address, in euro with 22% VAT. Not counted: S3 (cents a month for each GB kept, RISULTATI.md §2) and the synthesis.
 Prices, exchange rate and VAT: lab/rtl-fpga/fase3a/costo.py (RIPORTATO). Month = 730 h. Second way: cost.awk, same data, one line at a time."""
 import os
 import re

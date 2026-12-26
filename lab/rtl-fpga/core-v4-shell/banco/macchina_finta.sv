@@ -5,7 +5,8 @@ module fnx_macchina #(
   parameter logic [2047:0] MEM_MASK = '1, parameter int NPREP = 4, parameter int RIT = 7,
   // sizes of the v4 machine: not used here
   parameter int DP = 0, parameter int DT = 0, parameter int CP = 0, parameter int XF = 0, parameter int CN = 0,
-  parameter int NLOT = 0, parameter int NAG = 0, parameter int NRAC = 0, parameter int NCON = 0, parameter int NRIGHE = 0, parameter int P = 0, parameter CAS_STYLE = ""
+  parameter int NLOT = 0, parameter int NAG = 0, parameter int NRAC = 0, parameter int NCON = 0, parameter int NRIGHE = 0, parameter int P = 0, parameter CAS_STYLE = "",
+  parameter int LANE = 0, parameter int LF = 0, parameter int SC = 0, parameter int LPC = 0
 ) (
   input  logic        clk, rst, h_req, h_we,
   input  logic [31:0] h_addr,
