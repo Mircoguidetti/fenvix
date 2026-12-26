@@ -62,6 +62,7 @@ struct Attach {
     bool faulty = false, checks = true, sums = true, ring_sums = true;
     std::vector<uint32_t> image;                    // the first writes: the program
     std::vector<uint32_t> status;
+    Message order;                                  // the question RUN; it keeps its memory
     struct Agent { uint64_t sum[2] = {0, 0}; uint32_t seen[2] = {0, 0}, last[2] = {0, 0}, free_to = 0, last_request = 0; bool lost_places = false, out_of_step = false, no_place = false, mixed = false; };
     std::vector<Agent> agent;
     uint32_t cycle = 0, before = 0;
@@ -177,9 +178,10 @@ struct Attach {
     uint64_t now_of(const std::string &n) const { const uint32_t l = line.at(n); return bits(&status[status_at[l]], 0, names[l].width); }
 
     void run(uint32_t cycles, bool stop, bool ack) {
-        Message q;
+        Message &q = order;
+        q.head = {};
         q.head.kind = RUN;
-        q.words = {cycles, stop, ack, 0};
+        q.words.assign({cycles, stop, ack, 0});
         q.words.insert(q.words.end(), inputs.begin(), inputs.end());
         q.words.insert(q.words.end(), image.begin(), image.end());
         size_t writes = image.size() / 4;
@@ -192,9 +194,9 @@ struct Attach {
             writes++;
         }
         q.words[3] = (uint32_t)writes;
-        const Message a = ask(q);
+        Message a = ask(q);
         if (a.words.size() != status.size()) throw Broken{"status of the wrong length"};
-        status = a.words;
+        status = std::move(a.words);
         if (stop && !status[0]) throw Broken{"no stop in " + std::to_string(cycles) + " cycles"};
         if (now_of(r_now) != a.head.cycles + 1) throw Broken{"the cycle of the logic is not the one of the engine"};
     }
