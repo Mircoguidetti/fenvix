@@ -1,6 +1,9 @@
-# run 9: the best one without the lane, seeds 3, 4, 5 (docs/rtl-fpga/more-splits/PIANO.md)
+# run 10: the seventh partition, confirmation on seeds 4, 5, 6 with the lane, and without the lane (docs/rtl-fpga/more-splits/PIANO.md)
 # partition WEIGHT-SEED-EPSILON, first characters of its sha256, seed of the split between the cores, lane or none
-machines 3
-time2-2-0.005 32597aa904587392 3 none
-time2-2-0.005 32597aa904587392 4 none
-time2-2-0.005 32597aa904587392 5 none
+machines 6
+time2-3-0.005 3b5e0c525a9b58ea 1 none
+time2-3-0.005 3b5e0c525a9b58ea 2 none
+time2-3-0.005 3b5e0c525a9b58ea 3 none
+time2-3-0.005 3b5e0c525a9b58ea 4 lane
+time2-3-0.005 3b5e0c525a9b58ea 5 lane
+time2-3-0.005 3b5e0c525a9b58ea 6 lane
