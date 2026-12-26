@@ -68,6 +68,13 @@ Tre lettori (gstack `review`, il suo secondo lettore, un revisore esterno) hanno
 - **"Almeno" non vale più:** gli errori vanno nei due versi. Si scrive "circa".
 - **Terza rilettura alla cieca** di altri 24 piloti (seme 20261228), con le regole finali, per dire quanto sbagliano i voti che si pubblicano. Il risultato si scrive com'è. Esito: A diverso per 2 su 24, C per 4; "dipende o no" per 1. Un voto cambiato dopo, `ucie_fdi_pl_driver` (2, `fermata`: le sue unità portano anche risposte costruite dal software). `SepIcResetTdr` resta a 0: solo un test particolare aspetta il chip.
 
+### Dopo il secondo giro di revisione (26/12/2026)
+Pulito, con rilievi medi e bassi, corretti così:
+- **Un quarto elenco, `list_uvm_components.py`:** i componenti UVM che scrivono i segnali senza derivare da una classe `driver`. Dodici classi: otto piloti (sette dipendono) e quattro scartate. Restano 205 piloti.
+- **`reads_back`:** cinque tolti, perché il valore letto non arriva al test; tre aggiunti. Si segna anche con A = 0 (8 piloti), senza contarli fra i dipendenti.
+- **Le righe di prova** sono il punto da cui parte il voto, non la prova intera: sei cambiate perché non dicevano niente.
+- **La velocità con la risposta nella FPGA** usa anch'essa il valore di mezzo dei programmi, con corsia e senza; i programmi migliori sono a parte. Aggiunto lo scambio più basso stimato, 1.636 cicli.
+
 ## 5. Il conto della velocità
 - **Cicli:** `cycles` e `cycles_reactive` presi dalle 60 righe vere di `lab/rtl-fpga/multi-fpga/github/results/run2-86c3a8fd2.txt`. `cycles_reactive` è STIMATO dal compilatore: ultima uscita + stadi + 2 scambi + 1 − primo ingresso, più un passo di pausa non pieno. Mediana ed estremi, separati per lo scambio previsto (1.919, i numeri principali) e lento (2.700).
 - **Il tempo del banco:** quel conto lo mette a 1 ciclo. Qui si aggiunge, da tutte e due le parti, quello MISURATO nel repository. Per UVM attaccato ai segnali: 56,9 µs per ciclo, o 17,1 corretto (`../uvm-packets/RISULTATI.md` §4). Per cocotb attivo a ogni ciclo: `lab/rtl-fpga/cocotb-k0/`. I 1,29-2,29 µs di `../uvm-attach/` valgono solo quando la risposta è nella FPGA.

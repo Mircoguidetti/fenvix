@@ -2,7 +2,7 @@
 
 usage: python check.py CLONES
   1. every file, class and proof line of drivers.csv is in the clone, at that line, and the commit is the one of repos.csv;
-  2. every class that the three list programs find is in exactly one of the two files, and every row comes from a list;
+  2. every class that the four list programs find is in exactly one of the two files, and every row comes from a list;
   3. the votes follow the rules of docs/rtl-fpga/reactive-bench/PIANO.md.
 """
 import ast
@@ -60,7 +60,7 @@ def main(clones):
             ok = r['B'] == '-' and r['C'] in ('non serve', 'no')
         else:
             ok = r['A'] in ('1', '2') and r['B'] in ('stesso', 'dopo', 'lento') and r['C'] in ANSWERS
-        if r['reads_back'] not in ('yes', '-') or (r['reads_back'] == 'yes' and r['C'] != 'sì'):
+        if r['reads_back'] not in ('yes', '-') or (r['reads_back'] == 'yes' and r['C'] not in ('sì', 'non serve')):
             ok = False
         if not ok:
             errors.append(f'{who}: votes {r["A"]} {r["B"]} {r["C"]} are outside the rules')
@@ -68,7 +68,8 @@ def main(clones):
     for r in repos:
         for kind in r['kind'].split('+'):
             named[kind].append(r['repo'].replace('/', '__'))
-    jobs = [('uvm', 'list_uvm.py', clones, named['uvm']), ('cocotb', 'list_cocotb.py', clones, named['cocotb']),
+    jobs = [('uvm', 'list_uvm.py', clones, named['uvm']), ('uvm', 'list_uvm_components.py', clones, named['uvm']),
+            ('cocotb', 'list_cocotb.py', clones, named['cocotb']),
             ('cocotb', 'list_cocotb_through.py', clones, named['cocotb'])]
     with concurrent.futures.ThreadPoolExecutor() as pool:
         found = set().union(*pool.map(listed, jobs))
@@ -89,7 +90,7 @@ def main(clones):
         b = collections.Counter(r['B'] for r in dep)
         print(f'{kind};drivers;{len(mine)};depend;{len(dep)};A1;{sum(r["A"] == "1" for r in dep)};A2;{sum(r["A"] == "2" for r in dep)}'
               f';stesso;{b["stesso"]};dopo;{b["dopo"]};lento;{b["lento"]}' + ''.join(f';{k};{c[k]}' for k in ANSWERS)
-              + f';reads_back;{sum(r["reads_back"] == "yes" for r in dep)}')
+              + f';reads_back;{sum(r["reads_back"] == "yes" for r in dep)};reads_back with A=0;{sum(r["reads_back"] == "yes" for r in mine) - sum(r["reads_back"] == "yes" for r in dep)}')
     print(f'cocotb functions that write signals without a driver: {sum(functions.values())}, {functions["cocotb__cocotb"]} of them in cocotb itself')
     return bool(errors)
 

@@ -2,7 +2,8 @@
 
 usage: python speed.py [RUN]   -> CSV on stdout: table;exchange;case;clock_mhz;value;speed
 RUN is the text of the compile run with the 60 RESULT rows (default: run2 of multi-fpga).
-`cycles` and `cycles_reactive` are ESTIMATED by the compiler, clocks are ESTIMATED, the time of Verilator and of the benches is MEASURED.
+MEASURED: `cycles`, counted on real programs, but for an ESTIMATED exchange; the time of Verilator; the time of the benches, on other chips.
+ESTIMATED: `cycles_reactive`, by the compiler; the clocks.
 speed.awk computes the same tables without this program; `diff` must find nothing.
 """
 import json
@@ -23,7 +24,7 @@ def speed(cycles, clock, bench=0.0):
 
 
 def main(run):
-    rows = [json.loads(l[l.index('{'):]) for l in open(run) if l.startswith('RESULT ')]
+    rows = [json.loads(l[l.index('{'):]) | {'lane': l.split()[3]} for l in open(run) if l.startswith('RESULT ')]
     out = [('table', 'exchange', 'case', 'clock_mhz', 'value', 'speed')]
     for exchange in 1919, 2700:
         mine = [r for r in rows if r['exchange'] == exchange]
@@ -35,6 +36,7 @@ def main(run):
             for case, v in ('lowest', values[0]), ('median', middle[name]), ('highest', values[-1]):
                 out += [('A ' + name, exchange, case, c, v, speed(v, c)) for c in CLOCKS]
         fast, slow = middle['cycles'], middle['cycles_reactive']
+        typical = slow if exchange == 1919 else typical
         for c in CLOCKS:
             for b in BENCHES:
                 out.append(('B bench time', exchange, f'{b:g} us', c, slow, speed(slow, c, b)))
@@ -49,11 +51,17 @@ def main(run):
                         out.append(('D levers', exchange, f'bell -{saved} outputs -{earlier} {b:g} us', c, v, speed(v, c, b)))
             for saved in 0, 288, 533:
                 out.append(('E only the two trips', exchange, f'no logic at all, bell -{saved}', c, 2 * exchange - saved, speed(2 * exchange - saved, c)))
+    for lane in 'lane', 'none':
+        BEST[f'median, {lane}'] = statistics.median(r['cycles'] for r in rows if r['exchange'] == 1919 and r['lane'] == lane)
     for name, v in BEST.items():
         for c in CLOCKS:
             for slower in 1.0, 1.15:        # the logic of the answers may slow the clock: 15% is an old ESTIMATE of uvm-packets
                 for b in 0.0, 1.29, 2.29:
                     out.append(('F answer in the FPGA', '-', f'{name} {b:g} us, clock / {slower:g}', c, v, speed(v, c / slower, b)))
+    for c in CLOCKS:                        # the low end of the estimate of the exchange: 1,636 instead of 1,919
+        for saved in 0, 288, 533:
+            for case, v in ('no logic at all', 2 * 1636 - saved), ('lr10', typical - 2 * (1919 - 1636) - saved):
+                out.append(('I exchange of 1636', 1636, f'{case}, bell -{saved}', c, v, speed(v, c)))
     for b in BENCHES[1:]:
         out.append(('G engine that takes no time', '-', f'{b:g} us', '-', 0, speed(0, 1, b)))
     for aim in 4.0, 5.5:

@@ -5,9 +5,9 @@ Study of public UVM and cocotb benches: how many drivers depend on the outputs o
 | File | What it is |
 | --- | --- |
 | `repos.csv` | the 17 repositories, with the commit (cocotb itself has no driver to count) |
-| `list_uvm.py`, `list_cocotb.py`, `list_cocotb_through.py` | list every candidate class; they parse the files, never run them |
-| `drivers.csv` | 197 drivers, votes A, B, C, `reads_back`, and the line that proves the vote |
-| `discarded.csv` | the other 1,006 classes, with the reason |
+| `list_uvm.py`, `list_uvm_components.py`, `list_cocotb.py`, `list_cocotb_through.py` | list every candidate class; they parse the files, never run them |
+| `drivers.csv` | 205 drivers, votes A, B, C, `reads_back`, and the line where the vote starts from |
+| `discarded.csv` | the other 1,010 classes, with the reason |
 | `rereads/` | three blind readings of 24 drivers each, and the votes as they were before each |
 | `speed.csv` | output of `speed.py` |
 

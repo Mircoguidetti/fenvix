@@ -263,6 +263,42 @@ F answer in the FPGA;-;no-lane 2.29 us, clock / 1;229.9;2228.0;4.37
 F answer in the FPGA;-;no-lane 0 us, clock / 1.15;229.9;2228.0;4.50
 F answer in the FPGA;-;no-lane 1.29 us, clock / 1.15;229.9;2228.0;4.13
 F answer in the FPGA;-;no-lane 2.29 us, clock / 1.15;229.9;2228.0;3.90
+F answer in the FPGA;-;median, lane 0 us, clock / 1;250.0;2164.0;5.79
+F answer in the FPGA;-;median, lane 1.29 us, clock / 1;250.0;2164.0;5.17
+F answer in the FPGA;-;median, lane 2.29 us, clock / 1;250.0;2164.0;4.79
+F answer in the FPGA;-;median, lane 0 us, clock / 1.15;250.0;2164.0;5.03
+F answer in the FPGA;-;median, lane 1.29 us, clock / 1.15;250.0;2164.0;4.57
+F answer in the FPGA;-;median, lane 2.29 us, clock / 1.15;250.0;2164.0;4.28
+F answer in the FPGA;-;median, lane 0 us, clock / 1;229.9;2164.0;5.32
+F answer in the FPGA;-;median, lane 1.29 us, clock / 1;229.9;2164.0;4.80
+F answer in the FPGA;-;median, lane 2.29 us, clock / 1;229.9;2164.0;4.48
+F answer in the FPGA;-;median, lane 0 us, clock / 1.15;229.9;2164.0;4.63
+F answer in the FPGA;-;median, lane 1.29 us, clock / 1.15;229.9;2164.0;4.24
+F answer in the FPGA;-;median, lane 2.29 us, clock / 1.15;229.9;2164.0;3.99
+F answer in the FPGA;-;median, none 0 us, clock / 1;250.0;2400.0;5.22
+F answer in the FPGA;-;median, none 1.29 us, clock / 1;250.0;2400.0;4.72
+F answer in the FPGA;-;median, none 2.29 us, clock / 1;250.0;2400.0;4.41
+F answer in the FPGA;-;median, none 0 us, clock / 1.15;250.0;2400.0;4.54
+F answer in the FPGA;-;median, none 1.29 us, clock / 1.15;250.0;2400.0;4.17
+F answer in the FPGA;-;median, none 2.29 us, clock / 1.15;250.0;2400.0;3.93
+F answer in the FPGA;-;median, none 0 us, clock / 1;229.9;2400.0;4.80
+F answer in the FPGA;-;median, none 1.29 us, clock / 1;229.9;2400.0;4.38
+F answer in the FPGA;-;median, none 2.29 us, clock / 1;229.9;2400.0;4.12
+F answer in the FPGA;-;median, none 0 us, clock / 1.15;229.9;2400.0;4.17
+F answer in the FPGA;-;median, none 1.29 us, clock / 1.15;229.9;2400.0;3.87
+F answer in the FPGA;-;median, none 2.29 us, clock / 1.15;229.9;2400.0;3.66
+I exchange of 1636;1636;no logic at all, bell -0;250.0;3272.0;3.83
+I exchange of 1636;1636;lr10, bell -0;250.0;4555.0;2.75
+I exchange of 1636;1636;no logic at all, bell -288;250.0;2984.0;4.20
+I exchange of 1636;1636;lr10, bell -288;250.0;4267.0;2.94
+I exchange of 1636;1636;no logic at all, bell -533;250.0;2739.0;4.57
+I exchange of 1636;1636;lr10, bell -533;250.0;4022.0;3.11
+I exchange of 1636;1636;no logic at all, bell -0;229.9;3272.0;3.52
+I exchange of 1636;1636;lr10, bell -0;229.9;4555.0;2.53
+I exchange of 1636;1636;no logic at all, bell -288;229.9;2984.0;3.86
+I exchange of 1636;1636;lr10, bell -288;229.9;4267.0;2.70
+I exchange of 1636;1636;no logic at all, bell -533;229.9;2739.0;4.21
+I exchange of 1636;1636;lr10, bell -533;229.9;4022.0;2.86
 G engine that takes no time;-;1.29 us;-;0.0;39.84
 G engine that takes no time;-;2.29 us;-;0.0;22.88
 G engine that takes no time;-;17.1 us;-;0.0;3.93

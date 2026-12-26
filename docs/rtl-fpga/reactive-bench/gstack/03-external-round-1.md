@@ -89,6 +89,6 @@ Senza corsia a 229,9 MHz si puo' scendere sotto 4x. `uvm-attach` §6, che il 15%
 **Scartati, 18.** csrng_host, esc_sender, flash_phy_prim, pattgen, usb20_host, usb20_device (davvero vuoti); SepEsrcNoiseDriver, P2pPadModel, DependencyWires, ScramblerPort, AdapterPortVehicle, RefusalVehicle, ResponderDelay, OutboundLeaf, RespCtl, InterruptGeneratorMMIO, DataSource, DataSink. Nessuno viola la regola scritta; vedi rilievo 10.
 
 ## Limiti di questa revisione
-Lettura del codice e conti: non ho eseguito nessun codice dei repository pubblici. Non ho riguardato gli altri 159 voti. Non ho letto `gstack/` ne' `/tmp/w`.
+Lettura del codice e conti: non ho eseguito nessun codice dei repository pubblici. Non ho riguardato gli altri 159 voti. Non ho letto `gstack/` né file locali.
 
 **Verdetto: NON pulito** (0 critici, 1 alto, 5 medi, 5 bassi).

@@ -41,6 +41,10 @@ uvm;taichi-ishitani__tvip-axi;src/tvip_axi_slave_driver.svh;tvip_axi_slave_write
 uvm;taichi-ishitani__tvip-axi;src/tvip_axi_slave_driver.svh;tvip_axi_slave_read_driver;part of a driver counted here
 uvm;tenstorrent__tt-oca-harness;hw/common/dv/vip/ocah_lib/uvm/ocah_driver.svh;ocah_driver;base class: writes nothing by itself
 uvm;tenstorrent__tt-oca-harness;vendor/chipsalliance/Cores-VeeR-EL2/upstream/testbench/uvm/mem/hdl/dccm_driver.sv;dccm_driver;copy of a file counted in another repository
+uvm;taichi-ishitani__tvip-axi;src/tvip_axi_master_driver.svh;tvip_axi_master_sub_driver;part of a driver counted here
+uvm;tenstorrent__tt-oca-harness;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/uvm/env/aou_t1_axi4pc_ctl.svh;aou_t1_axi4pc_ctl;writes to a checker of the bench, not to the chip
+uvm;tenstorrent__tt-oca-harness;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/uvm/env/l3/aou_fdi_chk_adapter.svh;aou_fdi_chk_adapter;writes to a checker of the bench, not to the chip
+uvm;tenstorrent__tt-oca-harness;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/uvm/tests/l3_unit/aou_l3_unit_link.svh;aou_l3_unit_link;in a test or in a sequence
 cocotb;alexforencich__cocotbext-axi;cocotbext/axi/apb.py;ApbSlave;same driver as its Ram class, with the memory left to the user
 cocotb;alexforencich__cocotbext-axi;cocotbext/axi/axis.py;AxiStreamBase;base class: writes nothing by itself
 cocotb;alexforencich__cocotbext-axi;cocotbext/axi/stream.py;StreamBase;base class: writes nothing by itself

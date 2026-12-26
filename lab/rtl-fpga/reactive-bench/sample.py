@@ -37,19 +37,20 @@ def compare(path, votes=HERE / 'drivers.csv'):
     again = rows(path)
     different = dict.fromkeys('ABC', 0)
     depends = {'yes here, no there': 0, 'no here, yes there': 0}
-    enough = 0
+    enough = back = 0
     for r in again:
         m = mine[tuple(r[k] for k in KEY)]
         if (r['A'] == '0') != (m['A'] == '0'):
             depends['no here, yes there' if m['A'] == '0' else 'yes here, no there'] += 1
         elif m['A'] != '0':
             enough += r['C'].startswith('sì') != m['C'].startswith('sì')
+        back += r.get('reads_back', '-') != m.get('reads_back', '-')
         for v in 'ABC':
             if r[v].replace('lento', 'dopo') != m[v].replace('lento', 'dopo'):
                 different[v] += 1
                 print(f'{r["repo"]} {r["class"]} {v}: here {m[v]}, reread {r[v]}')
     print(f'reread: {len(again)}; different: ' + ', '.join(f'{v} {n} ({100 * n / len(again):.0f}%)' for v, n in different.items()))
-    print(f'depends or not: {depends}; both depend, packets enough or not: {enough}')
+    print(f'depends or not: {depends}; both depend, packets enough or not: {enough}; reads_back: {back if "reads_back" in again[0] else "not asked"}')
 
 
 if __name__ == '__main__':
