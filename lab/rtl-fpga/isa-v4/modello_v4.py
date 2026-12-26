@@ -22,6 +22,7 @@ import isa as ISA                                                              #
 sys.path.append(os.path.join(QUI, '..', 'fase1', 'fnxir'))
 import derived as DERIVATI                                                     # noqa: E402  (come images.py)
 import images as IMMAGINI                                                      # noqa: E402
+import split_memories                                                          # noqa: E402
 
 ISA.INTERVALLI.update({'u': (0, 1), 'posto': (0, 0x7FF)})
 TABELLA = os.path.join(QUI, '..', '..', '..', 'docs', 'rtl-fpga', 'isa-v4', 'isa-v4.csv')
@@ -90,6 +91,8 @@ class Programma:
             self._leggi(doc, istruzioni)
         except IMMAGINI.ImageError as e:
             raise ErroreV4(f'immagini del programma: {e}') from None
+        except split_memories.SplitError as e:
+            raise ErroreV4(f'documento malformato: {e}') from None
         except (KeyError, TypeError, IndexError, ValueError, AttributeError) as e:
             raise ErroreV4(f'documento malformato: {type(e).__name__} {e}') from None
 
@@ -157,15 +160,17 @@ class Programma:
                 self._nome_posti(proprie, n, 16 * len(proprie), self.posti_stato, self.posti_stato)
         for n, x in self.uscite.items():                        # §8: due uscite possono stare nello stesso posto
             self._nome_posti(x['parole'], n, x['w'], self.posti_uscita, self.posti_stato)
-        for n, x in self._memorie.items():
+        self._pezzi = {n: dict(x) for n, x in split_memories.flat(self._memorie).items()}       # una memoria divisa: i suoi pezzi, uno per uno
+        for n, x in self._pezzi.items():
             y = (x['fpga'], x['core'])
             esige(y in self.core and x['w'] >= 1 and x['profondita'] >= 1 and x['parole_per_voce'] == parole_di(x['w']),
                   f'memoria {n}: forma sbagliata')
             x['fine'] = x['base'] + x['parole_per_voce'] * x['profondita']
             esige(0 <= x['base'] and x['fine'] <= self.W, f'memoria {n} fuori dalla memoria locale')
-            for m, z in self._memorie.items():
+            for m, z in self._pezzi.items():
                 esige(m == n or 'fine' not in z or (z['fpga'], z['core']) != y or x['fine'] <= z['base']
                       or z['fine'] <= x['base'], f'memorie {m} e {n} sovrapposte')
+        self._memorie = split_memories.regroup(self._memorie, self._pezzi)
         self.condizioni = doc.get('condizioni', [])             # §8: nome del bit i della parola della fermata
         esige(len(set(self.condizioni)) == len(self.condizioni) <= 16, 'condizioni ripetute o più di 16')
         for n, x in self.pacchi.items():                        # §8: un registro RTL che è un pezzo di un altro
@@ -387,9 +392,11 @@ class Fpga:
         memorie, immagini = p.memories_with_images()
         for n, x in immagini.images.items():                    # §8: il contenuto iniziale; le altre memorie partono da 0
             d = memorie[n]
-            for i, v in x.words.items() if d['fpga'] == f else ():
-                b = d['base'] + i * d['parole_per_voce']
-                self.M[d['core']][b:b + d['parole_per_voce']] = [v >> 16 * q & M16 for q in range(d['parole_per_voce'])]
+            for i, v in x.words.items():
+                for q in range(d['parole_per_voce']):
+                    pezzo, b = split_memories.place(d, i, q)
+                    if pezzo['fpga'] == f:
+                        self.M[pezzo['core']][b] = v >> 16 * q & M16
         self.j = 0                                              # Vcycle nello stadio 0 (o il prossimo, da fermo)
         self.stato, self.pausa, self.pause, self.t = FERMO, 0, 0, 0
         self.corsa_n, self.avvio = 0, None                      # corsa in cui è; ciclo vero in cui parte la prossima
@@ -597,7 +604,7 @@ class Fpga:
             esige(ind < p.W, f'{dove}: indirizzo {ind} fuori dalla memoria')
             self.mvolo[(c, ind)] = T + L
             if cv & 1:
-                esige(any((x['fpga'], x['core']) == (f, c) and x['base'] <= ind < x['fine'] for x in p.memories_with_images()[0].values()),
+                esige(any((x['fpga'], x['core']) == (f, c) and x['base'] <= ind < x['fine'] for x in p._pezzi.values()),
                       f'{dove}: scrive la parola {ind}, che non è di nessuna memoria (§2.5)')
                 esige(self.mletto.get((c, ind), k) <= k, f'{dove}: un Vcycle dopo ha già letto questa parola (§2.4)')
                 self.mscritto[(c, ind)] = k
@@ -879,12 +886,21 @@ class Macchina:
     def leggi_memoria(self, nome):
         self.j                                                  # a motore non fermo è un errore
         x = self.p.memories_with_images()[0][nome]
-        m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
-        v = [sum(m[b + i] << 16 * i for i in range(n)) for b in range(x['base'], x['fine'], n)]
+        if 'pezzi' in x:
+            v = split_memories.whole(x, lambda y, a, quante: self.fpga[y['fpga']].M[y['core']][a:a + quante])
+        else:
+            m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
+            v = [sum(m[b + i] << 16 * i for i in range(n)) for b in range(x['base'], x['fine'], n)]
         esige(all(y >> x['w'] == 0 for y in v), f'{nome}: bit accesi sopra la larghezza {x["w"]}')
         return v
 
     def _scrivi_voci(self, x, prima, valori):
+        if 'pezzi' in x:
+            for q, v in enumerate(valori):
+                for i in range(x['parole_per_voce']):
+                    y, a = split_memories.place(x, prima + q, i)
+                    self.fpga[y['fpga']].M[y['core']][a] = v >> 16 * i & M16
+            return
         m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
         for q, v in enumerate(valori):
             b = x['base'] + (prima + q) * n
@@ -931,7 +947,7 @@ class Macchina:
         self.pronti = self.senza_ingressi
         for g in self.fpga:
             for c in g.nuclei:
-                nomi = {q for x in p.memories_with_images()[0].values() if (x['fpga'], x['core']) == (g.f, c) for q in range(x['base'], x['fine'])}
+                nomi = {q for x in p._pezzi.values() if (x['fpga'], x['core']) == (g.f, c) for q in range(x['base'], x['fine'])}
                 for q in set(range(p.W)) - nomi:                # parole di nessuna memoria (§2.5)
                     g.M[c][q] = self.rnd.getrandbits(16)
                 for r in range(p.R):

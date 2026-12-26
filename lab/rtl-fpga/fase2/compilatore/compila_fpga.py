@@ -40,6 +40,7 @@ import isa as ISA  # noqa: E402
 import legalizza  # noqa: E402
 import derived  # noqa: E402
 import program_images  # noqa: E402
+import split_memories  # noqa: E402
 
 COPIA = 'x:'                 # prefisso degli ingressi che portano un registro di un'altra FPGA
 
@@ -182,10 +183,14 @@ def sposta_piu_lente(Ws, risultati, k, L, tab, lut, compila_=None):
         risultati[p] = r2
 
 
-def prepara(f, catene=True, bil=True):
-    """FNX-IR -> programma legalizzato: catene di mux ad albero (se catene), legalizzazione, C5a (se bil)."""
+def prepara(f, catene=True, bil=True, split=False):
+    """FNX-IR -> programma legalizzato: catene di mux ad albero (se catene), legalizzazione, C5a (se bil).
+    split=True: le memorie più grandi di un core si tagliano in pezzi; chi lo chiede deve riunirli nel documento (`split_memories.join`). Se no
+    `legalizza` si ferma."""
     if catene:
         f, _i = catene_mux.catene_mux(f)
+    if split:
+        f = split_memories.split(f)
     W = legalizza.legalizza(f)
     if bil:
         W, _b = bilancia.bilancia(W)
@@ -201,8 +206,9 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
     tab = tab or ISA.leggi_tabella()
     f, images = f.take_images()                              # il contenuto delle memorie torna nel documento alla fine
     if F == 1:
-        doc, prog, info = compila.compila(prepara(f, catene, bil), k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut,
+        doc, prog, info = compila.compila(prepara(f, catene, bil, split=True), k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut,
                                           sposta=sposta)
+        doc['memorie'] = split_memories.join(doc['memorie'], split_memories.big(f))
         doc = program_images.attach(doc, images, [])
         program_images.check(doc, f, images, {})
         return doc, prog, info
@@ -253,7 +259,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
         if not (h.nodi or h.regs or h.mems or h.uscite or h.ingressi):
             Ws.append(None)
             continue
-        W = legalizza.legalizza(h)
+        W = legalizza.legalizza(split_memories.split(h))
         if bil:
             W, _b = bilancia.bilancia(W)
         esporta = {}
@@ -283,6 +289,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
     spostate = sposta_piu_lente(Ws, risultati, k, L, tab, lut) if sposta else []
     t3 = time.time()
     doc, prog, scambi = unisci(g, d, pezzi, risultati, caselle)
+    doc['memorie'] = split_memories.join(doc['memorie'], split_memories.big(f))
     doc = program_images.attach(doc, images, derived.cones(f, letture) if images else [])
     program_images.check(doc, f, images, letture)
     coppie = collections.Counter()

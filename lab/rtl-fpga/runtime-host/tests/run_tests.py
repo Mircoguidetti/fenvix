@@ -318,11 +318,11 @@ def open_counter(seed, folder, alternating=True, circuit=None):
     return p
 
 
-def with_condition(folder, start=0):
-    """the first Scenario of the counter that has `hit` among the conditions and all the outputs arriving"""
+def with_condition(folder, start=0, cut=None):
+    """the first Scenario of the counter that has `hit` among the conditions and all the outputs arriving; cut: and its memory in pieces, or whole"""
     for seed in range(start, start + 1000):
         p = open_counter(seed, folder, seed % 2 == 0)
-        if 'hit' in p.c.conditions:
+        if 'hit' in p.c.conditions and cut in (None, 'pezzi' in p.c.memories['m']):
             return p, 1 << p.c.conditions.index('hit')
         p.close()
 
@@ -641,7 +641,7 @@ def check_dirty():
     n = 0
     with tempfile.TemporaryDirectory() as t:
         for start in (0, 1):
-            p, _m = with_condition(t, start)
+            p, _m = with_condition(t, start, cut=start == 1)
             c, f, rt = p.c, p.f, p.rt
 
             def bad(fn, who='', what='bits set above the width'):
@@ -672,14 +672,13 @@ def check_dirty():
                     raise_bit(x['registro'])
                     bad(lambda: rt.deposit([(part, 0, [1])]))
             m = c.memories['m']
-            a = m['core'] << 20 | 1 << 18 | m['base']
             for entry in range(8):
-                f.places[m['fpga'], a + 3 * entry + 2] |= 1 << 5
+                f.places[f.word(m, entry, 2)] |= 1 << 5
                 bad(lambda: rt.read(lib.STATE, 'm', entry, 1))
-                f.places[m['fpga'], a + 3 * entry + 2] |= 1 << 5
+                f.places[f.word(m, entry, 2)] |= 1 << 5
                 bad(rt.snapshot)
             if c.derived_names:                 # the derived register reads m[p]
-                f.places[m['fpga'], a + 3 * 5 + 2] |= 1 << 5
+                f.places[f.word(m, 5, 2)] |= 1 << 5
                 bad(lambda: rt.deposit([('p', 0, [5])]))
                 if c.registers.get('p'):
                     raise_bit('p')
@@ -1123,6 +1122,44 @@ def check_programs():
         change('overlap', (['memorie', 'm', 'base'], 23))
         change('past the end of the memory', (['memorie', 'n', 'base'], 4089))
         change('does not exist', (['memorie', 'n', 'core'], 1))
+        # memories in pieces: c has 6 entries of 20 bits, in banks of 4
+        piece = lambda f, c, b: dict(fpga=f, core=c, base=b)
+        pieces = lambda: [piece(1, 3, 0), piece(0, 0, 24), piece(1, 3, 4), piece(1, 3, 6)]
+        cut = lambda **other: (['memorie', 'c'], {k: v for k, v in dict(dict(w=20, parole_per_voce=2, profondita=6, banco=4, pezzi=pieces()), **other).items() if v is not ...})
+        at = lambda k, **other: cut(pezzi=[dict(x, **other) if i == k else x for i, x in enumerate(pieces())])
+        change('', cut(), code=0)
+        change('', cut(profondita=4, pezzi=pieces()[:2]), code=0)
+        change('', cut(w=16, parole_per_voce=1, pezzi=pieces()[1:3]), code=0)
+        change('', cut(w=1, parole_per_voce=1, banco=32768, profondita=32769, pezzi=[piece(0, 0, 0), piece(1, 3, 0)]), (['W'], 32768), (['memorie', 'm'], ...), (['memorie', 'n'], ...), (['derivati'], ...),
+               code=0)
+        change('c, banco: 65536 outside 1-32768', cut(banco=65536))
+        for k in 'fpga', 'core', 'base':
+            change('cut in pieces, and with a place of its own', cut(**{k: 0}))
+            change(f'c, {k}: missing', cut(pezzi=[*pieces()[:3], {x: v for x, v in piece(1, 3, 6).items() if x != k}]))
+        for k in 'w', 'parole_per_voce', 'profondita', 'banco':
+            change(f'c, {k}: 0 outside', cut(**{k: 0}))
+            change(f'c, {k}: missing', cut(**{k: ...}))
+        change('2 words per entry, but 33 bits want 3', cut(w=33))
+        change('a bank of 3 entries is not a power of 2', cut(banco=3))
+        change('pezzi: a list is needed', cut(pezzi={}))
+        change('a piece has fpga, core, base', cut(pezzi=[*pieces()[:3], 7]))
+        for some in pieces()[:3], pieces() + [piece(0, 0, 100)], []:
+            change(f'{len(some)} pieces are not those of its size', cut(pezzi=some))
+        change('1 pieces are not those of its size', cut(w=8, parole_per_voce=1, profondita=4, pezzi=pieces()[:1]))
+        change('c, fpga: 2 outside', at(3, fpga=2))
+        change('c, core: 6 outside', at(3, core=6))
+        change('c, base: 4096 outside', at(3, base=4096))
+        change('core 1 of FPGA 0 does not exist', at(0, fpga=0, core=1))
+        change('', at(1, base=4092), code=0)
+        change('c: goes past the end of the memory of the core', at(1, base=4093))
+        change('', at(3, base=4094), code=0)                                                                  # the last bank has two entries
+        change('c: goes past the end of the memory of the core', at(3, base=4095))
+        change('memories c and c overlap', at(3, base=5))
+        change('memories c and c overlap', at(0, base=1))
+        change('memories n and c overlap', at(1, base=23))
+        change('memories m and c overlap', at(1, base=13))
+        change('', at(1, fpga=1, core=3, base=8), code=0)
+        change('two equal names: a', (['memorie', 'a'], cut()[1]))
         # first contents
         change('', (['loadable'], ['m']), code=0)
         for v in 'm', {}, 1:

@@ -40,6 +40,7 @@ import morti
 import processi as PR
 import program_images
 import registri4
+import split_memories
 import sposta as SP
 
 
@@ -290,7 +291,7 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
     tolti = []
     if not tieni_stato:
         f, tolti = togli_morti(f, osserva)
-    fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, detto=detto, fits=o.fits, images=True)
+    fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, detto=detto, fits=o.fits, images=True, split=True)
     vive = [q.p for q in fr.fpga if q]
     set_receivers(fr)
     ris = candidates(vive, lambda some, level: [r for p in some for passi in o.passi for s in o.semi for r in compila_una(fr.fpga[p], o, s, passi, tab, level)])
@@ -298,6 +299,7 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
         scelti, prima, provate = choose(ris, F, vive, o, lambda p, r, by: sposta_una(fr.fpga[p], r, o, tab, by), only_today)
         parti = [r and r['parte'] for r in scelti]
         doc, prog = documento.unisci(parti, F, fr.stati)
+        doc['memorie'] = split_memories.join(doc['memorie'], fr.big)
         doc = program_images.attach(doc, fr.images, fr.derivati)
         program_images.check(doc, fr.di, fr.images, fr.letture)
         errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
@@ -351,7 +353,7 @@ def togli_vecchi(uscita):
 
 def _fronte(a):
     """stato morto, divisione fra le FPGA e parole, in un processo a parte: per un chip grande sono 10 GB che si liberano quando finisce.
-    -> (stati, info, FPGA con lavoro, quanto stato è stato tolto), oppure l'errore da dare a chi compila."""
+    -> (stati, info, FPGA con lavoro, quanto stato è stato tolto, contenuti e letture anticipate, memorie tagliate), oppure l'errore da dare a chi compila."""
     nome_fnx, f, uscita, lav, F, o, tieni_stato, osserva, divisione, processi, detto = a
     if f is None:
         with open(nome_fnx, encoding='utf-8') as h:
@@ -365,7 +367,7 @@ def _fronte(a):
             detto(f'stato morto: operazioni {prima[0]} -> {len(f.nodi)}, registri {prima[1]} -> {len(f.regs)}, memorie {prima[2]} -> {memorie(f)}')
         with open(uscita + '.tolti.txt', 'w', encoding='utf-8') as h:
             h.write(''.join(n + '\n' for n in tolti))
-        fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, cartella=lav, processi=processi, detto=detto, fits=o.fits, images=True)
+        fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, cartella=lav, split=True, processi=processi, detto=detto, fits=o.fits, images=True)
     except (morti.ErroreMorti, fronte.ErroreFronte, PR.ErroreProcesso) as e:
         return e
     if fr.divisione is not None:
@@ -381,7 +383,7 @@ def _fronte(a):
         h.write(fr.chip.testo())
     with open(os.path.join(lav, 'stati.json'), 'w', encoding='utf-8') as h:
         json.dump(fr.stati, h)
-    return fr.stati, fr.info, vive, len(tolti), (fr.images, fr.derivati, fr.di if fr.images else None, fr.letture)
+    return fr.stati, fr.info, vive, len(tolti), (fr.images, fr.derivati, fr.di if fr.images else None, fr.letture), fr.big
 
 
 def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divisione=None, processi=1, detto=print, f=None):
@@ -395,7 +397,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
                                   lambda _a: 'divisione fra le FPGA')
         if isinstance(r, Exception):
             raise r
-        stati, info_f, vive, tolti, (images, derivati, di, letture) = r
+        stati, info_f, vive, tolti, (images, derivati, di, letture), big = r
         detto(f'fronte: parole lette {info_f["lette"]}, non lette {info_f["non_lette"]}, caselle {info_f["caselle"]}; {time.time() - t0:.0f} s')
 
         def some_candidates(some, level):
@@ -429,6 +431,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
                 parti[p], sends[p] = x['parte'], x['sends']
                 words.update(words_of(parti[p]))
             doc, prog = documento.unisci(parti, F, stati)
+            doc['memorie'] = split_memories.join(doc['memorie'], big)
             doc = program_images.attach(doc, images, derivati)
             program_images.check(doc, di, images, letture)
             fatti = [x and (x['p'], x['vcpl']) for x in parti]

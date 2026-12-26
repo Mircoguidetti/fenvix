@@ -6,7 +6,9 @@
 2. names from C++ (nomi.cpp): every register, output and word is equal to the trace of Verilator; a memory cannot be written, and with an early read in the
    program neither can a register;
 3. an image given by name has no way in here: a `.fnxm` with other contents is refused by the shell, which knows the fingerprint of its own;
-4. the shell is not made without --senza-confronto: the comparison at random of phase 1 does not know about images and says so.
+4. the check of the names (g1-g2/deposit_check.cpp, genera.py --backdoor) starts the engine with the contents of the memory: equal to Verilator, and with
+   another image in the `.fnxm` file it says that they differ. deposit_check.py itself does not take a circuit with images yet: it stops;
+5. the shell is not made without --senza-confronto: the comparison at random of phase 1 does not know about images and says so.
 Prints one line of JSON."""
 import hashlib
 import json
@@ -14,6 +16,8 @@ import os
 import re
 import subprocess
 import sys
+import types
+from contextlib import chdir
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -26,6 +30,9 @@ sys.path.insert(0, G)
 import prova_nomi as N  # noqa: E402
 import programma as PR  # noqa: E402
 import veloce  # noqa: E402
+DC = None
+if os.path.exists(os.path.join(G, 'deposit_check.py')):         # not there in a tree of before 25/12: "names checked" is false
+    import deposit_check as DC  # noqa: E402
 
 SOURCE = os.path.join(common.CIRCUITS, 'shell.sv')
 BENCH = """module tb;
@@ -111,6 +118,40 @@ def names(errors, p, fnxm, out):
         errors.append('a memory written from outside')
 
 
+def deposits(errors, p, fnxm, out):
+    with open(os.path.join(WORK, 'uvm.fnx'), encoding='utf-8') as h:
+        f = PR.fnx_da_testo(h.read())
+    try:
+        DC.table(SOURCE, 'shell', f, p, fnxm, None)
+        errors.append('deposit_check.py goes on with a circuit that has images')
+    except Exception as e:
+        if 'immagine' not in str(e):
+            raise
+    bare, _images = f.take_images()
+    memories, images = p.memories_with_images()
+    path = {d['nome']: d['nome'].split('.')[-1] for d in [*bare.regs.values(), *bare.mems.values()]}
+
+    def check(file):
+        return DC.table(SOURCE, 'shell', bare, types.SimpleNamespace(registri=p.registri, memorie=memories), file, path)[0]
+    try:
+        rows = check(fnxm)
+    except DC.DepositError as e:
+        errors.append(f'the check of the names: {e}')
+        return
+    closed = [x[0] for x in rows if x[-2]]
+    if len(rows) != len(path) or closed != (['q', 'sum', 'pc'] if images.derived else []):
+        errors.append(f'names of the check: {rows}')
+    other = os.path.join(out, 'other.fnxm')
+    with open(other, 'w', encoding='utf-8') as h:
+        h.write(PR.esporta.testo(p.load_image('shell.mem', os.path.join(WORK, 'B', 'four_b.hex')), images=True))
+    try:
+        check(other)
+        errors.append('the check of the names does not see another image')
+    except DC.DepositError as e:
+        if 'the chip and the engine differ' not in str(e):
+            errors.append(f'the check of the names with another image: {e}')
+
+
 def main():
     errors, out = [], os.path.join(WORK, f'uvm{F}')
     code, said = generate(out + '-refused')
@@ -123,8 +164,11 @@ def main():
     fnxm = os.path.join(out, 'shell.fnxm')
     names(errors, p, fnxm, out)
     shell(errors, p, fnxm, out)
+    if DC:
+        with chdir(os.path.join(WORK, 'A')):                # the chip in Verilator opens four.hex here
+            deposits(errors, p, fnxm, out)
     common.loaded_from(sys.argv[1])
-    print(json.dumps({'uvm': F, 'errors': errors, 'early': len(p.memories_with_images()[1].derived)}))
+    print(json.dumps({'uvm': F, 'errors': errors, 'names checked': bool(DC), 'early': len(p.memories_with_images()[1].derived)}))
     return bool(errors)
 
 

@@ -25,6 +25,7 @@ import isa as ISA
 
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'fase1', 'fnxir'))
 import images as IMMAGINI  # noqa: E402
+import split_memories  # noqa: E402
 
 M16 = 0xFFFF
 
@@ -64,6 +65,8 @@ class Programma:
             self._leggi(doc, istruzioni, images)
         except IMMAGINI.ImageError as e:
             raise ErroreModello(f'immagini del programma: {e}')
+        except split_memories.SplitError as e:
+            raise ErroreModello(f'documento del programma malformato: {e}')
         except (KeyError, TypeError, ValueError, AttributeError) as e:
             raise ErroreModello(f'documento del programma malformato: {type(e).__name__} {e}')
 
@@ -202,7 +205,7 @@ class Programma:
         self.uscite = {n: {'w': intero(v['w'], f'{n}: larghezza', 1), 'parole': [self._posto(d) for d in v['parole']]}
                        for n, v in doc.get('uscite', {}).items()}
         self._memorie = {}
-        for n, v in doc.get('memorie', {}).items():
+        for n, v in split_memories.flat(doc.get('memorie', {})).items():      # i pezzi di una memoria divisa, uno per uno
             fc = self._posto_core((v['fpga'], v['core']))
             w = intero(v['w'], f'memoria {n}: larghezza', 1)
             prof = intero(v['profondita'], f'memoria {n}: profondità', 1)
@@ -217,6 +220,7 @@ class Programma:
                         and altra['base'] < base + ppv * prof:
                     raise ErroreModello(f'memorie {m} e {n} si sovrappongono nel core {fc}')
             self._memorie[n] = {'fc': fc, 'w': w, 'profondita': prof, 'parole_per_voce': ppv, 'base': base}
+        self._memorie = split_memories.regroup(doc.get('memorie', {}), self._memorie)       # una memoria divisa torna una, con la lista dei pezzi
         for nome, voce in list(self.ingressi.items()) + list(self.registri.items()) + list(self.uscite.items()):
             parole = voce['parole'] if 'parole' in voce else voce['padrone']
             if len(parole) != (voce['w'] + 15) // 16:
@@ -321,7 +325,8 @@ class Macchina:
             d = self.memorie[n]
             for i, v in x.words.items():
                 for j in range(d['parole_per_voce']):
-                    self.M[d['fc']][d['base'] + i * d['parole_per_voce'] + j] = v >> (16 * j) & M16
+                    x, a = split_memories.place(d, i, j)
+                    self.M[x['fc']][a] = v >> (16 * j) & M16
         for fc, k in prog.core.items():                 # ISA.md §2 punto 1
             for r, v in k['init']:
                 self.V[fc][r] = v
@@ -557,6 +562,12 @@ class Macchina:
         for n, d in p.uscite.items():
             stato['uscite'][n] = self._valore(n, d['w'], d['parole'])
         for n, d in self.memorie.items():
+            if 'pezzi' in d:
+                stato['memorie'][n] = split_memories.whole(d, lambda x, a, quante: self.M[x['fc']][a:a + quante])
+                for j, v in enumerate(stato['memorie'][n]):
+                    if v >> d['w']:
+                        raise ErroreModello(f'{n}[{j}]: bit accesi sopra la larghezza {d["w"]}')
+                continue
             fc, ppv, w = d['fc'], d['parole_per_voce'], d['w']
             stato['memorie'][n] = [self._voce(n, j, fc, d['base'] + j * ppv, ppv, w)
                                    for j in range(d['profondita'])]

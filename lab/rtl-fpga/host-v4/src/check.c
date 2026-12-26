@@ -516,6 +516,7 @@ static int all(struct check *v, const uint64_t *instructions, size_t n) {
   l = fnx_json_find(D, 0, "memorie");           /* checked by the core: here one only looks at who must have a memory */
   for (l = fnx_json_child(D, l); l; l = N(l).next) {
     uint32_t f, c;
+    if (fnx_json_find(D, l, "pezzi")) return v4_fail(v->v, FNXRT_EUNSUITABLE, "a memory cut in pieces (bigger than a core), not handled here");
     TRY(number32(v, fnx_json_find(D, l, "fpga"), "memorie, fpga", 0, (int64_t)p->F - 1, &f));
     TRY(number32(v, fnx_json_find(D, l, "core"), "memorie, core", 0, (int64_t)p->cores - 1, &c));
     core_of(p, f, c)->uses_memory = 1;

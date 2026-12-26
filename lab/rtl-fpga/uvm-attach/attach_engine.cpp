@@ -110,11 +110,10 @@ struct Engine {
         m.k++;
     }
     uint32_t place_word(const Memoria &x, int place, int k) const {     // 32-bit word k of an element
-        const uint16_t *p = &m.M[(size_t)x.core * m.p.W + x.base + (size_t)place * x.ppv];
-        return (2 * k < x.ppv ? p[2 * k] : 0) | (2 * k + 1 < x.ppv ? (uint32_t)p[2 * k + 1] << 16 : 0);
+        return (2 * k < x.ppv ? m.M[x.dove(m.p.W, place, 2 * k)] : 0) | (2 * k + 1 < x.ppv ? (uint32_t)m.M[x.dove(m.p.W, place, 2 * k + 1)] << 16 : 0);
     }
     void write(const Memoria &x, int place, uint64_t data) {
-        for (int j = 0; j < x.ppv; j++) m.m(x.core, x.base + place * x.ppv + j) = j < 4 ? (uint16_t)(data >> 16 * j) : 0;
+        for (int j = 0; j < x.ppv; j++) m.M[x.dove(m.p.W, place, j)] = j < 4 ? (uint16_t)(data >> 16 * j) : 0;
     }
 };
 

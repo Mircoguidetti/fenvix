@@ -7,3 +7,21 @@ lr10-all-cores/build_lr10.sh aside never: it converts and compiles one fixed chi
 lr10-all-cores/moved.py aside never: it counts what has changed in a saved run, from the names in the program, and runs nothing
 lr10-all-cores/random_states.py aside never: it calls esegui_grande.py, whose circuit and program come from the closed doors
 lr10-all-cores/states.py aside never: it makes random states with the interpreter; its circuit comes from the closed door `fnx.leggi_testo`
+uvm-attach/attach_engine.cpp aside never: it opens its program with `leggi` of motore.cpp without `images`, which refuses a file with images; it writes only what UVM asks for
+g1-g2/deposit_check.cpp open uvm1 uvm2
+g1-g2/deposit_check.py aside never: the word is the name of a line of its own list; it reads the memories of the circuit through `f.mems`, which stops (uvm.py tries it)
+host-v4/src/check.c aside host4
+host-v4/machines/model.cpp aside never: a test machine; its words come from the library of host-v4, and check.c refuses a program with images before any word is written
+host-v4/tests/chip.py aside never: it opens its program with carica4.Caricatore, which stops (stops.py, readers4)
+host-v4/tests/faults.py aside never: it changes the text of the library and runs its tests; the word is in one of those changes
+host-v4/tests/loader.py open host4
+host-v4/tests/programs.py open host4
+unseen-faults/chip.h aside never: it stops at any circuit that is not `fnxir 0`, and the version with images is 100
+unseen-faults/fault_effect.py aside never: it stops at any file that is not FNXM 2, and the version with images is 102
+unseen-faults/fault_effect_2.py aside never: it stops at any file that is not FNXM 2, and the version with images is 102
+unseen-faults/test_compile_sh.sh aside never: it compiles one fixed chip, and stops if the sha256 of a file is not the saved one
+unseen-faults/witness_states.py aside never: it runs one cycle of the interpreter with the memories it writes itself; its circuit comes from the closed door `fnx.leggi_testo`
+lavori-lanciabili/faults_probe.sh aside never: it changes instructions in one fixed program without images; the other lines stay as they are, and faults_probe.py stops at an image
+unseen-faults/pick_faults.py aside never: it changes one instruction of a program as text, the images and the version stay in the file; who runs it afterwards is in this list or a closed door
+unseen-faults/test_hard_states.sh aside never: it changes one fixed program without images
+unseen-faults/test_solvers.sh aside never: it picks instructions of one fixed program without images, and runs nothing with them but the two solvers, which stop at an image

@@ -145,7 +145,10 @@ class File:
         for _ in range(num()[0]):
             next(t)
             core, w, entries, per, base = num(5)
+            if core < 0:                                        # ISA.md, section 6: `pezzi`
+                raise ValueError('a memory in many cores, not handled here')
             self.memories.setdefault(core, []).append((base, entries, per, w - 16 * (per - 1)))
+        tag('SCAMBI')
 
 
 class Run:

@@ -41,7 +41,8 @@ $P -I proofs/pico_reference.py /tmp/tree /tmp/pico                              
 2. **Fare il commit candidato** in un worktree, senza push. Nello stesso commit le righe di `ported/paths.txt` passano in `proofs/paths.txt`, e in `docs/rtl-fpga/contratti/FNX-IR.md` §5 si toglie "oggi si ferma anche lui".
 3. **Le due copie, senza `--front`:** si prova il traduttore vero. `build_tree.py /tmp/before --at COMMIT_PRIMA --base` e `build_tree.py /tmp/after --at CANDIDATO --base`.
 4. **Le prove**, tutte sull'albero innestato: `prove_circuits.py` (43 circuiti, 0 sbagliati), `rom_values.py` e `uvm.py` 1 e 2, `lane.py`, `host.py`, `stops.py`, `same.py`, `opening.py` con `--more ported/paths.txt`, `faults.py` senza `--graft`. In `faults.py` si devono vedere anche "the range of the call is not in the image" e "an `if` around the call is forgotten".
-   Senza `--graft`, `stops.py`, `opening.py` e `faults.py` vogliono come BASE un albero **senza nessuna** delle sette modifiche: `/tmp/base`, non `/tmp/before`. Sul ramo comune di oggi questa forma **non è stata provata**.
+   Senza `--graft`, `stops.py`, `opening.py` e `faults.py` vogliono come BASE un albero **senza nessuna** delle sette modifiche: `/tmp/base`, non `/tmp/before`. Per `opening.py` questa forma è stata provata il 26/12 sul ramo comune b887835e, con la 7 sul traduttore del 30076969: passa tutta. Le altre due dentro il repository di oggi: `stops.py` passa, è una delle sue prove; `faults.py` **non è stata provata**.
+   Se `opening.py` dice "not in paths.txt", dopo sono arrivati altri file: si guarda ognuno e si aggiunge la riga, come in [OPENING-26-12.md](OPENING-26-12.md).
 5. **Tutti i casi noti del traduttore** senza file di memoria, prima e dopo: 0 diversi. Poi una sua corsa.
 6. **gstack `review` completa e un revisore esterno nuovo**, finché è pulito. Poi un solo push su `claude/agenti`. Se il `git pull` prima del push porta cambi sotto `lab/rtl-fpga/` o `docs/rtl-fpga/`, si rifanno `prove_circuits.py`, `same.py` e l'unione con i rami in corso.
 
@@ -58,4 +59,5 @@ $P -I proofs/pico_reference.py /tmp/tree /tmp/pico                              
 - Programma che comanda le FPGA: rifiuta un programma con immagini e dice perché. Per accettarlo serve che le sue corse a caso lo provino: lavoro a parte.
 - Memorie più grandi di 64 KiB per core: è un altro lavoro (ramo `claude/project-thread-nk9jy3`), che parte dopo B.
 - Un file di programma 101 o 102 rovinato a mano, con dentro chiavi della v4, dà un errore di Python e non un messaggio chiaro quando si cambia l'immagine. Non dà valori sbagliati. Altri due casi simili sono in `INNESTO-B.md`.
+- `genera.py --backdoor` (la scrittura dei registri per nome da UVM) si ferma con un circuito che ha immagini, con un errore di Python. Oggi nessun circuito così ci arriva; dopo l'innesto C, chi tiene `g1-g2` deve insegnargli `take_images`.
 - Le decisioni prese da Claude e da rivedere sono in `RISULTATI.md` e in `gstack/`.

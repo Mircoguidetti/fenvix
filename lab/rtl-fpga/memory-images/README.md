@@ -19,7 +19,7 @@ written outside the repository. Clone with the whole history: the commits c63cef
     $P -I opening.py /tmp/tree /tmp/base /tmp/work        # F, H: the opening proof (it also runs uvm.py, lane.py, host.py, stops.py, rom_values.py)
     $P -I host_faults.py /tmp/tree /tmp/base              # the faults of runtime-host, on the changed lines
     $P -I prefixes.py /tmp/base /tmp/work /tmp/stages     # I: every stage of the graft, with only the first patches
-    $P -I faults.py /tmp/tree /tmp/base /tmp/work /tmp/pico       # E: one fault at a time
+    $P -I faults.py /tmp/tree /tmp/base /tmp/work /tmp/pico       # E: one fault at a time. Since the graft of big-memories five of its lines are only in the real files: /tmp/tree made with --at, as below
 
 Each program says at its top what it does and exits with 1 if something is wrong.
 
@@ -59,7 +59,8 @@ the graft; WORK is the folder of `prove_circuits.py`, `uvm.py`, `lane.py` and `s
    `contratti/CL.md`, in 6). On the grafted tree the whole `github/run.txt` of that folder again, with `python make_rtl.py` before it to take the new files, then
    the same command in the graft itself: never before the tests have passed. Who works on that circuit at that moment goes first.
 5. Before patch 7: `opening.py` must pass. A file that is not in `proofs/paths.txt` is a new path: it needs a line, with its proof. The tree of today needs the lines of `ported/paths.txt` too:
-   `opening.py --more ported/paths.txt`; at the graft of patch 7 they move to `proofs/paths.txt`.
+   `opening.py --more ported/paths.txt`; at the graft of patch 7 they move to `proofs/paths.txt`. New files keep coming: `--scan` alone takes a few seconds, on a
+   tree made with `build_tree.py FOLDER --at COMMIT --front --only 7 --patches ported`.
 
 | Patch | Owner | Proof, and what it must say |
 | --- | --- | --- |

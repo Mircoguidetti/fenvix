@@ -123,7 +123,7 @@ GUASTI = {
     'lettore: valori iniziali oltre 16 bit': ('lettore', 'a < p.R && b >= 0 && b <= 0xFFFF', 'a < p.R'),
     'lettore: tabella oltre 16 bit': ('lettore', 'limite(y >= 0 && y <= 0xFFFF, "tabella");', ''),
     'corri: ingresso non tenuto fra i cambi': ('corri', '        if (it != cambi.end())\n            for (auto &cv : it->second) valore[cv.first] = cv.second;', '        for (auto &x : valore) std::fill(x.begin(), x.end(), 0);\n        if (it != cambi.end())\n            for (auto &cv : it->second) valore[cv.first] = cv.second;'),
-    'stato delle memorie spostato': ('cpp', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base]', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base + 1]'),
+    'stato delle memorie spostato': ('cpp', 'memcpy(out + i, &M[mm.dove(p.W, 0, 0)]', 'memcpy(out + i, &M[mm.dove(p.W, 0, 0) + 1]'),
     # fase 3: regola v2 nel lettore e traccia
     'v2: regola delle parti non ricontrollata nel lettore': ('cpp', 'if (p.Rn && e.op != NOP && e.op != NUM_OP) {', 'if (false) {'),
     'v2: SEND non controllato nel lettore': ('cpp', 'e.op == SEND ? e.rd >= p.R - p.Rn :', 'e.op == SEND ? true :'),

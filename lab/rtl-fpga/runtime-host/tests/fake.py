@@ -5,6 +5,7 @@ import ctypes as C
 import hashlib
 import json
 import os
+import random
 import struct
 import sys
 import traceback
@@ -13,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '..', '..', x) for x in ('fase1/fnxir', 'fase2/compilatore')]
 import anticipa  # noqa: E402
 import fnx  # noqa: E402
+import split_memories  # noqa: E402
 from interprete import Interprete  # noqa: E402
 import lib  # noqa: E402
 
@@ -171,6 +173,7 @@ class Chip:
             p, n = rnd.choice(self.core), P16(d['larghezza'])
             self.memories[d['nome']] = dict(fpga=p[0], core=p[1], base=base[p], w=d['larghezza'], parole_per_voce=n, profondita=d['profondita'])
             base[p] += n * d['profondita'] + rnd.choice([0, 0, 3])
+        self.cut(random.Random(repr(rnd.getstate())))       # its own numbers: the circuits and the places of a seed stay those they were
         self.inputs = {n: w for _i, n, w in f.ingressi}
         # conditions: the first bits of some outputs, also of those that do not arrive
         self.conditions = rnd.sample(list(self.outputs), rnd.randint(0, len(self.outputs)))
@@ -185,6 +188,21 @@ class Chip:
             n = rnd.randint(0, 5)
             self.doc['core'].append(dict(fpga=p, core=c, Rd=0, init=[], cassetta=[], tabella=[0] * 32, inizio=len(self.instructions), lunghezza=n))
             self.instructions += [rnd.getrandbits(64) for _ in range(n)]
+
+    def cut(self, rnd):
+        """some memories are in pieces (ISA §6): small banks, each piece in the core it likes, above the memories that are whole"""
+        base = collections.defaultdict(lambda: 8192 + rnd.randint(0, 3))
+        for x in self.memories.values():
+            bank, n = 1 << rnd.randint(0, 6), x['parole_per_voce']
+            many = -(-x['profondita'] // bank) * n
+            if many < 2 or rnd.random() < .5:
+                continue
+            del x['fpga'], x['core'], x['base']
+            x.update(banco=bank, pezzi=[])
+            for k in range(many):
+                p = rnd.choice(self.core)
+                x['pezzi'].append(dict(fpga=p[0], core=p[1], base=base[p]))
+                base[p] += min(bank, x['profondita'] - k // n * bank) + rnd.choice([0, 0, 3])
 
     def add_images(self, rnd):
         """some memories get first contents (isa 104). The first values of the derived registers stay those of memories at 0, on purpose: that they come out
@@ -375,10 +393,15 @@ class FakeMachine:
                 self.places[self.physical(p, k - 1)] = v >> 16 * q & 0xffff | self.carry()
 
     def memory(self, x, entries):
-        a = x['core'] << 20 | SP_MEM | x['base']
         for i, v in enumerate(entries):
             for q in range(x['parole_per_voce']):
-                self.places[x['fpga'], a + i * x['parole_per_voce'] + q] = v >> 16 * q & 0xffff
+                self.places[self.word(x, i, q)] = v >> 16 * q & 0xffff
+
+    @staticmethod
+    def word(x, i, q):
+        """the place of word q of entry i of a memory, whole or cut"""
+        y, a = split_memories.place(x, i, q)
+        return y['fpga'], y['core'] << 20 | SP_MEM | a
 
     def take_state(self):
         """the state of the chip, from the places: every copy must say the same thing"""
@@ -396,8 +419,7 @@ class FakeMachine:
         for n, i in self.id_reg.items():
             self.it.R[i] = val[n]
         for n, x in self.c.memories.items():
-            a, wpe = x['core'] << 20 | SP_MEM | x['base'], x['parole_per_voce']
-            self.it.M[self.id_mem[n]] = [sum(self.places[x['fpga'], a + i * wpe + q] << 16 * q for q in range(wpe)) for i in range(x['profondita'])]
+            self.it.M[self.id_mem[n]] = [sum(self.places[self.word(x, i, q)] << 16 * q for q in range(x['parole_per_voce'])) for i in range(x['profondita'])]
 
     # --- run
     def inputs(self, val):
