@@ -10,8 +10,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: lane-circuit
-  cancel-in-progress: true
+  group: lane-circuit-${{ github.run_id }}
+  cancel-in-progress: false
 jobs:
   tools:
     runs-on: ubuntu-24.04
@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 13
+      max-parallel: 11
       matrix:
         command: ${{ fromJSON(needs.tools.outputs.commands) }}
     name: ${{ matrix.command }}
@@ -80,6 +80,6 @@ jobs:
           export DEST="$HOME/strumenti" FNX4_CARTELLA="$HOME/build" PYTHONDONTWRITEBYTECODE=1
           source "$DEST/ambiente.sh"
           export FNX_STRUMENTI="$DEST" FNX_KAHYPAR_INI="$DEST/dl/km1_kKaHyPar_sea20.ini"
-          export AWS_FPGA_CL="$HOME/aws-fpga-f3" AWS_FPGA="$HOME/aws-fpga" XCL_BUILD="$HOME/build-exchange" FNXK_BUILD="$HOME/build-clock" FNX_YOSYS="$HOME/venv-yosys/bin/yowasp-yosys"
+          export AWS_FPGA_CL="$HOME/aws-fpga-f3" AWS_FPGA="$HOME/aws-fpga" XCL_BUILD="$HOME/build-exchange" FNXK_BUILD="$HOME/build-clock" FNX_YOSYS="$HOME/venv-yosys/bin/yowasp-yosys" YOSYS="$HOME/venv-yosys/bin/yowasp-yosys"
           grep -m1 'model name' /proc/cpuinfo; nproc; verilator --version | grep -F 5.054
           "$HOME/venv/bin/python" -B ${{ matrix.command }}

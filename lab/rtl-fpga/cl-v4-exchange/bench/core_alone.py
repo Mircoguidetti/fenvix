@@ -38,7 +38,7 @@ OLD = {'pair': os.path.join(ROOT, 'frozen', 'before', 'fnx4_core.sv'), 'pair-e2'
        **dict.fromkeys(('pair-k1', 'pair-k1-256'), os.path.join(ROOT, 'frozen', 'k1', 'fnx4_core.sv'))}
 CIRCUITS = ('model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'random')
 SHORT, LONG = 256, 512                                               # places in the queue: the two that a synthesis may ask for
-PROGRAMS = 2022                                                      # those of prove4.py today
+PROGRAMS = 2037                                                      # those of prove4.py today
 
 REGISTERS = '''c_coda c_n c_testa cas_q coda finito im_primo im_q im_ultimo im_vq inj_dst inj_rd inj_v inj_val mem_q par pc plen q_cas q_ctl q_sp rd_doppi resto
 s1_base s1_core s1_f s1_imm s1_k s1_k2 s1_lo s1_op s1_par s1_rd s1_v s1_w st_chi st_rd st_t st_val testa testa_v x_r x_testa x_w'''.split()
