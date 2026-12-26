@@ -1,0 +1,61 @@
+# Programma host per i programmi con la corsia: piano (26/12/2026)
+
+**Che cosa cambia:** il programma che comanda le FPGA oggi rifiuta un programma con la corsia (formato `isa` 5). Alla fine lo carica, lo fa correre e ne legge lo stato. Per i programmi senza corsia non cambia una parola.
+Incarico: `../lavori-lanciabili/CONTROLLO-26-12-scambio-host.md` §2 (file permessi, trappole, 10 prove di chiusura). Contratto: `../corsia-v4/CORSIA-v4.md`. Riferimento parola per parola: `lab/rtl-fpga/lane-circuit/loader5.py`. Costo 0 €. Partenza: commit 0961c531.
+
+## Cosa ha verificato / cosa NON ha verificato
+- **LETTO:** contratto della corsia, `loader5.py`, `modello_v5.py`, `corsia_isa.py`, `carica4.py`, tutto `runtime-host/src/program.c` e `host-v4/src`, `model.cpp`, registro 21 in `fnx4_macchina.sv`, prove di `host-v4`.
+- **NON verificato:** niente è ancora stato scritto o provato. Chi usa la struttura del backend da Python con una copia sua: trovate solo `runtime-host/tests/lib.py` e le sue (ricerca nel repository).
+
+## 1. Scelte
+**A. Il file della corsia.** Un campo nuovo in fondo a `fnx_backend`: `int (*lane)(void *x, const uint64_t *words, size_t n, char *err)`, facoltativo. Il nucleo lo chiama solo con `isa` 5, subito prima di `program`; una parola della corsia sono due da 64 bit, prima la bassa, come nel file. Vale fino alla chiusura. Se manca, `isa` 5 è "non adatto". `program` non cambia forma. Chi scrive la struttura a zero (`{...}` del C) non se ne accorge; `lib.py`, che la ricopia in Python, si aggiorna nello stesso commit, se no il C leggerebbe oltre la sua fine.
+
+**B. Chi controlla che cosa** (come oggi: il nucleo i nomi e i file, il backend le tabelle).
+| Dove | Controlli |
+| --- | --- |
+| `runtime-host/src/program.c` | `isa` 4, 104, 5; 105 "non adatto" con testo suo; 6, 106 e gli altri sbagliati come oggi. File `.fnxc.bin`: esiste, multiplo di 16 byte, impronta `corsia_sha256`; al più una corsia per FPGA; 8 posti uno dopo l'altro senza buchi né avanzi. Nomi: core NX·NY solo dove c'è la corsia, registri 0-4.095; una memoria mai nella corsia. NX·NY ≤ 2.047 |
+| `host-v4/src/check.c` | K1 prima metà, K2-K12; il resto di K13 (`init`, tabella, 56 bit alti, tutti numeri interi nel documento) |
+| `host-v4/src/image.c` | K1 seconda metà: Lf e Sc uguali al registro 21, Pc costruito ≥ parole del posto più lungo. Prima di scrivere qualunque parola |
+
+I controlli K6 e K8-K12 con `isa` 5 valgono per tutti i core di tutte le FPGA, anche dove la corsia non c'è (così fa `modello_v5.py`).
+
+**C. La corsia dentro il programma controllato.** `struct program` prende `lane[F]`, ognuna con dentro una `struct core`: `core_of(p, f, NX·NY)` rende quella. Così stato, copie, uscite, costanti e raccolta passano dallo stesso codice dei core normali, che resta uno solo. Dopo il controllo la raccolta la vede come la coda numero NX·NY.
+- `XSEND` della corsia: per lotti e scadenze conta s + L; nel conto del riempimento della coda entra a s + Lf (CORSIA §10, C7 (e)).
+- Istruzioni: tabella nuova da `corsia-v4.csv`, scritta da `make_isa_table.py` accanto a quella di oggi, con gli stessi numeri di operazione.
+- K9 e K10 (scritture in volo, riporti): le scritture di una FPGA in un vettore ordinato per (core, registro, ciclo); ogni lettura cerca l'ultima scrittura prima di lei. Costo con lr10 da misurare; obiettivo: apertura sotto 10 secondi.
+
+**D. Le parole scritte.** `sizes` prende le tre misure del registro 21 (0 = niente corsia). Se la macchina ha la corsia, per ogni FPGA del programma si scrivono sempre: i programmi dei posti, 32 voci di tabella e 8 lunghezze, 4.096 registri. A zero dove la corsia non c'è. Se la macchina non ce l'ha, nessuna parola in più. Unica differenza per tutti: una **lettura** in più, il registro 21.
+- Un programma `isa` 5 vuole una macchina con la corsia e con gli stessi Lf e Sc, anche se nessuna sua FPGA la usa: come `loader5.py`.
+
+**E. Pausa più lunga.** Il programma host non sceglie X e non conta pause: l'avviso "può fare pause" parla dei cicli di consegna, che la corsia non cambia, e `loader5.py` li dà uguali. Quindi nessun numero da cambiare. Si prova che gli avvisi siano gli stessi di `loader5.py`, e che l'attesa di `run.c` regga nelle corse sulla CL. Se una prova dice di no, si corregge.
+
+**F. La macchina di prova `model.cpp`.** `motore4.cpp` sa già eseguire la corsia. Si aggiungono: registro 21 (con una funzione nuova, così chi usa le vecchie non cambia), porta dell'host verso il core NX·NY, confronto delle parole e dei 4.096 registri.
+
+## 2. File
+- `runtime-host/`: `include/fnx_backend.h`, `src/program.c`, `tests/lib.py`, una prova nuova in `run_tests.py`.
+- `host-v4/`: `src/{check,image,backend,places,isa}.c`, `internal.h`, `isa_table.h`, `make_isa_table.py`, `include/fnx_v4_map.h`, `machines/model.cpp`, `tests/recorder.c` (registro 21, in fondo), `tests/{map,circuit}.py` (numeri nuovi).
+- `host-lane/`: prove nuove della corsia. Prendono da fuori quelle di `host-v4/tests`.
+
+## 3. Prove (numeri del foglio di incarico)
+| # | File | Che cosa |
+| --- | --- | --- |
+| 1 | `host-lane/words.py` | parole uguali a `loader5.py`: 1.000 buoni (`genera_v5`, `dense5`, `multi-fpga`; 1-8 FPGA; corsia in tutte, alcune, nessuna; anche `isa` 4 su macchina con corsia), 3.000 rotti, una regola K alla volta con il suo guasto, misure della macchina cambiate |
+| 2 | quelle che ci sono | tutte, prima e dopo; e le parole scritte su macchina senza corsia identiche, confrontate con la libreria del commit di partenza |
+| 3 | `host-lane/runs5.py` | sequenze a caso di `runs.py` con programmi con la corsia |
+| 4 | `host-lane/cl_lane.py` | la CL con `FNX4_LANE 1`; con, senza, con; e senza lunghezze a zero la prova deve fallire |
+| 5 | `map.py` | i numeri nuovi, provati e cambiati |
+| 6 | `host-lane/lr10.py` | lr10, 8 FPGA, 10.000 cicli dal reset, contro `fast_multi.py`. Chip e programmi restano fuori dal repository e dai log |
+| 7 | `host-lane/faults.py` | un guasto per ogni K e per ogni scrittura nuova |
+| 8, 9, 10 | – | ASan e UBSan; prove degli altri sui due alberi; gstack e revisore esterno |
+
+## 4. Che cosa può andare storto
+| Rischio | Come si vede o si evita |
+| --- | --- |
+| la corsia di prima resta accesa con un programma senza corsia | lunghezze sempre scritte; prova 4 |
+| posto [f, NX·NY, r] letto fuori dal vettore dei core (`places.c`) | un'unica `core_of`; ASan nella prova 3 |
+| documento con numeri enormi (VCPL fino a 2^40) | nessun vettore lungo VCPL; solo liste lunghe quanto le istruzioni |
+| un controllo K scritto male ma uguale nelle due parti | i rotti confrontano con un codice scritto da altri (`corsia_isa.py`); in più guasti nel nostro |
+| prove degli altri che imitano la macchina e non conoscono il registro 21 | prova 9 |
+
+**Ordine:** nucleo e controlli; parole; modello e sequenze; CL e mappa; lr10; guasti; alberi. Push dopo ognuno.
+**Fuori:** `isa` 6 e 104/105, sintesi, F2 vera, aggiornare la copia di `small-cl`.
