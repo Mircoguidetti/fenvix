@@ -40,7 +40,7 @@ Piano: `PIANO.md`. Codice: `lab/rtl-fpga/uvm-ring-sum/`. Tutto nel container, 0 
 **Restano fuori dalla somma:**
 - un errore della logica **prima** che scriva il pacchetto: la somma prende il dato già sbagliato;
 - le parole dei messaggi vietati più lunghi di 8 parole: UVM ha già dato l'errore del chip;
-- un bus dove il chip, molto guasto, ha coperto una richiesta ancora da leggere. Lì chi legge trova un misto di due richieste anche con il collegamento sano. Lo dice la logica con un bit (`mixed`): se in quella fermata la somma non torna, il log lo scrive e quel bus non si controlla più. UVM ha già dato l'errore del chip. Lo stesso se in una fermata arrivano più di 64 risposte, cioè più dei posti: succede solo dopo più di 128 richieste senza risposta, e lo si riconosce dai pacchetti stessi;
+- un bus dove il chip, molto guasto, ha coperto una richiesta ancora da leggere. Lì chi legge trova un misto di due richieste anche con il collegamento sano. Lo dice la logica con un bit (`mixed`): se in quella fermata la somma non torna, il log lo scrive e quel bus non si controlla più. UVM ha già dato l'errore del chip. Lo stesso se in una fermata arrivano più di 64 risposte, cioè più dei posti: succede solo dopo più di 128 richieste senza risposta, e lo si riconosce dai pacchetti stessi. Con esattamente 64 risposte e un puntatore rovinato proprio lì, il lettore dà la colpa al chip invece che al collegamento: rarissimo, lasciato così;
 - un messaggio intero di una fermata prima, coerente con se stesso: le risposte arrivano solo una fermata dopo. Tocca alla somma e al numero di ogni messaggio;
 - i registri di stato e quello che UVM manda al chip: li copre la somma di ogni messaggio, che sulla FPGA dovrà fare il guscio.
 
@@ -71,7 +71,7 @@ Piano: `PIANO.md`. Codice: `lab/rtl-fpga/uvm-ring-sum/`. Tutto nel container, 0 
 | 2 corse con Verilator accanto a ogni ciclo, chip buono e chip guasto | 2 su 2: registri uguali a ogni ciclo, memorie ogni ciclo all'inizio e poi ogni 1.000 |
 | `taps_test`, 1.000 prove | uguale; con uno sbaglio messo apposta, 418 prove se ne accorgono |
 | traffico a caso nella logica, 36 milioni di cicli, anche con messaggi vietati | nessun falso allarme |
-| 2.002 storie di un chip che riusa troppo presto un numero | nessun falso allarme; 70 volte un bus resta senza controllo, sempre con ragione |
+| 2.042 storie di un chip che sbaglia i numeri o non aspetta le risposte | nessun falso allarme; 70 volte un bus resta senza controllo, sempre con ragione |
 
 - **Fermarsi a metà di un messaggio, anello pieno, ripartenza:** contati. Traffico a caso: più di 10.000 fermate a metà messaggio in ognuna delle 12 corse, e circa 10.700 con un anello pieno in ognuna delle 3 con soli messaggi buoni. Con messaggi vietati e anello pieno insieme, solo 2 volte. Corse vere: l'anello si riempie in 6 delle 12 buone, 14 delle 28 con il chip guasto, 2 delle 3 sul chip a 22 core.
 - **Le 28 corse con il chip guasto sono state fatte due volte.** La prima volta due code di prove avevano scritto negli stessi file, e una corsa risultava diversa. Quel risultato è stato buttato.
@@ -127,4 +127,4 @@ Ogni giro: gstack `review` completa, e un revisore esterno nuovo (un'altra istan
 | 5 | codice | **pulito** 0 / 0 / 1 / 1 | **pulito** 0 / 0 / 0 / 2 | più di 128 richieste senza risposta; le prove |
 | 6 | correzioni del 5 | (nel giro 7) | **pulito** 0 / 0 / 2 / 0 | puntatori vecchi scusati per sbaglio; una prova troppo buona |
 | 7 | correzioni del 6 e risultati | **pulito** 0 / 0 / 5 / 2 | **pulito** 0 / 0 / 2 / 4 | puntatori vecchi ancora scusati in un caso raro: era il secondo giro con lo stesso tipo, quindi **cambiato metodo**, ora lo dicono i pacchetti; frasi troppo larghe in questo foglio |
-| 8 | correzioni del 7 | | GIRO8 | |
+| 8 | correzioni del 7 | non rifatta | **pulito** 0 / 0 / 0 / 3 | un caso limite rarissimo, scritto qui e nel piano e non corretto; due frasi |

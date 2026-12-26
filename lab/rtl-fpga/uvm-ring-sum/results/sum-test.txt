@@ -46,4 +46,5 @@ GOOD mode 3 seed 3: 3000000 cycles, 2209719 stops, 1610466 records summed, 14840
   FAULT pointer one less | tried 44439 | seen 44439 | said, where the chip covered a place 0 | seen without the sums 34735 | nothing changes for UVM 0 | in a message too long, not summed 0 | MISSED 0
   FAULT a whole ring of another core, records, pointer and sum | tried 44541 | seen 44541 | said, where the chip covered a place 0 | seen without the sums 198 | nothing changes for UVM 0 | in a message too long, not summed 0 | MISSED 0
   FAULT the pointers of a bus of some stops before | tried 15906 | seen 15906 | said, where the chip covered a place 0 | seen without the sums 10748 | nothing changes for UVM 0 | in a message too long, not summed 0 | MISSED 0
-stories: 2002 good of 2002; 70 buses given up because the chip covered a place that was still to be read
+stories: 2042 good of 2042; 70 buses given up because the chip covered a place that was still to be read
+old pointers after an error 11: 9726 tried, 9726 seen

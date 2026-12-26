@@ -10,6 +10,6 @@ Riassunto fedele del rapporto (in inglese). **Esito: PULITO.** 0 critici, 0 alti
 
 ## Che cosa è cambiato dopo il giro 7
 - Il caso "più risposte che posti" non lo dicono più i puntatori, ma i pacchetti: tutti i 64 posti devono avere un evento di dopo l'ultima fermata.
-- 40 storie nuove (un errore 11, poi traffico buono e fermate lontane) con solo puntatori vecchi: tutti visti. Con il lettore di prima fallivano.
+- 40 storie nuove (un errore 11, poi traffico buono e fermate lontane) con solo puntatori vecchi: tutti visti. Con il lettore di prima 20 su 40 fallivano.
 - `one_pointer` non serve più: quella condizione non c'è più nel lettore. Al suo posto `old_pointers`, che crede ai soli puntatori.
 - Corretto il foglio in tutti i punti detti.

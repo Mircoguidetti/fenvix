@@ -275,7 +275,8 @@ struct Attach {
         }
         // More answers than places since the last stop: the first events are covered. It happens only when 128 requests have been without an answer (each after the first 62 is an error 11 and
         // a stop) and the logic, that counts them up to 127, has taken the full table for an empty one. The ring itself says it: every place holds an event of after the last stop. The
-        // pointers alone are not believed: if they are wrong or old some event is old too, and that is a fault of the link.
+        // pointers alone are not believed: with fewer than 64 answers in the stop some event is old, and wrong or old pointers are a fault of the link. With exactly 64 a pointer that is
+        // too high is still taken for the chip's fault: it takes 128 requests without an answer and a fault of the link at that very stop.
         for (int a = 0; a < std::min(agents, 2); a++) {
             uint32_t n = 0;
             bool fresh = true;
