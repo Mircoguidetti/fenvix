@@ -19,15 +19,15 @@ Piano e regole scritte prima: `PIANO.md`. Costo: 0 €. Etichette: MISURATO (cor
 | Corsa (`results/lr10-chip.txt`) | Esito, MISURATO |
 | --- | --- |
 | 4 cicli di lr10, ingressi nuovi a ogni ciclo | uscite, registri e memorie uguali al chip dopo 1 e dopo 4 |
-| 12 cicli, gli ultimi 11 a ingressi fermi | uguali al chip; ogni ciclo in più costa 2.152 cicli della scheda, 0 pause dopo il primo |
+| 12 cicli, gli ultimi 11 a ingressi fermi | registri e memorie uguali al chip dopo 1 e dopo 12 (le uscite: con il chip solo nel primo, poi con il modello); ogni ciclo in più costa 2.152 cicli della scheda, 0 pause dopo il primo |
 | scambio più lungo fra le FPGA | 2.240 cicli; il programma ne tollera 2.600 |
 | memoria e tempo della prova | 6,3 GB, 26 minuti |
 
-**Che cosa ha fatto lr10 nella prova.** Registri di partenza a caso, memorie a zero, segnali di reset fermi al loro valore di lavoro: nessun programma di lr10 caricato. Dopo 12 cicli sono cambiati 47.758 registri (il 28%) e 2.101 memorie non sono più a zero. I 12.634 registri e memorie che il compilatore toglie, perché non arrivano a nessuna uscita, non sono confrontati.
+**Che cosa ha fatto lr10 nella prova.** Registri di partenza a caso, memorie a zero, segnali di reset fermi al loro valore di lavoro: nessun programma di lr10 caricato. Dopo 12 cicli sono cambiati 47.758 registri (il 28%) e 2.100 memorie non sono più a zero (`activity.py`, `results/lr10-activity.txt`). I 12.634 registri e memorie che il compilatore toglie, perché non arrivano a nessuna uscita, non sono confrontati.
 
 **Velocità** (`speed.py`):
 - Il programma provato è `words-1`, seme 3, fatto per uno scambio di 2.600 cicli. Con un altro seme e uno scambio di 2.700 il compilatore arriva a 2.142. A 2.046 ci arriva solo se lo scambio sta entro 1.992 cicli, meno dei 2.240 visti qui.
-- Con ingressi nuovi a ogni ciclo, spediti dall'host con lo stesso viaggio di 2.032 cicli, ci sono pause: 3.190 cicli per ogni ciclo di lr10, cioè 3,9 volte a 250 MHz.
+- Con ingressi nuovi a ogni ciclo, spediti dall'host con lo stesso viaggio di 2.032 cicli, ci sono pause: una corsa di 3 cicli ne costa 9.569, partenza compresa (3.190 l'uno, 3,9 volte a 250 MHz). Il costo a regime, con ingressi sempre nuovi, non è misurato.
 - Il viaggio fra le FPGA nel banco è un ritardo fisso, con lo stesso clock per tutte. Fra 8 FPGA vere non è mai stato misurato.
 - A 229,9 MHz, visti con Vivado su 64 core (8 × 8) a 14 stadi, sarebbero 5,35 volte.
 
@@ -44,7 +44,7 @@ Ogni ciclo di ogni FPGA è confrontato con il modello; uscite, registri e memori
 | | numeri di core e incroci fino a 2.047 core | dentro i casi qui sopra |
 | T3 | programmi del compilatore vero, 1-8 FPGA | **200 programmi (171 con la corsia), 0 sbagliati**, zero pause dopo il primo ciclo |
 | T5 | la CL intera, caricata e letta dal ponte | 40 programmi (29 con la corsia), 0 sbagliati |
-| T6 | guasti messi apposta, uno alla volta | **119 su 119 visti**; 4 cambi senza effetto dichiarati in `faults5.py`, con il motivo. Due di questi erano nell'elenco dei guasti e sono sfuggiti alla prima corsa: guardati, non cambiano niente, e al loro posto ce ne sono due più forti |
+| T6 | guasti messi apposta, uno alla volta | **119 su 119 visti**; 4 cambi senza effetto dichiarati in `faults5.py`, con il motivo. Nella prima corsa ne erano sfuggiti 9 su 111: per 7 mancavano prove, aggiunte; 2 non cambiano niente, e al loro posto ce ne sono due più forti |
 | T7 | lr10 intero, 8 FPGA | uguale (§1). Il piano ne chiedeva una sola |
 
 ## 3. Posto (STIMATO con Yosys)
@@ -55,8 +55,8 @@ Ogni ciclo di ogni FPGA è confrontato con il modello; uscite, registri e memori
 | cassette in LUT, coda da 256 | 87,0% | 88,2% | 80,7% | 77,5% |
 
 - La corsia con i due incroci prende 80.700 LUT (7,8%) e 8 URAM. Gli incroci da soli sono 55.000, più dei 40.000 previsti.
-- **Il margine è poco:** in una forma le Block RAM sono esattamente alla soglia, nell'altra le LUT sono a 2 punti. Una FPGA così piena rende più difficile il clock. Il nodo nuovo della rete toglie 104 LUT per core (`../clock-250/`), quindi circa 32.000, il 3%. Se non basta: incroci su misura del programma, o meno core.
-- Il conto è fatto con 16.384 parole in ogni core. Il programma di lr10 ne vuole 32.768, ma in un core su 4: le URAM dovrebbero essere meno di queste (STIMATO a mano, non con Yosys).
+- **Il margine è poco:** in una forma le Block RAM sono esattamente alla soglia, nell'altra le LUT sono a 2 punti. Una FPGA così piena rende più difficile il clock. Il nodo nuovo della rete toglie 104 LUT per core (lavoro sui 250 MHz, `../clock-250/`, per ora sul ramo `claude/project-thread-2mzare`), quindi circa 32.000, il 3%. Se non basta: incroci su misura del programma, o meno core.
+- Il conto è fatto con 16.384 parole in ogni core. Il programma di lr10 ne vuole 32.768, ma in un core su 4: le URAM dovrebbero essere meno di queste, circa 468 (STIMATO a mano, non con Yosys). Nella prova del §1 la memoria grande c'è in tutti i core, e così in una FPGA non ci starebbe: per la sintesi va data la maschera `FNX4_MEM_MASK`.
 
 ## 4. Clock (STIMATO con Yosys)
 `clock_yosys.py`, `results/clock-yosys.txt`. Percorso più lungo in ns, con tre valori di filo a ogni passaggio. Regola del piano: nessun pezzo nuovo più lento del core.
@@ -73,7 +73,7 @@ Ogni ciclo di ogni FPGA è confrontato con il modello; uscite, registri e memori
 | nodo nuovo, 18 colonne (`../clock-250/`) | 1,53 | 2,03 | 2,53 |
 
 Passa: nessun pezzo nuovo è più lento del core. Vuol dire "non peggiora il core", **non** "fa 250 MHz".
-**I percorsi vecchi della macchina sono più lenti del core, e non dipendono dalla corsia.** Quelli peggiori passano dal nodo della rete, che con un numero di colonne diverso da una potenza di 2 fa una divisione in un ciclo. Con 8 colonne, la forma già passata da Vivado, il problema non c'è. Il nodo nuovo c'è già e aspetta di essere unito: senza, la sintesi a 306 core non va lanciata. I fili lunghi fra la corsia e i core lontani Yosys non li vede.
+**I percorsi vecchi della macchina sono più lenti del core, e non dipendono dalla corsia.** Quelli peggiori passano dal nodo della rete, che con un numero di colonne diverso da una potenza di 2 fa una divisione in un ciclo. Con 8 colonne, la forma già passata da Vivado, il problema non c'è. Il nodo nuovo c'è già e aspetta di essere unito: senza, la sintesi a 306 core non va lanciata. Con il filo da 0,4 anche la consegna di oggi è un po' più lenta del core (6,49 contro 6,12): vanno messi tutti i pezzi nuovi di quel lavoro, non solo il nodo. I fili lunghi fra la corsia e i core lontani Yosys non li vede.
 
 ## 5. Che cosa si è trovato per strada
 - **Raccolta con zero passi:** poteva partire da sola quando si carica un secondo programma senza reset. Difetto già noto dal 23/12, ora corretto, con la prova.
@@ -88,4 +88,4 @@ Passa: nessun pezzo nuovo è più lento del core. Vuol dire "non peggiora il cor
 ## 7. Revisioni
 - Piano: `gstack/01`, revisore esterno `gstack/01b`: 0 critici, 1 alto, 6 medi, 6 bassi, corretti.
 - Circuito: `gstack/02`, revisore esterno `gstack/02b`: 0 critici, 0 alti, 1 medio, 3 bassi, corretti.
-- Risultati: `gstack/03`, revisore esterno `gstack/03b`: nessun valore sbagliato nel circuito; su questo foglio 1 alto, 4 medi, 6 bassi, corretti. @REV4@
+- Risultati: `gstack/03`, revisore esterno `gstack/03b`: nessun valore sbagliato nel circuito; su questo foglio 1 alto, 4 medi, 6 bassi, corretti. Correzioni rilette da un altro revisore, `gstack/03c`: 0 critici, 0 alti, 1 medio, 5 bassi, corretti.
