@@ -20,7 +20,7 @@ Scartate: *chiedere almeno 5 stadi a tutti*, perché molte prove e molti program
 **Che cosa cambia con lui:**
 | File | Cambio |
 | --- | --- |
-| `core-v4/guasti4.py`, `lane-circuit/faults5.py`, le altre liste che guardano il core | le righe cambiate; **in più** gli 8 guasti di `core_beside.py`, sui registri nuovi |
+| `core-v4/guasti4.py`, `lane-circuit/faults5.py`, le altre liste che guardano il core | le righe cambiate. I guasti sui registri nuovi restano in `core_beside.py` (11), che è fra le prove di `after-graft.txt` |
 | `cl-v4-exchange/bench/core_alone.py` | i gruppi `pair*` confrontano ogni registro con un core vecchio congelato: da 5 stadi i registri `st_*` e `mem_q` non hanno più un gemello allo stesso ciclo. Si confrontano solo sotto i 5 stadi; uscite, scritture, memorie e il resto dello stato sempre. La lettura che incontra una scrittura (`quarters`) va da L − 2 a L − 3 |
 | `core-v4-shell/aws/rapporti.tcl` | i registri nuovi nella classe giusta; la prima casella della catena dipende dagli stadi |
 | `core-v4-shell/aws/prova_design.py` | il conto degli stadi, che oggi parte dalla casella 2 |

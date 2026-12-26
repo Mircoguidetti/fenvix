@@ -119,7 +119,9 @@ GUASTI = (('lo scambio non è un pezzo', '  if {[regexp {^(?:.*/)?u_exchange/} $
           ('la maschera letta al contrario', '($m >> $k) & 1 ?', '($m >> ($chiesti - 1 - $k)) & 1 ?'))
 
 
-def atteso(modulo, segnale):
+def atteso(modulo, segnale, indice=None):
+    if modulo == 'fnx4_core' and segnale.startswith('st_') and indice == 3:      # la fine della ALU, da 5 stadi in su: tempi_yosys.py lo chiede per la CL di oggi, che ne ha 14
+        return 'alu'
     t = TABELLA[modulo]
     return t if isinstance(t, str) else t[segnale]
 

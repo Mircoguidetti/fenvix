@@ -10,7 +10,8 @@ its bench, which compares every write, every output and the whole state with the
   pair-k1-256  the core with a queue of 256 places, and inside the one of K1 with its 512: what is in the two queues must be the same. The programs that
           the loader refuses because of the queue are written down, and each must need more than 256 places also for `most_in_queue`, which counts them apart
   random  a core whose memories give anything for the words read and written in the same cycle, as a URAM may do; the other quarters of the row are right
-and a program made for that (`quarters`): LLD and LST in the same cycle on the same row, all the pairs of different quarters.
+and a program made for that (`quarters`): LLD and LST in the same cycle on the same row, all the pairs of different quarters. In every circuit also `beyond`:
+the words that the memory does not have, asked for by the host.
 `places`, apart: a queue of 256 takes 256 values, and 257 stop with a message, in the loader and in the circuit.
 The bench needs no address translation: 64-bit rows in the memory of a PC are the same bytes as 16-bit words, four at a time."""
 import argparse
@@ -223,13 +224,34 @@ def quarters(seed, conf):
     return dict(programmi=1, pairs=12, **m.conti)
 
 
-CASES = {'quarters': lambda: [(quarters, (s, c)) for s in range(4) for c in prove4.CONF]}
+def beyond(seed, conf):
+    """Words that the core does not have, asked for by the host with the engine stopped, the only one that may (a program with such an address is refused, ISA 2.4): they read 0,
+    and a write there changes nothing. The addresses are the first ones beyond the memory, the ones that differ from a true word in a high bit, and the last"""
+    r = random.Random(f'beyond {seed}')
+    doc, istr = prove4.a_mano(conf, {(0, 0): [(0, 'SET', dict(rd=1, v=1))]}, [])
+    m, core = prove4.macchina(doc, istr, conf, seed), r.randrange(conf['NX'] * conf['NY'])
+    W, at = m.p.W, lambda a: prove4.a_core(core, prove4.carica4.SP_MEM, a)
+    true = sorted({0, 1, 2, 3, W - 1, *(r.randrange(W) for _ in range(40))})
+    out = sorted({x for x in (*range(W, W + 5), *(a + (W << k) for a in true for k in range(4)), 32767) if W <= x < 32768})
+    assert out, f'{W} words: every address is of the memory'
+    held = {a: r.randrange(1, 65536) for a in true}
+    m.scrivi_host(0, [(at(a), v) for a, v in held.items()])
+    before = [m.leggi_host(0, at(a)) for a in out]
+    m.scrivi_host(0, [(at(a), r.randrange(1, 65536)) for a in out])
+    after, kept = [m.leggi_host(0, at(a)) for a in out], {a: m.leggi_host(0, at(a)) for a in true}
+    if any(before) or any(after) or kept != held:
+        raise rtl4.DifferenzaRTL(f'beyond the {W} words: read {[hex(x) for x in before + after if x][:3]}, true words changed {[a for a in true if kept[a] != held[a]][:3]}')
+    return dict(programmi=1, **m.conti)
+
+
+CASES = {'quarters': lambda: [(quarters, (s, c)) for s in range(4) for c in prove4.CONF], 'beyond': lambda: [(beyond, (0, c)) for c in prove4.CONF]}
+OURS = sum(len(f()) for f in CASES.values())
 
 
 def jobs(circuit):
     """[(name, function, arguments, named arguments)] for prove4._uno"""
-    if circuit == 'quarters':
-        return [('quarters', f, a, {}) for f, a in CASES['quarters']()]
+    if circuit == 'ours':
+        return [(n, f, a, {}) for n, cases in CASES.items() for f, a in cases()]
     return [(n, x[0], x[1], x[2] if len(x) > 2 else {}) for n, cases in prove4.prove(1.0).items() for x in cases]
 
 
@@ -241,12 +263,12 @@ def one(job):
 
 
 def run(circuit, part=(0, 1), processes=4, only=None, first=False, limit=SHORT):
-    """(total of the counts, errors) of prove4.py, or of its groups `only`, and of `quarters`, on that circuit"""
+    """(total of the counts, errors) of prove4.py, or of its groups `only`, and of `CASES`, on that circuit"""
     whole = circuit == 'random whole'
     use(circuit.split()[0], whole, limit)
-    todo = [j for j in jobs('quarters') + jobs('all') if not only or j[0] in only]
+    todo = [j for j in jobs('ours') + jobs('all') if not only or j[0] in only]
     assert not only or set(only) <= {j[0] for j in todo}, f'groups: {only}'
-    assert only or len(todo) == PROGRAMS + 20, f'{len(todo)} programs, not {PROGRAMS + 20}'
+    assert only or len(todo) == PROGRAMS + OURS, f'{len(todo)} programs, not {PROGRAMS + OURS}'
     total, errors = collections.Counter(), []
     with multiprocessing.get_context('fork').Pool(processes) as pool:
         for name, arg, c, e, refused in pool.imap_unordered(one, todo[part[0]::part[1]]):

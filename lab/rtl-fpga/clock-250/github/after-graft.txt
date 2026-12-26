@@ -7,6 +7,9 @@ real clock-250 python3 tests/same_core.py
 real cl-v4-merge python3 space_large.py --fewer 256 --stages 5
 real lane-circuit python3 space.py
 real cl-v4-exchange python3 space.py
+real core-v4-shell python3 stima_yosys.py
+real core-v4-shell python3 stima_yosys.py --prova-lenti
+real core-v4-shell python3 stima_yosys.py --prova-larghi
 real clock-250 python3 tests/fault_texts.py ../../..
 real core-v4-shell python3 equivalenze.py
 real core-v4-shell python3 prove_ponte.py

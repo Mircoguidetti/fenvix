@@ -69,6 +69,8 @@ CENTRALI = re.compile(r'u_m\.u_m4\.(d_\w+|m_\w+|e_avvio|q_\w+|g_porta\.r_\w+|g_r
                       r'|j|j_ap|j_ap_su|t|stato|fatti|atterra|partito_l)\[\d+\]'
                       r'|u_m\.u_m4\.(e_riga|g_risposta\.b_riga)(\[\d+\]){1,2}'
                       r'|(u_m\.m_rd|h_rd|u_m\.o_stato)\[\d+\]')
+BESIDE = ('fnx4_raccolta.sv', 'fnx4_consegna.sv')              # their registers are never of a core, also the last ones, each for one core only: Yosys may give those the name of the
+                                                            # core's own port (x_togli). How many cores a register of theirs reaches is counted, with 64 of them, in clock-250/paths.py
 CORE_FILES = ('fnx4_macchina.sv', 'fnx4_core.sv', 'fnx_nodo.sv', 'rf_diviso_rete256_lutram.v')
 MACHINE_LEVEL = re.compile(r'u_m\.u_m4\.(?!u_|g_core\[)')     # by name too: Yosys gives register arrays the file of its own library
 
@@ -78,6 +80,8 @@ def core_di(chi):
     dell'ingresso di quello accanto: vale il nodo da cui esce. Si ferma se il posto non è chiaro: un registro di core preso per centrale
     nasconderebbe un filo largo. (12 unnamed registers of the 2 x 2 CL do sit in a core: `larghi` counts them apart; put back in their core by hand,
     in review round 13, they changed nothing.)"""
+    if chi[2] in BESIDE:
+        return None
     nomi = (chi[0], *chi[1])
     n = {int(x) for nome in nomi for x in re.findall(r'(?:g_core\[|\be_core\[)(\d+)\]', nome)}
     n |= {CORES - 1 - int(x) // 64 for nome in nomi for x in re.findall(r'^u_m\.u_m4\.c_rd\[(\d+)\]$', nome)}     # r_rd of every core; core 0 is on top
@@ -132,6 +136,8 @@ def check_guard():
         except AssertionError:
             continue
         raise RuntimeError(f'core_di accepts the unknown register {name} from {file}')
+    if [core_di(('$x', ('u_m.u_m4.g_core[3].u_core.x_togli[0]',), f)) for f in (BESIDE[0], 'fnx4_core.sv')] != [None, 3]:
+        raise RuntimeError('core_di: a register of the collection is not of a core, whatever its name')
     for name, core in (('u_m.u_m4.c_rd[0]', 3), ('u_m.u_m4.c_rd[255]', 0), ('u_m.u_m4.c_rd[100]', 2), ('u_m.u_m4.g_core[2].k_rnd[0]', 2), ('u_m.u_m4.e_core[1][3]', 1),
                        ('u_m.u_m4.d_x[3]', None), ('u_m.u_m4.e_riga[1][3]', None)):
         if core_di(('$x', (name,), 'fnx4_macchina.sv')) != core:
