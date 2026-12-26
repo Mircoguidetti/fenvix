@@ -22,8 +22,8 @@ Previsti insieme 56,43 €, massimo 69,18 €, IVA compresa. Gli euro escono ugu
 | Un giro della registrazione più veloce per i 24 bit | 7,83 ms | 8,40 ms |
 | Un giro della più lenta | 94 ms | 96 ms |
 | Minuti per passare 16.777.216 righe | 2 | 1 |
-| Primo passaggio di tutte e 72 le combinazioni | 120 s | 122 s |
-| Giri in tutto | 8,2 milioni | 7,3 milioni |
+| Primo passaggio di tutte e 72 le combinazioni | 134 s | 137 s |
+| Giri in tutto | 8,3 milioni | 7,5 milioni |
 
 Non è contato il tempo del computer per preparare i messaggi: i giri veri saranno di meno.
 
