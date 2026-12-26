@@ -1,5 +1,7 @@
-"""Runs drills. Usage: run_drills.py [names] [--right] [--faults] [--cut] [--seeds 1] [--processes 3] [--out results.jsonl]
---right: on the right circuit, with every FPGA in the place of the real one and from both starts; --faults: each drill on the circuits it must see broken; --cut: the same without the ingredient"""
+"""Runs drills. Usage: run_drills.py [names] [--right] [--faults] [--cut] [--seeds 1] [--processes 3] [--out results.jsonl] [--cross results.jsonl]
+--right: on the right circuit, with every FPGA in the place of the real one and from both starts; --faults: each drill on the circuits it must see broken; --cut: the same without the ingredient;
+--cross: the faults that in those results neither give wrong values nor keep silent, or are not there, each on every drill that is not its own (not `clocks_`): one of them may do worse than
+what its own drill shows"""
 import argparse
 import concurrent.futures
 import json
@@ -24,7 +26,20 @@ def good(x):
     """a broken circuit must be seen; the right one, and every one without the ingredient, must pass, and nobody must break the rules of the bus with the right one"""
     if x['kind'] == 'faults':
         return x['seen'] is not None
+    if x['kind'] == 'cross':
+        return x['seen'] != 'silent'
     return x['seen'] is None and bool(x['fault'] or not x['referee'] or drills.DRILLS[x['drill']].nowhere)
+
+
+def cross(names, a):
+    with open(a.cross, encoding='utf-8') as f:
+        bad = {x['fault'] for x in map(json.loads, f) if x['kind'] == 'faults' and x['seen'] in ('silent', 'mute')}
+    for n in names:
+        d = drills.DRILLS[n]
+        for s in range(1, a.seeds + 1):
+            for f in drills.B.HIDDEN:
+                if f not in bad and f not in d.sees and not n.startswith('clocks_'):
+                    yield 'cross', n, f, s % d.F, s, STARTS[s % 2]
 
 
 def jobs(names, a):
@@ -49,6 +64,7 @@ if __name__ == '__main__':
     p.add_argument('names', nargs='*')
     for x in ('right', 'faults', 'cut', 'places'):
         p.add_argument('--' + x, action='store_true')
+    p.add_argument('--cross')
     p.add_argument('--seeds', type=int, default=1)
     p.add_argument('--processes', type=int, default=3)
     p.add_argument('--out', help='the results are added here, one line each')
@@ -56,7 +72,7 @@ if __name__ == '__main__':
     names = [n for n in drills.DRILLS if not a.names or any(x in n for x in a.names)]
     out = open(a.out, 'a', encoding='utf-8') if a.out else None
     with concurrent.futures.ProcessPoolExecutor(a.processes) as e:
-        for x in e.map(one, jobs(names, a)):
+        for x in e.map(one, cross(names, a) if a.cross else jobs(names, a)):
             if out:
                 out.write(json.dumps(x, ensure_ascii=False) + '\n')
             print('ok ' if good(x) else 'BAD', x['kind'], x['drill'], f'[{x["fault"]}]' if x['fault'] else '', f'real {x["real"]} seed {x["seed"]} run {x["run"]}:',

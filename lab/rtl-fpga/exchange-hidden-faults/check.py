@@ -1,7 +1,7 @@
 """The table of the 106 faults, made from saved runs, and the rules it must obey. It stops if one is broken.
 
 Usage: check.py --plan                                   every fault is in a drill or in a reason (before running anything)
-       check.py results.jsonl refutations.jsonl [--table where.md]
+       check.py results.jsonl refutations.jsonl [--cross cross.jsonl] [--table where.md]
 
 Rules: 1. every fault of not_shown.txt has a row, and nobody else;
        2. the class is the worst one seen in a run: silent, mute, stops, times; or `nothing` / `times` with a reason that no stimulus has proved wrong (refute.py);
@@ -10,7 +10,8 @@ Rules: 1. every fault of not_shown.txt has a row, and nobody else;
        4. that drill sees it in every run, except those `timing_`: these go by attempts, and the table says in how many runs out of how many;
        5. without its ingredient the drill does not see the fault, in any run;
        6. the runs are of the drills and of the circuit that are in the repository now;
-       7. the right circuit passes every drill, with and without the ingredient, with every FPGA in the place of the real one, from both starts, without a word from the referee of the bus."""
+       7. the runs of `run_drills.py --cross` never show a wrong value given in silence by a fault of a lighter class;
+       8. the right circuit passes every drill, with and without the ingredient, with every FPGA in the place of the real one, from both starts, without a word from the referee of the bus."""
 import argparse
 import collections
 import json
@@ -129,6 +130,7 @@ if __name__ == '__main__':
     p.add_argument('results', nargs='?')
     p.add_argument('refutations', nargs='?')
     p.add_argument('--plan', action='store_true')
+    p.add_argument('--cross')
     p.add_argument('--table')
     a = p.parse_args()
     plan()
@@ -137,10 +139,14 @@ if __name__ == '__main__':
     if not a.refutations:
         p.error('both files are needed')
     rows, tries = read(a.results), read(a.refutations)
-    old = {x['version'] for x in rows + tries} - {drills.version()}
+    others = read(a.cross) if a.cross else []
+    old = {x['version'] for x in rows + tries + others} - {drills.version()}
     if old:
         stop(f'runs of another version of the drills or of the circuit: {old}, today it is {drills.version()}')
     t = table(rows, tries)
+    for x in others:
+        if x['seen'] == 'silent' and t[x['fault']]['kind'] != 'silent':
+            stop(f'{x["fault"]} is `{t[x["fault"]]["kind"]}`, and in {x["drill"]} it gives a wrong value: {x["text"]}')
     if a.table:
         with open(a.table, 'w', encoding='utf-8') as f:
             f.write(markdown(t))

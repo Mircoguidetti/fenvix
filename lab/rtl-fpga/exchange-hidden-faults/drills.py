@@ -162,14 +162,15 @@ def wait_stop(pl, patience=400):
 ITSELF = 48                                                            # an arrival that no program has
 
 
-def lots_for_itself(pl, lots, lines):
-    """the outputs `lots` of the real FPGA (with that many lines) go to itself instead: a lot that the machine takes, reads in no core, and gives a credit for"""
-    b, base = pl.b, 900
+def lots_for_itself(pl, lots, lines, steps=None):
+    """the outputs `lots` of the real FPGA (with that many lines) go to itself instead: a lot that the machine takes, gives a credit for, and reads in no core unless its steps (one per line) start at `steps`"""
+    b, size = pl.b, lines * pl.p.Q
+    base = shape.LIM['NRIGHE'] - size * len(lots)                      # after the arrivals of the program
     assert len(lots) <= 64 - ITSELF, 'more arrivals than the machine has'
     for z, i in enumerate(lots):
         n = pl.p.lots[i]['at_from']
         departure(pl, i, to=pl.real, tag=ITSELF + z)
-        b.put(C4.a_macchina(Z.Z_ARRIVI, 2 * (ITSELF + z)), 1 | base << 2 | lines << 18)          # an input, no steps
+        b.put(C4.a_macchina(Z.Z_ARRIVI, 2 * (ITSELF + z)), 1 | base + z * size << 2 | lines << 18 | (0 if steps is None else steps + z * lines << 28 | lines << 44))      # an input
         b.put(C4.a_macchina(Z.Z_ARRIVI, 2 * (ITSELF + z) + 1), pl.real | n << 8)
         pl.skip.add(i)
 
@@ -1346,30 +1347,38 @@ def clocks_more_lines_than_the_queue_holds(t):
     pl.round(t.run, 48)
 
 
-@drill('exchange, queue towards itself without margin', 'CROSSING = 1 with the cores at half the clock of the exchange; 15 lots of 11 lines for itself behind outputs that wait for a full ring, and 186 lines of inputs',
+@drill('exchange, queue towards itself without margin', 'CROSSING = 1 with the cores at half the clock of the exchange; lots for itself behind outputs that wait for a full ring, and 186 lines of inputs',
        'the ring has always room', F=2)
 def clocks_half_lots_for_itself_behind_a_full_ring(t):
     """The ring of the host is full, and behind the lots for the host wait those for itself, up to the queue of the crossing. Then the inputs come, faster than the cores take them, and the
-    ring is freed: the lines for itself come out one per cycle, and have to wait. With the cores at 4/5 the queue gets to its 16 places, and no more: nothing happens"""
+    ring is freed: the lines for itself come out one per cycle, and have to wait. With the cores at 4/5 the queue gets to its 16 places, and no more: nothing happens.
+    One word of each of those lines goes in a mailbox that no core reads, and the host looks at it at the end: the machine does not check that a lot has all its lines"""
     pl = t.play(Prog(F=2, state=False, words=352, outs=352, inputs=1980, outputs=31, Q=3), times=(5, 10, 0, 1, 0, 8, 0))
-    host, mine, first = pl.party[HOST], pl.mine[9:24], 5
+    b, host, lines = pl.b, pl.party[HOST], pl.p.lines[pl.mine[0]]
+    mine = pl.mine[12:17]                                              # the ring and the buffers fill with 89 lots for the host: three Vcycles of 26, and 11
     pl.load(t.run)
-    lots_for_itself(pl, mine, 11)
+    steps, last = len(pl.car.consegna[pl.real]), shape.LIM['CP'] - 1
+    lots_for_itself(pl, mine, lines, steps)
+    place = [(i, line, n % 9, last - n // 9) for n, (i, line) in enumerate((i, line) for i in mine for line in range(lines))]       # lot, line, core, mailbox
+    for n, (_, line, core, post) in enumerate(place):
+        for part in range(4):                                          # one step: word 0 of the line
+            b.put(C4.a_macchina(Z.Z_CONSEGNA, 4 * (steps + n) + part), 0 if part else line | (1 | core << 1 | post << 12) << 10)
     host.cap = None if t.cut else 0
-    pl.start(t.run, 9)
-    pl.max_ahead = lambda: first
+    pl.start(t.run, 5)
     calm(pl)
-    pl.max_ahead, pl.gap = None, 1                                     # all the inputs that can go
-    pl.loop()
-    pl.b.wait(400)                                                     # 300-650 cycles after the inputs have started, the queue towards the cores is full
+    pl.strays(3)                                                       # three copies of an input, and nobody takes them
+    b.wait(400)                                                        # 300-450 cycles after the inputs have started, the queue towards the cores is full
     host.cap = None
-    pl.loop()
-    pl.gap = 20
     pl.play()
-    pl.b.wait(3000)
+    pl.finish()
+    b.wait(3000)
+    k = 3                                                              # the Vcycle in which it has stopped; its mailboxes are not written again
+    got = b.dump([C4.a_core(core, C4.SP_CTL, C4.CTL_CAS + 2 * post + k % 2) for _, _, core, post in place])
+    bad = [f'lot {i}, line {line}: {int(x) & 0xFFFF} instead of {want}' for x, (i, line, _, _) in zip(got, place) if int(x) & 0xFFFF != (want := int(pl.p.lot_words(i, k, *pl.at(k))[32 * line]))]
+    if bad:
+        pl.wrong(f'every lot for the host is right, the machine has stopped where it must and lights no error, but in the lots to itself of Vcycle {k} {len(bad)} words are wrong: {"; ".join(bad[:3])}')
     out = [out_of(pl, i) for i in mine]
     expect(not any(out), 'stops', f'credits for lots to itself that are missing: {out}, {pl.errors()}')
-    pl.finish()
 
 
 # ====================================================================== things that only change when something happens
