@@ -1,0 +1,36 @@
+# small-cl/tests/test_commands.py with the change of the stages, on the files of d88cba591, 26/12/2026
+ok machine non_cifrato 
+ok machine cifrato 
+ok machine chiaro /tmp/fnx-aws-l_q_d09_
+ok machine violata 
+ok machine cifrato_da_solo 
+ok machine lento 
+ok machine nascosti 
+ok machine frequenza 
+ok machine interrotti 
+ok machine salvataggio 
+ok machine secondo 
+ok machine torna 
+ok machine taglia 
+ok machine coda 
+ok machine stadi 
+ok machine muto 
+ok machine coda_ignota 
+ok machine torna_tardi 
+ok machine coda_nascosta 
+ok machine forma 
+ok machine dopo 
+ok machine copia 
+ok machine tardi 
+ok account launch 
+ok account forced 
+ok same generated 8 files checked
+ok same test_macchina_passa TEST MACCHINA: OK
+ok account image 
+ok same test_macchina_tempi TEST MACCHINA: OK
+ok same calls 64 calls, one more to read the label
+ok same test_macchina_rapporti_tempo TEST MACCHINA: OK
+ok account collect 
+ok same test_aws_finto TEST AWS FINTO: OK
+ok same test_collect raccogli.sh: 756 situations, 0 wrong
+34 tests, 0 failed

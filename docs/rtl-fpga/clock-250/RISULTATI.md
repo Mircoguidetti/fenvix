@@ -87,13 +87,15 @@ I percorsi del core sotto i 250 MHz nella sintesi del 24/12 (LETTO):
 | uscita della memoria e scelta del valore, nello stesso ciclo | 235,4 MHz | diviso |
 | nodo della rete, scrittura nei registri del core | 242,2 MHz | **resta** |
 
-A 5 stadi, dopo la scelta del valore ci sono due cicli che aspettano e basta. La proposta li usa tutti e due: un ciclo solo per leggere i registri, uno per il calcolo, uno solo per la memoria, poi la scelta. **Il numero di stadi resta 5 e il compilatore non cambia.** È un programma, `clock-250/core_split.py`, che cambia una copia: il file vero del core è della corsia e non è stato toccato.
+A 5 stadi, dopo la scelta del valore ci sono due cicli che aspettano e basta (a 14 sono undici). La proposta ne usa due: un ciclo solo per leggere i registri, uno per il calcolo, uno solo per la memoria, poi la scelta. **Il numero di stadi resta 5 e il compilatore non cambia.** È un programma, `clock-250/core_split.py`, che cambia una copia: il file vero del core è della corsia e non è stato toccato.
 
 | Che cosa | Esito |
 | --- | --- |
 | Prova corta del core, a 5 stadi | 308 casi, 0 errori (MISURATO) |
 | Prova intera del core e del circuito | @@SPLIT@@ |
-| Percorso più lungo del core, STIMATO con Yosys nel circuito da 4 core | da 5,02 / 5,82 / 6,93 ns a meno di 4,83 con il filo da 0,3. Il più lungo del circuito diventa un altro, `lv` in `fnx4_passo.sv`: 4,53 / 5,73 / 6,93 ns. Anche quel file è della corsia |
+| Confronto fianco a fianco con il core di oggi, a 5, 6 e 14 stadi, programmi a caso (`tests/core_beside.py`) | 0 differenze in 33 milioni di cicli; 8 guasti su 8 visti (MISURATO). Il revisore ne ha provati altri 107 milioni a 5 stadi |
+| Percorso più lungo del core, STIMATO con Yosys nel circuito da 4 core, con il filo da 0,2 / 0,3 / 0,4 ns | da 5,02 / 5,82 / 6,62 a 3,78 / 4,48 / 5,18 ns |
+| Percorso più lungo di tutto il circuito, stesso modo | da 5,02 / 5,82 / 6,93 a 4,53 / 5,73 / 6,93 ns. È `lv` in `fnx4_passo.sv`, che con il filo da 0,4 era già il più lungo. Anche quel file è della corsia |
 | Spazio | circa 13 LUT e 155 registri in più per core |
 
 **Non è una promessa di 250 MHz.** Restano da accorciare il percorso del nodo qui sopra e i fili fra la macchina e i core, fra 234,5 e 242,5 MHz: porta dell'host, reset, inizio del Vcycle. Sono nella tabella del piano (§3), quasi tutti in file della corsia. E il clock vero lo dice solo Vivado.
@@ -101,7 +103,8 @@ A 5 stadi, dopo la scelta del valore ci sono due cicli che aspettano e basta. La
 **Che cosa controllare quando si mette nel core vero:**
 - la memoria si legge un ciclo dopo, alla fine del ciclo t+2. Una scrittura che parte dopo la lettura arriva alla fine di t+5 o più tardi, quindi non la disturba. Una scrittura partita prima deve essere già finita, perché il contratto (`ISA-v4`, §2) vieta di leggere una parola con una scrittura in volo;
 - i guasti messi apposta nel core cercano le righe vecchie: vanno riscritti. Non è stato fatto;
-- vale solo per 5 stadi.
+- il rapporto della sintesi (`rapporti.tcl`) non conosce i registri nuovi e li metterebbe nella classe sbagliata: vanno aggiunti. La sua prova, `prova_rapporti.py`, si ferma e lo dice;
+- vale da 5 stadi in su, quindi anche con i 14 di oggi.
 
 Riserve: un sesto stadio, oppure, se i fili della consegna sono ancora troppo lunghi, un registro in più fra consegna e core (`DT` = 3). Tutti e due cambiano la compilazione.
 
@@ -115,8 +118,9 @@ Gli esiti di ogni prova su GitHub sono in `lab/rtl-fpga/clock-250/results/github
 | 3 (51949730532) | due clock con i guasti, pezzi nuovi | 21 su 25 | un conteggio dei programmi e un seme erano quelli di oggi: corsa 4 |
 | 4 (51953975524) | le prove corrette, consegna con programmi grandi, guasti della fase 3 sul nodo nuovo | 10 su 12 | un programma su 2.045 vedeva una differenza fra il core di oggi e quello vecchio, a 5 stadi, con e senza i file nuovi. Era un falso allarme: confrontava il segnale "coda piena" all'accensione, prima del primo avvio, quando i contatori sono a caso. Ora si guarda dal primo avvio: quel programma passa, e il gruppo intero è rifatto nella corsa 6 |
 | 5 (51956302931) | i pezzi della corsa 1 con guasti non visti | 6 su 6 | niente |
-| 6 (51961702731) | il gruppo corretto dopo la corsa 4 | @@R6@@ | @@R6B@@ |
-| 7 | la proposta per il core | @@R7@@ | @@R7B@@ |
+| 6 (51961702731) | il gruppo corretto dopo la corsa 4 | 2 su 2 | niente |
+| 7 (51964736440) | la proposta per il core, prima versione | @@R7@@ | un gruppo vuole una macchina a 6 stadi, e quella versione accettava solo 5: allargata, corsa 8 |
+| 8 | la proposta per il core, versione di adesso | @@R8@@ | @@R8B@@ |
 
 ## 7. Revisioni
-@@REVIEW@@
+Cinque giri con gstack e revisori esterni, sempre nuovi. **Ultimo esito: pulito, 0 critici, 0 alti.** Nei quattro circuiti nuovi nessun giro ha trovato un errore. I rilievi, giro per giro, sono in `gstack/03-revisioni.md`; quelli sul piano in `gstack/02-revisore-esterno.md`.

@@ -7,7 +7,8 @@
 # Run 4 (51953975524): those, with the count of the copy; the delivery with large programs; the graft that writes everything or nothing; the faults of fase3 on the new node.
 # Run 5 (51956302931): the parts of run 1 with a fault not seen on the circuit of today at 5 stages: seen since then with the new files, here again without them.
 # Run 6 (51961702731): the new queue beside the old one, that in run 4 compared a signal before the first start (stages_copy.py).
-# Run 7: `split5`, the proposal for the core (core_split.py), only in the copy: the whole tests of the core and of the circuit.
+# Run 7 (51964736440): `split5`, the proposal for the core (core_split.py), only in the copy. The group `sizes` wants 6 stages, and it was only for 5.
+# Run 8: the same, now for 5 stages or more.
 # After the graft the list is another one: after-graft.txt. What each run said: results/github-runs.txt (collect.py).
 split5 core-v4 python3 prove4.py
 split5 cl-v4-exchange python3 run_tests.py --part 0/2 cores
@@ -16,3 +17,4 @@ split5 cl-v4-exchange python3 run_tests.py --part 0/2 rest
 split5 cl-v4-exchange python3 run_tests.py --part 1/2 rest
 split5 cl-v4-exchange python3 run_tests.py reset port form places whole
 split5 cl-v4-clock python3 run_tests.py --mhz 200 cores rest
+real clock-250 python3 tests/core_beside.py --seeds 40

@@ -2,7 +2,7 @@
 """A PROPOSAL for the core with 5 stages, tried only in copies: core-v4/rtl/fnx4_core.sv belongs to the work of the lane and is not touched here.
    core_split.py TREE       TREE: a copy made by stages_copy.py (5 stages). Changes its core
 Today, from the instruction at the head (cycle t): t+1 registers read and calculation, or address and memory; t+2 choice between memory, mailbox and calculation; t+3 and t+4 only wait, the
-write is at the end of t+4. The two slowest paths of the real synthesis are inside t+1 (229.9 and 230.0 MHz) and t+2 (235.4). With the same 5 stages:
+write is at the end of t+4. The two slowest paths of the real synthesis are inside t+1 (229.9 and 230.0 MHz) and t+2 (235.4). With the same 5 stages (or more):
    t+1  registers read, and nothing else        t+2  calculation; address and memory        t+3  the word of the memory goes into a register, alone        t+4  choice and write
 The memory is read one cycle later than today: the ISA (2.4) already forbids to read a word while a write to it is under way. The mailbox is read when it is today."""
 import os
@@ -27,10 +27,17 @@ LAST = '''  logic [15:0] cas_q2, mem_r;
     st_t[3] <= t1;      st_chi[3] <= chi1;      st_rd[3] <= s2_rd[7:0]; st_val[3] <= (s2_op == LST) ? {1'b0, q1[15:0]} : alu; cas_q2 <= cas_q;                  // end of t+2
     st_t[4] <= st_t[3]; st_chi[4] <= st_chi[3]; st_rd[4] <= st_rd[3];   st_val[4] <= (st_t[3] == 3'd6) ? {1'b0, cas_q2} : st_val[3]; mem_r <= mem_q;           // end of t+3
   end
-  if (L != 5) begin : g_split  core_split_is_only_for_5_stages u_split ();  end
-  localparam int U = L - 1;                // last stage, cycle t+4
-  wire [2:0]  tu = (st_t[4] == 3'd2 || st_t[4] == 3'd6) ? 3'd1 : st_t[4];
-  wire [16:0] vu = (st_t[4] == 3'd2) ? {1'b0, mem_r} : st_val[4];
+  wire [2:0]  kind4 = (st_t[4] == 3'd2 || st_t[4] == 3'd6) ? 3'd1 : st_t[4];
+  wire [16:0] val4 = (st_t[4] == 3'd2) ? {1'b0, mem_r} : st_val[4];
+  if (L < 5) begin : g_split  core_split_needs_5_stages u_split ();  end
+  for (genvar i = 5; i <= L - 1; i++) begin : g_wait                 // with more than 5 stages, the others only wait
+    always_ff @(posedge clk) begin
+      st_t[i] <= (i == 5) ? kind4 : st_t[i-1]; st_chi[i] <= st_chi[i-1]; st_rd[i] <= st_rd[i-1]; st_val[i] <= (i == 5) ? val4 : st_val[i-1];
+    end
+  end
+  localparam int U = L - 1;                // last stage, cycle t+L-1
+  wire [2:0]  tu = (U == 4) ? kind4 : st_t[U];
+  wire [16:0] vu = (U == 4) ? val4 : st_val[U];
 
 '''
 

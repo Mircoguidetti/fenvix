@@ -200,3 +200,54 @@ success  real clock-250 python3 tests/side_by_side.py --faults
            ALL AS IT SHOULD BE
 success  real clock-250 python3 tests/side_by_side.py bridge --seeds 60
            ALL AS IT SHOULD BE
+
+== run 51953975524, commit 365aee307: 10 success, 2 failure
+success  five cl-v4-clock python3 run_tests.py same connections constraints
+           ALL PASSED, part 0/1: same connections constraints, 224 s
+success  five cl-v4-exchange python3 run_tests.py model pair pair-e2
+           ALL PASSED, part 0/1: model pair pair-e2, 1581 s
+failure  five cl-v4-exchange python3 run_tests.py pair-k1 pair-k1-256 random
+           WRONG the core alone, pair-k1-256: refused by the loader, it needs 316 places: limiti (); 2045 programs, 1 wrong (1 because the circuit differs), 15380828 cycles, 28649703 writes, 240 pairs of quarters, 1 refused because they need
+           NOT PASSED, part 0/1: pair-k1 pair-k1-256 random, 2403 s
+success  new fase3/banco python3 test_guasti_rtl.py --parte 0/3
+           senza guasti: tutte le prove passano
+           test_guasti_rtl: 38 guasti, 38 presi, 0 non presi [] (1926 s)
+success  new fase3/banco python3 test_guasti_rtl.py --parte 1/3
+           senza guasti: tutte le prove passano
+           test_guasti_rtl: 37 guasti, 37 presi, 0 non presi [] (1698 s)
+success  new fase3/banco python3 test_guasti_rtl.py --parte 2/3
+           senza guasti: tutte le prove passano
+           test_guasti_rtl: 37 guasti, 37 presi, 0 non presi [] (1994 s)
+success  new5 cl-v4-clock python3 run_tests.py same connections constraints
+           ALL PASSED, part 0/1: same connections constraints, 227 s
+success  new5 cl-v4-exchange python3 run_tests.py model pair pair-e2
+           ALL PASSED, part 0/1: model pair pair-e2, 2326 s
+failure  new5 cl-v4-exchange python3 run_tests.py pair-k1 pair-k1-256 random
+           WRONG the core alone, pair-k1-256: refused by the loader, it needs 316 places: limiti (); 2045 programs, 1 wrong (1 because the circuit differs), 15483490 cycles, 28649703 writes, 240 pairs of quarters, 1 refused because they need
+           NOT PASSED, part 0/1: pair-k1 pair-k1-256 random, 2380 s
+success  real clock-250 python3 tests/graft_stops.py
+           ALL AS IT SHOULD BE
+success  real clock-250 python3 tests/side_by_side.py delivery
+           ALL AS IT SHOULD BE
+success  real clock-250 python3 tests/side_by_side.py delivery --faults
+           ALL AS IT SHOULD BE
+
+== run 51956302931, commit 4b12e9a12: 6 success
+success  five cl-v4-exchange python3 run_faults.py --part 0/6
+           35 faults as they should be of 35, part 0/6, 1905 s
+success  five cl-v4-exchange python3 run_faults.py --part 1/6
+           35 faults as they should be of 35, part 1/6, 2203 s
+success  five cl-v4-exchange python3 run_faults.py --part 2/6
+           35 faults as they should be of 35, part 2/6, 1302 s
+success  five cl-v4-exchange python3 run_faults.py --part 3/6
+           34 faults as they should be of 34, part 3/6, 1698 s
+success  five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 1/5
+           36 faults caught of 36, part 1/5 of 179, 597 s; wrong: []
+success  five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 2/5
+           36 faults caught of 36, part 2/5 of 179, 472 s; wrong: []
+
+== run 51961702731, commit 2173a511d: 2 success
+success  five cl-v4-exchange python3 run_tests.py pair-k1-256
+           ALL PASSED, part 0/1: pair-k1-256, 959 s
+success  new5 cl-v4-exchange python3 run_tests.py pair-k1-256
+           ALL PASSED, part 0/1: pair-k1-256, 1020 s
