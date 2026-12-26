@@ -16,8 +16,7 @@ case $what in
     if [ "$agents" = 0 ]; then LIMIT=14 bash "$LAB/lr10-program/convert.sh" $LAB10 "$W/c" | grep -v AVVISO | cut -c1-300; sha256sum "$W/c/chip.fnx" | grep -q ^219896a3 || { echo "another chip"; exit 1; }
     else bash "$U/chip.sh" $LAB10 "$W/c" $((agents > 2 ? agents - 2 : 0)); fi
     for s in "$@"; do date -u; bash "$U/cycles.sh" "$W/c" "$agents" "$s" "$kind" "$W/cycles.csv"; echo "RESULT $(tail -1 "$W/cycles.csv")"; done;;
-  runs|links) sort=$1 kind=$2 more=${3:-}
-    [ "$what" = runs ] || { sort=good kind=$1 more=$2; }
+  runs|links) [ "$what" = runs ] && sort=$1 kind=$2 more=$3 || { sort=good kind=$1 more=$2; }
     F=; [ "$sort" = good ] || F=faulty
     bash "$U/six.sh" "$W/six" $F "$kind"
     if [ "$what" = runs ]; then

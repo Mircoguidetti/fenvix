@@ -85,3 +85,4 @@ CALCOLATO il 26/12 con `cost_lr10.py --limits`, prima di compilare il primo prog
 | 1 | revisore esterno nuovo (`gstack/02`) | **non pulito**: 0 / 1 / 3 / 2 | l'alto: UVM avrebbe chiesto gli anelli di 97 core e la logica ne ha 20. In più: `cores` = 97 nella logica, le memorie non a ogni ciclo. Corretti tutti |
 | 2, codice | gstack `review`, tutti gli specialisti (`gstack/03`) | **pulito**: 0 / 0 / 2 / 1 | un programma bocciato dal controllo non si riusa; accanto ai cicli anche il limite prudente dello scambio; parole sbagliate rifiutate |
 | 2, codice | revisore esterno nuovo (`gstack/04`) | **non pulito**: 0 / 1 / 1 / 1 | l'alto: un tipo di lavoro per GitHub non sarebbe mai partito. Corretti tutti |
+| 3, correzioni del codice | revisore esterno nuovo (`gstack/05`) | **pulito**: 0 / 0 / 1 / 1 | `run_early.py` anche per i programmi senza stato morto; una riga di lavoro incompleta si ferma |

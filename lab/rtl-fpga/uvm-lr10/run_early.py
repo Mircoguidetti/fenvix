@@ -25,6 +25,7 @@ import esegui  # noqa: E402
 import esegui_grande as big  # noqa: E402
 import fast_multi  # noqa: E402
 import fnx  # noqa: E402
+import morti  # noqa: E402
 import run_chip  # noqa: E402
 import work_folder  # noqa: E402
 
@@ -32,13 +33,15 @@ import work_folder  # noqa: E402
 class Early:
     """the early reads of a finished program: how to work them out, and whether they are right"""
 
-    def __init__(self, chip, work, m):
+    def __init__(self, chip, work, m, trimmed):
         self.m, names = m, [n for n in m.doc['registri'] if n.startswith(anticipa.PREFISSO)]
         reads = work_folder.read(os.path.join(work, 'front.pkl'))[1].reads
         if sorted(reads.values()) != sorted(names):
             raise SystemExit(f'{work} is of another program: {len(reads)} early reads there, {len(names)} here')
         with open(chip, encoding='utf-8') as h:
-            f = catene_mux.catene_mux(fnx.leggi_testo(h.read()))[0] if names else None
+            f = fnx.leggi_testo(h.read()) if names else None
+        if names:                                                            # the same circuit as work_folder.py: the reads are numbers of its nodes
+            f = catene_mux.catene_mux(morti.togli(f)[0] if trimmed else f)[0]
         self.cones = derived.cones(f, reads) if names else []
         self.memories = sorted({d['memoria'] for d in self.cones})
         self.widths = {n: x['w'] for n, x in m.doc['registri'].items()}
@@ -70,9 +73,9 @@ class Early:
             raise SystemExit(f'cycle {cycle}: {len(bad)} early reads do not hold the word of their address, for example {bad[:3]}')
 
 
-def program(chip, name, work, out, cycles, seed, every, fault):
+def program(chip, name, work, out, cycles, seed, every, fault, trimmed):
     m = fast_multi.Machine.from_files(name)
-    early, state = Early(chip, work, m), {'cycle': 0, 'set': False}
+    early, state = Early(chip, work, m, trimmed), {'cycle': 0, 'set': False}
     plain = {n: x['w'] for n, x in m.doc['registri'].items() if not n.startswith(anticipa.PREFISSO)}
 
     def put(n, v):
@@ -114,7 +117,7 @@ def main():
         removed = set(f.read().split('\n')) - {''}
     with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(x.name))) as d:
         ours, theirs = os.path.join(d, 'program'), x.keep or os.path.join(d, 'chip')
-        jobs = [(program, (x.chip, x.name, x.work, ours, x.cycles, x.seed, x.every, x.fault)), (run_chip.chip, (x.chip, theirs + '.new', x.cycles, x.seed, x.every, {}))]
+        jobs = [(program, (x.chip, x.name, x.work, ours, x.cycles, x.seed, x.every, x.fault, bool(removed))), (run_chip.chip, (x.chip, theirs + '.new', x.cycles, x.seed, x.every, {}))]
         for f, args in jobs:
             if f is run_chip.chip and os.path.exists(theirs):
                 continue
