@@ -1,0 +1,11 @@
+# node.py (here, 26/12/2026)
+ok    8 x 8: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 3991
+ok    12 x 8: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 5963
+ok    16 x 16: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 15308
+ok    18 x 17: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 18029
+ok    17 x 18: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 18029
+ok    18 x 18: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 19016
+ok    19 x 14: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 15866
+ok    1 x 4: 98304 cycles, 0 different; with a message that goes on in x 0, in y 80732, that arrives 249
+ok    4 x 1: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80650, that arrives 249
+THE SAME

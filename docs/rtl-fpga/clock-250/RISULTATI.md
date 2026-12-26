@@ -22,7 +22,7 @@ Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-2
 | Core a 5 stadi, prova intera | 2.022 casi, 0 errori; 515 non sono partiti, perché il programma a caso non sta nel calendario di quella macchina (con gli stadi di oggi sono 509) |
 | Core a 5 stadi, guasti | 179 su 179 trovati, con i file nuovi della parte B. Con quelli di oggi 177 nella corsa; gli altri 2 si vedono con un seme diverso, aggiunto dopo |
 | Circuito a 5 stadi, con lo scambio | tutte passate, guasti compresi (corse 1, 2 e 4); 34 circuiti a caso su cui il compilatore rinuncia (oggi 29) |
-| Circuito a 5 stadi, con due clock | @@CLOCK@@ |
+| Circuito a 5 stadi, con due clock | tutte passate, con i core a 200 MHz; tutti i 266 guasti trovati, con i file di oggi e con quelli nuovi |
 | Forma da 324 core (18 × 18) e da 306 (18 × 17) | i comandi li stampa `python3 clock-250/forms.py`, che oggi scrive **non pronte**: a tutte e due manca il nodo nuovo (punto 3), a quella da 306 anche la corsia |
 | Spazio (STIMATO) | 324 core: BRAM 85,0%, LUT 83,4%, URAM 60,8%. 306 core: 80,7%, 79,0%, 57,2% |
 | `small-cl` | la modifica è pronta in `clock-250/for-small-cl/small-cl.patch`, **non applicata**. Conta anche gli stadi del circuito finito. Le sue 34 prove passano |
@@ -36,7 +36,7 @@ Le prove a 5 stadi girano in una copia fatta da `clock-250/stages_copy.py`: lì 
 | --- | --- | --- |
 | Nodo della rete | sì, tutti i 2.048 numeri di core su 9 griglie | 7 su 7 |
 | Raccolta | sì, 7 forme da 1 a 324 core, con programmi fino a 64 lotti e lotti fino a 120 righe | 42 su 42 |
-| Consegna | sì, stesse forme, compreso l'ordine dei crediti | 26 su 26 |
+| Consegna | sì, stesse forme, con programmi fino a 64 lotti, lotti fino a 200 righe e 900 passi, compreso l'ordine dei crediti | 33 su 33 |
 | Porta dell'host | sì, 60 semi | 26 su 26 |
 | Macchina intera, 36 core in 3 gruppi | 50 casi, 0 differenze | 4 su 4 |
 
@@ -45,7 +45,7 @@ Le prove a 5 stadi girano in una copia fatta da `clock-250/stages_copy.py`: lì 
 - con un reset di 1-4 cicli il vecchio può sbagliare, il nuovo no;
 - con un programma che non manda niente all'host il vecchio può sbagliare, il nuovo no.
 
-L'innesto è un programma, `clock-250/graft.py`: mette i file nuovi al loro posto e riscrive i guasti che cercavano le righe vecchie. Nessun guasto è stato tolto. Se un file è cambiato rispetto a quello su cui è stato preparato, si ferma e non scrive niente. È stato provato in due copie, a 5 stadi e con gli stadi di oggi: @@GRAFT@@
+L'innesto è un programma, `clock-250/graft.py`: mette i file nuovi al loro posto e riscrive i guasti che cercavano le righe vecchie. Nessun guasto è stato tolto. Se un file è cambiato rispetto a quello su cui è stato preparato, si ferma e non scrive niente (provato con 6 file cambiati apposta: `tests/graft_stops.py`). È stato provato in due copie, a 5 stadi e con gli stadi di oggi (corsa 2: 30 gruppi di prove su 32 al primo colpo; negli altri due c'erano 4 guasti che non si vedevano più, riscritti e ora trovati). Nessun errore dei circuiti nuovi.
 Anche le prove corte dello scambio registrato (`f2-exchange-prep`, gruppo `replay`) passano con i file nuovi.
 
 ## 3. Quanto si accorcia
@@ -94,7 +94,15 @@ Da provare prima: la memoria del core potrebbe vedere una scrittura un ciclo dop
 Riserva, se la sintesi dirà che i fili della consegna sono ancora troppo lunghi: un registro in più fra consegna e core (`DT` = 3), che cambia anche la compilazione.
 
 ## 6. Da dove viene ogni riga
-@@RUNS@@
+Gli esiti di ogni prova su GitHub sono in `lab/rtl-fpga/clock-250/results/github-runs.txt`. Le prove dei banchi sono nella stessa cartella. **Nessun errore era del circuito:** erano prove che a 5 stadi, o con i file nuovi, andavano adattate.
+
+| Corsa | Che cosa | Al primo colpo | Che cosa mancava, e dove è passato |
+| --- | --- | --- | --- |
+| 1 (51923476535) | parte A, circuito di oggi | 18 su 26 | 2 guasti del core e 4 dello scambio non visti: corsa 5. Il nucleo vecchio messo accanto a quello nuovo era rimasto a 14 stadi: corsa 2. Yosys non trovato sulla macchina: corsa 3 |
+| 2 (51936082563) | innesto, a 5 stadi e agli stadi di oggi | 30 su 32 | 4 guasti non visti: corsa 3 |
+| 3 (51949730532) | due clock con i guasti, pezzi nuovi | 21 su 25 | un conteggio dei programmi e un seme erano quelli di oggi: corsa 4 |
+| 4 (51953975524) | le prove corrette, consegna con programmi grandi, guasti della fase 3 sul nodo nuovo | @@R4@@ | @@R4B@@ |
+| 5 (51956302931) | i pezzi della corsa 1 con guasti non visti | @@R5@@ | @@R5B@@ |
 
 ## 7. Revisioni
 @@REVIEW@@

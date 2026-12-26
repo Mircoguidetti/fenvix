@@ -135,3 +135,68 @@ success  new5 core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 4/5
 success  new5 core-v4 python3 prove4.py
            rifiuti: casi 5, programmi 5, cicli 24134, effetti 8400, pause 0, cicli_pausa 0, lotti 84, letture_n1 4, vcycle 12, scambio_max 0, pausa_max 0
            2025 casi, 0 errori, 359 s
+
+== run 51949730532, commit ea28db6df: 21 success, 4 failure
+success  five cl-v4-clock python3 run_faults.py --part 0/5
+           ALL AS THEY MUST BE, part 0/5: 54 of 54, of which 0 change nothing and must go unseen; 367 s
+success  five cl-v4-clock python3 run_faults.py --part 1/5
+           ALL AS THEY MUST BE, part 1/5: 54 of 54, of which 1 change nothing and must go unseen; 398 s
+success  five cl-v4-clock python3 run_faults.py --part 2/5
+           ALL AS THEY MUST BE, part 2/5: 53 of 53, of which 1 change nothing and must go unseen; 315 s
+success  five cl-v4-clock python3 run_faults.py --part 3/5
+           ALL AS THEY MUST BE, part 3/5: 53 of 53, of which 3 change nothing and must go unseen; 504 s
+success  five cl-v4-clock python3 run_faults.py --part 4/5
+           ALL AS THEY MUST BE, part 4/5: 53 of 53, of which 2 change nothing and must go unseen; 440 s
+failure  five cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
+           WRONG crossing off, as before the graft: circuits 0: does not run: TRACE and there does not run: TRACE
+           NOT PASSED, part 0/1: lint wires connections constraints bridge start same reset headers, 609 s
+failure  five cl-v4-exchange python3 run_tests.py pair pair-e2 pair-k1 pair-k1-256 random
+           WRONG the core alone, pair: Traceback (most recent call last):;   File "/home/runner/copy/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py", line 260, in <module>;     c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split('/
+           WRONG the core alone, pair-e2: Traceback (most recent call last):;   File "/home/runner/copy/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py", line 260, in <module>;     c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split
+           WRONG the core alone, pair-k1: Traceback (most recent call last):;   File "/home/runner/copy/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py", line 260, in <module>;     c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split
+           WRONG the core alone, pair-k1-256: Traceback (most recent call last):;   File "/home/runner/copy/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py", line 260, in <module>;     c, wrong = run(a.circuit, tuple(int(x) for x in a.part.s
+           WRONG the core alone, random: Traceback (most recent call last):;   File "/home/runner/copy/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py", line 260, in <module>;     c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split(
+           NOT PASSED, part 0/1: pair pair-e2 pair-k1 pair-k1-256 random, 66 s
+success  new clock-250 python3 tests/fault_texts.py $COPY
+           ok    fase3/banco 112 texts 
+success  new core-v4-shell python3 equivalenze.py
+           equivalenze: scegli (64, 16, 5 lotti) e a_cd (64, 9, 6, 1 core) uguali a prima per tutti gli ingressi; 5 guasti presi
+success  new core-v4-shell python3 prove_ponte.py --guasti --parte 2/3
+           bene   28 s  senza guasti: nessun errore
+           19 guasti, 0 righe non a posto, 189 s
+success  new f2-exchange-prep python3 run_tests.py --quick --processes 4 lint replay
+           ALL PASSED in 283 s with 4 processes
+success  new5 cl-v4-clock python3 run_faults.py --part 0/5
+           ALL AS THEY MUST BE, part 0/5: 54 of 54, of which 0 change nothing and must go unseen; 304 s
+success  new5 cl-v4-clock python3 run_faults.py --part 1/5
+           ALL AS THEY MUST BE, part 1/5: 54 of 54, of which 1 change nothing and must go unseen; 287 s
+success  new5 cl-v4-clock python3 run_faults.py --part 2/5
+           ALL AS THEY MUST BE, part 2/5: 53 of 53, of which 1 change nothing and must go unseen; 348 s
+success  new5 cl-v4-clock python3 run_faults.py --part 3/5
+           ALL AS THEY MUST BE, part 3/5: 53 of 53, of which 3 change nothing and must go unseen; 515 s
+success  new5 cl-v4-clock python3 run_faults.py --part 4/5
+           ALL AS THEY MUST BE, part 4/5: 53 of 53, of which 2 change nothing and must go unseen; 544 s
+failure  new5 cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
+           WRONG crossing off, as before the graft: circuits 0: does not run: TRACE and there does not run: TRACE
+           NOT PASSED, part 0/1: lint wires connections constraints bridge start same reset headers, 907 s
+success  new5 cl-v4-exchange python3 run_faults.py --part 0/6
+           35 faults as they should be of 35, part 0/6, 2087 s
+failure  new5 cl-v4-exchange python3 run_tests.py pair pair-e2 pair-k1 pair-k1-256 random
+           WRONG the core alone, pair: Traceback (most recent call last):;   File "/home/runner/copy/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py", line 260, in <module>;     c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split('/
+           WRONG the core alone, pair-e2: Traceback (most recent call last):;   File "/home/runner/copy/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py", line 260, in <module>;     c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split
+           WRONG the core alone, pair-k1: Traceback (most recent call last):;   File "/home/runner/copy/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py", line 260, in <module>;     c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split
+           WRONG the core alone, pair-k1-256: Traceback (most recent call last):;   File "/home/runner/copy/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py", line 260, in <module>;     c, wrong = run(a.circuit, tuple(int(x) for x in a.part.s
+           WRONG the core alone, random: Traceback (most recent call last):;   File "/home/runner/copy/lab/rtl-fpga/cl-v4-exchange/bench/core_alone.py", line 260, in <module>;     c, wrong = run(a.circuit, tuple(int(x) for x in a.part.split(
+           NOT PASSED, part 0/1: pair pair-e2 pair-k1 pair-k1-256 random, 92 s
+success  new5 clock-250 python3 tests/fault_texts.py $COPY
+           ok    fase3/banco 112 texts 
+success  real clock-250 python3 tests/node.py
+           THE SAME
+success  real clock-250 python3 tests/node.py --faults
+           THE SAME
+success  real clock-250 python3 tests/side_by_side.py
+           ALL AS IT SHOULD BE
+success  real clock-250 python3 tests/side_by_side.py --faults
+           ALL AS IT SHOULD BE
+success  real clock-250 python3 tests/side_by_side.py bridge --seeds 60
+           ALL AS IT SHOULD BE

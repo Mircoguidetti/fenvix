@@ -108,3 +108,13 @@ bridge 4 cores {'LUT': 16851, 'LUTRAM': 2928, 'SRL': 319, 'FF': 11322, 'BRAM36':
  2.83 ns   6 levels  p_len -> p_aperte
  2.83 ns   6 levels  p_len -> p_addr
 worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 2.13 / 2.83 / 3.53 ns
+
+== host port, inside the whole 2 x 2 CL: only the new fnx4_cl.sv, the other three of today
+bridge 4 cores {'LUT': 16103, 'LUTRAM': 2928, 'SRL': 327, 'FF': 9179, 'BRAM36': 103.5, 'URAM': 8, 'DSP': 4}
+ 3.23 ns   7 levels  w_ok -> err
+ 3.23 ns   7 levels  os -> err
+ 3.23 ns   7 levels  aw_ok -> err
+ 2.83 ns   6 levels  p_len -> p_riga
+ 2.83 ns   6 levels  p_len -> p_fuori
+ 2.83 ns   6 levels  p_len -> p_dentro
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 2.43 / 3.23 / 4.03 ns
