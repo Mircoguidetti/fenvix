@@ -1,4 +1,6 @@
-# lr10_chip.py CHIP NAME --runs 1,3   (before --steady was added)
+# NAME: words-1, seed 3, lane, 18 x 17, made for an exchange of 2600 (tolerated 2600, 6402 cycles with a bench that answers at every cycle: its report)
+#   wl3p.fnxp.bin sha256 edcf898be2d830761aa428a13e5b3f498b38e7d39b460bc6977fadc71fe62421
+# lr10_chip.py CHIP NAME --held held.json --runs 1,3   (before --steady was added)
    126 s   2.5 GB  the program: 8 FPGAs of 18 x 17 cores, 8 lanes, VCPL 2152
    640 s   4.8 GB  FPGA 3: 1320310 writes through the host port
    648 s   4.8 GB  FPGA 2: 1335235 writes through the host port
@@ -26,7 +28,7 @@
   1467 s   6.3 GB  before Vcycle 4: 172243 registers and 9773 memories equal to the chip
   1474 s   6.3 GB  EQUAL; changed, summed over the runs: {'registers': 79904, 'memories': 3411}; {'cicli': 16870, 'effetti': 16325704, 'pause': 11, 'cicli_pausa': 8153, 'lotti': 568, 'letture_n1': 0, 'vcycle': 4, 'scambio_max': 2240, 'pausa_max': 1427}
 
-# lr10_chip.py CHIP NAME --runs 1 --steady 10
+# lr10_chip.py CHIP NAME --held held.json --runs 1 --steady 10
    126 s   2.5 GB  the program: 8 FPGAs of 18 x 17 cores, 8 lanes, VCPL 2152
    611 s   4.8 GB  FPGA 2: 1335235 writes through the host port
    617 s   4.8 GB  FPGA 3: 1320310 writes through the host port
