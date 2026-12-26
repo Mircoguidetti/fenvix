@@ -86,6 +86,7 @@ def bench(r, clocks, resets, inputs, outputs, names, top='fz', ticks=(40, 400, 1
     c = r.choice(clocks)[0]
     for n, w in inputs:
         t.append(r.choice([f'  always @(posedge {c}) {n} <= {{$urandom, $urandom}};', f'  always @(posedge {c} or negedge {c}) {n} <= {{$urandom, $urandom}};',
+                           f'  always @(negedge {c}) {n} = {{$urandom, $urandom}};',
                            f'  initial begin #3; forever begin #({T}) {n} = {{$urandom, $urandom}}; end end',
                            f'  initial begin #6; forever begin #(1) {n} = {{$urandom, $urandom}}; #({T - 1}); end end']))
     for n, low in resets:
@@ -103,7 +104,7 @@ def bench(r, clocks, resets, inputs, outputs, names, top='fz', ticks=(40, 400, 1
                   f'        if (k[20:18] == 0) begin v = {{$urandom, $urandom}} & 64\'h{(1 << w) - 1:x}; if (fz_hdl(1, "tb.dut.{n}", v) == 0) $fdisplay(fd, "%0t REFUSED {n}", $time);',
                   '`ifdef CHIP', f'          else tb.dut.{n} = v[{w - 1}:0];', '`endif', '        end', '      end']
         t += ['    endcase', f'    #({r.choice([T, 2 * T, 3 * T])});', '  end end']
-    t += [f'  initial #({r.choice(ticks) * T}) $finish;', 'endmodule', K.watcher('watch', ports)]
+    t += [f'  initial #({r.choice(ticks) * T + 5}) $finish;', 'endmodule', K.watcher('watch', ports)]
     # each process has its own random numbers: with one generator for all, chip and wrapper would use it in another order
     k = 0
     for j, x in enumerate(t):
@@ -191,6 +192,8 @@ def one(folder, seed, cycles, names_too):
             _rc, out = K.run(w, rb, f'+seed={s}')
             os.makedirs(ra)
             if names:
+                for x in ('refused.txt', 'why.txt', 'names.log'):       # the wrapper can stop before the first access
+                    open(os.path.join(rb, x), 'a').close()
                 shutil.copy(os.path.join(rb, 'refused.txt'), ra)
                 refused += len(open(os.path.join(rb, 'refused.txt')).read().split())
                 whys |= {x.split(': ', 1)[1][:60] for x in open(os.path.join(rb, 'why.txt')).read().split('\n') if x}
@@ -207,6 +210,8 @@ def one(folder, seed, cycles, names_too):
             instants += len(wrap)
             good, stops = good + (message is None), stops + (message is not None)
             whys |= {message.split(': ', 1)[1][:60]} if message else set()
+    if not good:
+        return seed, 'stopped', 'no run came to the end: ' + '; '.join(sorted(whys))
     shutil.rmtree(d)
     return seed, 'ok', (f'{len(clocks)} clocks, {"names, " if names else ""}{good} runs the same, {stops} stopped, {instants} instants, {refused} writes refused', sorted(whys))
 
@@ -231,7 +236,9 @@ def main(folder, seeds='1:12', cycles='300', names=''):
             print(f'{kind} {s}: {text}', flush=True)
     print('messages: ' + '; '.join(f'{x} ({n} chips)' for x, n in sorted(whys.items())))
     print('total: ' + ', '.join(f'{k} {n}' for k, n in sorted(count.items())))
-    return int('WRONG' in count)
+    # `different` too: genera.py stops there, but each one is an error of the converter or of the comparison to be explained; and a run in
+    # which most chips were refused says nothing
+    return int('WRONG' in count or 'different' in count or 2 * count.get('ok', 0) < b - a + 1)
 
 
 if __name__ == '__main__':

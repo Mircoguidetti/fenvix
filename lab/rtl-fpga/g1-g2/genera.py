@@ -1126,6 +1126,7 @@ void *fnxg_moves(const char *, const char *) {{ return nullptr; }}
 const char *fnxg_moves_why(void *) {{ return "stub"; }}
 int fnxg_moves_change(void *, int, int, int) {{ return 0; }}
 int fnxg_moves_open(void *, int, int, int) {{ return 0; }}
+int fnxg_moves_reads(void *, int) {{ return 0; }}
 int fnxg_moves_tick(void *) {{ return 0; }}
 int fnxg_moves_edge(void *, int, int, int) {{ return 0; }}
 int fnxg_moves_missing(void *, int) {{ return 0; }}
@@ -2533,6 +2534,16 @@ def main():
             first = os.path.join(a.o, f'defines-{a.top}.v')
             with open(first, 'w') as fh:
                 fh.write(''.join(f'`define {n} {v}\n' for n, v in given_defines))
+            # a macro that the chip defines itself: Verilator keeps the value of the command line, the file above does not
+            texts = []
+            for x in ([f'-D{n}={v}' for n, v in given_defines] + a.verilog, [first, *a.verilog]):
+                r = subprocess.run([_verilator(), '-E', '-P', *TEMPO_BANCO, '-Wno-fatal', *_cartelle(a.verilog), *x], capture_output=True, text=True)
+                if r.returncode:
+                    raise ErroreGuscio(f'-D: the preprocessor of Verilator stops: {(r.stdout + r.stderr)[-600:]}')
+                texts.append([y for y in r.stdout.split('\n') if y.strip() and not y.startswith('`line')])
+            if texts[0] != texts[1]:
+                raise ErroreGuscio(f'-D {" ".join(n for n, _v in given_defines)}: the chip defines or undefines one of them itself, so the simulator and '
+                                   f'this program would read another chip. Take the -D or the `define of the chip away')
             a.verilog.insert(0, first)
         try:
             direttive = chip_directives(a.verilog, a.top) if a.verilog else None

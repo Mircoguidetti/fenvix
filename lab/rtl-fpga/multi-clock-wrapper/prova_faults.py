@@ -35,11 +35,15 @@ FAULTS = {
     'the second edge of an instant loses the <= of the first':
         (M, "*(f'      {x}' for x in [*shown, *given])]\n    else:", "]\n    else:", 'e'),
     'only one edge of a clock is used':
-        (M, "(['fnx_active;'] if domain in m.used else [])", "(['fnx_active;'] if domain in m.used and edge == 'posedge' else [])", 'a'),
+        (M, "(['fnx_active;'] if domain in m.used else [])", "(['fnx_active;'] if domain in m.used and edge == 'posedge' else [])", 'eval both'),
     'a reset at 1 from the start is not seen':
         (M, "first += [stop('        ', f'{x.port} !== fnx_a_{k}'", "first += [stop('        ', '0'", 'l,declared_1'),
     'an early fall of a reset is not seen':
         (M, "first += [stop('        ', f'fnx_a_{k}'", "first += [stop('        ', '0'", 'n1,falls_early'),
+    'a change with the edge is not seen when time does not go on':
+        (M, "$realtime > 0 || fnx_edges > 0", "$realtime > 0", 'eval stuck'),
+    'an input is thought to be read by no register':
+        (M, "sum(1 << bit[d] for d in readers.get(n, ()))", "0", 'h'),
     'an output written by the bench is not seen':
         (M, "fnx_edges_done <= fnx_edges;', *(f'      {x}' for x in checks),", "fnx_edges_done <= fnx_edges;',", 'force'),
     'by name, a reset does not reach the engine':
@@ -51,7 +55,7 @@ FAULTS = {
 
 def one(folder, name):
     file, a, b, what = FAULTS[name]
-    d = os.path.join(folder, name.replace(' ', '_').replace('<', 'l'))
+    d = os.path.join(folder, ''.join(c if c.isalnum() else '_' for c in name))
     rtl = os.path.join(d, 'rtl')
     os.makedirs(rtl)
     for x in os.listdir(os.path.join(K.HERE, '..')):
@@ -65,6 +69,10 @@ def one(folder, name):
     with open(p, 'w') as fh:
         fh.write(text.replace(a, b))
     env = {**os.environ, 'FNX_G12': os.path.join(rtl, 'g1-g2')}
+    if what.startswith('eval'):
+        r = subprocess.run([sys.executable, '-I', os.path.join(K.HERE, 'prova_eval.py'), os.path.join(d, 'run'), what.split()[1]], env=env, capture_output=True, text=True)
+        rows = [x for x in r.stdout.split('\n') if x.startswith('WRONG')]
+        return f'seen: {name}: {rows[0][:200]}' if rows else f'WRONG {name}: not seen; {r.stdout[-300:]}{r.stderr[-300:]}'
     if what == 'names':
         r = subprocess.run([sys.executable, '-I', os.path.join(K.HERE, 'fuzz_multi.py'), os.path.join(d, 'run'), NAMES, '200', 'names'], env=env,
                            capture_output=True, text=True)

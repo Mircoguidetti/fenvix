@@ -28,6 +28,7 @@ def plain(text, folders):
     for x in folders:
         text = text.replace(x, 'FOLDER')
     # the line of the command and of the versions, and the temporary folders
+    text = text.replace(': give the clocks with --clock NAME=PERIOD[@PHASE], for one clock --clock NAME=2', '')       # the one new message
     return [re.sub(r'/tmp/fnx_\w+', '/tmp/fnx_', x) for x in text.split('\n') if not re.search(r'sha256 di genera|comando:|command:', x)]
 
 
@@ -37,7 +38,7 @@ def one(folder, base, top, file, more):
         d = os.path.join(folder, os.path.basename(file), 'ab'[k])
         os.makedirs(os.path.dirname(d), exist_ok=True)
         rc, out = K.generate(d, top, [os.path.abspath(file)], (), ['--senza-confronto', '--accetta-rapporto', *more], genera)
-        names = (d, os.path.dirname(os.path.realpath(genera)), os.path.dirname(genera))
+        names = (d, *(y for x in (base, os.path.join(K.G12, 'genera.py')) for y in (os.path.dirname(os.path.realpath(x)), os.path.dirname(x))))
         files = {}
         for x in sorted(glob.glob(os.path.join(d, '**'), recursive=True)) if not rc else ():
             if os.path.isfile(x):

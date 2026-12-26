@@ -144,6 +144,20 @@ class Multi:
         """The registers of the reset start with their reset value: before the first tick no form of the reset changes them."""
         return all(self.g.regs[q]['init'] == v for q, v in x.registers)
 
+    def readers(self):
+        """{input: the domains whose registers and memory writes read it, through any logic, or None: every tick}"""
+        f, below, out = self.f2, {}, {}
+        names = {i: n for i, n, _w in f.ingressi}
+        for i, (_op, _w, a, _k) in f.nodi.items():      # each node comes after what it reads
+            below[i] = frozenset().union(*(below.get(x, {names[x]} if x in names else ()) for x in a))
+        roots = [(f.dom_reg[q], [d['next']]) for q, d in f.regs.items()] + \
+            [(way, list(write)) for m, d in f.mems.items() for way, write in zip(f.dom_memw[m], d['scritture'])]
+        for (domain, gate), nodes in roots:
+            for x in nodes + ([gate] if gate is not None else []):
+                for n in below.get(x, {names[x]} if x in names else ()):
+                    out[n] = None if domain == FNX2.OGNI_TICK or out.get(n, 0) is None else {*out.get(n, ()), domain}
+        return out
+
     def text(self):
         c = ', '.join(f'{n}={p}@{f}' for n, (p, f) in self.clocks.items())
         r = '; '.join(f'{x.edge}: {len(x.registers)} registers' for x in self.resets) or 'none'
@@ -360,7 +374,7 @@ def expected(n):
 MOVES = ('chandle fnxg_moves(input string fnx_inputs, input string fnx_clocks)', 'string fnxg_moves_why(input chandle fnx_m)',
          'int fnxg_moves_change(input chandle fnx_m, input int fnx_k, input int fnx_same, input int fnx_ticks)',
          'int fnxg_moves_open(input chandle fnx_m, input int fnx_k, input int fnx_changes, input int fnx_later)',
-         'int fnxg_moves_tick(input chandle fnx_m)', 'int fnxg_moves_edge(input chandle fnx_m, input int fnx_k, input int fnx_v, input int fnx_steps)',
+         'int fnxg_moves_reads(input chandle fnx_m, input int fnx_k)', 'int fnxg_moves_tick(input chandle fnx_m)', 'int fnxg_moves_edge(input chandle fnx_m, input int fnx_k, input int fnx_v, input int fnx_steps)',
          'int fnxg_moves_missing(input chandle fnx_m, input int fnx_steps)')
 
 
@@ -382,9 +396,13 @@ def body(m, top, passed, outputs, copies, shown, given, checks, call, backdoor):
     # with a `<=` (fnx_m_*, fnx_mt, fnx_cd): until then it is open. Nothing may wait for the variables that the blocks of the clocks
     # write (`always @(fnx_...)`): Verilator would run those blocks before the ones of the chip run, and a second edge of the same instant
     # would lose the `<=` of the first
-    kinds = ' '.join(('i' if n not in ports else 'r' if all(m.always_reset(x) for x in m.resets if x.port == n) else 'R') + n for n in watched)
+    # an input that no register reads at the edges of an instant can change there: for each one a bit for each edge that reads it
+    readers, bit = m.readers(), {d: 2 * k + v for k, c in enumerate(names) for v, d in enumerate((c, c + '~'))}
+    masks = {n: -1 if n in ports or readers.get(n, ()) is None or not m.calendar or len(bit) > 62 else sum(1 << bit[d] for d in readers.get(n, ()))
+             for n in watched}
+    kinds = ' '.join(('i' if n not in ports else 'r' if all(m.always_reset(x) for x in m.resets if x.port == n) else 'R') + f'{masks[n]}:{n}' for n in watched)
     r = [*(f'  import "DPI-C" function {x};' for x in MOVES),
-         '  // The inputs (i; r: an asynchronous reset; R: one that counts at time 0 too) and the calendar of --clock, see Moves in guscio_comune.cpp',
+         '  // The inputs (i; r: an asynchronous reset; R: one that counts at time 0 too; the edges that read it, -1: all) and the calendar of --clock, see Moves in guscio_comune.cpp',
          f'  chandle fnx_m = fnxg_moves("{kinds}", "{" ".join(f"{n}={p}@{f}" for n, (p, f) in m.clocks.items()) if m.calendar else ""}");',
          '  int fnx_mt = 0, fnx_cd = 0, fnx_n = 0, fnx_n_tick = 0;']
     for k, n in enumerate(watched):
@@ -412,14 +430,15 @@ def body(m, top, passed, outputs, copies, shown, given, checks, call, backdoor):
     # the first used edge of an instant
     tick = ['  task fnx_active;', '    if (fnx_edges != fnx_edges_done) begin']
     if m.calendar:
-        tick += [stop('      ', f'{n} !== fnx_s_{n}', f'two edges of the same instant see two values of the input {n}') for n in watched]
+        tick += [stop('      ', f'{n} !== fnx_s_{n} && fnxg_moves_reads(fnx_m, {k}) != 0', f'two edges of the same instant see two values of the input {n}')
+                 for k, n in enumerate(watched)]
         # the second edge can come in another step of the simulator before the `<=` are done: Verilator then forgets the first ones
         tick += ['      fnx_edges_done <= fnx_edges; fnx_mt <= fnx_n_tick;', *(f'      {x}' for x in [*shown, *given])]
     else:
         tick += [f'      $fatal(1, "guscio {top}: two edges of {names[0]} in the same time step: the chip reads its registers before the update '
                  f'of the first edge, the wrapper cannot (form not proven)");']
     tick += ['    end else begin', stop('      ', 'fnx_g == null', 'an edge of a clock before the wrapper is open')]
-    tick += [f'      if (fnxg_moves_open(fnx_m, {k}, fnx_m_{n}, 32\'($realtime > 0)) != 0) {why}' for k, n in enumerate(watched)]
+    tick += [f'      if (fnxg_moves_open(fnx_m, {k}, fnx_m_{n}, 32\'($realtime > 0 || fnx_edges > 0)) != 0) {why}' for k, n in enumerate(watched)]
     tick += ['      fnx_n_tick = fnxg_moves_tick(fnx_m); fnx_mt <= fnx_n_tick;']
     first = []
     for k, x in enumerate(m.resets):

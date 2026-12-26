@@ -229,18 +229,19 @@ template <class F> auto in_scope(Guscio *g, F f) {
 // multi_clock.py). Each change, tick (an edge that the engine runs) and step (an instant with edges) has a number, which the wrapper
 // gives back with a `<=`: until it is back, the event is open and the blocks of the chip on that edge may not have run yet
 struct Moves {
-    struct Input { char kind; std::string name; int changes = 0; bool moved = false; };     // moved: changed after the last tick
+    struct Input { char kind; long edges; std::string name; int changes = 0; bool moved = false; };    // moved: changed after the last tick
     struct Clock { std::string name; long half, next; int level = 0; };
     std::vector<Input> inputs;
     std::vector<Clock> clocks;
     std::string calendar, why;
     int ticks = 0, steps = 0;
-    long now = -1;                      // the base tick of the last step
+    long now = -1, edges = -1;          // the base tick of the last step, and its edges: bit 2 * clock, + 1 if it falls
 
     int stop(const std::string &text) { why = text; return -1; }
     int race(const Input &x) {
         return stop("the input " + x.name + " changes with `=` at the same instant as an edge of a clock: the blocks of the chip would "
-                    "read some the old and some the new value. Change it with `<=`, or at another moment");
+                    "read some the old and some the new value. Change it with `<=`, or at another moment (a C++ bench: in an eval of its own before the "
+                    "edge). The same message comes for a clock made with `<=`");
     }
 };
 std::list<Moves> g_moves;
@@ -250,12 +251,13 @@ int following(int n) { return n == 0x7fffffff ? 1 : n + 1; }
 
 extern "C" {
 
-// inputs: a letter (i: input; r: asynchronous reset; R: one that counts at time 0 too) and the name; clocks: NAME=PERIOD@PHASE
+// inputs: a letter (i: input; r: asynchronous reset; R: one that counts at time 0 too), the edges that read it (bits as in Moves::edges,
+// -1: all), `:` and the name; clocks: NAME=PERIOD@PHASE
 void *fnxg_moves(const char *inputs, const char *clocks) {
     g_moves.emplace_back();
     Moves &m = g_moves.back();
     std::istringstream a(inputs), b(clocks);
-    for (std::string x; a >> x;) { m.inputs.emplace_back(); m.inputs.back().kind = x[0]; m.inputs.back().name = x.substr(1); }
+    for (std::string x; a >> x;) m.inputs.push_back({x[0], atol(x.c_str() + 1), x.substr(x.find(':') + 1)});
     for (std::string x; b >> x;) {
         size_t e = x.rfind('='), p = x.rfind('@');
         m.clocks.push_back({x.substr(0, e), atol(x.c_str() + e + 1) / 2, atol(x.c_str() + p + 1)});
@@ -270,7 +272,7 @@ const char *fnxg_moves_why(void *m) { return ((Moves *)m)->why.c_str(); }
 int fnxg_moves_change(void *mm, int k, int same, int ticks) {
     Moves &m = *(Moves *)mm;
     Moves::Input &x = m.inputs[k];
-    if (m.ticks != ticks) return m.race(x);
+    if (m.ticks != ticks && (x.edges & m.edges)) return m.race(x);
     if (same && m.ticks && x.moved && x.kind != 'i')
         return m.stop("the asynchronous reset " + x.name + " changes twice between two active edges of the clocks: the engine does not see a "
                       "pulse that no edge sees");
@@ -278,14 +280,20 @@ int fnxg_moves_change(void *mm, int k, int same, int ticks) {
     return x.changes = following(x.changes);
 }
 
-// before a tick: did input k change in this instant with `=`? changes: the number that came back; later: not at time 0, where a bench
-// gives its first values
+// before a tick: did input k change in this instant with `=`? changes: the number that came back; later: not at the first tick if it is at
+// time 0, where a bench gives its first values
 int fnxg_moves_open(void *mm, int k, int changes, int later) {
     Moves &m = *(Moves *)mm;
     Moves::Input &x = m.inputs[k];
-    if (x.changes != changes && (later || x.kind == 'R')) return m.race(x);
+    if (x.changes != changes && (x.edges & m.edges) && (later || x.kind == 'R')) return m.race(x);
     x.moved = false;
     return 0;
+}
+
+// does an edge of this instant read input k?
+int fnxg_moves_reads(void *mm, int k) {
+    Moves &m = *(Moves *)mm;
+    return (m.inputs[k].edges & m.edges) != 0;
 }
 
 int fnxg_moves_tick(void *mm) {
@@ -304,6 +312,10 @@ int fnxg_moves_edge(void *mm, int k, int v, int steps) {
         for (const Moves::Clock &x : m.clocks)
             if (x.next < c.next) return m.stop("the edges of the clocks are not in the order of --clock (" + m.calendar + "): " + c.name + " before " + x.name);
         m.now = c.next;
+        m.edges = 0;
+        for (size_t j = 0; j < m.clocks.size() && m.clocks.size() < 32; j++)
+            if (m.clocks[j].next == m.now) m.edges |= 1L << (2 * j + m.clocks[j].level);
+        if (m.clocks.size() >= 32) m.edges = -1;
         m.steps = following(m.steps);
     } else if (c.next != m.now) {
         return m.stop("two edges at the same instant that --clock puts at two moments, or two edges of one clock (" + c.name + "; " + m.calendar + ")");

@@ -20,4 +20,7 @@ for x in "less:-DSTEP=3" "none:" "other:-DSTEP=5 -DADD"; do
 done
 "${FNX_STRUMENTI:-/home/claude/strumenti}/venv/bin/python" -I "$G/genera.py" --top cond --verilog "$C" -o "$W/bad" -D 'F(x)=x' > "$W/bad.txt" 2>&1
 ok "-D of another form" "$(grep -c 'not of the form NAME' "$W/bad.txt")" 1
+printf '`define STEP 5\nmodule cond2(input clk, output reg [7:0] q); always @(posedge clk) q <= q + `STEP; endmodule\n' > "$W/cond2.v"
+"${FNX_STRUMENTI:-/home/claude/strumenti}/venv/bin/python" -I "$G/genera.py" --top cond2 --verilog "$W/cond2.v" -o "$W/own" -D STEP=3 > "$W/own.txt" 2>&1
+ok "-D of a macro that the chip defines itself" "$(grep -c 'the chip defines or undefines one of them itself' "$W/own.txt")" 1
 exit $bad

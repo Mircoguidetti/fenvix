@@ -42,6 +42,7 @@ void *fnxg_moves(const char *inputs, const char *clocks);
 const char *fnxg_moves_why(void *m);
 int fnxg_moves_change(void *m, int k, int same, int ticks);
 int fnxg_moves_open(void *m, int k, int changes, int later);
+int fnxg_moves_reads(void *m, int k);
 int fnxg_moves_tick(void *m);
 int fnxg_moves_edge(void *m, int k, int v, int steps);
 int fnxg_moves_missing(void *m, int steps);
