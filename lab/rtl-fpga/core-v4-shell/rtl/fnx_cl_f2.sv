@@ -23,7 +23,7 @@
 // sono; le righe 99-149 (PCIS e OCL spenti) sono sostituite dalla CL della fase 3 (rtl/fnx_cl.sv). Il file del
 // template non è cambiato.
 // This is the top of the v4 machine, changed by hand from then on (the one of phase 3 is still fase3/f2/fnx_cl_f2.sv). The PCIM section
-// (all zeros) gave way to exchange_shell, the OCL goes through it, and the sizes of the v4 machine are parameters: the four that a synthesis chooses come from fnx4_sizes.vh.
+// (all zeros) gave way to exchange_shell, the OCL goes through it, and the sizes of the v4 machine are parameters: those that a synthesis chooses come from fnx4_sizes.vh.
 // Bridge and machine run on clk_core, whose frequency comes from fnxk_clock_cfg.vh; shell ports and exchange on clk_main_a0 (docs/rtl-fpga/cl-v4-clock/).
 //====================================================================================
 
@@ -42,6 +42,7 @@ module fnx_cl_f2
       parameter int CP = 256, parameter int XF = `FNX4_XF, parameter int CN = 8, parameter int NLOT = 64, parameter int NAG = 256,
       parameter int NRAC = 4096, parameter int NCON = 4096, parameter int NRIGHE = 1024, parameter int P = 4096,
       parameter CAS_STYLE = `FNX4_CAS_STYLE,
+      parameter int LANE = `FNX4_LANE, parameter int LF = 4, parameter int SC = 4, parameter int LPC = 4096,
       parameter int CROSSING = `FNXK_CROSSING
     )
     (
@@ -160,7 +161,8 @@ module fnx_cl_f2
     .ocl_rready(x_ocl_rready), .*);
 
   fnx_cl #(.NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(MEM_MASK),
-           .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P), .CAS_STYLE(CAS_STYLE)) u_fnx (
+           .DP(DP), .DT(DT), .CP(CP), .XF(XF), .CN(CN), .NLOT(NLOT), .NAG(NAG), .NRAC(NRAC), .NCON(NCON), .NRIGHE(NRIGHE), .P(P), .CAS_STYLE(CAS_STYLE),
+           .LANE(LANE), .LF(LF), .SC(SC), .LPC(LPC)) u_fnx (
     .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k), .tx_riga(tx_riga), .tx_ultima(tx_ultima),
     .tx_d(tx_d), .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
     .cr_v(cr_v), .cr_pronto(cr_pronto), .cr_a(cr_a), .cr_lotto(cr_lotto), .cred_v(cred_v), .cred_lotto(cred_lotto),

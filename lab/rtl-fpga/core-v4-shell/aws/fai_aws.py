@@ -23,7 +23,7 @@ assert len(set(DESIGN)) == len(DESIGN), 'due file con lo stesso nome'
 assert [x for x in DESIGN if 'exchange' in x] and not [x for x in DESIGN if 'anello' in x], 'nei file della CL deve esserci lo scambio vero e non l\'anello'
 N = len(FILE)
 PIANO10, PIANO = 'docs/rtl-fpga/fase3/P10-kit-sintesi-piano.md', 'docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md'
-CARTELLE = f'{MIO}/aws {MIO}/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v'
+CARTELLE = f'{MIO}/aws {MIO}/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/lane-circuit/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/scambio-pcim/rtl lab/rtl-fpga/exchange-shell/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v'
 CARTELLE10 = 'lab/rtl-fpga/fase3/aws lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v'
 
 COLLECT = 'export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/' + f'{MIO}/aws/raccogli.sh | bash'

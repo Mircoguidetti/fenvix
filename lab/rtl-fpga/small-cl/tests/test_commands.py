@@ -26,7 +26,7 @@ import test_aws  # noqa: E402
 SHAPE = "4 3 32768 fff 210 512 bram 14"
 ENV = {"FNX_CORE_X": "4", "FNX_CORE_Y": "3", "FNX_PAROLE": "32768", "FNX_MASCHERA": "2048'hfff", "FNX_MHZ": "210", "FNX_CODA": "512", "FNX_CASSETTA": "bram", "FNX_STADI": "14"}
 CASES = "chiaro cifrato muto non_cifrato cifrato_da_solo violata lento interrotti frequenza nascosti salvataggio secondo torna torna_tardi taglia coda stadi coda_ignota coda_nascosta forma dopo copia tardi".split()
-PATHS = ["core-v4-shell", "core-v4/rtl", "fase3", "scambio-pcim/rtl", "exchange-shell/rtl", "n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v", "small-cl/aws", "cl-v4-exchange/frozen",
+PATHS = ["core-v4-shell", "core-v4/rtl", "lane-circuit/rtl", "fase3", "scambio-pcim/rtl", "exchange-shell/rtl", "n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v", "small-cl/aws", "cl-v4-exchange/frozen",
          "cl-v4-clock/bench", "f2-exchange-prep/aws"]
 
 
@@ -190,7 +190,7 @@ def account_launch(w):
     data = open(w.aws + "/user-data.sh").read()
     assert f" FNX_AFI=chiaro FNX_BUCKET={w.bucket()}\n" in data and "TETTO_MIN=1160" in data and len(data) < 16000, data
     names = re.findall(r"[0-9a-f]{64} (\S+);", data)
-    assert len(names) == 34 and len({os.path.basename(n) for n in names}) == 34, names
+    assert len(names) == 36 and len({os.path.basename(n) for n in names}) == 36, names
     assert [n for n in names if n.startswith("lab/rtl-fpga/small-cl/aws/")] == ["lab/rtl-fpga/small-cl/aws/" + x for x in ("tetto.sh", "check_crossings.tcl", "afi_on_machine.sh", "afi_encrypt.tcl", "save_dcp.sh")]
     w.run("storage.sh", "delete", ok=False, says="esiste ancora")               # the machine that writes in the bucket is still on
 

@@ -25,8 +25,9 @@ enum Codice { NOP, SET, ADD, ADDC, SUB, SUBB, GETC, MUL, MULH, AND_, OR_, XOR_, 
               SLTS, MUX, LLD, LST, SEND, XSEND, XRCV, LUT = 30 };
 enum Tipo { STATO, INGRESSO, FERMATA, USCITA };
 constexpr int R = 2048, RN = 256, RETE = R - RN;
+constexpr int RC = 4096;                                    // registers of the lane (CORSIA-v4.md), which is core NX * NY
 
-struct Istruzione { int t, op, rd, a, b, c, d, x, core, dove, lat; };     // core: indice locale; dove: core che riceve
+struct Istruzione { int t, op, rd, a, b, c, d, x, core, dove, lat; };     // core: indice locale; dove: core che riceve; written at the end of t + lat - 1
 struct Voce { int casella; std::vector<std::pair<int, int>> posti; };
 struct Lotto { int tipo, da, a, loc_a, loc_da; std::vector<Voce> voci; };
 
@@ -54,6 +55,7 @@ struct Fpga {
 
 struct Modello {
     int F, NX, NY, NC, L, vcpl, Rnd, CP, Q, W;
+    int Lf = 0, Sc = 0;                                      // latency and crossing of the lane; 0: the program has none
     bool ferma;
     std::vector<Fpga> f;
     std::vector<Lotto> lotti;
@@ -71,6 +73,7 @@ struct Modello {
         Q = (int)g(); W = (int)g(); ferma = g() != 0;
         long nc = g(), nl = g();
         NC = NX * NY;
+        Lf = L >> 8 & 255; Sc = L >> 16; L &= 255;
         f.resize(F);
         voci_di.assign(F, std::vector<std::vector<std::pair<int, int>>>(65536));
         for (auto &x : f) {
@@ -81,6 +84,10 @@ struct Modello {
             x.volo.assign(NC, std::vector<int64_t>(W, 0));
             x.tab.assign(NC, std::vector<uint16_t>(32, 0));
             x.Rd.assign(NC, 0);
+            if (Lf) {                                        // no memory and no mailbox
+                x.V.emplace_back(RC, 0); x.C.emplace_back(RC, 0); x.tab.emplace_back(32, 0); x.Rd.push_back(0);
+                x.M.emplace_back(); x.K.emplace_back(); x.volo.emplace_back();
+            }
         }
         for (long i = 0; i < nc; i++) {
             Fpga &x = f.at(g());
@@ -94,7 +101,7 @@ struct Modello {
                 y.t = (int)g(); y.op = (int)g(); y.rd = (int)g(); y.a = (int)g(); y.b = (int)g(); y.c = (int)g();
                 y.d = (int)g(); y.x = (int)g();
                 y.core = c; y.dove = y.op == SEND ? y.x : c;
-                y.lat = y.op == SEND ? L + salti(c, y.x) + 1 : L;
+                y.lat = c == NC ? Lf + 1 + (y.op == SEND ? Sc : 0) : y.op != SEND ? L : L + 1 + (y.x == NC ? Sc : salti(c, y.x));
                 x.ist.push_back(y);
             }
         }
