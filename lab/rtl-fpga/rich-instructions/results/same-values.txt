@@ -1,0 +1,8 @@
+FPGA 0: 465024 -> 397721 instructions, 157846 new, 330293 random values: every value is right; 100 of 100 planted faults seen
+FPGA 1: 473005 -> 404700 instructions, 162990 new, 335035 random values: every value is right; 100 of 100 planted faults seen
+FPGA 2: 462337 -> 395713 instructions, 154368 new, 330148 random values: every value is right; 100 of 100 planted faults seen
+FPGA 3: 454977 -> 388873 instructions, 160696 new, 319607 random values: every value is right; 99 of 100 planted faults seen
+FPGA 4: 426564 -> 365155 instructions, 145173 new, 303365 random values: every value is right; 99 of 100 planted faults seen
+FPGA 5: 467606 -> 400096 instructions, 159015 new, 332443 random values: every value is right; 100 of 100 planted faults seen
+FPGA 6: 467687 -> 400050 instructions, 163028 new, 330131 random values: every value is right; 100 of 100 planted faults seen
+FPGA 7: 453139 -> 386875 instructions, 156584 new, 320621 random values: every value is right; 100 of 100 planted faults seen
