@@ -1,5 +1,5 @@
-# run 12: every FPGA keeps the best of six seeds never seen, words-1 and the seventh partition (docs/rtl-fpga/more-splits/PIANO.md)
+# run 13: every FPGA keeps the best of the six seeds seen, words-1 and the seventh partition (docs/rtl-fpga/more-splits/PIANO.md)
 # partition WEIGHT-SEED-EPSILON, first characters of its sha256, seed of the split between the cores, lane or none
 machines 2
-words-1-0.03 bfb3fb4aef28b5b6 7-12 lane
-time2-3-0.005 3b5e0c525a9b58ea 7-12 lane
+words-1-0.03 bfb3fb4aef28b5b6 1-6 lane
+time2-3-0.005 3b5e0c525a9b58ea 1-6 lane

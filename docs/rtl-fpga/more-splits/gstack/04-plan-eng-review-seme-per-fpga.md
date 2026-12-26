@@ -1,4 +1,4 @@
-# plan-eng-review di PIANO.md §5 (26/12, 17:35 UTC)
+# plan-eng-review di PIANO.md §5 (26/12, 17:19 UTC)
 Skill `plan-eng-review` di gstack (commit `759ed42`), seguita a mano. Decisioni "decise da Claude, da rivedere".
 - **Serve?** Sì: è la strada più corta dal risultato di oggi (1,3-2,2%) alla soglia, e non tocca il compilatore: `--seeds` con più semi c'è già.
 - **Il già fatto si riusa?** Sì: stesse divisioni, stesse macchine, stesso confronto con il chip. In `lr10.sh` cambia solo che SEED può essere `1-6`.
