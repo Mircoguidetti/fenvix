@@ -13,13 +13,12 @@ Un compilatore che scrive il programma **intero** di lr10 con le istruzioni nuov
 
 | Pezzo (tutti in `lab/rtl-fpga/rich-instructions/`) | Che cosa fa | Da che cosa parte |
 | --- | --- | --- |
-| `rich_isa.py` | le parole: core da 72 bit, corsia da 72 bit. I bit sono quelli che il circuito di `circuit.py` legge già | `isa-v4.csv`, `corsia-v4.csv`, letti da fuori |
-| `rich_model.py` | l'interprete di riferimento: fa il passo su una sorgente, poi l'istruzione di oggi | `modello_v5.py` in una copia privata, come lui fa con `modello_v4.py` |
-| `rich_fast.py` | l'esecutore veloce, per lr10 intero | `fast_multi.py` |
-| `rich_compile.py` | il compilatore: `rich.fused`, poi divisione, calendario, registri e lotti di oggi, poi le parole nuove e i controlli | `compile_multi.py` |
-| `rich_tests.py` | le prove del §3 | `tests.py` |
+| `rich_isa.py` | l'unico posto dove stanno il passo e i suoi bit: scrive e legge le parole di core e corsia, da 72 bit, e fa il conto del passo. I bit sono quelli che leggono i circuiti di `circuit.write_machine` | `isa-v4.csv`, `corsia-v4.csv`, letti da fuori |
+| `rich_model.py` | l'interprete di riferimento e l'esecutore veloce per lr10: fanno il passo su una sorgente, poi l'istruzione di oggi | `modello_v5.py` in una copia privata, `fast_multi.py` |
+| `rich_compile.py` | il compilatore: `rich.fused`, poi divisione, calendario, registri e lotti di oggi, poi le parole nuove, i controlli e i file | `compile_multi.py` |
+| `rich_tests.py` | le prove del §3, con un banco Verilator per il core e uno per la corsia | `tests.py`, `circuit_test.py` |
 
-**Contratto nuovo, in breve** (`CONTRATTO.md`, da scrivere per primo): `isa` = 6, con o senza corsia. Una sorgente fra a, b, c passa per ((x >> lo) & (2^w − 1)) << pos, lo + w ≤ 16, pos + w ≤ 16; un MUX guarda il bit `bit` di c; il riporto non passa dal passo: ADDC, SUBB, GETC, LLD, LST, SEND, XSEND non lo hanno. Il file delle parole dei core è a 16 byte per parola, come quello della corsia, con un nome suo (`.fnxr.bin`): un caricatore di oggi non lo può leggere per sbaglio.
+**Contratto nuovo, in breve** (`CONTRATTO.md`, da scrivere per primo): `isa` = 6, con o senza corsia. Coda di uscita di un core: al più **256** posti, non 512, perché solo così i core nuovi ci stanno (`SPAZIO.md`). Una sorgente fra a, b, c passa per ((x >> lo) & (2^w − 1)) << pos, lo + w ≤ 16, pos + w ≤ 16; un MUX guarda il bit `bit` di c; il riporto non passa dal passo: ADDC, SUBB, GETC, LLD, LST, SEND, XSEND non lo hanno. Il file delle parole dei core è a 16 byte per parola, come quello della corsia, con un nome suo (`.fnxr.bin`): un caricatore di oggi non lo può leggere per sbaglio.
 
 ## 2. Che cosa NON si tocca
 - **Nessun file dell'altro account.** `core-v4/`, `lane-circuit/`, `lane-compiler/`, `multi-fpga/`, `corsia-v4/`, `isa-v4/`, `fase2/` si leggono e basta. Le modifiche stanno in copie private dei moduli, dentro il processo.
@@ -28,16 +27,16 @@ Un compilatore che scrive il programma **intero** di lr10 con le istruzioni nuov
 
 ## 3. Le prove, decise adesso
 1. **Parole:** ogni istruzione con ogni forma del passo va e torna uguale; ogni campo fuori misura e ogni bit acceso fuori dai campi è rifiutato; le parole di oggi, con i bit nuovi a zero, dicono la stessa istruzione.
-2. **Modello contro circuito:** le stesse parole nel modello e nel core di `circuit.py` in Verilator, valori a caso, per ogni istruzione e ogni sorgente. È la prova che modello e circuito parlano la stessa lingua.
+2. **Modello contro circuito:** le stesse parole nel modello e nei circuiti di `circuit.write_machine` in Verilator, **core e corsia**, caricate dalla porta dell'host a 64 bit, valori a caso, per ogni istruzione e ogni sorgente. È la prova che modello e circuito parlano la stessa lingua. Oggi quei due circuiti sono provati solo con i programmi di oggi (`machine_test.py`), cioè con il passo spento.
 3. **Chip piccoli a caso** (almeno 200, con e senza corsia, da 1 a 4 FPGA): programma nuovo nell'interprete contro il chip di partenza, ogni uscita, registro e memoria di ogni ciclo.
-4. **Guasti messi apposta:** almeno uno per ogni parte del passo (lo, w, pos, quale sorgente, bit del MUX, codice della LUT), nel compilatore e nel modello: tutti visti.
-5. **lr10 intero, 8 FPGA, con la corsia, seme 3:** il compilatore dà **1.856 cicli**, gli stessi della misura; il programma dà gli stessi valori del chip per 30 cicli da stati a caso, ogni registro e memoria (come nelle prove di `multi-fpga`).
+4. **Guasti messi apposta:** almeno uno per ogni parte del passo (lo, w, pos, quale sorgente, bit del MUX, codice della LUT), nel compilatore, nel modello e nel controllo dei nomi: tutti visti. Il controllo di oggi non guarda i campi di una LUT oltre alla tabella (`verify_program.py`): senza una correzione un passo sbagliato su una LUT passerebbe.
+5. **lr10 intero, 8 FPGA, con la corsia, seme 3:** il compilatore dà **1.856 cicli**, gli stessi della misura; il programma dà gli stessi valori del chip per 30 cicli da stati a caso, ogni registro e memoria (come nelle prove di `multi-fpga`). Tutto con la coda da 256.
 6. **Senza istruzioni nuove** (interruttore spento) escono le stesse parole del compilatore di oggi.
 
 **Finito** quando le sei prove passano, gstack `review` e un revisore esterno nuovo dicono "pulito". Se la prova 5 dà un numero di cicli diverso, prima si capisce perché.
 
 ## 4. Rischi
-- **Il passo sbagliato in un caso raro.** Per questo la prova 3 confronta con il chip di partenza, non con il programma già fuso.
+- **Il passo sbagliato in un caso raro.** Per questo le prove 3 e 5 confrontano con il chip di partenza, non con il programma già fuso; e il compilatore, a ogni compilazione, confronta il programma fuso con quello di prima su valori a caso (`fuse.same`) e si ferma se è diverso: il controllo dei nomi parte dal programma già fuso e da solo non se ne accorgerebbe.
 - **Memoria di questa macchina:** una compilazione di lr10 usa 8-9 GB. Mai due insieme.
 - **Doppione con l'altro account:** il suo compilatore può cambiare mentre si lavora. Le sostituzioni si fermano con un errore se il testo da cui partono è cambiato.
 
