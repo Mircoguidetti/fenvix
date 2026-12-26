@@ -11,7 +11,7 @@ cat "$W"/?.* | awk -F' [|] ' '/^  FAULT/ {if (!($1 in n)) o[++k] = $1; n[$1]; fo
 # the stories of mode 4: the fixed ones and 2,000 at random, each with a few faults
 seq 1 2002 | xargs -P "${PAR:-4}" -n25 bash -c 'for s; do "$T" 4 "$s" 3000 40 > "$W/story.$s" 2>&1 || true; done' _
 told=$(cat "$W"/story.* | grep -c '^GOOD' || true); given=$(cat "$W"/story.* | grep -oE '[0-9]+ buses given up' | awk '{n += $1} END {print n + 0}')
-echo "stories: $told good of 2002; in $given of them a bus given up because a place was written again before its answer" >> "$OUT"; cat "$W"/story.* | grep -E '^BAD|FALSE ALARM|MISSED [1-9]' | head -20 >> "$OUT" || true
+echo "stories: $told good of 2002; $given buses given up because the chip covered a place that was still to be read" >> "$OUT"; cat "$W"/story.* | grep -E '^BAD|^BIT|FALSE ALARM|MISSED [1-9]' | head -20 >> "$OUT" || true
 # every kind of fault and every rare case must have come up, or the runs prove nothing about it
 few=$(awk '/^  FAULT/ {split($0, x, " [|] "); sub(/tried /, "", x[2]); if (x[2] + 0 < 20) print "few faults:" x[1]}
   /^GOOD/ {for (i = 1; i < NF; i++) {if ($(i+1) == "messages") l += $i; if ($(i+1) == "of" && $(i+2) == "a" && $(i+3) == "bus") p += $i; if ($(i+1) == "answers") n += $i; if ($(i+1) == "stops" && $(i+4) == "full") f += $i; if ($2 == "mode" && $3 == 3 && $(i+1) == "stops" && $(i+3) == "a" && $(i+4) == "bus" && $(i+5) == "not") c += $i}}

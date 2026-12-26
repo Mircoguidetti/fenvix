@@ -7,7 +7,7 @@ Incarico: `../lavori-lanciabili/CONTROLLO-25-12-sera.md` §2. Si scrive solo in 
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** il polinomio scelto è primitivo (conto con i fattori di 2^64−1); i punti del codice dove un pacchetto nasce (`uvm-packets/rtl/pk_tile.sv`, `pk_slave.sv`) e dove si legge (`uvm-attach/pk_attach.cpp`).
-- **MISURATO, prova di fattibilità** (`rtl/convert.sh`, logica da sola): il convertitore la prende. Operazioni in più: 314 con 1 agente, 1.178 con 8, **3.194 con 22**, cioè lo 0,13% di lr10 (prima della correzione del giro 2 erano 42-44 in meno). Registri in più: 4, 28, 84. Due memorie in più.
+- **MISURATO, prova di fattibilità** (`rtl/convert.sh`, logica da sola): il convertitore la prende. Operazioni in più: 358 con 1 agente, 1.222 con 8, **3.238 con 22**, cioè lo 0,13% di lr10 (86-88 vengono dalle correzioni dei giri 2-4). Registri in più: 8, 32, 88. Due memorie in più.
 - **NON verificato:** tutto il resto, cioè quanti guasti si vedono, i falsi allarmi, quanto rallenta UVM. Sono le prove della sezione 4.
 
 ## 1. Quale somma
@@ -23,8 +23,7 @@ Un **CRC a 64 bit** (polinomio x^64+x^4+x^3+x+1), tenuto in un registro per anel
 - **Anello dei due bus:** chi legge vede solo le richieste già risposte. Ogni richiesta ha quindi una somma sua, che aspetta nel suo posto (una memoria da 64 parole per bus) ed entra nella somma dell'anello quando arriva la risposta, insieme all'evento. Prima di ogni richiesta la somma dell'anello avanza di 1.024 bit, perché una richiesta è lunga fino a 736: così ogni bit ha un posto suo (corretto dopo il giro 2: avanzava di 128, e due bit sbagliati in due richieste vicine potevano annullarsi sempre).
 - **Chi legge** riceve le somme nello stesso messaggio dei puntatori, quindi sono della stessa fermata: rifà il conto sui pacchetti letti e confronta **a ogni fermata**, anche se non ce ne sono di nuovi. Se non torna, `UVM_FATAL [LINK]` prima che UVM veda i pacchetti di quella fermata.
 - **Ordine:** ogni testata e ogni parola con la sua maschera entra dal bit più alto al più basso, come sta in memoria (corretto dopo il giro 1: prima un gruppo di 13 bit poteva non vedersi).
-- **Tabella di un bus piena** (errore `CAPACITY`): una richiesta nuova copre una vecchia ancora da leggere. Da lì la somma di quel bus non si confronta più e si scrive nel log: l'errore lo dice UVM.
-- **Chip che sbaglia le risposte di un bus** (errori 7 e 8 del bus): un posto può essere riscritto prima che la sua risposta sia registrata, e quello che si legge è un misto di due richieste. Se nella fermata in cui questo succede la somma non torna, si scrive nel log e quel bus non si confronta più. In ogni altro caso resta `UVM_FATAL [LINK]`. Chi legge lo decide con i puntatori di quella fermata e con quello che le fermate prima hanno già letto e controllato, mai con i pacchetti nuovi, che potrebbero essere loro quelli sbagliati (corretto dopo i giri 2 e 3).
+- **Posto coperto prima di essere letto.** Un chip molto guasto può mandare più richieste dei posti che ci sono (errore 11, `CAPACITY`), o farne scrivere una sopra un'altra ancora da leggere perché ha sbagliato le risposte (errori 7 e 8). Lì chi legge trova un misto di due richieste, e la somma non torna anche se il collegamento è sano. Lo dice la logica, con un bit per bus (`mixed`): da quando chi legge è passato l'ultima volta, un posto è stato riscritto dopo la registrazione della sua risposta, o mentre si registrava. Se `mixed` è acceso e la somma di quella fermata non torna, si scrive nel log e quel bus non si confronta più. **In ogni altro caso resta `UVM_FATAL [LINK]`.** (Corretto dopo i giri 1-4: prima lo ricostruiva chi legge, e restava sempre un caso rarissimo di falso allarme. Con un chip buono `mixed` non si accende mai, perché un posto si riusa solo dopo che è stato letto.)
 - **Messaggi vietati più lunghi di 8 parole:** scrivono due volte gli stessi posti. Le loro parole non entrano nella somma, solo la testata: se no un errore del chip diventerebbe un falso allarme del collegamento. Per gli anelli dei core lo dice un bit in più nella testata (82 → 83 bit, stessi byte). Sul bus basta la misura 7.
 
 ## 3. Che cosa si riusa
@@ -32,7 +31,7 @@ Tutto il codice vecchio si estrae al commit df25dcc4 in una cartella fuori dal r
 
 ## 4. Prove
 1. **La somma da sola** (`check_sum.py`): polinomio primitivo; le garanzie della sezione 1, rifatte.
-2. **Falsi allarmi con ingressi a caso** (`sum_test`): `pk_logic` in Verilator riceve messaggi a caso, buoni e vietati, con fermate a caso; il lettore vero legge e controlla. Milioni di cicli, nessun allarme. In più 2.000 storie a caso di un chip che riusa troppo presto un numero, fatte per riscrivere un posto prima della sua risposta. Contati: messaggi lunghi, richieste non allineate, risposte nello stesso ciclo, anelli pieni, fermate a metà di un messaggio, tabelle piene.
+2. **Falsi allarmi con ingressi a caso** (`sum_test`): `pk_logic` in Verilator riceve messaggi a caso, buoni e vietati, con fermate a caso; il lettore vero legge e controlla. Milioni di cicli, nessun allarme. In più 2.000 storie a caso di un chip che riusa troppo presto un numero, fatte per riscrivere un posto prima della sua risposta. Il programma conta da solo, parola per parola, quali posti sono stati riscritti, e pretende che `mixed` dica lo stesso a ogni fermata. Contati: messaggi lunghi, richieste non allineate, risposte nello stesso ciclo, anelli pieni, fermate a metà di un messaggio, tabelle piene.
 3. **Guasti a migliaia**, stesso programma: bit, parole, pacchetti, pacchetti di un altro anello con lo stesso ciclo, pacchetti del giro prima, un bit in due pacchetti diversi, somma, puntatore. Conta solo un guasto che cambia davvero qualcosa che si consegna; le parole dei messaggi vietati lunghi si contano a parte, come scoperte attese.
 4. **I 128 guasti di `uvm-attach` §4**, con gli stessi comandi: tutti visti. Quelli nuovi, con e senza somma, per far vedere che senza passavano.
 5. **Stessi errori di prima:** 12 corse buone del 3×3, 28 con i 7 guasti del chip, più le fermate (ogni ciclo, 1-37, 1-500, 1-200 con 1 agente). `check.sh` di prima, non cambiato. Una corsa con Verilator accanto a ogni ciclo, sul chip buono e su uno guasto.
@@ -48,7 +47,7 @@ Tutto il codice vecchio si estrae al commit df25dcc4 in una cartella fuori dal r
 - Quello che non sta in un anello: registri di stato (errori, contatori, richieste aperte) e quello che UVM manda al chip. Li copre la somma di ogni messaggio, che sulla FPGA dovrà fare il guscio.
 - Il margine sul 4× vale per la forma del motore di oggi: si rifà con quella nuova.
 - lr10 intero resta fermo.
-- Dopo una risposta sbagliata del chip su un bus: se in una fermata un posto è stato riscritto prima della sua risposta, un guasto del collegamento su quel bus, in quella fermata, si vede solo come riga nel log, e da lì quel bus non si controlla più. UVM ha già dato l'errore del chip.
+- In una fermata con `mixed` acceso, un guasto del collegamento su quel bus si vede solo come riga nel log, e da lì quel bus non si controlla più. UVM ha già dato l'errore del chip.
 
 ## 6. Trappole
 - Un programma compilato nuovo chiede `early_reads.py`. La memoria nuova delle somme dei bus la scrive solo il chip: se il compilatore la legge in anticipo non è un errore, ma lo script va guardato.
@@ -59,4 +58,4 @@ Tutto il codice vecchio si estrae al commit df25dcc4 in una cartella fuori dal r
 | --- | --- | --- | --- |
 | 1 | gstack `plan-eng-review` (`gstack/01`) | **pulito**: 0 / 0 / 3 / 1 | il costo della somma lo paghiamo solo noi; tabella piena; parola "sempre" ristretta; limiti |
 | 1 | revisore esterno nuovo (`gstack/02`) | NON pulito: 0 / 1 / 1 / 1 | l'alto: un gruppo di 13 bit vicini poteva non vedersi. Cambiato l'ordine in cui i pezzi entrano nella somma |
-| 2 e 3, codice | `RISULTATI.md` §9 | | giro 2: la somma dei bus avanza di 1.024 bit per richiesta. Giri 2 e 3: il falso allarme con un chip che sbaglia le risposte |
+| 2-4, codice | `RISULTATI.md` §9 | | giro 2: la somma dei bus avanza di 1.024 bit per richiesta. Giri 2, 3 e 4: un falso allarme sempre più raro con un chip che sbaglia le risposte; al quarto si cambia metodo, lo dice la logica |

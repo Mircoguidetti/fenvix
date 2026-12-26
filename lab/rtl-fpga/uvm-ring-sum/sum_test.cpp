@@ -111,14 +111,16 @@ struct Bus {
     uint64_t see(const std::string &n) { return s[n].word(0, 0) | (uint64_t)s[n].word(0, 1) << 32; }
     void put(const std::string &n, uint64_t x) { s[n].put(0, 0, (uint32_t)x); s[n].put(0, 1, (uint32_t)(x >> 32)); }
     // MODE 4, stories. The first ones are fixed: number 0 is used again while it is open, so the checks of the answers lag behind the answers; then the chip sends requests until a place is
-    // written again before its own answer is recorded. 1: the new request is left halfway. 2: it ends in the same cycle in which the answer is recorded. From 3 on, odd: the same idea
+    // written again before its own answer is recorded. 1: the new request is left halfway. 2: it ends in the same cycle in which the answer is recorded.
+    // 3: the new request is late as well, and is covered in its turn. From 4 on, odd: the same idea
     // with everything drawn: how many requests, which number is used again, the lengths, how many answers are taken, and the two channels as they come at the end. Even: the chip now takes
     // few answers and sends requests until almost no place is left, now takes some, with numbers used again and lengths of every kind.
     int sent = 0, beat = 0;
-    long after = 0, hold = 0, goal = 0, wait = 0, again = 0, slow = 0;
+    long after = 0, hold = 0, goal = 0, wait = 0, again = 0, slow = 0, answers = 0, step = 0;
     bool drain = false;
     void story(long which) {
         const uint64_t dp = see("dp");
+        answers += ((long)dp - answers) & 127;
         Beat b;
         b.opcode = 4; b.address = 0x80000000u; b.mask = 0xff; b.data = 0x1111u * (uint64_t)(sent + 1) + (uint64_t)beat;
         if (which == 1) {
@@ -133,17 +135,28 @@ struct Bus {
             if (sent < 10) b.valid = 1;
             else if (sent < 65) { b.ready = dp < 9; b.valid = dp >= 9; }
             else { if (!hold) hold = after; const bool now = after > hold + 1200 && see("d_valid") && see("a_ready"); b.valid = now && sent == 65; b.ready = now || sent > 65; }
+        } else if (which == 3) {                // two laps, in steps: up to request SEND[step], answers up to HOLD[step], and then a pause
+            static const long SEND[] = {10, 10, 66, 66, 66, 73, 73, 73, 129, 129}, HOLD[] = {0, 4, 4, 4, 60, 60, 60, 68, 68, 74}, PAUSE[] = {0, 0, 0, 1200, 0, 0, 0, 0, 1200, 0};
+            const long over = answers - (long)see("d_valid"), n = sent;
+            after++;
+            if (step < 9 && n >= SEND[step] && over >= HOLD[step] && after > PAUSE[step] && (step != 8 || beat >= 3)) { step++; after = 0; }
+            const bool part = n == 129;
+            b.opcode = part ? 0 : 4; b.size = n == 1 || n == 9 || n == 65 || n == 72 || part ? 6 : 3;
+            b.source = (uint64_t)(n == 0 || n == 9 ? 0 : n == 1 ? 5 : n == 64 || n == 72 ? 11 : n == 65 ? 10 : n < 5 ? n : n < 9 ? n + 1 : 12 + n % 4);
+            b.valid = part ? step >= 8 && beat < 3 : n < SEND[step]; b.ready = over < HOLD[step]; b.data = dice();
         } else if (which % 2) {
-            if (!goal) { again = (long)(dice() % 4); slow = again + 1 + (long)one_in(4); goal = slow + 3 + (long)(dice() % 8); hold = slow + 2 + (long)(dice() % (uint64_t)(goal - slow - 1)); }      // the late answer is the one of request slow
-            if (!on && sent < slow + 67) {
+            if (!goal || sent >= slow + 67) {                                   // the late answer is the one of request slow; when its story is over, another one begins
+                again = sent + (long)(dice() % 4); slow = again + 1 + (long)one_in(4); goal = slow + 3 + (long)(dice() % 8); hold = slow + 2 + (long)(dice() % (uint64_t)(goal - slow - 1));
+            }
+            if (!on) {
                 m = {}; m.address = 0x80000000u; m.opcode = sent > slow + 62 && one_in(2) ? 0 : 4;
                 m.size = sent == slow || sent == goal - 1 || sent > slow + 62 ? 3 + dice() % 4 : 3;
-                m.source = sent == goal - 1 ? (uint64_t)again : sent < goal ? (uint64_t)sent : one_in(20) ? dice() % 16 : (uint64_t)goal + (uint64_t)sent % (uint64_t)(16 - goal);
+                m.source = sent == goal - 1 ? (uint64_t)(again % 16) : one_in(20) ? dice() % 16 : (uint64_t)sent % 16;
                 on = true; left = m.opcode == 0 && m.size > 3 ? 1 << (m.size - 3) : 1;
             }
             const bool full = sent >= slow + 64;                                      // sent: how many requests are over
             b = m; b.mask = 0xff; b.data = dice();
-            b.valid = on && (sent < goal || ((long)dp >= hold && (!full || one_in(3)))); b.ready = full ? one_in(3) : sent >= goal && (long)dp < hold;
+            b.valid = on && (sent < goal || (answers >= hold && (!full || one_in(3)))); b.ready = full ? one_in(3) : sent >= goal && answers < hold;
             if (b.valid && see("a_ready") && --left == 0) { on = false; sent++; }
         } else {
             const uint64_t held = (see("ap") - see("free_to")) & 127;
@@ -157,7 +170,7 @@ struct Bus {
         }
         for (const char *f : {"valid", "opcode", "param", "size", "source", "address", "mask", "data", "corrupt"}) put(std::string("a_") + f, field(b, f));
         put("d_ready", b.ready);
-        if (which < 3 && b.valid && see("a_ready")) { if (which == 1 && sent == 65) beat++; else sent++; }
+        if (which < 4 && b.valid && see("a_ready")) { if (sent == (which == 1 ? 65 : which == 3 ? 129 : -1)) beat++; else sent++; }
     }
     static uint64_t address_of(int size) { return (0x80000000u | (dice() & 0x1ffff)) & ~low(size); }
     void drive(int dirt, bool flood) {
@@ -325,6 +338,14 @@ int main(int argc, char **argv) {
     const Seen stop = top("stop"), ack = top("ack");
     const Seen half[] = {top("u_logic/t0/c_beat"), top("u_logic/t0/d_beat"), top("u_logic/u_mem/a_left"), top("u_logic/u_mem/d_left")}, same[] = {top("u_logic/u_mem/d_done"), top("u_logic/u_mem/d_now"), top("u_logic/u_mem/d_first")};
     const Seen over = top("u_logic/t0/c_over"), c_last = top("u_logic/t0/c_last"), long_put = top("u_logic/u_mem/e_sum/over"), long_last = top("u_logic/u_mem/e_sum/last");
+    // Which places were written again after the request that went into the ring, or while it did: counted here beat by beat, to judge the reader and the bit `mixed` of the logic
+    struct Truth { Seen fa, a_done, ap, d_done, slot, now, first, mixed; uint32_t writes[SLOTS] = {}, whole[SLOTS] = {}; std::vector<std::pair<uint32_t, uint32_t>> used; } truth[2];
+    for (int b = 0; b < 2; b++) {
+        const std::string n = b ? "u_logic/u_mmio/" : "u_logic/u_mem/";
+        Truth &t = truth[b];
+        t.fa = top(n + "fa"); t.a_done = top(n + "a_done"); t.ap = top(n + "ap"); t.d_done = top(n + "d_done"); t.slot = top(n + "n_slot"); t.now = top(n + "d_now"); t.first = top(n + "d_first"); t.mixed = top(n + "mixed");
+    }
+    auto rewritten = [&](int b) { for (auto &u : truth[b].used) if (truth[b].writes[u.first] != u.second) return true; return false; };
     long halves[4] = {}, at_once = 0, longs = 0, long_puts = 0, errors = 0, places = 0;
     std::function<void(const Message &, Message &)> spoil;
     auto get = [&](Message &q) {
@@ -347,6 +368,13 @@ int main(int argc, char **argv) {
                 s->settle();
                 at_once += same[0].word(0, 0) && same[1].word(0, 0) && same[2].word(0, 0);
                 longs += over.word(0, 0) && c_last.word(0, 0); long_puts += long_put.word(0, 0) && long_last.word(0, 0);
+                for (auto &t : truth) {
+                    const uint32_t in = t.ap.word(0, 0) % SLOTS, out = t.slot.word(0, 0);
+                    if (c == 0 && q.words[2]) t.used.clear();
+                    if (t.d_done.word(0, 0)) t.used.push_back({out, t.now.word(0, 0) && t.first.word(0, 0) ? t.writes[in] + 1 : t.whole[out]});
+                    if (t.fa.word(0, 0)) t.writes[in]++;
+                    if (t.a_done.word(0, 0)) t.whole[in] = t.writes[in];
+                }
                 s->edge();
                 stopped = q.words[1] && stop.word(0, 0);
             }
@@ -390,6 +418,7 @@ int main(int argc, char **argv) {
             const uint64_t full0 = A.why[FULL];
             A.stop(&c, &d, &k, open_n, stats);                              // Broken: a false alarm
             full += A.why[FULL] != full0;
+            for (int b = 0; b < 2; b++) if (rewritten(b) != (bool)truth[b].mixed.word(0, 0)) { printf("BIT mixed is %u at cycle %u and it should not be\n", truth[b].mixed.word(0, 0), A.cycle); bad = 1; }
             for (int a = 0; a < A.agents; a++) {
                 const uint64_t e = A.now_of(a == 0 ? "u_logic/u_mem/err" : a == 1 ? "u_logic/u_mmio/err" : "u_logic/t" + std::to_string(a - 2) + "/err");
                 errors += e != 0; kinds[a > 1] |= e;
@@ -397,7 +426,7 @@ int main(int argc, char **argv) {
             spoil = nullptr;
             bool lost = false;
             for (int b = 0; b < 2; b++) lost |= A.agent[(size_t)b].lost_places;
-            for (int b = 0; b < 2; b++) doubts += A.agent[(size_t)b].lost_places && !agents_before[(size_t)b].lost_places && !(A.now_of(b ? "u_logic/u_mmio/err" : "u_logic/u_mem/err") >> 11 & 1);
+            for (size_t b = 0; b < 2; b++) doubts += A.agent[b].lost_places && !agents_before[b].lost_places;
             places = lost ? places + 1 : places;
             if (faults > 0 && !lost && A.stops > 20) {
                 const std::string want = packets();
@@ -440,7 +469,7 @@ int main(int argc, char **argv) {
                         thrown[sums] = false;
                         pk_stop_begins((int)A.cycle);
                         try { A.collect(open_n, stats); } catch (Broken &) { thrown[sums] = true; }
-                        for (size_t b = 0; b < 2; b++) if (!thrown[sums] && A.agent[b].lost_places) { said = true; excused = agents_after[b].mixed; }     // only where it is so without the fault too
+                        for (size_t b = 0; b < 2; b++) if (!thrown[sums] && A.agent[b].lost_places) { said = true; excused = rewritten((int)b); }     // only where it is so without the fault too
                         if (!thrown[sums]) changed = packets() != want;
                         spoil = nullptr; A.status = status;
                     }
@@ -461,12 +490,12 @@ int main(int argc, char **argv) {
             for (auto &f : fresh) lap[f.first] = f.second;      // now what was read is one lap old for the next one
         }
     } catch (Broken &x) { printf("FALSE ALARM at cycle %u: %s\n", A.cycle, x.text.c_str()); bad = 1; }
-    if (mode == 4 && atol(argv[2]) < 3 && doubts != 1) bad = 1;                                   // the story did not happen
+    if (mode == 4 && atol(argv[2]) < 4 && doubts != 1) bad = 1;                                   // the story did not happen
     if (A.cycle < cycles || !A.compared || cycles < 1) bad = 1;              // nothing tried is not a good run
     printf("%s mode %d seed %s: %u cycles, %llu stops, %llu records summed, %llu sums compared | in the traffic: %ld stops with an error, %ld messages of a core and %ld of a bus too long, %ld answers in the cycle of the request, "
-           "%ld stops with a full ring, stops halfway through a message C %ld D %ld, request %ld, answer %ld, %ld stops with a bus not checked any more, %ld buses given up after wrong answers, kinds of error: buses %llx, cores %llx\n", bad ? "BAD" : "GOOD", mode, argv[2], A.cycle, (unsigned long long)A.stops,
+           "%ld stops with a full ring, stops halfway through a message C %ld D %ld, request %ld, answer %ld, %ld stops with a bus not checked any more, %ld buses given up, kinds of error: buses %llx, cores %llx\n", bad ? "BAD" : "GOOD", mode, argv[2], A.cycle, (unsigned long long)A.stops,
            (unsigned long long)A.summed, (unsigned long long)A.compared, errors, longs, long_puts, at_once, full, halves[0], halves[1], halves[2], halves[3], places, doubts, (unsigned long long)kinds[0], (unsigned long long)kinds[1]);
-    if (atol(argv[4])) for (int i = 0; i < KINDS; i++) printf("  FAULT %s | tried %ld | seen %ld | said, after wrong answers of the chip %ld | seen without the sums %ld | nothing changes for UVM %ld | in a message too long, not summed %ld | MISSED %ld\n",
+    if (atol(argv[4])) for (int i = 0; i < KINDS; i++) printf("  FAULT %s | tried %ld | seen %ld | said, where the chip covered a place %ld | seen without the sums %ld | nothing changes for UVM %ld | in a message too long, not summed %ld | MISSED %ld\n",
         KIND[i], count[i].tried, count[i].seen, count[i].said, count[i].without, count[i].harmless, count[i].expected, count[i].missed);
     return (int)bad;
 }

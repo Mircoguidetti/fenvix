@@ -115,6 +115,17 @@ module pk_slave import bench_types::*; #(
   always_ff @(posedge clock) if (d_done) event_q[ep[S-1:0]] <= {cycle, n_slot};
   pk_bus_sum #(.SLOTS_LOG(S)) e_sum (.clock, .reset, .id, .beat(fa), .first, .over(q_put & (q_size == 3'd7)), .last(a_done), .word({a_mask, a_data}), .head(q_head), .in_slot(ap[S-1:0]),
                                      .done(d_done), .now(d_first & d_now), .slot(n_slot), .cycle, .sum());
+  // mixed: since the last ack a place was written again after its answer was recorded, or while it was; what the host reads there may be a mixture of two requests, and its sum
+  // is not the one that went into the ring. The host uses a place again only after it has read it, so this is always the chip's fault: a table that is full, or answers that do not
+  // follow the requests (errors 11, 7 and 8).
+  logic [N-1:0] unread;                     // places with an answer recorded since the last ack
+  logic        mixed;
+  wire  [N-1:0] unread_now = ack ? '0 : unread;
+  wire         halfway = d_done & (n_slot == ap[S-1:0]) & (fa | (a_left != 5'd0)) & ~(d_first & d_now);
+  always_ff @(posedge clock) begin
+    unread <= reset ? '0 : unread_now | (d_done ? N'(1) << n_slot : '0);
+    mixed <= ~reset & ((mixed & ~ack) | halfway | (fa & unread_now[ap[S-1:0]]));
+  end
   assign taken = d_done;
   assign taken_put = n_put;
   assign taken_full = n_head[55];
