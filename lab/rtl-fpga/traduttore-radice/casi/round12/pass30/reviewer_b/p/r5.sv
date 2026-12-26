@@ -1,0 +1,2 @@
+// t - clk=2
+module ar #(parameter N=1, parameter W=$clog2(N)>0?$clog2(N):1)(input clk, input [N-1:0] r, output reg [W-1:0] g, output [N-1:0] oh); integer i; always @* begin g=0; for(i=N-1;i>=0;i=i-1) if(r[i]) g=i[W-1:0]; end assign oh=r&(~r+1'b1); endmodule module t(input clk, input [8:0] r, output g0, output [1:0] g1, output [2:0] g2, output [8:0] o); ar #(1) a(clk,r[0],g0,o[0]); ar #(3) b(clk,r[3:1],g1,o[3:1]); ar #(5) c(clk,r[8:4],g2,o[8:4]); endmodule

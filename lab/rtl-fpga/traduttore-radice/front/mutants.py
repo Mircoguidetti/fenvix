@@ -54,10 +54,10 @@ def mistakes(fnx):
     return out
 
 
-def everything(fnx, r):
-    """what a circuit gives (outputs, next values, writes) in one random state: the state only depends on r"""
+def everything(fnx, r, aims):
+    """what a circuit gives (outputs, next values, writes) in one random state: the state only depends on r and on the aims (bench.aimed), which are those of the right circuit"""
     from ops import OPS
-    v, words = {i: bench.random_value(r, w) for i, w in [*((i, w) for i, _, w in fnx.ingressi), *((i, d["larghezza"]) for i, d in fnx.regs.items())]}, {}
+    v, words = {i: bench.chosen_value(r, w, aims.get(where)) for where, i, w in [*((n, i, w) for i, n, w in fnx.ingressi), *((i, i, d["larghezza"]) for i, d in fnx.regs.items())]}, {}
     salt = r.random()
     for i, (op, w, args, numbers) in fnx.nodi.items():
         if op == "memr":
@@ -87,7 +87,7 @@ def main(a):
                 r = random.Random(f"{s} {k}"); groups = collections.defaultdict(list)
                 for kind, put in mistakes(fnx): groups[kind].append(put)
                 kind = r.choice(sorted(groups)); right = copy.deepcopy(fnx); r.choice(groups[kind])()
-                changed = sum(everything(right, random.Random(n)) != everything(fnx, random.Random(n)) for n in range(STATES))
+                aims = bench.aimed(right); changed = sum(everything(right, random.Random(n), aims) != everything(fnx, random.Random(n), aims) for n in range(STATES))
                 return f"{kind}: {changed}"
             outcome, text, _ = check.apart(120, f, name, spoil=spoil); more = False
             if outcome == "same" and ": 0|" not in text: more = check.apart(300, f, name, spoil=spoil, ticks=LONG, runs=MORE)[0] == "different"

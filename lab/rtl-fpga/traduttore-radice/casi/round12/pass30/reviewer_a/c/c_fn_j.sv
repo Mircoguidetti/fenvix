@@ -1,0 +1,6 @@
+module c_fn_j(input clk, input [7:0] a, output logic [7:0] y);
+  localparam logic [3:0] X = 4'b10x0;
+  function automatic logic [7:0] h(input int u); if (^X) return 8'd5; else return 8'd9; endfunction
+  localparam logic [7:0] Q = h(1);
+  always @(posedge clk) y <= a + Q;
+endmodule

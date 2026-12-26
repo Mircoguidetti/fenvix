@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,rst,input v,input [511:0] d,output reg [31:0] c); function automatic [31:0] nx(input [31:0] c,input [511:0] d); reg fb; begin nx=c; for(int i=511;i>=0;i--) begin fb=nx[31]^d[i]; nx={nx[30:0],1'b0}^({32{fb}}&32'h04c11db7); end end endfunction always @(posedge clk) if(rst) c<='1; else if(v) c<=nx(c,d); endmodule

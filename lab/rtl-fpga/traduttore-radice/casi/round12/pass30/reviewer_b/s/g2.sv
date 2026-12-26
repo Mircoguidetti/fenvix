@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, rst, input go, stop, output reg busy, output reg [1:0] st); localparam IDLE=0, RUN=1, WAITS=2, DONE=3; reg [1:0] nx; always @(posedge clk) if(rst) st<=IDLE; else st<=nx; always @(*) case(st) IDLE: nx=go?RUN:IDLE; RUN: nx=stop?WAITS:RUN; WAITS: nx=DONE; DONE: nx=IDLE; endcase always @(*) case(st) IDLE: busy=go; RUN: busy=1; WAITS: busy=1; DONE: busy=0; endcase endmodule

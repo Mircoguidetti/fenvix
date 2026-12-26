@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,rst_n,input [63:0] rq,output logic [63:0] g,output logic [5:0] id,input ack); logic [5:0] p; always_comb begin g='0; id='0; for(int i=63;i>=0;i--) begin automatic logic [5:0] k=p+6'(i); if(rq[k]) begin id=k; end end if(|rq) g[id]=1; end always_ff @(posedge clk or negedge rst_n) if(!rst_n) p<=0; else if(ack&&|rq) p<=id+1; endmodule

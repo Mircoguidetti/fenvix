@@ -1,0 +1,3 @@
+// t - clk=2,ck2=6@1
+module rs(input c, input rn, output o); reg [2:0] s; always @(posedge c or negedge rn) if(!rn) s<=0; else s<={s[1:0],1'b1}; assign o=s[2]; endmodule
+module t(input clk,ck2,rst_n,input [7:0] d,input rq,output reg [7:0] q,output reg ak,output busy); wire r1,r2; rs a(clk,rst_n,r1), b(ck2,rst_n&r1,r2); reg tq; reg [2:0] tk; reg ts; reg [1:0] ks; reg [7:0] h; always @(posedge clk or negedge r1) if(!r1) begin tq<=0; ks<=0; h<=0; end else begin ks<={ks[0],ts}; if(rq&&!busy) begin tq<=!tq; h<=d; end end assign busy=tq!=ks[1]; always @(posedge ck2 or negedge r2) if(!r2) begin tk<=0; ts<=0; q<=0; ak<=0; end else begin tk<={tk[1:0],tq}; ts<=tk[1]; ak<=tk[2]^tk[1]; if(tk[2]^tk[1]) q<=h; end endmodule

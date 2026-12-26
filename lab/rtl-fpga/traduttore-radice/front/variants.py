@@ -3,7 +3,7 @@ because there was one more copy, a wire that never changes, or something that st
 
   python3 -I variants.py PART/PARTS [JOBS] [KIND]
 The kinds: pair (two copies, the second with its inputs the other way round, but not its clocks and resets), tied (a second copy whose inputs never change), stopped (next to an `initial` that reads a wire, that stops what is worked out on the tree of -O0),
-deep (two modules around it, in a `generate`). Every outcome in check.FAILED is printed, and so are those that stop only in this way."""
+deep (two modules around it, in a `generate`). Every outcome in check.FAILED is printed, and so are those that stop only in this way, and those where no model of Verilator has our values."""
 import collections
 import os
 import random
@@ -64,9 +64,9 @@ def main(a):
     with ThreadPoolExecutor(int(a[1]) if len(a) > 1 else os.cpu_count()) as pool:
         for (row, kind), (outcome, text, _) in zip(jobs, pool.map(one, jobs)):
             if outcome == "unwarned" and kind == "stopped" and row[0] in ENDLESS and "never ends" in text: outcome = "endless"
-            if outcome == "no witness": outcome = "two answers, none ours"   # by itself this circuit has a model of Verilator with our values, and the note is still there
+            if outcome == "no witness": outcome = "two answers, none ours"   # by itself this circuit has a model of Verilator with our values, and the note is still there. Printed, for somebody to look at
             total[outcome] += 1; bad += outcome in check.FAILED
-            if outcome in check.FAILED or outcome == "stop": print("CASE", row[0], row[1], kind, "|", f"{outcome}: {text[:300]}", flush=True)
+            if outcome in check.FAILED or outcome in ("stop", "two answers, none ours"): print("CASE", row[0], row[1], kind, "|", f"{outcome}: {text[:300]}", flush=True)
     print("COUNT variants", dict(total), f"| {len(jobs)} circuits in {time.time() - start:.0f} s"); return 1 if bad else 0
 
 

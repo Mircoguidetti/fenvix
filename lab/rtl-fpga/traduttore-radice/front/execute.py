@@ -109,6 +109,7 @@ class Runner:
         self.after = {}       # {variable read here: {those that had already been written with = at that moment: self.moves then}}
         self.moves, self.last = 0, {}   # how many times this process has written (not self.steps, that has a limit); {variable: self.moves at its last =}
         self.placed = set()   # arrays with an element written with <= at a position that changes: the rest of the element is the one of that moment
+        self.settled = None   # see Netlist.settled
         self.jumped, self.halfway = set(), set()   # halfway: variables read when only some paths had written them
         self.elsewhere = set()   # read here, and written before in the text, but on another path
         self.partly, self.pieces = set(), set()   # partly: those that combinational logic has read as a whole when it had written only some of their bits; pieces: the nodes read only for a constant part of them
@@ -349,7 +350,9 @@ class Runner:
             self.seen(var)
             if self.logic and var in self.writes: self.elsewhere.add(var)
         elif g.value(st.now[var]) is not None and var not in self.halfway: return st.now[var]
-        elif var not in self.halfway and any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var], self.clean.setdefault(var, set()))): self.halfway.add(var)
+        elif var not in self.halfway and any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var], self.clean.setdefault(var, set()))):
+            if self.settled and (x := self.settled(var, st.now[var])) is not None: st.now[var] = x
+            else: self.halfway.add(var)
         if self.logic and var in self.halfway and var not in self.partly and id(n) not in self.pieces and (var not in st.now or any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var]))): self.partly.add(var)
         return self.value(st, var)
 
@@ -403,7 +406,7 @@ class Runner:
         for w, always in standard.fitting(self.tree, n["loc"], standard.number(index), leaf, tuple(sorted(known.items())), standard.outline(self.tree, n)):
             if here and not always and standard.number(index["lsbp"][0]) == 0 and standard.intact(self.tree, n["loc"], here):   # Verilator may have simplified what it cuts (`4 + x` is x for an array of 4), and nothing of it is left to look at
                 a = self.expr(here, st)
-                if g.width(a) <= w or g.never(g.both(st.path, g.true(g.extract(a, w, g.width(a) - w)))): continue
+                if g.width(a) <= w or g.never(g.both(st.path, g.true(g.extract(a, w, g.width(a) - w)))) or g.within(st.path, a)[1] < 1 << w: continue
             if here and not always and here["type"] == "VARREF" and (low := standard.number(index["lsbp"][0])) and (many := standard.taken_from(self.tree, n["loc"], low)):
                 a = self.expr(here, st); a = g.extract(a, low, min(many, g.width(a) - low))
                 if g.width(a) <= w or g.within(st.path, a)[1] < 1 << w: continue

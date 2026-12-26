@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, input [3:0][3:0][7:0] x, input [1:0] r,c, input [7:0] k, output logic [3:0][3:0][7:0] y, output logic [31:0] row, output logic [31:0] col, output logic [15:0] tr); logic [3:0][3:0][7:0] m; always_ff @(posedge clk) begin m<=x; m[r][c]<=k; if(k[0]) m[r]<={m[r][2:0],k}; if(k[1]) m[r][c][7:4]<=x[c][r][3:0]; end always_comb begin for(int i=0;i<4;i++) for(int j=0;j<4;j++) y[i][j]=m[j][i]; row=m[r]; for(int i=0;i<4;i++) col[8*i+:8]=m[i][c]; tr='0; for(int i=0;i<4;i++) tr+=16'(m[i][i]); end endmodule

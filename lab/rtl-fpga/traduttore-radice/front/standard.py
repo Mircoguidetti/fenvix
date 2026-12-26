@@ -107,6 +107,7 @@ def against(t, alone=False, shown=3):
     asked = [*(x for n in alone_ for x in walk(n) if x["type"] == "INSIDE"), *(n for n in there["bodies"] if n.get("caseType") == "CASEINSIDE")]; raised = [n for n in alone_ if any(x["type"] == "POW" for x in walk(n))]
     low = any(n["type"] in SELECTS for n in every) or any(x["type"] in SELECTS for n in alone_ for x in walk(n))
     if low or inner or turned or chosen or powers or counts or given or past or lists or itself or through or history or streams or sums or summed or asked or raised: cuts(t)
+    if low: turned_wide(t, every, note)
     if asked: apart(t, asked, there, note)
     repeated(t, there, note)
     if any(n["type"] in ("EQWILD", "NEQWILD", "INSIDE") for n in every): cuts(t); wild(t, note)
@@ -125,7 +126,7 @@ def against(t, alone=False, shown=3):
     for n in first if keyed else ():
         if n["type"].startswith("ASSIGN") and id(n["rhsp"][0]) in keyed and (x := n["lhsp"][0])["type"] in SELECTS - {"SELBIT"} and not (x["type"] == "SELEXTRACT" and number(x["leftp"][0]) and number(x["rightp"][0]) == 0): note(PLACED, n)   # [2:0]: every way of counting is the same
     if there["early"]: worked_out(t, first, there, note)
-    narrow(t, first, there, note); defaults(t, first, there, note); merged(t, first, there, note); early_cut(t, first, alone_, there, note); again(t, alone_, there, note); recast(t, every, at, note); one_bit(t, every, alone_, at, there, note); enums(t, first, there, note); twins(first, note); stuck(first, note); taken_whole(t, every, first, there, note); counted(t, there, note)
+    narrow(t, first, there, note); defaults(t, first, there, note); merged(t, first, there, note); early_cut(t, first, alone_, there, note); again(t, alone_, there, note); divided(t, alone_, there, note); recast(t, every, at, note); one_bit(t, every, alone_, at, there, note); enums(t, first, there, note); twins(first, note); stuck(first, note); taken_whole(t, every, first, there, note); counted(t, there, note)
     if any(n["type"] == "IF" and (n.get("unique") or n.get("unique0")) for n in every): cuts(t); alone_true(t, note)
     if given and any(n["type"] in ("TASK", "FUNC") and str(n.get("lifetime")).startswith("VSTATIC") for n in every): cuts(t); unset(t, note)
     for n in every:
@@ -266,8 +267,11 @@ def constant(first, live, imported):
     """(what is worked out before the circuit is there: the values of the parameters and the conditions of `if` and `case` outside of a process, {address: node}), from the tree of the pass `cells`, the only one that still has
     them. The names of the parameters of the same module are tied to them there, as later Verilator does. Also the expressions of the functions that are worked out then, because Verilator has already changed them before
     it writes the tree `linkwith`; live: the places of the calls that are still there; imported: as `imports` says"""
-    found, there = [], {"bodies": [], "early": before(first, live), "ways": set(), "into": {}, "counts": []}; early = {id(f) for f in there["early"]}; packages = {m["name"]: {n["name"]: n for n in walk(m) if n["type"] == "VAR" and n.get("isParam")} for m in first if m["type"] == "PACKAGE"}; common = {}
+    found, there = [], {"bodies": [], "early": before(first, live), "ways": set(), "asked": set(), "into": {}, "counts": []}; early = {id(f) for f in there["early"]}; packages = {m["name"]: {n["name"]: n for n in walk(m) if n["type"] == "VAR" and n.get("isParam")} for m in first if m["type"] == "PACKAGE"}; common = {}
     for name, n in ((k, n) for p in packages.values() for k, n in p.items()): common[name] = None if name in common else n   # with `import`: a name that only one package has
+    for m in first:   # `export p::*`: what a package has from another one is its own too
+        for x in parts(m) if m["type"] == "PACKAGE" else ():
+            if x["type"] == "PACKAGEEXPORT": more = packages.get(x.get("pkgName"), {}); packages[m["name"]] = {**{k: v for k, v in more.items() if x["name"] in ("*", k)}, **packages[m["name"]]}
     kept = {m["name"]: {n["name"]: n for n in walk(m) if n["type"] == "TYPEDEF"} for m in first if m["type"] == "PACKAGE"}
     for n in first:
         if n["type"] == "TYPEDEF": there[n["addr"]] = n; there[name] = None if (name := f"typedef {n['name']}") in there else n   # None: more than one with this name
@@ -283,7 +287,7 @@ def constant(first, live, imported):
         while todo:
             n, names, body = todo.pop(); inside = parts(n); body = body or id(n) in early
             if n["type"] in ("MODULE", "PACKAGE", "IFACE", "GENBLOCK", "GENFOR", "BEGIN", "FUNC", "TASK"):
-                for x in inside:   # what is declared here comes before what `import pkg::*` brings
+                for x in sorted(inside, key=lambda x: x["name"] != "*" if x["type"] == "PACKAGEIMPORT" else 0):   # what is declared here comes before what `import pkg::D` brings, and that before `import pkg::*`
                     if x["type"] == "PACKAGEIMPORT" and x["addr"] in imported: mine = packages.get(imported[x["addr"]], {}); names = names.new_child(mine if x["name"] == "*" else {x["name"]: mine[x["name"]]} if x["name"] in mine else {})
                 names = names.new_child({x["name"]: x for x in inside if x["type"] == "VAR"})
             if n["type"] == "GENFOR": there[n["addr"]] = n; names.update({("loop", x["name"]): n["addr"] for y in n.get("initsp", []) for x in y.get("lhsp", []) if x.get("name")})
@@ -298,6 +302,7 @@ def constant(first, live, imported):
             elif n["type"] == "VAR" and n.get("direction") == "INPUT": here = n.get("valuep", [])   # the default of an argument
             elif body and n["type"] in ASKS: here = inside if ASKS[n["type"]] is None else n.get(ASKS[n["type"]], [])
             else: here = []
+            if body and n["type"] in ("IF", "WHILE", "LOOPTEST"): there["asked"].update(map(id, here))
             if body and n["type"] == "ASSIGNCOMPOUND": there["into"][id(n["rhsp"][0])] = [n["lhsp"][0]]   # `r += E`: E is in an expression with r
             if body and n["type"] == "CASE":
                 there["bodies"].append(n); there["into"].update((id(x), h) for h in [[*n.get("exprp", []), *(c for i in n.get("itemsp", []) for c in i.get("condsp", []))]] for x in h if n.get("caseType") != "CASEINSIDE")
@@ -350,9 +355,12 @@ def worked_out(t, first, at, note):
         if x["type"] == "FUNCREF" and x["name"] in names: args = [(a.get("name", ""), y) for a in x.get("argsp", []) for y in (a.get("exprp") or [{"type": "NONE"}])]; given.setdefault(x["name"], set()).update(at["copies"]([y for _, y in args], lambda args=args: tuple((name, value(y)) for name, y in args)))
     for f in walk(w.root):
         if f["type"] == "FUNC" and f["name"] in names:
-            risky = {id(x): (c[0], 1 << c[1]) for x in walk(f) if x["type"] in ("SEL", "ARRAYSEL") and (c := cut(w, x, source)) and not (0 <= (r := span(w, c[0], lambda *_: None))[0] and r[1] < 1 << c[1])}
-            for x in walk(f):   # a field
-                if x["type"] == "SEL" and x["fromp"][0]["type"] == "SEL" and (c := cut(w, x, source) or (x["lsbp"][0], 64)): risky[id(x)] = c[0], min(1 << c[1], width(w, x["fromp"][0]) - width(w, x) + 1)
+            risky = {id(x): (c[0], 1 << c[1], 1 << c[1]) for x in walk(f) if x["type"] in ("SEL", "ARRAYSEL") and (c := cut(w, x, source)) and not (0 <= (r := span(w, c[0], lambda *_: None))[0] and r[1] < 1 << c[1])}
+            for x in walk(f):   # a read of a position that is not there, also when the index has room for it, and a field
+                if x["type"] in ("SEL", "ARRAYSEL") and (x["type"] == "ARRAYSEL" or width(w, x) == 1) and x["fromp"][0]["type"] == "VARREF":
+                    k, most = risky.get(id(x), ((x.get("bitp") or x["lsbp"])[0], None, 1 << 64))[::2]
+                    if not (0 <= (r := at_least(w, k))[0] and r[1] < elements_of(w, x)): risky[id(x)] = k, elements_of(w, x), most
+                if x["type"] == "SEL" and x["fromp"][0]["type"] == "SEL" and (c := cut(w, x, source) or (x["lsbp"][0], 64)): risky[id(x)] = c[0], *(min(1 << c[1], width(w, x["fromp"][0]) - width(w, x) + 1),) * 2
             for args in sorted(given.get(f["name"], {()}), key=repr) if risky else (): Run(w, risky, note).call(f, args)
 
 
@@ -393,7 +401,7 @@ class Run:
             self.look(n["condp" if op == "COND" else "lhsp"][0], what)
             if op == "COND" or bool(x) == (op == "LOGAND"): self.look(n["rhsp" if op != "COND" else "thenp" if x else "elsep"][0], what)
             return
-        if id(n) in self.risky and not (0 <= (r := span(self.t, self.risky[id(n)][0], self.leaf))[0] and r[1] < self.risky[id(n)][1]): self.note(PASSED[what], n)
+        if id(n) in self.risky and not (0 <= (r := at_least(self.t, self.risky[id(n)][0], self.leaf))[0] and r[1] < self.risky[id(n)][2 if what == "write" else 1]): self.note(PASSED[what], n)
         for x in parts(n): self.look(x, what)
 
     def one(self, n):
@@ -485,6 +493,27 @@ def repeated(t, at, note):
         if any(x["type"] in GROWS for x in walk(n["countp"][0])):
             cuts(t); w = kinds(t, at)[1](n["countp"][0])[0]
             if w is None or w < 32: note(ROUNDS, n)
+
+
+DIVIDED = "a `case` that chooses what the circuit is made of, on a division or a remainder of numbers with a sign, when another of its values has none: for the standard they are divided without the sign, Verilator, and this circuit, may keep it"
+
+
+def divided(t, roots, at, note):
+    """V3Param.cpp: the expression of a generate `case` is looked at by itself, before the values that it is compared with"""
+    cases = [root for root in roots if id(root) in at["ways"] and id(root) in at["into"] and any(n["type"] in ("DIV", "MODDIV") for n in walk(root))]
+    if not cases: return
+    cuts(t); _, kind, _ = kinds(t, at); worth = at["worth"]; deep = lambda n: [n[k][0] for k in (("lhsp",) if n["type"] in SHIFTS else ("lhsp", "rhsp", "thenp", "elsep")) if n.get(k)] if n["type"] in UNSIGNED_TOO - COMPARED else []   # noqa: E731   what has the sign and the width of what is around it
+
+    def differs(root, n):
+        """what it is worth in this copy of the module: with a sign, and without"""
+        all_ = [kind(y) for y in at["into"][id(root)]]; w, s = kind(n)
+        if s is not True or kind(root)[1] is not True or all(z is True for _, z in all_) or w is not None and any(x is not None and x > w for x, _ in all_): return False   # something wider: it is worked out again
+        a, b = worth(n, w or 32, True), worth(n, w or 32, False); return None in (a, b) or a != b
+    for root in cases:
+        todo = [root]
+        while todo:
+            n = todo.pop(); todo += deep(n)
+            if n["type"] in ("DIV", "MODDIV") and any(at["copies"]([root], lambda root=root, n=n: differs(root, n))): note(DIVIDED, n)
 
 
 def again(t, roots, at, note):
@@ -586,14 +615,19 @@ FEW_BITS = "an array with a number of elements worked out from numbers of few bi
 
 
 def counted(t, at, note):
-    for c in at["counts"]:
-        if not c["type"].startswith("CAST") or len(p := parts(c)) != 2:
-            if c["type"] in MADE:
-                cuts(t); _, kind, value = kinds(t, at); w, s = kind(c)
-                if w and w < 32 and s is not None and None not in (pair := (at["worth"](c, 32, s), value(c))) and pair[0] != pair[1] & ones(32): note(FEW_BITS, c)
-            continue
-        cuts(t); _, kind, value = kinds(t, at); to = value(p[1]); s = kind(p[0])[1]; a = at["worth"](p[0], 32, s) if s is not None else None
+    if at["counts"]: cuts(t); kinds(t, at)
+    for c in at["counts"]: at["copies"]([c], lambda c=c: count(t, at, c, note))
+
+
+def count(t, at, c, note):
+    """c: how many elements an array has, in one copy of its module"""
+    _, kind, value = kinds(t, at)
+    if c["type"].startswith("CAST") and len(p := parts(c)) == 2:
+        to = value(p[1]); s = kind(p[0])[1]; a = at["worth"](p[0], 32, s) if s is not None else None
         if to is None or a is None or a != value(c): note(COUNTED, c)
+    elif c["type"] in MADE:
+        w, s = kind(c)
+        if w and w < 32 and s is not None and None not in (pair := (at["worth"](c, 32, s), value(c))) and pair[0] != pair[1] & ones(32): note(FEW_BITS, c)
 
 
 TWINS = "two classes with parameters that have the same name in two places (`pa::c#(5)` and `pb::c#(5)`): with the same values Verilator, and this circuit, take the first one for both of them"
@@ -914,7 +948,7 @@ def kinds(t, at):
             y = todo.pop()
             for z in walk(y):
                 if z["type"] in ("VARREF", "VARXREF") and (v := at.get(z.get("varp"), {})).get("loc") and v["loc"] not in places: places.add(v["loc"]); todo += v.get("valuep", []) if v.get("isParam") else []
-        own = {n["loc"] for n in ns}; live = [m for m in t.copies if m[None] & own] or t.copies; found = [{k: m[k] for k in places if k in m} for m in live]; found = [m for m in found if m]
+        own = {x["loc"] for n in ns for x in walk(n) if "loc" in x}; live = [m for m in t.copies if m[None] & own] or t.copies; found = [{k: m[k] for k in places if k in m} for m in live]; found = [m for m in found if m]
         if all(sum(k in m and len(m[k]) for m in found) <= 1 for k in places): return [act()]
         out, before = [], kept
         for m in found:
@@ -936,7 +970,7 @@ def kinds(t, at):
         if op == "CONCAT" and None not in (w := [x for x, _ in two("lhsp", "rhsp")]): return sum(w), False
         if op in ("STREAML", "STREAMR"): return kind(n["lhsp"][0])[0], False
         if op in STILL and n.get("lhsp"): return kind(n["lhsp"][0])[0], op == "SIGNED"
-        if op in COMPARED or op.startswith(("LOG", "RED")): return 1, False
+        if op in COMPARED | {"EQCASE", "NEQCASE", "EQWILD", "NEQWILD", "INSIDE"} or op.startswith(("LOG", "RED")): return 1, False
         if op not in ("VARREF", "VARXREF") and (d := typed(n)[0]) is not None: return d if isinstance(d, tuple) else (s.width, bool(d.get("signed"))) if (s := t.wide.shape(d["addr"])) and not s.dims else (None, None)
         v = n.get("varp") if op != "FUNCREF" else (at.get(n.get("taskp"), {}).get("fvarp") or [{}])[0].get("addr")
         if op in ("VARREF", "VARXREF") and (x := here.get(at.get(v, {}).get("loc"))): return ((z.width, bool(t.wide.struct(t.wide.at.get(x["dtypep"], {})).get("signed"))) if (z := t.wide.shape(x["dtypep"])) and not z.dims else (None, None))
@@ -1058,6 +1092,11 @@ def kinds(t, at):
 
     def four(n, w, s):
         """as `worth`, with the digits x that the standard puts there: (the bits that are 1, those that are x), or None if nobody knows here. An x is a digit x or z of a number, or a bit that is not there"""
+        if (key := ("four", id(n), w, s)) not in kept: mine = kept; found = work_out(n, w, s); mine[key] = found; return found
+        return kept[key]
+
+    def work_out(n, w, s):
+        """what `four` is asked for"""
         op = n["type"]; sub = lambda k, w=w, s=s: four(n[k][0], w, s) if isinstance(n.get(k), list) and n[k] else None   # noqa: E731
 
         def fit(x, z, signed_):
@@ -1070,7 +1109,7 @@ def kinds(t, at):
             if n["name"] in ("'x", "'z"): return 0, ones(w)
             if digits := re.fullmatch(r"\??(\d+)'\??s?b([01xz]*[xz][01xz]*)", n["name"]): return fit((sum((c == "1") << k for k, c in enumerate(reversed(digits[2]))), sum((c in "xz") << k for k, c in enumerate(reversed(digits[2])))), int(digits[1]), own)
         if op in ("VARREF", "VARXREF") and (x := held(n)) and x["type"] not in ("PATTERN", "INITARRAY", "CONSARRAY") and id(n) not in forced and z:
-            k, own_ = kind(x); k, own_ = (z, own) if x["type"] == "CONST" and x["name"] in ("'x", "'z") else (k, own_)
+            k, own_ = kind(x); k, own_ = (z, own) if x["type"] == "CONST" and x["name"] in ("'x", "'z", *FILL) else (k, own_)
             return fit(four(x, max(k, z), own_), z, own) if k and own_ is not None else None
         if op in SELECTS and n["fromp"][0]["type"] == "VARREF":
             ends = [value(n[k][0]) if n.get(k) else 1 for k in (("leftp", "rightp") if op == "SELEXTRACT" else ("bitp", "widthp") if op != "SELBIT" else ("bitp",))]; d = typed(n["fromp"][0])[0]
@@ -1079,6 +1118,12 @@ def kinds(t, at):
             if all_ is None or not (r := [*map(int, d["range"].split(":"))] if d.get("range") else [all_ - 1, 0]) or last - first > 4096 or (x := four(n["fromp"][0], all_, False)) is None: return None
             at_ = [k - r[1] if r[0] >= r[1] else r[1] - k for k in (range(first, last + 1) if r[0] >= r[1] else range(last, first - 1, -1))]
             return fit((sum((x[0] >> k & 1) << j for j, k in enumerate(at_) if 0 <= k < all_), sum(((x[1] >> k & 1) if 0 <= k < all_ else 1) << j for j, k in enumerate(at_))), last - first + 1, False)
+        if op == "CONCAT":
+            each = [(kind(n[k][0])[0], k) for k in ("lhsp", "rhsp")]; a, b = (four(n[k][0], y, False) if y else None for y, k in each)
+            return None if None in (a, b) else fit(tuple(x << each[1][0] | y for x, y in zip(a, b)), each[0][0] + each[1][0], False)
+        if op == "REPLICATE":
+            many, k = value(n["countp"][0]), kind(n["srcp"][0])[0]; a = four(n["srcp"][0], k, False) if k and many and 0 < many <= 4096 else None
+            return None if a is None else fit(tuple(sum(x << j * k for j in range(many)) for x in a), many * k, False)
         if op in STILL: k = kind(n["lhsp"][0])[0]; return fit(four(n["lhsp"][0], k, kind(n["lhsp"][0])[1]), k, op == "SIGNED") if k else None
         if op == "COND":
             c, a, b = true4(n["condp"][0]), sub("thenp"), sub("elsep")
@@ -1092,6 +1137,7 @@ def kinds(t, at):
             return (a[0] ^ b[0]) & ~x, x
         if op in ("ADD", "SUB", "MUL", "DIV", "MODDIV", "NEGATE", "POW") and any(x is not None and x[1] for x in (sub("lhsp"), sub("rhsp"))): return 0, ones(w)
         if op in ("SHIFTL", "SHIFTR") and (x := sub("lhsp")) and x[1]: k = value(n["rhsp"][0]); return None if k is None or not 0 <= k <= 4096 else tuple((y << k if op == "SHIFTL" else y >> k) & ones(w) for y in x)
+        if op == "CLOG2" and (k := kind(n["lhsp"][0])[0]) and ((x := four(n["lhsp"][0], k, False)) is None or x[1]): return None if x is None else (0, ones(w))
         one = None   # the bit that comes out of it
         if op in COMPARES:
             (a, p), (b, q) = kind(n["lhsp"][0]), kind(n["rhsp"][0])
@@ -1100,6 +1146,8 @@ def kinds(t, at):
             if None in (x, y): return None
             if x[1] or y[1]: known_ = ~(x[1] | y[1]) & (x[0] ^ y[0]); one = (int(x == y) if op == "EQCASE" else int(x != y)) if op.endswith("CASE") else (int(op == "NEQ") if op in ("EQ", "NEQ") and known_ else "x")
         elif op == "LOGNOT": c = true4(n["lhsp"][0]); one = c if c in ("x", "?") and c is not True else int(not c)
+        elif op == "LOGIF": a, b = true4(n["lhsp"][0]), true4(n["rhsp"][0]); one = 1 if a is False or b is True else "?" if "?" in (a, b) else "x" if "x" in (a, b) else 0
+        elif op == "LOGEQ": a, b = true4(n["lhsp"][0]), true4(n["rhsp"][0]); one = "?" if "?" in (a, b) else "x" if "x" in (a, b) else int(a is b)
         elif op in ("LOGAND", "LOGOR"): c = true4(n["lhsp"][0]), true4(n["rhsp"][0]); stop = op == "LOGOR"; one = int(stop) if any(x is stop for x in c) else "?" if "?" in c else "x" if "x" in c else int(not stop)
         elif op in ("REDAND", "REDOR", "REDXOR", "REDXNOR"):
             k, _ = kind(n["lhsp"][0]); x = four(n["lhsp"][0], k, False) if k else None
@@ -1200,12 +1248,12 @@ def partly(t, every, at, alone_, there, note):
 
     def asked_(root, x, at):
         """x is in a condition of root, or root is one itself"""
-        return id(root) in at["ways"] or any(y["type"] == "COND" and any(z is x for z in walk(y["condp"][0])) for y in walk(root))
+        return id(root) in at["ways"] or id(root) in at.get("asked", ()) or any(y["type"] == "COND" and any(z is x for z in walk(y["condp"][0])) for y in walk(root))
 
     def conditions(root, at):
         """[expression] of the conditions that Verilator has to decide to work out this one: those of the `?:` that are reached"""
         todo = [root]
-        if id(root) in at["ways"]: yield root
+        if id(root) in at["ways"] or id(root) in at.get("asked", ()): yield root   # asked: in a function that is worked out before the circuit is there
         while todo:
             x = todo.pop(); inside = parts(x)
             if x["type"] == "COND": yield (c := x["condp"][0]); k = at["true4"](c); inside = [c, *(x["thenp"] if k in (True, "?", "x") else ()), *(x["elsep"] if k in (False, "?", "x") else ())]
@@ -1214,11 +1262,21 @@ def partly(t, every, at, alone_, there, note):
     def asks(n):
         """the conditions of n in this copy that the standard has as an x: Verilator takes them as true. What is not there is a note about itself (PART_READ)"""
         for c in conditions(n, there):
-            if there["true4"](c) == "x": outside = [x for x in walk(c) if x["type"] in SELECTS and x["loc"] not in taken and x["loc"] not in landed]; note(PART_READ if outside and not digits(c) else UNKNOWN, (outside or [c])[0] if not digits(c) else c)
+            if (k := there["true4"](c)) == "x" or k == "?" and digits(c): outside = [] if digits(c) else [x for x in reached_from(c) if x["type"] in SELECTS]; outside = [x for x in outside if x["loc"] not in taken and x["loc"] not in landed] or outside; note(PART_READ if outside else UNKNOWN, (outside or [c])[0])
 
-    def digits(n, seen=()):
-        """there is a digit x or z in what n is made of"""
-        return any(x["type"] == "CONST" and DIGIT.search(x["name"]) or x["type"] in ("VARREF", "VARXREF") and x.get("varp") not in seen and (y := there["held"](x)) and digits(y, (*seen, x["varp"])) for x in walk(n))
+    def reached_from(n):
+        """the nodes of n, and those of the parameters that it is made of"""
+        todo, seen = [n], set()
+        while todo:
+            for x in walk(todo.pop()):
+                yield x
+                if x["type"] in ("VARREF", "VARXREF") and (y := there["held"](x)) and id(y) not in seen: seen.add(id(y)); todo.append(y)
+
+    def digits(n, seen=None):
+        """there is a digit x or z in what n is made of. seen: the values of the parameters already looked at"""
+        seen = set() if seen is None else seen
+        if id(n) in seen: return False
+        seen.add(id(n)); return any(x["type"] == "CONST" and DIGIT.search(x["name"]) or x["type"] in ("VARREF", "VARXREF") and (y := there["held"](x)) and digits(y, seen) for x in walk(n))
 
     outer = {id(b): a for a, b in (parts(n) for n in walk({"alone": alone_}) if n.get("type") == "DOT" and len(parts(n)) == 2)}   # what a field is taken from, in the tree where they are still so
 
@@ -1242,7 +1300,7 @@ def partly(t, every, at, alone_, there, note):
         if x["type"] in SELECTS and (x["loc"] in landed or x["loc"] in taken) and (x["fromp"][0]["type"] != "VARREF" or x["loc"] not in landed or x["type"] != "SELBIT"): at["copies"]([x], lambda x=x: look(x, at))
     _, _, value = kinds(t, there)
     for n in alone_:
-        if id(n) in there["ways"] or any(x["type"] == "COND" for x in walk(n)): there["copies"]([n], lambda n=n: asks(n))
+        if id(n) in there["ways"] or id(n) in there["asked"] or any(x["type"] == "COND" for x in walk(n)): there["copies"]([n], lambda n=n: asks(n))
         for x in walk(n):
             if x["type"] in SELECTS and x["loc"] not in taken and x["loc"] not in landed: there["copies"]([n], lambda n=n, x=x: look(x, there, True, n))
 
@@ -1725,16 +1783,16 @@ def wider(n):
 
 
 def cuts(t):
-    """{place of an index: [(its expression, the bits that the array needs)]} for the indexes that have more bits than that, from the tree of the pass `width`: later Verilator moves the cut inside of the
+    """{place of an index: [(its expression, the bits that the array needs, how many elements it has (elements_of), its shape)]} for the indexes that have more bits than that, from the tree of the pass `width`: later Verilator moves the cut inside of the
     expression, and nobody can see any more that `m[i + 1]` had 32 bits. All the copies that a `generate` makes have the same place"""
     if t.selects is None:
-        t.selects, t.turns, t.outlines = {}, {}, {}; source = {}; t.wide = type(t)(t.dumped("width"), last=True); rounds(t.wide)
+        t.selects, t.turns, t.outlines = {}, {}, {}; source, sorted_ = {}, {}; t.wide = type(t)(t.dumped("width"), last=True); rounds(t.wide)
         for m, n in ((m, n) for v in t.written().values() if isinstance(v, list) for m in v if isinstance(m, dict) for n in walk(m)):   # each copy of a module has its own values, and each round of a `generate for`
             if n["type"] in SELECTS and n.get("bitp"): source.setdefault((m.get("name"), n["loc"]), []).append(n["bitp"][0])
         for m, x in ((m, x) for v in t.wide.root.values() if isinstance(v, list) for m in v if isinstance(m, dict) for x in alive(t.wide, m)):
             if x["type"] not in ("SEL", "ARRAYSEL"): continue
             found, all_ = [], (x, *chain(x))   # a bit of an element of a vector, a field of it: later only one selection is left of them all
-            for y in all_: found += [f for written in worth_there(t.wide, y, source.get((m.get("name"), y["loc"]), ())) if (f := cut(t.wide, y, {y["loc"]: written})) and f not in found]
+            for y in all_: found += [f for written in worth_there(t.wide, y, source.get((m.get("name"), y["loc"]), ()), sorted_) if (f := cut(t.wide, y, {y["loc"]: written})) and (f := (*f, elements_of(t.wide, y))) not in found]
             for shape in dict.fromkeys(outline(t.wide, y) for y in all_):
                 if found: t.selects.setdefault(x["loc"], []).extend((*f, shape) for f in found)
                 else: t.outlines.setdefault(x["loc"], set()).add(shape)   # in this copy the index fits
@@ -1752,9 +1810,9 @@ def fields(t):
         cuts(t); t.inner = {}; w = t.wide
         for x in alive(w, w.root):
             if x["type"] != "SEL" or x["fromp"][0]["type"] != "SEL": continue
-            whole, many = width(w, x["fromp"][0]), width(w, x); low, high = span(w, x["lsbp"][0], lambda *_: None); f, base = x["fromp"][0], 0
+            whole, many = width(w, x["fromp"][0]), width(w, x); low, high = place_of(w, x); f, base = x["fromp"][0], 0
             if not whole or not many or 0 <= low and high + many <= whole: continue
-            while f["type"] == "SEL": k = span(w, f["lsbp"][0], lambda *_: None); base = None if base is None or k[0] != k[1] else base + k[0]; f = f["fromp"][0]
+            while f["type"] == "SEL": k = place_of(w, f); base = None if base is None or k[0] != k[1] else base + k[0]; f = f["fromp"][0]
             t.inner.setdefault(x["loc"], set()).add((whole, many, base))
     return t.inner
 
@@ -1914,10 +1972,22 @@ def masks(n, above):
     return False
 
 
+def at_least(t, k, leaf=lambda *_: None):
+    """as `span`, for a position. A number there, and some bits taken from something, have no sign, whatever their type says: the bit 3'h4 is the fourth, not the one before the first by 4"""
+    low, high = span(t, k, leaf)
+    if k["type"] not in ("CONST", "SEL") or low >= 0 or k["type"] == "CONST" and number(k) is None: return low, high
+    all_ = ones(t.shape(k["dtypep"]).width); return (low & all_,) * 2 if low == high else (0, all_)
+
+
+def place_of(t, n, leaf=lambda *_: None):
+    """the smallest and the largest position of the first bit that a selection takes"""
+    return at_least(t, n["lsbp"][0], leaf)
+
+
 def unsure(t, n, leaf):
     """a number that Verilator 5.054 works out with x digits in it: written so, divided by 0, or bits taken at a number from outside of a vector"""
     if n["type"] == "SEL" and (s := t.shape(n["fromp"][0]["dtypep"])):
-        k = n["lsbp"][0]; low, high = span(t, k, leaf) if k["type"] != "CONST" or number(k) is None else (number(k) & ones(t.shape(k["dtypep"]).width),) * 2   # a number there has no sign, whatever its type says
+        low, high = place_of(t, n, leaf)
         return low == high and not 0 <= low <= s.width - t.shape(n["dtypep"]).width
     return n["type"] == "CONST" and number(n) is None and not n["name"].startswith("'") or n["type"] in ("DIV", "DIVS", "MODDIV", "MODDIVS") and span(t, n["rhsp"][0], leaf) == (0, 0)
 
@@ -1925,6 +1995,12 @@ def unsure(t, n, leaf):
 def chain(n):
     """the selections that this selection is made from (`g[i]` for `g[i][j]`)"""
     while (n := n["fromp"][0])["type"] == "SEL": yield n
+
+
+def elements_of(t, n):
+    """how many positions there are where this selection of one element, or of one bit, finds something; all those that its index may have when it is something else"""
+    s = t.shape(n["fromp"][0].get("dtypep")); k = n["bitp"][0] if n["type"] == "ARRAYSEL" else n["lsbp"][0]
+    return s.dims[0] if s and s.dims and n["type"] == "ARRAYSEL" else s.width if s and not s.dims and width(t, n) == 1 else 1 << t.shape(k["dtypep"]).width
 
 
 def begins(t, n):
@@ -1957,12 +2033,18 @@ def signed_source(n, names):
     return op == "SIGNED" or op in ("ADD", "SUB", "MUL", "DIV", "MODDIV", "AND", "OR", "XOR", "COND", "NEGATE", "NOT") and all(signed_source(x, names) for x in both)
 
 
-def worth_there(wide, x, written):
-    """of what the source writes as the index of x, once for each round of a `generate for`, what the index of this round may come from: when it is a number, those that are worth as much once they are cut"""
+def worth_there(wide, x, written, sorted_):
+    """of what the source writes as the index of x, once for each round of a `generate for`, what the index of this round may come from: when it is a number, those that are worth as much once they are cut.
+    sorted_: what this function keeps between one call and the next: {(place of the index, bits): {what is left of the number: [index]}}"""
     k = x["bitp"][0] if x["type"] == "ARRAYSEL" else x["lsbp"][0]
     if not written: return [{}]
     if k["type"] != "CONST" or number(k) is None or len(written) == 1: return written[-1:]
-    low = ones(wide.shape(k["dtypep"]).width); return [y for y in written if (v := literal(y)) is not None and v & low == number(k) & low] or written[-1:]   # none: the array does not begin at 0
+    low = ones(wide.shape(k["dtypep"]).width); key = id(written), low
+    if key not in sorted_:
+        sorted_[key] = {}
+        for y in written:
+            if (v := literal(y)) is not None: sorted_[key].setdefault(v & low, []).append(y)
+    return sorted_[key].get(number(k) & low) or written[-1:]   # none: the array does not begin at 0
 
 
 def cut(wide, x, source):
@@ -1990,8 +2072,10 @@ def fitting(t, place, index, leaf, key, array):
     asked = place, index is None, key, array
     if asked not in t.fits:
         found = t.fits[asked] = set() if index is None else {}; there = cuts(t).get(place, ())
-        for x, w, _ in [y for y in there if y[2] == array] or (there if array not in t.outlines.get(place, ()) else ()):
-            low, high = span(t.wide, x, leaf); good = low >= 0 and high < 1 << w
+        for x, w, many, _ in [y for y in there if y[3] == array] or (there if array not in t.outlines.get(place, ()) else ()):
+            low, high = span(t.wide, x, leaf)
+            if low != high and x["type"] == "SUB" and (away := number(x["rhsp"][0])) is not None: low, high = (y - away for y in span(t.wide, x["lhsp"][0], leaf))   # without a sign what is less than 0 is a number too large, and nothing is there either
+            good = low >= many - (1 << w) and high < 1 << w   # y[a - 1] of a `reg [10:1] y`: what is less than 0 becomes 15, and nothing is there either
             if index is None: found |= set() if good else {(w, low >= 1 << w or high < 0)}
             elif low == high: at = low & (1 << w) - 1; found[at] = found.get(at) or (None if good else w)   # by its value: other copies may have other parameters. One that is wrong is enough
             elif not good: found[None] = w   # the bits that are left are always the same, those that are cut are not
@@ -2009,7 +2093,31 @@ def literal(n):
 
 def scaled(t, n):
     """the position of an element of more bits (`o[p] <= d` with a `logic [15:0][1:0] o`), made by Verilator from an index with a sign as if it had none"""
-    y = n["rhsp"][0] if n["type"] == "MUL" and number(n["lhsp"][0]) is not None else {}; return y.get("type") == "EXTEND" and positive(t, y["lhsp"][0]) and span(t, y["lhsp"][0], lambda *_: None)[0] < 0
+    y = n["rhsp"][0] if n["type"] == "MUL" and number(n["lhsp"][0]) is not None else {}
+    if y.get("type") == "EXTEND" and (x := y["lhsp"][0])["type"] == "SUB" and moved(x): return any(z["type"] in ("EXTENDS", "VARREF") and positive(t, z) and span(t, z, lambda *_: None)[0] < 0 for z in walk(x))
+    return y.get("type") == "EXTEND" and positive(t, y["lhsp"][0]) and span(t, y["lhsp"][0], lambda *_: None)[0] < 0
+
+
+def moved(n):
+    """the index that Verilator has turned into a position, because the vector does not begin at 0 (n is `index - 1`) or because it goes up (`15 - index`); None if n is something that the source writes. The number that it puts there has no
+    size and no sign: one of the source without a size has a sign"""
+    if n["type"] != "SUB": return None
+    return next((n[b][0] for a, b in (("rhsp", "lhsp"), ("lhsp", "rhsp")) if n[a][0]["type"] == "CONST" and re.match(r"\?32\?h", n[a][0].get("name", ""))), None)
+
+
+TURNED = "an index made of a sum, or of a difference, in a vector that does not begin at 0 or that goes up, or before a `-:` (`q[i + n]` with a `logic [8:1] q`): for the standard it has only its own bits, and after the last number it starts again from 0; Verilator, and this circuit, work it out with more bits, and take it for one past the end"
+
+
+def turned_wide(t, every, note):
+    """see TURNED"""
+    cuts(t); w = t.wide; consts = {n["loc"]: int(m[1]) for n in every if n["type"] == "CONST" and (m := re.match(r"(\d+)'", n.get("name", "")))}
+    for x in walk(w.root):
+        if x["type"] not in ("SEL", "ARRAYSEL"): continue
+        k = x["bitp"][0] if x["type"] == "ARRAYSEL" else x["lsbp"][0]
+        while k["type"] in ("SEL", "EXTEND", "MUL"): k = k["fromp"][0] if k["type"] == "SEL" else k["lhsp"][0] if k["type"] == "EXTEND" else k["rhsp"][0]
+        if (y := moved(k)) is None or not any(z["type"] in ("ADD", "SUB", "MUL", "NEGATE", "SHIFTL") for z in walk(y)): continue
+        own = own_width(w, y, consts)
+        if own < 32 and not 0 <= (r := span(w, y, lambda *_: None))[0] <= r[1] <= ones(own): note(TURNED, x)
 
 
 def taken_from(t, place, low):

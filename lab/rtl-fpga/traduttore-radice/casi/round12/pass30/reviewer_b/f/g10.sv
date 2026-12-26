@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, rst_n, input push, pop, flush, input [15:0] d, output [15:0] q, output reg [2:0] n, output ae, af); parameter D=4, AE=1, AF=3; reg [15:0] m[0:D-1]; integer i; assign q=m[0]; wire do_push=push&&(n<D||pop), do_pop=pop&&n!=0; always @(posedge clk or negedge rst_n) if(!rst_n) begin n<=0; for(i=0;i<D;i=i+1) m[i]<={16{1'b0}}; end else if(flush) n<=0; else begin n<=n+do_push-do_pop; for(i=0;i<D;i=i+1) if(do_push && i==(n-do_pop)) m[i]<=d; else if(do_pop && i<D-1) m[i]<=m[i+1]; end assign ae=n<=AE, af=n>=AF; endmodule

@@ -1,0 +1,2 @@
+// t - clk=2
+module t(clk, reset, a, b, c, sum, cout, acc); parameter width = 8; input clk, reset; input [width-1:0] a, b; input c; output [width-1:0] sum; output cout; output [15:0] acc; reg [15:0] acc; wire [width-1:0] sum; reg [width:0] t; wire reset; always @(a or b or c) t = a + b + c; assign {cout, sum} = t; always @(posedge clk or posedge reset) begin if (reset) acc <= #1 16'h0; else acc <= #1 acc + {cout, sum}; end endmodule

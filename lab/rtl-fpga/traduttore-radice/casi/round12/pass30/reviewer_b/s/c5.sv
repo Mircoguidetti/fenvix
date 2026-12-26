@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, rst, input [7:0] d, input we, re, output reg [7:0] q, output reg e, f); reg [7:0] m[0:3]; reg [2:0] c; reg [1:0] w,r; reg [2:0] cn; always @* begin cn=c; if(we && !f) cn=cn+1; if(re && !e) cn=cn-1; end always @(posedge clk) begin if(rst) begin c<=0; w<=0; r<=0; e<=1; f<=0; end else begin c<=cn; e<=cn==0; f<=cn==4; if(we&&!f) begin m[w]<=d; w<=w+1; end if(re&&!e) begin q<=m[r]; r<=r+1; end end end endmodule

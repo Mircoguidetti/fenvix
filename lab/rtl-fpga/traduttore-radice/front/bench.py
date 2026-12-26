@@ -23,7 +23,7 @@ import abbassa  # noqa: E402
 import interprete as interpreter1  # noqa: E402
 import interprete2 as interpreter2  # noqa: E402
 from netlist import ports  # noqa: E402
-from tree import NoReference  # noqa: E402
+from tree import NoReference, number  # noqa: E402
 
 LIBRARY = r"""
 #include "Vt__pch.h"
@@ -183,7 +183,7 @@ class Reference:
                           "inputs": " ".join(f"in(p, {members_of[n]});" for n, _ in self.inputs), "outputs": " ".join(f"out(p, {members_of[n]});" for n, _ in self.outputs),
                           "state": " ".join(f"out(p, {where[v]});" for v in self.state), "latches": " ".join(f"out(p, {where[v]});" for v in self.unkept), "set": " ".join(f"in(p, {where[v]});" for v in self.state)}
         self.registers = {(v, k): net.shape(v).width for v, k in net.live if v in self.state}
-        self.aims = aimed(fnx)
+        self.aims, self.numbers = aimed(fnx), written_numbers(net)
         path = os.path.join(folder, "bench-" + hashlib.sha1(text.encode()).hexdigest()[:10])
         if not os.path.exists(path + ".so"):   # the same circuit with other periods has the same model
             with open(path + ".cpp", "w") as h: h.write(text)
@@ -276,6 +276,7 @@ def random_value(r, w):
     k = r.random()
     if k < 0.65: return r.getrandbits(w)
     if k < 0.75: return r.getrandbits(w) & r.getrandbits(w) & r.getrandbits(w)
+    if k < 0.85: n, x, all_ = r.randrange(w), r.getrandbits(w), (1 << w) - 1; return r.choice((1 << n, x >> n << n, x >> n, all_ ^ 1 << n, (1 << n) - 1, x >> n << n | 1 << n))   # one bit alone, or nothing above it, or below: a priority encoder has a result for each place
     return (r.choice((0, 0, 0, 1 << w, 1 << w, 1 << w - 1)) + r.choice((0, 0, 0, 1, -1, 2, -2))) & (1 << w) - 1
 
 
@@ -295,23 +296,52 @@ def aimed(fnx, limit=20000):
                 n = fnx.larghezze[a]; first, last = max(low, at), min(low + w, at + n)
                 if first < last: aim(a, first - at, last - first, value >> first - low & (1 << last - first) - 1, found)
                 at += n
+        elif op in ("and", "or", "xor", "add", "sub") and (a := constant(args[1])) is not None or op in ("and", "or", "xor", "add") and (a := constant(args[0])) is not None:   # `(adr & 32'hffff0000) == BASE`, `adr - BASE < SIZE`
+            x = args[0] if constant(args[1]) is not None else args[1]; k, all_ = a >> low, (1 << w) - 1
+            if op in ("add", "sub"):
+                if not low: aim(x, 0, w, (value - k if op == "add" else value + k) & all_, found)
+            elif op == "xor": aim(x, low, w, (value ^ k) & all_, found)
+            elif not (value & ~k if op == "and" else k & ~value) & all_:   # the other bits may be anything
+                free = (k if op == "and" else ~k) & all_; at = 0
+                while free >> at:
+                    while not free >> at & 1: at += 1
+                    n = 1
+                    while free >> at + n & 1: n += 1
+                    aim(x, low + at, n, value >> at & (1 << n) - 1, found); at += n
+        elif op == "sub" and (a := constant(args[0])) is not None and not low: aim(args[1], 0, w, a - value & (1 << w) - 1, found)
+        elif op == "not": aim(args[0], low, w, ~value & (1 << w) - 1, found)
         elif op == "mux" and (i, low, w, value) not in seen and len(seen) < limit:
             seen.add((i, low, w, value))
             for a in args[1:]: keep(a, low, w, value)
 
+    def constant(i): return fnx.nodi[i][3][0] if i in fnx.nodi and fnx.nodi[i][0] == "const" else None
+
     def keep(*what):
         found = {}; aim(*what, found)
         for leaf, x in found.items(): out[leaf].add(tuple(x))
-    for op, _, args, _ in fnx.nodi.values():
-        if op in ("eq", "ne", "ult", "ule", "slt", "sle"):
-            for a, b in (args, args[::-1]):
-                if fnx.nodi.get(a, "?")[0] == "const" and fnx.nodi.get(b, "?")[0] != "const": keep(b, 0, fnx.larghezze[b], fnx.nodi[a][3][0])
+    for k, (op, _, args, _) in enumerate(fnx.nodi.values()):
+        if op not in ("eq", "ne", "ult", "ule", "slt", "sle", "ugt", "uge", "sgt", "sge"): continue
+        w = fnx.larghezze[args[0]]
+        for a, b in (args, args[::-1]):
+            if (x := constant(a)) is not None and constant(b) is None:
+                for d in (0,) if op in ("eq", "ne") else (0, 1, -1): keep(b, 0, w, x + d & (1 << w) - 1)   # at the limit, and on both sides of it
+        if w > 4 and constant(args[0]) is constant(args[1]) is None:   # two things that change: by chance they would never be equal
+            for x in (random.Random(f"{k} {n}").getrandbits(w) for n in range(2)): keep(args[0], 0, w, x); keep(args[1], 0, w, x)
     return {leaf: sorted(x) for leaf, x in out.items()}
 
 
-def chosen_value(r, w, aims):
-    """random_value, half of the times with the bits of one of the aims"""
+def written_numbers(net):
+    """{width: the numbers of that width in the tree that Verilator has written}: the aims come from our own translation, and a comparison that it has lost would not be there"""
+    out = collections.defaultdict(set)
+    for n in net.tree.at.values():
+        if n["type"] == "CONST" and (x := number(n)) is not None and (s := net.tree.shape(n.get("dtypep"))) and not s.dims and s.width > 2: out[s.width].add(x & (1 << s.width) - 1)
+    return {w: sorted(x - {0, (1 << w) - 1}) for w, x in out.items()}
+
+
+def chosen_value(r, w, aims, numbers=None):
+    """random_value, half of the times with the bits of one of the aims. numbers: as written_numbers says"""
     x = random_value(r, w)
+    if numbers and numbers.get(w) and r.random() < 0.1: x = r.choice(numbers[w])
     if aims and r.random() < 0.5: mask, bits = r.choice(aims); x = x & ~mask | bits
     return x
 
@@ -416,7 +446,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
         for n in still: d[n] = ref.now[n]
         for n, w in data:
             if n in resets: d[n] = ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter or 2 * k > ticks else 0.05))   # a reset changes rarely, so that the circuit also runs, then often
-            else: d[n] = ref.now[n] if k % 3 and r.random() < 0.7 else chosen_value(r, w, ref.aims.get(n))   # two ticks out of three most inputs stay as they are: what is wrong because of one that has changed alone is seen only there
+            else: d[n] = ref.now[n] if k % 3 and r.random() < 0.7 else chosen_value(r, w, ref.aims.get(n), ref.numbers)   # two ticks out of three most inputs stay as they are: what is wrong because of one that has changed alone is seen only there
         return d
 
     def outputs(x):
@@ -464,7 +494,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
             for v, (_, _, words, w) in zip(ref.state, ref.layout.fields):
                 r = random.Random(f"{seed} {k} {net.names[v]}")   # the same values for every model that has this variable
                 if v in net.memory_ids and words > LARGE: new[v] = [r.getrandbits(w) for _ in range(words)] if k == 1 else old[v]
-                else: new[v] = [old[v][j] if (v, j) in held or v not in net.memory_ids and (v, j) not in net.live or r.random() < 0.2 else chosen_value(r, w, ref.aims.get(net.state_ids.get((v, j)))) for j in range(words)]
+                else: new[v] = [old[v][j] if (v, j) in held or v not in net.memory_ids and (v, j) not in net.live or r.random() < 0.2 else chosen_value(r, w, ref.aims.get(net.state_ids.get((v, j))), ref.numbers) for j in range(words)]
             ref.write_state(new); new = ref.read_state()
             for side in (ours, second) if second else (ours,): side.align(new)
         for u in range(last + 1, t):

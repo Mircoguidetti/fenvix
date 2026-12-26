@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,rst_n,input [2:0] div,input [7:0] d,output reg [7:0] q,output reg [3:0] n,output co); reg [2:0] c; reg t; wire wrap=c>=div; always @(posedge clk or negedge rst_n) if(!rst_n) begin c<=0; t<=0; end else if(wrap) begin c<=0; t<=~t; end else c<=c+1; reg byp; always @(negedge clk or negedge rst_n) if(!rst_n) byp<=1; else byp<=div==0; assign co=byp?clk:t; always @(posedge co or negedge rst_n) if(!rst_n) begin q<=0; n<=0; end else begin q<=q^d; n<=n+1; end endmodule

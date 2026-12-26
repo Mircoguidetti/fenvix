@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,rst_n,input we,input [8:0] a,b,input [31:0] d,output reg [31:0] q); reg [31:0] m[0:511]; integer i; always @(posedge clk or negedge rst_n) if(!rst_n) begin for(i=0;i<512;i=i+1) m[i]<=0; q<=0; end else begin if(we) m[a]<=d; q<=m[b]; end endmodule

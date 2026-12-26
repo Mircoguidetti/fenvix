@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, input rst, input [255:0] d, input [4:0] be, input [7:0] sh, input v, output reg [255:0] q, output reg [7:0] pc, output reg eq, output [31:0] f); reg [255:0] k; wire [511:0] dd={d,q}; wire [511:0] sd=dd>>{be,3'b0}; integer i; always @* begin pc=0; for(i=0;i<256;i=i+8) pc=pc+q[i+:8]; end always @(posedge clk) if(rst) begin q<=0; k<=256'h1; eq<=0; end else if(v) begin q<=sd[255:0]; k<=(k<<sh)|(k>>(9'd256-sh)); eq<=(q^k)>d; end assign f=k[{sh[7:5],5'd0}+:32]; endmodule

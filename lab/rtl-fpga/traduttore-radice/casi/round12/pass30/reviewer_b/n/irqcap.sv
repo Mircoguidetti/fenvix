@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,rst_n,input [3:0] irq,input [3:0] ack,output [3:0] pend,output reg [1:0] id); genvar i; reg [3:0] f,s; for(i=0;i<4;i=i+1) begin:c wire rn=rst_n&~ack[i]; always @(posedge irq[i] or negedge rn) if(!rn) f[i]<=0; else f[i]<=1; end always @(posedge clk or negedge rst_n) if(!rst_n) s<=0; else s<=f; assign pend=s; always @* casez(s) 4'b???1:id=0; 4'b??10:id=1; 4'b?100:id=2; default:id=3; endcase endmodule

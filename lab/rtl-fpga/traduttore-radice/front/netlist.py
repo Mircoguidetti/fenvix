@@ -172,6 +172,8 @@ class Netlist:
         called = lambda names: {v for v, n in self.names.items() if n in names}   # noqa: E731
         if self.raced: out.append((f"{len(self.raced)} values that depend on the order that Verilator gives to the processes: {first(self.names[v] for v in self.raced)}", self.raced))
         if self.begun: out.append((f"processes that start before the first clock edge, because their signal is active from the beginning: {some(self.begun)}", written(p for p in self.edge if place(p.node) in self.begun)))
+        quiet = [p for p in self.edge if p.senses and place(p.node) not in self.begun and all(s.kind == "CHANGED" and self.quiet(s) for s in p.senses)]
+        if quiet: out.append((f"a process with a list of signals that never change (`wire w = a & !a; always @(w) ...`): the usual Verilator runs it once at the beginning (V3Const.cpp), with -O0 or with public variables it never does, and nor does this circuit: {some(place(p.node) for p in quiet)}", written(quiet), {""}))
         lost = self.lost_starts()
         if lost: out.append((f"processes that start before the first clock edge with -O0, because their signal is active from the beginning; the usual Verilator knows that it never changes and takes them away: {first({x for x, _ in lost})}", {v for _, vs in lost for v in vs}, {"only with -O0"}))
         soon = self.early_reads()
@@ -256,7 +258,7 @@ class Netlist:
             if alike: alike -= self.downstream(about or written(lines.get(line, ())), False)   # what is made from the wrong value is known already; what is left are other calculations equal to this one
             if alike: what += f"; the same calculation is also in {first(self.names[v] for v in alike)}"; about = (about or written(lines.get(line, ()))) | alike
             for v in about: wrong.setdefault(v, set()).update(models)
-            out.append((f"{line}: {what}" + (EVERYWHERE if len(models) == 3 else f" ({models[0]})" if "" not in models else ""), about or (written(lines.get(line, ())) if known else about), set(models)))   # names: None is what goes into no variable, as what is printed. The line only for the variables that Verilator has made for itself: other things may be written on it
+            out.append((f"{line}: {what}" + (EVERYWHERE if len(models) == 3 else f" ({', '.join(sorted(models))})" if "" not in models else ""), about or (written(lines.get(line, ())) if known else about), set(models)))   # names: None is what goes into no variable, as what is printed. The line only for the variables that Verilator has made for itself: other things may be written on it
         self.wrong = {v for v, models in wrong.items() if len(models) == 3} | kept | set(close) | set(reopened); texts = {}   # these latches may keep a passing value in all of them
         for p in everybody:
             if any(x.endswith(SMALLEST) for x in p.runner.odd) or any(x and place({"loc": x}) in self.overflowing for x in self.places(p)): self.wrong |= p.runner.writes.keys()
@@ -513,6 +515,11 @@ class Netlist:
             self.ringed = {v: group[made[0]] for v, made in makers.items()}; many = sorted(group.values()); self.crowded = {a for a, b in zip(many, many[1:]) if a == b}
         return self.ringed
 
+    def quiet(self, s):
+        """a signal that starts processes, made by logic, has always the same value"""
+        g = self.g; x = self.signal(self.free, s); seen = {i for i in g.support(x)}
+        return any(g.nodes[i][0] == "ref" and self.by_variable.get(g.nodes[i][3][0]) for i in g.support(s.node)) and g.never(g.op("ne", 1, [x, g.const(g.compute(x, dict.fromkeys(seen, 0), None), g.width(x))]))
+
     def lost_starts(self):
         """[(place, variables)] of the processes that with -O0 start before the first clock edge, and that are not in this tree any more, or not with all their signals: Verilator has seen that a signal never
         changes. The tree of the same circuit with -O0 still has them, and there the same rules as for ours say which ones start"""
@@ -718,7 +725,7 @@ class Netlist:
             elif kinds <= EDGES: p.senses = [self.sense(s) for s in senses]; self.edge.append(p)
             else: raise Stop(f"{place(n)}: a process that starts on {'/'.join(sorted(kinds))} is not supported")
 
-    def runner(self): return Runner(self.tree, self.g, self.junk)
+    def runner(self): r = Runner(self.tree, self.g, self.junk); r.settled = self.settled; return r
 
     def sense(self, s):
         r, nowhere = self.runner(), State(self.g.const(1, 1)); hidden = {v for v, _ in self.hidden(s)}
@@ -764,7 +771,9 @@ class Netlist:
             later = {v for v in self.written(p.node, "RD") if ends.get(v, 0) > k or v in waiting}
             if later: self.unsure_starts |= {self.names[v] for v in later}   # its value here is the one from before, but Verilator may already have put the last one in its place
             late.append((r, s)); waiting |= {*s.later, *s.array_later}
-            if k < self.statics: declared = values, arrays
+            if k < self.statics: declared = values, arrays   # what the signals that start processes had before
+            if k + 1 == self.statics:   # the default of a port that is connected counts for nothing: who reads the port reads the wire
+                joined = {v for q in self.comb if q.node.get("keyword") == "cont_assign" for v in self.written(q.node)}; values, arrays = ({v: x for v, x in now.items() if v not in joined} for now in (values, arrays))
         driven = {v for p in self.comb + self.edge for v in self.written(p.node)}
         wires = {v for p in self.comb for v in self.written(p.node)}
 
@@ -1015,6 +1024,11 @@ class Netlist:
     def definition(self, v, low, w): return self.g.concat([self.constant_bits(v, a, b - a) if p is None else self.driven(p, v, a, b - a) for a, b, p in reversed(self.cuts(v, low, w))])
 
     # ---------- latches
+    def settled(self, v, x):
+        """x, the value that a process has given to v so far, without the old value of v, if every path that would leave it there can never be taken (a `case` that lists every value). None if it may be needed"""
+        g = self.g; own = [i for i in g.support(x) if g.nodes[i][0] == "ref" and g.nodes[i][3][0] == v]
+        return g.replace(x, {i: g.const(0, g.width(i)) for i in own}) if self.keeps(x, own, v, 0) and g.never(self.reached(x, set(own), {})) else None
+
     def find_latches(self, p):
         """a combinational process that on some path does not write a variable leaves its old value there. If that path can never be taken (a `case` that lists
         every value) the old value is not needed; otherwise the variable is a latch"""
@@ -1091,6 +1105,9 @@ class Netlist:
         op, _, args, _ = g.nodes[x]
         if x in own: r = g.const(1, 1)
         elif op == "mux": r = g.either(g.both(args[0], self.reached(args[1], own, memo, choosing)), g.both(g.invert(args[0]), self.reached(args[2], own, memo, choosing))); r = g.either(self.reached(args[0], own, memo, True), r) if choosing else r
+        elif op in ("and", "or") and g.width(x) == 1:   # `c ? x : 0` of one bit is c & x: the other operand says when it counts
+            r = g.const(0, 1)
+            for a, b in (args, args[::-1]): r = g.either(r, g.both(self.reached(a, own, memo, choosing), g.const(1, 1) if any(i in own for i in g.support(b)) else b if op == "and" else g.invert(b)))
         else:
             r = g.const(0, 1)
             for a in args: r = g.either(r, self.reached(a, own, memo, choosing))

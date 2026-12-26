@@ -1,0 +1,2 @@
+// t - ca=2,cb=6@1
+module t(input ca, cb, rst_n, input sel, input [7:0] d, output reg [7:0] q); reg a1,a2,b1,b2; wire ck=(ca&a2)|(cb&b2); always @(posedge ca or negedge rst_n) if(!rst_n) a1<=0; else a1<=~sel&~b2; always @(negedge ca or negedge rst_n) if(!rst_n) a2<=0; else a2<=a1; always @(posedge cb or negedge rst_n) if(!rst_n) b1<=0; else b1<=sel&~a2; always @(negedge cb or negedge rst_n) if(!rst_n) b2<=0; else b2<=b1; always @(posedge ck or negedge rst_n) if(!rst_n) q<=0; else q<=q+d; endmodule

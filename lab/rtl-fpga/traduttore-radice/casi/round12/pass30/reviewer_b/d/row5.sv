@@ -1,0 +1,4 @@
+// t - clk=2
+module t(input clk, input rst, input [3:0] s, input [31:0] d, output logic [31:0] h); logic [31:0] w[16]; logic [31:0] a,b,c,dd,e; logic [6:0] n; function automatic [31:0] rotl(input [31:0] x, input int k); return (x<<k)|(x>>(32-k)); endfunction
+ logic [31:0] f,k,nw; always_comb begin if(n<20) begin f=(b&c)|(~b&dd); k=32'h5a827999; end else if(n<40) begin f=b^c^dd; k=32'h6ed9eba1; end else if(n<60) begin f=(b&c)|(b&dd)|(c&dd); k=32'h8f1bbcdc; end else begin f=b^c^dd; k=32'hca62c1d6; end nw=rotl(w[13]^w[8]^w[2]^w[0],1); end
+ always_ff @(posedge clk) if(rst) begin n<=0; {a,b,c,dd,e}<=160'h67452301efcdab8998badcfe10325476c3d2e1f0; end else begin if(n<16) w[n[3:0]]<=d; else begin for(int i=0;i<15;i++) w[i]<=w[i+1]; w[15]<=nw; end {a,b,c,dd,e}<={rotl(a,5)+f+e+k+(n<16?d:nw),a,rotl(b,30),c,dd}; n<= n==79?0:n+1; end assign h=a^e; endmodule

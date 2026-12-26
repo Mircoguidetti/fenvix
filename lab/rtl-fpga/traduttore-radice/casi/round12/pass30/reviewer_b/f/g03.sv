@@ -1,0 +1,2 @@
+// t - clk=2
+module dp(input clk, input wea, web, input [3:0] a, b, input [7:0] da, db, output reg [7:0] qa, qb); reg [7:0] r[15:0]; always @(posedge clk) begin if(wea) begin r[a]<=da; qa<=da; end else qa<=r[a]; end always @(posedge clk) begin if(web) begin r[b]<=db; qb<=db; end else qb<=r[b]; end endmodule module t(input clk, input wea, web, input [3:0] a, b, input [7:0] da, db, output [7:0] qa, qb); dp u(.clk(clk),.wea(wea),.web(web&(a!=b)),.a(a),.b(b),.da(da),.db(db),.qa(qa),.qb(qb)); endmodule

@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,rst_n,input [3:0] iv,input [3:0][5:0] rd,rs1,rs2,input [3:0] wv,input [3:0][5:0] wr,output logic [3:0] go,output logic [63:0] busy); logic [63:0] nb; always_comb begin nb=busy; for(int i=0;i<4;i++) if(wv[i]) nb[wr[i]]=0; go=0; for(int i=0;i<4;i++) begin if(iv[i]&&!nb[rs1[i]]&&!nb[rs2[i]]&&!nb[rd[i]]) begin go[i]=1; nb[rd[i]]=1; end else if(iv[i]) break; end end always_ff @(posedge clk or negedge rst_n) if(!rst_n) busy<=0; else busy<=nb; endmodule

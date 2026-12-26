@@ -5,7 +5,7 @@ convertitore (`lab/rtl-fpga/fase1/fnxir/converti.py`) traduce sbagliate senza av
 risultato giusto: non bastano né fermarsi con un messaggio né ripiegare su Verilator. 0 €. Non si toccano `converti.py`, `n5-clock/`,
 `g1-g2/`, `g0-u0/`, `fase1/`: il traduttore nuovo sta in `lab/rtl-fpga/traduttore-radice/front/`. L'innesto è un passo dopo, con il sì di Mirco.
 
-> **Stato al 26/12/2026: NON FINITO, mancano due letture di fila senza difetti nostri** (la regola è in `COME-FINIRE.md`, decisa il 26/12). Le prime ventinove letture del giro 12 non erano pulite; i loro rilievi, e quelli di una ricerca a parte, sono corretti. La trentesima lettura e le corse su GitHub devono ancora dirlo.
+> **Stato al 26/12/2026: NON FINITO, mancano due letture di fila senza difetti nostri** (la regola è in `COME-FINIRE.md`, decisa il 26/12). Le prime trenta letture del giro 12 non erano pulite; i loro rilievi, e quelli di una ricerca a parte, sono corretti. La trentunesima lettura e le corse su GitHub devono ancora dirlo.
 > A che punto è ogni cosa: `CONSEGNA.md`. Finché il giro 12 non è pulito gli "0 sbagliati in silenzio" qui sotto valgono per i circuiti provati, non per il Verilog in generale.
 
 ## Cosa ha verificato / cosa NON ha verificato
@@ -77,17 +77,17 @@ nello stesso ordine in cui lo segue il modello di Verilator (`moment.py`) e scri
 
 | File di `front/` | Cosa fa | Righe |
 | --- | --- | --- |
-| `tree.py` | lancia Verilator, legge l'albero, forme dei tipi, quali cicli restano nel Verilator di un cliente | 299 |
-| `cxx.py` | dove il C++ di Verilator non vale quello che dice il suo albero (dall'ottava lettura) | 330 |
-| `standard.py` | dove Verilator, e noi con lui, non fa quello che dice lo standard (dalla dodicesima lettura) | 2.102 |
+| `tree.py` | lancia Verilator, legge l'albero, forme dei tipi, quali cicli restano nel Verilator di un cliente | 298 |
+| `cxx.py` | dove il C++ di Verilator non vale quello che dice il suo albero (dall'ottava lettura) | 331 |
+| `standard.py` | dove Verilator, e noi con lui, non fa quello che dice lo standard (dalla dodicesima lettura) | 2.210 |
 | `early.py` | quali divisioni della sorgente Verilator ha tolto, processo per processo (dall'undicesima lettura) | 105 |
-| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 821 |
+| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 824 |
 | `graph.py` | le operazioni, con le semplificazioni (anche quelle che fanno costare meno il circuito nel motore) | 707 |
 | `schedule.py` | in che ordine Verilator fa partire i processi, letto dal suo albero | 132 |
 | `moment.py` | quanto valgono i fili in un momento del tick | 255 |
-| `netlist.py` | registri, latch, memorie, clock, reset, ordine dei fronti, scrittura del FNX-IR | 2.149 |
-| `bench.py`, `check.py` | il giudice: modello di Verilator e FNX-IR fianco a fianco | 725 |
-| `by_hand.py`, `cost.py`, `covered.py`, `exam.py`, `fuzz.py`, `gen_beyond.py`, `gen_chain.py`, `gen_clocks.py`, `gen_corners.py`, `gen_first.py`, `gen_given.py`, `gen_idle.py`, `gen_init.py`, `gen_mix.py`, `gen_moments.py`, `gen_order.py`, `gen_rare.py`, `gen_twice.py`, `gen_zero.py`, `guarded.py`, `known.py`, `mutants.py`, `other_simulator.py`, `past_end.py`, `public.py`, `regress.py`, `sample.py`, `scale.py`, `standard_check.py`, `table.py`, `test_bounds.py`, `test_graph.py`, `typed_check.py`, `variants.py`, `witness.py` | le prove | 3.585 |
+| `netlist.py` | registri, latch, memorie, clock, reset, ordine dei fronti, scrittura del FNX-IR | 2.166 |
+| `bench.py`, `check.py` | il giudice: modello di Verilator e FNX-IR fianco a fianco | 757 |
+| `by_hand.py`, `cost.py`, `covered.py`, `exam.py`, `fuzz.py`, `gen_beyond.py`, `gen_chain.py`, `gen_clocks.py`, `gen_corners.py`, `gen_first.py`, `gen_given.py`, `gen_idle.py`, `gen_init.py`, `gen_mix.py`, `gen_moments.py`, `gen_order.py`, `gen_rare.py`, `gen_twice.py`, `gen_zero.py`, `guarded.py`, `known.py`, `mutants.py`, `other_simulator.py`, `past_end.py`, `public.py`, `regress.py`, `sample.py`, `scale.py`, `standard_check.py`, `table.py`, `test_bounds.py`, `test_graph.py`, `typed_check.py`, `variants.py`, `witness.py` | le prove | 3.588 |
 
 **Regole.**
 - R1. **Mai indovinare.** Un nodo dell'albero che il traduttore non conosce ferma con riga e motivo. Non c'è un ramo "altrimenti".
@@ -174,7 +174,7 @@ In più: caricare la memoria da file (`$readmemh`) non è nei conti, perché i f
 ## 4. Il giudice
 
 - Riferimento: i file **originali** compilati da Verilator con le opzioni del progetto; il C++ viene dalla stessa corsa dell'albero, ma lo esegue il C++, non noi.
-- Ingressi e stati a caso, ma metà delle volte con i valori che il circuito cerca (`bench.aimed`: i numeri con cui fa un confronto, seguiti all'indietro fino a ingressi e registri): uno stato
+- Ingressi e stati a caso, ma metà delle volte con i valori che il circuito cerca (`bench.aimed`: i numeri con cui fa un confronto, seguiti all'indietro fino a ingressi e registri, anche dietro una maschera o una somma con una costante; per `<` e `<=` anche il numero prima e quello dopo; una volta su dieci un numero preso dall'albero di Verilator, così un confronto perso da noi si vede lo stesso): uno stato
   con un bit acceso su otto, o un'istruzione, a caso non uscirebbe quasi mai.
 - A ogni tick si confrontano tutte le uscite prima del fronte e tutti i registri e le memorie dopo. Una differenza si annota e poi si rimette il valore di Verilator, così un errore
   non ne nasconde un altro.
@@ -330,3 +330,4 @@ Tutte STIMATE.
 | 12, ventisettesima lettura | `gstack/100`: 1 critico, 1 medio, 3 bassi, 4 avvisi; `gstack/102` (lettore a parte): pulito, 1 medio, 3 bassi, 1 avviso | `gstack/101`: pulito, 2 medi, 2 bassi, 1 avviso | non pulito: 1 critico (un clock letto solo da un latch che fa partire un processo: la causa 155 chiusa a metà). Corretto alla radice, e una prova a caso nuova copre tutta quella classe. Il conto delle letture di fila senza difetti nostri resta a zero |
 | 12, ventottesima lettura | `gstack/103`: 2 alti, 1 medio, 3 bassi, 3 avvisi; `gstack/105` (lettore a parte): 2 alti, 5 bassi, 3 avvisi | `gstack/104`: pulito, 1 medio, 6 bassi | non pulito: 3 alti distinti, tutti nel codice scritto dopo la ventisettesima (due avvisi incompleti, tempo che cresce con il quadrato delle copie), nessun valore sbagliato. Corretti. Metodo cambiato: ogni riga delle tabelle si prova anche in due copie con numeri diversi. Il conto delle letture di fila senza difetti nostri resta a zero |
 | 12, ventinovesima lettura | `gstack/106`: 1 critico, 1 medio, 2 avvisi; `gstack/108` (lettore a parte): 1 critico, 1 medio, 6 bassi, 5 avvisi | `gstack/107`: 2 alti, 1 basso, 2 avvisi | non pulito: 1 critico (lo stesso in due rapporti, nato con la correzione della causa 186) e 2 alti distinti (due risposte di Verilator senza avviso). Corretti. Metodo cambiato: una prova che controlla i limiti contro tutti i valori possibili, e il giudice riempie la memoria di Verilator di numeri sporchi. Il conto delle letture di fila senza difetti nostri resta a zero |
+| 12, trentesima lettura | `gstack/109`: 2 alti, 3 bassi, 2 avvisi; `gstack/111` (lettore a parte): 1 critico, 2 alti, 1 medio, 1 basso, 6 avvisi | `gstack/110`: 3 alti (tutti nel giudice), 3 medi, 2 bassi | non pulito: 1 critico (un `initial` che legge una porta con un valore predefinito) e 6 alti distinti (3 nel giudice, 2 di tempo, 1 due risposte senza avviso). Corretti. Metodo cambiato: il giudice si prova con errori messi apposta nel posto dove è debole, e i numeri da provare vengono anche da Verilator. Il conto delle letture di fila senza difetti nostri resta a zero |

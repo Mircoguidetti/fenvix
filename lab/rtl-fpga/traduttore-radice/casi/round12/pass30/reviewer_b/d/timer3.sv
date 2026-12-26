@@ -1,0 +1,2 @@
+// t - clk=2,ck32=10@3
+module t(input clk,ck32,rst_n,input [7:0] load,input wr,output logic [7:0] cap,output logic tick,output logic [7:0] cnt); logic tg; logic [2:0] s; always_ff @(posedge ck32 or negedge rst_n) if(!rst_n) begin cnt<=0; tg<=0; end else if(cnt==0) begin cnt<=load; tg<=~tg; end else cnt<=cnt-1; always_ff @(posedge clk or negedge rst_n) if(!rst_n) s<=0; else s<={s[1:0],tg}; assign tick=s[2]^s[1]; always_ff @(posedge clk) if(tick) cap<=cnt; endmodule

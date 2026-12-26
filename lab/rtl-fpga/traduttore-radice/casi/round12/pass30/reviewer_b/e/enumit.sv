@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,rst_n,input adv,back,input [1:0] j,output logic [2:0] o,output logic [15:0] nm); typedef enum logic [2:0] {RED=1,GREEN=3,BLUE=4,BLACK=6} c_t; c_t c,n; always_comb begin n=c; if(adv) n=c.next; else if(back) n=c.prev(2); else if(!$cast(n,{1'b0,j})) n=RED; end always_ff @(posedge clk or negedge rst_n) if(!rst_n) c<=c.first; else c<=n; assign o=c; always_comb begin nm=0; for(c_t i=i.first; ; i=i.next) begin nm=nm*16'd3+16'(i)*(i==c); if(i==i.last) break; end end endmodule

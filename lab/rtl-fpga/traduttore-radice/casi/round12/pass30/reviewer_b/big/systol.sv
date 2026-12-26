@@ -1,0 +1,3 @@
+// t - clk=2
+module pe(input clk,en,clr,input signed [7:0] a,b,output reg signed [7:0] ao,bo,output reg signed [23:0] acc); always @(posedge clk) if(clr) begin acc<=0; ao<=0; bo<=0; end else if(en) begin acc<=acc+a*b; ao<=a; bo<=b; end endmodule
+module t #(parameter N=12)(input clk,en,clr,input [N*8-1:0] a,b,input [7:0] s,output [23:0] o); wire [7:0] h[0:N-1][0:N]; wire [7:0] v[0:N][0:N-1]; wire [23:0] r[0:N*N-1]; genvar i,j; generate for(i=0;i<N;i=i+1) begin assign h[i][0]=a[8*i+:8]; assign v[0][i]=b[8*i+:8]; for(j=0;j<N;j=j+1) pe u(clk,en,clr,h[i][j],v[i][j],h[i][j+1],v[i+1][j],r[i*N+j]); end endgenerate assign o=r[s<N*N?s:0]; endmodule

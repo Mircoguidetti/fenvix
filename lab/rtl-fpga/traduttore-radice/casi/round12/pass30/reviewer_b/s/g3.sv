@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, input [1:0] op, input [7:0] a, b, output reg [7:0] y); reg [7:0] t; always @(*) begin case(op) 0: t=a+b; 1: t=a-b; 2: t=a&b; 3: t=a^b; endcase if(t>8'd200) t=8'd200; y=t; end endmodule

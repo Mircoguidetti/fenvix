@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,input [31:0] a,b,output reg [63:0] p); reg [63:0] s; integer i; always @* begin s=0; for(i=0;i<32;i=i+1) if(b[i]) s=s+({32'b0,a}<<i); end always @(posedge clk) p<=s; endmodule

@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, input [7:0] a, b, output reg [15:0] y, output reg [7:0] z); function integer clog(input integer v); integer t; begin t=v-1; for(clog=0;t>0;clog=clog+1) t=t>>1; end endfunction localparam AW=clog(200); localparam [AW-1:0] K=AW'(200)-1; localparam real R=1.5; localparam integer RI=R*10; localparam signed [7:0] NEG=-5; always @(posedge clk) begin y<=a*b+K+RI; z<=NEG>>>1; if(a>K) z<=NEG/2+a%K; end endmodule

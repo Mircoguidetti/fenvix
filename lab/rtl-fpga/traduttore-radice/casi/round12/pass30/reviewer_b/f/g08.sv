@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, rst_n, input [7:0] k, output [6:0] row, output reg [15:0] key, output reg vld); reg [2:0] r; reg [7:0] kr[0:6]; reg [15:0] db; reg [3:0] c; always @(posedge clk or negedge rst_n) if(~rst_n) r<=0; else r<= r==6?0:r+1; assign row=~(7'b1<<r); always @(posedge clk) kr[r]<=k; integer i,j; always @(posedge clk or negedge rst_n) if(!rst_n) begin key<=0; vld<=0; c<=0; end else begin vld<=0; for(i=0;i<7;i=i+1) for(j=0;j<8;j=j+1) if(kr[i][j]) begin key<={i[7:0],j[7:0]}; vld<=1; end if(vld) c<=c+1; end endmodule

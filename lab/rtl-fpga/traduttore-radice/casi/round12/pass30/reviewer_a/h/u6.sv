@@ -1,0 +1,2 @@
+module leafy #(parameter type T = logic [3:0], parameter T INIT = '0)(input clk, input T d, output T q); T r = INIT; always_ff @(posedge clk) r <= d + 1'b1; assign q = r; endmodule
+module u6(input clk, input [15:0] a, output [15:0] y, output [3:0] z, output signed [6:0] w); leafy #(logic [15:0], 16'h77) u(clk, a, y); leafy #(.INIT(5)) v(clk, a[3:0], z); leafy #(logic signed [6:0], -3) x(clk, a[6:0], w); endmodule

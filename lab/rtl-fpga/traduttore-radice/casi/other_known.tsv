@@ -513,3 +513,18 @@ round12/pass29/reviewer_a/x/y8_182.sv:y8_182	x: a value that nobody has written,
 round12/pass29/reviewer_a/y/y27.sv:y27	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
 round12/pass29/reviewer_a/y/y45.sv:y45	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
 round12/pass29/reviewer_a/y/y54.sv:y54	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass12/reviewer_b/findings/fz_g3/c_520000024.sv:c_520000024	ours and Verilator agree, a note is there: a latch that is opened by a bit of a value that changes together with what goes into it, nobody says which comes first
+round12/pass30/later/case_cb.sv:b9	Icarus: the numbers of a `case` in a `generate` are not made as wide as the widest one, or keep their sign; the right value worked out by hand is ours
+round12/pass30/later/case_cb.sv:c2	Icarus: the numbers of a `case` in a `generate` are not made as wide as the widest one, or keep their sign; the right value worked out by hand is ours
+round12/pass30/later/case_cg.sv:m18	Icarus: the numbers of a `case` in a `generate` are not made as wide as the widest one, or keep their sign; the right value worked out by hand is ours
+round12/pass30/later/case_cg.sv:m23	Icarus: the numbers of a `case` in a `generate` are not made as wide as the widest one, or keep their sign; the right value worked out by hand is ours
+round12/pass30/later/case_cg.sv:m28	Icarus: the numbers of a `case` in a `generate` are not made as wide as the widest one, or keep their sign; the right value worked out by hand is ours
+round12/pass30/later/case_cs.sv:s6	a division by zero is x for Icarus, and the `default` is taken; 0 for Verilator and here
+round12/pass30/later/case_cs.sv:s7	a division by zero is x for Icarus, and the `default` is taken; 0 for Verilator and here
+round12/pass30/later/case_ct.sv:a3	a division by zero is x for Icarus, and the `default` is taken; 0 for Verilator and here
+round12/pass30/later/case_ct.sv:a2	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+round12/pass30/later/case_ct.sv:a6	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+round12/pass30/later/case_ct.sv:a7	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+round12/pass30/later/case_ct.sv:a8	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+round12/pass30/reviewer_a/w/w155.sv:w155	Icarus: an index past the end of a dimension writes the next row
+round12/pass30/reviewer_a/w2/w155.sv:w155	Icarus: an index past the end of a dimension writes the next row

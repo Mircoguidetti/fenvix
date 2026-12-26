@@ -1,0 +1,2 @@
+primitive mx(output o, input s, a, b); table 0 0 ? : 0; 0 1 ? : 1; 1 ? 0 : 0; 1 ? 1 : 1; ? 0 0 : 0; ? 1 1 : 1; endtable endprimitive
+module u5(input clk, input [2:0] i, output reg [3:0] q, output tri [3:0] t, output wand w); wire o, n; mx m(o, i[0], i[1], i[2]); nand #1 g(n, o, i[0]); bufif1 b[3:0](t, q, i[0]); bufif0 bb[3:0](t, ~q, i[0]); assign w = i[1]; assign w = q[0]; always @(posedge clk) q <= {q[2:0], n ^ q[3]}; endmodule

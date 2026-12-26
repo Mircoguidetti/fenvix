@@ -1,0 +1,3 @@
+// t - clk=2
+module t(input clk, clr, ld, input [7:0] d, input [1:0] m, output reg [7:0] q, output tc, output reg [6:0] seg); always @(posedge clk or posedge clr) if(clr) q<=0; else if(ld) q<=d; else case(m) 1: if(q[3:0]==9) begin q[3:0]<=0; if(q[7:4]==9) q[7:4]<=0; else q[7:4]<=q[7:4]+1; end else q[3:0]<=q[3:0]+1; 2: begin q<=q-1; if(q[3:0]==0) q[3:0]<=9; end 3: q<={q[0],q[7:1]}; endcase assign tc=(m==1&&q==8'h99)||(m==2&&!q);
+ always @(q) case(q[3:0]) 0:seg=7'h3f; 1:seg=7'h06; 2:seg=7'h5b; 3:seg=7'h4f; 4:seg=7'h66; 5:seg=7'h6d; 6:seg=7'h7d; 7:seg=7'h07; 8:seg=7'h7f; 9:seg=7'h6f; default:seg=7'h40; endcase endmodule

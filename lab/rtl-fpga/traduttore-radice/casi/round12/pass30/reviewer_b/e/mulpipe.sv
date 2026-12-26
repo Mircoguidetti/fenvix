@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, input ce, input signed [17:0] a, input signed [24:0] b, input signed [47:0] c, input [1:0] m, output reg signed [47:0] p, output reg co, output pat); reg signed [17:0] a1; reg signed [24:0] b1; reg signed [42:0] mm; reg signed [47:0] c1; reg [1:0] m1,m2; wire signed [47:0] mx={{5{mm[42]}},mm}; assign pat = (p & 48'hffff) == 48'h1234; always @(posedge clk) if(ce) begin a1<=a; b1<=b; m1<=m; m2<=m1; mm<=a1*b1; c1<=c; case(m2) 0:{co,p}<={1'b0,mx}+{1'b0,c1}; 1:p<=p+mx; 2:p<=c1-mx; 3:p<=(p>>>17)+mx; endcase end endmodule

@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, input [5:0] a, input [7:0] d, input we, output [7:0] q, output [15:0] w); reg [7:0] b0[0:15], b1[0:15], b2[0:15], b3[0:15]; reg [5:0] ar; always @(posedge clk) begin ar<=a; case(a[5:4]) 0: if(we) b0[a[3:0]]<=d; 1: if(we) b1[a[3:0]]<=d; 2: if(we) b2[a[3:0]]<=d; 3: if(we) b3[a[3:0]]<=d; endcase end assign q= ar[5]?(ar[4]?b3[ar[3:0]]:b2[ar[3:0]]):(ar[4]?b1[ar[3:0]]:b0[ar[3:0]]); assign w={b0[ar[3:0]^4'h1],b1[ar[3:0]+4'd1]}; endmodule

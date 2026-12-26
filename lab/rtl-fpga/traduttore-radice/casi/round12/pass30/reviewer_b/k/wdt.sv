@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, rst_n, input [31:0] k, input w, output reg r, output reg [2:0] u, output reg [27:0] c); wire k1=k==32'h5a5a1234, k2=(k^32'hffffffff)==32'h5a5a1234, k3=k[31:16]+k[15:0]==16'hbeef; always @(posedge clk or negedge rst_n) if(!rst_n) begin u<=0; c<=28'd100_000_00; r<=0; end else begin if(w) case({k3,k2,k1}) 1: u<={u[1:0],1'b1}; 2: u<={u[1:0],1'b0}; 4: u<=u^3'b101; default: u<=0; endcase if(u==3'b101) c<=28'd100_000_00; else if(c<=28'd3) begin r<=1; end else c<=c-28'd3; end endmodule

@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,rst_n,input [7:0] irq,input [7:0] en,input [7:0][2:0] pri_,input ack,output logic v,output logic [2:0] id,output logic [7:0] pend); logic [7:0] q,e; always_ff @(posedge clk or negedge rst_n) if(!rst_n) begin q<=0; pend<=0; end else begin q<=irq; pend<=(pend|(irq&~q))&~(ack&&v?8'(1<<id):8'h0); end assign e=pend&en; always_comb begin logic [2:0] bp; v=0; id=0; bp=0; for(int i=7;i>=0;i--) if(e[i]&&(!v||pri_[i]>=bp)) begin v=1; id=i[2:0]; bp=pri_[i]; end end endmodule

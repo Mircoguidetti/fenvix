@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, input [2:0] a, input [7:0] d, input w, output logic [7:0] q, output logic [10:0] s); logic [7:0] m [2][2][8]; function automatic logic [10:0] sum(input logic [7:0] x[8]); sum=0; foreach(x[i]) sum+=x[i]; endfunction always_ff @(posedge clk) begin m[0][0][a]<=d; if(w) m[1][0]<=m[0][0]; m[0][1]<=m[1][0]; m[1][1][a]<=m[0][1][~a]; s<=sum(m[1][0])-sum(m[0][1]); end assign q=m[1][1][a]; endmodule

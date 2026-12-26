@@ -1,0 +1,2 @@
+// t - clk=2
+module st #(parameter K=1)(input clk,input en,input [31:0] d,output reg [31:0] q); always @(posedge clk) if(en) q<=(d<<K%31)^(d>>3)+K; endmodule module t(input clk,en,input [31:0] d,output [31:0] q); wire [31:0] w[0:400]; assign w[0]=d; genvar i; generate for(i=0;i<400;i=i+1) begin:g st #(i+1) u(clk,en,w[i],w[i+1]); end endgenerate assign q=w[400]; endmodule

@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,input [1:0] we,input [1:0][4:0] wa,input [1:0][255:0] wd,input [1:0][31:0] be,input [3:0][4:0] ra,output logic [3:0][255:0] rd); logic [255:0] m[32]; always_ff @(posedge clk) for(int p=0;p<2;p++) if(we[p]) for(int b=0;b<32;b++) if(be[p][b]) m[wa[p]][8*b+:8]<=wd[p][8*b+:8]; always_ff @(posedge clk) for(int p=0;p<4;p++) rd[p]<=m[ra[p]]; endmodule

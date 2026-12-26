@@ -142,7 +142,9 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         return found, shared(found)
     found, undefined = compare(ref); again = found; clean = not found; where.append((PUBLIC, {x[2] for x in found}))   # clean: the first model has nothing else, also with the other seed of `outputs_of`, that `without` looks at
     if spoil and not found: return "same", f"{mistake}|"
-    if found: so_far("different", differences(found, "".join(f"; NOTE {x}" for x in net.notes()))[1])   # nothing that another model does may lose it
+    if found:   # nothing that another model does may lose it. If the next one stops the program, where a note says that Verilator is wrong, another simulator has to be asked
+        text, asked = differences(found, "".join(f"; NOTE {x}" for x in net.notes()))[1], {x[2] for x in found}
+        so_far(*(("no witness", f"{text}; NOBODY SAYS {', '.join(sorted(asked))}") if net.notes() and net.explained(asked, PUBLIC) else ("different", text)))
     alone, left = {x[2] for x in found if not x[-1]}, {x[2] for x in found}   # what is different also without states chosen at random; what no other model has explained yet
     if found:   # does Verilator give our values without its optimizations, or when its variables are not all public? Then they have no value of their own. What else that model has in its own way does not matter
         for options, public in ((["-O0"], True), ([], False), (["-fno-dfg"], True)):
@@ -158,8 +160,8 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
             if not left: break
         again = [x for x in found if x[2] in left]
         try:
-            hidden = lambda n: any(models == {PUBLIC} and re.sub(r"\[\d+\]$", "", n) in net.affected(vs) for _, vs, models in net.remarks())   # noqa: E731   the note says that only the model with public variables gets this register wrong, and no output shows it (a copy whose inputs never change), or only from a state chosen at random
-            if again and all(n in alone or hidden(n) for n in left) and not undefined:
+            hidden = lambda n: any(models and CUSTOMER not in models | {None} and re.sub(r"\[\d+\]$", "", n) in {net.names[v] for v in vs} for _, vs, models in net.remarks())   # noqa: E731   a note names this register, not only something before it, and says that the model of a customer is right: no output shows it (a copy whose inputs never change), or only from a state chosen at random
+            if again and all(n in alone or hidden(n) for n in left) and (not undefined or net.notes() and net.explained(unknown, PUBLIC)):   # the values that the C++ does not define are left out one by one, and a note says so
                 wrong = {x[2] for x in outputs_only([], True)}; seen = lambda n: net.affected({v for v, x in net.names.items() if x == re.sub(r"\[\d+\]$", "", n)} | {v for v, x in net.outputs.items() if x == n}) & wrong   # noqa: E731
                 if {x[2] for x in found if x[1] == "output"} <= wrong and all(seen(n) or hidden(n) for n in left) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not. It has nothing to say about a register that no output shows, unless the note does
         except tree.NoReference: pass

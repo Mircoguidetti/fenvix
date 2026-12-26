@@ -1,0 +1,2 @@
+// t - clk=2
+module t #(parameter [7:0] MAP [0:3]='{8'h11,8'h22,8'h44,8'h88}, parameter MODE="FAST", parameter int L[2]='{3,5})(input clk, input [1:0] s, input [7:0] d, output reg [7:0] y, output [7:0] z); localparam P=(MODE=="FAST")?L[0]:L[1]; reg [7:0] p[0:P-1]; integer i; always @(posedge clk) begin p[0]<=d^MAP[s]; for(i=1;i<P;i=i+1) p[i]<=p[i-1]; y<=p[P-1]; end assign z={P{d[0]}}|MAP[~s]; endmodule

@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, input [1:0] m, input [7:0] a,b, output [7:0] y, output c, output [3:0] nz); wire [7:0] g,p; wire [8:0] cc; assign cc[0]=m[0]; genvar i; for(i=0;i<8;i=i+1) begin and(g[i],a[i],b[i]^m[0]); xor(p[i],a[i],b[i],m[0]); or(cc[i+1],g[i],p[i]&cc[i]); bufif1(y[i],p[i]^cc[i],~m[1]); bufif1(y[i],a[i]&b[i],m[1]); end assign c=cc[8]; notif0 (nz[0],a[0],1'b0); pmos(nz[1],a[1],1'b0); not(nz[2],nz[3],a[3]); endmodule

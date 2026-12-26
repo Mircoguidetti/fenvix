@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, rst_n, input [15:0] v, input [15:0][1:0] pr, output logic [3:0] w, output logic any, output logic [15:0] gn); logic [3:0][15:0] lv; logic [3:0] la; logic [3:0][3:0] li; always_comb begin for(int p=0;p<4;p++) begin for(int i=0;i<16;i++) lv[p][i]=v[i]&&pr[i]==2'(p); la[p]=|lv[p]; li[p]='0; for(int i=15;i>=0;i--) if(lv[p][i]) li[p]=4'(i); end w='0; any=0; for(int p=0;p<4;p++) if(la[p]) begin w=li[p]; any=1; end gn=any?16'b1<<w:'0; end endmodule

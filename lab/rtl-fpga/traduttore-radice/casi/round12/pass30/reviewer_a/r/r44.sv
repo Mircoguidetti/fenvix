@@ -1,0 +1,10 @@
+module r44s(input [7:0] i, input [3:0] q, output [7:0] o, output [3:0] z); assign o = i; assign z = q; endmodule
+module r44(input clk, input [7:0] a, input [7:0] b, output logic [7:0] y0, output logic [7:0] y1, output logic [7:0] y2, output [7:0] w);
+  parameter [7:0] P = 8'd133; localparam logic [7:0] L = 8'd3;
+  wire [7:0] t0 = 8'd0; wire [7:0] t1; wire [3:0] k0 = 4'd7, k1;
+  r44s u(8'd125, 4'd8, t1, k1);
+  struct packed {logic e; logic [7:0] f;} S; assign S = {1'b1, a};
+  function automatic logic [7:0] fu(input logic [7:0] p, input logic [7:0] q); return p ^ (q >> 1); endfunction
+  assign w = ((t1 && P[7 +: 3]) < (L[k1] || t0[7+1:7]));
+  always_ff @(posedge clk) begin y0 <= ((L[8 +: 2] | P[7+0:7]) || (k0 && 1'b1)); if (((|P[k0 +: 2]) && (t0[7+1:7] ? P[7 +: 1] : L[a[3:0]]))) y1 <= (S.f[7 +: 2] & t0[k0 +: 3]); else y1 <= b; case ((S.f[k1] >= P)) (a[9 +: 2] || 3'd5): y2 <= a; (~|P[6+6:6]): y2 <= ~a; default: y2 <= (k1 != a[8 +: 7]); endcase end
+endmodule

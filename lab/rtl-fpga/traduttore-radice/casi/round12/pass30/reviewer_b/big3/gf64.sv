@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,input [63:0] a,b,output reg [63:0] p); reg [127:0] m; integer i; always @* begin m=0; for(i=0;i<64;i=i+1) if(b[i]) m=m^({64'b0,a}<<i); for(i=127;i>=64;i=i-1) if(m[i]) m=m^(128'h1000000000000001b<<(i-64)); end always @(posedge clk) p<=m[63:0]; endmodule

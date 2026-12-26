@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,input [31:0][15:0] d,output reg [31:0][15:0] q); reg [15:0] a[32]; always_comb begin logic [15:0] x; for(int i=0;i<32;i++) a[i]=d[i]; for(int p=0;p<32;p++) for(int i=p%2;i<31;i+=2) if(a[i]>a[i+1]) begin x=a[i]; a[i]=a[i+1]; a[i+1]=x; end end always_ff @(posedge clk) for(int i=0;i<32;i++) q[i]<=a[i]; endmodule

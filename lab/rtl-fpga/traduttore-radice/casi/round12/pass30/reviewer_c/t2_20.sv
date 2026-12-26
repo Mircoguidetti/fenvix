@@ -1,0 +1,24 @@
+module t(input [7:0] a, output [15:0] y);
+ localparam int L0 = 1000;
+ localparam int L1 = L0 + (L0 >> 1);
+ localparam int L2 = L1 + (L1 >> 1);
+ localparam int L3 = L2 + (L2 >> 1);
+ localparam int L4 = L3 + (L3 >> 1);
+ localparam int L5 = L4 + (L4 >> 1);
+ localparam int L6 = L5 + (L5 >> 1);
+ localparam int L7 = L6 + (L6 >> 1);
+ localparam int L8 = L7 + (L7 >> 1);
+ localparam int L9 = L8 + (L8 >> 1);
+ localparam int L10 = L9 + (L9 >> 1);
+ localparam int L11 = L10 + (L10 >> 1);
+ localparam int L12 = L11 + (L11 >> 1);
+ localparam int L13 = L12 + (L12 >> 1);
+ localparam int L14 = L13 + (L13 >> 1);
+ localparam int L15 = L14 + (L14 >> 1);
+ localparam int L16 = L15 + (L15 >> 1);
+ localparam int L17 = L16 + (L16 >> 1);
+ localparam int L18 = L17 + (L17 >> 1);
+ localparam int L19 = L18 + (L18 >> 1);
+ localparam int L20 = L19 + (L19 >> 1);
+ if (L20 > 3) assign y = a; else assign y = a + 1;
+endmodule

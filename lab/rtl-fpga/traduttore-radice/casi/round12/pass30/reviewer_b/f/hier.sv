@@ -1,0 +1,2 @@
+// t - clk=2
+module leaf #(parameter I=0)(input clk, input [7:0] d); reg [7:0] r; integer cnt; initial cnt=I; always @(posedge clk) begin r<=d+I; cnt<=cnt+r[1:0]; end endmodule module t(input clk, input [7:0] d, input [1:0] s, output reg [7:0] y, output [31:0] c); genvar i; generate for(i=0;i<4;i=i+1) begin:g leaf #(i*5) u(clk,d^i); end endgenerate always @* case(s) 0:y=g[0].u.r; 1:y=g[1].u.r; 2:y=g[2].u.r; 3:y=g[3].u.r; endcase assign c=g[0].u.cnt+g[3].u.cnt; endmodule

@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,input [103:0] k,input we,input [6:0] a,input [103:0] d,m,output reg [6:0] ix,output reg h); reg [103:0] kk[0:127],mm[0:127]; reg [127:0] v; initial v=0; integer i; always @(posedge clk) begin if(we) begin kk[a]<=d; mm[a]<=m; v[a]<=1; end h<=0; for(i=127;i>=0;i=i-1) if(v[i]&&((k^kk[i])&mm[i])==0) begin ix<=i; h<=1; end end endmodule

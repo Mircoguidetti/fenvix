@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, rst_n, input [31:0] ad, input wr, input [31:0] wd, output hit, output reg [31:0] q); reg [19:0] tg[0:15]; reg [15:0] v; reg [31:0] d[0:15]; assign hit = v[ad[5:2]] && tg[ad[5:2]]==ad[31:12]; always @(posedge clk or negedge rst_n) if(!rst_n) v<=0; else begin if(wr) v[ad[5:2]]<=1; end always @(posedge clk) begin if(wr) begin tg[ad[5:2]]<=ad[31:12]; d[ad[5:2]]<=wd; end q<=hit?d[ad[5:2]]:0; end endmodule

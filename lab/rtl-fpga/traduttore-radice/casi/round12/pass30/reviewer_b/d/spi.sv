@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,rst,input st,input [15:0] tx,output reg sck,cs,output mosi,input miso,output reg [15:0] rx,output dn); reg [15:0] sh; reg [4:0] b; reg [1:0] d; reg dd; always @(posedge clk) if(rst) begin sck=0; cs=1; b=0; d=0; end else begin dd<=cs; if(cs) begin if(st) begin cs=0; sh=tx; b=16; d=0; sck=0; end end else begin d=d+1; if(d==0) begin sck=~sck; if(!sck) begin sh={sh[14:0],1'b0}; b=b-1; if(b==0) begin cs=1; end end else rx={rx[14:0],miso}; end end end assign mosi=sh[15]; assign dn=cs&~dd; endmodule

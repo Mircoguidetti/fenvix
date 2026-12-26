@@ -39,7 +39,8 @@ class Reader:
         anywhere |= {x["varp"] for c in tree.at.values() if c["type"] == "CCALL" for y in c.get("argsp", []) for x in T.walk(y) if x["type"] == "VARREF" and x.get("access") != "RD"} if short else set()   # and those given to another function, that writes them there
         for f in (n for n in tree.at.values() if n["type"] == "CFUNC"):
             self.dirty = {}   # (local vector, word) -> its bits that still hold what was in memory
-            self.fresh = {x["addr"] for x in T.walk(f) if x["type"] == "VAR" and x["addr"] in short} | (short - anywhere)   # the same for those of not more than 64 bits, until something is written in all of their bits
+            pieces = {x["varp"] for y in T.walk(f) if y["type"].startswith("ASSIGN") and "lhsp" in y and (y["lhsp"][0]["type"] != "VARREF" or any(z["type"] == "VARREF" and z["varp"] == y["lhsp"][0]["varp"] for z in T.walk(y["rhsp"][0]))) for x in T.walk(y["lhsp"][0]) if x["type"] == "VARREF"} if short else set()   # written here a piece at a time, on some path
+            self.fresh = {x["addr"] for x in T.walk(f) if x["type"] == "VAR" and x["addr"] in short} | (short - anywhere) | short & pieces   # the same for those of not more than 64 bits, until something is written in all of their bits
             self.stale = set()   # vectors of Verilator's own that nothing clears (`noReset`), written a piece at a time: what is past their width is what was in memory
             self.past = {}    # local vector -> the bits of its last word that are right, when what is above them may be anything
             self.locals = {x["addr"] for x in T.walk(f) if x["type"] == "VAR" and x.get("direction", "NONE") == "NONE" and self.kind(x)[0] == "w"}

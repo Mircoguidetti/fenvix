@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, input rst_n, input [3:0] cmd, input [7:0] d, output logic [7:0] q [4], output logic [7:0] s); logic [7:0] m[4]; always_ff @(posedge clk or negedge rst_n) if(!rst_n) m<='{default:8'h11}; else begin case(cmd[3:2]) 0: m[cmd[1:0]]<=d; 1: m[0:1]<=m[2:3]; 2: m<='{m[3],m[0],m[1],m[2]}; 3: begin m[3]<=m[0]; {m[1],m[2]}<={m[2],m[1]}; end endcase end assign q=m; always_comb begin s=0; foreach(m[i]) s^=m[i]; end endmodule

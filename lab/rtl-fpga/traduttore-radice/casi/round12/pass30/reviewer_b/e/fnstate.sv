@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, input [7:0] d, input v, output reg [7:0] o, output reg [15:0] lf); function [7:0] rev; input [7:0] x; integer i; for(i=0;i<8;i=i+1) rev[i]=x[7-i]; endfunction function [15:0] nxt(input [15:0] l, input [7:0] b); reg fb; integer i; begin nxt=l; for(i=7;i>=0;i=i-1) begin fb=nxt[15]^b[i]; nxt={nxt[14:0],1'b0}^(fb?16'h1021:16'h0); end end endfunction initial lf=16'hffff; always @(posedge clk) begin o<=rev(o)^rev(d); if(v) lf<=nxt(lf,rev(d)); end endmodule

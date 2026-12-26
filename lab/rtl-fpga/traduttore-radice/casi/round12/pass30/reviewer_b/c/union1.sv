@@ -1,0 +1,4 @@
+// t - clk=2
+package pk; typedef struct packed {logic s; logic [7:0] e; logic [22:0] m;} f_t; typedef union packed {f_t f; logic [31:0] w; logic [3:0][7:0] b; struct packed {logic [15:0] h,l;} h;} u_t;
+ function automatic f_t mulf(f_t a, f_t b); logic [47:0] p; logic signed [9:0] e; f_t r; p={1'b1,a.m}*{1'b1,b.m}; e=$signed({2'b0,a.e})+$signed({2'b0,b.e})-10'sd127; r.s=a.s^b.s; if(p[47]) begin r.m=p[46:24]; e++; end else r.m=p[45:23]; if(e<=0||a.e==0||b.e==0) r='{s:r.s,default:'0}; else if(e>=255) begin r.e='1; r.m='0; end else r.e=e[7:0]; return r; endfunction endpackage
+module t import pk::*;(input logic clk, input logic [31:0] a,b, output u_t y, output logic [7:0] z); u_t ua,ub; assign ua.w=a, ub.w=b; always_ff @(posedge clk) begin y.f<=mulf(ua.f,ub.f); z<=ua.b[2]^ub.h.h[7:0]; end endmodule

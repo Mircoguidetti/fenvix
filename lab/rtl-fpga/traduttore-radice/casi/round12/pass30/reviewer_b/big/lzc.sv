@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,input [127:0] d,output logic [7:0] n,output logic [127:0] s,output logic [7:0] pc); always_comb begin n=128; for(int i=0;i<128;i++) if(d[i]) n=8'(127-i); pc=0; for(int i=0;i<128;i++) pc+=8'(d[i]); end always_ff @(posedge clk) s<=d<<n; endmodule

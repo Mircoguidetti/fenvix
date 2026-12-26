@@ -1,0 +1,3 @@
+// t - clk=2
+module tree #(parameter N=8,W=8)(input [N*W-1:0] d, output [W-1:0] m, output [$clog2(N)-1:0] i); generate if(N==2) begin assign i=d[W+:W]>d[0+:W]; assign m=i?d[W+:W]:d[0+:W]; end else begin localparam H=N/2; wire [W-1:0] a,b; wire [$clog2(H)-1:0] ia,ib; tree #(H,W) l(d[0+:H*W],a,ia), h(d[H*W+:H*W],b,ib); wire s=b>a; assign m=s?b:a; assign i={s,s?ib:ia}; end endgenerate endmodule
+module t(input clk, input [127:0] d, output reg [7:0] m, output reg [3:0] i, output [15:0] m2, output [1:0] i2); wire [7:0] mm; wire [3:0] ii; tree #(16) u(d,mm,ii); tree #(.N(4),.W(16)) v(d[63:0]^d[127:64],m2,i2); always @(posedge clk) {m,i}<={mm,ii}; endmodule

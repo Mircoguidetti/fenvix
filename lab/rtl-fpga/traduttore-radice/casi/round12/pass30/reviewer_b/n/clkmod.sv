@@ -1,0 +1,2 @@
+// t - clk=2
+module cg(input ck,en,output gck); reg q; always_latch if(!ck) q<=en; assign gck=ck&q; endmodule module rf(input ck,input we,input [2:0] a,b,input [7:0] d,output [7:0] q); wire [7:0] g; reg [7:0] m[0:7]; genvar i; for(i=0;i<8;i++) begin cg c(ck,we&&a==i,g[i]); always @(posedge g[i]) m[i]<=d; end assign q=m[b]; endmodule module t(input clk,input e,we,input [2:0] a,b,input [7:0] d,output [7:0] q,output reg [7:0] r); wire g; cg t0(clk,e,g); rf u(g,we,a,b,d,q); always @(posedge g) r<=q; endmodule

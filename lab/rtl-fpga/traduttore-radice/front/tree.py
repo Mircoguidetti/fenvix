@@ -209,7 +209,7 @@ class Tree:
 
     def started(self):
         """{(line, what): variables} where a port with a default (`input logic e = 1'b1`) is connected to a variable: Verilator puts one in the place of the other, and leaves the default as the initial value of the variable. An
-        input of the circuit is written over too, at the first call of eval(); nothing that is compared depends on it, because the inputs are set again before every step"""
+        input of the circuit is written over too, at the first call of eval(): a latch, or an `initial`, may keep it"""
         def starts(t):
             """[((variable, the copy of the module that it is in), statement, all of it)] of the initial values"""
             for n in t.at.values():
@@ -225,11 +225,10 @@ class Tree:
         begun = {v: xs for v, xs in begun.items() if any(ports.get(x["loc"], self.plain.at[v[0]].get("loc")) != self.plain.at[v[0]].get("loc") for x in xs)}
         if not begun: return out
         driven |= {(x["lhsp"][0]["varp"], x["lhsp"][0].get("varScopep")) for n in self.plain.at.values() if n["type"] == "ALWAYS" and n.get("keyword") in ("cont_assign", "always_comb") for x in n.get("stmtsp", []) if x["type"].startswith("ASSIGN") and x["lhsp"][0]["type"] == "VARREF"}
-        given = {x["addr"] for m in self.plain.at.values() if m["type"] == "MODULE" and m.get("name") == "$root" for x in m.get("stmtsp", []) if x["type"] == "VAR" and x.get("direction") == "INPUT"}
         for v in sorted(begun.keys() - driven, key=str):
             var, xs = self.plain.at[v[0]], begun[v]; mine = [x for x in xs if x["loc"] in ports]; worth = {number(x["rhsp"][0]) for x in xs}
             if worth == {0} or len(xs) > len(mine) and None not in worth and len(worth) == 1: continue   # it starts there anyway
-            for x in mine: out.setdefault((place(x), DEFAULT), set()).add(None if v[0] in given else (var["name"], var.get("loc")))
+            for x in mine: out.setdefault((place(x), DEFAULT), set()).add((var["name"], var.get("loc")))
         return out
 
     def gone(self, place, table=False):

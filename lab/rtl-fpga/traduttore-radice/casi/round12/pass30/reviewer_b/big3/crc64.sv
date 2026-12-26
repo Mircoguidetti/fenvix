@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,rst,input [1023:0] d,output reg [63:0] c); function automatic [63:0] f(input [63:0] c,input [1023:0] d); f=c; for(int i=0;i<1024;i++) f=(f>>1)^((f[0]^d[i])?64'hC96C5795D7870F42:64'h0); endfunction always @(posedge clk) c<=rst?'1:f(c,d); endmodule

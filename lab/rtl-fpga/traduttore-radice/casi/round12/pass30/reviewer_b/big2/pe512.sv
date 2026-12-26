@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,input [511:0] r,output reg [8:0] y,output reg v,output reg [511:0] g); integer i; always @* begin y=0; v=0; g=0; for(i=511;i>=0;i=i-1) if(r[i]) begin y=i; v=1; end g[y]=v; end endmodule

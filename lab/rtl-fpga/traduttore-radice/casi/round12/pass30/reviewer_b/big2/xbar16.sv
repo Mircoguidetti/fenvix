@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,input [15:0] v,input [15:0][3:0] d,input [15:0][63:0] x,output reg [15:0] ov,output reg [15:0][63:0] o); integer i,j; always @(posedge clk) for(i=0;i<16;i=i+1) begin ov[i]<=0; for(j=0;j<16;j=j+1) if(v[j]&&d[j]==i) begin ov[i]<=1; o[i]<=x[j]; end end endmodule

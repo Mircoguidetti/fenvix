@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, input [63:0] a, b, input [2:0] f, output reg [63:0] y, output reg [2:0] fl); wire [63:0] bb=f[0]?~b:b; wire [64:0] s={1'b0,a}+{1'b0,bb}+f[0]; genvar g; wire [7:0] lt; generate for(g=0;g<8;g=g+1) begin:v assign lt[g]=$signed(a[8*g+:8])<$signed(b[8*g+:8]); end endgenerate integer i; always @* begin y=0; case(f[2:1]) 0:y=s[63:0]; 1:for(i=0;i<8;i=i+1) y[8*i+:8]=lt[i]?a[8*i+:8]:b[8*i+:8]; 2:for(i=0;i<4;i=i+1) y[16*i+:16]=a[16*i+:16]*b[16*i+:16]>>(f[0]?8:0); 3:y={a[31:0],b[63:32]}; endcase fl={s[64],y==0,y[63]}; end endmodule

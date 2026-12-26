@@ -1,0 +1,4 @@
+module cnt(input clk, input logic [3:0] start, output logic [3:0] q);
+ initial q = start; always_ff @(posedge clk) q <= q + 1;
+endmodule
+module c5(input clk, output [3:0] a); cnt u0(.clk, .start(4'd2), .q(a)); endmodule

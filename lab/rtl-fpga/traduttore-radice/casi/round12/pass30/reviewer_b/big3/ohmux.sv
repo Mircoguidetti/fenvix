@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk,input [127:0] s,input [127:0][31:0] x,output logic [31:0] y,output logic e); always_comb begin y='0; for(int i=0;i<128;i++) y|={32{s[i]}}&x[i]; e=$countones(s)!=1; end endmodule

@@ -1,0 +1,2 @@
+// t - clk=2
+module t(input clk, input [3:0] a, input v, input clr, output reg [7:0] mx, output reg [3:0] wh, output [7:0] o); reg [7:0] h[0:15]; reg [3:0] a1; reg v1; reg [7:0] r; reg [3:0] ca; wire [7:0] f=(v1&&a1==ca)?h[ca]+1:h[ca]; always @(posedge clk) begin a1<=a; v1<=v; ca<=clr?ca+1:a; if(clr) h[ca]<=0; else if(v1) h[a1]<=h[a1]+8'd1; r<=f; if(clr) mx<=0; else if(r>mx) begin mx<=r; wh<=ca; end end assign o=r; endmodule

@@ -1,0 +1,6 @@
+module p139(input clk, input [3:0] i, input [3:0] j, input [1:0] k, input [3:0] d, input e, output logic [5:0] v, output logic [3:0] q);
+  always @(posedge clk) begin if ((((j % 7) > 6'd2) || (($signed((i ^ i)) != $signed(4'd9)) && (({i[0],i[1]} / 3) >= 6'd13)))) v[j[1:0]] <= d; if (!((i[1:0] >= $signed(4'd3)) && ($signed((~i[3:1])) < 6'd2))) v[i] <= d; if ((($signed(j) <= 10) || ((i == 15) || ((i[3:1] & i[3:1]) == 6'd4)))) v[i] <= ~d; end
+  always @(posedge clk) begin if ((((i < 7) && ($signed(4'd0) < {i[3:1], {i[0],i[1]}})) && ((i[1:0] - 3'd1) >= 5))) v[i[1:0]] <= (i[3:1] % 2); if (({2{i}} >= 1)) v[i] <= e; if ((((k == 6'd14) || ({k, i} < $signed(4'd10))) && ((i[3:1] > 6) || (9 >= (i & 5))))) v[i +: 3] <= d; end
+  always @(posedge clk) begin if (($signed(i) > 5)) v[3] <= d; else if (((({i[0],i[1]} >= 6'd15) && (6'd13 == {j, 1'b1, j})) || (($signed(i[3:1]) <= 6'd11) || (i < $signed(4'd11))))) v[({i[0],i[1]} & 3'd5)] <= (i[3:1] & 3'd6); end
+  logic [3:0] m [5]; always @(posedge clk) begin if ((($signed(({i[0],i[1]} % 4)) >= 6'd2) || (($signed(k) > 10) && ($signed((~k)) > 6'd1)))) m[j] <= d; else if (((({i[0],i[1]} - 3'd6) <= 5) && (6'd5 >= j))) m[{j, 1'b1, j}] <= ~d; q <= m[j]; end
+endmodule
