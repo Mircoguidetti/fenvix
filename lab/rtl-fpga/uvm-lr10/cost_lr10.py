@@ -91,6 +91,8 @@ def main():
     seen = collections.defaultdict(dict)
     with open(sys.argv[1]) as h:
         for r in csv.DictReader(h):
+            if r.get('state') == 'dead':                    # only the control of the instrument
+                continue
             seen[int(r['agents']), r['kind']][int(r['seed'])] = int(r['cycles'])
     for (n, kind), x in sorted(seen.items()):
         if len(x) != 3:
