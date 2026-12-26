@@ -61,5 +61,11 @@ if __name__ == '__main__':
         new = split(f.read())
     with open(path, 'w', encoding='utf-8') as f:
         f.write(new)
+    # a read of the memory that meets a write to another quarter of its row: today L - 2 cycles after the LST, here L - 3. The programs that look for it (`random`, `whole`) follow
+    path = os.path.join(sys.argv[1], 'lab', 'rtl-fpga', 'cl-v4-exchange', 'bench', 'core_alone.py')
+    with open(path, encoding='utf-8') as f:
+        new = stages_copy.change(f.read(), [('        while t in x or t + L - 2 in x:', '        while t in x or t + L - 3 in x:'), ("        x[t + L - 2] = ('LLD'", "        x[t + L - 3] = ('LLD'")], 'core_alone.py')
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(new)
     subprocess.run([sys.executable, os.path.join(sys.argv[1], 'lab', 'rtl-fpga', 'cl-v4-exchange', 'make_rtl.py')], check=True, stdout=subprocess.DEVNULL)       # the list that the exchange checks
     print(f'the core of {sys.argv[1]} is split')
