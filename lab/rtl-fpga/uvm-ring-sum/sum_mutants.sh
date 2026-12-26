@@ -41,8 +41,9 @@ m no_bypass rtl/pk_ring_sum.sv "now ? closed : stored" "stored"
 m no_doubt pk_attach.cpp "if (g.mixed)" "if (false)"
 m log_only pk_attach.cpp "if (g.mixed)" "if (a < 2)"
 m broad pk_attach.cpp "(now_of(b + \"err\") & 0x980) != 0;" "(now_of(b + \"err\") & 0x980) != 0; g.mixed |= g.out_of_step;"
-m many_answers pk_attach.cpp "if (n > SLOTS && over + 2 > SLOTS && g.out_of_step)" "if (false)"
-m one_pointer pk_attach.cpp "n > SLOTS && over + 2 > SLOTS" "n > SLOTS"
+m many_answers pk_attach.cpp "if (n > SLOTS && n < 80 && over + 2 > SLOTS && g.no_place)" "if (false)"
+m old_pointers pk_attach.cpp "n < 80 && over + 2 > SLOTS && g.no_place" "over + 2 > SLOTS && g.out_of_step"
+m first_error pk_attach.cpp "if (n > SLOTS && n < 80 && over + 2 > SLOTS && g.no_place)" "if (g.out_of_step)"
 m orders pk_attach.cpp "if (checks && !g.out_of_step &&" "if (checks &&"
 m mixed_same_cycle rtl/pk_slave.sv "(fa | (a_left != 5'd0))" "(a_left != 5'd0)"
 m mixed_halfway rtl/pk_slave.sv "(fa | (a_left != 5'd0))" "fa"
@@ -54,4 +55,4 @@ m no_mask rtl/pk_ring_sum.sv "run, word[71:64])" "run, 8'd0)" ring_sum.h "add8(s
 m no_room rtl/pk_ring_sum.sv "after1024(sum)" "sum" ring_sum.h "after1024(s), request" "s, request"
 m no_order rtl/pk_ring_sum.sv "add64(from, data)" "from ^ data" ring_sum.h "s = add64(s, two(data + 2 * j))" "s ^= two(data + 2 * j)"
 } | xargs -0 -n10 -P "${PAR:-2}" bash -c 'one "$@"' _ | sort | tee "$W/mutants.txt"
-[ "$(grep -c ': found' "$W/mutants.txt")" = 18 ]
+[ "$(grep -c ': found' "$W/mutants.txt")" = 19 ]

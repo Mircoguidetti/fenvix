@@ -60,7 +60,7 @@ struct Attach {
     bool faulty = false, checks = true, sums = true, ring_sums = true;
     std::vector<uint32_t> image;                    // the first writes: the program
     std::vector<uint32_t> status;
-    struct Agent { uint64_t sum[2] = {0, 0}; uint32_t seen[2] = {0, 0}, last[2] = {0, 0}, free_to = 0, last_request = 0; bool lost_places = false, out_of_step = false, mixed = false; };
+    struct Agent { uint64_t sum[2] = {0, 0}; uint32_t seen[2] = {0, 0}, last[2] = {0, 0}, free_to = 0, last_request = 0; bool lost_places = false, out_of_step = false, no_place = false, mixed = false; };
     std::vector<Agent> agent;
     uint32_t cycle = 0, before = 0;
     bool was_done = false;
@@ -222,11 +222,13 @@ struct Attach {
                 // that bus is not checked any more. In every other case a sum that is not equal is the link's fault.
                 g.mixed = ring_sums && now_of(b + "mixed");
                 g.out_of_step |= (now_of(b + "err") & 0x980) != 0;       // after errors 7, 8 and 11 requests and answers may not be in order any more: only the sum says if they are right
+                g.no_place |= (now_of(b + "err") & 0x800) != 0;
                 const uint32_t n = ((uint32_t)now_of(b + "ep") - g.seen[0]) & (2 * SLOTS - 1);
                 const uint32_t done_to = ((uint32_t)now_of(b + "dp") - (uint32_t)now_of(b + "d_valid")) & (2 * SLOTS - 1), over = (done_to - g.free_to) & (2 * SLOTS - 1);
                 // More answers than places since the last stop: only when 128 requests have been without an answer (each after the first 62 is an error 11 and a stop) and the logic, that
-                // counts them up to 127, has taken the full table for an empty one. The two pointers say it together; a fault of the link on one of them is not enough.
-                if (n > SLOTS && over + 2 > SLOTS && g.out_of_step) give_up(g, b);
+                // counts them up to 127, has taken the full table for an empty one. The two pointers say it together, so a fault of the link on one of them is not enough. No more than 79 answers
+                // fit in one stop (16 numbers that were open and about 62 new requests): two pointers that are both a few answers old make a number close to 128, and that is a fault of the link.
+                if (n > SLOTS && n < 80 && over + 2 > SLOTS && g.no_place) give_up(g, b);
                 for (uint32_t i = 0; i < n; i++) {
                     Bus x{a, g.seen[0] + i, 0, 0, 0};
                     const int s = (int)(x.index % SLOTS);   // answers go in order, so the slot is almost always this one

@@ -213,9 +213,9 @@ std::string packets() {                 // everything UVM would get
 
 // ---- faults in what is read. A packet: where its words are in the answer to a READ
 struct Packet { uint32_t ring, slot; size_t at, words; int cycle_at; bool bus, data_unsummed; };     // cycle_at: first bit of the cycle
-enum Fault { BIT, BITS2, APART, BURST, WORD, WORDS, SHIFT, PACKETS, REPEAT, OTHER, OTHER_NOW, LAP, LAP_NOW, SUM, MORE, FEWER, WHOLE_RING, KINDS };
+enum Fault { BIT, BITS2, APART, BURST, WORD, WORDS, SHIFT, PACKETS, REPEAT, OTHER, OTHER_NOW, LAP, LAP_NOW, SUM, MORE, FEWER, WHOLE_RING, OLD, KINDS };
 const char *KIND[KINDS] = {"one wrong bit", "two wrong bits", "a wrong bit in each of two packets of a ring", "wrong bits within 64 in a row", "a wrong word", "two words of a packet change places", "every word takes the next one", "two packets of a ring change places",
-    "a packet twice", "a packet of another ring", "a packet of another ring, with the right cycle", "a packet of the lap before", "a packet of the lap before, with the right cycle", "the sum itself, one bit", "pointer one more", "pointer one less", "a whole ring of another core, records, pointer and sum"};
+    "a packet twice", "a packet of another ring", "a packet of another ring, with the right cycle", "a packet of the lap before", "a packet of the lap before, with the right cycle", "the sum itself, one bit", "pointer one more", "pointer one less", "a whole ring of another core, records, pointer and sum", "the pointers of a bus of some stops before"};
 std::map<std::pair<uint32_t, uint32_t>, std::vector<uint32_t>> lap;         // ring and slot: what was read there last
 std::vector<Packet> find(const Message &q, const Message &a) {
     std::vector<Packet> v;
@@ -351,6 +351,7 @@ int main(int argc, char **argv) {
     }
     auto rewritten = [&](int b) { for (auto &u : truth[b].used) if (truth[b].writes[u.first] != u.second) return true; return false; };
     long halves[4] = {}, at_once = 0, longs = 0, long_puts = 0, errors = 0, places = 0;
+    std::vector<std::vector<uint32_t>> past;                                 // the status of the last stops
     std::function<void(const Message &, Message &)> spoil;
     auto get = [&](Message &q) {
         Message a;
@@ -433,6 +434,8 @@ int main(int argc, char **argv) {
             for (int b = 0; b < 2; b++) lost |= A.agent[(size_t)b].lost_places;
             for (size_t b = 0; b < 2; b++) doubts += A.agent[b].lost_places && !agents_before[b].lost_places;
             places = lost ? places + 1 : places;
+            // a bus may be left without checks only if a place was covered, or if there were more answers than places
+            for (int b = 0; b < 2; b++) if (A.agent[(size_t)b].lost_places && !agents_before[(size_t)b].lost_places && !rewritten(b) && truth[b].used.size() <= SLOTS) { printf("BIT bus %d given up at cycle %u and no place was covered\n", b, A.cycle); bad = 1; }
             if (faults > 0 && !lost && A.stops > 20) {
                 const std::string want = packets();
                 const auto agents_after = A.agent;
@@ -460,6 +463,15 @@ int main(int argc, char **argv) {
                                     for (int j = 0; 32 * j < at[l].bits; j++, i++) if (from != l) a.words[i] = at[from].word((int)q.words[k + 1], j);
                                 }
                             };
+                        } else if (kind == OLD) {
+                            const std::string x = dice() % 2 ? "u_logic/u_mmio/" : "u_logic/u_mem/";
+                            const auto &was = past[dice() % past.size()];
+                            const size_t e = A.status_at[A.line.at(x + "ep")], v = A.status_at[A.line.at(x + "e_sum/sum")];
+                            // The sum too, or only the pointers. Pointers and sum of the stop just before are all right together: the answers come one stop later. That is for the sum of the whole message.
+                            const bool all = dice() % 2 && was[e] != agents_before[x == "u_logic/u_mmio/"].seen[0] % (2 * SLOTS);
+                            struck = A.status[e] != was[e];
+                            for (const char *p : {"ep", "ap", "dp", "d_valid"}) { const size_t w = A.status_at[A.line.at(x + p)]; A.status[w] = was[w]; }
+                            if (all) for (size_t w = v; w < v + 2; w++) A.status[w] = was[w];
                         } else if (kind >= SUM) {
                             std::vector<size_t> w;
                             for (size_t l = 0; l < A.names.size(); l++) {
@@ -492,6 +504,7 @@ int main(int argc, char **argv) {
                 const int u = std::stoi(n.substr(9)), r = n[n.size() - 6] == 'd';
                 for (int t = 0; t < NTILES; t++) wrong_name[u][r][t] = ring_sum::tile_record(wrong_name[u][r][t], &said[19 * i], &said[19 * i + 3]);
             }
+            past.push_back(A.status); if (past.size() > 4) past.erase(past.begin());
             for (auto &f : fresh) lap[f.first] = f.second;      // now what was read is one lap old for the next one
         }
     } catch (Broken &x) { printf("FALSE ALARM at cycle %u: %s\n", A.cycle, x.text.c_str()); bad = 1; }
