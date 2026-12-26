@@ -4,21 +4,21 @@
 Etichette: MISURATO, STIMATO, RIPORTATO.
 
 **Risposta: sì, sulla carta il 5,5× è raggiunto, anche senza la corsia, se il motore va a 250 MHz.** lr10 intero su 8 FPGA fa **5,6 volte Verilator senza corsia** e **6,1 con la corsia**. Se lo scambio fra le FPGA fosse più lento del previsto (2.700 cicli invece di 1.919) farebbe 5,6 e 5,8.
-**A 229,9 MHz, il massimo visto finora, senza corsia si resta sotto: 5,2×. Con la corsia 5,6×.**
-I cicli sono MISURATI su programmi veri e controllati. Il clock è STIMATO: tutto vale per il **core a 5 stadi**, che è provato solo in simulazione e non è mai stato sintetizzato, a nessuna taglia.
+**A 229,9 MHz, il massimo visto finora, senza corsia si resta sotto: 5,2×. Con la corsia 5,6×, o 5,4× se lo scambio è lento.** Il circuito della corsia però non esiste ancora.
+I cicli sono MISURATI su programmi veri e controllati. Il clock è STIMATO: tutto vale per il **core a 5 stadi**, che è provato solo in simulazione e non è mai stato sintetizzato con Vivado, a nessuna taglia.
 
 ## Cosa ha verificato / cosa NON ha verificato
 **Verificato (MISURATO):**
 - il compilatore scrive il programma **intero** di lr10 per 8 FPGA, con e senza corsia, dentro i limiti del caricatore (con la corsia quei limiti sono STIMATI); ogni valore è seguito per nome dal controllo del programma;
-- i programmi danno gli stessi valori del chip di partenza, ciclo per ciclo, da stati a caso: 172.243 registri e 9.773 memorie, per 30 cicli su ogni macchina di GitHub e per 100 in 5 programmi rifatti qui (`lab/rtl-fpga/multi-fpga/github/results/local-100-cycles.txt`);
+- i programmi danno gli stessi valori del chip di partenza, ciclo per ciclo, da stati a caso: 172.243 registri e 9.773 memorie, per 30 cicli su ogni macchina di GitHub e per 100 in 5 programmi fatti nel container, gemelli di quelli del §1 (`lab/rtl-fpga/multi-fpga/github/results/local-100-cycles.txt`);
 - quando lo scambio dura quanto detto al compilatore il motore non fa pause: provato nell'interprete su migliaia di chip piccoli, e senza corsia anche sul circuito vero del core v4 in Verilator (200 casi).
 
 **NON verificato:**
-- **il clock.** 250 MHz è un'ipotesi. 229,9 MHz viene da una sintesi con 64 core **a 14 stadi**: qui i core sono 306 o 324, a **5 stadi**. Meno stadi vuol dire più lavoro in ogni ciclo di clock, quindi il clock può scendere;
+- **il clock.** 250 MHz è un'ipotesi. 229,9 MHz viene da una sintesi con 64 core **a 14 stadi**: qui i core sono 306 o 324, a **5 stadi**. Su un core da solo la stima gratuita con Yosys non peggiora (4,7 ns contro 5,0: gli stadi tolti sono vuoti, `../../../lab/rtl-fpga/lavori-lanciabili/road/results/core-latency.txt`). Ma con la FPGA piena gli stadi vuoti possono servire per i fili lunghi: lo dice solo la sintesi vera;
 - **se ci sta.** Con 324 core le Block RAM sono al 92-95% (STIMATO, `../cl-v4-merge/RISULTATI.md`), sopra il 90% che usiamo come soglia. Con 306 core più la corsia non l'ho contato qui;
 - **il circuito della corsia per 8 FPGA** (lavoro C7): non esiste ancora. I programmi con la corsia girano nell'interprete, non su un circuito, e i limiti del caricatore per la corsia sono STIMATI;
 - **lo scambio vero fra 8 FPGA:** 1.919 cicli è una stima (RIPORTATO, `../../../lab/rtl-fpga/lavori-lanciabili/road/road_numbers.csv`). Per questo c'è anche la prova con 2.700;
-- un banco di prova che risponde a ogni ciclo: lì il ciclo è molto più lungo (`cycles_reactive` nel rapporto). lr10 non ne ha bisogno, il suo programma sta nella memoria del chip.
+- **un banco di prova che risponde a ogni ciclo.** Il compilatore stima circa 5.050 cicli (`cycles_reactive`), cioè solo **2,5× a 250 MHz**, con o senza corsia; 1,8-1,9× con lo scambio lento. lr10 non ne ha bisogno, il suo programma sta nella memoria del chip. Un cliente con un banco così sì.
 
 **Che cosa non c'è in questi programmi:**
 - la parola che ferma il motore da dentro il chip: lr10 non la usa. In un altro chip può allungare il ciclo;
@@ -33,15 +33,15 @@ Divisione `words-1`, quella scelta dalla prova del §2. In ogni riga c'è il pro
 | Programma | Core per FPGA | Scambio | Cicli | A 250 MHz | A 229,9 MHz | Clock che serve per 5,5× |
 | --- | --- | --- | --- | --- | --- | --- |
 | senza corsia | 324 | 1.919 (previsto) | **2.228** | **5,62×** | 5,17× | 245 MHz |
-| senza corsia | 324 | 2.700 (lento) | 2.236 | 5,60× | 5,15× | 245 MHz |
+| senza corsia | 324 | 2.700 (lento) | 2.236 | 5,60× | 5,15× | 246 MHz |
 | con la corsia | 306 | 1.919 (previsto) | **2.064** | **6,07×** | 5,58× | 227 MHz |
 | con la corsia | 306 | 2.700 (lento) | 2.149 | 5,83× | 5,36× | 236 MHz |
 
 - Con altri 3 semi la corsia scende a 2.046 cicli (6,12×) e 2.142 (5,85×).
 - **Il seme conta, soprattutto senza corsia.** Con 324 core i 3 semi danno 2.414, 2.228 e 2.239 cicli: il primo fa solo 5,2×. Con la corsia i 6 semi stanno tutti fra 2.046 e 2.097. Quindi senza corsia bisogna compilare più volte e tenere il programma migliore: costa solo tempo di macchina.
 - Senza corsia, con 2.700, il compilatore dà il numero come **garantito** per il circuito del core v4, **se il trasporto fra le FPGA non supera 2.032 cicli** (STIMATO, `../quota-scambio/RISULTATI.md`): il suo limite prudente per tutto lo scambio, 2.637 cicli, sta sotto 2.700. Con 1.919 il limite prudente è più alto dello scambio usato: se lo scambio vero dura di più il motore resta giusto, ma fa pause.
-- Con la corsia nessun numero è garantito, perché il suo circuito non c'è ancora.
-- Con 330 core invece di 324, senza corsia: 2.217 e 2.242. Nessuna differenza utile.
+- Con la corsia nessun numero è garantito, perché il suo circuito non c'è ancora. I 306 core sono STIMATI: la fonte dice fra 302 e 307.
+- Con 330 core invece di 324, senza corsia: 2.217 e 2.242 come migliore dei 3 semi. Nessuna differenza utile, e anche lì un seme va male (2.686).
 - **Prima di questo lavoro** la stima migliore, con le stesse idee, era 5,28× senza corsia e 5,61× con la corsia (`../lavori-lanciabili/RISULTATO-MENO-STADI-25-12.md` §3). Erano calendari su una divisione sola. Questi sono programmi interi, scritti e controllati.
 
 ## 2. La prova con le regole scritte prima
@@ -78,10 +78,11 @@ Regole e soglie: `gstack/03-plan-eng-review-prova-lr10.md`. 4 divisioni del chip
 | Stesso programma del compilatore a una FPGA; cartella di lavoro | 300 e 2, 0 sbagliati |
 | M5: lr10 intero contro il chip | uguale, per ogni programma del §1 e del §2 |
 | M6: guasti messi apposta nel codice | 87 su 87 visti |
+| Le stesse prove dopo aver unito il lavoro degli altri thread (26/12) | 1.000 + 200 + 100 + 500 + 300 + 12 casi, 0 sbagliati; 87 guasti su 87 visti |
 
-Cinque revisori esterni sul codice, ognuno nuovo: 1 critico e 11 alti in tutto, corretti (`gstack/02b`-`02f`). Dopo il secondo giro nessuno ha trovato un programma sbagliato. Un sesto ha riletto risultati e ultime correzioni: nessun errore nel codice, 1 alto in questo foglio, corretto (`gstack/04`).
+Cinque revisori esterni sul codice, ognuno nuovo: 1 critico e 11 alti in tutto, corretti (`gstack/02b`-`02f`). Dopo il secondo giro nessuno ha trovato un programma sbagliato. Un sesto ha riletto risultati e ultime correzioni: nessun errore nel codice, 1 alto in questo foglio, corretto (`gstack/04`). Un settimo ha riletto il foglio corretto: pulito, 0 critici e 0 alti; i 4 medi e i 4 bassi sono corretti qui.
 
 ## 5. Quanto manca davvero
-1. **Il clock del core a 5 stadi con tutti i core, e se ci sta.** È il dubbio più grande: tutti i numeri "volte Verilator" sono in proporzione diretta al clock. Lo toglie una sintesi, che costa e che non ho avviato. **Attenzione:** i comandi di lancio di oggi usano 14 stadi; prima di spendere vanno cambiati, o si prova il core sbagliato.
-2. **Il circuito della corsia**, solo se si decide di usarla: 8 giorni, 0 € (STIMATO, `../PIANO-v4.md` C7). Porta da 5,6 a 6,1 volte con lo scambio previsto, da 5,6 a 5,8 con quello lento. Il suo vantaggio più concreto è il margine: il clock necessario per il 5,5× scende da 245 a 227 MHz (236 con lo scambio lento), e il risultato dipende meno dal seme.
+1. **Prima si decide la corsia, poi si fa la sintesi.** La corsia cambia il circuito: decidere dopo vuol dire pagare la sintesi due volte (9-20 € l'una, STIMATO, `../PIANO-v4.md`). Il circuito della corsia sono 8 giorni, 0 € (STIMATO, C7). Porta da 5,6 a 6,1 volte con lo scambio previsto, da 5,6 a 5,8 con quello lento. Il suo vantaggio più concreto è il margine: il clock necessario per il 5,5× scende da 245 a 227 MHz (236 con lo scambio lento), e il risultato dipende meno dal seme.
+2. **Il clock del core a 5 stadi con tutti i core, e se ci sta.** È il dubbio più grande: tutti i numeri "volte Verilator" sono in proporzione diretta al clock. Lo toglie la sintesi, che non ho avviato. **Attenzione:** i comandi di lancio di oggi usano 14 stadi; prima di spendere vanno cambiati, o si prova il core sbagliato.
 3. **Lo scambio vero fra 8 FPGA:** serve una macchina con 8 FPGA.

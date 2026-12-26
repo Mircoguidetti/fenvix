@@ -17,3 +17,14 @@ Un'altra istanza di Claude, nuova: solo i file e la domanda. **Esito: "non pulit
 | BASSO | i limiti del caricatore con la corsia sono STIMATI | scritto |
 
 Ha rifatto con un programma suo, dai dati grezzi, tutti i cicli, le mediane e le "volte" dei §1 e §2: uguali. Ha provato la ricerca del ciclo più corto su 200.000 casi e 524 casi di `tests.py` con semi suoi: 0 sbagliati. Dei 3 lavori ancora in corso dice che non possono cambiare né la tabella del §1, né la scelta di `words-1`, né la regola 2.
+
+## Giro 7, sul foglio corretto e con gli ultimi numeri: 26/12/2026
+Un'altra istanza nuova. **Esito: "pulito", 0 critici, 0 alti, 4 medi, 4 bassi.** Tutti i numeri rifatti da lui dai dati grezzi: uguali, tranne un arrotondamento.
+
+| Voto | Rilievo | Che cosa ho fatto |
+| --- | --- | --- |
+| MEDIO | il motivo del dubbio sul clock era sbagliato: gli stadi tolti sono vuoti, e Yosys su un core solo non peggiora | corretto con la fonte; il dubbio resta sulla FPGA piena |
+| MEDIO | mancava l'ordine: prima la decisione sulla corsia, poi la sintesi, o la si paga due volte | §5 riscritto |
+| MEDIO | in cima non diceva che la corsia non ha un circuito, né il 5,4× con lo scambio lento a 229,9 MHz | scritto |
+| MEDIO | il numero con un banco che risponde a ogni ciclo (2,5×) c'era nei dati e non nel foglio | scritto |
+| BASSO | 246 e non 245 MHz per 2.236 cicli; 306 core è una stima fra 302 e 307; i programmi da 100 cicli non sono quelli della tabella; anche con 330 core un seme va male | corretti |
