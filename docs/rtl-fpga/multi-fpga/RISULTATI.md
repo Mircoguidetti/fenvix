@@ -37,7 +37,8 @@ Divisione `words-1`, quella scelta dalla prova del §2. In ogni riga c'è il pro
 | con la corsia | 306 | 1.919 (previsto) | **2.064** | **6,07×** | 5,58× | 227 MHz |
 | con la corsia | 306 | 2.700 (lento) | 2.149 | 5,83× | 5,36× | 236 MHz |
 
-- Con altri 3 semi la corsia scende a 2.046 cicli (6,12×) e 2.142 (5,85×). Provare più semi costa solo tempo di compilazione.
+- Con altri 3 semi la corsia scende a 2.046 cicli (6,12×) e 2.142 (5,85×).
+- **Il seme conta, soprattutto senza corsia.** Con 324 core i 3 semi danno 2.414, 2.228 e 2.239 cicli: il primo fa solo 5,2×. Con la corsia i 6 semi stanno tutti fra 2.046 e 2.097. Quindi senza corsia bisogna compilare più volte e tenere il programma migliore: costa solo tempo di macchina.
 - Senza corsia, con 2.700, il compilatore dà il numero come **garantito** per il circuito del core v4, **se il trasporto fra le FPGA non supera 2.032 cicli** (STIMATO, `../quota-scambio/RISULTATI.md`): il suo limite prudente per tutto lo scambio, 2.637 cicli, sta sotto 2.700. Con 1.919 il limite prudente è più alto dello scambio usato: se lo scambio vero dura di più il motore resta giusto, ma fa pause.
 - Con la corsia nessun numero è garantito, perché il suo circuito non c'è ancora.
 - Con 330 core invece di 324, senza corsia: 2.217 e 2.242. Nessuna differenza utile.
@@ -46,19 +47,19 @@ Divisione `words-1`, quella scelta dalla prova del §2. In ogni riga c'è il pro
 ## 2. La prova con le regole scritte prima
 Regole e soglie: `gstack/03-plan-eng-review-prova-lr10.md`. 4 divisioni del chip fra le FPGA, 3 semi, macchine gratuite di GitHub. Conti: `lab/rtl-fpga/multi-fpga/github/table.py`.
 
-24 lavori, @N@ finiti, ogni programma uguale al chip per 30 cicli. Cicli con lo scambio previsto (1.919); senza corsia è scritto il migliore fra 324 e 330 core.
+24 lavori, tutti finiti, 60 programmi, ognuno uguale al chip per 30 cicli. Cicli con lo scambio previsto (1.919); senza corsia è scritto il migliore fra 324 e 330 core.
 
 | Divisione | Con la corsia, semi 1 / 2 / 3 | Mediana | Senza corsia, semi 1 / 2 / 3 | Con la corsia, semi 4 / 5 / 6 | Mediana |
 | --- | --- | --- | --- | --- | --- |
-| `ops-1` (di serie) | 2.169 / @O2@ / 2.195 | @OM@ | 2.478 / 2.318 / 2.525 | 2.200 / @O5@ / 2.191 | @OC@ |
-| **`words-1`** | 2.065 / 2.080 / 2.064 | **2.065** | @W1@ / 2.228 / 2.217 | 2.046 / 2.097 / 2.082 | **2.082** |
+| `ops-1` (di serie) | 2.169 / 2.185 / 2.195 | 2.185 | 2.478 / 2.318 / 2.525 | 2.200 / 2.186 / 2.191 | 2.191 |
+| **`words-1`** | 2.065 / 2.080 / 2.064 | **2.065** | 2.414 / 2.228 / 2.217 | 2.046 / 2.097 / 2.082 | **2.082** |
 | `ops-2` | 2.163 / 2.174 / 2.159 | 2.163 | non provata | non provata | |
 | `words-2` | 2.165 / 2.153 / 2.169 | 2.165 | non provata | non provata | |
 
-- **Regola 1, la corsia: @R1@.** Su `ops-1` i guadagni sono 14,2% / @G2@ / 15,0%, mediana @GM@ (soglia: 5% di mediana, e più veloce in tutti e tre).
-- **Regola 2, la divisione nuova: passa.** Sui semi 1-3 vince `words-1`; sui semi 4-6, che non sono serviti a sceglierla, batte `ops-1` del @D@ come mediana (soglia 3%).
-- **Quanto aggiunge la corsia sulla divisione nuova:** @GW@ sui semi 1 / 2 / 3, mediana @GWM@.
-- **Con lo scambio lento (2.700)**, scritto accanto come promesso: @X27@
+- **Regola 1, la corsia: passa.** Su `ops-1` i guadagni sono 14,2% / 6,1% / 15,0%, mediana 14,2% (soglia: 5% di mediana, e più veloce in tutti e tre).
+- **Regola 2, la divisione nuova: passa.** Sui semi 1-3 vince `words-1`; sui semi 4-6, che non sono serviti a sceglierla, batte `ops-1` del 5,2% come mediana (soglia 3%).
+- **Quanto aggiunge la corsia sulla divisione nuova:** 16,9% / 7,1% / 7,4% sui semi 1 / 2 / 3, mediana 7,4%.
+- **Con lo scambio lento (2.700)**, scritto accanto come promesso: la corsia passa su `ops-1` (mediana 14,4%), ma sulla divisione nuova aggiunge 12,3% / 3,7% / 0,4%, mediana 3,7%: sotto la soglia del 5%. `words-1` batte `ops-1` del 4,3% sui semi 4-6: passa.
 
 **Questo è il secondo giro, e l'ho deciso dopo aver visto il primo.** Il primo (compilatore di prima, `bd0f438fd`) è finito bene: 24 lavori su 24, tutti uguali al chip. La corsia passava già (mediana 13,9%), ma la divisione scelta era `words-2` (mediana 2.163; `words-1` 2.199). Intanto avevo migliorato il compilatore, provandolo proprio su `words-1` seme 3, uno dei semi della scelta. Rifatto tutto con le stesse regole, la scelta cambia. La conferma sui semi 4-6 usa programmi mai visti prima. I due giri non sono mescolati. Dati: `lab/rtl-fpga/multi-fpga/github/results/`.
 
@@ -82,5 +83,5 @@ Cinque revisori esterni sul codice, ognuno nuovo: 1 critico e 11 alti in tutto, 
 
 ## 5. Quanto manca davvero
 1. **Il clock del core a 5 stadi con tutti i core, e se ci sta.** È il dubbio più grande: tutti i numeri "volte Verilator" sono in proporzione diretta al clock. Lo toglie una sintesi, che costa e che non ho avviato. **Attenzione:** i comandi di lancio di oggi usano 14 stadi; prima di spendere vanno cambiati, o si prova il core sbagliato.
-2. **Il circuito della corsia**, solo se si decide di usarla: 8 giorni, 0 € (STIMATO, `../PIANO-v4.md` C7). Porta da 5,6 a 6,1 volte con lo scambio previsto, da 5,6 a 5,8 con quello lento. Il suo vantaggio più concreto è il margine: il clock necessario per il 5,5× scende da 245 a 227 MHz (236 con lo scambio lento).
+2. **Il circuito della corsia**, solo se si decide di usarla: 8 giorni, 0 € (STIMATO, `../PIANO-v4.md` C7). Porta da 5,6 a 6,1 volte con lo scambio previsto, da 5,6 a 5,8 con quello lento. Il suo vantaggio più concreto è il margine: il clock necessario per il 5,5× scende da 245 a 227 MHz (236 con lo scambio lento), e il risultato dipende meno dal seme.
 3. **Lo scambio vero fra 8 FPGA:** serve una macchina con 8 FPGA.
