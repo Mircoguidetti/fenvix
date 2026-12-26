@@ -1,0 +1,75 @@
+ops-L14: L 14, cycle 2862, instructions 4050304, mean 506288, fullest 540817 = mean x 1.068, longest program 1917, km1 7521, words read 2932
+  FPGA 0|seed 1|instructions 492956|program 1737|cycle 2549|last send 2339|urgent 6447
+  FPGA 1|seed 1|instructions 533115|program 1866|cycle 2567|last send 2465|urgent 1743
+  FPGA 2|seed 1|instructions 533181|program 1901|cycle 2529|last send 2464|urgent 1527
+  FPGA 3|seed 1|instructions 494719|program 1758|cycle 2443|last send 2315|urgent 6258
+  FPGA 4|seed 1|instructions 540817|program 1917|cycle 2862|last send 2789|urgent 1698
+  FPGA 5|seed 1|instructions 426663|program 1610|cycle 2512|last send 2009|urgent 15911
+  FPGA 6|seed 1|instructions 533070|program 1898|cycle 2535|last send 2486|urgent 1527
+  FPGA 7|seed 1|instructions 495783|program 1738|cycle 2408|last send 2311|urgent 7094
+  calculation alone, best seed of each FPGA: [2549, 2567, 2529, 2443, 2862, 2512, 2535, 2408], slowest 2862, median 2532; cycles per instruction per core 1.537-1.908
+words-L14: L 14, cycle 2922, instructions 4048495, mean 506062, fullest 520295 = mean x 1.028, longest program 1872, km1 7429, words read 2790
+  FPGA 0|seed 1|instructions 513698|program 1804|cycle 2461|last send 2411|urgent 4791
+  FPGA 1|seed 1|instructions 520295|program 1872|cycle 2570|last send 2332|urgent 3974
+  FPGA 2|seed 1|instructions 512807|program 1831|cycle 2453|last send 2296|urgent 7129
+  FPGA 3|seed 1|instructions 498519|program 1779|cycle 2490|last send 2335|urgent 1670
+  FPGA 4|seed 1|instructions 472217|program 1684|cycle 2369|last send 2243|urgent 5270
+  FPGA 5|seed 1|instructions 516809|program 1827|cycle 2505|last send 2467|urgent 4052
+  FPGA 6|seed 1|instructions 514474|program 1788|cycle 2488|last send 2394|urgent 4213
+  FPGA 7|seed 1|instructions 499676|program 1781|cycle 2922|last send 2306|urgent 8137
+  calculation alone, best seed of each FPGA: [2461, 2570, 2453, 2490, 2369, 2505, 2488, 2922], slowest 2922, median 2489; cycles per instruction per core 1.550-1.895
+ops-L5: L 5, cycle 2630, instructions 4050865, mean 506358, fullest 540598 = mean x 1.068, longest program 1878, km1 7521, words read 2932
+  FPGA 0|seed 1|instructions 492956|program 1714|cycle 2290|last send 858|urgent 6447
+  FPGA 1|seed 2|instructions 533305|program 1847|cycle 2313|last send 662|urgent 1743
+  FPGA 2|seed 3|instructions 533284|program 1834|cycle 2307|last send 677|urgent 1527
+  FPGA 3|seed 2|instructions 494680|program 1717|cycle 2210|last send 566|urgent 6258
+  FPGA 4|seed 2|instructions 540598|program 1878|cycle 2331|last send 679|urgent 1698
+  FPGA 5|seed 2|instructions 427132|program 1654|cycle 2152|last send 590|urgent 15911
+  FPGA 6|seed 3|instructions 533127|program 1822|cycle 2630|last send 694|urgent 1527
+  FPGA 7|seed 1|instructions 495783|program 1688|cycle 2136|last send 966|urgent 7094
+  exchange 1919: period 2890, per FPGA [2782, 2586, 2601, 2490, 2603, 2514, 2630, 2890], last sends [858, 662, 677, 566, 679, 590, 694, 966]
+  calculation alone, best seed of each FPGA: [2151, 2284, 2289, 2158, 2322, 2137, 2305, 2139], slowest 2322, median 2221; cycles per instruction per core 1.388-1.621
+words-L5: L 5, cycle 2502, instructions 4048988, mean 506124, fullest 520295 = mean x 1.028, longest program 1818, km1 7429, words read 2790
+  FPGA 0|seed 1|instructions 513698|program 1755|cycle 2253|last send 631|urgent 4791
+  FPGA 1|seed 1|instructions 520295|program 1818|cycle 2317|last send 635|urgent 3974
+  FPGA 2|seed 3|instructions 513063|program 1766|cycle 2282|last send 609|urgent 7129
+  FPGA 3|seed 3|instructions 498585|program 1738|cycle 2248|last send 698|urgent 1670
+  FPGA 4|seed 3|instructions 472208|program 1628|cycle 2069|last send 609|urgent 5270
+  FPGA 5|seed 2|instructions 516889|program 1793|cycle 2502|last send 604|urgent 4052
+  FPGA 6|seed 3|instructions 514581|program 1757|cycle 2237|last send 606|urgent 4213
+  FPGA 7|seed 3|instructions 499669|program 1760|cycle 2256|last send 582|urgent 8137
+  exchange 1919: period 2622, per FPGA [2555, 2559, 2533, 2622, 2533, 2528, 2530, 2506], last sends [631, 635, 609, 698, 609, 604, 606, 582]
+  calculation alone, best seed of each FPGA: [2244, 2266, 2209, 2171, 2068, 2253, 2234, 2185], slowest 2266, median 2221.5; cycles per instruction per core 1.395-1.419
+words-L5-X1386: L 5, cycle 2265, instructions 4049026, mean 506128, fullest 520544 = mean x 1.028, longest program 1827, km1 7429, words read 2790
+  FPGA 0|seed 3|instructions 513778|program 1778|cycle 2245|last send 651|urgent 4791
+  FPGA 1|seed 2|instructions 520544|program 1827|cycle 2265|last send 672|urgent 3974
+  FPGA 2|seed 1|instructions 512807|program 1757|cycle 2212|last send 617|urgent 7129
+  FPGA 3|seed 1|instructions 498519|program 1725|cycle 2183|last send 717|urgent 1670
+  FPGA 4|seed 3|instructions 472208|program 1628|cycle 2069|last send 609|urgent 5270
+  FPGA 5|seed 3|instructions 516850|program 1775|cycle 2237|last send 628|urgent 4052
+  FPGA 6|seed 3|instructions 514581|program 1757|cycle 2237|last send 606|urgent 4213
+  FPGA 7|seed 2|instructions 499739|program 1762|cycle 2209|last send 597|urgent 8137
+  exchange 1386: period 2265, per FPGA [2245, 2265, 2212, 2183, 2069, 2237, 2237, 2209], last sends [651, 672, 617, 717, 609, 628, 606, 597]
+  calculation alone, best seed of each FPGA: [2244, 2266, 2209, 2171, 2068, 2253, 2234, 2185], slowest 2266, median 2221.5; cycles per instruction per core 1.396-1.419
+ops-L5-split2: L 5, cycle 2679, instructions 4049021, mean 506128, fullest 533513 = mean x 1.054, longest program 1860, km1 7596, words read 2891
+  FPGA 0|seed 1|instructions 482012|program 1683|cycle 2121|last send 526|urgent 7530
+  FPGA 1|seed 1|instructions 508186|program 1794|cycle 2679|last send 113|urgent 1073
+  FPGA 2|seed 1|instructions 516978|program 1754|cycle 2242|last send 626|urgent 10409
+  FPGA 3|seed 1|instructions 508700|program 1759|cycle 2607|last send 660|urgent 5438
+  FPGA 4|seed 1|instructions 533513|program 1860|cycle 2289|last send 707|urgent 2391
+  FPGA 5|seed 1|instructions 490032|program 1711|cycle 2198|last send 619|urgent 6717
+  FPGA 6|seed 1|instructions 519161|program 1764|cycle 2263|last send 668|urgent 3300
+  FPGA 7|seed 1|instructions 490439|program 1702|cycle 2223|last send 710|urgent 3228
+  exchange 1919: period 2679, per FPGA [2450, 2679, 2550, 2607, 2631, 2543, 2592, 2634], last sends [526, 113, 626, 660, 707, 619, 668, 710]
+  calculation alone, best seed of each FPGA: [2123, 2680, 2262, 2605, 2289, 2166, 2264, 2216], slowest 2680, median 2263; cycles per instruction per core 1.390-1.709
+words-L5-split2: L 5, cycle 2572, instructions 4050558, mean 506320, fullest 531903 = mean x 1.051, longest program 1848, km1 7247, words read 2745
+  FPGA 0|seed 1|instructions 498660|program 1736|cycle 2240|last send 773|urgent 1886
+  FPGA 1|seed 1|instructions 508112|program 1731|cycle 2207|last send 611|urgent 4321
+  FPGA 2|seed 1|instructions 531288|program 1828|cycle 2293|last send 652|urgent 2524
+  FPGA 3|seed 1|instructions 496256|program 1708|cycle 2181|last send 867|urgent 5709
+  FPGA 4|seed 1|instructions 512604|program 1754|cycle 2232|last send 915|urgent 6445
+  FPGA 5|seed 1|instructions 475790|program 1653|cycle 2572|last send 1047|urgent 2057
+  FPGA 6|seed 1|instructions 495945|program 1741|cycle 2161|last send 612|urgent 13302
+  FPGA 7|seed 1|instructions 531903|program 1848|cycle 2285|last send 579|urgent 4176
+  exchange 1919: period 2971, per FPGA [2697, 2535, 2576, 2791, 2839, 2971, 2536, 2503], last sends [773, 611, 652, 867, 915, 1047, 612, 579]
+  calculation alone, best seed of each FPGA: [2240, 2194, 2288, 2188, 2226, 2576, 2149, 2275], slowest 2576, median 2233; cycles per instruction per core 1.386-1.754

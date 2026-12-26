@@ -1,0 +1,12 @@
+number,where
+0.5,estimate of the sheet: days of the diagnosis of idea 3
+324,cores per FPGA: run.sh (--toro 18x18)
+531,lab/rtl-fpga/scambio-pcim/bench/memory.h line 107: (288 - 1) x 1.5 + 101
+2224,docs/rtl-fpga/lavori-lanciabili/STRADA-5.5x-25-12.md line 152: 2277 with the received words at 2.4 %
+3717,docs/rtl-fpga/lavori-lanciabili/STRADA-5.5x-25-12.md line 56
+2399,lab/rtl-fpga/lr10-fnxir/risultati/attraversano-10x10-senza-morti-s1.tsv.xz: values that cross
+3546,the message of Mirco: not found as cycles of lr10
+3074,docs/rtl-fpga/lr10-fnxir/RISULTATI-LR10.md lines 154 and 164: lr10 without memory 266 cores seed 1 of the split
+3164,docs/rtl-fpga/lr10-fnxir/RISULTATI-LR10.md line 164: the same with seed 2 of the split
+700,docs/rtl-fpga/lavori-lanciabili/STRADA-5.5x-25-12.md line 158: the gate on the last send
+266,docs/rtl-fpga/lr10-fnxir/RISULTATI-LR10.md: cores per FPGA of that measure

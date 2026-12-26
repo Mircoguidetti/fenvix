@@ -6,6 +6,7 @@
   edges     programs made for the limits that none of those above reaches
   storms    programs with many batches, on machines with each size as big as they need and one less
   images    programs with first contents for the memories (isa 104): both refuse them, and say why; nothing is written
+  pieces    programs with a memory cut in pieces (`pezzi`, ISA §6): the same
   machine   FPGAs that are not there, are different, or say that something went wrong; and each request of memory refused, one at a time
   broken    programs with one thing changed at random in the document or in the instructions: accepted and refused together, with the same
             kind of error (wrong, or right but not for this machine), and if accepted with the same image
@@ -333,6 +334,8 @@ def job(x):
                 return kind, 'no program', None, dict(FIRED)
         elif kind == 'images':
             out = images(name, doc, istr, lim, random.Random(f'images {name}'))
+        elif kind == 'pieces':
+            out = pieces(name, doc, istr, lim, random.Random(f'pieces {name}'))
         elif kind == 'rules':
             out = compare(name, doc, istr, sizes_of(doc, lim))
         elif kind == 'broken':
@@ -475,6 +478,27 @@ def images(name, doc, istr, lim, r):
     return 'refused'
 
 
+def pieces(name, doc, istr, lim, r):
+    """a program that both load, then the same with a memory cut in pieces: it is right, and this loader does not know where its words are"""
+    s = sizes_of(doc, lim)
+    assert (out := compare(name, doc, istr, s)) == 'good', f'{name}: whole, both say {out}'
+    new = programs.in_pieces(doc, r)
+    if new is None:
+        return 'only memories of one word'
+    MV.Programma(new, istr)                                     # it is a right program
+    with tempfile.TemporaryDirectory(prefix='host-v4-') as d:
+        programs.write(os.path.join(d, 'p'), new, istr)
+        got = ours(os.path.join(d, 'p'), s)
+    assert got[0] == 'unsuitable' and 'a memory cut in pieces' in got[1], f'{name}, in pieces: ours says {got[:2]!r:.300}'
+    try:
+        carica4.Caricatore(new, istr, dict(carica4.LIMITI, **lim))
+    except MV.split_memories.SplitError as e:
+        assert 'here it is not supported' in str(e), f'{name}, in pieces: {e}'
+    else:
+        raise AssertionError(f'{name}, in pieces: Python goes on')
+    return 'refused'
+
+
 def machine():
     """(name, error or None)"""
     from lib import EBACKEND, EMACHINE, EMEMORY, EUNSUITABLE
@@ -561,7 +585,7 @@ def jobs(a):
 
 def all_jobs(a):
     small = []
-    for name, doc, istr, lim in programs.sources(a.programs) if not a.only or {'good', 'sizes', 'images', 'broken'} & set(a.only) else ():
+    for name, doc, istr, lim in programs.sources(a.programs) if not a.only or {'good', 'sizes', 'images', 'pieces', 'broken'} & set(a.only) else ():
         yield 'good', name, doc, istr, lim, None
         n = sum(map(len, istr.values())) + 40 * len(doc['lotti'])
         if n < 1500 and doc['NX'] * doc['NY'] * doc['F'] <= 24 and doc['W'] <= 2048:
@@ -571,6 +595,8 @@ def all_jobs(a):
                     yield 'sizes', name, doc, istr, lim, c
                 if doc['memorie'] and not doc.get('derivati') and doc['Rn'] == carica4.RN:
                     yield 'images', name, doc, istr, lim, None
+                if doc['memorie'] and doc['Rn'] == carica4.RN:
+                    yield 'pieces', name, doc, istr, lim, None
     for i in range(a.first, a.first + a.storms):
         yield 'storms', f'storm {i}', None, None, None, i
     for name, doc, istr, lim, out in edges():

@@ -110,12 +110,13 @@ def compila(fnx, k=None, L=14, Rn=256, v2=True, **kw):
         CAL._registri = ORIGINALE
     fnx, images = fnx.take_images()
     try:
-        W = compila_fpga.prepara(fnx)
+        W = compila_fpga.prepara(fnx, split=True)
         doc, prog, info = COMPILA.compila(W, k=k, L=L, **kw)
     finally:
         CAL._registri = ORIGINALE
     if v2:
         doc = dict(doc, isa=2, Rn=Rn)
+    doc = dict(doc, memorie=compila_fpga.split_memories.join(doc['memorie'], compila_fpga.split_memories.big(fnx)))
     doc = compila_fpga.program_images.attach(doc, images, [])
     compila_fpga.program_images.check(doc, fnx, images, {})
     return doc, prog, info

@@ -50,6 +50,7 @@ Nothing is written in the folders of the others: what the tests build goes to `/
 
 ## Where our loader is stricter than the Python one
 - A program with first contents for its memories (`isa` 104, ISA §8) is refused with a text that says so: "not suitable" for us, "wrong" for Python.
+- A program with a memory cut in pieces, bigger than a core (`pezzi`, ISA §6), is refused too, with its own text, here and in Python.
 - With `voli` = 2 it says at once that it only handles one Vcycle in flight.
 - The names of `condizioni` must be a list of texts; the width of an input goes from 1 to 2^24 bits (rules of `../runtime-host`).
 - An output that is always the same (a constant) must fit in its width.

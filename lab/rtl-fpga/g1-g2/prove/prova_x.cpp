@@ -14,6 +14,10 @@
 #include <string>
 #include <vector>
 
+// This program has no simulator. The wrapper asks for its scope only for messages and for the access by name
+extern "C" svScope svGetScope(void) { return nullptr; }
+extern "C" svScope svSetScope(const svScope) { return nullptr; }
+
 static uint64_t s = 0x9E3779B97F4A7C15ull;
 static uint64_t caso() { s ^= s << 13; s ^= s >> 7; s ^= s << 17; return s; }
 

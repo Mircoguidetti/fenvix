@@ -171,6 +171,12 @@ Differenze da Manticore, e perché:
   dopo il fronte del clock (R_{k+1} di FNX-IR §1), per un'uscita è O_k.
 - **Memorie RTL:** per ogni nome: (FPGA, core, base, parole per voce, profondità, larghezza). La voce j occupa le
   parole base + j · parole_per_voce ... (parola 0 bassa). Il valore si legge a fine Vcycle (M_{k+1}).
+- **Memorie divise fra più core** (più di 32.768 parole): al posto di `fpga`, `core` e `base` ci sono `banco` (voci per banco, una potenza di 2) e
+  `pezzi`, la lista di {`fpga`, `core`, `base`}: banco per banco, e in ogni banco una fetta per ogni parola della voce, dalla più bassa. Un pezzo ha
+  una parola per voce. La parola q della voce j sta nel pezzo ⌊j / banco⌋ · parole_per_voce + q, alla parola base + (j mod banco). I pezzi sono
+  almeno due e proprio quelli che servono; l'ultimo banco ha le voci che restano. Per chi guarda da fuori la memoria è **una**: nome, larghezza,
+  profondità, immagine, `loadable` e `derivati` parlano di quella intera. Chi non conosce `pezzi` non trova `core` e si ferma. Nel testo dei modelli C++
+  (`.fnxm`) la riga ha -1 al posto del core, poi larghezza, profondità, parole per voce, banco, numero dei pezzi e, per ognuno, core e base.
 - Un registro RTL usato in più FPGA ha un posto **padrone** (la FPGA dove si calcola il suo `next`: T3 passo 3 mette
   il cono di ogni registro in una sola FPGA) e posti **copia** nelle altre, riempiti dallo scambio (§5). Il valore del
   nome si legge dal padrone a fine Vcycle, prima dello scambio; le copie si controllano dopo lo scambio: devono
@@ -224,6 +230,8 @@ chi conosce le immagini usa `p.memories_with_images()`. Nel testo dei modelli C+
 ci sono le sezioni `IMAGES`, `LOADABLE` e `DERIVED`; `fnxm_carica` rifiuta quei numeri, `fnxm_carica_images` li accetta.
 
 ## 9. Cambi di versione
+
+**Memorie divise (25/12/2026).** `banco` e `pezzi` in `memorie`, §6. Il numero di versione non cambia: un programma senza memorie divise è uguale a prima.
 
 **Immagini (24/12/2026).** `isa` + 100, §8.1. Per i programmi senza immagini i valori non cambiano. Cambiano due cose, solo nelle versioni 4 e 5
 (`ISA-v4.md` §6): per depositare in una memoria il programma deve dire che si può (`loadable`), e il ripristino vuole tutti i registri.

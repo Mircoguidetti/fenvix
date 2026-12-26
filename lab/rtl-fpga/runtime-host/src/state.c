@@ -111,12 +111,43 @@ int fnx_check_width(fnxrt *rt, const uint32_t *v, uint32_t w, const char *name) 
 }
 
 /* ---- memories ---- */
-/* `n` entries from `entry`, words32(w) words each. A memory sits in one core, so in a single call: W <= 32768 */
+struct piece fnx_word(const struct memory *m, uint32_t entry, uint32_t k) {
+  struct piece p;
+  if (!m->pieces) return (struct piece){m->f, m->a + entry * m->wpe + k};
+  p = m->pieces[entry / m->bank * m->wpe + k];
+  p.a += entry % m->bank;
+  return p;
+}
+/* a cut memory: one call for each piece touched, of at most a bank, that is at most W <= 32768 words. v is at 0 when reading */
+static int cut_words(fnxrt *rt, const struct memory *m, uint32_t entry, uint32_t n, uint32_t *in, const uint32_t *out) {
+  size_t p = words32(m->w), done = 0;
+  int e = 0;
+  while (n && !e) {
+    uint32_t many = m->bank - entry % m->bank;
+    if (many > n) many = n;
+    for (uint32_t k = 0; k < m->wpe && !e; k++) {
+      struct piece x = fnx_word(m, entry, k);
+      if (out) {
+        for (uint32_t z = 0; z < many; z++) rt->group[z] = out[(done + z) * p + k / 2] >> 16 * (k % 2) & 0xffff;
+        e = write_port(rt, x.f, x.a, rt->group, many);
+      } else if (!(e = read_port(rt, x.f, x.a, rt->group, many)))
+        for (uint32_t z = 0; z < many; z++) in[(done + z) * p + k / 2] |= (rt->group[z] & 0xffff) << 16 * (k % 2);
+    }
+    entry += many; n -= many; done += many;
+  }
+  return e;
+}
+/* `n` entries from `entry`, words32(w) words each. A memory that is not cut sits in one core, so in a single call: W <= 32768 */
 static int read_memory(fnxrt *rt, const struct memory *m, uint32_t entry, uint32_t n, uint32_t *v) {
   uint32_t p = words32(m->w);
   int e;
   if (!n) return 0;
   memset(v, 0, 4 * (size_t)n * p);
+  if (m->pieces) {
+    if ((e = cut_words(rt, m, entry, n, v, NULL))) return e;
+    for (uint32_t z = 0; z < n && !e; z++, v += p) e = fnx_check_width(rt, v, m->w, m->name);
+    return e;
+  }
   if ((e = read_port(rt, m->f, m->a + entry * m->wpe, rt->group, n * m->wpe))) return e;
   for (uint32_t z = 0; z < n; z++, v += p) {
     for (uint32_t k = 0; k < m->wpe; k++) v[k / 2] |= (rt->group[z * m->wpe + k] & 0xffff) << 16 * (k % 2);
@@ -126,6 +157,7 @@ static int read_memory(fnxrt *rt, const struct memory *m, uint32_t entry, uint32
 }
 static int write_memory(fnxrt *rt, const struct memory *m, uint32_t entry, uint32_t n, const uint32_t *v) {
   if (!n) return 0;
+  if (m->pieces) return cut_words(rt, m, entry, n, NULL, v);
   for (uint32_t z = 0; z < n; z++, v += words32(m->w))
     for (uint32_t k = 0; k < m->wpe; k++) rt->group[z * m->wpe + k] = v[k / 2] >> 16 * (k % 2) & 0xffff;
   return write_port(rt, m->f, m->a + entry * m->wpe, rt->group, n * m->wpe);

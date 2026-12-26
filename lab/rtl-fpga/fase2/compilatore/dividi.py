@@ -11,7 +11,8 @@ import collections
 import itertools
 import os
 
-from legalizza import CAMPI_REG
+from legalizza import CAMPI_REG           # anche il percorso di fase1/fnxir
+import split_memories
 
 INI = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'dl', 'km1_kKaHyPar_sea20.ini')
 TUTTE_LE_DISPOSIZIONI = 40320            # oltre, ricerca locale: scambi e spostamenti su core liberi (C1-bis)
@@ -143,6 +144,18 @@ def _memorie(W, g, pezzo, k, W_parole):
         dove[m] = dest
         if m in g.memoria_di:
             pezzo[g.memoria_di[m]] = dest
+    if any(split_memories.MARK in d['nome'] for d in W.memorie.values()):
+        # i pezzi di una memoria tagliata riempiono un core intero, e qui sopra le memorie piccole prendono i core vuoti uno alla volta: da capo, la più
+        # grande per prima. Solo con memorie tagliate: gli altri circuiti hanno lo stesso programma di prima, anche fra i semi che non ci stavano
+        uso = collections.Counter()
+        for m in sorted(parole, key=lambda m: -parole[m]):
+            if uso[dove[m]] + parole[m] > W_parole:
+                dove[m] = min(range(k), key=lambda q: uso[q])
+            uso[dove[m]] += parole[m]
+            if m in g.memoria_di:
+                pezzo[g.memoria_di[m]] = dove[m]
+        if max(uso.values()) <= W_parole:
+            return dove
     raise ErroreDividi(f'le memorie ({sum(parole.values())} parole) non stanno in {k} core da {W_parole} parole')
 
 

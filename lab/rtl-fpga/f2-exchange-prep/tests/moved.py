@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LIST = os.path.join(HERE, 'not_moved.txt')
 sys.path.insert(0, HERE)
 TOP = """# Written by moved.py: the bits of the circuit that no replay moves (up and down, in one core at least). A fault that acts only through them is not seen.
-# file signal: bits    ([*]: the same for every place of an array)
+# file signal: bits    (counted after the reset; a register written once in a run counts as not moved even if it takes different values from program to program; arrays above 4,096 bits are not counted)
 """
 
 
@@ -35,18 +35,23 @@ def replay(kind, seed, n):
             rounds, e = p.many(wanted, 65527)
             if rounds != wanted:
                 raise SystemExit(f'the right circuit is stopped: {kind} {seed} {n}, real {real}: {e}')
+            del p                                                              # it writes its counters and clears them: before the next one is born
 
 
 def read(path, moved):
     """moved[file, signal]: times, the most in one place of the circuit"""
+    counters = 0
     for x in open(path, encoding='latin-1'):
         if x.startswith("C '"):
+            counters += 1
             keys, times = x[3:].rsplit("' ", 1)
             v = dict(k.split('\x02', 1) for k in keys.split('\x01') if k)
             at = os.path.basename(v['f']), v['o']
             if at[0] in ('bench_top.sv', 'cores_top.sv'):                     # ours, to hold the circuit in the simulation
                 continue
             moved[at] = max(moved.get(at, 0), int(times))
+    if not counters:
+        raise SystemExit(f'{path}: no counters, so one FPGA would not be counted')
 
 
 def still(moved):

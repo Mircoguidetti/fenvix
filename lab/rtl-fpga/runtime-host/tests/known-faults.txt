@@ -52,3 +52,9 @@ state.c	1	for (uint32_t i = 0; i < rt->nmem && !e; i++)	for (uint32_t i = 0; i <
 program.c	1	size_t n = 0;	size_t n = 1;	n is set again at the beginning of each pass
 program.c	1	for (uint32_t i = 1; i < rt->nmem; i++)	for (uint32_t i = 0; i < rt->nmem; i++)	the first memory has none before it, so nothing to compare
 program.c	1	for (uint32_t i = 1; i < rt->nmem; i++)	for (uint32_t i = 1; i <= rt->nmem; i++)	the extra entry of rt->mem is always there and is 0: not `loadable`
+program.c	1	if (n < 2) return 0;	if (0) return 0;	with one memory there is nothing to compare; with none the C library of Linux still gives a valid pointer for zero bytes
+program.c	1	if (n < 2) return 0;	;	the same: without this line one memory is compared with nothing
+program.c	1	for (uint32_t i = 0; i < rt->nmem; i++) n += rt->mem[i].pieces ? pieces_of(&rt->mem[i]) : 1;	for (uint32_t i = 0; i <= rt->nmem; i++) n += rt->mem[i].pieces ? pieces_of(&rt->mem[i]) : 1;	the extra entry of rt->mem is always there and is 0: it asks for the memory of one span more, that nobody uses
+program.c	1	for (uint32_t i = 0; rt->mem && i < rt->nmem; i++) free(rt->mem[i].image), free(rt->mem[i].pieces);	for (uint32_t i = 0; rt->mem && i <= rt->nmem; i++) free(rt->mem[i].image), free(rt->mem[i].pieces);	the extra entry of rt->mem is always there and is 0: free of nothing
+program.c	1	return left < x->bank ? left : x->bank;	return left <= x->bank ? left : x->bank;	when they are equal it is the same number
+state.c	1	if (many > n) many = n;	if (many >= n) many = n;	when they are equal it is the same number

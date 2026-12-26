@@ -1,0 +1,103 @@
+stato morto: operazioni 2456120 -> 2416819, registri 184875 -> 172243, memorie 9775 -> 9773
+divise le FPGA: km1 7521.0, operazioni [304792, 311943, 311955, 306855, 317478, 298013, 311904, 305940]
+fronte: parole lette 2932, non lette 0, caselle [466, 240, 240, 427, 288, 668, 240, 351]; 505 s
+  FPGA 1 seme 1 passi 2: VCPL 2567, ultimo XSEND 2465, urgenti 1743, registri (460, 61, 218), programma 1866, rimedi 0 giri (0 core ritardati, 0 istruzioni); 118 s, 5269 MiB
+  FPGA 1 seme 1 passi 2: VCPL 2571, ultimo XSEND 1301, urgenti 1743, registri (461, 62, 218), programma 1864, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3234; 10 s, 5269 MiB
+  FPGA 0 seme 1 passi 2: VCPL 2549, ultimo XSEND 2339, urgenti 6447, registri (432, 139, 207), programma 1737, rimedi 0 giri (0 core ritardati, 0 istruzioni); 147 s, 4846 MiB
+  FPGA 0 seme 1 passi 2: VCPL 2510, ultimo XSEND 1524, urgenti 6447, registri (432, 139, 207), programma 1729, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3457; 10 s, 4846 MiB
+  FPGA 2 seme 1 passi 2: VCPL 2529, ultimo XSEND 2464, urgenti 1527, registri (448, 69, 233), programma 1901, rimedi 0 giri (0 core ritardati, 0 istruzioni); 137 s, 5285 MiB
+  FPGA 2 seme 1 passi 2: VCPL 2537, ultimo XSEND 1408, urgenti 1527, registri (448, 69, 233), programma 1906, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3341; 11 s, 5285 MiB
+  FPGA 3 seme 1 passi 2: VCPL 2443, ultimo XSEND 2315, urgenti 6258, registri (428, 93, 196), programma 1758, rimedi 0 giri (0 core ritardati, 0 istruzioni); 160 s, 4845 MiB
+  FPGA 3 seme 1 passi 2: VCPL 2444, ultimo XSEND 1183, urgenti 6258, registri (429, 93, 196), programma 1753, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3116; 10 s, 4845 MiB
+  FPGA 4 seme 1 passi 2: VCPL 2862, ultimo XSEND 2789, urgenti 1698, registri (459, 149, 229), programma 1917, rimedi 0 giri (0 core ritardati, 0 istruzioni); 135 s, 5339 MiB
+  FPGA 4 seme 1 passi 2: VCPL 2866, ultimo XSEND 1338, urgenti 1698, registri (459, 148, 229), programma 1920, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3271; 11 s, 5339 MiB
+  FPGA 5 seme 1 passi 2: VCPL 2512, ultimo XSEND 2009, urgenti 15911, registri (403, 141, 276), programma 1610, rimedi 0 giri (0 core ritardati, 0 istruzioni); 137 s, 4212 MiB
+  FPGA 5 seme 1 passi 2: VCPL 2560, ultimo XSEND 1193, urgenti 15911, registri (404, 146, 276), programma 1599, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3126; 8 s, 4212 MiB
+  FPGA 6 seme 1 passi 2: VCPL 2535, ultimo XSEND 2486, urgenti 1527, registri (445, 83, 228), programma 1898, rimedi 0 giri (0 core ritardati, 0 istruzioni); 128 s, 5290 MiB
+  FPGA 6 seme 1 passi 2: VCPL 2540, ultimo XSEND 1421, urgenti 1527, registri (449, 79, 228), programma 1892, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3354; 11 s, 5290 MiB
+  FPGA 7 seme 1 passi 2: VCPL 2408, ultimo XSEND 2311, urgenti 7094, registri (441, 111, 215), programma 1738, rimedi 0 giri (0 core ritardati, 0 istruzioni); 170 s, 4868 MiB
+  FPGA 7 seme 1 passi 2: VCPL 2411, ultimo XSEND 1726, urgenti 7094, registri (442, 110, 215), programma 1739, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3659; 14 s, 4868 MiB
+  FPGA 0 seme 2 passi 2: VCPL 2486, ultimo XSEND 2299, urgenti 6447, registri (416, 111, 219), programma 1731, rimedi 0 giri (0 core ritardati, 0 istruzioni); 207 s, 4851 MiB
+  FPGA 0 seme 2 passi 2: VCPL 2491, ultimo XSEND 1508, urgenti 6447, registri (423, 111, 219), programma 1724, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3441; 15 s, 4851 MiB
+  FPGA 1 seme 2 passi 2: VCPL 2563, ultimo XSEND 2477, urgenti 1743, registri (468, 85, 214), programma 1874, rimedi 0 giri (0 core ritardati, 0 istruzioni); 175 s, 5290 MiB
+  FPGA 1 seme 2 passi 2: VCPL 2568, ultimo XSEND 1271, urgenti 1743, registri (470, 84, 214), programma 1877, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3204; 12 s, 5290 MiB
+  FPGA 2 seme 2 passi 2: VCPL 2557, ultimo XSEND 2486, urgenti 1527, registri (456, 63, 205), programma 1896, rimedi 0 giri (0 core ritardati, 0 istruzioni); 135 s, 5282 MiB
+  FPGA 2 seme 2 passi 2: VCPL 2559, ultimo XSEND 1307, urgenti 1527, registri (458, 63, 205), programma 1903, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3240; 15 s, 5282 MiB
+  FPGA 3 seme 2 passi 2: VCPL 2437, ultimo XSEND 2289, urgenti 6258, registri (411, 102, 207), programma 1779, rimedi 0 giri (0 core ritardati, 0 istruzioni); 172 s, 4862 MiB
+  FPGA 3 seme 2 passi 2: VCPL 2439, ultimo XSEND 1137, urgenti 6258, registri (417, 99, 207), programma 1778, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3070; 10 s, 4862 MiB
+  FPGA 4 seme 2 passi 2: VCPL 2576, ultimo XSEND 2501, urgenti 1698, registri (480, 102, 222), programma 1893, rimedi 0 giri (0 core ritardati, 0 istruzioni); 139 s, 5341 MiB
+  FPGA 4 seme 2 passi 2: VCPL 2578, ultimo XSEND 1283, urgenti 1698, registri (480, 102, 222), programma 1890, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3216; 11 s, 5341 MiB
+  FPGA 5 seme 2 passi 2: VCPL 2501, ultimo XSEND 1967, urgenti 15911, registri (401, 114, 217), programma 1670, rimedi 0 giri (0 core ritardati, 0 istruzioni); 141 s, 4216 MiB
+  FPGA 5 seme 2 passi 2: VCPL 2547, ultimo XSEND 1139, urgenti 15911, registri (388, 110, 217), programma 1667, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3072; 13 s, 4216 MiB
+  FPGA 6 seme 2 passi 2: VCPL 2567, ultimo XSEND 2514, urgenti 1527, registri (455, 65, 221), programma 1876, rimedi 0 giri (0 core ritardati, 0 istruzioni); 142 s, 5282 MiB
+  FPGA 6 seme 2 passi 2: VCPL 2568, ultimo XSEND 1386, urgenti 1527, registri (455, 63, 221), programma 1880, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3319; 15 s, 5282 MiB
+  FPGA 7 seme 2 passi 2: VCPL 2576, ultimo XSEND 2476, urgenti 7094, registri (409, 103, 221), programma 1755, rimedi 0 giri (0 core ritardati, 0 istruzioni); 208 s, 4860 MiB
+  FPGA 7 seme 2 passi 2: VCPL 2581, ultimo XSEND 1785, urgenti 7094, registri (409, 108, 221), programma 1753, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3718; 10 s, 4860 MiB
+  FPGA 0 seme 3 passi 2: VCPL 2514, ultimo XSEND 2321, urgenti 6447, registri (420, 82, 217), programma 1769, rimedi 0 giri (0 core ritardati, 0 istruzioni); 260 s, 4850 MiB
+  FPGA 0 seme 3 passi 2: VCPL 2514, ultimo XSEND 1619, urgenti 6447, registri (420, 84, 217), programma 1765, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3552; 14 s, 4850 MiB
+  FPGA 1 seme 3 passi 2: VCPL 2875, ultimo XSEND 2802, urgenti 1743, registri (496, 68, 211), programma 1881, rimedi 0 giri (0 core ritardati, 0 istruzioni); 171 s, 5279 MiB
+  FPGA 1 seme 3 passi 2: VCPL 2880, ultimo XSEND 1275, urgenti 1743, registri (496, 67, 211), programma 1881, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3208; 15 s, 5279 MiB
+  FPGA 2 seme 3 passi 2: VCPL 2528, ultimo XSEND 2462, urgenti 1527, registri (445, 74, 232), programma 1878, rimedi 0 giri (0 core ritardati, 0 istruzioni); 170 s, 5273 MiB
+  FPGA 2 seme 3 passi 2: VCPL 2530, ultimo XSEND 1294, urgenti 1527, registri (445, 74, 232), programma 1878, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3227; 17 s, 5273 MiB
+  FPGA 3 seme 3 passi 2: VCPL 2491, ultimo XSEND 2315, urgenti 6258, registri (443, 100, 206), programma 1773, rimedi 0 giri (0 core ritardati, 0 istruzioni); 208 s, 4870 MiB
+  FPGA 3 seme 3 passi 2: VCPL 2502, ultimo XSEND 1159, urgenti 6258, registri (443, 104, 206), programma 1773, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3092; 15 s, 4870 MiB
+  FPGA 4 seme 3 passi 2: VCPL 2865, ultimo XSEND 2832, urgenti 1698, registri (485, 86, 224), programma 1919, rimedi 0 giri (0 core ritardati, 0 istruzioni); 166 s, 5337 MiB
+  FPGA 4 seme 3 passi 2: VCPL 2871, ultimo XSEND 1243, urgenti 1698, registri (489, 85, 224), programma 1924, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3176; 19 s, 5337 MiB
+  FPGA 5 seme 3 passi 2: VCPL 2651, ultimo XSEND 1864, urgenti 15911, registri (425, 126, 217), programma 1612, rimedi 0 giri (0 core ritardati, 0 istruzioni); 196 s, 4232 MiB
+  FPGA 5 seme 3 passi 2: VCPL 2708, ultimo XSEND 1174, urgenti 15911, registri (416, 126, 217), programma 1599, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3107; 12 s, 4232 MiB
+  FPGA 6 seme 3 passi 2: VCPL 2841, ultimo XSEND 2772, urgenti 1527, registri (448, 74, 228), programma 1882, rimedi 0 giri (0 core ritardati, 0 istruzioni); 192 s, 5283 MiB
+  FPGA 6 seme 3 passi 2: VCPL 2846, ultimo XSEND 1306, urgenti 1527, registri (452, 72, 228), programma 1888, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3239; 14 s, 5283 MiB
+  FPGA 7 seme 3 passi 2: VCPL 2437, ultimo XSEND 2293, urgenti 7094, registri (434, 175, 210), programma 1799, rimedi 0 giri (0 core ritardati, 0 istruzioni); 204 s, 4876 MiB
+  FPGA 7 seme 3 passi 2: VCPL 2437, ultimo XSEND 1720, urgenti 7094, registri (430, 174, 210), programma 1789, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3653; 10 s, 4876 MiB
+  FPGA 0 seme 4 passi 2: VCPL 2453, ultimo XSEND 2293, urgenti 6447, registri (437, 102, 211), programma 1727, rimedi 0 giri (0 core ritardati, 0 istruzioni); 176 s, 4846 MiB
+  FPGA 0 seme 4 passi 2: VCPL 2464, ultimo XSEND 1493, urgenti 6447, registri (440, 102, 211), programma 1725, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3426; 14 s, 4846 MiB
+  FPGA 1 seme 4 passi 2: VCPL 2580, ultimo XSEND 2502, urgenti 1743, registri (459, 64, 203), programma 1895, rimedi 0 giri (0 core ritardati, 0 istruzioni); 145 s, 5276 MiB
+  FPGA 1 seme 4 passi 2: VCPL 2584, ultimo XSEND 1389, urgenti 1743, registri (459, 64, 203), programma 1891, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3322; 10 s, 5276 MiB
+  FPGA 2 seme 4 passi 2: VCPL 2562, ultimo XSEND 2462, urgenti 1527, registri (476, 69, 218), programma 1893, rimedi 0 giri (0 core ritardati, 0 istruzioni); 143 s, 5283 MiB
+  FPGA 2 seme 4 passi 2: VCPL 2563, ultimo XSEND 1386, urgenti 1527, registri (476, 69, 218), programma 1893, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3319; 14 s, 5283 MiB
+  FPGA 3 seme 4 passi 2: VCPL 2396, ultimo XSEND 2333, urgenti 6258, registri (468, 125, 214), programma 1790, rimedi 0 giri (0 core ritardati, 0 istruzioni); 183 s, 4862 MiB
+  FPGA 3 seme 4 passi 2: VCPL 2419, ultimo XSEND 1186, urgenti 6258, registri (469, 124, 214), programma 1781, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3119; 10 s, 4862 MiB
+  FPGA 4 seme 4 passi 2: VCPL 2560, ultimo XSEND 2532, urgenti 1698, registri (466, 130, 214), programma 1938, rimedi 0 giri (0 core ritardati, 0 istruzioni); 199 s, 5330 MiB
+  FPGA 4 seme 4 passi 2: VCPL 2568, ultimo XSEND 1322, urgenti 1698, registri (466, 130, 214), programma 1927, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3255; 18 s, 5330 MiB
+  FPGA 5 seme 4 passi 2: VCPL 2935, ultimo XSEND 2037, urgenti 15911, registri (402, 164, 251), programma 1587, rimedi 0 giri (0 core ritardati, 0 istruzioni); 195 s, 4224 MiB
+  FPGA 5 seme 4 passi 2: VCPL 2972, ultimo XSEND 1159, urgenti 15911, registri (391, 161, 251), programma 1575, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3092; 14 s, 4224 MiB
+  FPGA 6 seme 4 passi 2: VCPL 2536, ultimo XSEND 2485, urgenti 1527, registri (463, 64, 204), programma 1874, rimedi 0 giri (0 core ritardati, 0 istruzioni); 177 s, 5280 MiB
+  FPGA 6 seme 4 passi 2: VCPL 2539, ultimo XSEND 1391, urgenti 1527, registri (460, 63, 204), programma 1868, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3324; 14 s, 5280 MiB
+  FPGA 7 seme 4 passi 2: VCPL 2561, ultimo XSEND 2547, urgenti 7094, registri (409, 120, 224), programma 1741, rimedi 0 giri (0 core ritardati, 0 istruzioni); 218 s, 4864 MiB
+  FPGA 7 seme 4 passi 2: VCPL 2562, ultimo XSEND 1765, urgenti 7094, registri (409, 118, 224), programma 1750, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3698; 12 s, 4864 MiB
+  FPGA 0 seme 5 passi 2: VCPL 2709, ultimo XSEND 2695, urgenti 6447, registri (411, 168, 206), programma 1714, rimedi 0 giri (0 core ritardati, 0 istruzioni); 207 s, 4845 MiB
+  FPGA 0 seme 5 passi 2: VCPL 2729, ultimo XSEND 1599, urgenti 6447, registri (410, 168, 206), programma 1719, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3532; 14 s, 4845 MiB
+  FPGA 1 seme 5 passi 2: VCPL 2560, ultimo XSEND 2472, urgenti 1743, registri (460, 60, 217), programma 1907, rimedi 0 giri (0 core ritardati, 0 istruzioni); 169 s, 5264 MiB
+  FPGA 1 seme 5 passi 2: VCPL 2562, ultimo XSEND 1275, urgenti 1743, registri (461, 59, 217), programma 1895, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3208; 14 s, 5264 MiB
+  FPGA 2 seme 5 passi 2: VCPL 2540, ultimo XSEND 2509, urgenti 1527, registri (444, 78, 220), programma 1868, rimedi 0 giri (0 core ritardati, 0 istruzioni); 176 s, 5285 MiB
+  FPGA 2 seme 5 passi 2: VCPL 2550, ultimo XSEND 1405, urgenti 1527, registri (444, 76, 220), programma 1878, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3338; 17 s, 5285 MiB
+  FPGA 3 seme 5 passi 2: VCPL 2440, ultimo XSEND 2314, urgenti 6258, registri (462, 128, 216), programma 1750, rimedi 0 giri (0 core ritardati, 0 istruzioni); 204 s, 4855 MiB
+  FPGA 3 seme 5 passi 2: VCPL 2450, ultimo XSEND 1235, urgenti 6258, registri (461, 137, 216), programma 1749, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3168; 14 s, 4855 MiB
+  FPGA 4 seme 5 passi 2: VCPL 2564, ultimo XSEND 2508, urgenti 1698, registri (463, 74, 208), programma 1926, rimedi 0 giri (0 core ritardati, 0 istruzioni); 151 s, 5337 MiB
+  FPGA 4 seme 5 passi 2: VCPL 2573, ultimo XSEND 1295, urgenti 1698, registri (463, 74, 208), programma 1924, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3228; 17 s, 5337 MiB
+  FPGA 6 seme 5 passi 2: VCPL 2572, ultimo XSEND 2455, urgenti 1527, registri (450, 91, 220), programma 1897, rimedi 0 giri (0 core ritardati, 0 istruzioni); 147 s, 5279 MiB
+  FPGA 6 seme 5 passi 2: VCPL 2576, ultimo XSEND 1343, urgenti 1527, registri (450, 91, 220), programma 1893, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3276; 12 s, 5279 MiB
+  FPGA 5 seme 5 passi 2: VCPL 2524, ultimo XSEND 1870, urgenti 15911, registri (404, 141, 211), programma 1741, rimedi 0 giri (0 core ritardati, 0 istruzioni); 174 s, 4213 MiB
+  FPGA 5 seme 5 passi 2: VCPL 2577, ultimo XSEND 1161, urgenti 15911, registri (388, 137, 211), programma 1739, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3094; 10 s, 4213 MiB
+  FPGA 7 seme 5 passi 2: VCPL 2509, ultimo XSEND 2267, urgenti 7094, registri (474, 122, 213), programma 1751, rimedi 0 giri (0 core ritardati, 0 istruzioni); 195 s, 4883 MiB
+  FPGA 7 seme 5 passi 2: VCPL 2512, ultimo XSEND 1613, urgenti 7094, registri (478, 119, 213), programma 1753, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3546; 11 s, 4883 MiB
+  FPGA 0 seme 6 passi 2: VCPL 2470, ultimo XSEND 2261, urgenti 6447, registri (435, 121, 211), programma 1793, rimedi 0 giri (0 core ritardati, 0 istruzioni); 181 s, 4860 MiB
+  FPGA 0 seme 6 passi 2: VCPL 2494, ultimo XSEND 1685, urgenti 6447, registri (425, 124, 211), programma 1802, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3618; 13 s, 4860 MiB
+  FPGA 1 seme 6 passi 2: VCPL 2585, ultimo XSEND 2504, urgenti 1743, registri (453, 86, 223), programma 1881, rimedi 0 giri (0 core ritardati, 0 istruzioni); 141 s, 5278 MiB
+  FPGA 1 seme 6 passi 2: VCPL 2586, ultimo XSEND 1337, urgenti 1743, registri (454, 86, 223), programma 1881, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3270; 13 s, 5278 MiB
+  FPGA 2 seme 6 passi 2: VCPL 2564, ultimo XSEND 2444, urgenti 1527, registri (450, 76, 220), programma 1888, rimedi 0 giri (0 core ritardati, 0 istruzioni); 184 s, 5296 MiB
+  FPGA 2 seme 6 passi 2: VCPL 2562, ultimo XSEND 1379, urgenti 1527, registri (454, 76, 220), programma 1880, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3312; 16 s, 5296 MiB
+  FPGA 3 seme 6 passi 2: VCPL 2477, ultimo XSEND 2327, urgenti 6258, registri (459, 126, 206), programma 1729, rimedi 0 giri (0 core ritardati, 0 istruzioni); 236 s, 4856 MiB
+  FPGA 3 seme 6 passi 2: VCPL 2478, ultimo XSEND 1161, urgenti 6258, registri (455, 131, 206), programma 1733, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3094; 12 s, 4856 MiB
+  FPGA 4 seme 6 passi 2: VCPL 2564, ultimo XSEND 2466, urgenti 1698, registri (450, 79, 229), programma 1914, rimedi 0 giri (0 core ritardati, 0 istruzioni); 251 s, 5356 MiB
+  FPGA 4 seme 6 passi 2: VCPL 2564, ultimo XSEND 1301, urgenti 1698, registri (450, 81, 229), programma 1915, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3234; 22 s, 5356 MiB
+  FPGA 5 seme 6 passi 2: VCPL 2571, ultimo XSEND 2002, urgenti 15911, registri (380, 165, 229), programma 1582, rimedi 0 giri (0 core ritardati, 0 istruzioni); 226 s, 4223 MiB
+  FPGA 5 seme 6 passi 2: VCPL 2604, ultimo XSEND 1125, urgenti 15911, registri (386, 168, 229), programma 1578, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3058; 14 s, 4223 MiB
+  FPGA 6 seme 6 passi 2: VCPL 2576, ultimo XSEND 2464, urgenti 1527, registri (465, 76, 208), programma 1891, rimedi 0 giri (0 core ritardati, 0 istruzioni); 200 s, 5269 MiB
+  FPGA 6 seme 6 passi 2: VCPL 2579, ultimo XSEND 1353, urgenti 1527, registri (464, 74, 208), programma 1901, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3286; 14 s, 5269 MiB
+  FPGA 7 seme 6 passi 2: VCPL 2491, ultimo XSEND 2085, urgenti 7094, registri (413, 112, 214), programma 1743, rimedi 0 giri (0 core ritardati, 0 istruzioni); 192 s, 4860 MiB
+  FPGA 7 seme 6 passi 2: VCPL 2491, ultimo XSEND 1676, urgenti 7094, registri (414, 110, 214), programma 1756, rimedi 0 giri (0 core ritardati, 0 istruzioni), early XSENDs: period 3609; 11 s, 4860 MiB
+controllo del programma finito: 0 errori, 4051007 istruzioni, 77 s
+period with an exchange of 1919 cycles: 3546, 3486 if each FPGA restarts as soon as it can; 44 batches
+VCPL 2871 (per FPGA [2464, 2568, 2530, 2439, 2871, 2604, 2846, 2512], semi [4, 2, 3, 2, 3, 6, 3, 5]); 5304 s
+MISURA_ALBERO: uscita 0, 5304 s, picco della memoria di tutti i processi insieme 22.09 GB, picco della macchina 13.07 GB (campioni ogni 0,2 s)

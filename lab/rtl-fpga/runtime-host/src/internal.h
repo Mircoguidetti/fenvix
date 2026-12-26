@@ -18,9 +18,12 @@ struct chip_reg {
   int derived;
 };
 struct part { const char *name; uint32_t reg, bit, w; };
+struct piece { uint32_t f, a; };
 struct memory {
   const char *name;
   uint32_t f, a, w, wpe, entries;
+  struct piece *pieces;         /* NULL: the entries are one after the other from `a` of FPGA f. If not the memory is cut (ISA §6, `pezzi`), f and a are not used: */
+  uint32_t bank;                /* banks of `bank` entries, and in each bank a piece for each of the wpe words of an entry, one word per entry */
   size_t off;
   int loadable;                 /* 1: whoever wrote the program vouches that `derivati` has every value worked out from its contents (ISA §8) */
   uint32_t *image;              /* first contents, words32(w) words per entry; NULL if the program has none for it */
@@ -108,6 +111,7 @@ void fnx_insert(uint32_t *d, const uint32_t *a, uint32_t bit, uint32_t w);
 /* sets the text and returns `code` */
 int fnx_error(fnxrt *rt, int code, const char *f, ...) __attribute__((format(printf, 3, 4)));
 int fnx_no_memory(fnxrt *rt);
+struct piece fnx_word(const struct memory *m, uint32_t entry, uint32_t k);        /* state.c: where word k of an entry is */
 /* 0 if the condition is good (or also must-restore, with `or_must_restore`) and we are not inside a run */
 int fnx_ready(fnxrt *rt, int or_must_restore);
 /* error returned by the backend: fixes the code, sets the text, and the condition becomes "must load" */

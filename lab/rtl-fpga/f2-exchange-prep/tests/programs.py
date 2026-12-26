@@ -141,6 +141,47 @@ def pauses(c, V=400, N=24, STEP=5):
     return doc, code
 
 
+def host_lots(c, F=8, PER=64, V=700):
+    """8 FPGAs, each one gives 64 output lots of one word to the host (the most of the circuit); one input lot each. 520 lots in the table: the numbers from 512 on have bit 9."""
+    nc, lots, init, code = c['NX'] * c['NY'], [], {}, {}
+    for f in range(F):
+        lots.append(dict(tipo='ingresso', da='host', a=f, scadenza=50, voci=[dict(ingresso=[f'i{f}_in', 0], posti=[[0, 200]])]))
+    outs, regs = {}, {}
+    for f in range(F):
+        for n in range(nc):
+            code[f, n], init[f, n] = [], [[1, 7919]]
+        code[f, 0] += [(61, 'XRCV', dict(rd=200, posto=200)), (101, 'ADD', dict(rd=201, a=201, b=200))]
+        init[f, 0].append([201, 0])
+        regs[f'i{f}'] = dict(w=16, padrone=[[f, 0, 201]], copie=[])
+        for q in range(PER):
+            core, k = q % nc, q // nc
+            code[f, core] += [(150 + 2 * k, 'ADD', dict(rd=20 + k, a=20 + k, b=1)), (250 + 2 * k, 'ADD', dict(rd=400 + k, a=20 + k, b=1)), (350 + 2 * k, 'XSEND', dict(slot=100 * f + q, a=400 + k))]
+            init[f, core].append([20 + k, 100 * f + 7 * q + 1])
+            regs[f'r{f}_{q}'] = dict(w=16, padrone=[[f, core, 20 + k]], copie=[])
+            lots.append(dict(tipo='uscita', da=f, a='host', voci=[dict(casella=100 * f + q, uscita=[f'o{f}_{q}', 0])]))
+            outs[f'o{f}_{q}'] = dict(w=16, parole=[[f, core, 400 + k]])
+    doc, code = real_cores.prove4.a_mano(dict(NX=c['NX'], NY=c['NY'], L=c['L']), code, lots, F=F, Q=2, vcpl=V, registri=regs, cassetta={}, ingr={f'i{f}_in': dict(w=16) for f in range(F)}, uscite=outs)
+    for x in doc['core']:
+        x['init'] = init[x['fpga'], x['core']]
+    return doc, code
+
+
+def long_code(c, WORDS=3000, V=5000):
+    """2 FPGAs. Core 0 of FPGA 0 has a program of about 3,000 words (the circuit takes 4,096); at its end it counts. The count goes to the host and to FPGA 1, which gives it back to the host.
+    FPGA 1 also waits, at cycle 4,104, for an input lot that it adds up and gives back: the deadline before is at 50, so a cycle of 10, 11 or 12 bits (4,104 becomes 8) goes by without waiting."""
+    code = {(0, 0): [(i, 'ADD', dict(rd=100 + i % 1600, a=1, b=1)) for i in range(WORDS)], (1, 0): [(60, 'XRCV', dict(rd=20, posto=0)), (80, 'ADD', dict(rd=13, a=13, b=20)), (100, 'ADD', dict(rd=14, a=13, b=1)), (120, 'XSEND', dict(slot=2, a=14)),
+            (4120, 'XRCV', dict(rd=21, posto=1)), (4140, 'ADD', dict(rd=15, a=15, b=21)), (4160, 'ADD', dict(rd=16, a=15, b=1)), (4180, 'XSEND', dict(slot=3, a=16))]}
+    code[0, 0] += [(WORDS + 20, 'ADD', dict(rd=39, a=39, b=1)), (WORDS + 40, 'ADD', dict(rd=50, a=39, b=1)), (WORDS + 80, 'XSEND', dict(slot=0, a=39)), (WORDS + 90, 'XSEND', dict(slot=1, a=50))]
+    regs = dict(r19=dict(w=16, padrone=[[0, 0, 39]], copie=[]), s=dict(w=16, padrone=[[1, 0, 13]], copie=[]), q=dict(w=16, padrone=[[1, 0, 15]], copie=[]))
+    lots = [dict(tipo='ingresso', da='host', a=1, scadenza=4104, voci=[dict(ingresso=['i', 0], posti=[[0, 1]])]), dict(tipo='uscita', da=1, a='host', voci=[dict(casella=3, uscita=['z', 0])]),
+            dict(tipo='stato', da=0, a=1, scadenza=50, voci=[dict(casella=0, stato=['r19', 0], posti=[[0, 0]])]), dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1, uscita=['p', 0])]), dict(tipo='uscita', da=1, a='host', voci=[dict(casella=2, uscita=['o', 0])])]
+    doc, code = real_cores.prove4.a_mano(dict(NX=c['NX'], NY=c['NY'], L=c['L']), code, lots, F=2, Q=2, vcpl=V, registri=regs, cassetta={(1, 0): [[0, 0]]}, ingr=dict(i=dict(w=16)), uscite=dict(p=dict(w=16, parole=[[0, 0, 50]]), o=dict(w=16, parole=[[1, 0, 14]]), z=dict(w=16, parole=[[1, 0, 16]])))
+    first = {(0, 0): [[1, 1], [39, 0]], (1, 0): [[1, 1], [13, 0], [15, 0]]}
+    for x in doc['core']:
+        x['init'] = first.get((x['fpga'], x['core']), [])
+    return doc, code
+
+
 class _Program(Exception):
     pass
 
@@ -173,7 +214,7 @@ def limit(name, *what):
 
 SMALL, SIX, TWELVE = real_cores.CONF[0], dict(NX=3, NY=2, L=4, DP=2, DT=2), dict(NX=4, NY=3, L=14, DP=2, DT=2)
 # {name: (program, Vcycles, circuit)}
-OURS = {'early': (early, 70, SMALL), 'long': (long_lots, 12, SIX), 'many': (many_lots, 20, SMALL), 'pauses': (pauses, 30, dict(NX=2, NY=3, L=4, DP=2, DT=2)), 'stop': (stop, 320, SMALL),
+OURS = {'early': (early, 300, SMALL), 'code': (long_code, 6, SMALL), 'host': (host_lots, 10, SMALL), 'long': (long_lots, 12, SIX), 'many': (many_lots, 20, SMALL), 'pauses': (pauses, 30, dict(NX=2, NY=3, L=4, DP=2, DT=2)), 'stop': (stop, 320, SMALL),
         'l-lines': (limit('righe'), 5, TWELVE), 'l-tables': (limit('tabelle'), 5, TWELVE), 'l-lots': (limit('lotti', 0), 16, SMALL), 'l-outputs': (limit('uscite'), 16, SMALL),
         'l-first': (limit('primi'), 8, SMALL), 'l-queue': (limit('fila'), 8, SMALL), 'l-agenda': (limit('agenda'), 6, SMALL), 'l-long': (limit('lungo'), 4, SMALL),
         'l-code': (limit('programma'), 4, SMALL), 'l-index': (limit('indice'), 8, SMALL), 'l-period': (limit('periodo'), 3, SMALL)}

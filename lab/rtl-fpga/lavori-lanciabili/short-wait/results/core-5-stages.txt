@@ -1,0 +1,25 @@
+alu: casi 1, programmi 1
+circuiti: casi 100, saltati 49, programmi 51, cicli 312900, effetti 83765, pause 2453, cicli_pausa 178984, lotti 15063, letture_n1 51, vcycle 1737, scambio_max 370, pausa_max 673
+densi: casi 40, programmi 40, istruzioni 66636, cicli 315544, effetti 2023826, pause 1216, cicli_pausa 121022, lotti 12310, letture_n1 40, vcycle 1237, scambio_max 338, pausa_max 677
+senza memoria: casi 2, programmi 2, istruzioni 1757, cicli 24441, effetti 58160, pause 168, cicli_pausa 23134, lotti 689, letture_n1 2, vcycle 66, scambio_max 318, pausa_max 497
+toro 12x8: casi 2, programmi 2, istruzioni 33326, cicli 5076, effetti 259490, pause 15, cicli_pausa 1048, lotti 147, letture_n1 2, vcycle 15, scambio_max 284, pausa_max 215
+partenze: casi 8, programmi 8, cicli 34872, effetti 238612, pause 140, cicli_pausa 3704, lotti 1498, letture_n1 8, vcycle 136, scambio_max 123, pausa_max 186
+ricarica: casi 2, programmi 2, cicli 11484, effetti 53199, pause 49, cicli_pausa 5343, lotti 358, letture_n1 4, vcycle 32, scambio_max 340, pausa_max 292
+ingressi a flusso: casi 8, programmi 8, cicli 31995, effetti 1712, pause 19, cicli_pausa 490, lotti 918, letture_n1 8, vcycle 214, scambio_max 257, pausa_max 70
+uscite lunghe: casi 4, programmi 4, cicli 35836, effetti 30652, pause 13, cicli_pausa 8248, lotti 128, letture_n1 4, vcycle 52, scambio_max 0, pausa_max 1020
+periodi corti: casi 30, programmi 30, cicli 18126, effetti 24432, pause 0, cicli_pausa 0, lotti 0, letture_n1 30, vcycle 1998, scambio_max 0, pausa_max 0
+senza pause: casi 6, programmi 6, cicli 24695, effetti 355356, pause 0, cicli_pausa 0, lotti 780, letture_n1 6, vcycle 72, pausa_max 0, scambio_max 36
+comandi in corsa: casi 2, programmi 2, comandi 54, cicli 5772, effetti 25996, pause 3, cicli_pausa 42, lotti 126, letture_n1 4, vcycle 30, scambio_max 25, pausa_max 14
+partenza piena: casi 5, programmi 5, cicli 11380, effetti 1320, pause 38, cicli_pausa 122, lotti 0, letture_n1 5, vcycle 55, scambio_max 0, pausa_max 5
+stato in anticipo: casi 5, programmi 5, cicli 22802, effetti 15126, pause 27, cicli_pausa 1433, lotti 252, letture_n1 5, vcycle 252, scambio_max 152, pausa_max 121
+attimi: casi 10, programmi 355, cicli 3710916, effetti 92260, pause 0, cicli_pausa 0, lotti 84953, letture_n1 355, vcycle 27421, scambio_max 4418, pausa_max 0
+limiti: casi 28, programmi 130, cicli 994256, effetti 360411, pause 1616, cicli_pausa 80701, lotti 13104, letture_n1 28, vcycle 1059, scambio_max 4818, pausa_max 2796
+scambio: casi 19, programmi 19, cicli 166689, effetti 110279, pause 8, cicli_pausa 64, lotti 2587, letture_n1 19, vcycle 247, pausa_max 8, scambio_max 1053
+XSEND a caso: casi 20, programmi 20, cicli 124187, effetti 174863, pause 74, cicli_pausa 434, lotti 6357, letture_n1 20, vcycle 260, pausa_max 10, scambio_max 500
+errori: casi 8, programmi 8
+rifiuti: casi 5, programmi 5, cicli 24134, effetti 8400, pause 0, cicli_pausa 0, lotti 84, letture_n1 4, vcycle 12, scambio_max 0, pausa_max 0
+L 5: 305 cases, 0 errors
+
+real	3m38.116s
+user	4m28.208s
+sys	0m0.375s

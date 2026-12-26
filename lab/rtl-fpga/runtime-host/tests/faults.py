@@ -51,7 +51,7 @@ TARGETED = [
     ('run.c', 'n > UINT64_MAX - rt->j', 'n >= UINT64_MAX - rt->j'),
     ('state.c', 'f->error = rt->queue.error == FNXRT_EBENCH', 'f->error = rt->queue.error != 0'),
     ('state.c', 'ok = write_snap(o, f);', 'write_snap(o, f);'),
-    ('derived.c', 'm->a + addr[0] * m->wpe + q', 'm->a + (addr[0] & 0xfff) * m->wpe + q'),
+    ('derived.c', 'fnx_word(m, addr[0], q)', 'fnx_word(m, addr[0] & 0xfff, q)'),
     ('program.c', 'x->a = FNX_ADDRESS(core, FNX_SP_MEM, base);', 'x->a = FNX_ADDRESS(core & 1023, FNX_SP_MEM, base);'),
     ('program.c', 'i >= r->np && p->fpga == q->fpga && p->addr', 'i >= r->np && p->addr'),
     ('program.c', 'if (!v) return fnx_no_memory(rt), -1;', 'if (!v) return -1;'),

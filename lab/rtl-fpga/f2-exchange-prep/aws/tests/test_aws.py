@@ -348,7 +348,8 @@ def test_results_are_not_lost(w):
     # the machine died between the results and DONE: the whole results, not the hourly copy
     w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(f"results/{run}/{k}") for k in ("DONE", "COLLECTED")])
     w.state(lambda s: s["buckets"][w.bucket()]["objects"].update({f"results/{run}/partial.tar.gz": {"size": 1}}))
-    w.run("collect.sh", ok=True, says="ci sono TUTTI")
+    w.run("collect.sh", ok=True, says="c'è l'archivio finale")
+    assert "NON sono stati salvati" not in w.out, w.out
     # only the hourly copy: better than nothing, and it says so
     w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(f"results/{run}/{k}") for k in ("COLLECTED", "partial.tar.gz")])
     w.run("storage.sh", "delete", ok=False, says="non sono mai stati scaricati")
@@ -579,6 +580,66 @@ exit "$code"
         assert bool(done) == ("non" not in says), w.objects()
         assert not done or tarfile.open(blob(w, done[0])).getmember("out/made_by_run")
         assert ("non riuscito" in w.lines) == codes.startswith("2"), w.lines
+    w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(k) for k in w.objects() if k.startswith("results/")])
+    # a tar that takes 90 minutes: the hourly copy is given up, and it says so, and the run still ends at its limit. The one at the end takes 20, and there is time for it
+    with open(b + "/tar", "w") as f:
+        f.write(f"""#!/bin/bash
+if [[ "$2" == *partial* ]]; then [[ " $* " == *" --exclude-from="* ]] || exec sleep 90; else sleep 20; fi
+exec /usr/bin/env -i PATH=/usr/bin:/bin tar "$@"
+""")
+    run_machine(w, "END|tempo massimo|salvato", FAST, 1, FAKE_RUN="forever", PATH=f"{b}:{w.env['PATH']}")
+    at = int(re.search(r"FNX\|run\|(\d+)s\|time", w.lines)[1])
+    assert at < 75, f"stopped at minute {at}\n{w.lines}"
+    assert "copia di ogni ora saltata" in w.lines and "archivio dei risultati non riuscito" not in w.lines, w.lines
+    assert any(k.endswith("results.tar.gz") for k in w.objects()) and not any(k.endswith("partial.tar.gz") for k in w.objects()), w.objects()             # nor one with a part of the files
+
+
+def test_pack(w):
+    """pack() of on_machine.sh, alone, in every case: how each try of tar goes, for the last archive and for the hourly one. 12 seconds in all."""
+    text = open(os.path.join(HERE, "..", "on_machine.sh"), encoding="utf-8").read()
+    pack = text[text.index("\nzip() {"):text.index("\nfinish() {")]
+    tar = """#!/bin/bash
+if [[ " $* " != *" --exclude-from="* ]]; then how=$WHOLE; elif [ "$WHOLE" = big ] && [ ! -e "$D/second" ]; then : > "$D/second"; how=$COMPRESSED; else how=$PLAIN; fi
+case $how in slow) echo half > "$2"; exec sleep 30;; fail) echo half > "$2"; exit 2;; big) head -c 5000 /dev/zero > "$2";; fits) echo "$how" > "$2";; esac
+"""
+    # how the whole goes, then the one chosen by compressed size, then the one by plain size; is the last archive saved, is the hourly one
+    cases = [("fits", "-", "-", 1, 1), ("fail", "-", "-", 0, 0), *(("slow", "-", p, p == "fits", 0) for p in ("fits", "slow", "fail", "big")),
+             ("big", "fits", "-", 1, 0), ("big", "fail", "-", 0, 0), *(("big", c, p, p == "fits", 0) for c in ("big", "slow") for p in ("fits", "slow", "fail", "big"))]
+
+    def one(x):
+        (whole, compressed, plain, last, hourly), what = x
+        d = os.path.join(w.dir, "-".join(("pack", whole, compressed, plain, what)))
+        os.makedirs(d + "/bin")
+        os.makedirs(d + "/out")
+        for name, size in (("small", 10), ("large", 9000)):
+            open(f"{d}/out/{name}", "w").write("x" * size)
+        open(d + "/bin/tar", "w").write(tar)
+        os.chmod(d + "/bin/tar", 0o755)
+        script = f'D={d}; FNX_OUT=$D/out; S3_LIMIT=4000; T0=$(date +%s); now() {{ echo $(($(date +%s) - T0)); }}; say() {{ echo "$*"; }}\n{pack}\npack "$D/a.tar.gz" 12 {what}; echo "rc=$? $(now)"'
+        p = subprocess.run(["bash", "-uc", script], capture_output=True, text=True, timeout=60, env=dict(PATH=f"{d}/bin:/usr/bin:/bin", D=d, WHOLE=whole, COMPRESSED=compressed, PLAIN=plain))
+        rc, at = map(int, re.search(r"rc=(\d+) (\d+)", p.stdout).groups())
+        good = last if what == "last" else hourly
+        assert (rc == 0) == bool(good) and at <= 12, (x, p.stdout, p.stderr)
+        assert not good or open(d + "/a.tar.gz").read() == "fits\n", x                 # and it is a whole archive
+        assert not good or ("restano fuori 1 file" in p.stdout) == (whole != "fits"), (x, p.stdout)
+    with concurrent.futures.ThreadPoolExecutor(12) as pool:
+        list(pool.map(one, [(c, what) for c in cases for what in ("last", "hourly")]))
+
+
+def test_pack_nothing_out(w):
+    """No time for the first try, but all the files are under the limit: they are all there, and nobody says that some are lost."""
+    text = open(os.path.join(HERE, "..", "on_machine.sh"), encoding="utf-8").read()
+    pack = text[text.index("\nzip() {"):text.index("\nfinish() {")]
+    os.makedirs(w.dir + "/bin2")
+    os.makedirs(w.dir + "/out")
+    open(w.dir + "/out/small", "w").write("x")
+    open(w.dir + "/bin2/tar", "w").write('#!/bin/bash\n[[ " $* " == *" --exclude-from="* ]] || exec sleep 30\nexec /usr/bin/tar "$@"\n')
+    os.chmod(w.dir + "/bin2/tar", 0o755)
+    script = f'D={w.dir}; FNX_OUT=$D/out; S3_LIMIT=4000; T0=$(date +%s); now() {{ echo $(($(date +%s) - T0)); }}; say() {{ echo "$*"; }}\n{pack}\npack "$D/a.tar.gz" 8 last; echo rc=$?'
+    p = subprocess.run(["bash", "-uc", script], capture_output=True, text=True, timeout=60, env=dict(PATH=f"{w.dir}/bin2:/usr/bin:/bin"))
+    assert p.stdout == "rc=0\n", (p.stdout, p.stderr)
+    with tarfile.open(w.dir + "/a.tar.gz") as t:
+        assert sorted(t.getnames()) == ["out", "out/small"]
 
 
 def test_machine_too_much(w):
@@ -591,6 +652,21 @@ def test_machine_too_much(w):
         names = t.getnames()
         assert "out/made_by_run" in names and "out/big[1]*.bin" not in names and t.extractfile("out/left-out.txt").read() == b"out/big[1]*.bin\n", names
     w.run("collect.sh", ok=True, says="1 file troppo grandi NON sono stati salvati")
+    # the same without DONE
+    w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(k) for k in w.objects() if k.endswith(("/DONE", "/COLLECTED"))])
+    w.run("collect.sh", ok=True, says="alcuni file troppo grandi NON sono stati salvati")
+    # there is no time to compress everything (it takes 300 minutes, and the cap is at 120): the same file stays out, and the rest is saved
+    w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(k) for k in w.objects() if k.startswith("results/")])
+    b = os.path.join(w.dir, "slow")
+    os.makedirs(b)
+    with open(b + "/tar", "w") as f:
+        f.write("""#!/bin/bash
+[[ " $* " == *" --exclude-from="* ]] || exec sleep 300
+exec /usr/bin/env -i PATH=/usr/bin:/bin tar "$@"
+""")
+    os.chmod(b + "/tar", 0o755)
+    run_machine(w, "END|ok|salvato", FAST.replace("CAP_MIN=400", "CAP_MIN=120"), 1, FAKE_RUN="big", FNX_S3_LIMIT="1000000", PATH=f"{b}:{w.env['PATH']}")
+    assert "restano fuori 1 file" in w.lines and "archivio dei risultati non riuscito" not in w.lines, w.lines
     # and when no file is big, but they are many: as many as fit, the smallest first
     w.state(lambda s: [s["buckets"][w.bucket()]["objects"].pop(k) for k in w.objects() if k.startswith("results/")])
     run_machine(w, "END|ok|salvato", FAST, 1, FAKE_RUN="many", FNX_S3_LIMIT="1000000")

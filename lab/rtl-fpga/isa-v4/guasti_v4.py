@@ -142,7 +142,7 @@ GUASTI = [
     ('ingressi fermi creduti buoni dopo una corsa a flusso', 'm', "self.pronti = self.fermi or self.senza_ingressi", "self.pronti = True"),
     ('ingressi fermi scritti solo nel primo lotto', 'm', "        for x in self.p.lotti:\n            if x['tipo'] == 'ingresso':",
      "        for x in [x for x in self.p.lotti if x['tipo'] == 'ingresso'][:1]:\n            if True:"),
-    ('LST in una parola di nessuna memoria', 'm', "x['base'] <= ind < x['fine'] for x in p.mem", "ind >= 0 for x in p.mem"),
+    ('LST in una parola di nessuna memoria', 'm', "x['base'] <= ind < x['fine'] for x in p._pez", "ind >= 0 for x in p._pez"),
     ('copie larghe guardate solo nella prima parola', 'm', "for p, q in zip(copia, x['padrone'])), f'{n}: copia e",
      "for p, q in list(zip(copia, x['padrone']))[:1]), f'{n}: copia e"),
     ('copie: guardata solo la prima', 'm', "            for copia in x['copie']:\n                esige(all(base",

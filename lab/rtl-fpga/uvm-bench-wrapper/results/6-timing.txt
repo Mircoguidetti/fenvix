@@ -1,0 +1,6 @@
+load before: 0.28; cycles 2000 and 12000; microseconds of processor per cycle
+chip orig sources 21e26e6333ab6e42 program 7426bc126741c39e
+wrapper engine-program 2af4b93941ec0ec9 systemverilog 6ae4bc4cc7802dd1 c++ e9fd53b0ec22f6fb
+agents 1 | chip 257.1, 195.4, 239.5 median 239.5 | wrapper 14639.6, 14643.1, 14807.1 median 14643.1 | wrapper / chip 61.1
+agents 8 | chip 256.4, 227.6, 225.9 median 227.6 | wrapper 15317.0, 14225.4, 14444.9 median 14444.9 | wrapper / chip 63.5
+used by others meanwhile: 0.01 processors

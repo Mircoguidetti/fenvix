@@ -47,6 +47,7 @@ LEFT_OUT = {r'fase1/test/test_(albero_c0|banco|divisore|errori|istanze|memorie|m
             r'fase2/analisi/.*': 'prototypes and measures on circuits that are not in the repository',
             r'compilatore-v4/confronto_passi\.py|fase1/banco/confronto\.py|fase1/rocket/verifica_mai_stretti\.py|fase2/modello/confronto_verilator\.py|g1-g2/confronto_casuale\.py|lane-compiler/verify_program\.py':
                 'not tests: parts of the programs, or readers of a report, that the tests above use',
+            r'g1-g2/deposit_check\.py': 'not a test: the part of genera.py --backdoor that makes the table of the names; by_name.sh uses it on a memory in pieces',
             r'compilatore-v4/(check_batches|golden)\.py': 'not tests: check_batches.py is the check that test_batches.py runs, golden.py is what `prove.py golden` runs',
             r'fase3/banco/test_guasti_(rtl|cl)\.py|core-v4/guasti4\.py|corsia-v4/cambi_automatici\.py': 'they break lines of the core, of its shell, of fnx_host.c and of modello_v5.py, that have not changed',
             r'fase2/motore/test/confronta_lst_in_volo\.py': 'it compares two old commits',

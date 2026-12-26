@@ -1,0 +1,30 @@
+translator at 3ee90d10
+== adder
+translated: 14 operations 3 registers 0 memories
+0 s
+translator 0.04 GB
+Verilator 0.03 GB
+== regfile_porte
+translated: 12 operations 2 registers 1 memories
+0 s
+translator 0.02 GB
+Verilator 0.02 GB
+== ct_mmu_top
+translated: 6878 operations 496 registers 9 memories
+4 s
+translator 0.25 GB
+Verilator 0.08 GB
+== converter of today on regfile_porte
+ERRORE: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (variabile di interface senza valore iniziale scritta in un blocco con fronte: rdata (e,9:15,9:20): circt-verilog la toglie come un registro e non ne tiene il valore iniziale (Q2d); spostarla in un modulo (Q5); righe del testo dopo il
+== regfile
+stopped: NoReference FOLDER/regfile/tb/regfile.sv:2:16: Unsupported: Interfaced port on top level module
+0 s
+translator 0.02 GB
+Verilator 0.02 GB
+== genera.py on adder
+adder: 14 operazioni, 3 registri, 0 memorie, 4 ingressi, 2 uscite, clock {'clk': (2, 0)}
+adder: periodo comune 2 tick base, 1 tick attivi, contatore 0 bit, 18 operazioni, 3 registri
+genera.py: convertitore o FNX-IR: ErroreConversione: registro valid_out: reset asincrono non preso direttamente da un ingresso di 1 bit (attivo basso, logica o registro sul reset): non supportato in v0 (S8c-bis)
+genera.py: un blocco di adder ha più di un fronte (reset asincrono o due clock): il FNX-IR v0 legge tutto solo al fronte del clock, il chip no; è FNX-IR v2 (N5), non G1
+== converter of today on ct_mmu_top (run by hand on 25/12, same file and options, clock forever_cpuclk=2; about 170 s)
+ERRORE: registro x_ct_mmu_iutlb/x_ct_mmu_iplru/refill_num_index: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-flat-rw)
