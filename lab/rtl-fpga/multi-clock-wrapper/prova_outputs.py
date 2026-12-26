@@ -1,7 +1,8 @@
 """Test 1: public chips and chips of N5, the chip in Verilator against the wrapper: every port at every instant where something changes,
 with resets given between the edges at random moments and inputs that change at the edges and between them (the benches of fuzz_multi.py).
-Usage: python3 -I prova_outputs.py NEW_FOLDER CHIP[,CHIP...] [benches]     (adder, due, tre, fifo, pico, rocket=SRC: the folder src that
-g4/prova_g4.sh makes for the small Rocket, here with its original asynchronous resets)"""
+Usage: python3 -I prova_outputs.py NEW_FOLDER CHIP[,CHIP...] [benches]     (adder, due, tre, fifo, pico, rocket=CHIP.sv:GEN: the small
+Rocket of g4/prova_g4.sh with its original asynchronous resets, and its wrapper made from rocket_v2.py: from the Verilog alone the converter
+needs more than 14 GB)"""
 import concurrent.futures as cf
 import os
 import random
@@ -26,6 +27,12 @@ CASES = {'adder': ('adder', None, ['clk=2'], [('rst_n', True)], (2000, 6000)),
          'pico': ('due_pico', [os.path.join(CHIPS, 'due_pico.v'), PICO], ['clka=2', 'clkb=6@1'], [('a_resetn', True), ('b_resetn', True)], (2000, 6000))}
 
 
+# Without a reset at the start the picorv32 has a cpu_state that is none of its `full_case` branches: Verilator keeps the registers, the
+# converter may take any branch (genera.py too does not compare the cycles before the reset). Here these chips get their reset first
+RESET_FIRST = ('pico', 'rocket')
+MADE = {}       # wrappers that are there already
+
+
 def public(folder, name):
     url, commit, files = PUBLIC[name]
     d = os.path.join(folder, 'src-' + name)
@@ -45,7 +52,9 @@ def one(folder, name, benches):
     top, files, clocks, resets, ticks = CASES[name]
     files = files or public(folder, name)
     d = os.path.join(folder, name)
-    rc, out = K.generate(d, top, files, clocks, ['--cicli-confronto', '2000', '--accetta-rapporto'])
+    if name in MADE:
+        os.symlink(MADE[name], d)
+    rc, out = (0, '') if name in MADE else K.generate(d, top, files, clocks, ['--cicli-confronto', '2000', '--accetta-rapporto'])
     if rc:
         return f'WRONG {name}: {out[-900:]}'
     got = ports(d, top)
@@ -58,8 +67,10 @@ def one(folder, name, benches):
         r = random.Random(f'{name} {j}')
         b = os.path.join(folder, f'{name}-{j}.sv')
         with open(b, 'w') as fh:
-            fh.write(F.bench(r, parts, resets, inputs, outputs, (), top, ticks))
-        options = ('-Wno-fatal', '-Wno-lint', '-Wno-style', '--timescale', '1ns/1ps')
+            fh.write(F.bench(r, parts, resets, inputs, outputs, (), top, ticks, hold=20 * F.T if name in RESET_FIRST else 0))
+        options = ('-Wno-fatal', '-Wno-lint', '-Wno-style', '--timescale', '1ns/1ps',
+                   # random inputs are not the protocol that the assertions of the Rocket want; the wrapper has none
+                   *(['--no-assert'] if name == 'rocket' else []))
         level = '-O1' if name in ('pico', 'rocket') else '-O0'
         a = K.build(os.path.join(folder, f'{name}-c{j}'), [b], chip=files, options=options, level=level)
         w = K.build(os.path.join(folder, f'{name}-w{j}'), [b], wrapper=d, top=top, common=os.path.join(folder, 'common'), options=options, level=level)
@@ -83,8 +94,8 @@ def main(folder, chips, benches='4'):
     names = chips.split(',')
     for k, x in enumerate(names):
         if x.startswith('rocket='):
-            src = x.split('=', 1)[1]
-            CASES['rocket'] = ('FnxRocketPorte', [os.path.join(src, 'chip.sv')], ['clock=2'], [('reset', False)], (300, 2000))
+            chip, MADE['rocket'] = map(os.path.abspath, x.split('=', 1)[1].split(':'))
+            CASES['rocket'] = ('FnxRocketPorte', [chip], ['clock=2'], [('reset', False)], (300, 2000))
             names[k] = 'rocket'
 
     def job(n):

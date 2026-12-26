@@ -22,16 +22,20 @@ FAULTS = {
         (M, "    names = list(m.clocks)\n", "    names = list(m.clocks)[::-1]\n", 'a,g2'),
     'a wrong period':
         (C, "atol(x.c_str() + e + 1) / 2,", "atol(x.c_str() + e + 1) / 2 + 1,", 'a,g2'),
-    'the order of the edges is not checked':
-        (C, "if (x.next < c.next) return", "if (false) return", 'k'),
+    # three checks see an edge out of its place: without one of them another one stops, so here all three are away (the same for the next ones with more
+    # than one text)
+    'the calendar of the edges is not checked':
+        (C, ["if (x.next < c.next) return", "} else if (c.next != m.now) {", "if (m.steps == steps && c.next <= m.now)"],
+         ["if (false) return", "} else if (false) {", "if (false)"], 'k'),
     'an edge at the same instant is not checked':
         (C, "} else if (c.next != m.now) {", "} else if (false) {", 'k'),
     'a clock made with <= is not seen':
-        (C, "if (m.steps == steps && c.next <= m.now)", "if (false)", 'g'),
+        (C, ["if (m.steps == steps && c.next <= m.now)", "        if (c.next <= m.now)\n"], ["if (false)", "        if (false)\n"], 'g'),
     'a pulse of a reset is lost':
         (C, "if (same && m.ticks && x.moved && x.kind != 'i')", "if (false)", 'd,pulse,pulse_low'),
     'an input changed with = before the tick is not seen':
-        (C, "if (x.changes != changes && (later || x.kind == 'R'))", "if (false)", 'rise_eq,input_eq,h'),
+        (C, ["if (x.changes != changes && (x.edges & m.edges) && (later || x.kind == 'R'))", "if (m.ticks != ticks && (x.edges & m.edges))"],
+         ["if (false)", "if (false)"], 'rise_eq,input_eq,h'),
     'the second edge of an instant loses the <= of the first':
         (M, "*(f'      {x}' for x in [*shown, *given])]\n    else:", "]\n    else:", 'e'),
     'only one edge of a clock is used':
@@ -64,10 +68,12 @@ def one(folder, name):
     shutil.copytree(K.G12, os.path.join(rtl, 'g1-g2'), ignore=shutil.ignore_patterns('__pycache__', 'chip', 'risultati', 'cases'))
     p = os.path.join(rtl, 'g1-g2', file)
     text = open(p).read()
-    if text.count(a) != 1:
-        return f'WRONG {name}: its text is {text.count(a)} times in {file}'
+    for old, new in [(a, b)] if isinstance(a, str) else zip(a, b):
+        if text.count(old) != 1:
+            return f'WRONG {name}: its text is {text.count(old)} times in {file}'
+        text = text.replace(old, new)
     with open(p, 'w') as fh:
-        fh.write(text.replace(a, b))
+        fh.write(text)
     env = {**os.environ, 'FNX_G12': os.path.join(rtl, 'g1-g2')}
     if what.startswith('eval'):
         r = subprocess.run([sys.executable, '-I', os.path.join(K.HERE, 'prova_eval.py'), os.path.join(d, 'run'), what.split()[1]], env=env, capture_output=True, text=True)

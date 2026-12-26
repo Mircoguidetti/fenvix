@@ -68,12 +68,14 @@ def chip(r):
     return '\n'.join(text), clocks, resets, inputs, [(n, w) for n, w, _v in outputs], regs
 
 
-def bench(r, clocks, resets, inputs, outputs, names, top='fz', ticks=(40, 400, 1200)):
-    """names: the registers to read and write by name, or ()"""
+def bench(r, clocks, resets, inputs, outputs, names, top='fz', ticks=(40, 400, 1200), hold=0):
+    """names: the registers to read and write by name, or (). hold: the resets are active from the start to this time"""
     start = {}
     for n, low in resets:
         # mostly the way that the model accepts: inactive or 0 at the start; sometimes the ones that stop
         start[n] = r.choice([0, 0, 0, 0, 1 if low else 0, 1 if r.random() < .2 else 0])
+        if hold:
+            start[n] = int(not low)
     ports = [*((c, 1) for c, *_x in clocks), *((n, 1) for n, _l in resets), *inputs, *outputs]
     t = ['`timescale 1ns/1ns', 'module tb;', '  import "DPI-C" function int fz_hdl(input int what, input string path, inout logic [63:0] x);' if names else '']
     t += [f'  reg [{w - 1}:0] {n} = {start.get(n, 0)};' for n, w in ports if (n, w) not in outputs]
@@ -93,8 +95,9 @@ def bench(r, clocks, resets, inputs, outputs, names, top='fz', ticks=(40, 400, 1
         # active 1 time in 8, changed at most once between two base ticks
         active = "$urandom % 8 == 0" if low else "$urandom % 8 != 0"
         new = f'!({active})' if low else f'!({active})'
-        t.append(r.choice([f'  always @(posedge {c}) if ($urandom % 4 == 0) {n} <= {new};',
-                           f'  initial begin #{r.choice([2, 7, 12])}; forever begin if ($urandom % 4 == 0) {n} = {new}; #({c_period(clocks) * T}); end end']))
+        when = f'if ($time > {hold} && $urandom % 4 == 0)' if hold else 'if ($urandom % 4 == 0)'
+        t.append(r.choice([f'  always @(posedge {c}) {when} {n} <= {new};',
+                           f'  initial begin #{r.choice([2, 7, 12])}; forever begin {when} {n} = {new}; #({c_period(clocks) * T}); end end']))
     if names:
         t += ['  int k; logic [63:0] v; integer fd; initial fd = $fopen("names.log", "w");',
               f'  initial begin #{r.choice([4, 9, 14])}; forever begin', '    k = $urandom;', '    case (k[15:0] % ' + str(len(names)) + ')']
