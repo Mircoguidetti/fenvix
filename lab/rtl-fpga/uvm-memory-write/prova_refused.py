@@ -1,6 +1,7 @@
 """What must not be written, and why:
-- kept.v, every.v and part.v: a word of `m` chooses the branch of a `full_case` that the converter needs, so `m` can only be read; `free` can be
-  written only where the selector is a register. Without that rule the random check of deposit_check.cpp must find `m` alone;
+- kept.v, every.v and part.v: a word of `m` (`n` and `k` too in part.v) chooses the branch of a `full_case` that the converter needs, so it can only be read;
+  `free` can be written only where the selector is a register. Without that rule the random check of deposit_check.cpp must find the same without `free`;
+- timeout.v and these: the selector can come to a value without a branch, and the first write of every name says it; not for a PicoRV32;
 - a memory filled from a file: refused; the other memories of that program: written, but refused if it has reads done one cycle before too;
 - a program with those reads and without their addresses (fnxn_early): refused; with a wrong address: refused before anything is written;
 - an entry out of the memory and bits above the width: refused by the engine;
@@ -12,6 +13,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLS = os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti')
 sys.path.insert(0, os.path.join(HERE, '..', 'g1-g2'))
 import deposit_check as DC  # noqa: E402
 import early_reads as ER  # noqa: E402
@@ -67,14 +69,22 @@ def written(e, name, entry, value):
 def main():
     work = os.path.abspath(sys.argv[1])
     os.makedirs(work, exist_ok=True)
-    for top, closed in (('kept', {'m'}), ('every', {'m', 'free'}), ('part', {'m'})):
+    for top, closed, found in (('kept', {'m'}, {'m'}), ('every', {'m', 'free'}, {'m'}), ('part', {'m', 'n', 'k'}, {'m', 'n', 'k'}), ('timeout', set(), {'m'})):
         chip = os.path.join(HERE, 'chips', f'{top}.v')
         f, _r, places = PR.fewest_kept(chip, top)
         p, fnxm, _i = PR.prepara(f, f'{work}/{top}', top)
-        for rule, want, text in ((places, closed, 'full_case'), ((), {'m'}, 'then give different values')):
+        for rule, want, text in ((places, closed, 'full_case'), ((), found, 'then give different values')):
             rows, _report = DC.table(chip, top, f, p, fnxm, None, rule)
             got = {x[0]: x[-2] for x in rows if x[2] and x[-2]}
             check(set(got) == want and all(text in x for x in got.values()), f'{top}.v, {"with" if rule else "without"} the rule of the full_case: {got}')
+            if rule:        # a selector that can come to a value without a branch: the first write of every name says it
+                quiet = [x[0] for x in rows if not x[-2] and 'its selector can come to a value without a branch' not in (x[-1] or '')]
+                check(not quiet, f'{top}.v: names that can be written without the warning of the full_case: {quiet}')
+    # PicoRV32: only values with a branch enter the selector, so there is no warning
+    chip = os.path.join(TOOLS, 'src-picorv32', 'picorv32.v')
+    f, _r, places = PR.fewest_kept(chip, 'picorv32')
+    names = {x['nome'].replace('/', '.'): x['nome'] for x in f.regs.values()}
+    check(places and not DC.without_a_branch(f, DC.kept_cases(chip, 'picorv32', places), names), 'picorv32: no warning of the full_case')
     # words.sv: a word of `one` goes to `pc`, that can go out of `big` (20 words): said at the first write
     chip = os.path.join(HERE, 'chips', 'words.sv')
     f, report = PR.fnx_e_rapporto([chip], 'words')

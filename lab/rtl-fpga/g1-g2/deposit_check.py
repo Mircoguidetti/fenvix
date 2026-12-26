@@ -10,7 +10,7 @@ Writing: a register can be written if
   FPGAs): the value read in advance would stay the old one. This is decided from the FNX-IR, for every register, because
   random inputs do not find it when the memory is empty (reviewers of the plan, CRITICAL);
 - it has no part in the choice of a `case` whose full_case the converter keeps (kept_cases, not_safe). genera.py asks for the
-  fewest of them;
+  fewest of them. If the selector can come by itself to a value without a branch, the first write of any name says it (without_a_branch);
 - deposit_check.cpp finds no difference: the chip in Verilator and the engine, run together with random inputs, with random
   values written in that register. It finds what the converter translates in another way for a state that the chip never
   reaches by itself. As every random check, it can miss a rare one.
@@ -178,19 +178,33 @@ def not_safe(f, cases, engine, memories=False):
     got = set()
     for names, values in cases:
         for sel in (of[engine[n]] for n in names):
-            seen, todo, constant = set(), [f.regs[sel]['next']], values is not None and f.regs[sel]['init'] in values
-            while todo and constant:
-                x = todo.pop()
-                if x in seen or x == sel:
-                    continue
-                seen.add(x)
-                op, _w, arguments, numbers = f.nodi.get(x, ('', 0, (), ()))
-                if op == 'mux':
-                    todo += arguments[1:]
-                else:
-                    constant = _possible(f, x) <= values if op == 'concat' else op == 'const' and numbers[0] in values
+            constant = _always_a_branch(f, sel, values)
             got |= {f.regs[sel]['nome']} if constant else _behind(f, sel)
     return got if memories else got & {r['nome'] for r in f.regs.values()}
+
+
+def without_a_branch(f, cases, engine):
+    """True if there is no proof that the selector of every one of kept_cases always has a value with a branch, whatever a bench writes in what not_safe
+    leaves open. With such a value the variables that the branches give keep their old value in the chip, and in the engine they go on having the one of the last branch: a write
+    in anything that this branch reads can be seen in the engine alone."""
+    of = {r['nome']: i for i, r in f.regs.items()}
+    return cases is None or any(engine.get(n) not in of or not _always_a_branch(f, of[engine[n]], values) for names, values in cases for n in names)
+
+
+def _always_a_branch(f, sel, values):
+    """the proof of not_safe: only values with a branch (`values`, None if they are not known) enter the register sel"""
+    seen, todo, constant = set(), [f.regs[sel]['next']], values is not None and f.regs[sel]['init'] in values
+    while todo and constant:
+        x = todo.pop()
+        if x in seen or x == sel:
+            continue
+        seen.add(x)
+        op, _w, arguments, numbers = f.nodi.get(x, ('', 0, (), ()))
+        if op == 'mux':
+            todo += arguments[1:]
+        else:
+            constant = _possible(f, x) <= values if op == 'concat' else op == 'const' and numbers[0] in values
+    return constant
 
 
 def _possible(f, x):
@@ -319,7 +333,8 @@ def _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warni
     if twice:
         raise DepositError(f'two registers of the engine for {", ".join(twice)}')
     early = early_addresses(f, program)
-    cases = not_safe(f, kept_cases(chip, top, kept), {_plain(n): e for n, e, _w in known}, True)
+    which, by_path = kept_cases(chip, top, kept), {_plain(n): e for n, e, _w in known}
+    cases, open_case = not_safe(f, which, by_path, True), without_a_branch(f, which, by_path)
     never = {e: 'a memory is read one cycle before with an address that depends on it' if e in early else
              'a `full_case` that the converter needs depends on it: a value without a branch goes to the last one'
              for _n, e, *_w in [*known, *words] if e in early or e in cases}
@@ -373,6 +388,9 @@ def _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warni
                  f'there the chip in Verilator can use another word than the engine. Said once for each memory' for m in wide.get(e, ())]
         notes += [f'after a write from outside an index of the chip can go out of its vector or array, and there the chip in Verilator can give '
                   f'another value than the engine (accepted with --accetta-rapporto): {x}. Said once' for x in others]
+        if open_case:
+            notes.append('the converter keeps a `full_case` of the chip, and its selector can come to a value without a branch: while it has one, the chip in Verilator keeps '
+                         'the old value of what the case gives and the engine follows the last branch, with what is written from outside too (accepted with --accetta-rapporto). Said once')
         return why, None if why else '\n'.join(notes) or None
     got += [(n, e, 0, w, *bits('NAME', k, w), 0, 0, 0, int(_plain(n) in now), *rest(e, k, bad, 'register')) for k, (n, e, w) in enumerate(known)]
     got += [(n, e, 1, w, *bits('WORD', k, w), a, b, x, int(_plain(n) in now), *rest(e, k, bad_words, 'memory')) for k, (n, e, w, a, b, x) in enumerate(words)]

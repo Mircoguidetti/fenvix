@@ -77,7 +77,10 @@ def main():
             if where or when == 5 or kind.startswith('WRONG'):
                 print(f'word {word}, {"at " + str(when) + " ns" if not where else ("", "before the edge", "after the edge, #0", "after the edge, #0 three times")[where]}: {kind}{": " + message[0][:150] if message else ""}')
     print(', '.join(f'{k} {n}' for k, n in sorted(count.items())))
-    sys.exit(bool(wrong or not count.get('as the chip')))
+    want = {'as the chip': 36, 'refused with a message': 12, 'stop with a message': 4}
+    if count != want:
+        print(f'WRONG: expected {want}')
+    sys.exit(count != want)
 
 
 if __name__ == '__main__':
