@@ -17,9 +17,10 @@ Nothing here has run on AWS or on a real FPGA yet. The commands in `aws/` spend 
 | `host/replay.{h,c}` | a recorded run played again around the real FPGA, as many times as one likes, every word compared |
 | `bench/`, `tests/` | the benches (Verilator) and the tests; `tests/record_replay.py` makes a recording |
 | `tests/programs.py` | the programs to be recorded: written by hand, and those with which core-v4 tries its own limits |
-| `tests/circuit_faults.py` | 301 faults, the lists of the core and of the exchange and ours, put in the real circuit: does the replay see them? (on GitHub). `not_shown.txt`: those that no program shows |
-| `tests/moved.py` | which bits of the real circuit do the replays never move? The simulator writes them in `not_moved.txt` |
-| `run_tests.py`, `run_faults.py` | every test, and one fault at a time in our files; results in `results/` |
+| `tests/circuit_faults.py` | 305 faults, the lists of the core and of the exchange and ours, put in the real circuit: does the replay see them? (on GitHub). `not_shown.txt`: those that no program shows |
+| `tests/stuck.py` | every bit of every register of the real circuit held at 0, one at a time: which ones do the replays not notice? It writes them in `not_seen.txt` (on GitHub, 12 parts). `--check`: the tool itself, two minutes |
+| `tests/moved.py`, `not_moved.txt` | superseded by the line above, and the list is known to be wrong: it counts part of the power-up as movement |
+| `run_tests.py`, `run_faults.py` | every test, and one fault at a time in our files; results in `results/` (the wide run of GitHub is `results/circuit_faults.txt`) |
 
 ```
 bash lab/rtl-fpga/installa.sh && source <its ambiente.sh>      # Verilator 5.054
@@ -38,11 +39,11 @@ if (mx_open(&m, &c)) die(m.error);        /* the real FPGA is off, the rings are
 if (fnxs_turn_on(&m.host)) die("...");
 struct recording rec; struct replay r;
 if (recording_load(&rec, "run.fnxr", e, sizeof e) || replay_open(&r, &rec, &m.peers, &m.host, 3)) die("...");
-/* board: how to load, start and check the cores (replay.h). It stops at the first thing wrong. At least REPLAY_TRIALS (24) rounds: in each one another
+/* board: how to load, start and check the cores (replay.h); `check` must also read the Vcycles counted (register 5 of the core). It stops at the first thing wrong. At least REPLAY_TRIALS (24) rounds: in each one another
    participant keeps its credits, another one is late, some lots come before the start or at the last moment, and some messages
    are wrong at first, so an FPGA that does not wait or does not check is seen. replay_rereads(&r) goes next to the result.
    What is seen depends on the program: do it with every program of tests/circuit_faults.py, made again for the shape of the
-   circuit in the image (the loader takes no other), and with the real FPGA at every number. What is never tried is in tests/not_moved.txt and not_shown.txt.
+   circuit in the image (the loader takes no other), and with the real FPGA at every number. What is never tried is in tests/not_seen.txt and not_shown.txt.
    first_run 65527 and then 32759: the run number (16 bits) goes over its turn, and over its half, in the first rounds.
    A real run goes on until replay_positions(&r) > 1 << 24: the position in the rings (24 bits) has then gone all the way round */
 if (replay_many(&r, &board, rounds, first_run, 5000000) != rounds) die(r.error);

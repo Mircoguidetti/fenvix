@@ -1,0 +1,1 @@
+SAME: 12 cases in cost4.py and in cost4.sh

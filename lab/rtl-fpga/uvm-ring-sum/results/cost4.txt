@@ -1,0 +1,15 @@
+
+1 agents, 5 repetitions | operations 2072 -> 2430, 358 more, 0.01% of lr10 | bytes read at a stop 8173 -> 8185, written 6923 -> 6923 | records 6277, sums compared 108
+  UVM here, us per cycle: without 0.614, with 0.623; work at the stops 0.519, 0.524 | in the calculation +0.014 [-0.022 +0.034] (this machine 1.00 times faster than the one of uvm-attach)
+  middle: engine 5.5x without the sums 4.458-5.205, needs 4.888x, room 1.312 us | with 4.452-5.197, needs 4.895x, room 1.296 us
+  worst: engine 5.5x without the sums 4.446-5.187, needs 4.902x, room 1.280 us | with 4.432-5.169, needs 4.917x, room 1.244 us
+
+8 agents, 5 repetitions | operations 8507 -> 9729, 1222 more, 0.05% of lr10 | bytes read at a stop 8469 -> 8591, written 7135 -> 7138 | records 8816, sums compared 1834
+  UVM here, us per cycle: without 0.983, with 0.988; work at the stops 0.862, 0.863 | in the calculation +0.011 [-0.010 +0.080] (this machine 1.00 times faster than the one of uvm-attach)
+  middle: engine 5.5x without the sums 4.274-5.526, needs 5.099x, room 0.826 us | with 4.268-5.520, needs 5.107x, room 0.810 us
+  worst: engine 5.5x without the sums 4.264-5.510, needs 5.112x, room 0.798 us | with 4.234-5.469, needs 5.151x, room 0.713 us
+
+22 agents, 5 repetitions | operations 23488 -> 26726, 3238 more, 0.13% of lr10 | bytes read at a stop 11890 -> 12240, written 10376 -> 10386 | records 14711, sums compared 5502
+  UVM here, us per cycle: without 1.398, with 1.427; work at the stops 1.282, 1.296 | in the calculation +0.042 [-0.118 +0.056] (this machine 1.00 times faster than the one of uvm-attach)
+  middle: engine 5.5x without the sums 4.058-5.870, needs 5.404x, room 0.189 us | with 4.041-5.848, needs 5.432x, room 0.132 us
+  worst: engine 5.5x without the sums 4.038-5.543, needs 5.436x, room 0.124 us | with 4.017-5.517, needs 5.472x, room 0.054 us
