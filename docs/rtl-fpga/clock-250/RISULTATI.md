@@ -11,7 +11,7 @@ Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-2
 - **NON verificabile gratis:** il clock vero. Serve una sintesi con Vivado, che si paga.
 - **NON verificato:** come Vivado chiama i registri degli stadi in tutti i casi. Se il conto non torna, il rapporto lo scrive come errore, non lo nasconde.
 - **NON verificata:** la proposta per il core (punto 5).
-- **NON ancora sul ramo comune:** tutto questo è sul ramo `claude/project-thread-2mzare`. La parte A entra insieme alla modifica di `small-cl` (punto 1), che è di un altro thread e aspetta il sì di Mirco.
+- **Sul ramo comune:** la parte A, insieme alla modifica dei comandi di `small-cl` (sì di Mirco, 26/12/2026). La parte B è pronta e provata, ma **non è nel circuito**: aspetta la corsia.
 
 ## 1. Parte A: 5 stadi nei comandi
 | Che cosa | Esito |
@@ -25,11 +25,11 @@ Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-2
 | Circuito a 5 stadi, con due clock | tutte passate, con i core a 200 MHz; 260 guasti su 260 trovati, con i file di oggi e con quelli nuovi (altri 7 non cambiano niente, e infatti non si vedono) |
 | Forma da 324 core (18 × 18) e da 306 (18 × 17) | i comandi li stampa `python3 clock-250/forms.py`, che oggi scrive **non pronte**: a tutte e due manca il nodo nuovo (punto 3), a quella da 306 anche la corsia |
 | Spazio (STIMATO) | 324 core: BRAM 85,0%, LUT 83,4%, URAM 60,8%. 306 core: 80,7%, 79,0%, 57,2% |
-| `small-cl` | la modifica è pronta in `clock-250/for-small-cl/small-cl.patch`, **non applicata**. Conta anche gli stadi del circuito finito. Le sue 34 prove passano |
+| `small-cl` (il circuito piccolo, a 14 stadi) | la modifica è applicata: anche i suoi comandi chiedono gli stadi e li contano nel circuito finito. Le sue 34 prove passano, sulla versione del 26/12 delle 13:57 UTC |
 
 Le prove a 5 stadi girano in una copia fatta da `clock-250/stages_copy.py`: lì un core con più di 6 stadi non si costruisce, quindi una prova rimasta a 14 si ferma invece di passare. Fanno eccezione i circuiti vecchi tenuti fermi per confronto (`frozen/`).
 
-**Finché la modifica di `small-cl` non è applicata, la sua sintesi non va lanciata con la parte A sul ramo comune:** `small-cl` usa lo stesso programma dei rapporti, che ora vuole gli stadi. La sintesi si pagherebbe e il file finale verrebbe rifiutato. La stessa modifica serve a una riga di `fewer-bram/short_tests.sh` (`clock-250/for-fewer-bram/short_tests.patch`).
+**Tre righe ancora da cambiare**, perché usano `prova_design.py --taglia` con sei valori invece di sette: una in `fewer-bram/short_tests.sh` e una ciascuna in `PASSAGGIO.md` e `PIANO.md` di `docs/rtl-fpga/small-cl/`. Sono di altri thread: le modifiche sono pronte in `clock-250/for-fewer-bram/` e `clock-250/for-small-cl/docs.patch`. Senza, quei comandi si fermano subito e dicono che manca un valore: non si paga niente.
 
 ## 2. Parte B: i quattro pezzi, in copia
 | Pezzo | Uguale a oggi | Guasti trovati |

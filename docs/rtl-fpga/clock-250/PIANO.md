@@ -25,7 +25,7 @@ Parole usate: **stadi** sono i cicli che un'istruzione impiega nel core (oggi 14
 | `space_large.py` | lo spazio a 5 stadi e la forma da 306 core (18 colonne × 17 righe, come la compilano tutti i programmi con la corsia di `multi-fpga/`: con la griglia girata il caricatore li rifiuta e le memorie stanno in altri core), con le stesse due strade di conto |
 | `LEGGIMI.md` | i comandi per 324 core, 5 stadi. Quelli per 306 con la sola griglia, maschera e parametri, segnati "non pronti: manca la corsia" *(fatto in modo diverso: li stampa `clock-250/forms.py`, e `LEGGIMI.md` lo dice. Tutte e due le forme sono segnate non pronte finché manca il nodo nuovo)* |
 
-**File fuori dalle tre cartelle.** `cl-v4-exchange/sources.txt` tiene le impronte dei file del circuito: cambia solo quello, con il suo programma. Va chiesto al coordinatore. Per `small-cl/` la modifica si consegna in `clock-250/for-small-cl/`, senza applicarla.
+**File fuori dalle tre cartelle.** `cl-v4-exchange/sources.txt` tiene le impronte dei file del circuito: cambia solo quello, con il suo programma. Va chiesto al coordinatore. Per `small-cl/` la modifica si consegna in `clock-250/for-small-cl/`, senza applicarla *(applicata il 26/12, con il sì di Mirco)*.
 
 ## 2. Parte A: le prove a 5 stadi
 Le prove che ci sono scrivono il numero di stadi dentro il loro codice, in più punti, e lanciano altri programmi: cambiarlo da fuori lascerebbe pezzi a 14 o a 4 senza dirlo. Quindi `clock-250/stages_copy.py CARTELLA` fa **una copia del repository** e lì cambia ogni punto. Un testo che non si trova è un errore. I file veri non si toccano.
