@@ -1,0 +1,77 @@
+# Piano: pacchetti UVM su lr10 intero (26/12/2026)
+
+**Cosa vendiamo e a chi** (`../PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di chip. Qui non ci sono numeri di mercato.
+**Incarico:** `../lavori-lanciabili/CONTROLLO-26-12-sera-uvm.md` §1. Regola, trappole e prove di chiusura sono scritte lì e non cambiano. 0 €, nessuna macchina GitHub salvo il §6. Etichette: MISURATO, STIMATO. Le scelte sono "decise da Claude, da rivedere".
+
+## 1. La domanda
+Con gli agenti UVM dentro, un ciclo di lr10 resta abbastanza corto per il 4× con 22 agenti? Oggi il conto usa un rallentamento del 15% (e +1% di operazioni) che nessuno ha misurato.
+
+**Regola del foglio, su 22 agenti, mediana dei semi 1, 2, 3, scambio 1.919, una volta con la corsia e una senza:** sotto 2.447 cicli regge anche a 229,9 MHz; fra 2.447 e 2.661 solo con un clock più alto, e si scrive quale; sopra 2.661 non regge, e si dice con quanti agenti sì.
+**Accanto, non al posto,** lo stesso esito con il costo nuovo di UVM (`../uvm-light-stops/RISULTATI.md` §5): le soglie si calcolano con `light4.py` prima di leggere i cicli e si scrivono nel §7.
+L'esito con la corsia vale quando il suo circuito c'è: il 26/12 è su `claude/agenti` (`lane-circuit/`); che cosa prova e che cosa no si legge nel suo foglio e si riporta.
+
+## 2. Pezzo A: i cicli
+**I chip.** Una sola conversione per ogni numero di agenti (`chip.sh`): 1 agente = solo i due bus, 8 = 6 core guardati, 22 = 20 core guardati, tutti su lr10 con 97 core. 0 agenti = lr10 di sempre (`219896a3`).
+**I programmi.** 8 FPGA, core a 5 stadi, scambio 1.919, `--levels 3`, memorie in un core su 4, corsia 18x17 (306 core) e senza 18x18 (324), semi 1, 2, 3 uno alla volta. Il compilatore è quello di `multi-fpga/`, non cambiato.
+**Lo stato morto.** UVM legge gli anelli per nome, quindi tutti i programmi si compilano con `--keep-dead-state`, anche quello con 0 agenti. Il programma con 0 agenti e senza stato morto è già misurato: la differenza fra i due è il costo dello stato tenuto, e si scrive a parte.
+**La divisione fra le FPGA:** `words-1`. `github/split.py` toglie lo stato morto prima di dividere, quindi non va bene qui. `split_all.py` fa gli stessi passi senza toglierlo; con l'opzione per toglierlo deve ridare la divisione di `split.py`, byte per byte (`bfb3fb4a…`).
+
+| Ordine | Programmi | Quanti |
+| --- | --- | --- |
+| 1 | prova dello strumento: 0 agenti, stato morto tolto, seme 3 con la corsia (2.064) e seme 2 senza (2.228) | 2 |
+| 2 | **22 agenti**, con e senza corsia: la regola si applica qui | 6 |
+| 3 | 0 agenti, stato tenuto | 6 |
+| 4 | 8 e 1 agenti | 12 |
+
+Se la prova dello strumento non ridà gli stessi cicli ci si ferma e si cerca la causa. L'esito della regola si dice a Mirco appena c'è la riga 2, dicendo che le righe 3 e 4 mancano.
+**Se 22 agenti finiscono sopra una soglia di meno del 5%,** prima di dire di no si guarda quanto costa lo stato morto che UVM non legge: è l'unica cosa del programma che si può togliere senza cambiare niente al cliente. È un numero in più, non cambia la regola.
+
+## 3. Pezzo A: i programmi fanno quello che fa il chip (prova 2)
+`run_chip.py` rifiuta un programma con letture anticipate, perché un registro `anticipa/N` messo a caso non va d'accordo con la memoria. `run_early.py` usa le stesse funzioni e in più:
+- dopo ogni registro messo a caso rifà i registri `anticipa/N` con `derived.cones` e `derived.values` (il modo scritto nel contratto, `../isa-v4/ISA-v4.md` §6.3), leggendo le memorie **del programma**;
+- a ogni ciclo controlla che ognuno valga la parola di memoria che il suo indirizzo indica;
+- gira per 30 cicli su ogni programma, registri a caso ogni 10. Due guasti messi apposta devono essere visti: un registro anticipato non rifatto e un bit di registro cambiato.
+
+`early_reads` sul compilatore nuovo: dal front end si prende quale memoria legge ogni registro anticipato. Nessuna deve stare in `u_logic`, dove UVM scrive a motore fermo. Se una c'è, il programma si rifiuta.
+
+## 4. Pezzo B: il motore del formato nuovo attaccato a UVM
+**Che cosa si copia.** `run_v4.cpp` ed `export.py` dal commit `a3d95b49` del ramo `claude/project-thread-jg0mhu` (non ancora su `claude/agenti`), presi da git e non riscritti. `attach_engine.cpp` di `uvm-ring-sum`: messaggi, guasti, confronto con Verilator. `pk_attach.cpp` è quello di `uvm-light-stops`, non cambiato.
+**Che cosa si scrive.**
+- `names.py`: accanto a `OUT.run`, un file con nome, larghezza e posto di ogni ingresso, uscita, registro e memoria.
+- `engine_v4.cpp`: `attach_engine.cpp` con dentro la macchina di `run_v4.cpp` al posto di `Macchina`. Le scritture per nome rispettano tutte le copie e le cassette. Un registro anticipato la cui memoria è scritta dal banco è un errore, non un silenzio.
+- `--twin` (confronto con il modello vecchio) non serve più: al suo posto c'è il confronto con Verilator a ogni ciclo, e `run_v4` ha già le sue prove contro l'interprete (`../lr10-v4-run/`, ramo detto sopra).
+
+**`stop_next`** resta un'uscita, letta a fine ciclo come oggi.
+
+| Prova | Passa se |
+| --- | --- |
+| B1. Chip a 6 core buono e guasto, con e senza corsia (4 programmi), con Verilator accanto | tutti i registri, le uscite e le memorie uguali a ogni ciclo: 1 corsa intera con 8 agenti per ogni programma buono, 1 con un guasto per ogni programma guasto; un bit cambiato apposta è visto |
+| B2. `check.sh` | 12 corse buone su 12 e 28 su 28 con i 7 guasti, sia con la corsia sia senza |
+| B3. `link_faults.sh old` | 128 su 128 visti, con e senza corsia. Le 95 nuove con la corsia |
+| B4. lr10 intero, 22 agenti, seme 1, `+WINDOW=120000 +MAX_OPEN=300000` come nella corsa di Verilator | 316.253 cicli, 9.019 operazioni, 0 errori |
+| B5. lr10, riga per riga | si rifà la registrazione in Verilator in questo container (`uvm-packets/build.sh both`, 20 core guardati) e la lista delle operazioni è uguale riga per riga. La registrazione serve comunque a B4, perché le attese devono essere le stesse |
+
+Il programma di lr10 di B4 è quello con la corsia, seme mediano. Quello senza corsia si fa se resta tempo; altrimenti si scrive che manca.
+**Tempo.** `run_v4` fa circa 51 cicli al secondo su lr10 con 3 thread (MISURATO nel suo foglio): B4 dura circa 1 ora e 45. Sul chip a 6 core si misura prima; se B2 supera 5 ore si traduce il programma in C++ come fa `native_gen.cpp`, e la traduzione si prova contro `run_v4`.
+
+## 5. Il conto del 4×
+`cost_lr10.py`: la formula di `light4.py`, con il tempo vero di un ciclo (cicli ÷ clock) al posto di `V / 5,5 × (1 + operazioni) × 1,15`. Dà, per 1, 8 e 22 agenti, con e senza corsia, a 229,9 e 250 MHz: volte Verilator (numero basso e alto), clock più basso che basta per 4×, e il rallentamento vero al posto del 15%. `cost_lr10.sh` lo rifà con awk, senza codice in comune. Con i cicli finti che riproducono il 15% deve ridare 4,16 e 4,13.
+
+## 6. Macchine e tempi
+Una compilazione alla volta (8-9 GB, 2 processi). 26 programmi da 25-45 minuti fanno 11-20 ore nel container. Dopo la riga 2 si chiede al coordinatore se ci sono macchine GitHub libere per le righe 3 e 4; senza, si continua qui.
+
+## 7. Soglie con il costo nuovo di UVM, calcolate prima di leggere i cicli
+CALCOLATO il 26/12 con `cost_lr10.py --limits`, prima di compilare il primo programma con gli agenti. Con il tempo finto di `light4.py` lo stesso programma ridà i suoi numeri (`--control`: 4,161 e 4,131).
+
+| 22 agenti, cicli al massimo per il 4× | 229,9 MHz, mezzo; peggiore | 250 MHz, mezzo; peggiore |
+| --- | --- | --- |
+| **regola del foglio** (UVM come in `uvm-ring-sum`) | 2.465; **2.447** | 2.681; **2.661** |
+| accanto: UVM più leggero | 2.550; 2.529 | 2.773; 2.751 |
+
+## 8. Limiti già noti
+- Il motore è un modello; il clock di 250 MHz non è mai stato ottenuto. Il massimo visto è 229,9 MHz, con 14 stadi e 64 core.
+- La fermata (`stop_next`) è un'uscita: sulla FPGA fermarsi da dentro il chip può allungare il ciclo, e il compilatore non lo conta (`stop_word` falso).
+- Il costo di UVM è del nostro banco, misurato sul chip a 22 core e portato su lr10.
+- Il chip non ha licenza: Verilog, programmi e registrazioni restano fuori dal repository e dai log.
+
+## 9. Revisione
