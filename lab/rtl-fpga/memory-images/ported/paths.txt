@@ -29,4 +29,3 @@ host-lane/programs5.py aside never: its circuits have no first contents, and wha
 host-lane/chip5.py aside never: it opens its programs with lane-circuit/loader5.py, which stops
 host-lane/cl_lane.py aside never: it asks chip5.py for its programs, and says of which version they are
 host-lane/words.py aside never: it changes the version of programs without images; one of the changes is 105, and both loaders must refuse it
-host-lane/faults.py aside never: it changes the text of the library and runs the tests of host-lane; the words are in those changes
