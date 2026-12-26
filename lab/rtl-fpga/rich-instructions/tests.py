@@ -83,7 +83,7 @@ def case(seed):
         if v:
             seen[f'cycles {x}'] += v['cycles']
             seen[f'{x}: new instructions in the lane'] += v['rich_in_lane']
-    assert not got['joined'] or got['joined']['rich_in_lane'] == 0 and got['joined']['nodes'] <= got['plain']['nodes']
+    assert not got['joined'] or got['joined']['rich_in_lane'] == 0 and got['joined']['fuse']['instructions after'] <= got['joined']['fuse']['instructions before']
     if with_lane and got['rich-cores']:
         assert got['rich-cores']['rich_in_lane'] == 0
     seen.update((got['rich'] or {}).get('fuse', {}))

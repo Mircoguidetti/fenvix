@@ -5,12 +5,16 @@ a word before its deadline seen: 587
 an end after the Vcycle seen: 461
 an instruction twice seen: 412
 conditions taken: 427
+cycles joined: 19261
 cycles plain: 19836
 cycles rich: 18981
 cycles rich-cores: 7898
 fields taken: 666
 instructions after: 12786
 instructions before: 13942
+joined compiled: 194
+joined: instructions taken away: 703
+joined: new instructions in the lane: 0
 late sources seen: 2209
 nine in a cycle of the lane seen: 126
 plain compiled: 194
