@@ -47,6 +47,14 @@ Nel dubbio fra due voti si sceglie il peggiore per noi: per A il più alto, per 
 2. Un programma separato (`check.py`) controlla che file, classe e riga di prova esistano davvero, che ogni classe trovata da `list_uvm.py` e `list_cocotb.py` sia in `drivers.csv` o in `discarded.csv` con il motivo, e rifà i totali. `check.awk` rifà i totali in un secondo modo.
 3. Un'altra istanza di Claude rilegge **24 piloti presi a sorte** (12 UVM e 12 cocotb, seme 20261226, `sample.py`) senza vedere i miei voti. Se più del 10% dei voti di A o di C è diverso, si rileggono tutti.
 
+### Dopo la prima rilettura (26/12/2026)
+La prima rilettura (seme 20261226) ha dato voti diversi su A per 3 piloti su 24 (12%), su B per 5 (21%) e su C per 8 (33%): sopra il limite. Ogni differenza è stata riguardata sul codice, le regole che la causavano sono state precisate qui, e i 199 piloti sono stati riguardati tutti con queste regole. Poi si estraggono altri 24 piloti (seme 20261227, esclusi i primi 24) per una seconda istanza che non vede né i voti né le differenze di prima.
+- **Chi avvolge il pilota conta.** Se la classe che scrive i segnali è cieca, ma quella che le passa le operazioni nello stesso banco aspetta un'uscita del chip, A è almeno 1. Vale anche per il test di base, quando è lui a togliere uno stimolo dopo aver visto il chip.
+- **Un numero rimandato indietro uguale** (un id, un tag, un bit di modo) è una regola fissa: A = 2, C = `sì`. `sì, con memoria` solo se serve una tabella di dati.
+- **Un contenuto che il software costruisce guardando la richiesta**, oltre a rimandare il numero, è `fermata`. Un contenuto a caso che non dipende dalla richiesta si prepara prima: `sì`.
+- **Il piedino che il banco trasforma in un `force` dentro il chip** è `no`, anche se il pilota scrive un piedino normale.
+- **`lento` si unisce a `dopo`** nei totali: distinguerli vuol dire contare i registri di ogni banco, le due letture non sono d'accordo, e il conto di §5 dà loro la stessa velocità.
+
 ## 5. Il conto della velocità
 - **Cicli:** `cycles` e `cycles_reactive` presi dalle 60 righe vere di `lab/rtl-fpga/multi-fpga/github/results/run2-86c3a8fd2.txt`. `cycles_reactive` è STIMATO dal compilatore: ultima uscita + stadi + 2 scambi + 1 − primo ingresso, più un passo di pausa non pieno. Mediana ed estremi, separati per lo scambio previsto (1.919, i numeri principali) e lento (2.700).
 - **Il tempo del banco:** quel conto lo mette a 1 ciclo. Qui si aggiunge, da tutte e due le parti, quello MISURATO nel repository. Per UVM attaccato ai segnali: 56,9 µs per ciclo, o 17,1 corretto (`../uvm-packets/RISULTATI.md` §4). Per cocotb attivo a ogni ciclo: `lab/rtl-fpga/cocotb-k0/`. I 1,29-2,29 µs di `../uvm-attach/` valgono solo quando la risposta è nella FPGA.
