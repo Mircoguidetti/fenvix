@@ -7,11 +7,12 @@ Rules: 1. every fault of not_shown.txt has a row, and nobody else;
        2. the class is the worst one seen in a run: silent, mute, stops, times; or the class of a reason that no stimulus has proved wrong (refute.py);
        3. a fault that is silent or mute has a drill that sees it on one FPGA among fakes and that a program on the board can do. The drills `bus_` ask for something that only the shell
           can do: they do not count, and their faults go in the exceptions;
-       4. that drill sees it in every run, except those `timing_`: these go by attempts, and the table says in how many runs out of how many;
-       5. without its ingredient the drill does not see the fault, in any run;
-       6. the runs are of the drills and of the circuit that are in the repository now;
-       7. the runs of `run_drills.py --cross` are all there, and none shows something worse than the class of its fault;
-       8. the right circuit passes every drill, with and without the ingredient, with every FPGA in the place of the real one, from both starts, without a word from the referee of the bus."""
+       4. a fault that stops has a reason why it cannot be silent (LOUD), read in the circuit;
+       5. that drill sees it in every run, except those `timing_`: these go by attempts, and the table says in how many runs out of how many;
+       6. without its ingredient the drill does not see the fault, in any run;
+       7. the runs are of the drills and of the circuit that are in the repository now;
+       8. the runs of `run_drills.py --cross` are all there, and none shows something worse than the class of its fault;
+       9. the right circuit passes every drill, with and without the ingredient, with every FPGA in the place of the real one, from both starts, without a word from the referee of the bus."""
 import argparse
 import collections
 import json
@@ -32,6 +33,31 @@ EXCEPTIONS = {
     'exchange, `idle` with a bell still to ring': 'serve che il guscio smetta di prendere indirizzi proprio con un campanello pronto',
     'exchange, `idle` with lines queued for itself': 'il falso dura poche decine di cicli, e una lettura sulla scheda circa 240: quando la risposta arriva è già vero; lo vede la prova simulata `clocks_half_status_while_lines_for_itself_wait`',
     'exchange, writes in flight without a limit': 'serve che il guscio tenga in sospeso 64 scritture senza confermarle',
+}
+
+# a fault that stops, or lights an error: why it cannot give a wrong value and say nothing. Read in the circuit; the crossed runs look for the contrary
+LOUD = {
+    'core, host: lettura in corsa segnalata': 'il guasto accende soltanto un errore: nessun valore cambia',
+    'core, ingressi fermi aspettati': 'aspetta ingressi che nessuno manda: può solo fermarsi',
+    'exchange, bell of another session': 'il campanello vecchio fa leggere righe non scritte, o credere libero un posto che non lo è: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge',
+    'exchange, false error 6: who went ahead stays marked': 'il guasto accende soltanto un errore: nessun valore cambia',
+    'exchange, outgoing buffer without margin': 'le righe riscritte prima di uscire non tornano con il loro CRC: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge',
+    'exchange, a wrong lot starts again halfway': "la prima riga sbagliata accende l'errore 4 in ogni caso, prima che il guasto conti",
+    'exchange, the lines of a discarded lot stay in the buffer': "c'è già l'errore 4 del lotto scartato, e il lotto dopo parte con righe non sue: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge",
+    'exchange, message without room in the ring': 'riscrive righe non ancora lette: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge',
+    'exchange, one credit more than 16': 'la testata dice 17 crediti e il contratto ne ammette 16: chi la rifiuta la rilegge per sempre; chi la prendesse avrebbe un credito in meno e uno di troppo, cioè un blocco o l'errore 7 (copie oltre Q)',
+    'exchange, the credits alone leave only when there are no lots': 'i crediti partono più tardi o mai: può solo far aspettare',
+    'exchange, the credits for who has no room stop the others': 'i crediti partono più tardi o mai: può solo far aspettare',
+    'core, scolo: non aspetta la pipeline': "provato con periodi di 4, 5, 6 e 8 cicli: escono numeri di corsa sbagliati, ma si accende l'errore 6 della macchina",
+    'core, raccolta: fine del periodo e ultimo passo insieme': "la raccolta resta avanti di un periodo per sempre, finché toglie un valore che non c'è ancora: errore 6 della macchina",
+    'core, agenda: due periodi avanti': 'il conto dei periodi avanti fa il giro e la macchina crede di essere più indietro: può solo aspettare di più',
+    'ours, 16 bits of the position in the ring': 'la posizione nella testata non è più quella che chi riceve aspetta: il messaggio è rifiutato',
+    'exchange, the reader does not go round the participants': 'legge sempre dallo stesso: può solo far aspettare gli altri',
+    'exchange, turned off with messages in the queue: header of another one': 'la testata non va con le sue righe: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge',
+    'exchange, WLAST out of place': 'il guscio rifiuta la scrittura con SLVERR: errore 1',
+    'exchange, the polls always go before the lines': 'le righe si leggono più tardi o mai: può solo far aspettare',
+    'exchange, more than 8 polls': 'un campanello dato a un altro fa leggere righe non scritte o riscriverne di non lette: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge',
+    'exchange, address of the bell aligned to 64 bytes': "se il guscio rifiuta la scrittura c'è l'errore 1; se la accetta cambia solo l'indirizzo detto, non i byte scritti",
 }
 
 
@@ -104,6 +130,8 @@ def table(rows, tries):
                 stop(f'{f} is {worst["kind"]}, and no drill sees it that can be done on a real FPGA')
             if for_real and f in EXCEPTIONS:
                 stop(f'{f} is among the exceptions, and {for_real[0]["drill"]} sees it')
+        if (worst['kind'] == 'stops') != (f in LOUD):
+            stop(f'{f} is {worst["kind"]}, and there is {"a" if f in LOUD else "no"} reason why it cannot be silent')
         out[f] = worst
     return out
 
@@ -127,7 +155,7 @@ def markdown(t):
                   '| guasto | prova | corse che lo vedono | che cosa si vede |' if not all(x['reason'] for x in t.values() if x['kind'] == k) else '| guasto | prove fatte per smentire | corse | ragione |', '|---|---|---|---|']
         for f, x in t.items():
             if x['kind'] == k:
-                what = ('ragione: ' if x['reason'] else '') + x['text'] + (f' **Eccezione:** {EXCEPTIONS[f]}.' if f in EXCEPTIONS else '')
+                what = ('ragione: ' if x['reason'] else '') + x['text'] + (f' **Eccezione:** {EXCEPTIONS[f]}.' if f in EXCEPTIONS else '') + (f' **Perché non può tacere:** {LOUD[f]}.' if f in LOUD else '')
                 lines.append('| ' + ' | '.join(z.replace('|', '\\|') for z in (f, x['drill'], x['runs'], what)) + ' |')
         lines.append('')
     return '\n'.join(lines)
