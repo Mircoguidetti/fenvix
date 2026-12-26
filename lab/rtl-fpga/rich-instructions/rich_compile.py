@@ -58,8 +58,6 @@ class Fused(WF.Parts):
 
 
 def fused(front, folder, processes):
-    if front.images:
-        raise CM.CompileError('memories with first contents: not yet with the instructions with a step (CONTRATTO.md)')
     if processes == 1 and not folder:                       # `fuse` changes the FPGA it is given
         before = WF.Parts([q and rich.F.copy.copy(q) for q in front.parts.parts])
     else:

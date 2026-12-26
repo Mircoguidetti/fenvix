@@ -26,6 +26,20 @@ def stepped(x, f):
     return (x >> lo & (1 << w) - 1) << pos
 
 
+def packed(v):
+    """the step and the bit of an instruction in one number, for the fast programs in C; 0: neither"""
+    c, (lo, w, pos) = v.get('fld', ('', (0, 1, 0)))
+    return (SOURCES.index(c) + 1 if c else 0) << 16 | lo << 12 | w - 1 << 8 | pos << 4 | v.get('bit', 0)
+
+
+IN_C = '''static inline void field_step(unsigned s, unsigned *a, unsigned *b, unsigned *c) {       /* s: `packed` */
+    unsigned *x = (s >> 16 & 3) == 1 ? a : (s >> 16 & 3) == 2 ? b : c;
+    if (s >> 16 & 3) *x = (*x >> (s >> 12 & 15) & ((2u << (s >> 8 & 15)) - 1)) << (s >> 4 & 15);
+    *c >>= s & 15;
+}
+'''
+
+
 def _accept(good, text, error):
     if not good:
         raise error(text)

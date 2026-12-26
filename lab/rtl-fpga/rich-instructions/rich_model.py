@@ -8,7 +8,7 @@
 
     rich_model.py CHIP.fnx NAME [--cycles 30] [--seed 1] [--every 10]     NAME against the chip it comes from, from random states: every output, register and memory of
                                                                           every cycle (it is `multi-fpga/run_chip.py`)
-Outside this file `isa` = 6 is written with `isa_today` = 4 or 5: the program without its steps. A loader of today refuses 6, and does not find the file of the words."""
+Outside this file `isa` = 6 is written with `isa_today` = 4, 5, 104 or 105: the program without its steps. A loader of today refuses 6, and does not find the file of the words."""
 import argparse
 import hashlib
 import json
@@ -35,8 +35,30 @@ for limits in (modello_v5.CARICA.LIMITI, paths.LOADER4.LIMITI):
 CheckFailed = compile_lane.CheckFailed
 
 
+def _luts_with_a_step(doc, words, data):
+    """(what, table, entry) of every LUT with a step, from the bits of the words"""
+    for k in doc['core']:
+        for w in words.get((k['fpga'], k['core']), ()):
+            if w >> 70 and w >> 60 & 15 == 15:
+                yield f'core {k["core"]} of FPGA {k["fpga"]}', k['tabella'], w >> 55 & 16 | w & 15
+    for k in doc.get('corsie', ()):
+        for first, n in k['posti']:
+            for i in range(16 * first, 16 * (first + n), 16):
+                w = int.from_bytes(data[i:i + 16], 'little')
+                if rich_isa.LANE_LUT <= w >> 67 < rich_isa.LANE_LUT + 3:
+                    yield f'lane of FPGA {k["fpga"]}', k['tabella'], w >> 2 & 31
+
+
 def load(doc, words, data):
-    return compile_lane.load(doc, words, data)
+    """-> (the program as the reference machine reads it, the loader of the built core: None with first contents in the memories, which it does not have yet)"""
+    if doc['isa'] > 100:
+        out = (modello_v5.Programma(doc, words, data, images=True) if doc['isa'] == 105 else paths.MODEL4.Programma(doc, words, images=True)), None
+    else:
+        out = compile_lane.load(doc, words, data)
+    for where, table, f in _luts_with_a_step(doc, words, data):
+        if not rich_isa.rich.d_is_free(table[f]):
+            raise CheckFailed(f'{where}: a LUT with a step has no source d, and function {f} looks at it')
+    return out
 
 
 def machine(p, seed=0, **how):
@@ -46,8 +68,6 @@ def machine(p, seed=0, **how):
 # -------------------------------------------------------------------------------------------------------------------------------------------- files
 def contents(doc, words, data):
     """{end of the name: bytes}, the document last"""
-    if doc['isa'] not in (4, 5):
-        raise CheckFailed(f'isa {doc["isa"]}: memories with first contents have no format here yet')
     doc, flat = json.loads(json.dumps(doc)), []
     for k in doc['core']:
         w = words[k['fpga'], k['core']]
@@ -55,20 +75,20 @@ def contents(doc, words, data):
         flat += w
     binary = b''.join(w.to_bytes(16, 'little') for w in flat)
     doc.update(isa=RICH, isa_today=doc['isa'], bin_sha256=hashlib.sha256(binary).hexdigest())
-    return {'.fnxr.bin': binary, **({'.fnxc.bin': data} if doc['isa_today'] == 5 else {}), '.fnxp.json': json.dumps(doc).encode()}
+    return {'.fnxr.bin': binary, **({'.fnxc.bin': data} if doc['isa_today'] % 100 == 5 else {}), '.fnxp.json': json.dumps(doc).encode()}
 
 
 def read_files(name):
     with open(name + '.fnxp.json', encoding='utf-8') as f:
         doc = json.load(f)
-    if doc.get('isa') != RICH or doc.get('isa_today') not in (4, 5):
+    if doc.get('isa') != RICH or doc.get('isa_today') not in (4, 5, 104, 105):
         raise CheckFailed(f'{name}: isa {doc.get("isa")}, not a program with steps')
     with open(name + '.fnxr.bin', 'rb') as f:
         binary = f.read()
     if len(binary) % 16 or hashlib.sha256(binary).hexdigest() != doc.pop('bin_sha256', None):
         raise CheckFailed(f'{name}.fnxr.bin is not the file of this program')
     data = b''
-    if doc['isa_today'] == 5:
+    if doc['isa_today'] % 100 == 5:
         with open(name + '.fnxc.bin', 'rb') as f:
             data = f.read()
     flat, words, at = [int.from_bytes(binary[i:i + 16], 'little') for i in range(0, len(binary), 16)], {}, 0
@@ -84,20 +104,13 @@ def read_files(name):
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------- fast run
-STEP = '''            int s = q[1] == SLICE ? 0 : q[8];              /* source, lo, w - 1, pos, bit of c */
-            if (s) {
-                int from = s >> 16 & 3, lo = s >> 12 & 15, keep = (2 << (s >> 8 & 15)) - 1, pos = s >> 4 & 15;
-                if (from == 1) a = (a >> lo & keep) << pos; else if (from == 2) b = (b >> lo & keep) << pos; else if (from == 3) c = (c >> lo & keep) << pos;
-                c >>= s & 15;
-            }
-'''
-
-
 def _source():
-    before = '            switch (q[1]) {\n'
-    if fast_multi.SOURCE.count(before) != 1:
-        raise rich_isa.rich.Wrong('fast_multi.py has changed')
-    return fast_multi.SOURCE.replace(before, STEP + before)
+    text = fast_multi.SOURCE
+    for old, new in ('static u lut(', rich_isa.IN_C + 'static u lut('), ('            switch (q[1]) {\n', '            if (q[1] != SLICE) field_step(q[8], &a, &b, &c);\n            switch (q[1]) {\n'):
+        if text.count(old) != 1:
+            raise rich_isa.rich.Wrong('fast_multi.py has changed')
+        text = text.replace(old, new)
+    return text
 
 
 def _packed(read):
@@ -105,8 +118,7 @@ def _packed(read):
     def decode(tab, w):
         name, v = read(tab, w)
         if 'fld' in v or 'bit' in v:
-            c, (lo, n, pos) = v.get('fld', ('', (0, 1, 0)))
-            v['w'] = (rich_isa.SOURCES.index(c) + 1 if c else 0) << 16 | lo << 12 | n - 1 << 8 | pos << 4 | v.get('bit', 0)
+            v['w'] = rich_isa.packed(v)
             if name == 'LUT':
                 v['d'] = v['a']
         return name, v
