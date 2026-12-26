@@ -29,7 +29,7 @@ Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-2
 
 Le prove a 5 stadi girano in una copia fatta da `clock-250/stages_copy.py`: lì un core con più di 6 stadi non si costruisce, quindi una prova rimasta a 14 si ferma invece di passare. Fanno eccezione i circuiti vecchi tenuti fermi per confronto (`frozen/`).
 
-**Tre righe ancora da cambiare**, perché usano `prova_design.py --taglia` con sei valori invece di sette: una in `fewer-bram/short_tests.sh` e una ciascuna in `PASSAGGIO.md` e `PIANO.md` di `docs/rtl-fpga/small-cl/`. Sono di altri thread: le modifiche sono pronte in `clock-250/for-fewer-bram/` e `clock-250/for-small-cl/docs.patch`. Senza, quei comandi si fermano subito e dicono che manca un valore: non si paga niente.
+`prova_design.py --taglia` ora vuole sette valori invece di sei: corretti anche `fewer-bram/short_tests.sh` e i due comandi scritti in `docs/rtl-fpga/small-cl/`.
 
 ## 2. Parte B: i quattro pezzi, in copia
 | Pezzo | Uguale a oggi | Guasti trovati |
@@ -101,7 +101,7 @@ Gli esiti di ogni prova su GitHub sono in `lab/rtl-fpga/clock-250/results/github
 | 1 (51923476535) | parte A, circuito di oggi | 18 su 26 | 2 guasti del core e 4 dello scambio non visti: corsa 5. In una prova il core vecchio messo accanto a quello nuovo era rimasto a 14 stadi: rifatta qui, e nella corsa 2. Yosys non trovato sulla macchina: rifatta qui, e a 5 stadi nella corsa 3 |
 | 2 (51936082563) | innesto, a 5 stadi e agli stadi di oggi | 30 su 32 | 4 guasti non visti: corsa 3 |
 | 3 (51949730532) | due clock con i guasti, pezzi nuovi | 21 su 25 | un conteggio dei programmi e un seme erano quelli di oggi: corsa 4 |
-| 4 (51953975524) | le prove corrette, consegna con programmi grandi, guasti della fase 3 sul nodo nuovo | @@R4@@ | @@R4B@@ |
+| 4 (51953975524) | le prove corrette, consegna con programmi grandi, guasti della fase 3 sul nodo nuovo | 10 su 12 | un programma su 2.045 vedeva una differenza fra il core di oggi e quello vecchio, a 5 stadi, con e senza i file nuovi. Era un falso allarme: confrontava il segnale "coda piena" all'accensione, prima del primo avvio, quando i contatori sono a caso. Ora si guarda dal primo avvio: quel programma passa, e il gruppo intero è rifatto nella corsa 6 |
 | 5 (51956302931) | i pezzi della corsa 1 con guasti non visti | @@R5@@ | @@R5B@@ |
 
 ## 7. Revisioni
