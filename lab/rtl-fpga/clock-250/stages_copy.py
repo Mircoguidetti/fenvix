@@ -56,7 +56,7 @@ CHANGES = {
     'cl-v4-exchange/bench/bridge.py': [("'-GL=4'", f"'-GL={S}'")],
     # the three more of caso_attimo_avvio, above. And `e_piena`, a full queue: before the first start the pointers are the garbage of the power-on, and 256 places are "full" with other
     # garbage than 512. Like the pointers, it is compared from the first start on. It can happen at every number of stages: here it did, in one program of 2,045
-    'cl-v4-exchange/bench/core_alone.py': [('PROGRAMS = 2022 ', 'PROGRAMS = 2025 '), ("           (' || xf[row % XF] != u_before.xf[row % XF]', '')]",
+    'cl-v4-exchange/bench/core_alone.py': [('PROGRAMS = 2037 ', 'PROGRAMS = 2040 '), ("           (' || xf[row % XF] != u_before.xf[row % XF]', '')]",
         "           ('    if (e_piena != b_e_piena) ', '    if (started && e_piena != b_e_piena) '),\n           (' || xf[row % XF] != u_before.xf[row % XF]', '')]")],
     'cl-v4-clock/run_tests.py': [("('circuits', 0), ('circuits', 1),", "('circuits', 3), ('circuits', 1),")],                    # the 0 is one of SKIPPED
     'cl-v4-exchange/bench/mailbox_net.py': [('fnx4_core_before #(.P(64)', f'fnx4_core_before #(.L({S}), .P(64)')],       # the frozen core next to ours: it would keep its 14

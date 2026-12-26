@@ -13,6 +13,10 @@ for n, g in G.GUASTI.items(): look(n, os.path.join(rtl4.RTL, g[0]), g[1])""",
 sys.path.insert(0, '../fase3/banco')
 import prove_ponte as P
 for n, g in {**{x: g[1:] for x, g in P.test_guasti_cl.GUASTI.items() if g[0] == 'fnx_cl.sv' and x not in P.RISCRITTI}, **P.NUOVI}.items(): look(n, P.PONTE, g[0], g[2] if len(g) > 2 else 1)""",
+    'lane-circuit': """
+import faults5 as F
+for n, g in F.FAULTS.items():
+    for a in g[1::2]: look(n, os.path.join(F.RTL5 if g[0].startswith('fnx5') else F.RTL4, g[0]), a)""",
     'cl-v4-exchange': """
 import run_faults as F, make_rtl
 for f in F.FAULTS: look(f[5], make_rtl.file(f[1]), f[3])

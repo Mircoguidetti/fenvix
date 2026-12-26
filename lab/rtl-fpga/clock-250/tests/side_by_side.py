@@ -16,7 +16,7 @@ import faults  # noqa: E402
 
 FILES = {'collection': ('core-v4/rtl', 'fnx4_raccolta', 'module fnx4_raccolta '), 'delivery': ('core-v4/rtl', 'fnx4_consegna', 'module fnx4_consegna '),
          'bridge': ('core-v4-shell/rtl', 'fnx4_cl', 'module fnx_cl ')}
-SIZES = ((4, 1), (20, 2), (64, 2), (324, 2), (6, 3), (1, 2), (33, 3))                    # cores, DT
+SIZES = ((4, 1), (20, 2), (64, 2), (324, 2), (6, 3), (1, 2), (33, 3), (13, 2), (325, 2))      # cores, DT. The last two: the queues of a machine with the lane, 4 x 3 + 1 and 18 x 18 + 1
 
 
 def build(what, size, folder, fault=None):
