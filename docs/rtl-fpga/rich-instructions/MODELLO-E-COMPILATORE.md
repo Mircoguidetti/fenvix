@@ -43,7 +43,8 @@ lr10 è il chip da 100 core, su 8 FPGA da 306 core con la corsia, seme 3, scambi
 - **Il compilatore dà 1.856 cicli, gli stessi della misura** (`RISULTATI.md`), con gli stessi numeri FPGA per FPGA. Con le istruzioni di oggi sono 2.064.
 - **Il programma dà gli stessi valori del chip:** 30 cicli da stati a caso, 172.243 registri (82.127 cambiati), 9.773 memorie (3.846 cambiate), 43 uscite (26 cambiate), a ogni ciclo. Nessuna differenza.
 - **Prima di girare, il file passa da tutti i controlli del contratto.** La coda degli XSEND arriva al più a 12 posti, su 256.
-- **Il confronto sa dire di no:** con 5 passi spostati di un bit, su 3.565.246 istruzioni (`wrong_steps.py`), risulta diverso al ciclo 22, su 2 registri. Gli altri guasti in quei 30 cicli non arrivano a un registro: è il motivo per cui la garanzia sul singolo programma la dà il controllo dei nomi.
+- **Il confronto sa dire di no:** con 5 passi spostati di un bit, su 3.565.246 istruzioni (`wrong_steps.py`), risulta diverso al ciclo 22, su 2 registri, e lì il confronto si ferma. Il revisore esterno è andato avanti fino al ciclo 29: i valori diversi arrivano a 29, in core di tre dei cinque guasti. Un errore così può quindi restare nascosto per 22 cicli: la garanzia sul singolo programma la dà il controllo dei nomi.
+- **Le istruzioni nuove ci sono davvero:** 1.197.575 su 3.565.246 hanno un passo o un bit del MUX scelto (1.175.875 nei core, 21.700 nella corsia).
 - **Tempi:** 67 minuti per compilare, con 2 processi e altre prove in corso; 5 minuti per il confronto.
 - **Che cosa non dice:** lo scambio di 1.919 cicli è quello previsto, non quello garantito (il conto prudente del caricatore è 2.651), come nella prova del guadagno.
 
@@ -68,4 +69,4 @@ python rich_model.py CHIP.fnx NOME --cycles 30 --held HELD.json
 | programmi nuovi | gstack `review`, dieci specialisti e la caccia ai casi limite | 0 critici, 20 informativi, corretti tranne uno. I più utili: il comando che confronta con il chip non rifaceva i controlli del contratto sul file; con le memorie già piene la coda da 256 non era controllata; con 3 stadi il circuito non esiste e il compilatore non lo diceva; a due guasti del piano mancava la prova. La caccia ai casi limite ha confrontato 61.774 coppie di espressioni con lo stesso nome: valori sempre uguali |
 | *non corretto, con il motivo* | | `fused()` si rifà a ogni compilazione anche con la cartella di lavoro: circa 160 secondi su 40-60 minuti (stima dello specialista). Tenerlo da parte aggiunge un file da invalidare: non conviene adesso |
 | programmi nuovi e questo foglio, senza lr10 | revisore esterno nuovo | **pulito**: 0 critici, 0 alti, 1 medio, 2 bassi, corretti. Il medio: il foglio diceva "tutti visti" anche dei guasti negli interpreti. Con programmi suoi ha rovinato altri file a caso: 1.468 accettati, tutti con i valori giusti del chip |
-@@ULTIMO@@
+| lr10 intero e correzioni | revisore esterno nuovo | **pulito**: 0 critici, 0 alti, 1 medio, 2 bassi, corretti. Il medio: una frase di §3 diceva che gli altri quattro guasti non arrivavano a un registro, e non era vero. Ha rifatto da sé il confronto di lr10 con il chip: uguale |

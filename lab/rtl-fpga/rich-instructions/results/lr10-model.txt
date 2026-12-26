@@ -32,3 +32,6 @@ program: 1856 cycles, 8 FPGAs, 3565246 instructions, isa 5
 chip: 2456120 operazioni, 184875 registri, 9775 memorie
   63 s
 DIFFERENT: ciclo 22: 2 valori diversi, for example [two names]
+
+# by the external reviewer, with programs of their own: values that differ between the right and the wrong program, same states, cycles 22-29 (0 before): 2 0 1 2 6 16 22 29
+# instructions of the right program: cores 3473776, 1016847 with a step, 189163 MUX with a bit, 1175875 with either; lane 91470, 20655, 1100, 21700

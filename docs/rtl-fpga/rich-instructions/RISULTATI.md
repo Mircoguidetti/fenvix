@@ -8,7 +8,8 @@
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato (misurato qui):** i cicli di lr10 su 8 FPGA con le istruzioni nuove (compilatore vero, tranne il file finale del programma); lo stesso strumento, con le istruzioni di oggi, rifà esattamente i cicli già misurati (2.064 con la corsia e 2.239 senza); ogni valore del programma nuovo di lr10 è uguale a quello di oggi (`results/same-values.txt`); il core e la corsia modificati calcolano giusto in Verilator (`results/circuit-test.txt`).
 - **STIMATO:** il clock. È Yosys, non Vivado: serve a confrontare due circuiti, non a promettere MHz. Anche lo spazio (LUT) è di Yosys.
-- **NON verificato:** il clock vero con la FPGA piena; che 306 o 324 core più grossi ci stiano; il clock con il circuito vero della corsia, finito dall'altro account mentre si misurava (qui si è usato `corsia-calendario/registri/corsia.v`); la codifica delle istruzioni, il caricatore e il confronto ciclo per ciclo con il chip: non esistono ancora.
+- **NON verificato:** il clock vero con la FPGA piena; il clock con il circuito vero della corsia, finito dall'altro account mentre si misurava (qui si è usato `corsia-calendario/registri/corsia.v`); il circuito nel motore vero e il caricatore dell'host in C, che non esistono ancora.
+- **Fatto dopo, in altri fogli:** lo spazio di 306 e 324 core (`SPAZIO.md`, STIMA: ci stanno); la codifica delle istruzioni, il file del programma e il confronto ciclo per ciclo di lr10 con il chip (`MODELLO-E-COMPILATORE.md`).
 
 ## 1. Che cosa cambia nell'istruzione
 Oggi spostare o tagliare dei bit è un'istruzione a sé. Con le nuove, un'istruzione può farlo da sola su una delle sue sorgenti, e un MUX può guardare un bit qualsiasi della condizione. Su lr10 le istruzioni da eseguire scendono del 14-15% su ogni FPGA (per esempio FPGA 3: da 454.977 a 388.873, costanti comprese).
