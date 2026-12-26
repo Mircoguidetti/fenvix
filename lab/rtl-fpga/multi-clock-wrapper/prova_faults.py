@@ -32,10 +32,11 @@ FAULTS = {
     'a clock made with <= is not seen':
         (C, ["if (m.steps == steps && c.next <= m.now)", "        if (c.next <= m.now)\n"], ["if (false)", "        if (false)\n"], 'g'),
     'a pulse of a reset is lost':
-        (C, "if ((same & 1) && m.ticks && x.moved && x.kind != 'i')", "if (false)", 'd,pulse,pulse_low'),
+        (C, ["if ((same & 1) && m.ticks && x.moved && x.kind != 'i')", "if (!open || active || !m.ticks) return 0;"], ["if (false)", "return 0;"], 'd,pulse,pulse_low'),
     'an input changed with = before the tick is not seen':
-        (C, ["if (x.changes != changes && (x.edges & m.edges) && (later || x.kind == 'R'))", "if (m.ticks != ticks && (x.edges & m.edges) && !first)"],
-         ["if (false)", "if (false)"], 'rise_eq,input_eq,h'),
+        (C, ["if (x.changes != changes && (x.edges & m.edges) && (later || x.kind == 'R'))", "if (m.ticks != ticks && (x.edges & m.edges) && !first)",
+             "if (m.ticks != ticks && m.inputs[i].kind == 'R')", "if (g.number != number && m.inputs[i].kind == 'R')"],
+         ["if (false)"] * 4, 'rise_eq,input_eq,h'),
     'the second edge of an instant loses the <= of the first':
         (M, "*(f'      {x}' for x in [*shown, *given])]\n    else:", "]\n    else:", 'e'),
     'only one edge of a clock is used':
@@ -53,9 +54,12 @@ FAULTS = {
     'a reset given and taken away in the same instant is not seen':
         (M, "f\"{x.port} !== 1'b{0 if x.low else 1}\"", "'0'", 'no_length,no_length_high'),
     'a pulse of a reset is lost when time stands still':
-        (C, "if ((same & 1) && m.ticks && x.moved && x.kind != 'i')", "if ((same & 1) && m.ticks && x.moved && x.kind != 'i' && !first)", 'orders sel'),
+        (C, ["if ((same & 1) && m.ticks && x.moved && x.kind != 'i')", "if (!open || active || !m.ticks) return 0;"],
+         ["if ((same & 1) && m.ticks && x.moved && x.kind != 'i' && !first)", "return 0;"], 'orders sel'),
     'a pulse of a reset with #0 in a block that waits for it is not seen':
-        (C, "if (active || !m.ticks) return 0;", "return 0;", 'orders mix'),
+        (C, "if (!open || active || !m.ticks) return 0;", "return 0;", 'orders mix'),
+    'a reset that rises with a clock at time 0 is not seen':
+        (C, ["if (m.ticks != ticks && m.inputs[i].kind == 'R')", "if (g.number != number && m.inputs[i].kind == 'R')"], ["if (false)", "if (false)"], 'orders mix'),
     'by name, a reset does not reach the engine':
         (M, "f'        if (fnxg_{top}_reset(fnx_g, {k}) != 0)", "f'        if (0)", 'names'),
     'by name, a write under an active reset is accepted':

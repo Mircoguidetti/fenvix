@@ -457,9 +457,9 @@ def body(m, top, passed, outputs, copies, shown, given, checks, call, backdoor):
             first += [stop('        ', f'fnx_a_{k}', f'the asynchronous reset {x.port} falls before the first active edge of the clocks: the engine starts '
                            f'with this reset at 0 and does not see it. Start the simulation with {x.port} at 0, or let it fall after that edge')]
         else:
-            first += [stop('        ', f'{x.port} !== fnx_a_{k}', f'the asynchronous reset {x.port} is 1 from its declaration, or it is given and taken '
-                           f'away before the first active edge of the clocks: the chip and the engine would start in different states. '
-                           f'Give it in an `initial` ({x.port} = 0, then 1) and keep it until that edge')]
+            first += [stop('        ', f'{x.port} !== fnx_a_{k}', f'the asynchronous reset {x.port} is 1 from its declaration, or it rises in the same instant as that first '
+                           f'active edge of the clocks, or it is given and taken away before it: the chip and the engine would start in different '
+                           f'states. Start with {x.port} at 0, let it rise in an `initial` before that edge (for example after #1) and keep it until then')]
     if first:
         tick += ['      if (fnx_edges == 0) begin', *first, '      end']
     if backdoor:
