@@ -66,8 +66,6 @@ faults.FAULTS = [
     ('K13 a register with two values', 'rules', 'check.c', 'MUST(!(x->what[a] & P_CONSTANT), "%s: register %u has two', 'MUST(1, "%s: register %u has two'),
     ('K13 the table of LUT', 'rules', 'check.c', 'MUST(N(i).n == 32,', 'MUST(N(i).n <= 32,'),
     ('K13 numbers that are not integers', 'rules', 'check.c', 'N(i).type != J_REAL && N(i).type != J_TRUE && N(i).type != J_FALSE, "with', '1, "with'),
-    ('isa 105', 'rules', CORE, 'if (isa == 105) return', 'if (0) return'),
-    ('isa 6', 'rules', CORE, 'if (isa != 4 && isa != 5 && isa != 104)', 'if (isa != 4 && isa != 5 && isa != 6 && isa != 104)'),
     # the names
     ('registers of the lane up to 2047', 'words', CORE, 'here ? LANE_REGISTERS : m->R', 'm->R'),
     # the writes
@@ -88,9 +86,10 @@ faults.FAULTS = [
     ('the queue: the lane counted at s + L', 'words', 'image.c', 'c == p->cores ? p->L - p->Lf : 0;', '0;'),
     ('the batches: the lane counted at s + Lf', 'words', 'check.c', 'if (t + p->L > *last) *last = t + p->L;', 'if (t + p->Lf > *last) *last = t + p->Lf;'),
     ('the collection: without the values of the lane', 'words', 'image.c', '  for (uint32_t c = 0; c <= p->cores; c++) {\n    const struct core *q', '  for (uint32_t c = 0; c < p->cores; c++) {\n    const struct core *q'),
-]# Not in the list, because nobody could see them: each of these is looked at twice, by the core of the host program and by check.c, and the outcome is the same:
-# NX x NY over 2,047; the number of slots; a program past the end of the file; a name over register 2,047 of a core, or in a lane that is not there (these two
-# the tests of the core, `run_tests.py lane`, do see).
+]
+# Not in the list, because nobody could see them: each of these is looked at twice, by the core of the host program and by check.c, and the outcome is the same:
+# NX x NY over 2,047; the number of slots; a program past the end of the file; a name over register 2,047 of a core, or in a lane that is not there. These two,
+# `isa` 6 and the text of `isa` 105 are seen by the tests of the core, `run_tests.py lane`.
 # And `v->lane = NULL` at the end of program(): the core gives the lane again before every program of isa 5; it is there for who would forget.
 # And the bank of the ports for a SEND of a core to the lane (K7): in an instruction of a core `rd` has 11 bits, so it cannot say another one.
 

@@ -5,7 +5,7 @@ Incarico: `../lavori-lanciabili/CONTROLLO-26-12-scambio-host.md` §2 (file perme
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **LETTO:** contratto della corsia, `loader5.py`, `modello_v5.py`, `corsia_isa.py`, `carica4.py`, tutto `runtime-host/src/program.c` e `host-v4/src`, `model.cpp`, registro 21 in `fnx4_macchina.sv`, prove di `host-v4`.
-- **NON verificato:** niente è ancora stato scritto o provato. Chi usa la struttura del backend da Python con una copia sua: trovate solo `runtime-host/tests/lib.py` e le sue (ricerca nel repository).
+- **NON verificato quando il piano è stato scritto:** nessun codice esisteva ancora. Che cosa è stato provato dopo sta in `RISULTATI.md`. Chi usa la struttura del backend da Python con una copia sua: trovate solo `runtime-host/tests/lib.py` e le sue (ricerca nel repository).
 
 ## 1. Scelte
 **A. Il file della corsia.** Un campo nuovo in fondo a `fnx_backend`: `int (*lane)(void *x, const uint64_t *words, size_t n, char *err)`, facoltativo. Il nucleo lo chiama solo con `isa` 5, subito prima di `program`; una parola della corsia sono due da 64 bit, prima la bassa, come nel file. Le parole valgono fino alla chiusura del programma. In `host-v4` il puntatore sta fuori dalla zona che `forget()` azzera; `program()` lo prende e lo cancella subito, anche se poi rifiuta: così un programma non vede mai la corsia di quello prima. Se il campo manca, `isa` 5 è "non adatto". `program` non cambia forma. Chi scrive la struttura a zero (`{...}` del C) non se ne accorge; `lib.py`, che la ricopia in Python, si aggiorna nello stesso commit, se no il C leggerebbe oltre la sua fine.
