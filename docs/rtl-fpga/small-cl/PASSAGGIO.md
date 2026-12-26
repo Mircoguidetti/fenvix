@@ -55,6 +55,8 @@ Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule upd
 Nota per `f2-exchange-prep`: il suo `l-agenda` ha lo stesso periodo di 5.000 cicli. Il thread dello scambio lo ha confermato il 25/12: il suo `l-agenda` non vede quel guasto, ma lo vede il suo programma `code` (2 volte su 4).
 
 ## 3. Che cosa manca
+**Decisione del 26/12, notte: `DECISIONE-GUASTI-26-12.md`.** La corsa qui sotto prova un circuito superato: si propone di annullarla (serve il sì di Mirco) e di rifare tutto una volta, dopo la parte B di `clock-250`. 2 parti di `stuck` su 8 sono state fermate dal limite di 350 minuti.
+
 1. **In corso su GitHub, al massimo 4 macchine gratuite insieme:** corsa 51953681777, `small-cl-faults.yml`. 24 parti di `stuck` (ogni bit di ogni registro tenuto a 0) e 102 di `circuit_faults` (305 guasti). Stima: più di un giorno. Come si legge:
    - le parti `stuck` finiscono **rosse anche se vanno bene**, perché l'elenco `tests/not_seen.txt` non c'è ancora: conta la riga `part i/24 done`. Con i 24 log: `python3 tests/shaped.py stuck --merge <log> --write`, poi `--merge` senza `--write`;
    - nelle parti `circuit_faults`: `HOLE` è un difetto vero; `UNDECLARED` e `STALE` dicono quali nomi entrano o escono da `tests/not_shown.txt`, che oggi è la copia di quello di `f2-exchange-prep`;
