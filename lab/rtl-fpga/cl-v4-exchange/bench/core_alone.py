@@ -38,7 +38,7 @@ OLD = {'pair': os.path.join(ROOT, 'frozen', 'before', 'fnx4_core.sv'), 'pair-e2'
        **dict.fromkeys(('pair-k1', 'pair-k1-256'), os.path.join(ROOT, 'frozen', 'k1', 'fnx4_core.sv'))}
 CIRCUITS = ('model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'random')
 SHORT, LONG = 256, 512                                               # places in the queue: the two that a synthesis may ask for
-PROGRAMS = 2022                                                      # those of prove4.py today
+PROGRAMS = 2037                                                      # those of prove4.py today
 
 REGISTERS = '''c_coda c_n c_testa cas_q coda finito im_primo im_q im_ultimo im_vq inj_dst inj_rd inj_v inj_val mem_q par pc plen q_cas q_ctl q_sp rd_doppi resto
 s1_base s1_core s1_f s1_imm s1_k s1_k2 s1_lo s1_op s1_par s1_rd s1_v s1_w st_chi st_rd st_t st_val testa testa_v x_r x_testa x_w'''.split()
@@ -108,8 +108,8 @@ RANDOM = [("        mem_riga <= mem[m_ra[2 +: RB]];\n", '''        mem_riga <= m
            "    im_q <= (h_v && h_we && h_sp == 2'd2) ? {$urandom, $urandom} : im[(h_v && h_sp == 2'd2) ? h_off[PB-1:0] : pc[PB-1:0]];\n")]
 BENCH = [('    const uint16_t *mem, *cas;\n', '    const uint16_t *mem, *cas;\n    const uint8_t *different;\n'),
          ('                v.mem = dati<uint16_t>(f, co, "mem");\n', '                v.mem = dati<uint16_t>(f, co, "mem");\n                v.different = dati<uint8_t>(f, co, "different");\n'),
-         ('            t.clk = 1; t.eval();\n            if (s[f].chiede',
-          '            t.clk = 1; t.eval();\n            for (int c = 0; c < NCO; c++) if (*s[f].viste[c].different) throw Errore{qui(f) + "core " + std::to_string(c) + ": different from the core of before"};\n            if (s[f].chiede')]
+         ('            t.clk = 1; t.eval();\n            risposta(f);',
+          '            t.clk = 1; t.eval();\n            for (int c = 0; c < NCO; c++) if (*s[f].viste[c].different) throw Errore{qui(f) + "core " + std::to_string(c) + ": different from the core of before"};\n            risposta(f);')]
 
 
 LIMITS_OF = prove4.limiti
