@@ -4,7 +4,7 @@
 - **Il 4× sulla carta respira un po':** con 22 agenti e motore a 5,5× il numero basso passa da 4,04 a **4,16** (caso peggiore da 4,02 a 4,13). Il motore più lento che basta scende da 5,43× a **5,25×**.
 - **Regge anche con il rapporto fra le macchine più alto visto (1,92):** 4,12, e 4,09 nel caso peggiore. Prima erano 3,99 e 3,97, sotto 4.
 - È un conto su un modello, **non una prova del 4×**.
-- **L'ipotesi di partenza era sbagliata a metà.** Si pensava che due terzi del tempo fossero nostri. Sono quasi quattro decimi. Il resto è UVM, che dopo ogni attesa riparte con la memoria veloce del processore fredda e costa quasi il doppio.
+- **L'ipotesi di partenza era sbagliata a metà.** Si pensava che due terzi del tempo fossero nostri. Sono quasi quattro decimi. Il resto è UVM, che costa quasi il doppio quando deve aspettare il motore a ogni fermata.
 
 Piano: `PIANO.md`. Codice: `lab/rtl-fpga/uvm-light-stops/`. Tutto nel container, 0 €, nessuna macchina GitHub.
 
@@ -18,7 +18,7 @@ Piano: `PIANO.md`. Codice: `lab/rtl-fpga/uvm-light-stops/`. Tutto nel container,
   - lr10 intero, e uno scoreboard diverso dal nostro.
 
 ## 1. Dove andava il tempo
-Chip a 22 core, 22 agenti. Una corsa vera registrata su un nastro e ridata a UVM, con 30 millesimi di secondo di attesa a ogni domanda che fa girare il chip, come succede con il motore. Millesimi di secondo di processore, mediane di 5.
+Chip a 22 core, 22 agenti. Una corsa vera registrata su un nastro e ridata a UVM, con 30 millesimi di secondo di attesa a ogni domanda che fa girare il chip. Con il motore modello le attese vere sono di circa 2 secondi: un revisore ha provato 300 millesimi e il totale resta quello (163-176 contro 162-177). Millesimi di secondo di processore, mediane di 5.
 
 | Voce | Prima | Dopo |
 | --- | --- | --- |
@@ -34,8 +34,12 @@ Chip a 22 core, 22 agenti. Una corsa vera registrata su un nastro e ridata a UVM
 | **Tutto il nostro** | **71,6** | **29,3** |
 
 - **Nostro: 38% prima, 20% dopo.** Di quello che resta, quasi due terzi sono chiamate al sistema operativo.
-- **Perché UVM attaccato costa 2,8 volte UVM da solo.** Per operazione consegnata, UVM senza attese costa 4,2 µs, come quando legge i pacchetti da un file (4,1). Con le attese sale a 8,0. Il nostro collegamento ne aggiungeva circa 4. Le due cose insieme spiegano tutto lo scarto.
+- **Perché UVM attaccato costa 2,8 volte UVM da solo.** Per operazione consegnata, UVM senza attese costa 4,2 µs, come quando legge i pacchetti da un file (4,1). Con le attese sale a 8,0. Il resto del totale (12,0) è il nostro collegamento, circa 4. Le due cose insieme spiegano tutto lo scarto.
 - **Le voci non tornano perfette:** senza attese la loro somma supera il totale al massimo del 2% (mediane), con le attese del 3-8%. Il piano chiedeva il 5%: con le attese non è sempre rispettato. Le voci si misurano con un orologio che corre sempre, il totale con il tempo di processore, che non conta le interruzioni. Le percentuali qui sopra vanno lette con questo margine; il risultato del §4 non le usa.
+- **Perché le attese pesano così, è solo in parte chiaro.** Dopo un'attesa un conto che non usa la memoria rallenta solo del 3%: quindi pesa soprattutto la memoria veloce del processore, che si svuota. È dedotto, non misurato direttamente. Un revisore ha tenuto occupato il processore durante le attese, senza toccare la memoria: UVM è sceso da 105 a 79 millesimi (60 senza attese). Quindi più di metà di questo costo viene dal processore che si addormenta, e dipende dalla macchina.
+- **I contatori pesano un po' sul lettore nuovo:** accesi, il totale sale del 6% senza attese e del 3% con le attese, più del disturbo; sul vecchio circa 1-2%. Il piano li voleva uguali. La colonna "Dopo" è quindi un po' gonfiata, contro di noi.
+- **La prima e l'ultima fermata, chiusura compresa,** sono dentro la tabella: insieme 2-4 millesimi, quasi tutti di UVM (`parts-ends.txt`).
+- **L'ordine del lavoro:** la prima stesura del lettore è stata scritta poco prima di questa misura, e non dopo come diceva il piano. "Prima" è misurato sul lettore vecchio, non cambiato, e la regola del 15% era già scritta.
 - **Secondo strumento** (`callgrind`, conta le istruzioni): il nostro lavoro alle fermate passa da 251 a 56 milioni di istruzioni, −78%.
 
 ## 2. Che cosa è cambiato
@@ -43,7 +47,7 @@ Un solo file: `pk_attach.cpp`, il lettore dei pacchetti dalla parte di UVM.
 - **I nomi si cercano una volta sola, alla partenza.** Prima, a ogni fermata, ogni registro e ogni posto si cercava per nome in un elenco di parole. Ora è un numero in una tabella.
 - **La memoria si riusa** invece di chiederla di nuovo a ogni fermata.
 - **I messaggi verso il motore sono uguali byte per byte.** Motore, logica nel chip, ordine dei controlli e frasi di errore non cambiano.
-- Le tabelle si fanno prima dell'inizio della misura: mezzo milione di istruzioni in più, una volta sola per corsa, contro 195 milioni in meno alle fermate.
+- Le tabelle si fanno prima dell'inizio della misura: mezzo milione di istruzioni in più, una volta sola per corsa, contro 195 milioni in meno alle fermate. Il piano chiedeva la durata della partenza: qui ci sono le istruzioni, più precise per una differenza così piccola.
 
 ## 3. Le prove che non si è perso niente
 | Prova | Esito |
@@ -93,7 +97,7 @@ Con il rapporto 1,92 e 22 agenti: da 3,99 e 3,97 a **4,12 e 4,09**; motore più 
 ## 7. Che cosa resta
 - **Chi attacca UVM al motore da adesso** usa `uvm-light-stops/pk_attach.cpp` al posto di quello di `uvm-ring-sum`: per il motore non cambia niente.
 - **Con la forma nuova del motore** si rifà solo il conto: `light4.py` e `light4.sh`.
-- **Il pezzo più grosso rimasto è la memoria fredda di UVM dopo ogni attesa,** circa 55 millesimi su 138. Non è lavoro nostro da togliere: si riduce con meno fermate. Se serve, lo decide gstack.
+- **Il pezzo più grosso rimasto è quello che le attese costano a UVM,** circa 55 millesimi su 138. Due strade possibili, non provate con il motore vero: meno fermate, oppure tenere sveglio il processore mentre aspetta (nella prova del revisore toglie circa 25 millesimi, ma occupa un processore). Se servono, lo decide gstack.
 
 ## 8. Revisione
 Ogni giro: gstack completa, e un revisore esterno nuovo (un'altra istanza di Claude, che riceve solo i file e la domanda). I rapporti sono in `gstack/`.
@@ -102,3 +106,4 @@ Ogni giro: gstack completa, e un revisore esterno nuovo (un'altra istanza di Cla
 | --- | --- | --- | --- | --- |
 | 1 | piano | **pulito** 0 / 0 / 2 / 3 | **pulito** 0 / 0 / 1 / 5 | quando si chiude; i nomi interni che le prove usano restano |
 | 2 | codice | **pulito** 0 / 0 / 0 / 3 | **pulito** 0 / 0 / 0 / 3 | solo gli script di prova: il nastro non aspetta più per sempre e dice se il motore fallisce |
+| 3 | risultati, conti, correzioni agli script | **pulito** 0 / 0 / 2 / 4 | **pulito** 0 / 0 / 0 / 2 | solo questo foglio: l'ordine del lavoro, il peso dei contatori, la causa delle attese, la prima e l'ultima fermata |
