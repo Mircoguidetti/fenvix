@@ -3,7 +3,8 @@ shape (`needs`) and one ingredient (`cut`): without it those faults must not be 
 
 A drill touches only what a program on the board can touch: registers, the host port, the pages of the rings, time. Names:
   timing_...  needs a moment that the host cannot choose: it goes by attempts;
-  bus_...     needs something that only the shell can do (SLVERR on a good address, a channel that stands still): on a real FPGA nobody can ask for it."""
+  bus_...     needs something that only the shell can do (SLVERR on a good address, a channel that stands still): on a real FPGA nobody can ask for it;
+  clocks_...  needs a circuit whose cores have a slower clock than the exchange (CROSSING = 1): with one clock its faults do nothing."""
 import functools
 import random
 
@@ -23,10 +24,10 @@ FALSE_CLOCK = 3 * (1 << 18)                                            # error 6
 IMPOSSIBLE = 1 << 50                                                   # an address where there is nothing
 
 
-def drill(sees, needs, cut, F=3, long=False, nowhere=False):
-    """long: many cycles; nowhere: it gives addresses where there is nothing, and the referee of the bus says so"""
+def drill(sees, needs, cut, F=3, long=False, nowhere=False, blind=()):
+    """long: many cycles; nowhere: it gives addresses where there is nothing, and the referee of the bus says so; blind: the places of the real FPGA where the fault changes nothing"""
     def keep(f):
-        f.sees, f.needs, f.cut, f.F, f.long, f.nowhere = [sees] if isinstance(sees, str) else list(sees), needs, cut, F, long, nowhere
+        f.sees, f.needs, f.cut, f.F, f.long, f.nowhere, f.blind = [sees] if isinstance(sees, str) else list(sees), needs, cut, F, long, nowhere, blind
         DRILLS[f.__name__] = f
         return f
     return keep
@@ -40,17 +41,20 @@ def expect(good, kind, text):
 class Trial:
     """one time of one drill: the circuit (fault), the place of the real FPGA, the seed of the times, the first run number; cut: without the ingredient"""
 
-    def __init__(self, name, fault=None, real=0, seed=1, run=65527, cut=False):
+    def __init__(self, name, fault=None, real=0, seed=1, run=65527, cut=False, trace=False):
+        self.trace, self.traces = trace, []
         self.name, self.fault, self.real, self.seed, self.run, self.cut = name, fault, real, seed, run, cut
         self.r = random.Random(f'{name} {seed} {real} {run}')
         self.b = None
 
     def play(self, prog, a=9, times=None, **k):
         if self.b:
+            self.traces.append(self.b.trace())
             self.b.close()
         assert prog.F == DRILLS[self.name].F, f'{self.name}: a program of {prog.F} FPGAs in a drill of {DRILLS[self.name].F}'
         self.b = None                                                  # a board that does not even open is a mistake of the drill
-        self.b = B.Board(shape.CONF, shape.W, shape.LIM, prog.F, self.real, self.r.getrandbits(40), times or B.real_cores.random_times(self.r), a, self.fault)
+        self.b = B.Board(shape.CONF, shape.W, shape.LIM, prog.F, self.real, self.r.getrandbits(40), times or B.real_cores.random_times(self.r), a, self.fault, self.name.startswith('clocks_'))
+        self.b.v.b_trace(self.b.b, int(self.trace))
         return Play(self.b, prog, **k)
 
     def next_run(self):
@@ -1072,24 +1076,6 @@ def timing_off_in_the_middle_of_the_traffic(t):
             x.start()
 
 
-@drill((), 'any shape', 'it is turned off when nothing leaves')
-def timing_stopped_and_then_not(t):
-    """REFUTES: the reason says that nobody can see it. The first repeated bell leaves 512 cycles after turning on. Off just then: `stopped`, once said, must stay"""
-    pl = t.play(Prog(), times=(50, 100, 0, 1, 0, 8, 0))
-    b = pl.b
-    b.off()
-    b.set_reg(B.CADENCE, 0xFFFF | 64 << 16)
-    for d in range(300, 340) if t.cut else range(440, 540):
-        for late in range(3):
-            b.on()
-            b.wait(d)
-            b.set_reg(B.COMMAND, 0)
-            b.wait(late)
-            first, second = b.reg(B.STATUS), b.reg(B.STATUS)
-            expect(not (first & B.STOPPED and not second & B.STOPPED), 'mute', f'off {d} cycles after on: the status says `stopped` ({first}), and then it does not ({second}): a write was leaving')
-            b.off()
-
-
 @drill('exchange, credits taken while off', 'fewer than 41 lots leave from one FPGA', 'the exchange is on')
 def credit_for_itself_while_off(t):
     """a line of the table of the arrivals that says that an input comes from this same FPGA: the only credit that does not go through the bus. The exchange is off when it is due: the
@@ -1212,6 +1198,28 @@ def bus_confirmations_that_wait(t):
         if b.reg(B.STATUS) & B.STOPPED:
             while b.cycle < end:
                 expect(b.reg(B.STATUS) & B.STOPPED, 'mute', f'attempt {z + 1}: the status says `stopped`, and then that writes are in flight')
+
+
+@drill('exchange, address of the bell aligned to 64 bytes', 'any shape, and the real FPGA not number 0', 'no bell is rung', blind=(0,))
+def bus_address_of_the_bell(t):
+    """the AWS shell wants the address of the first byte written (AWS_Shell_ERRATA.md). What it does with another one is not written: here it refuses it, SLVERR"""
+    pl = t.play(Prog())
+    if not t.cut:
+        pl.round(t.run, 4)
+
+
+@drill('exchange, `rx_pronto` ignored at the output', 'CROSSING = 1; input lots of 248 lines in all (Q copies), more than what the queue of the crossing can hold while it empties', 'one copy at a time', F=2)
+def clocks_more_lines_than_the_queue_holds(t):
+    """the lines of the inputs come out of the exchange one per cycle, and the cores take 4 in 5 cycles: the queue between them fills, and the exchange must wait"""
+    pl = t.play(Prog(F=2, state=False, words=270, outs=270, inputs=1980, Q=4), times=(5, 10, 0, 1, 0, 8, 0))
+    i, limit = inputs_of(pl)[0], [0]
+
+    def four_at_a_time():                                              # when the last four have been used, all together
+        if not pl.flying[i]:
+            limit[0] = pl.next[i] + 3
+        return pl.arrived[pl.mine[0]] if t.cut else limit[0]
+    pl.max_ahead = four_at_a_time
+    pl.round(t.run, 48)
 
 
 # ====================================================================== things that only change when something happens

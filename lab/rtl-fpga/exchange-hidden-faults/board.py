@@ -30,15 +30,42 @@ SHELL_ANSWERS = [
     ('broken = q.spoil_w == 0;', 'broken = q.spoil_w == 0 || l < 0;'),
     ('broken = q.spoil_r == 0 || cr;', 'broken = q.spoil_r == 0 || cr || reader_of(addr) < 0;'),
     ('if (x.last != (w.done + 1 == w.n)) bad(', 'if (x.last != (w.done + 1 == w.n)) w.broken = true, bad('),
+    # AWS_Shell_ERRATA.md: "Address must match DoubleWord(DW) address of the transaction". That a wrong one is refused is a guess: it is not written
+    ('if (strb != 0xFFull << (w.addr & 63)) bad(', 'if (strb != 0xFFull << (w.addr & 63)) w.broken = true, bad('),
+]
+# with CROSSING = 1 (core-v4-shell/rtl/fnxk_crossing.sv) the lines go through two queues, and the machine has a slower clock: here the same queues, and a machine that takes and
+# gives lines in 4 cycles out of 5 (200 MHz against 250). Without them `rx_pronto` never falls
+FIELDS = 'lotto, {0}corsa, {0}k, {0}riga, {0}ultima, {0}d'
+SLOWER_CORES = [
+    ('.tx_v, .tx_pronto,', '.tx_v, .tx_pronto(tx_room && tick),'),
+    ("  bench_top shell (.rx_pronto(1'b1),", """  logic f_rx_v, f_rx_pronto, f_rx_ultima, f_tx_v, f_tx_pronto, f_tx_ultima, q_v, tx_room, tick;
+  logic [15:0] f_rx_lotto, f_rx_corsa, f_tx_lotto, f_tx_corsa;
+  logic [31:0] f_rx_k, f_tx_k;
+  logic [7:0] f_rx_riga, f_tx_riga, f_tx_a;
+  logic [511:0] f_rx_d, f_tx_d;
+  logic [2:0] fifth;
+  always_ff @(posedge clk) fifth <= rst || fifth == 3'd4 ? '0 : fifth + 3'd1;
+  assign tick = fifth != 3'd0;
+  assign rx_v = q_v && tick;
+  assign tx_pronto = 1'b0;
+  fnxk_fifo #(.W(585)) rx_queue (.w_clk(clk), .w_clr(rst_core), .w_valid(f_rx_v && !rst_core), .w_ready(f_rx_pronto), .r_clk(clk), .r_clr(rst_core), .r_open(1'b1), .r_valid(q_v), .r_ready(tick),
+    .w_data({f_rx_""" + FIELDS.format('f_rx_') + """}), .r_data({rx_""" + FIELDS.format('rx_') + """}));
+  fnxk_fifo #(.W(593)) tx_queue (.w_clk(clk), .w_clr(rst_core), .w_valid(tx_v && tick), .w_ready(tx_room), .r_clk(clk), .r_clr(rst_core), .r_open(1'b1), .r_valid(f_tx_v), .r_ready(f_tx_pronto),
+    .w_data({tx_a, tx_""" + FIELDS.format('tx_') + """}), .r_data({f_tx_a, f_tx_""" + FIELDS.format('f_tx_') + """}));
+  bench_top shell (.rx_pronto(f_rx_pronto || rst_core), """ + ', '.join(f'.{d}_{n}(f_{d}_{n})' for d, w in (('rx', 'v lotto corsa k riga ultima d'), ('tx', 'v pronto a lotto corsa k riga ultima d')) for n in w.split()) + ','),
 ]
 _LIB = {}
 CXX = ['g++', '-std=c++17', '-O2', '-msse4.2', '-shared', '-fPIC']
 
 
-def sources(fault, folder):
+def sources(fault, folder, crossing=False):
     r4 = rtl4
     out = [os.path.join(r4.RTL, 'fnx4.vlt'), *r4.FUORI, *(os.path.join(r4.RTL, n) for n in r4.NOSTRI), *(os.path.join(real_cores.RTL, n) for n in ('fnxs_exchange.sv', 'fnxs_send.sv', 'fnxs_receive.sv')),
            *(os.path.join(rr.cores.RTL, n) for n in rr.cores.OURS), *(os.path.join(rr.SHELL_TESTS, n) for n in ('bench_top.sv', 'cores_top.sv'))]
+    if crossing:
+        top = os.path.join(folder, 'crossing', 'cores_top.sv')
+        patches.write(top, patches.patched(out[-1], SLOWER_CORES))
+        out[-1:] = [os.path.join(os.path.dirname(HERE), 'core-v4-shell', 'rtl', 'fnxk_cross.sv'), top]
     if fault:
         path, *change = FAULTS[fault]
         i = next(i for i, x in enumerate(out) if os.path.basename(x) == os.path.basename(path))
@@ -48,13 +75,13 @@ def sources(fault, folder):
     return out
 
 
-def library(conf, W, lim, fault=None):
+def library(conf, W, lim, fault=None, crossing=False):
     par = dict({k: conf[k] for k in ('NX', 'NY', 'L', 'DP')}, W=W, HR=1, **{rtl4.PARAMETRI[k]: v for k, v in lim.items() if k in rtl4.PARAMETRI})
     os.makedirs(BUILD, exist_ok=True)
     memory = os.path.join(BUILD, 'include', 'memory.h')
     exchange_bench = os.path.join(patches.EXCHANGE, 'bench')
     patches.write(memory, patches.patched(os.path.join(exchange_bench, 'memory.h'), rr.SPY_MEMORY[1:2] + SHELL_ANSWERS))
-    source = sources(fault, BUILD)
+    source = sources(fault, BUILD, crossing)
     bench = os.path.join(HERE, 'bench', 'board.cpp')
     c_files = [os.path.join(rr.cores.HOST, 'exchange_platform.c'), *(os.path.join(rr.HOST, n + '.c') for n in ('mixed_platform', 'peers', 'replay'))]
     others = [bench, os.path.join(PREP, 'bench', 'replay_bench.cpp'), memory, *c_files, *(x[:-1] + 'h' for x in c_files), os.path.join(patches.EXCHANGE, 'host', 'fnxs_host.h'),
@@ -106,8 +133,8 @@ def word(field):
 class Board:
     """conf: the shape of the circuit; real: the number of the real FPGA among n; times: those of the bus (real_cores.random_times)"""
 
-    def __init__(self, conf, W, lim, n, real, seed, times, a=11, fault=None):
-        self.v, self.b, self.n, self.real, self.a = library(conf, W, lim, fault), None, n, real, a
+    def __init__(self, conf, W, lim, n, real, seed, times, a=11, fault=None, crossing=False):
+        self.v, self.b, self.n, self.real, self.a = library(conf, W, lim, fault, crossing), None, n, real, a
         self.b = self.v.b_new(n, real, seed, (ctypes.c_double * 7)(*times))
         if not self.b:
             raise BoardFailure(self.v.b_error().decode())
@@ -177,6 +204,10 @@ class Board:
     def referee(self):
         t = ctypes.create_string_buffer(500)
         return self.v.b_referee(self.b, t, 500), t.value.decode()
+
+    def trace(self):
+        """a number that depends on everything that has come out of the circuit, cycle by cycle"""
+        return self.v.b_hash(self.b)
 
     # ---- the exchange off and on again without the cores knowing (rule 8 of the contract says to reset them too)
     def off(self, wait=True):

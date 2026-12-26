@@ -17,7 +17,7 @@ R, TEMP, SUM, CONST, OUT, ADDEND = 20, 200, 800, 1200, 1300, 7919
 
 
 class Program:
-    def __init__(self, conf, F=3, words=3, inputs=2, outs=2, outputs=1, Q=2, stop=0, state=True, only_in=(), slack=0, deadline=2, still=False, split=1, order=None, last_read=False):
+    def __init__(self, conf, F=3, words=3, inputs=2, outs=2, outputs=1, Q=2, stop=0, state=True, only_in=(), slack=0, deadline=2, still=False, split=1, order=None, last_read=False, myself_last=False):
         self.conf, self.F, self.words, self.inputs, self.outs, self.outputs, self.Q, self.stop, self.state, self.only_in = conf, F, words, inputs, outs, outputs, Q, stop, state, tuple(only_in)
         self.still, self.split, self.last_read = still, split, last_read
         assert outs <= words, 'an output is a word of the state plus a constant'
@@ -113,7 +113,7 @@ class Program:
             for o in range(outputs if f not in only_in else 0):
                 lots.append(dict(tipo='uscita', da=f, a='host', voci=[dict(casella=place(f, 'out', o, q), uscita=[f'o{f}_{o}', q]) for q in range(outs)]))
         if stop:
-            lots += [dict(tipo='fermata', da=0, a=a, voci=[dict(casella=place('stop'))]) for a in (*range(F), 'host')]
+            lots += [dict(tipo='fermata', da=0, a=a, voci=[dict(casella=place('stop'))]) for a in ((*range(1, F), 'host', 0) if myself_last else (*range(F), 'host'))]
         for fc, ii in code.items():
             assert len({t for t, *_ in ii}) == len(ii), f'{fc}: two instructions in one cycle'
         self.doc, self.code = prove4.a_mano(dict(NX=conf['NX'], NY=conf['NY'], L=L_), code, lots, F=F, Q=Q, vcpl=V, registri=regs, cassetta=boxes, ingr=inp, uscite=outp)

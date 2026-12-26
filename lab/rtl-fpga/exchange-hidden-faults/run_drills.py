@@ -27,7 +27,7 @@ def jobs(names, a):
                         yield 'right', n, None, real, s, run
                     if a.right and a.cut:
                         yield 'cut', n, None, real, s, run
-                    for f in d.sees if not a.right else ():
+                    for f in d.sees if not a.right and real not in d.blind else ():
                         if a.faults:
                             yield 'faults', n, f, real, s, run
                         if a.cut:
