@@ -70,8 +70,6 @@ exchange, queue towards itself without margin
 exchange, queue towards the delivery that overflows
 core, agenda: due periodi avanti
 core, raccolta: copie oltre Q
-# up to 1,020 lines go through this memory, but never more than 256 are waiting in it: the same place is written again when it has been read
-ours, 8 bits of the line in the memory of the collection
 
 [only slower] the values and the order stay right: only the times or the counters change
 exchange, `head` given back at half a ring and not at a quarter
