@@ -1,26 +1,26 @@
-# run 2: with the tools of installa.sh
+# run 3: the compiler with a limit of the deadlines for each FPGA; the splits are chosen on seeds 1-3 and confirmed on 4-6 (gstack/03)
 # split between the FPGAs, seed of the split between the cores, lane or none
-ops-1 1 lane
-ops-1 1 none
-ops-1 2 lane
-ops-1 2 none
-ops-1 3 lane
-ops-1 3 none
 words-1 1 lane
 words-1 1 none
+ops-1 1 lane
+ops-1 1 none
 words-1 2 lane
 words-1 2 none
+ops-1 2 lane
+ops-1 2 none
 words-1 3 lane
 words-1 3 none
-ops-2 1 lane
-ops-2 1 none
-ops-2 2 lane
-ops-2 2 none
-ops-2 3 lane
-ops-2 3 none
+ops-1 3 lane
+ops-1 3 none
+words-1 4 lane
+ops-1 4 lane
+words-1 5 lane
+ops-1 5 lane
+words-1 6 lane
+ops-1 6 lane
 words-2 1 lane
-words-2 1 none
+ops-2 1 lane
 words-2 2 lane
-words-2 2 none
+ops-2 2 lane
 words-2 3 lane
-words-2 3 none
+ops-2 3 lane

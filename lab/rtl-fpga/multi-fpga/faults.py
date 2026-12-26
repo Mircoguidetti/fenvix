@@ -17,7 +17,7 @@ LAB = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(LAB))
 PROOFS = (('rules', 0, 150), ('same', 0, 20), ('spoiled', 0, 14), ('random', 0, 24), ('circuit', 0, 12), ('random', 24, 60), ('random', 84, 120), ('files', 0, 2))     # until the first that does not pass
 M, C, D, E, V, H, W = 'multi_graph.py', 'compile_multi.py', 'deadlines.py', 'emit_multi.py', 'verify_multi.py', 'lane.py', 'work_folder.py'
-N, P = 'lane_choice.py', 'placement.py'
+N, P, T = 'lane_choice.py', 'placement.py', 'github/table.py'
 FAULTS = (                                                  # (what is wrong, file, text, its replacement)
     ('the XRCV does not wait for its batch', M, "self.deadline.get(where[z.scrive], 0) if self.arrives(z) else 0", "0"),
     ('the XSEND does not know the exchange', M, "return d + max(0, self.X - self.deadline.get(self.state_slots[z.dest], 0)) if self.leaves(z) else d", "return d"),
@@ -44,10 +44,14 @@ FAULTS = (                                                  # (what is wrong, fi
     ('always a limit for each FPGA', C, "for move in (True, False)]", "for move in (True,)]"),
     ('the limits move the wrong way', C, "limit + later[owner[w]] - max(", "limit - later[owner[w]] + max("),
     ('the last deadlines tried, not the best', C, "if self.best is None or worst < self.best[0]:", "if True:"),
+    ('the table: the seeds of the confirmation count for the lane', T, "lambda n: best(of, s, n, 'lane'), CHOICE, LANE, True)", "lambda n: best(of, s, n, 'lane'), CHOICE + CONFIRM, LANE, True)"),
+    ('the table: a torus that is not there', T, "if set(by_torus) == TORUSES[kind] else None", "if by_torus else None"),
+    ('the table: a split chosen and confirmed on the same seeds', T, "CONFIRM, SPLIT, False)", "CHOICE, SPLIT, False)"),
+    ('the table: one seed may be worse', T, "min(gain.values()) > 1", "True"),
     ('the C++ does not wait for the head', H, "'ready_at(HEAD, HEAD + n), missing(n, 0);'", "'ready_at(n, 0), missing(n, 0);'"),
     ('the registers of the network are never too many', C, "            graph.later = {z.n:", "            graph.later = {} and {z.n:"),
     ('the deadlines are never tried', C, "for share in o.shares:", "for share in ():"),
-    ('the longest program is kept', C, "worst < best[1]", "worst > best[1]"),
+    ('the longest program is kept', C, "worst < self.best[0]", "worst > self.best[0]"),
     ('the Vcycle is as long as the shortest FPGA', C, "max([q.cycles for q in parts] + [o.L])", "min([q.cycles for q in parts])"),
     ('the credit is not looked at', C, "max(shortest, -(-held // Q))", "shortest"),
     ('the credit is short of one cycle', C, "-(-held // Q)", "held // Q"),
@@ -58,8 +62,10 @@ FAULTS = (                                                  # (what is wrong, fi
     ('the Vcycle is always guaranteed', C, "guaranteed=bound is not None and bound <= o.exchange and", "guaranteed=bound is not None and"),
     ('the longest exchange is short', C, "loader.scambio_massimo(o.transport, o.ports)", "loader.scambio_massimo(0, o.ports)"),
     ('the engine may have too much work', C, "if not loader.lavoro_di_troppo:", "if True:"),
-    ('a program that is too short is refused', C, "doc = dict(doc, vcpl=max(needed(loader), doc['vcpl']))", "break"),
-    ('a Vcycle longer than the batches need', C, "vcpl=max(needed(loader),", "vcpl=max(needed(loader) + 1,"),
+    ('a program that is too short is refused', C, "        doc = dict(doc, vcpl=cycles)\n", "        raise CompileError(why)\n"),
+    ('a full queue is refused', C, "            cycles += cycles // 16 + 1\n", "            raise CompileError(why)\n"),
+    ('the computation is longer than the program', C, "min(x.computation, facts['cycles'])", "x.computation"),
+    ('a Vcycle longer than the batches need', C, "cycles = max(needed(loader),", "cycles = max(needed(loader) + 1,"),
     ('fewer deadlines are never tried', C, "sorted({o.levels, min(o.levels, 3), 1}, reverse=True)", "[o.levels]"),
     ('fewer deadlines, and the first program is kept', C, "new[-1]['cycles'] < best[-1]['cycles']", "False"),
     ('nothing says that the host has more to write', C, "if fr.reads and not fr.images:", "if False:"),

@@ -221,19 +221,23 @@ def needed(loader):
 
 def fit(doc, words, data):
     """-> (document, contract program, loader), with a longer Vcycle when the batches need it"""
-    for _ in range(3):                                      # the second time is enough, unless a longer Vcycle needs more work
+    longest = None
+    while True:
         try:
             p, loader = compile_lane.load(doc, words, data)
             if not loader.lavoro_di_troppo:
                 return doc, p, loader
             why = loader.lavoro_di_troppo
         except CompileError as e:
-            why = e                                         # too big whatever its length? If not, this does not raise
-            _p, loader = compile_lane.load(dict(doc, vcpl=compile_lane.LONGEST), words, data)
-        doc = dict(doc, vcpl=max(needed(loader), doc['vcpl']))
-        if doc['vcpl'] > compile_lane.LONGEST:
-            break
-    raise CompileError(f'no Vcycle is long enough for the batches: {why}')
+            why = e
+            longest = longest or compile_lane.load(dict(doc, vcpl=compile_lane.LONGEST), words, data)[1]         # too big whatever its length? If not, this does not raise
+            loader = longest
+        cycles = max(needed(loader), doc['vcpl'])
+        if cycles == doc['vcpl']:                           # a queue is too full, for example: nobody says how many cycles empty it
+            cycles += cycles // 16 + 1
+        if cycles > compile_lane.LONGEST:
+            raise CompileError(f'no Vcycle is long enough for the batches: {why}')
+        doc = dict(doc, vcpl=cycles)
 
 
 def assemble(parts, F, deadline, o):
@@ -344,7 +348,7 @@ def compile_chip(f, F, o, keep_dead_state=False, partition=None, processes=1, fo
     if fr.reads and not fr.images:                          # the contract has a list for them (`derivati`) only with first contents
         facts['warnings'].append(f'{len(fr.reads)} registers hold a read of a memory made one cycle early: a host that writes the registers or the memories of this program while it stands still '
                                  'has to write those too (ISA-v4.md §6.3), and the program does not say how')
-    out.report = dict(isa=out.doc['isa'], fpgas=F, **facts, seeds={p: x.seed for p, x in placed.items()}, computation={p: x.computation for p, x in placed.items()},
+    out.report = dict(isa=out.doc['isa'], fpgas=F, **facts, seeds={p: x.seed for p, x in placed.items()}, computation={p: min(x.computation, facts['cycles']) for p, x in placed.items()},
                       tried=tried, refused=refused, counts=counts, words_between_fpgas=fr.exchanged, early_reads=len(fr.reads),
                       dead_state_removed=len(fr.removed), torus=[o.NX, o.NY], memories_every=o.every, latencies=dict(L=o.L, Lf=o.Lf, Sc=o.Sc), stop_word=False,
                       seconds=round(time.time() - t0, 1))

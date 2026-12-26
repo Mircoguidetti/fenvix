@@ -20,6 +20,7 @@ import multiprocessing
 import os
 import random
 import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -368,11 +369,74 @@ def dense(seed, n, depth):
 
 
 # cases of `rules` with a length measured once, by hand: ((circuit, its arguments), FPGAs, cores, X, cycles, how many of them are there only for the batches)
+def burst(F, outputs, late, chain):
+    """-> (circuit, partition that puts it all in FPGA 0): many outputs early, then many words for all the other FPGAs at the end of a long chain"""
+    f, at = fnx.Fnx(), {('r', 's'): 0}
+    f.nome, f.clock = 'burst', 'clk'
+    s, a, b = f.registro('s', 16, 7), [f.registro(f'a{i}', 16, i) for i in range(10)], [f.registro(f'b{i}', 16, i) for i in range(late)]
+    v = s
+    for i in range(chain):
+        v = f.op('add' if i % 2 else 'xor', 16, [v, a[i % 10]])
+    f.prossimo(s, v)
+    for i, x in enumerate(a):
+        f.prossimo(x, a[(i + 1) % 10])
+    for i, x in enumerate(b):
+        f.prossimo(x, f.op('add', 16, [v, b[(i + 1) % late]]))
+    at.update({('r', f'{k}{i}'): 0 for k, some in (('a', a), ('b', b)) for i in range(len(some))})
+    for i in range(outputs):
+        f.uscita(f'o{i}', a[i % 10])
+        at['o', i] = 0
+    for p in range(1, F):
+        x = c = f.registro(f'c{p}', 16, p)
+        for y in b:
+            x = f.op('xor', 16, [x, y])
+        f.prossimo(c, x)
+        f.uscita(f'o{outputs + p}', c)
+        at['r', f'c{p}'] = at['o', outputs + p - 1] = p
+    return fnx.leggi_testo(f.testo()), lambda g: dividi_fpga.dividi_fpga(g, F, fissa=at)
+
+
+def table(cycles, compared=lambda key: True, stamp='2026-12-25T22:05:31.8881805Z '):
+    """what github/table.py says of these programs, {(split, seed, kind, torus): cycles}"""
+    with tempfile.TemporaryDirectory() as folder:
+        for i, ((split, seed, kind, torus), n) in enumerate(cycles.items()):
+            report = json.dumps(dict(cycles=n, computation={0: n - 1}, counts=dict(in_the_lane=0)))
+            with open(os.path.join(folder, f'{i:03}.log'), 'w', encoding='utf-8') as f:
+                f.write(f'{stamp}{"ab" * 20}\n{stamp}RESULT {split} {seed} {kind} {torus} {report}\n' + f'{stamp}EQUAL to the interpreter\n' * compared((split, seed, kind, torus)))
+        run = subprocess.run([sys.executable, '-B', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'github', 'table.py'), *sorted(os.path.join(folder, x) for x in os.listdir(folder))], capture_output=True, text=True)
+    if run.returncode:
+        raise Different(f'table.py: {run.stderr[-300:]}')
+    return run.stdout
+
+
+def table_case():
+    """the rules of the test on lr10, on numbers made for them"""
+    lengths = {'ops-1': (2200, 2500, 2400), 'words-1': (2100, 2150, 2140)}                          # with the lane, and without on the two toruses
+    all_of = {(s, n, kind, torus): c for s, x in lengths.items() for n in (1, 2, 3) for (kind, torus), c in zip((('lane', '18x17'), ('none', '18x18'), ('none', '22x15')), x)}
+    lane_passes = 'the lane, ops-1: seeds 1: 1.091 2: 1.091 3: 1.091; median 1.091, passes'
+    later = {('ops-1', n, kind, torus): c for n in (4, 5, 6) for kind, torus, c in (('lane', '18x17', 2200), ('none', '18x18', 2000), ('none', '22x15', 2000))}
+    for what, cycles, wanted in (
+            ('three seeds', all_of, (lane_passes, 'with the lane: words-1', 'words-1 against ops-1: seeds none; not all of')),
+            ('six seeds', {**all_of, **later, **{('words-1', n, 'lane', '18x17'): 2130 for n in (4, 5, 6)}}, (lane_passes, 'words-1 against ops-1: seeds 4: 1.033 5: 1.033 6: 1.033; median 1.033, passes')),
+            ('the new split is not better', {**all_of, **later, **{('words-1', n, 'lane', '18x17'): 2150 for n in (4, 5, 6)}}, ('median 1.023, does not pass',)),
+            ('one seed is worse', {**all_of, ('ops-1', 2, 'none', '22x15'): 2190}, ('the lane, ops-1: seeds 1: 1.091 2: 0.995 3: 1.091; median 1.091, does not pass',)),
+            ('a program is missing', {k: c for k, c in all_of.items() if k != ('ops-1', 2, 'none', '22x15')}, ('the lane, ops-1: seeds 1: 1.091 3: 1.091; not all of',))):
+        for stamp in ('2026-12-25T22:05:31.8881805Z ', ''):
+            said = table(cycles, stamp=stamp)
+            for x in wanted:
+                if x not in said:
+                    raise Different(f'table.py, {what}: no "{x}" in {said}')
+    said = table(all_of, lambda key: key != ('ops-1', 3, 'lane', '18x17'))
+    if 'left out' not in said or 'the lane, ops-1: seeds 1: 1.091 2: 1.091; not all of' not in said:
+        raise Different(f'table.py counts a program that nobody compared with the chip: {said}')
+
+
 KNOWN = {1: ((ring, 64), 1, (8, 4), 5, 32, 3),              # the engine wants 32 cycles to collect and deliver, the computation 29
          2: ((dense, 229, 64, 4), 8, (2, 2), 20, 58, 0),     # with 7 deadlines there are too many batches (66 cycles), with 3 there are not
          10: ((dense, 34, 64, 2), 8, (2, 2), 20, 45, 0),     # with one limit for all the FPGAs 50 cycles, 6 of them for the batches
          12: ((dense, 126, 64, 4), 8, (2, 2), 20, 55, 4),    # 4 cycles more for the batches are better than fewer deadlines (57)
-         13: ((dense, 158, 64, 4), 8, (2, 2), 20, 56, 0)}    # with a limit for each FPGA the batches make it longer (61, 6 of them for the batches)
+         13: ((dense, 158, 64, 4), 8, (2, 2), 20, 56, 0),    # with a limit for each FPGA the batches make it longer (61, 6 of them for the batches)
+         16: ((dense, 282, 64, 2), 4, (2, 2), 1, 29, 0)}     # the split was made with a schedule of 30
 # more cases of `rules`: circuit, cycles with the lane chosen by both schedulers, cycles with the one of the lane compiler alone
 LANES = {6: (69, 59, 71), 7: (9, 61, 71), 8: (13, 60, 60),   # in the third the native choice alone gives 65
          9: (72, 72, 72)}                                   # here an FPGA is shorter without the lane: with it, 75
@@ -436,9 +500,20 @@ def rules_case(seed):
         f = make(*args)
         p = C.compile_chip(f, F, C.Options(*torus, 1, (1,), X, 5, 2, 4, levels=7, rounds=2, transport=5, search=SHORT), keep_dead_state=True)
         same('cycles, and how many for the batches', [p.report['cycles'], p.report['longer_for_the_batches']], want)
+        if max(p.report['computation'].values()) > p.report['cycles']:
+            raise Different('the computation alone takes longer than the program')
         compare(f, p, seed, machine_of(p, seed, ritardo=(X, X)), (3, 5))
         same('6 Vcycles more: (cycles, pauses)', six_more(p, seed, X), (6 * p.doc['vcpl'], 0))
         seen['programs of a known length'] += 1
+    if seed == 14:                                          # the engine has the time (2,160 cycles), but the queue of the words that leave is full: only a longer Vcycle helps
+        f, split = burst(8, 900, 180, 300)
+        p = C.compile_chip(f, 8, C.Options(1, 1, 1, (1,), 1, 5, 2, 4, rounds=2, transport=5, search=SHORT), keep_dead_state=True, partition=split)
+        same('cycles, and how many for the batches', [p.report['cycles'], p.report['longer_for_the_batches']], [2296, 251])
+        compare(f, p, seed, machine_of(p, seed, ritardo=(1, 1)), (3, 2))
+        seen['a full queue makes the Vcycle longer'] += 1
+    if seed == 15:
+        table_case()
+        seen['the table of the test on lr10'] += 1
     if seed in LANES:
         c, *want = LANES[seed]
         made = [C.compile_chip(circuits.circuit(c), 2, C.Options(2, 2, 1, (1,), 20, 6, 3, 4, True, transport=5, search=x), keep_dead_state=True) for x in (NATIVE, SHORT)]
@@ -790,7 +865,8 @@ NEEDS = {'random': ('a deadline over 0', 'a word that leaves so late that only i
                    'programs that change with the partition given', 'programs that change with the state to keep', 'a partition that changes with the cores'),
          'same': ('the same', 'schedules with a first cycle'),
          'rules': ('deadlines that fit', 'deadlines that do not fit', 'words that arrive', 'deadlines make the program shorter', 'cores with SENDs that wait for a register',
-                   'programs of a known length', 'lanes chosen by the native scheduler'),
+                   'programs of a known length', 'lanes chosen by the native scheduler', 'a full queue makes the Vcycle longer',
+                   'the table of the test on lr10'),
          'circuit': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
                      'no pause after the first Vcycle', 'guaranteed', 'not guaranteed')}
 

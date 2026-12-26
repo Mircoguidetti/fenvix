@@ -41,3 +41,8 @@ Verilog pubblico -> FNX-IR (impronta 219896a3) -> divisione fra le FPGA (seme, p
 | il codice cambia mentre girano | ogni macchina usa il commit con cui è partita |
 
 0 critici, 0 alti, 2 medi, già nel disegno. Il codice del compilatore aspetta ancora il terzo revisore esterno: se trova un errore che tocca i cicli, la prova si rifà.
+
+## Aggiunta del 26/12, 01:10: il secondo giro (stessa skill, stesso modo)
+**Perché.** Il primo giro usa il compilatore del commit `bd0f438fd`, con un solo limite di ritardo per tutte le FPGA. Lì lo scambio frena la divisione nuova: `words-1` seme 3 fa 2.199 cicli con 2.059 di calcolo. Con un limite per ogni FPGA (`PIANO.md` §3.4) lo stesso programma fa **2.073** (MISURATO nel container). Un confronto fra divisioni fatto con il compilatore vecchio misurerebbe il freno, non le divisioni.
+**Che cosa so già, e lo scrivo perché pesa sulla scelta:** i numeri del primo giro sui semi 1-3 (`ops-1`: passa la regola 1 con +13,9%; mediane con la corsia: `ops-1` 2.186, `words-1` 2.199) e questo 2.073. I semi 4, 5 e 6 non li ha visti nessuno.
+**Decisione (di Claude, da rivedere):** si rifà tutto con il compilatore nuovo, con le **stesse regole 1 e 2 e le stesse soglie**. 24 lavori, 0 €: semi 1-3 con la corsia per le 4 divisioni; semi 1-3 senza corsia per `ops-1` e `words-1`; semi 4-6 con la corsia per `ops-1` e `words-1`, già adesso per non aspettare un terzo giro. Se la migliore sui semi 1-3 fosse `ops-2` o `words-2`, i suoi semi 4-6 si fanno dopo. I due giri non si mescolano nella stessa tabella: `github/table.py` scrive il compilatore di ogni riga e avverte se sono più di uno.
