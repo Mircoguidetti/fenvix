@@ -4,12 +4,16 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); T=$1; OUT=$2; export T C=$3 N=$4 W; W=$(mktemp -d)
 { python3 -I "$HERE/check_sum.py"; python3 -I "$HERE/check_sum.py" | grep VECTOR | "$T" vector; } > "$OUT"
-{ echo "4 1"; for m in 0 1 2 3; do for ((s = 1; s <= $5; s++)); do echo "$m $s"; done; done; } | xargs -P "${PAR:-4}" -L1 bash -c 'if [ "$1" = 4 ]; then C=3000; N=0; fi; "$T" "$1" "$2" "$C" "$N" > "$W/$1.$2" 2>&1 || true' _
+for m in 0 1 2 3; do for ((s = 1; s <= $5; s++)); do echo "$m $s"; done; done | xargs -P "${PAR:-4}" -L1 bash -c '"$T" "$1" "$2" "$C" "$N" > "$W/$1.$2" 2>&1 || true' _
 cat "$W"/?.* | grep -v '^  FAULT' | grep -v '^RINGS' >> "$OUT"
 cat "$W"/?.* | awk -F' [|] ' '/^  FAULT/ {if (!($1 in n)) o[++k] = $1; n[$1]; for (i = 2; i <= NF; i++) {match($i, /[0-9]+$/); w[i] = substr($i, 1, RSTART - 1); v[$1, i] += substr($i, RSTART)}; m = NF}
   END {for (j = 1; j <= k; j++) {printf "%s", o[j]; for (i = 2; i <= m; i++) printf " | %s%d", w[i], v[o[j], i]; print ""}}' >> "$OUT"
+# the stories of mode 4: the fixed ones and 2,000 at random, each with a few faults
+seq 1 2002 | xargs -P "${PAR:-4}" -n25 bash -c 'for s; do "$T" 4 "$s" 3000 40 > "$W/story.$s" 2>&1 || true; done' _
+told=$(cat "$W"/story.* | grep -c '^GOOD' || true); given=$(cat "$W"/story.* | grep -oE '[0-9]+ buses given up' | awk '{n += $1} END {print n + 0}')
+echo "stories: $told good of 2002; in $given of them a bus given up because a place was written again before its answer" >> "$OUT"; cat "$W"/story.* | grep -E '^BAD|FALSE ALARM|MISSED [1-9]' | head -20 >> "$OUT" || true
 # every kind of fault and every rare case must have come up, or the runs prove nothing about it
-few=$(awk '/^  FAULT/ {split($0, x, " [|] "); sub(/tried /, "", x[2]); if (x[2] < 20) print "few faults:" x[1]}
-  /^GOOD/ {for (i = 1; i < NF; i++) {if ($(i+1) == "messages") l += $i; if ($(i+1) == "of" && $(i+2) == "a" && $(i+3) == "bus") p += $i; if ($(i+1) == "answers") n += $i; if ($(i+1) == "stops" && $(i+4) == "full") f += $i; if ($(i+1) == "stops" && $(i+3) == "a" && $(i+4) == "bus" && $(i+5) == "not") c += $i}}
+few=$(awk '/^  FAULT/ {split($0, x, " [|] "); sub(/tried /, "", x[2]); if (x[2] + 0 < 20) print "few faults:" x[1]}
+  /^GOOD/ {for (i = 1; i < NF; i++) {if ($(i+1) == "messages") l += $i; if ($(i+1) == "of" && $(i+2) == "a" && $(i+3) == "bus") p += $i; if ($(i+1) == "answers") n += $i; if ($(i+1) == "stops" && $(i+4) == "full") f += $i; if ($2 == "mode" && $3 == 3 && $(i+1) == "stops" && $(i+3) == "a" && $(i+4) == "bus" && $(i+5) == "not") c += $i}}
   END {if (!(l * p * n * f * c)) print "a rare case never came up: long", l, "long on a bus", p, "answer in the same cycle", n, "full ring", f, "a bus without places", c}' "$OUT"); [ -z "$few" ] || echo "$few"
-good=$(grep -c '^GOOD' "$OUT"); echo "good runs: $good of $((4 * $5 + 1))"; [ "$good" = $((4 * $5 + 1)) ] && ! grep -qE '^(BAD|DIFFERENT)' "$OUT" && [ -z "$few" ]
+good=$(grep -c '^GOOD' "$OUT"); echo "good runs: $good of $((4 * $5))"; [ "$good" = $((4 * $5)) ] && ! grep -qE '^(BAD|DIFFERENT)' "$OUT" && [ -z "$few" ] && [ "$told" = 2002 ] && [ "$given" -ge 40 ]

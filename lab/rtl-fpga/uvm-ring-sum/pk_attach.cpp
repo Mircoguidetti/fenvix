@@ -60,7 +60,7 @@ struct Attach {
     bool faulty = false, checks = true, sums = true, ring_sums = true;
     std::vector<uint32_t> image;                    // the first writes: the program
     std::vector<uint32_t> status;
-    struct Agent { uint64_t sum[2] = {0, 0}; uint32_t seen[2] = {0, 0}, last[2] = {0, 0}, free_to = 0, last_request = 0, free_from = 0, used = 0; bool lost_places = false, out_of_step = false, mixed = false; };
+    struct Agent { uint64_t sum[2] = {0, 0}; uint32_t seen[2] = {0, 0}, last[2] = {0, 0}, free_to = 0, last_request = 0, asked = 0, over = 0, over_now = 0; uint64_t answered = 0; std::vector<uint32_t> waiting; bool lost_places = false, out_of_step = false, mixed = false; };
     std::vector<Agent> agent;
     uint32_t cycle = 0, before = 0;
     bool was_done = false;
@@ -187,10 +187,23 @@ struct Attach {
         last = c;
     }
 
-    // The checks of a bus follow its answers one by one, and once the chip has taken an answer that they did not expect (errors 7 and 8 of the bus, UVM says them) a place can be
-    // free for the host, and written again, before its own answer is recorded. What is read there may be a mixture of two requests, and that is the chip's fault: if the sum of that
-    // stop is not the one of the ring, it is said and that bus is not checked any more. In every other case a sum that is not equal is the link's fault.
-    static bool mixture(const Agent &g, uint32_t place, bool order) { return g.out_of_step && (((place - g.free_from) & (SLOTS - 1)) >= g.used || !order); }
+    // The checks of a bus follow its answers one by one. Once the chip has taken an answer that they did not expect (errors 7 and 8 of the bus, UVM says them) they can lag behind:
+    // a place is free for the host, and written again, before its own answer is recorded, and what is read there may be a mixture of two requests. That is the chip's fault: at a
+    // stop where a place like that has been written again, a sum that is not the one of the ring is said, and that bus is not checked any more. In every other case it is the link's.
+    // This is decided with the pointers of this stop and with what the stops before have read and compared, never with the records of this stop, that may be wrong themselves.
+    // Requests are counted from the reset; number n lies in place n % SLOTS until number n + SLOTS covers it.
+    static void place_answered(Agent &g, uint32_t place) {
+        for (size_t i = 0; i < g.waiting.size(); i++) if (g.waiting[i] % SLOTS == place && g.asked <= g.waiting[i] + SLOTS) { g.waiting.erase(g.waiting.begin() + (long)i); return; }
+        g.answered |= 1ull << place;
+    }
+    static void places_free(Agent &g) {                         // after the records of a stop: the requests before over_now are over; waiting: the ones whose answer has not been read
+        for (size_t i = g.waiting.size(); i-- > 0;) if (g.asked > g.waiting[i] + SLOTS) g.waiting.erase(g.waiting.begin() + (long)i);        // covered by a whole request: from now on its sum is the new one
+        for (; g.over != g.over_now; g.over++) {
+            const uint64_t bit = 1ull << g.over % SLOTS;
+            if (!(g.answered & bit)) g.waiting.push_back(g.over);
+            g.answered &= ~bit;
+        }
+    }
 
     // Third defence: the sum that the logic kept while it wrote the ring. It comes with the pointers, so it belongs to this same stop; it is compared even if nothing is new.
     void same_sums(const std::vector<std::string> &base) {
@@ -234,7 +247,10 @@ struct Attach {
                 g.seen[0] += n;
                 const uint32_t done_to = ((uint32_t)now_of(b + "dp") - (uint32_t)now_of(b + "d_valid")) & (2 * SLOTS - 1);
                 if ((((uint32_t)now_of(b + "ap") - g.free_to) & (2 * SLOTS - 1)) >= SLOTS - 2 && done_to != g.free_to) table = true;
-                g.free_from = g.free_to; g.mixed = false; g.used = ((uint32_t)now_of(b + "ap") - g.free_to) & (2 * SLOTS - 1);      // the places that were not free since the last stop
+                g.asked += ((uint32_t)now_of(b + "ap") - g.asked) & (2 * SLOTS - 1);
+                g.over_now = g.over + ((done_to - g.over) & (2 * SLOTS - 1));
+                g.mixed = false;
+                for (uint32_t n0 : g.waiting) g.mixed |= g.out_of_step && g.asked >= n0 + SLOTS;     // equal: the first words of the new request may be there
                 g.free_to = done_to;
                 open_n[a] = __builtin_popcountll(now_of(b + "o_v"));
             } else {
@@ -293,7 +309,7 @@ struct Attach {
             const uint32_t event = (uint32_t)bits(at(q, x.event), 6, 32), request = (uint32_t)bits(h, 56, 32);
             Agent &g = agent[x.a];
             in_time(event, g.last[0], base[x.a] + "event");
-g.mixed |= mixture(g, (uint32_t)bits(at(q, x.event), 0, 6), request <= event && (moved[i] || request > g.last_request));
+            if (!g.lost_places) place_answered(g, (uint32_t)bits(at(q, x.event), 0, 6));
             if (checks && !g.lost_places && !(ring_sums && g.mixed) && (request > event || (!moved[i] && request <= g.last_request)))
                 throw Broken{base[x.a] + ": a request of cycle " + std::to_string(request) + " answered at " + std::to_string(event) + ", after one of cycle " + std::to_string(g.last_request)};
             if (!moved[i]) g.last_request = request;
@@ -305,6 +321,7 @@ g.mixed |= mixture(g, (uint32_t)bits(at(q, x.event), 0, 6), request <= event && 
             }
         }
         if (ring_sums) same_sums(base);
+        for (int a = 0; a < std::min(agents, 2); a++) if (!agent[a].lost_places) places_free(agent[a]);
         for (int a = 0; a < std::min(agents, 2); a++) pk_push_slots(a, (int)agent[a].free_to);
         if (error) errors(base);
     }

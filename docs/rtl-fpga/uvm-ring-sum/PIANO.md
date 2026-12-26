@@ -24,7 +24,7 @@ Un **CRC a 64 bit** (polinomio x^64+x^4+x^3+x+1), tenuto in un registro per anel
 - **Chi legge** riceve le somme nello stesso messaggio dei puntatori, quindi sono della stessa fermata: rifà il conto sui pacchetti letti e confronta **a ogni fermata**, anche se non ce ne sono di nuovi. Se non torna, `UVM_FATAL [LINK]` prima che UVM veda i pacchetti di quella fermata.
 - **Ordine:** ogni testata e ogni parola con la sua maschera entra dal bit più alto al più basso, come sta in memoria (corretto dopo il giro 1: prima un gruppo di 13 bit poteva non vedersi).
 - **Tabella di un bus piena** (errore `CAPACITY`): una richiesta nuova copre una vecchia ancora da leggere. Da lì la somma di quel bus non si confronta più e si scrive nel log: l'errore lo dice UVM.
-- **Chip che sbaglia le risposte di un bus** (errori 7 e 8 del bus): un posto può essere riusato prima che la sua risposta sia registrata, e quello che si legge è un misto di due richieste. Se in una fermata così la somma non torna, si scrive nel log e quel bus non si confronta più (corretto dopo il giro 2: era un falso allarme). In ogni altro caso resta `UVM_FATAL [LINK]`.
+- **Chip che sbaglia le risposte di un bus** (errori 7 e 8 del bus): un posto può essere riscritto prima che la sua risposta sia registrata, e quello che si legge è un misto di due richieste. Se nella fermata in cui questo succede la somma non torna, si scrive nel log e quel bus non si confronta più. In ogni altro caso resta `UVM_FATAL [LINK]`. Chi legge lo decide con i puntatori di quella fermata e con quello che le fermate prima hanno già letto e controllato, mai con i pacchetti nuovi, che potrebbero essere loro quelli sbagliati (corretto dopo i giri 2 e 3).
 - **Messaggi vietati più lunghi di 8 parole:** scrivono due volte gli stessi posti. Le loro parole non entrano nella somma, solo la testata: se no un errore del chip diventerebbe un falso allarme del collegamento. Per gli anelli dei core lo dice un bit in più nella testata (82 → 83 bit, stessi byte). Sul bus basta la misura 7.
 
 ## 3. Che cosa si riusa
@@ -32,7 +32,7 @@ Tutto il codice vecchio si estrae al commit df25dcc4 in una cartella fuori dal r
 
 ## 4. Prove
 1. **La somma da sola** (`check_sum.py`): polinomio primitivo; le garanzie della sezione 1, rifatte.
-2. **Falsi allarmi con ingressi a caso** (`sum_test`): `pk_logic` in Verilator riceve messaggi a caso, buoni e vietati, con fermate a caso; il lettore vero legge e controlla. Milioni di cicli, nessun allarme. Contati: messaggi lunghi, richieste non allineate, risposte nello stesso ciclo, anelli pieni, fermate a metà di un messaggio, tabelle piene.
+2. **Falsi allarmi con ingressi a caso** (`sum_test`): `pk_logic` in Verilator riceve messaggi a caso, buoni e vietati, con fermate a caso; il lettore vero legge e controlla. Milioni di cicli, nessun allarme. In più 2.000 storie a caso di un chip che riusa troppo presto un numero, fatte per riscrivere un posto prima della sua risposta. Contati: messaggi lunghi, richieste non allineate, risposte nello stesso ciclo, anelli pieni, fermate a metà di un messaggio, tabelle piene.
 3. **Guasti a migliaia**, stesso programma: bit, parole, pacchetti, pacchetti di un altro anello con lo stesso ciclo, pacchetti del giro prima, un bit in due pacchetti diversi, somma, puntatore. Conta solo un guasto che cambia davvero qualcosa che si consegna; le parole dei messaggi vietati lunghi si contano a parte, come scoperte attese.
 4. **I 128 guasti di `uvm-attach` §4**, con gli stessi comandi: tutti visti. Quelli nuovi, con e senza somma, per far vedere che senza passavano.
 5. **Stessi errori di prima:** 12 corse buone del 3×3, 28 con i 7 guasti del chip, più le fermate (ogni ciclo, 1-37, 1-500, 1-200 con 1 agente). `check.sh` di prima, non cambiato. Una corsa con Verilator accanto a ogni ciclo, sul chip buono e su uno guasto.
@@ -48,7 +48,7 @@ Tutto il codice vecchio si estrae al commit df25dcc4 in una cartella fuori dal r
 - Quello che non sta in un anello: registri di stato (errori, contatori, richieste aperte) e quello che UVM manda al chip. Li copre la somma di ogni messaggio, che sulla FPGA dovrà fare il guscio.
 - Il margine sul 4× vale per la forma del motore di oggi: si rifà con quella nuova.
 - lr10 intero resta fermo.
-- Dopo una risposta sbagliata del chip su un bus, un guasto del collegamento che cade proprio su un posto riusato si vede solo come riga nel log. UVM ha già dato l'errore del chip.
+- Dopo una risposta sbagliata del chip su un bus: se in una fermata un posto è stato riscritto prima della sua risposta, un guasto del collegamento su quel bus, in quella fermata, si vede solo come riga nel log, e da lì quel bus non si controlla più. UVM ha già dato l'errore del chip.
 
 ## 6. Trappole
 - Un programma compilato nuovo chiede `early_reads.py`. La memoria nuova delle somme dei bus la scrive solo il chip: se il compilatore la legge in anticipo non è un errore, ma lo script va guardato.
@@ -59,4 +59,4 @@ Tutto il codice vecchio si estrae al commit df25dcc4 in una cartella fuori dal r
 | --- | --- | --- | --- |
 | 1 | gstack `plan-eng-review` (`gstack/01`) | **pulito**: 0 / 0 / 3 / 1 | il costo della somma lo paghiamo solo noi; tabella piena; parola "sempre" ristretta; limiti |
 | 1 | revisore esterno nuovo (`gstack/02`) | NON pulito: 0 / 1 / 1 / 1 | l'alto: un gruppo di 13 bit vicini poteva non vedersi. Cambiato l'ordine in cui i pezzi entrano nella somma |
-| 2, codice | `RISULTATI.md` §9 | | la somma dei bus avanza di 1.024 bit per richiesta; il falso allarme con un chip che sbaglia le risposte |
+| 2 e 3, codice | `RISULTATI.md` §9 | | giro 2: la somma dei bus avanza di 1.024 bit per richiesta. Giri 2 e 3: il falso allarme con un chip che sbaglia le risposte |
