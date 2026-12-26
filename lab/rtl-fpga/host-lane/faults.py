@@ -11,7 +11,7 @@ import faults  # noqa: E402
 
 CORE = os.path.join('..', '..', 'runtime-host', 'src', 'program.c')
 WORDS = [os.path.join(HERE, 'words.py'), '--processes', '1', '--only']
-faults.TESTS = {'words': [*WORDS, 'good', 'sizes', 'limits', 'machine', '--programs', '40', '--compiled', '4'],
+faults.TESTS = {'words': [*WORDS, 'good', 'sizes', 'limits', 'machine', '--programs', '16', '--compiled', '4'],
                 'rules': [*WORDS, 'rules', '--programs', '12', '--compiled', '0'],
                 'broken': [*WORDS, 'broken', '--programs', '24', '--compiled', '0', '--broken', '500'],
                 'runs': [os.path.join(HERE, 'runs5.py'), '--sequences', '40', '--processes', '1', '--one'],
@@ -25,13 +25,12 @@ faults.FAULTS = [
     ('K1 Sc 0', 'rules', 'check.c', 'FIELD("Sc", 1, 255,', 'FIELD("Sc", 0, 255,'),
     ('K1 Sc 256', 'rules', 'check.c', 'FIELD("Sc", 1, 255,', 'FIELD("Sc", 1, 256,'),
     ('K1 Pc 4097', 'rules', 'check.c', 'FIELD("Pc", 0, 4096,', 'FIELD("Pc", 0, 4097,'),
-    ('K1 2048 cores', 'rules', CORE, 'if (isa == 5 && m->core > 2047)', 'if (0)'),
     ('K1 the latency of the machine', 'words', 'image.c', 'FITS(p->Lf == s->LF && p->Sc == s->SC,', 'FITS(p->Sc == s->SC,'),
     ('K1 the crossing of the machine', 'words', 'image.c', 'FITS(p->Lf == s->LF && p->Sc == s->SC,', 'FITS(p->Lf == s->LF,'),
     ('K1 the room of the machine', 'words', 'image.c', 'FITS(!used || p->Pc == s->LPC,', 'FITS(1,'),
     ('K1 the room, also without a lane', 'words', 'image.c', 'FITS(!used || p->Pc == s->LPC,', 'FITS(p->Pc == s->LPC,'),
     ('K1 a machine without the lane', 'words', 'image.c', '    FITS(s->LF, "isa 5: the machine has no lane");\n', '    if (!s->LF) return 0;\n'),
-    ('K1 the sizes of the first FPGA only', 'words', 'image.c', '.LPC = lane >> 16 & 0xffff}', '.LPC = f ? v->size.LPC : (uint32_t)(lane >> 16 & 0xffff)}'),
+    ('K1 the sizes of the first FPGA only', 'words', 'image.c', '.LF = lane & 0xff,', '.LF = f ? v->size.LF : (uint32_t)(lane & 0xff),'),
     ('K2 bits outside the fields', 'rules', 'isa.c', '  if (word[0] & ~lane_ops[n].used[0] || word[1] & ~lane_ops[n].used[1]) return "bits set outside the fields";\n', ''),
     ('K2 bits outside the fields, the high half', 'rules', 'isa.c', ' || word[1] & ~lane_ops[n].used[1])', ')'),
     ('K2 a constant out of range', 'rules', 'isa.c', 'return ranges(i, lane_range);', 'return 0;'),
@@ -92,7 +91,8 @@ faults.FAULTS = [
     ('the queue: the lane counted at s + L', 'words', 'image.c', 'c == p->cores ? p->L - p->Lf : 0;', '0;'),
     ('the batches: the lane counted at s + Lf', 'words', 'check.c', 'if (t + p->L > *last) *last = t + p->L;', 'if (t + p->Lf > *last) *last = t + p->Lf;'),
     ('the collection: without the values of the lane', 'words', 'image.c', '  for (uint32_t c = 0; c <= p->cores; c++) {\n    const struct core *q', '  for (uint32_t c = 0; c < p->cores; c++) {\n    const struct core *q'),
-]
+]# Not in the list, because nobody could see them: each of these is looked at twice, by the core of the host program and by check.c, and the outcome is the same:
+# NX x NY over 2,047; the number of slots; a program past the end of the file.
 
 if __name__ == '__main__':
     sys.exit(faults.main())

@@ -146,10 +146,14 @@ def rules(doc, words, data, r):
         yield other('K13 slots in another order', posti=[[1, 1], *c['posti'][1:]])
         yield raw('K13 a bit over the 72', lambda c, s: c['posti'][s].__setitem__(0, c['posti'][s][0] | 1 << 72 + r.randrange(56)))
         yield raw('K2 a code that is not there', lambda c, s: c['posti'][s].__setitem__(0, r.choice([21, 22, 25, 29, 31]) << 67))
+        nop = K.codifica(V5.TAB, 'NOP', n=1, u=0)
+        yield raw('K2 a NOP with another code', lambda c, s: c['posti'][s].__setitem__(0, nop | 21 << 67))
+        yield raw('K2 a bit outside the fields, over the 64', lambda c, s: c['posti'][s].__setitem__(0, nop | 1 << r.randrange(64, 67)))
         yield raw('K2 u = 1', lambda c, s: c['posti'][s].__setitem__(0, c['posti'][s][0] | 1))
         yield raw('K2 a bit outside the fields', lambda c, s: c['posti'][s].__setitem__(0, 2 << 67 | (2048 + 256 * s) << 55 | 1 << r.randrange(1, 31)))
         yield raw('K2 SLICE over bit 15', lambda c, s: c['posti'][s].__setitem__(0, K.codifica(V5.TAB, 'SLICE', rd=2048 + 256 * s, a=0, lo=0, w=16) | 1 << 31))
         yield raw('K3 more words than Pc', lambda c, s: c['posti'][s].__setitem__(slice(None), coded([('NOP', dict(n=1, u=0))]) * (doc['Pc'] + 1)))
+        yield fields('K3 a Pc shorter than a program', Pc=max(n for c in some for n in map(len, c['posti'])) - 1)
         yield raw('K3 a slot longer than the period', lambda c, s: c['posti'][s].append(coded([('NOP', dict(n=min(65535, end), u=0))])[0]))
 
         def writer(at, names=None):
@@ -173,8 +177,9 @@ def rules(doc, words, data, r):
             v = [x for x in free if any(x != y and x // 256 == y // 256 for y in free)]
             x = r.choice(v)
             y = r.choice([y for y in free if y != x and y // 256 == x // 256])
-            for s, q in ((a, x), (b, y)):
-                at[s].append((t, 'SEND', dict(core=0, rd=1792, a=q, u=0)))
+            here = [k['core'] for k in doc['core'] if k['fpga'] == c['fpga']]
+            for s, q, k in ((a, x, here[0]), (b, y, here[1])):      # two cores, or K8 would refuse them too
+                at[s].append((t, 'SEND', dict(core=k, rd=1792, a=q, u=0)))
         yield lane('K5 two registers of a bank', ports)
 
         def late(_c, at):

@@ -1,17 +1,18 @@
 # host-v4: the backend of the host program for the v4 core
 
 The core of the host program (`../runtime-host`) knows names, snapshots, deposits and benches; this folder knows the machine: it checks an
-ISA v4 program (V = 1), builds the words that load it, finds the alternating places, runs it with batches and credits, on 1-8 FPGAs.
-Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`; results: `RISULTATI.md` there. Contract: `docs/rtl-fpga/isa-v4/ISA-v4.md`. Exchange: `docs/rtl-fpga/scambio-pcim/SCAMBIO.md`.
+ISA v4 program (V = 1), also with the fast lane (`isa` 5), builds the words that load it, finds the alternating places, runs it with batches and credits, on 1-8 FPGAs.
+Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`; results: `RISULTATI.md` there. Contract: `docs/rtl-fpga/isa-v4/ISA-v4.md`, and for the lane `docs/rtl-fpga/corsia-v4/CORSIA-v4.md`: its tests are in `../host-lane`. Exchange: `docs/rtl-fpga/scambio-pcim/SCAMBIO.md`.
 
 | File | What |
 | --- | --- |
 | `include/fnx_v4.h` | to open: a port in, the functions for `fnxrt_open` out |
 | `include/fnx_port.h` | what is asked of whoever carries the words to the machines |
 | `include/fnx_v4_map.h` | the register map, the only place with these numbers |
-| `src/isa.c`, `isa_table.h` | instructions; the table is made by `make_isa_table.py` from `docs/rtl-fpga/isa-v4/isa-v4.csv` |
+| `src/isa.c`, `isa_table.h` | instructions; the table is made by `make_isa_table.py` from `docs/rtl-fpga/isa-v4/isa-v4.csv` and from the table of the lane |
 | `src/check.c` | the static rules of the contract: a program that breaks them is refused |
-| `src/image.c` | tables and words, the same as `core-v4/modello/carica4.py` bit for bit |
+| `src/flight.c` | with `isa` 5, the rules between an instruction and those before it (K5, K9, K10) |
+| `src/image.c` | tables and words, the same as `core-v4/modello/carica4.py`, and with the lane as `lane-circuit/loader5.py`, bit for bit |
 | `src/places.c` | where a word of a register is at cycle k, and in which mailboxes |
 | `src/run.c` | start, inputs, outputs, credits, stop, timeouts |
 | `src/backend.c` | the functions of `runtime-host/include/fnx_backend.h` |
@@ -49,6 +50,7 @@ For `runs.py` also `HOST_V4_MODEL=$PWD/build/model-asan.so`. Before `pico.py`: `
 Nothing is written in the folders of the others: what the tests build goes to `/tmp/host-v4` (`HOST_V4_BUILD`).
 
 ## Where our loader is stricter than the Python one
+- `isa` 105, the lane with first contents for the memories, is refused as `isa` 104 is.
 - A program with first contents for its memories (`isa` 104, ISA §8) is refused with a text that says so: "not suitable" for us, "wrong" for Python.
 - A program with a memory cut in pieces, bigger than a core (`pezzi`, ISA §6), is refused too, with its own text, here and in Python.
 - With `voli` = 2 it says at once that it only handles one Vcycle in flight.
