@@ -1,15 +1,21 @@
 # One machine for each line (.github/workflows/clock-250.yml): which files, the folder of lab/rtl-fpga, the command. At most 8 together.
 #   real   the files as they are       five   a copy where every core has 5 stages (stages_copy.py)
-#   split5   as five, with the core of core_split.py: a proposal
 # Run 2 (51936082563): the graft of part B, tried before doing it, at 5 stages and at those of today: 30 of 32 passed; the other two had four faults that were no longer seen, rewritten since.
 # Run 3 (51949730532): two clocks with their faults at 5 stages, and what had changed after run 2. The pairs of cores did not start (a count of the programs was that of today).
 # Run 4 (51953975524): those, with the count of the copy; the delivery with large programs; the graft that writes everything or nothing; the faults of fase3 on the new node.
 # Run 5 (51956302931): the parts of run 1 with a fault not seen on the circuit of today at 5 stages: seen since then with the new files, here again without them.
 # Run 6 (51961702731): the new queue beside the old one, that in run 4 compared a signal before the first start (stages_copy.py).
-# Run 7 (51964736440): `split5`, the proposal for the core (core_split.py), only in the copy. The group `sizes` wants 6 stages, and it was only for 5.
+# Run 7 (51964736440): `split5`, the split core when it was only a proposal, in the copy (core_split.py, in git until commit 372066048). The group `sizes` wants 6 stages, and it was only for 5.
 # Run 8 (51966299920, cancelled before it started) and 9: the same, now for 5 stages or more, and with the fault of `whole` where the memory is read now.
-# Run 10: AFTER the graft, on the lane and the new pieces together: after-graft.txt without its last 32 lines (the recorded exchange), that come after.
+# Run 10 (51977728014): AFTER the graft, on the lane and the new pieces together: after-graft.txt without its last 32 lines (the recorded exchange). Stopped by hand after 17 lines, all passed:
+#   the core has changed since, and everything is run again on it.
+# Run 11: the same lines and five more, on the core that is split inside the repository and with the lane asked by the commands of the synthesis.
 # What each run said: results/github-runs.txt (collect.py).
+real clock-250 python3 tests/core_beside.py --seeds 40
+real clock-250 python3 tests/same_core.py
+real cl-v4-merge python3 space_large.py --fewer 256 --stages 5
+real lane-circuit python3 space.py
+real cl-v4-exchange python3 space.py
 real clock-250 python3 tests/fault_texts.py ../../..
 real core-v4-shell python3 equivalenze.py
 real core-v4-shell python3 prove_ponte.py

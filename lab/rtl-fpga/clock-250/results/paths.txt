@@ -154,3 +154,35 @@ cl 4 cores {'LUT': 16973, 'LUTRAM': 2928, 'SRL': 275, 'FF': 11942, 'BRAM36': 103
  4.83 ns  11 levels  u_m.u_m4.u_consegna.chiuso -> $auto$ff.cc:337:slice$81344
  4.83 ns  11 levels  u_m.u_m4.u_consegna.chiuso -> $auto$ff.cc:337:slice$81343
 worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 4.57 / 5.77 / 6.97 ns
+
+== 26/12, the circuit of the repository after the graft, the split core inside it: the whole 2 x 2 CL, 5 stages (paths.py cl)
+cl 4 cores {'LUT': 16921, 'LUTRAM': 2928, 'SRL': 275, 'FF': 11942, 'BRAM36': 103.5, 'URAM': 8, 'DSP': 4}
+ 5.73 ns  11 levels  u_m.u_m4.u_passo.lv -> u_m.u_m4.u_passo.pronti
+ 5.73 ns  11 levels  u_m.u_m4.u_passo.lv -> u_m.u_m4.u_passo.occupati
+ 5.37 ns  10 levels  u_m.u_m4.u_passo.lv -> u_m.u_m4.u_passo.lv
+ 5.37 ns  10 levels  u_m.u_m4.u_passo.lv -> u_m.u_m4.u_passo.ia
+ 5.35 ns  10 levels  u_m.u_m4.u_consegna.sc -> u_m.u_m4.u_consegna.aperto
+ 5.23 ns  12 levels  u_m.u_m4.u_consegna.chiuso -> $auto$ff.cc:337:slice$83799
+ 5.23 ns  12 levels  u_m.u_m4.u_consegna.ce -> $auto$ff.cc:337:slice$83799
+ 4.97 ns   9 levels  u_m.u_m4.u_passo.lv -> u_m.u_m4.u_passo.primo_giro
+ 4.97 ns   9 levels  u_m.u_m4.u_passo.lv -> u_m.u_m4.u_passo.avanti
+ 4.97 ns   9 levels  u_m.u_m4.u_passo.lv -> u_m.u_m4.t
+ 4.83 ns  11 levels  u_m.u_m4.u_consegna.sl_dopo -> $auto$ff.cc:337:slice$83799
+ 4.83 ns  11 levels  u_m.u_m4.u_consegna.deve -> u_m.u_m4.u_consegna.cs_l
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 4.53 / 5.73 / 6.93 ns
+
+== the same with the lane (paths.py cl --lane)
+cl 4 cores {'LUT': 35854, 'LUTRAM': 9792, 'SRL': 483, 'FF': 18009, 'BRAM36': 103.5, 'URAM': 16, 'DSP': 12}
+ 5.73 ns  11 levels  u_m.u_m4.u_passo.lv -> u_m.u_m4.u_passo.pronti
+ 5.73 ns  11 levels  u_m.u_m4.u_passo.lv -> u_m.u_m4.u_passo.occupati
+ 5.37 ns  10 levels  u_m.u_m4.u_passo.lv -> u_m.u_m4.u_passo.lv
+ 5.37 ns  10 levels  u_m.u_m4.u_passo.lv -> u_m.u_m4.u_passo.ia
+ 5.35 ns  10 levels  u_m.u_m4.u_consegna.sc -> u_m.u_m4.u_consegna.aperto
+ 5.23 ns  12 levels  u_m.u_m4.u_consegna.chiuso -> $auto$ff.cc:337:slice$195455
+ 5.23 ns  12 levels  u_m.u_m4.u_consegna.chiuso -> $auto$ff.cc:337:slice$195454
+ 5.23 ns  12 levels  u_m.u_m4.u_consegna.ce -> $auto$ff.cc:337:slice$195455
+ 5.23 ns  12 levels  u_m.u_m4.u_consegna.ce -> $auto$ff.cc:337:slice$195454
+ 4.97 ns   9 levels  u_m.u_m4.u_passo.lv -> u_m.u_m4.u_passo.primo_giro
+ 4.97 ns   9 levels  u_m.u_m4.u_passo.lv -> u_m.u_m4.u_passo.avanti
+ 4.83 ns  11 levels  u_m.u_m4.u_consegna.sl_dopo -> $auto$ff.cc:337:slice$195455
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 4.53 / 5.73 / 6.93 ns

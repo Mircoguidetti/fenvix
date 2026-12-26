@@ -3,7 +3,7 @@ core-v4-shell/tempi_yosys.py (nothing here is a Vivado number: it says which pat
 
 stima_yosys.py prints only the worst path of each piece. To shorten a piece all the paths near the worst one must be seen, or the next one takes its place.
 
-Usage: python3 paths.py PIECE [--cores N] [--stages L] [--dir FOLDER] [--rows R] [--columns C]
+Usage: python3 paths.py PIECE [--cores N] [--stages L] [--dir FOLDER] [--rows R] [--columns C] [--lane]
     PIECE   collection, delivery, bridge (the whole 2 x 2 CL, the paths that start or end in fnx4_cl.sv), cl (the whole 2 x 2 CL, every class),
             node (tests/node_top.sv: one node of the torus between two rows of registers, with --columns)
     --dir   take the files with the same name from FOLDER instead of the common ones (clock-250/rtl)
@@ -38,12 +38,12 @@ def files(folder):
     return [os.path.relpath(mine.get(os.path.basename(f), os.path.join(S.RADICE, f)), S.RADICE) for f in S.V4]
 
 
-def netlist(piece, cores=64, stages=5, folder=None, columns=18):
+def netlist(piece, cores=64, stages=5, folder=None, columns=18, lane=''):
     module, par = PIECES[piece]
     work = tempfile.mkdtemp(prefix='clock250-')
     try:
         more = [os.path.relpath(os.path.join(HERE, 'tests', 'node_top.sv'), S.RADICE)] if piece == 'node' else []
-        S.sintetizza(work, files(folder) + more, module, par.format(n=cores, l=stages, c=columns))
+        S.sintetizza(work, files(folder) + more, module, par.format(n=cores, l=stages, c=columns) + lane)
         with open(os.path.join(work, 'b.json')) as f:
             m = json.load(f)['modules'][module]
         return T.rete(os.path.join(work, 'b.json'), module), S.conta(open(os.path.join(work, 'b.stat')).read()), m
@@ -147,9 +147,10 @@ if __name__ == '__main__':
     p.add_argument('--dir')
     p.add_argument('--rows', type=int, default=30)
     p.add_argument('--columns', type=int, default=18)
+    p.add_argument('--lane', action='store_true', help='cl and bridge: the machine with the lane')
     a = p.parse_args()
     check_count()
-    net, count, m = netlist(a.piece, a.cores, a.stages, a.dir, a.columns)
+    net, count, m = netlist(a.piece, a.cores, a.stages, a.dir, a.columns, ' -GLANE=1' * a.lane)
     print(a.piece, f'{a.columns} columns' if a.piece == 'node' else f'{4 if a.piece in ("bridge", "cl") else a.cores} cores', count)
     file = 'fnx4_cl.sv' if a.piece == 'bridge' else ''
     for ns, lv, x, y in rows(net, file=file)[:a.rows]:
