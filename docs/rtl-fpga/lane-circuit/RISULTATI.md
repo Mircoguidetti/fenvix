@@ -39,13 +39,20 @@ Ogni ciclo di ogni FPGA è confrontato con il modello; uscite, registri e memori
 ## 2. Prove
 | # | Che cosa | Esito (MISURATO) |
 | --- | --- | --- |
-| T0 | corsia spenta | rete di Yosys identica, cella per cella, su 3 pezzi (macchina 2 × 2 e 3 × 2, ponte), tolta la correzione della raccolta; prove vecchie: @VECCHIE@ |
+| T0 | corsia spenta | rete di Yosys identica, cella per cella, su 3 pezzi (macchina 2 × 2 e 3 × 2, ponte), tolta la correzione della raccolta; le prove che c'erano già passano tutte (sotto) |
 | T1, T2, T4 | programmi a caso, fitti, host, reset, caricamenti, errori | **1.579 casi, 0 sbagliati** |
 | | numeri di core e incroci fino a 2.047 core | dentro i casi qui sopra |
 | T3 | programmi del compilatore vero, 1-8 FPGA | **200 programmi (171 con la corsia), 0 sbagliati**, zero pause dopo il primo ciclo |
 | T5 | la CL intera, caricata e letta dal ponte | 40 programmi (29 con la corsia), 0 sbagliati |
 | T6 | guasti messi apposta, uno alla volta | **119 su 119 visti**; 4 cambi senza effetto dichiarati in `faults5.py`, con il motivo. Nella prima corsa ne erano sfuggiti 9 su 111: per 7 mancavano prove, aggiunte; 2 non cambiano niente, e al loro posto ce ne sono due più forti |
 | T7 | lr10 intero, 8 FPGA | uguale (§1). Il piano ne chiedeva una sola |
+
+**Le prove che c'erano già, con la corsia spenta** (MISURATO, GitHub e container):
+- Core: `prove4.py` 2.037 casi, 0 errori; `guasti4.py` 179 guasti su 179 visti.
+- CL con lo scambio (`cl-v4-exchange`): tutti i gruppi passano; `run_faults.py` 207 controlli su 207 come devono.
+- Due clock (`cl-v4-clock`): tutti i gruppi passano, core a 200 e a 250 MHz. I suoi guasti non sono stati rifatti: controllato solo che si applichino ancora.
+- Scambio fra FPGA (`f2-exchange-prep`, con dentro il lavoro di `4odp16`), sul codice unito: `lint`, `platform`, `peers` e i 72 `replay` passano. Non rifatte: `aws`, `sweep` e le liste lunghe dei guasti (`circuit_faults.py`); dei suoi 305 guasti controllato solo che si applichino ancora.
+- Alla prima corsa 20 lavori su 51 erano caduti: file di prova rimasti alla versione vecchia (`gstack/03`), non il circuito. Rifatti, passano. 42 `replay` erano caduti perché il disco del container era pieno: rifatti, passano.
 
 ## 3. Posto (STIMATO con Yosys)
 `space.py`, `results/space.txt`. Due strade: la somma dei pezzi, e la retta che passa per macchine intere piccole. Usano lo stesso Yosys: se Yosys sbaglia rispetto a Vivado, sbagliano insieme. Percentuali di quello che la shell di AWS lascia libero.
