@@ -13,9 +13,9 @@ Incarico: `../lavori-lanciabili/CONTROLLO-26-12-scambio-host.md` §2 (file perme
 **B. Chi controlla che cosa** (come oggi: il nucleo i nomi e i file, il backend le tabelle).
 | Dove | Controlli |
 | --- | --- |
-| `runtime-host/src/program.c` | `isa` 4, 104, 5; 105 "non adatto" con testo suo; 6, 106 e gli altri sbagliati come oggi. Prima i campi (`Lf`, `Sc`, `Pc`, `corsie`, `corsia_sha256`: se ne manca uno il programma è sbagliato), poi il file `.fnxc.bin`: esiste (se no "file non leggibile"), multiplo di 16 byte, impronta `corsia_sha256`; al più una corsia per FPGA; 8 posti uno dopo l'altro senza buchi né avanzi. Nomi: core NX·NY solo dove c'è la corsia, registri 0-4.095; una memoria mai nella corsia. NX·NY ≤ 2.047 |
+| `runtime-host/src/program.c` | `isa` 4, 104, 5; 105 "non adatto" con testo suo; 6, 106 e gli altri sbagliati come oggi. Prima i campi (`Lf`, `Sc`, `Pc`, `corsie`, `corsia_sha256`: se ne manca uno il programma è sbagliato), poi il file `.fnxc.bin`: esiste (se no "file non leggibile"), multiplo di 16 byte, impronta `corsia_sha256`; al più una corsia per FPGA; 8 posti uno dopo l'altro senza buchi né avanzi. Nomi: core NX·NY solo dove c'è la corsia, registri 0-4.095; una memoria mai nella corsia. Con `isa` 5 NX·NY ≤ 2.047 |
 | `host-v4/src/check.c` | K1 prima metà, K2-K12; il resto di K13 (`init`, tabella, 56 bit alti, in tutto il documento nessun numero con la virgola e nessun vero/falso) |
-| `host-v4/src/image.c` | K1 seconda metà: Lf e Sc uguali al registro 21, se almeno una FPGA ha la corsia anche Pc uguale a quello del documento (come `controlla_misure`). Prima di scrivere qualunque parola |
+| `host-v4/src/image.c` | K1 seconda metà: Lf e Sc uguali al registro 21, se almeno una FPGA ha la corsia anche Pc uguale a quello del documento (come `controlla_misure`). Se la macchina ha la corsia, NX·NY ≤ 2.047 anche per `isa` 4. Prima di scrivere qualunque parola |
 
 I controlli K6 e K8-K12 con `isa` 5 valgono per tutti i core di tutte le FPGA, anche dove la corsia non c'è (così fa `modello_v5.py`).
 
@@ -37,16 +37,18 @@ I controlli K6 e K8-K12 con `isa` 5 valgono per tutti i core di tutte le FPGA, a
 - `host-v4/`: `src/{check,image,backend,places,isa}.c`, `internal.h`, `isa_table.h`, `make_isa_table.py`, `include/fnx_v4_map.h`, `machines/model.cpp`, `tests/recorder.c` e la sua copia della struttura in `tests/loader.py` (registro 21, in fondo), `tests/{map,circuit}.py` (numeri nuovi).
 - `host-lane/`: prove nuove della corsia. Prendono da fuori quelle di `host-v4/tests`.
 
+- `memory-images/ported/paths.txt` (solo righe nostre) e le frasi superate in `docs/rtl-fpga/host-v4/RISULTATI.md` e `docs/rtl-fpga/runtime-host/`.
+
 ## 3. Prove (numeri del foglio di incarico)
 | # | File | Che cosa |
 | --- | --- | --- |
-| 1 | `host-lane/words.py` | parole uguali a `loader5.py`: 1.000 buoni (`genera_v5`, `dense5`, `multi-fpga`; 1-8 FPGA; corsia in tutte, alcune, nessuna; anche `isa` 4 e `isa` 5 senza corsie su macchina con corsia), 3.000 rotti, una regola K alla volta con il suo guasto, misure della macchina cambiate (anche Pc più piccolo e più grande), 5 poi 4 poi 5 sulla stessa macchina |
+| 1 | `host-lane/words.py` | parole uguali a `loader5.py`: 1.000 buoni (`genera_v5`, `dense5`, `multi-fpga`; 1-8 FPGA; corsia in tutte, alcune, nessuna; anche `isa` 4 e `isa` 5 senza corsie su macchina con corsia), 3.000 rotti, una regola K alla volta con il suo guasto, misure della macchina cambiate (anche Pc più piccolo e più grande), 5 poi 4 poi 5 sulla stessa macchina; coda lunga appena quanto basta e poi la metà, scadenza al limite e un ciclo oltre |
 | 2 | quelle che ci sono | tutte, prima e dopo; e le parole scritte su macchina senza corsia identiche, confrontate con la libreria del commit di partenza |
 | 3 | `host-lane/runs5.py` | sequenze a caso di `runs.py` con programmi con la corsia |
 | 4 | `host-lane/cl_lane.py` | la CL con `FNX4_LANE 1`; con, senza, con. Le lunghezze a zero sono una seconda difesa, perché `program()` dà già un reset che le azzera: si provano scrivendo una corsia vecchia dalla porta dopo il reset e poi caricando; senza gli zeri questa deve fallire |
 | 5 | `map.py` | i numeri nuovi, provati e cambiati |
 | 6 | `host-lane/lr10.py` | lr10, 8 FPGA, 10.000 cicli dal reset, contro `fast_multi.py`. Chip e programmi restano fuori dal repository e dai log |
-| 7 | `host-lane/faults.py` | un guasto per ogni K e per ogni scrittura nuova |
+| 7 | `host-lane/faults.py` | un guasto per ogni K e per ogni scrittura nuova; in più il conto della coda e quello dei lotti con il ciclo sbagliato |
 | 8, 9, 10 | – | ASan e UBSan; prove degli altri sui due alberi; gstack e revisore esterno |
 
 ## 4. Che cosa può andare storto
