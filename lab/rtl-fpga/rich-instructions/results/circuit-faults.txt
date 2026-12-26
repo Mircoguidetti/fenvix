@@ -1,0 +1,35 @@
+# rich_circuits.py REPO --faults --count 8. The fault number 13 was `t1 <= t0`, which changes nothing: only a MUX looks at t1. In its place `t1 <= 0`, run alone with --fault 13
+seen: fnx4_core.sv: 16'({fx, 16'd0} >> s1_rot)
+      WRONG ('cores', 0): DifferenzaRTL: ciclo vero 17, FPGA 1 (Vcycle 0 ciclo 8): effetti diversi dal modello: modello [n core 3 96 = 65535] [p core 1 1175 = 0] [p core 2 1467 = 1] [p core 4 1418 = 36] [p 
+seen: fnx4_core.sv: (4'd15 - {testa[65:64], 2'b11})
+      WRONG ('cores', 0): DifferenzaRTL: ciclo vero 15, FPGA 1 (Vcycle 0 ciclo 6): effetti diversi dal modello: modello [p core 1 63 = 1] [p core 2 79 = 131068] [p core 3 1167 = 0] [p core 4 1469 = 6] [p co
+seen: fnx4_core.sv: s1_rot <= testa[69:66] ^ 4'd8;
+      WRONG ('cores', 0): DifferenzaRTL: ciclo vero 17, FPGA 1 (Vcycle 0 ciclo 8): effetti diversi dal modello: modello [n core 3 96 = 65535] [p core 1 1175 = 0] [p core 2 1467 = 1] [p core 4 1418 = 36] [p 
+seen: fnx4_core.sv: << {testa[12:10], 1'b0};
+      WRONG ('cores', 0): DifferenzaRTL: ciclo vero 198, FPGA 0 (Vcycle 0 ciclo 14): effetti diversi dal modello: modello [n core 2 86 = 6] [p core 0 538 = 49399] [p core 1 931 = 0] [p core 2 853 = 0] [p co
+seen: fnx4_core.sv: {1'b0, testa[7:5]} : 4'd0;
+      WRONG ('cores', 0): DifferenzaRTL: ciclo vero 327, FPGA 1 (Vcycle 0 ciclo 24): effetti diversi dal modello: modello [n core 0 189 = 0] [n core 7 129 = 40448] [n core 11 255 = 0] [p core 0 1131 = 0] [p
+seen: fnx4_core.sv: (s1_which != 2'd2) ? rd0[15:0] : (s1_which == 2'd2)
+      WRONG ('cores', 0): DifferenzaRTL: ciclo vero 20, FPGA 1 (Vcycle 0 ciclo 8): effetti diversi dal modello: modello [n core 1 131 = 1] [p core 0 195 = 4] [p core 1 0 = 13923] [p core 2 62 = 131071] [p c
+seen: fnx4_core.sv: & {4'b0111, im_q[71:70] == 2'd0}
+      WRONG ('cores', 0): DifferenzaRTL: ciclo vero 692, FPGA 1 (Vcycle 1 ciclo 5): effetti diversi dal modello: modello [p core 0 916 = 74033] [p core 1 1270 = 13922] [p core 2 568 = 1] [p core 3 3 = 0] [p
+seen: fnx4_core.sv: || s1_op == LLD || s1_op == XRCV || s1_op == 5'd8)
+      WRONG ('cores', 0): DifferenzaRTL: ciclo vero 16, FPGA 1 (Vcycle 0 ciclo 7): effetti diversi dal modello: modello [p core 0 245 = 0] [p core 2 65 = 26949] [p core 3 1277 = 1024] [p core 4 1791 = 0] [p
+seen: fnx4_core.sv: == 2'd3) ? {1'b0, ft}
+      WRONG ('cores', 0): DifferenzaRTL: ciclo vero 218, FPGA 0 (Vcycle 0 ciclo 34): effetti diversi dal modello: modello [n core 1 204 = 0] [n core 3 114 = 0] [n core 11 46 = 12288] [p core 1 855 = 2] [p c
+seen: fnx4_core.sv: == 2'd3) ? {1'b0,
+      WRONG ('cores', 0): DifferenzaRTL: ciclo vero 15, FPGA 1 (Vcycle 0 ciclo 6): effetti diversi dal modello: modello [p core 1 63 = 1] [p core 2 79 = 131068] [p core 3 1167 = 0] [p core 4 1469 = 6] [p co
+seen: fnx5_lane.sv: ft = 16'({16'd0, fx} >> r1[s]) & m1[s];
+      WRONG ('dense', 0): DifferenzaRTL: ciclo vero 32, FPGA 0 (Vcycle 0 ciclo 15): effetti diversi dal modello: modello [b core 12 508 = 11189] [b core 12 1826 = 57266] [b core 12 1398 = 46885] [b core 12 
+seen: fnx5_lane.sv: << 0;
+      WRONG ('dense', 0): DifferenzaRTL: ciclo vero 26, FPGA 0 (Vcycle 0 ciclo 9): effetti diversi dal modello: modello [n core 9 255 = 1] [b core 12 2061 = 1] [b core 12 2537 = 0] [b core 12 3056 = 0] [b c
+seen: fnx5_lane.sv: (4'd14 - n0[s])
+      WRONG ('dense', 0): DifferenzaRTL: ciclo vero 30, FPGA 0 (Vcycle 0 ciclo 13): effetti diversi dal modello: modello [b core 12 48 = 4631] [b core 12 510 = 21039] [b core 12 1021 = 45235] [b core 12 204
+seen: fnx5_lane.sv: 4'd0;
+      WRONG ('dense', 0): DifferenzaRTL: ciclo vero 52, FPGA 0 (Vcycle 0 ciclo 35): effetti diversi dal modello: modello [b core 12 253 = 11272] [b core 12 2038 = 57266] [b core 12 740 = 41651] [b core 12 1
+seen: fnx5_lane.sv: (head[s][71:67] == 5'd26) ? 2'd1
+      WRONG ('dense', 0): DifferenzaRTL: ciclo vero 107, FPGA 0 (Vcycle 0 ciclo 90): effetti diversi dal modello: modello [b core 12 1872 = 47180] [b core 12 1009 = 33442] [b core 12 429 = 26489] [b core 12
+seen: fnx5_lane.sv: 5'd20, 5'd25, 5'd26: fields
+      WRONG ('dense', 0): DifferenzaRTL: ciclo vero 28, FPGA 0 (Vcycle 0 ciclo 11): effetti diversi dal modello: modello [b core 12 1279 = 45489] [b core 12 1023 = 24864] [b core 12 90 = 41313] [b core 12 7
+seen: fnx5_lane.sv: (w1[s] == 2'd0) opnd_f
+      WRONG ('dense', 0): DifferenzaRTL: ciclo vero 24, FPGA 0 (Vcycle 0 ciclo 7): effetti diversi dal modello: modello [b core 12 2558 = 0] [b core 12 2619 = 52988] [b core 12 3326 = 0]; RTL [b core 12 255

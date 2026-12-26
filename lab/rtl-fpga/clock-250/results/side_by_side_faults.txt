@@ -1,0 +1,103 @@
+# side_by_side.py --faults: collection and bridge from run 51949730532 on GitHub; the delivery here, 26/12/2026
+ok    collection, fault, a place more than there are in the queue: 20 cores, DT 2: WRONG at 2581: the values taken from the queues
+ok    collection, fault, only four places used: 20 cores, DT 2: WRONG at 2585: the values taken from the queues
+ok    collection, fault, the last step is not known: 20 cores, DT 2: WRONG at 4547: the values taken from the queues
+ok    collection, fault, the table does not start again after the last step: 20 cores, DT 2: WRONG at 4569: the values taken from the queues
+ok    collection, fault, the read step goes one place too far: 20 cores, DT 2: WRONG at 2587: the values taken from the queues
+ok    collection, fault, the queue does not move on: 20 cores, DT 2: WRONG at 2555: the values taken from the queues
+ok    collection, fault, the steps on the way are not thrown away at the start: 20 cores, DT 2: WRONG at 2551: the values taken from the queues
+ok    collection, fault, the queue is not emptied at the start: 20 cores, DT 2: WRONG at 3481: a row: lot 196 row 0 k 1550017646, the new one lot 196 row 0 k 0
+ok    collection, fault, the step behind is never the one looked at: 20 cores, DT 2: WRONG at 2555: the values taken from the queues
+ok    collection, fault, the cycle that lands now does not count: 20 cores, DT 2: WRONG at 2551: the values taken from the queues
+ok    collection, fault, the end of the period counts for the step after: 20 cores, DT 2: WRONG at 4567: the values taken from the queues
+ok    collection, fault, periods landed and not collected do not count: 20 cores, DT 2: WRONG at 20129: the values taken from the queues
+ok    collection, fault, the period collected now is not taken away: 20 cores, DT 2: WRONG at 4547: the values taken from the queues
+ok    collection, fault, a mute program moves the count of the periods: 20 cores, DT 2: WRONG at 21157: vuota
+ok    collection, fault, every group takes the value: 20 cores, DT 2: WRONG at 2551: the values taken from the queues
+ok    collection, fault, a lane that only looks takes the value too: 20 cores, DT 2: WRONG at 2551: the values taken from the queues
+ok    collection, fault, the groups are not reset: 20 cores, DT 2: WRONG at 75113: something moves after the reset
+ok    collection, fault, the queues are taken during the reset: 20 cores, DT 2: WRONG at 27865: something moves after the reset
+ok    collection, fault, the core of the step before: 20 cores, DT 2: WRONG at 3481: a row: lot 196 row 0 k 1550017646, the new one lot 196 row 0 k 1550017646
+ok    collection, fault, the group of the step after: 20 cores, DT 2: WRONG at 3481: a row: lot 196 row 0 k 1550017646, the new one lot 196 row 0 k 1550017646
+ok    collection, fault, a value of every group: 20 cores, DT 2: WRONG at 3481: a row: lot 196 row 0 k 1550017646, the new one lot 196 row 0 k 1550017646
+ok    collection, fault, a core that is not there gives the value of another one: 20 cores, DT 2: WRONG at 3535: a row: lot 196 row 1 k 1550017646, the new one lot 196 row 1 k 1550017646
+ok    collection, fault, two lanes on the same word are put together: 20 cores, DT 2: WRONG at 3535: a row: lot 196 row 1 k 1550017646, the new one lot 196 row 1 k 1550017646
+ok    collection, fault, of two lanes on the same word the first one stays: 20 cores, DT 2: WRONG at 3535: a row: lot 196 row 1 k 1550017646, the new one lot 196 row 1 k 1550017646
+ok    collection, fault, an empty lane writes: 20 cores, DT 2: WRONG at 3481: a row: lot 196 row 0 k 1550017646, the new one lot 196 row 0 k 1550017646
+ok    collection, fault, every word of the row is written: 20 cores, DT 2: WRONG at 3481: a row: lot 196 row 0 k 1550017646, the new one lot 196 row 0 k 1550017646
+ok    collection, fault, the copy that the step in front is changing is not seen: 20 cores, DT 2: WRONG at 74091: a row: lot 0 row 0 k 1048542895, the new one lot 0 row 0 k 1048542895
+ok    collection, fault, the first row that the step in front is changing is not seen: 20 cores, DT 2: WRONG at 74067: a row: lot 0 row 0 k 1048542891, the new one lot 0 row 0 k 1048542891
+ok    collection, fault, the change of another lot is taken: 20 cores, DT 2: WRONG at 3987: a row: lot 210 row 0 k 1550017646, the new one lot 210 row 0 k 1550017646
+ok    collection, fault, a copy more than there are: 20 cores, DT 2: WRONG at 20343: a row: lot 28 row 0 k 1769389161, the new one lot 28 row 0 k 1769389161
+ok    collection, fault, the first copy does not start from the base: 20 cores, DT 2: WRONG at 20427: a row: lot 0 row 0 k 1769389162, the new one lot 0 row 0 k 1769389162
+ok    collection, fault, a lot of the queue is lost: 20 cores, DT 2: WRONG at 3675: a row: lot 91 row 0 k 1550017646, the new one lot 329 row 0 k 1550017646
+ok    collection, fault, the second register changes while the row waits: 20 cores, DT 2: WRONG at 3535: a row: lot 196 row 1 k 1550017646, the new one lot 91 row 0 k 1550017646
+ok    collection, fault, the last row is found one later: 20 cores, DT 2: WRONG at 3535: a row: lot 196 row 1 k 1550017646, the new one lot 196 row 1 k 1550017646
+ok    collection, fault, a lot of one row is not seen: 20 cores, DT 2: WRONG at 3985: a row: lot 301 row 0 k 1550017646, the new one lot 301 row 0 k 1550017646
+ok    collection, fault, the rows do not go on in the memory: 20 cores, DT 2: WRONG at 3535: a row: lot 196 row 1 k 1550017646, the new one lot 196 row 1 k 1550017646
+ok    collection, fault, the table has 64 steps: 20 cores, DT 2: WRONG at 2925: the values taken from the queues
+ok    collection, fault, the cycle of a step has 8 bits: 20 cores, DT 2: WRONG at 3209: the values taken from the queues
+ok    collection, fault, the queue of the lots to send has 32 places: 20 cores, DT 2: WRONG at 4617: a row: lot 98 row 0 k 1550017646, the new one lot 357 row 0 k 1550017646
+ok    collection, fault, the last row has 3 bits: 20 cores, DT 2: WRONG at 6491: a row: lot 0 row 4 k 1550017646, the new one lot 0 row 4 k 1550017646
+ok    collection, fault, the rows of a copy have 3 bits: 20 cores, DT 2: WRONG at 6531: a row: lot 0 row 5 k 1550017646, the new one lot 0 row 5 k 1550017646
+ok    collection, fault, the lots waiting are not thrown away by the reset: 20 cores, DT 2: WRONG at 23: something moves after the reset
+ok    delivery, fault, the credits do not go around: 20 cores, DT 2: WRONG at 3725: a lot waits for its credit while others get more than one
+ok    delivery, fault, size: rows of a copy, 3 bits: 20 cores, DT 2: WRONG at 98605: core 5: 200d in cf4, the new one 8d14 in cf4
+ok    delivery, fault, size: rows of a copy, 7 bits: 20 cores, DT 2: WRONG at 56289: core 2: 8e76 in e2c, the new one 356d in e2c
+ok    delivery, fault, size: first row, 8 bits: 20 cores, DT 2: WRONG at 30039: the word of the stop
+ok    delivery, fault, size: steps of a lot, 3 bits: 20 cores, DT 2: WRONG at 30159: which cassettes are written
+ok    delivery, fault, size: steps of a lot, 11 bits: 20 cores, DT 2: WRONG at 165745: events 013b304, the new one 813b304
+ok    delivery, fault, size: first step, 6 bits: 20 cores, DT 2: WRONG at 30159: which cassettes are written
+ok    delivery, fault, size: the turn of the credits stops at lot 48: 20 cores, DT 2: WRONG at 30279: the word of the stop
+ok    delivery, fault, a place more than there are: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one 53c3 in d30
+ok    delivery, fault, the place does not go on: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one f96d in d30
+ok    delivery, fault, the first row does not go on: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one 53c3 in d30
+ok    delivery, fault, the first place does not start from the base: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one d940 in d30
+ok    delivery, fault, a lot that arrives is not seen: 20 cores, DT 2: WRONG at 159: events 0b10c3a, the new one 0b10c38
+ok    delivery, fault, a lot that left is still seen: 20 cores, DT 2: WRONG at 153: events 0110c3a, the new one 0110c38
+ok    delivery, fault, the lots are not forgotten by the reset: 20 cores, DT 2: WRONG at 95: a credit for nobody
+ok    delivery, fault, the turn starts always from the first lot: 20 cores, DT 2: WRONG at 489: which cassettes are written
+ok    delivery, fault, the lot just served comes first again: 20 cores, DT 2: WRONG at 503: which cassettes are written
+ok    delivery, fault, two lanes for the same core are put together: 20 cores, DT 2: WRONG at 173: core 17: 2362 in e22, the new one 7b66 in e66
+ok    delivery, fault, of two lanes for the same core the first one stays: 20 cores, DT 2: WRONG at 173: core 17: 2362 in e22, the new one 5966 in c46
+ok    delivery, fault, an empty lane counts as double: 20 cores, DT 2: WRONG at 173: which cassettes are written
+ok    delivery, fault, the cassettes are still being written and it says it is still: 20 cores, DT 2: WRONG at 181: events 81039b4, the new one 81039b6
+ok    delivery, fault, the words of the first register are not reset: 20 cores, DT 2: WRONG at 100515: something is written after the reset
+ok    delivery, fault, the words of the second register are not reset: 20 cores, DT 2: WRONG at 100513: something is written after the reset
+ok    delivery, fault, the words of the groups are not reset: 20 cores, DT 2: WRONG at 100511: something is written after the reset
+ok    delivery, fault, the words of the cores are not reset: 20 cores, DT 2: WRONG at 100509: something is written after the reset
+ok    delivery, fault, every group writes the word: 20 cores, DT 2: WRONG at 173: which cassettes are written
+ok    delivery, fault, the copy is the other one: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one b4de in d31
+ok    delivery, fault, the word goes to the neighbour too: 20 cores, DT 2: WRONG at 173: which cassettes are written
+ok    delivery, fault, a credit is given twice: 20 cores, DT 2: WRONG at 133: a lot waits for its credit while others get more than one
+ok    delivery, fault, the credit chosen changes while it waits: 20 cores, DT 2: WRONG at 24571: a lot waits for its credit while others get more than one
+ok    delivery, fault, the count of the credits goes down while it waits: 20 cores, DT 2: WRONG at 94960: lot 0: 3 copies, 2 credits of the new one
+ok    delivery, fault, the credits are not forgotten by the reset: 20 cores, DT 2: WRONG at 93: a credit for nobody
+ok    delivery, fault, the credit chosen is not forgotten by the reset: 20 cores, DT 2: WRONG at 12205: something is written after the reset
+ok    bridge, fault, a lane with some bytes counts as whole: WRONG at 1265: the port of the machine
+ok    bridge, fault, the lanes do not move on: WRONG at 1259: the port of the machine
+ok    bridge, fault, an empty lane is an error: WRONG at 8117: the errors 00001, the new one 00000
+ok    bridge, fault, a lane goes to the port over the window: WRONG at 1531: the port of the machine
+ok    bridge, fault, a lane goes to the port in a wrong burst: WRONG at 1697: the port of the machine
+ok    bridge, fault, the row after is the same row: WRONG at 1251: the port of the machine
+ok    bridge, fault, the end of the window is not seen between two beats: WRONG at 1251: the port of the machine
+ok    bridge, fault, the end of the window is seen one row early: WRONG at 4171: the port of the machine
+ok    bridge, fault, a write over the window is not seen: WRONG at 52791: the errors 00111, the new one 00101
+ok    bridge, fault, a write over the window goes to the port: WRONG at 15763: the port of the machine
+ok    bridge, fault, a read over the window is not an error: WRONG at 56709: the errors 11110, the new one 11100
+ok    bridge, fault, a read over the window goes to the port: WRONG at 24711: the port of the machine
+ok    bridge, fault, a write that is not INCR goes to the port: WRONG at 1697: the port of the machine
+ok    bridge, fault, the beat after waits for one more cycle: WRONG at 1295: pcis_wready
+ok    bridge, fault, after the last beat another one is taken: WRONG at 1271: pcis_wready
+ok    bridge, fault, the beat after is taken while the OCL has the port: WRONG at 2483: pcis_wready
+ok    bridge, fault, the beat after always waits for the OCL: WRONG at 1353: pcis_wready
+ok    bridge, fault, a lane with some bytes is not an error: WRONG at 1259: the errors 00001, the new one 00000
+ok    bridge, fault, a lane over the window is an error also if empty: WRONG at 21909: the errors 00001, the new one 00011
+ok    bridge, fault, an address with a bit too many is a register of the machine: WRONG at 1251: the port of the machine
+ok    bridge, fault, a read with a bit too many is a register of the machine: WRONG at 1405: the port of the machine
+ok    bridge, fault, an address with a bit too many is a register of the bridge: WRONG at 1495: the errors 00001, the new one 00000
+ok    bridge, fault, a read with a bit too many is a register of the bridge: WRONG at 1973: the OCL
+ok    bridge, fault, a register of the machine turns the errors off: WRONG at 3253: the errors 11111, the new one 01110
+ok    bridge, fault, a register of the machine resets the cores: WRONG at 9429: the errors 00100, the new one 10100
+ok    bridge, fault, a register of the machine is a command: WRONG at 24005: the errors 11010, the new one 11110
+ALL AS IT SHOULD BE

@@ -70,7 +70,8 @@ module fnx4_raccolta #(
   assign ir_n = prep_inizio ? '0 : parte ? (finale ? '0 : ir + 1'b1) : ir;
   always_ff @(posedge clk) begin
     ir <= ir_n;
-    if (rst || prep_inizio) begin ta <= '0; rel <= '0; kw <= j; end
+    // with no steps there is nothing to be behind of: if `rel` went on counting periods, the steps of the next program would start as soon as the host writes them
+    if (rst || prep_inizio || n_passi == 0) begin ta <= '0; rel <= '0; kw <= j; end
     else begin
       if (atterra) ta <= atterra_fine ? '0 : ta + 1'b1;
       rel <= rel + (atterra_fine ? 3'sd1 : 3'sd0) - ((parte && finale) ? 3'sd1 : 3'sd0);
