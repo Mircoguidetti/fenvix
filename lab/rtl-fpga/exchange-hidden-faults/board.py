@@ -17,6 +17,8 @@ import circuit_faults  # noqa: E402
 import record_replay as rr  # noqa: E402
 
 C4, patches, rtl4, real_cores = rr.C4, rr.patches, rr.rtl4, rr.real_cores
+LAB = os.path.dirname(HERE)
+READ = sorted({os.path.normpath(m.__file__) for m in list(sys.modules.values()) if getattr(m, '__file__', None) and os.path.normpath(m.__file__).startswith(LAB + os.sep)})      # the programs of the other folders that make the circuit, the loading and the faults
 I, L, P, U32, U64 = ctypes.c_int, ctypes.c_long, ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint64
 BUILD = os.path.join(rr.BUILD, 'hidden')
 FAULTS = circuit_faults.all_faults()
@@ -34,7 +36,7 @@ SHELL_ANSWERS = [
     ('if (strb != 0xFFull << (w.addr & 63)) bad(', 'if (strb != 0xFFull << (w.addr & 63)) w.broken = true, bad('),
 ]
 # with CROSSING = 1 (core-v4-shell/rtl/fnxk_crossing.sv) the lines go through two queues, and the machine has a slower clock: here the same queues, and a machine that takes and
-# gives lines in 4 cycles out of 5 (200 MHz against 250). Without them `rx_pronto` never falls
+# gives lines in 4 cycles out of 5 (200 MHz against 250; small-cl has 210) or in 1 out of 2 (125 MHz). Without them `rx_pronto` never falls
 FIELDS = 'lotto, {0}corsa, {0}k, {0}riga, {0}ultima, {0}d'
 SLOWER_CORES = [
     ('.tx_v, .tx_pronto,', '.tx_v, .tx_pronto(tx_room && tick),'),
@@ -54,17 +56,23 @@ SLOWER_CORES = [
     .w_data({tx_a, tx_""" + FIELDS.format('tx_') + """}), .r_data({f_tx_a, f_tx_""" + FIELDS.format('f_tx_') + """}));
   bench_top shell (.rx_pronto(f_rx_pronto || rst_core), """ + ', '.join(f'.{d}_{n}(f_{d}_{n})' for d, w in (('rx', 'v lotto corsa k riga ultima d'), ('tx', 'v pronto a lotto corsa k riga ultima d')) for n in w.split()) + ','),
 ]
+SPEEDS = {'4/5': {}, '1/2': {"fifth == 3'd4": "fifth == 3'd1"}}          # clock of the cores / clock of the exchange
+SLOW_ACCESS = 120                                                      # cycles that a read of a register takes to go, and as many to come back: with a real board and its driver it is about 1 us
 _LIB = {}
 CXX = ['g++', '-std=c++17', '-O2', '-msse4.2', '-shared', '-fPIC']
 
 
-def sources(fault, folder, crossing=False):
+def sources(fault, folder, crossing=None):
     r4 = rtl4
     out = [os.path.join(r4.RTL, 'fnx4.vlt'), *r4.FUORI, *(os.path.join(r4.RTL, n) for n in r4.NOSTRI), *(os.path.join(real_cores.RTL, n) for n in ('fnxs_exchange.sv', 'fnxs_send.sv', 'fnxs_receive.sv')),
            *(os.path.join(rr.cores.RTL, n) for n in rr.cores.OURS), *(os.path.join(rr.SHELL_TESTS, n) for n in ('bench_top.sv', 'cores_top.sv'))]
     if crossing:
-        top = os.path.join(folder, 'crossing', 'cores_top.sv')
-        patches.write(top, patches.patched(out[-1], SLOWER_CORES))
+        top = os.path.join(folder, 'crossing-' + crossing.replace('/', '-'), 'cores_top.sv')
+        text = patches.patched(out[-1], SLOWER_CORES)
+        for old, new in SPEEDS[crossing].items():
+            assert text.count(old) == 1
+            text = text.replace(old, new)
+        patches.write(top, text)
         out[-1:] = [os.path.join(os.path.dirname(HERE), 'core-v4-shell', 'rtl', 'fnxk_cross.sv'), top]
     if fault:
         path, *change = FAULTS[fault]
@@ -75,17 +83,22 @@ def sources(fault, folder, crossing=False):
     return out
 
 
-def library(conf, W, lim, fault=None, crossing=False):
+def bench_files():
+    """what is compiled around the circuit"""
+    c_files = [os.path.join(rr.cores.HOST, 'exchange_platform.c'), *(os.path.join(rr.HOST, n + '.c') for n in ('mixed_platform', 'peers', 'replay'))]
+    return c_files, [os.path.join(HERE, 'bench', 'board.cpp'), os.path.join(PREP, 'bench', 'replay_bench.cpp'), *c_files, *(x[:-1] + 'h' for x in c_files), os.path.join(patches.EXCHANGE, 'host', 'fnxs_host.h'),
+                     *(os.path.join(rr.SHELL_TESTS, n) for n in ('cores_sdk.h', 'ocl_driver.h', 'cores_redirect.h'))]
+
+
+def library(conf, W, lim, fault=None, crossing=None):
     par = dict({k: conf[k] for k in ('NX', 'NY', 'L', 'DP')}, W=W, HR=1, **{rtl4.PARAMETRI[k]: v for k, v in lim.items() if k in rtl4.PARAMETRI})
     os.makedirs(BUILD, exist_ok=True)
     memory = os.path.join(BUILD, 'include', 'memory.h')
     exchange_bench = os.path.join(patches.EXCHANGE, 'bench')
     patches.write(memory, patches.patched(os.path.join(exchange_bench, 'memory.h'), rr.SPY_MEMORY[1:2] + SHELL_ANSWERS))
     source = sources(fault, BUILD, crossing)
-    bench = os.path.join(HERE, 'bench', 'board.cpp')
-    c_files = [os.path.join(rr.cores.HOST, 'exchange_platform.c'), *(os.path.join(rr.HOST, n + '.c') for n in ('mixed_platform', 'peers', 'replay'))]
-    others = [bench, os.path.join(PREP, 'bench', 'replay_bench.cpp'), memory, *c_files, *(x[:-1] + 'h' for x in c_files), os.path.join(patches.EXCHANGE, 'host', 'fnxs_host.h'),
-              *(os.path.join(rr.SHELL_TESTS, n) for n in ('cores_sdk.h', 'ocl_driver.h', 'cores_redirect.h'))]
+    c_files, others = bench_files()
+    bench, others = others[0], [*others, memory]
     tail = '-' + '-'.join(f'{k}{v}' for k, v in par.items())
     model = os.path.join(BUILD, 'model-' + real_cores.motore4.sha(*source, os.path.join(real_cores.RTL, 'fnxs_crc.svh')) + tail)
     key = model + real_cores.motore4.sha(*others)
@@ -133,7 +146,8 @@ def word(field):
 class Board:
     """conf: the shape of the circuit; real: the number of the real FPGA among n; times: those of the bus (real_cores.random_times)"""
 
-    def __init__(self, conf, W, lim, n, real, seed, times, a=11, fault=None, crossing=False):
+    def __init__(self, conf, W, lim, n, real, seed, times, a=11, fault=None, crossing=None, slow=False):
+        self.slow = SLOW_ACCESS if slow else 0
         self.v, self.b, self.n, self.real, self.a = library(conf, W, lim, fault, crossing), None, n, real, a
         self.b = self.v.b_new(n, real, seed, (ctypes.c_double * 7)(*times))
         if not self.b:
@@ -163,7 +177,9 @@ class Board:
         self.ok(self.v.b_steps(self.b, cycles))
 
     def get(self, a):
+        self.wait(self.slow)
         self.ok(self.v.b_port(self.b, a, 0, 0, ctypes.byref(self._out)))
+        self.wait(self.slow)
         return self._out.value
 
     def put(self, a, v):
@@ -173,7 +189,9 @@ class Board:
         self.ok(self.v.b_posts(self.b, len(pairs), (U32 * len(pairs))(*[a for a, _ in pairs]), (U64 * len(pairs))(*[d for _, d in pairs]), gap))
 
     def reg(self, r):
+        self.wait(self.slow)
         self.ok(self.v.b_reg(self.b, r, 0, 0, ctypes.byref(self._out32)))
+        self.wait(self.slow)
         return self._out32.value
 
     def set_reg(self, r, v):

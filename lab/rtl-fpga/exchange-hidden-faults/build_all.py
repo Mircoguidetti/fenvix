@@ -12,8 +12,8 @@ if __name__ == '__main__':
     p.add_argument('--processes', type=int, default=2)
     a = p.parse_args()
     with concurrent.futures.ProcessPoolExecutor(a.processes) as e:
-        slower = sorted({f for n, d in drills.DRILLS.items() if n.startswith('clocks_') for f in (*d.sees, *getattr(d, 'against', ()))})
+        slower = sorted({(f, drills.speed(n)) for n, d in drills.DRILLS.items() if drills.speed(n) for f in (*d.sees, *getattr(d, 'against', ()))})
         jobs = {e.submit(shape.build, x): x for x in (None, *board.HIDDEN)}
-        jobs.update({e.submit(shape.build, x, True): f'{x}, slower cores' for x in (None, *slower)})
+        jobs.update({e.submit(shape.build, x, s): f'{x}, cores at {s}' for x, s in (*((None, s) for s in board.SPEEDS), *slower)})
         for j in concurrent.futures.as_completed(jobs):
             print(jobs[j], 'built' if not j.exception() else f'NOT BUILT: {j.exception()}', flush=True)

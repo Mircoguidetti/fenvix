@@ -15,23 +15,20 @@ import board as B
 import drills
 import shape
 from board import HOST, REG
-from drills import C4, Z, Prog, QUIET, Seen, drill, expect, machine, many_starts, wait_stop
+from drills import C4, Z, Prog, QUIET, Seen, drill, expect, lots_for_itself, machine, many_starts, out_of, wait_stop
 
 # fault: (class, reason). The class `nothing`: every output the same in every cycle; `times`: the values and their order are the same
 REASONS = {
-    'exchange, `idle` with lines queued for itself': ('nothing',
-        'A line for itself stays in the short queue for one cycle (`l_takes`: before any other, one per cycle), and in that cycle the sender still says that it has seen it go by: the two '
-        'reasons for `idle` to be 0 overlap. With CROSSING = 1 the line may wait until the queue of the crossing has room, a few cycles: `idle` could rise that much earlier, always long '
-        'before an access can read it and turn off.'),
+    'exchange, `idle` with lines queued for itself': ('times',
+        'A line for itself waits in the short queue only as long as the machine does not take it: one cycle with one clock, and in that cycle the sender still says that it has seen it go by. '
+        'With slower cores up to 16 lines may wait, a few tens of cycles, and the status says 1 that much earlier. Whoever has read it can turn off only when the answer has come back and '
+        'the command has gone, and by then the lines are in the queue of the crossing: nothing is lost, and no other register tells the difference.'),
     'exchange, `stopped` with writes halfway': ('nothing',
         'After off no new address leaves. An address already up goes into the empty register slice of exchange_shell in one cycle, and from then on it counts as `outstanding` until its '
         'confirmation: `stopped` can be wrong for the first cycle after off, when no access can read it.'),
     'exchange, lines to the machine while off': ('times',
         'Without that line the output register of the exchange is emptied one cycle later, by its own rules, because the queues before it are already empty: it is as if off had come '
         'one cycle later.'),
-    'exchange, queue towards itself without margin': ('nothing',
-        'The queue has 16 places, takes at most one line per cycle and gives one per cycle before any other: with rx_pronto at 1 it never holds more than a few lines, and the limit '
-        '(12 or 16) never counts. With CROSSING = 1 the lines come out of a queue filled at 4 lines in 5 cycles and go out at the same rate.'),
     'core, consegna: ferma non guarda i registri verso i core': ('times',
         'The machine may stop at most DT = 2 cycles before the last write in the mailboxes. In those cycles the registers of the writes go on by themselves, the state lots have already '
         'been counted (`attesi`), and the first command of the host can come only later. True up to DT = 2.'),
@@ -172,25 +169,6 @@ def off_in_the_middle_of_many_lots(t):
         expect(said, 'stops', 'it never stops')
 
 
-ITSELF = 50                                                            # an arrival that no program has
-
-
-def lots_for_itself(pl, lots, lines):
-    """the outputs `lots` of the real FPGA (with that many lines) go to itself instead: a lot that the machine takes, reads in no core, and gives a credit for"""
-    b, base = pl.b, 900
-    for z, i in enumerate(lots):
-        n = pl.p.lots[i]['at_from']
-        drills.departure(pl, i, to=pl.real, tag=ITSELF + z)
-        b.put(C4.a_macchina(Z.Z_ARRIVI, 2 * (ITSELF + z)), 1 | base << 2 | lines << 18)          # an input, no steps
-        b.put(C4.a_macchina(Z.Z_ARRIVI, 2 * (ITSELF + z) + 1), pl.real | n << 8)
-        pl.skip.add(i)
-        pl.party[HOST]                                                 # nobody else will see them
-
-
-def out_of(pl, i):
-    return pl.b.get(C4.a_macchina(Z.Z_PARTENZE, 2 * pl.p.lots[i]['at_from']))
-
-
 def many_for_itself(t):
     """8 lots of 16 lines for itself in every Vcycle, among others for the host and inputs"""
     pl = t.play(Prog(F=2, state=False, words=504, inputs=300, outs=504, outputs=10, Q=2))
@@ -205,10 +183,10 @@ def many_for_itself(t):
     pl.finish()
 
 
-stimulus(['exchange, queue towards itself without margin', 'exchange, `idle` with lines queued for itself'])(many_for_itself)
+stimulus('exchange, `idle` with lines queued for itself')(many_for_itself)
 
 
-@stimulus(['exchange, queue towards itself without margin', 'exchange, `idle` with lines queued for itself'])
+@stimulus('exchange, `idle` with lines queued for itself')
 def clocks_many_for_itself(t):
     many_for_itself(t)
 
@@ -268,6 +246,34 @@ def clocks_off_as_soon_as_idle(t):
 
 
 @stimulus('exchange, `idle` with lines queued for itself')
+def clocks_half_off_as_soon_as_idle(t):
+    off_as_soon_as_idle(t)
+
+
+@stimulus('exchange, `idle` with lines queued for itself')
+def clocks_half_status_while_lines_for_itself_wait(t):
+    """12 lots of 11 lines for itself come out while three inputs of 62 lines fill the queue towards the cores: the status, read around the moment in which the last one is taken"""
+    for d in range(300, 345, 5):
+        t.r = random.Random(f'{t.seed} {t.real}')
+        pl = t.play(Prog(F=2, state=False, words=352, outs=352, inputs=1980, outputs=12, Q=4), times=(5, 10, 0, 1, 0, 8, 0))
+        b, host, i = pl.b, pl.party[HOST], drills.inputs_of(pl)[0]
+        pl.load(t.run)
+        lots_for_itself(pl, pl.mine, 11)
+        b.put(REG(B.M_N), 1)
+        host.send(pl.p.lots[i]['at_to'], t.run, 0, pl.p.input(pl.real, 0))
+        b.wait(2000)
+        b.put(REG(B.M_START), t.run)
+        b.wait(1000)
+        for z in range(3):                                             # for the next run: they wait in their places
+            host.send(pl.p.lots[i]['at_to'], t.run + 1 & 0xFFFF, 1 + z, pl.p.input(pl.real, 0))
+        b.wait(d)
+        b.reg(B.STATUS)
+        b.wait(3000)
+        out = [out_of(pl, i) for i in pl.mine]
+        expect(not any(out) and not pl.errors(), 'stops', f'credits for lots to itself that are missing: {out}, {pl.errors()}')
+
+
+@stimulus('exchange, `idle` with lines queued for itself')
 def stop_words_for_itself(t):
     """the stop word for itself is the last thing that leaves; run after run"""
     prog = Prog(F=2, state=False, stop=2, myself_last=True, words=2, outs=2)
@@ -317,6 +323,16 @@ def off_while_an_input_arrives(t):
     t.fault = fault
 
 
+@stimulus('exchange, lines to the machine while off')
+def clocks_off_while_an_input_arrives(t):
+    off_while_an_input_arrives(t)
+
+
+@stimulus('exchange, `stopped` with writes halfway')
+def clocks_off_in_the_middle_of_many_lots(t):
+    off_in_the_middle_of_many_lots(t)
+
+
 # ---------------------------------------------------------------------- the runs
 def one(job):
     fault, name, real, seed, run = job
@@ -336,6 +352,9 @@ def jobs(words=(), seeds=2):
                     yield fault, name, seed % s.F, seed, (65527, 32759)[seed % 2]
 
 
+AT_LEAST = 3                                                           # seeds of each stimulus for each reason
+
+
 def verdict(rows):
     """{fault: (class, None or what is wrong)}"""
     out = {}
@@ -343,8 +362,10 @@ def verdict(rows):
         mine = [x for x in rows if x['fault'] == fault]
         bad = next((f'{x["stimulus"]}, seed {x["seed"]}: the right circuit, {x["right"]}' for x in mine if x['right']), None) or \
             next((f'{x["stimulus"]}, seed {x["seed"]}: seen, {x["seen"]}' for x in mine if x['seen']), None)
-        if not mine:
-            bad = 'never put to the test'
+        seeds = {name: {x['seed'] for x in mine if x['stimulus'] == name} for name, s in STIMULI.items() if fault in s.against}
+        few = [f'{name} with {len(s)} seeds' for name, s in seeds.items() if len(s) < AT_LEAST]
+        if not bad and (few or not seeds):
+            bad = f'not put to the test enough ({AT_LEAST} seeds each): {", ".join(few)}'
         elif not bad and kind == 'nothing' and not all(x['same'] for x in mine):
             bad = 'an output is different: ' + next(x['stimulus'] for x in mine if not x['same'])
         elif not bad and kind == 'times' and all(x['same'] for x in mine):

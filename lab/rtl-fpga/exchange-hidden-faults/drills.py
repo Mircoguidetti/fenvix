@@ -4,8 +4,11 @@ shape (`needs`) and one ingredient (`cut`): without it those faults must not be 
 A drill touches only what a program on the board can touch: registers, the host port, the pages of the rings, time. Names:
   timing_...  needs a moment that the host cannot choose: it goes by attempts;
   bus_...     needs something that only the shell can do (SLVERR on a good address, a channel that stands still): on a real FPGA nobody can ask for it;
-  clocks_...  needs a circuit whose cores have a slower clock than the exchange (CROSSING = 1): with one clock its faults do nothing."""
+  clocks_...  needs a circuit whose cores have a slower clock than the exchange (CROSSING = 1), 4/5 of it, or 1/2 if the name says so: with one clock its faults do nothing.
+Half of the runs (those that start from run 65527) read the registers as slowly as a real board: a drill cannot count on two reads close to each other."""
 import functools
+import hashlib
+import json
 import os
 import random
 
@@ -31,7 +34,13 @@ QUIET = (50, 150, 0, 1, 0, 8, 0)                                       # an easy
 C4, Z = B.C4, B.C4
 ISA, TAB = B.real_cores.prove4.ISA, B.real_cores.prove4.TAB
 FALSE_CLOCK = 3 * (1 << 18)                                            # error 6 comes after 2-3 times 2^18 cycles
+SLOW_START = 65527
 IMPOSSIBLE = 1 << 50                                                   # an address where there is nothing
+
+
+def speed(name):
+    """the clock of the cores of this drill, or None: the same as that of the exchange"""
+    return None if not name.startswith('clocks_') else '1/2' if name.startswith('clocks_half_') else '4/5'
 
 
 def drill(sees, needs, cut, F=3, long=False, nowhere=False, blind=()):
@@ -45,10 +54,12 @@ def drill(sees, needs, cut, F=3, long=False, nowhere=False, blind=()):
 
 @functools.lru_cache(None)
 def version():
-    """of the drills and of the bench, and of the circuit: a saved run says something only about these"""
+    """of the drills, of the bench, of the circuit (also with slower cores) and of the faults: a saved run says something only about these"""
     sha = B.real_cores.motore4.sha
-    ours = [os.path.join(B.HERE, n) for n in ('board.py', 'party.py', 'play.py', 'family.py', 'shape.py', 'drills.py', 'refute.py', os.path.join('bench', 'board.cpp'))]
-    return f'{sha(*ours)} {sha(*B.sources(None, B.BUILD))}'
+    ours = [os.path.join(B.HERE, n) for n in ('party.py', 'play.py', 'family.py', 'shape.py', 'drills.py', 'refute.py')]
+    circuit = sorted({*B.sources(None, B.BUILD), *(x for s in B.SPEEDS for x in B.sources(None, B.BUILD, s)), os.path.join(B.real_cores.RTL, 'fnxs_crc.svh')})
+    faults = hashlib.sha256(json.dumps([[f, *B.FAULTS[f][1:]] for f in B.HIDDEN]).encode()).hexdigest()[:16]
+    return f'{sha(*ours, *B.READ, os.path.join(B.HERE, "board.py"), *B.bench_files()[1], os.path.join(B.patches.EXCHANGE, "bench", "memory.h"))} {sha(*circuit)} {faults}'
 
 
 def expect(good, kind, text):
@@ -62,8 +73,11 @@ class Trial:
     def __init__(self, name, fault=None, real=0, seed=1, run=65527, cut=False, trace=False):
         self.trace, self.traces, self.programs = trace, [], []
         self.name, self.fault, self.real, self.seed, self.run, self.cut = name, fault, real, seed, run, cut
+        self.run0 = run
         self.r = random.Random(f'{name} {seed} {real} {run}')
         self.b = None
+
+    slow = property(lambda self: self.run0 == SLOW_START and bool(DRILLS[self.name].sees))      # the stimuli of refute.py look at single cycles: never slow
 
     def play(self, prog, a=9, times=None, **k):
         if self.b:
@@ -73,7 +87,7 @@ class Trial:
         if prog.how not in self.programs:
             self.programs.append(prog.how)
         self.b = None                                                  # a board that does not even open is a mistake of the drill
-        self.b = B.Board(shape.CONF, shape.W, shape.LIM, prog.F, self.real, self.r.getrandbits(40), times or B.real_cores.random_times(self.r), a, self.fault, self.name.startswith('clocks_'))
+        self.b = B.Board(shape.CONF, shape.W, shape.LIM, prog.F, self.real, self.r.getrandbits(40), times or B.real_cores.random_times(self.r), a, self.fault, speed(self.name), self.slow)
         self.b.v.b_trace(self.b.b, int(self.trace))
         return Play(self.b, prog, **k)
 
@@ -143,6 +157,25 @@ def wait_stop(pl, patience=400):
             return
         pl.b.wait(50)
     raise Seen('stops', 'the machine does not stop')
+
+
+ITSELF = 48                                                            # an arrival that no program has
+
+
+def lots_for_itself(pl, lots, lines):
+    """the outputs `lots` of the real FPGA (with that many lines) go to itself instead: a lot that the machine takes, reads in no core, and gives a credit for"""
+    b, base = pl.b, 900
+    assert len(lots) <= 64 - ITSELF, 'more arrivals than the machine has'
+    for z, i in enumerate(lots):
+        n = pl.p.lots[i]['at_from']
+        departure(pl, i, to=pl.real, tag=ITSELF + z)
+        b.put(C4.a_macchina(Z.Z_ARRIVI, 2 * (ITSELF + z)), 1 | base << 2 | lines << 18)          # an input, no steps
+        b.put(C4.a_macchina(Z.Z_ARRIVI, 2 * (ITSELF + z) + 1), pl.real | n << 8)
+        pl.skip.add(i)
+
+
+def out_of(pl, i):
+    return pl.b.get(C4.a_macchina(Z.Z_PARTENZE, 2 * pl.p.lots[i]['at_from']))
 
 
 # ====================================================================== the host port of the machine
@@ -308,9 +341,16 @@ def vcycles_over_2_to_32(t):
     a_run(t, Prog(Q=4, deadline=600), 9, j0=0 if t.cut else U32 - 4)            # the inputs are read late: those of two Vcycles later are already there
 
 
-@drill('core, N a 16 bit', 'a program with a stop word: it ends the run long before N', 'N below 65,536')
+@drill('core, N a 16 bit', 'a program that sends nothing, or whose lots nobody counts', 'N below 65,536', F=2, long=True)
 def more_than_65536_vcycles_asked(t):
-    a_run(t, Prog(stop=8), 8, mask=1, ask=100 if t.cut else 65541)
+    """nothing is sent and nothing is waited for: the machine stops after 65,541 Vcycles, or after 5 and says nothing, with the registers of the fifth"""
+    pl, n = t.play(Prog(F=2, state=False, inputs=0, words=9, outs=1, only_in=(0, 1)), times=QUIET), 100 if t.cut else 65541
+    pl.load(t.run)
+    pl.start(t.run, n)
+    while machine(pl.b, B.M_STATE):
+        pl.b.wait(20000)
+    done, last = machine(pl.b, B.M_DONE), pl.b.dump([C4.a_core(0, C4.SP_REG, 11)])[0] & 0xFFFF       # the core counts its Vcycles
+    expect(done == n and last == n & 0xFFFF and not pl.errors(), 'silent', f'{n} Vcycles asked for: it has stopped after {done}, the core has counted {last}, {pl.errors() or "no error"}')
 
 
 @drill('core, parola della fermata non tenuta', 'a program with a stop word', 'the run ends where the word is like the one before')
@@ -469,9 +509,11 @@ def errors_and_counters_start_again(t):
         b.set_reg(B.SESSION, 5)                                        # refused: error 0
         expect(b.reg(B.ERRORS) == 1 and b.reg(B.SENT) and b.reg(B.RECEIVED), 'mute', 'after a run the counters are at 0, or a refused write lights no error')
     b.off()
+    before = b.cycle
     b.on()
     c = regs(b, B.ERRORS, B.SENT, B.LINES, B.CREDITS_ONLY, B.BELLS, B.RECEIVED, B.LINES_IN, B.REREADS, B.NO_ROOM)
-    expect(not any(c), 'mute', f'turned on again, errors and counters are {c} instead of 0')
+    repeated = (b.cycle - before) // 512                               # bells repeated in the meantime: register 19 counts them
+    expect(c[4] <= repeated and not any(c[:4] + c[5:]), 'mute', f'turned on again, errors and counters are {c} instead of 0 (at most {repeated} bells)')
 
 
 def with_absent(t, prog, tables, words=None):
@@ -766,21 +808,30 @@ def lot_of_no_lines(t):
     expect(e == (0 if t.cut else 0x10), 'mute', f'a lot of 256 lines: errors {e:#x} instead of 0x10')
 
 
-@drill('exchange, a wrong line for itself goes through', 'any shape', 'the lot goes to the host')
-def wrong_lot_for_itself(t):
+def lot_of_256_lines_for_itself(t, wrong=True, to_host=False):
     """the same, and the lot is for the FPGA itself: its last line must not come in, so the machine must not get a whole lot, nor give a credit for it"""
     pl = t.play(Prog())
     pl.load(t.run)
     i = [i for i in pl.mine if pl.p.lots[i]['type'] == 'uscita'][0]
     theirs = inputs_of(pl)[0]
-    departure(pl, i, lines=0, **({} if t.cut else dict(to=pl.real, tag=pl.p.lots[theirs]['at_to'])))
-    pl.skip, pl.known = {i}, (0, 0x10)
+    departure(pl, i, lines=0 if wrong else None, **({} if to_host else dict(to=pl.real, tag=pl.p.lots[theirs]['at_to'])))
+    pl.skip, pl.known = {i} if wrong else set(), (0, 0x10)
     pl.start(t.run, 1)
     pl.play()
     pl.finish(state=False)
     loops(pl, 6000)                                                    # a credit too many is seen here
     e = pl.b.reg(B.ERRORS)
-    expect(e == 0x10, 'mute', f'a lot of 256 lines: errors {e:#x} instead of 0x10')
+    expect(e == (0x10 if wrong else 0), 'mute', f'a lot of 256 lines: errors {e:#x} instead of {0x10 if wrong else 0:#x}')
+
+
+@drill('exchange, a wrong line for itself goes through', 'any shape', 'the lot goes to the host')
+def wrong_lot_for_itself(t):
+    lot_of_256_lines_for_itself(t, to_host=t.cut)
+
+
+@drill('exchange, a lot of 256 lines goes through', 'any shape', 'the lot has its lines, and goes to the host')
+def too_long_a_lot_for_itself(t):
+    lot_of_256_lines_for_itself(t, wrong=not t.cut, to_host=t.cut)
 
 
 @drill(['exchange, message without room in the ring', 'exchange, register 23: one cycle out of four', 'exchange, register 19 always 0'],
@@ -845,18 +896,33 @@ def one_ring_full_and_credits_for_the_others(t):
     first = pl.who[0]
     pl.b.set_reg(B.CADENCE, 48 | 5000 << 16)
     pl.load(t.run)
+    others = {i for i in pl.theirs if pl.p.lots[i]['frm'] != first}
+
+    def then_the_others_wait():                                        # with the ring full they keep back their next lots: the credits for the first are the only ones left, and find it full
+        if pl.party[first].head > pl.party[first].size - 17:
+            pl.late = others
     if not t.cut:
-        pl.party[first].cap = 0
+        pl.party[first].cap, pl.before_loop = 0, then_the_others_wait
     pl.start(t.run, 90)
     if t.cut:
         pl.play()
         return pl.finish()
+    def owed(i):                                                       # the lots of the Vcycles before that of the machine have been used
+        return pl.flying[i] - max(0, pl.next[i] - machine(pl.b, B.M_J))
     calm(pl, 15000)                                                    # the machine goes on for a few Vcycles more, unseen, and then the credits wait 5,000 cycles
-    j = machine(pl.b, B.M_J)
-    for i in pl.theirs:
-        owed = pl.flying[i] - max(0, pl.next[i] - j)                   # the lots of the Vcycles before j have been used
-        if pl.p.lots[i]['frm'] != first:
-            expect(owed <= 0, 'stops', f'the ring of {first} is full, and {owed} credits for {pl.p.lots[i]["frm"]} do not leave: it would wait for them for ever')
+    pl.before_loop = None
+    for _ in range(8):                                                 # one Vcycle more, until there are credits for the first that cannot leave
+        stuck = any(owed(i) > 0 for i in pl.theirs if i not in others)
+        k = min(pl.next[i] for i in others)
+        pl.late, pl.max_ahead = set(), lambda: k
+        calm(pl, 15000)                                                # now the credits for the others come, behind those that cannot leave
+        for i in others:
+            expect(owed(i) <= 0, 'stops', f'the ring of {first} is full, and {owed(i)} credits for {pl.p.lots[i]["frm"]} do not leave: it would wait for them for ever')
+        if stuck:
+            break
+    else:
+        expect(False, 'stops', 'there have never been credits for the full ring')
+    pl.max_ahead = None
     pl.party[first].cap = None
     pl.play()
     pl.finish()
@@ -936,6 +1002,39 @@ def next_run_with_copies_still_out(t):
     pl.release()
     pl.play()
     pl.finish()
+
+
+@drill('core, copie in viaggio perse all\'avvio', '64 output lots, Q = 2, that need more lines than the ring and the buffer of the exchange have', 'the ring is freed before the second run', F=2)
+def registers_written_between_two_runs(t):
+    """The host reads late, and the last lots of a run are still inside when the machine stops. The host writes the state again and starts another run: the first lots must keep the values
+    of the first run, because nobody has yet given back their credits"""
+    p = Prog(F=2, state=False, inputs=0, words=40, outs=40, outputs=64)
+    pl = t.play(p, times=QUIET)
+    b, host, lines = pl.b, pl.party[HOST], p.lines[pl.mine[0]] + 1
+    pl.load(t.run)
+    host.cap = None if t.cut else 3 * (64 * lines - 8) - host.size       # room for less than three Vcycles of lots
+    pl.start(t.run, 4)
+    calm(pl)
+    wait_stop(pl)
+    first = t.run
+    for q in range(p.words):
+        b.put(C4.a_core(q % 9, C4.SP_REG, 20 + q // 9), 5000 + q)
+    b.put(REG(B.M_N), 2)
+    b.put(REG(B.M_START), t.next_run())
+    b.wait(8000)
+    host.cap, lots, last = None, sum(pl.arrived.values()), b.cycle
+    while b.cycle - last < 20000:
+        for m in host.read():
+            last = b.cycle
+            if m.lines:
+                i = pl.by_number[HOST, m.lot]
+                host.owed.append(p.lots[i]['at_from'])
+                lots += 1
+                if m.run == first:
+                    expect((m.data[:p.words] == p.lot_words(i, m.k, *pl.at(m.k))).all(), 'silent', f'lot {i} of the first run, Vcycle {m.k}, arrives with the values of the second, a good CRC and {pl.errors() or "no error"}')
+        host.flush()
+        b.wait(20)
+    expect(lots == 6 * len(pl.mine), 'stops', f'{lots} lots out of {6 * len(pl.mine)}')
 
 
 @drill('core, copie: attivo un ciclo dopo', 'any shape', 'the host writes 200 cycles after the stop')
@@ -1245,6 +1344,32 @@ def clocks_more_lines_than_the_queue_holds(t):
         return pl.arrived[pl.mine[0]] if t.cut else limit[0]
     pl.max_ahead = four_at_a_time
     pl.round(t.run, 48)
+
+
+@drill('exchange, queue towards itself without margin', 'CROSSING = 1 with the cores at half the clock of the exchange; 15 lots of 11 lines for itself behind outputs that wait for a full ring, and 186 lines of inputs',
+       'the ring has always room', F=2)
+def clocks_half_lots_for_itself_behind_a_full_ring(t):
+    """The ring of the host is full, and behind the lots for the host wait those for itself, up to the queue of the crossing. Then the inputs come, faster than the cores take them, and the
+    ring is freed: the lines for itself come out one per cycle, and have to wait. With the cores at 4/5 the queue gets to its 16 places, and no more: nothing happens"""
+    pl = t.play(Prog(F=2, state=False, words=352, outs=352, inputs=1980, outputs=31, Q=3), times=(5, 10, 0, 1, 0, 8, 0))
+    host, mine, first = pl.party[HOST], pl.mine[9:24], 5
+    pl.load(t.run)
+    lots_for_itself(pl, mine, 11)
+    host.cap = None if t.cut else 0
+    pl.start(t.run, 9)
+    pl.max_ahead = lambda: first
+    calm(pl)
+    pl.max_ahead, pl.gap = None, 1                                     # all the inputs that can go
+    pl.loop()
+    pl.b.wait(400)                                                     # 300-650 cycles after the inputs have started, the queue towards the cores is full
+    host.cap = None
+    pl.loop()
+    pl.gap = 20
+    pl.play()
+    pl.b.wait(3000)
+    out = [out_of(pl, i) for i in mine]
+    expect(not any(out), 'stops', f'credits for lots to itself that are missing: {out}, {pl.errors()}')
+    pl.finish()
 
 
 # ====================================================================== things that only change when something happens
