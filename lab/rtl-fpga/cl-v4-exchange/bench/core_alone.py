@@ -108,8 +108,8 @@ RANDOM = [("        mem_riga <= mem[m_ra[2 +: RB]];\n", '''        mem_riga <= m
            "    im_q <= (h_v && h_we && h_sp == 2'd2) ? {$urandom, $urandom} : im[(h_v && h_sp == 2'd2) ? h_off[PB-1:0] : pc[PB-1:0]];\n")]
 BENCH = [('    const uint16_t *mem, *cas;\n', '    const uint16_t *mem, *cas;\n    const uint8_t *different;\n'),
          ('                v.mem = dati<uint16_t>(f, co, "mem");\n', '                v.mem = dati<uint16_t>(f, co, "mem");\n                v.different = dati<uint8_t>(f, co, "different");\n'),
-         ('            t.clk = 1; t.eval();\n            if (s[f].chiede',
-          '            t.clk = 1; t.eval();\n            for (int c = 0; c < NCO; c++) if (*s[f].viste[c].different) throw Errore{qui(f) + "core " + std::to_string(c) + ": different from the core of before"};\n            if (s[f].chiede')]
+         ('            t.clk = 1; t.eval();\n            risposta(f);',
+          '            t.clk = 1; t.eval();\n            for (int c = 0; c < NCO; c++) if (*s[f].viste[c].different) throw Errore{qui(f) + "core " + std::to_string(c) + ": different from the core of before"};\n            risposta(f);')]
 
 
 LIMITS_OF = prove4.limiti

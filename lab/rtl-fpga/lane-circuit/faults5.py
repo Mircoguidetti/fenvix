@@ -88,7 +88,7 @@ FAULTS = {
     'number of the core: a stage in more': (N, "for (int e = 5; e <= LF; e++) begin eq[e][s] <= eq[e-1][s];", "for (int e = 5; e <= LF; e++) begin eq[e][s] <= eq[4][s];"),
     'XSEND only from the slots 0-3': (N, "attivo && |px[K];", "attivo && |px[K][3:0];"),
     'queue of the XSENDs: the head does not move': (N, "x_testa <= xf[x_rn[XB-1:0]];", "x_testa <= xf[x_r[XB-1:0]];"),
-    'queue of the XSENDs not emptied at the start': (N, "if (prep_inizio) begin x_w <= '0; x_r <= '0; end", "if (rst) begin x_w <= '0; x_r <= '0; end"),
+    'queue of the XSENDs never emptied': (N, "if (prep_inizio) begin x_w <= '0; x_r <= '0; end", "if (1'b0) begin x_w <= '0; x_r <= '0; end"),
     'queue of the XSENDs of 128': (N, "xf[x_w[XB-1:0]] <= x_val;", "xf[XB'(x_w[6:0])] <= x_val;"),
     # ------------------------------------------------ errors
     'error: the period ends inside a NOP': (N, "(av && fine && !head_end) || ", ""),
@@ -119,7 +119,7 @@ FAULTS = {
     'lane to cores: a register less': (X, "w[k][s] <= w[k-1][s];", "w[k][s] <= w[4][s];"),
     # ------------------------------------------------ the core and the machine
     'core: a message for the lane goes into the torus': (C, "t1 = s1_lane ? 3'd7 : 3'd4;", "t1 = 3'd4;"),
-    'core: port': (C, "{13'b0, s1_rd[10:8]}", "{13'b0, s1_rd[9:8], 1'b0}"),
+    'core: port': (C, "{8'b0, s1_rd[10:8]}", "{8'b0, s1_rd[9:8], 1'b0}"),
     'core: the lane is another number': (C, "testa[36:26] == 11'(LANE)", "testa[36:26] == 11'(LANE - 1)"),
     'machine: shortest pause of the torus': (M, "localparam int HPAUSE = LANE == 0 ? HMAX :", "localparam int HPAUSE = LANE != 0 ? HMAX :"),
     'machine: a message of the lane does not write': (M, "LANE != 0 ? (arr_v[n] || lane_v[n]) : arr_v[n]", "arr_v[n]"),
@@ -147,6 +147,7 @@ FAULTS = {
 }
 # Changes with no effect, each for a reason: they are not faults.
 #   `s_v <= attivo ? ps[K] : 0` without `attivo`: the engine stops only when every SEND has left (the drain is longer than Lf + Sc);
+#   the queue of the XSENDs emptied by `rst` in the place of `prep_inizio`: a run ends when every word has been collected, so the next one finds it empty anyway;
 #   `op1 != LLD && op1 != LST`: the loader refuses those two in the lane (CORSIA-v4.md §4)
 C0, C1, C2, C3, C4 = P.CONF
 # the proofs, the fastest and those that see most first
@@ -156,7 +157,7 @@ PROOFS += [(P.case_reset_stops_the_lane, (C0,)), (P.case_refused, (C0,)), (P.cas
 PROOFS += [(P.case_after_a_lane, (s, C0, bool(s % 2))) for s in range(6)] + [(P.case_same_cycles, (0, C0))]
 PROOFS += [(P.case_one_at_a_time, (C4,)), (P.case_errors, (C4, 'port, two groups')), (P.case_errors, (C4, 'port, two clusters'))]
 PROOFS += [(P.case_dense, (s, C4)) for s in range(4)] + [(P.case_one_at_a_time, (C2,))] + [(P.case_dense, (s, C2)) for s in range(6)] + [(P.case_random, (s, C2)) for s in range(6)]
-PROOFS += [(P.case_one_at_a_time, (C1,)), (P.case_dense, (1, C1)), (P.case_one_at_a_time, (C3,)), (P.case_dense, (3, C3))]
+PROOFS += [(P.case_one_at_a_time, (C1,)), (P.case_dense, (1, C1)), (P.case_one_at_a_time, (C3,)), (P.case_dense, (3, C3)), (P.case_numbers, (18, 4, 1)), (P.case_numbers, (17, 5, 3))]
 PROOFS += [(P.case_dense, (s, C0)) for s in range(6, 40)] + [(P.case_random, (s, C0)) for s in range(6, 40)]
 PROOFS += [(P.case_one_at_a_time, (P.WIDE,)), (P.case_dense, (9000, P.WIDE))]
 

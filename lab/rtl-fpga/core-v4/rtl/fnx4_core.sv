@@ -185,7 +185,8 @@ module fnx4_core #(
   logic        s1_v, s1_par;
   logic [4:0]  s1_op;
   logic [10:0] s1_rd, s1_core;
-  logic        s1_lane;                  // the message is for the lane
+  logic        s1_to_lane;
+  wire         s1_lane = LANE != 0 && s1_to_lane;                       // the message is for the lane
   logic [15:0] s1_imm;
   logic [3:0]  s1_k, s1_k2;
   logic [4:0]  s1_lo, s1_w, s1_f;
@@ -203,7 +204,7 @@ module fnx4_core #(
     s1_f <= {testa[59], testa[3:0]};
     s1_base <= testa[14:0];
     s1_core <= testa[36:26];
-    s1_lane <= LANE != 0 && testa[36:26] == 11'(LANE);
+    s1_to_lane <= testa[36:26] == 11'(LANE);
   end
   wire h_scrive = h_v && h_we && !attivo;  // scritture dell'host, solo a motore fermo
   logic [15:0] tab_rd;                     // tabella delle funzioni, per l'host
@@ -235,7 +236,7 @@ module fnx4_core #(
       unique case (s1_op)
         LLD:   t1 = 3'd2;
         LST:   begin t1 = rd2[0] ? 3'd3 : 3'd0; chi1 = ind; end
-        SEND:  begin t1 = s1_lane ? 3'd7 : 3'd4; chi1 = s1_lane ? {13'b0, s1_rd[10:8]} : {5'b0, s1_core}; end
+        SEND:  begin t1 = s1_lane ? 3'd7 : 3'd4; chi1 = {5'b0, s1_lane ? {8'b0, s1_rd[10:8]} : s1_core}; end
         XSEND: t1 = 3'd5;
         XRCV:  t1 = 3'd6;
         default: t1 = 3'd1;

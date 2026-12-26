@@ -10,7 +10,9 @@ import json
 import multiprocessing
 import os
 import random
+import subprocess
 import sys
+import tempfile
 import time
 import traceback
 
@@ -328,6 +330,17 @@ def case_refused(conf):
     return done(m)
 
 
+def case_numbers(NX, Lf, step):
+    """column and row of every core that a torus with NX columns can have, up to 2,047: the machines above have few cores. The lane alone (bench/numbers_tb.sv)"""
+    rtl = rtl5.rtl4.RTL if os.path.exists(os.path.join(rtl5.rtl4.RTL, 'fnx5_lane.sv')) else os.path.join(HERE, 'rtl')
+    with tempfile.TemporaryDirectory(dir=os.environ.get('FNX4_TMP')) as d:
+        rtl5.rtl4._esegui(['verilator', '--binary', '-j', '1', '-Wno-fatal', '-Wno-lint', '--Mdir', d, f'-GNX={NX}', f'-GLF={Lf}', f'-GSTEP={step}', '--top-module', 'numbers_tb',
+                           os.path.join(rtl5.rtl4.RTL, 'fnx4.vlt'), os.path.join(rtl, 'fnx5_lane.sv'), os.path.join(HERE, 'bench', 'numbers_tb.sv'), '-o', 'numbers'])
+        text = subprocess.run([os.path.join(d, 'numbers')], capture_output=True, text=True).stdout
+    assert 'SENDs seen, 0 wrong' in text and 'NUMBERS WRONG' not in text, text[:300]
+    return dict(programs=1, SENDs=int(text.split(' SENDs seen')[0].split()[-1]))
+
+
 ERRORS = ('port', 'core', 'torus and lane', 'two XSENDs', 'empty', 'long', 'full', 'dry')
 
 
@@ -349,6 +362,7 @@ def proofs(f=1.0):
     P['errors'] = [(case_errors, (c, w)) for c in (CONF[0], CONF[1], CONF[2]) for w in ERRORS] + \
         [(case_errors, (CONF[4], 'port, two groups')), (case_errors, (CONF[4], 'port, two clusters')), (case_errors, (WIDE, 'port, two clusters'))]
     P['refused'] = [(case_refused, (c,)) for c in CONF]
+    P['core numbers'] = [(case_numbers, x) for x in ((18, 4, 1), (17, 5, 3), (1, 4, 1), (3, 4, 5), (7, 6, 1), (22, 4, 7), (100, 4, 1), (255, 7, 11))]
     return P
 
 

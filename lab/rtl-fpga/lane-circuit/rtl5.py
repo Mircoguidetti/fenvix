@@ -30,7 +30,9 @@ motore4._Fpga = _Fpga                                           # a program with
 Model = motore4.Macchina                                        # the C++ model alone
 
 
-class Machine(rtl4.Macchina):
+class Lane:
+    """what a machine compared with the model does more when it has a lane; the class of the machine comes after it"""
+
     def avvelena(self):
         """the registers of the lane too: random, but the constants and the states"""
         super().avvelena()
@@ -54,3 +56,7 @@ class Machine(rtl4.Macchina):
             super().ricarica()
         finally:
             p.core = cores
+
+
+class Machine(Lane, rtl4.Macchina):
+    pass
