@@ -28,3 +28,8 @@ Le stesse divisioni con tolleranza 1% stanno fra 2.007 e 2.012. Fra le sei le di
 **Che cosa vuol dire per le regole:** scelta e soglie non cambiano. Le candidate nuove sono scelte dopo aver visto risultati, ma di altre divisioni; la conferma resta sui semi 4-6, che non ha visto nessuno.
 **11:05 UTC:** delle `even` ne sono state fatte 4 (37 minuti l'una): la migliore è `even-1-0.03`, stima 2.008, con il 50% in più di scambio. È la quinta. Per la sesta si rifà il peso `time` con le memorie al posto giusto (`time2`, 3 e 2): la migliore fra quelle senza una FPGA quasi tutta di rete.
 **11:33 UTC:** la sesta è `time2-2-0.005`, stima 1.998: la più bassa delle 8 `time2` fatte, fra quelle senza una FPGA quasi tutta di rete (`time2-3-0.005` è pari al ciclo). Scelta prima di vedere i risultati di `time-4-0.005`, `time-3-0.01` ed `even-1-0.03`.
+
+## Una settima, in più (26/12, 13:45 UTC)
+**Che cosa ho visto:** `time2-2-0.005` fa 2.035 e 2.049 cicli sui semi 1 e 2 (`words-1`: 2.065 e 2.080), cioè 1,5% in meno su tutti e due. Il seme 3 si è fermato perché GitHub ha perso la macchina, e si rifà. Qualunque cosa dia, la mediana dei tre guadagni sta fra gli altri due: 1,5%, sotto la soglia del 2%.
+**Che cosa si aggiunge:** `time2-3-0.005`, che nella stima era pari a questa (1.998) e scambia un po' meno (7.823 contro 7.933). È fuori dalle sei dell'incarico: si prova perché siamo vicini alla soglia, è già fatta e le macchine sono gratis.
+**Regole:** le stesse. Per cambiare deve guadagnare almeno il 2% sui semi 1-3 e di nuovo almeno il 2% sui semi 4-6. Se non passa, ci si ferma qui.

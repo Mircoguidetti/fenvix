@@ -40,7 +40,7 @@ def main():
         for (split, seed, kind), by_torus in sorted(of.items()):
             for torus, r in sorted(by_torus.items()):
                 loads = list(r['computation'].values())
-                print(split, seed, kind, torus, r['cycles'], 'cycles; computation', *loads, f'mean {statistics.mean(loads):.0f}; words between the FPGAs {r["words_between_fpgas"]}; exchange at most',
+                print(split, seed, kind, torus, r['cycles'], 'cycles; computation', *loads, f'mean {statistics.mean(loads):.0f}, slowest {max(loads)}, the exchange adds {r["cycles"] - max(loads)}; words between the FPGAs {r["words_between_fpgas"]}; exchange at most',
                       r['exchange_bound'], *(f'{f * 1000 / (r["cycles"] * old.VERILATOR):.2f}x at {f} MHz' for f in old.CLOCKS), f'compiler {r["compiler"]}')
         if different:                                                   # rule 2
             sys.exit('the control is DIFFERENT: the measurements made before cannot be compared, no rule is read')
