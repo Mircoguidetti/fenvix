@@ -19,13 +19,14 @@ Oggi spostare o tagliare dei bit è un'istruzione a sé. Con le nuove, un'istruz
 | | Seme 1 | Seme 2 | Seme 3 | Mediana | Clock perso: foglio / severa | **Resta** |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Con la corsia, 306 core (decide)** | 2.065 → 1.817 (−12,0%) | 2.080 → 1.868 (−10,2%) | 2.064 → 1.856 (−10,1%) | −10,2% | 0 / 0 | **10,2%** |
-| Con la corsia, istruzioni nuove solo nei core | 2.065 → 1.882 (−8,9%) | 2.080 → 1.906 (−8,4%) | 2.064 → 1.921 (−6,9%) | −8,4% | 0 / 0 | 8,4% |
+| Con la corsia, istruzioni nuove solo nei core | 2.065 → 1.882 (−8,9%) | 2.080 → 1.906 (−8,4%) | 2.064 → 1.921 (−6,9%) | −8,4% | 0 / 8,2 | 8,4%, severa 0,2% |
 | Senza corsia, 324 core | @@N1@@ | @@N2@@ | @@N3@@ | @@NM@@ | 0 / 8,3 | @@NR@@ |
 
 Il conto lo fa `table.py`; `table_again.sh` lo rifà per una strada sua e dà gli stessi numeri.
 
-- **Perché −10% e non −14%:** le istruzioni scendono del 14,5%, ma invii, copie e scritture dello stato quasi non cambiano: il lavoro totale dei core scende del 13,2% (4.107.086 → 3.565.246, seme 3). E i core non si riempiono del tutto: nel ciclo da 1.856 il più pieno ne usa 1.718, in quello di oggi da 2.064 ne usa 1.872.
-- **La corsia può restare com'è, ma si perde qualcosa.** Il foglio chiedeva se l'istruzione nuova serve anche lì. Senza toccare la corsia resta l'8,4%, sopra la soglia di poco; con le istruzioni nuove anche nella corsia il 10,2%. Quindi si può partire dai soli core normali, senza rifare il circuito della corsia che l'altro account sta scrivendo. L'8,4% è prudente: la scelta di cosa mettere nella corsia non è stata rifatta per quel caso.
+- **Perché −10% e non −14%:** le istruzioni scendono del 14,5%, ma gli altri lavori dei core scendono meno: invii −8,1% (164.051 → 150.820), copie +5,8% (43.374 → 45.893), scritture dello stato uguali (225.177). In tutto −13,2% (4.107.086 → 3.565.246, seme 3). E i core non si riempiono del tutto: nel ciclo da 1.856 il più pieno ne usa 1.718, in quello di oggi da 2.064 ne usa 1.872.
+- **Serve anche nella corsia?** Aiuta: solo nei core normali si guadagna l'8,4%, anche nella corsia il 10,2%. Si può partire dai soli core senza dare istruzioni nuove alla corsia, ma con un limite: la corsia com'è oggi arriva a 4,88 ns (STIMA) e fermerebbe il core nuovo, che arriva a 4,48. Contro i circuiti di oggi non si perde clock. Contro circuiti con l'ALU già spostata si perderebbe l'8,2%, e del guadagno non resterebbe quasi niente, a meno di spostare l'ALU anche nella corsia.
+  L'8,4% è prudente: la scelta di cosa mettere nella corsia non è stata rifatta per quel caso.
 - **Che cosa vuol dire per il 5,5×** (109,8 kHz: 5,5 volte i 19,96 di Verilator): cicli × 109,8 kHz. Con la corsia: 1.856 cicli → 204 MHz, contro 2.065 → 227 di oggi. CALCOLO sui cicli misurati, con lo scambio previsto di 1.919 cicli.
 
 ## 3. Clock (STIMA di Yosys, filo a 0,3 ns)
@@ -45,7 +46,7 @@ Il conto lo fa `table.py`; `table_again.sh` lo rifà per una strada sua e dà gl
 
 ## 5. Che cosa propongo (*deciso da Claude, da rivedere*)
 1. **Fare il lavoro intero**, dopo che il circuito della corsia è su `claude/agenti`: tocca `fnx4_core.sv` e `fnx4_alu.sv`, gli stessi file. Il foglio stima 8-12 giorni per modello e compilatore; contratto e circuito non sono mai stati stimati.
-2. **Prima nei core normali** (8,4%), poi eventualmente nella corsia (fino al 10,2%): così il circuito della corsia non si riapre subito.
+2. **Dirlo adesso a chi sta scrivendo il circuito della corsia:** spostare la sua ALU nello stadio vuoto costa poco finché il circuito è aperto, e serve sia al clock sia a queste istruzioni. Le istruzioni nuove nella corsia possono venire dopo.
 3. **Prima di tutto contare lo spazio** di 306 core con la corsia e il passo nuovo: se non ci sta, il guadagno non si può usare.
 4. **Spostare l'ALU nello stadio vuoto conviene comunque**, anche senza istruzioni nuove (STIMA: 5,42 → 4,11 ns nel core). È da passare a chi lavora sul clock.
 
@@ -53,13 +54,14 @@ Il conto lo fa `table.py`; `table_again.sh` lo rifà per una strada sua e dà gl
 | Prova | Esito |
 | --- | --- |
 | `measure.py`, istruzioni di oggi, lr10 | @@PL@@ |
-| `same_values.py`: ogni istruzione nuova di lr10, da sorgenti a caso | 8 FPGA su 8, tutti i valori giusti; 798 guasti messi apposta visti su 800 |
+| `same_values.py`: ogni istruzione di lr10 riparte da sorgenti a caso | 8 FPGA su 8, tutti i valori giusti, per `rich` e per "solo nei core" (seme 3). Guasti messi apposta visti: 798 su 800 e 800 su 800. Il 6-7% delle istruzioni nuove legge un passo che c'è ancora: lì la sorgente è quel passo su un valore a caso, e i guasti non ci sono messi perché spesso non cambiano niente. I riporti non passano da qui: si controlla che le istruzioni con riporto siano rimaste uguali |
 | `rich.check_schedule`: ogni valore è nel core quando si legge | circa 8 milioni di letture per compilazione, 0 errori |
 | `tests.py`: 194 chip piccoli a caso | `plain` uguale al compilatore di `multi-fpga` in tutti; tutti i tipi di guasto visti |
 | `circuit_test.py`: core e corsia in Verilator | 26 prove su 26, compresi 16 guasti messi apposta, tutti visti |
 | lotti di ricezione | in nessuna compilazione il ciclo si allunga per colpa loro |
 
-Una corsa è morta per memoria finita (un mio controllo ne usava troppa) ed è stata rifatta: nessun numero viene da lì.
+Una corsa (seme 3 con la corsia) è morta a metà per memoria finita: un mio controllo ne usava troppa. È ripartita usando i piazzamenti già finiti di 4 FPGA su 8, salvati interi e riconosciuti dall'impronta del programma.
+Le compilazioni di lr10 sono fatte con una copia dei programmi presa prima delle correzioni della revisione: cambiano solo i controlli (3 prove di valori invece di 12, e che cosa si stampa se una FPGA non ci sta), non i cicli. I controlli più forti sono stati rifatti dopo, sui programmi usciti da quelle compilazioni.
 
 ## 7. Come si rifà
 `lab/rtl-fpga/rich-instructions/`: `measure.py` (una compilazione: circa 37 minuti con 2 processi e 8 GB), `longest_path.py`, `table.py results/longest-path.txt results/lr10-*.txt`. Il chip e la divisione sono quelli del foglio (impronte 219896a3 e bfb3fb4a).
@@ -69,4 +71,5 @@ Una corsa è morta per memoria finita (un mio controllo ne usava troppa) ed è s
 | --- | --- | --- |
 | piano | due revisori esterni nuovi | §8 di `PIANO.md`: il secondo pulito |
 | programmi | gstack `review`, specialisti | 0 critici; rilievi informativi, corretti e riprovati |
+| programmi nuovi e questo foglio, caso con la corsia | gstack `review`, tutti gli specialisti | 0 critici, 7 informativi, tutti corretti: il clock di "solo nei core" usava una corsia che quel caso non ha; i riporti non erano controllati; quattro frasi più forti dei dati; `table_again.sh` accettava un seme mancante |
 @@REV@@

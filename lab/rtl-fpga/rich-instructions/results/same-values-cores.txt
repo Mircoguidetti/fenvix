@@ -1,0 +1,8 @@
+FPGA 0: 465024 -> 398458 instructions, 154776 new (9273 after a step that is still there): every value is right; 100 of 100 planted faults seen
+FPGA 1: 473005 -> 405485 instructions, 160164 new (9856 after a step that is still there): every value is right; 100 of 100 planted faults seen
+FPGA 2: 462337 -> 396486 instructions, 151511 new (8531 after a step that is still there): every value is right; 100 of 100 planted faults seen
+FPGA 3: 454977 -> 389571 instructions, 158022 new (10679 after a step that is still there): every value is right; 100 of 100 planted faults seen
+FPGA 4: 426564 -> 365872 instructions, 142585 new (8307 after a step that is still there): every value is right; 100 of 100 planted faults seen
+FPGA 5: 467606 -> 400842 instructions, 156037 new (9083 after a step that is still there): every value is right; 100 of 100 planted faults seen
+FPGA 6: 467687 -> 400705 instructions, 160372 new (9964 after a step that is still there): every value is right; 100 of 100 planted faults seen
+FPGA 7: 453139 -> 387758 instructions, 153620 new (8483 after a step that is still there): every value is right; 100 of 100 planted faults seen

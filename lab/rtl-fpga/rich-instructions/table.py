@@ -51,7 +51,7 @@ def cycles_new(logs):
 
 
 def clock_lost(name):
-    """{(lane or none, reading): how much of the clock is lost}. `sheet`: today is the circuit as it is; `strict`: today with its ALU in the best place"""
+    """{(lane or none, program, reading): how much of the clock is lost}. `rich-cores` leaves the lane as it is. `sheet`: today is the circuit as it is; `strict`: today with its ALU in the best place"""
     path = {}
     with open(name, encoding='utf-8') as f:
         for line in f:
@@ -59,10 +59,10 @@ def clock_lost(name):
             if p[0] in ('core', 'lane'):
                 path.setdefault((p[0], p[1]), []).append(float(p[3].split('/')[WIRE]))
     out = {}
-    for kind, what in (('lane', ('core', 'lane')), ('none', ('core',))):
-        new = max(min(path[w, 'field step']) for w in what)
+    core, lane = min(path['core', 'field step']), min(path['lane', 'field step'])
+    for kind, program, what, new in (('lane', 'rich', ('core', 'lane'), max(core, lane)), ('lane', 'rich-cores', ('core', 'lane'), max(core, path['lane', 'today'][0])), ('none', 'rich', ('core',), core)):
         for reading, choose in (('sheet', lambda x: x[0]), ('strict', min)):        # the first line of each circuit is the one of today
-            out[kind, reading] = max(0, 1 - max(choose(path[w, 'today']) for w in what) / new)
+            out[kind, program, reading] = max(0, 1 - max(choose(path[w, 'today']) for w in what) / new)
     return out
 
 
@@ -91,7 +91,7 @@ def main():
                 print('   no run with the instructions of today: the instrument is not proven, the rule is not read')
                 continue
             for reading in 'sheet', 'strict':
-                k = lost[kind, reading]
+                k = lost[kind, what, reading]
                 x = statistics.median(fewer.values()) - k
                 print(f'   {reading}: median {100 * statistics.median(fewer.values()):.1f} % - clock {100 * k:.1f} % = {100 * x:.1f} %: {verdict(x)}' + ('   <- decides' if (kind, what, reading) == ('lane', 'rich', 'sheet') else ''))
 

@@ -2,7 +2,7 @@
 # The numbers of table.py a second time, without its code: the cycles of today by hand from ../multi-fpga/github/results/run2-86c3a8fd2.txt,
 # the rest with grep and awk.    bash table_again.sh results/longest-path.txt LOG...
 paths=$1; shift
-grep -h '^RESULT rich' "$@" | sed -E 's/.*RESULT (\S+) (\S+) ([0-9]+) .*"cycles": ([0-9]+), "longer.*/\2 \1 \3 \4/' | sort -u | awk -F'|' -v paths="$paths" '
+grep -hE '^RESULT rich(-cores)? \S+ [0-9]+ \{' "$@" | sed -E 's/.*RESULT (\S+) (\S+) ([0-9]+) .*"cycles": ([0-9]+), "longer.*/\2 \1 \3 \4/' | sort -u | awk -F'|' -v paths="$paths" '
   BEGIN {
     today["18x17 1"] = 2065; today["18x17 2"] = 2080; today["18x17 3"] = 2064; today["18x18 1"] = 2414; today["18x18 2"] = 2228; today["18x18 3"] = 2239
     while ((getline line < paths) > 0) {
@@ -16,11 +16,11 @@ grep -h '^RESULT rich' "$@" | sed -E 's/.*RESULT (\S+) (\S+) ([0-9]+) .*"cycles"
   { split($0, x, " "); k = x[1] " " x[2]; n[k]++; less[k, x[3]] = 100 * (today[x[1] " " x[3]] - x[4]) / today[x[1] " " x[3]] }
   END {
     for (k in n) {
-      if (n[k] != 3) { print k ": " n[k] " seeds of 3"; continue }
+      if (n[k] != 3 || !((k, 1) in less) || !((k, 2) in less) || !((k, 3) in less)) { print k ": not the three seeds, once each"; continue }
       a = less[k, 1]; b = less[k, 2]; c = less[k, 3]
       hi = larger(a, larger(b, c)); lo = -larger(-a, larger(-b, -c)); m = a + b + c - hi - lo
       new = best["core field step"]; sheet = first["core today"]; strict = best["core today"]
-      if (k ~ /^18x17/) { new = larger(new, best["lane field step"]); sheet = larger(sheet, first["lane today"]); strict = larger(strict, best["lane today"]) }
+      if (k ~ /^18x17/) { new = larger(new, k ~ /cores$/ ? first["lane today"] : best["lane field step"]); sheet = larger(sheet, first["lane today"]); strict = larger(strict, best["lane today"]) }
       printf "%s: %.1f %.1f %.1f, median %.1f; clock lost %.1f or %.1f; left %.1f or %.1f\n", k, a, b, c, m, l = larger(0, 100 * (1 - sheet / new)), s = larger(0, 100 * (1 - strict / new)), m - l, m - s
     }
   }' | sort
