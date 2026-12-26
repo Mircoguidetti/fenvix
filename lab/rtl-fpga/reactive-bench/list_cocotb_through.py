@@ -9,6 +9,7 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).parent))      # python -I leaves it out
 from list_cocotb import writes
 
 NAME = re.compile(r'(Driver|Master|Slave|Ram|Bfm|BFM|Responder|Flash|Source|Sink|Target|Controller|Port|Device|Mac|MacRx|Endpoint|Host'

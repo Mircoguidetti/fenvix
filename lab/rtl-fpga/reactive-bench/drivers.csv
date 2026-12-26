@@ -70,7 +70,7 @@ uvm;chipsalliance__caliptra-rtl;src/soc_ifc/uvmf_soc_ifc/uvmf_template_output/ve
 uvm;chipsalliance__caliptra-rtl;src/soc_ifc/uvmf_soc_ifc/uvmf_template_output/verification_ip/interface_packages/soc_ifc_ctrl_pkg/src/soc_ifc_ctrl_driver.svh;soc_ifc_ctrl_driver;0;-;non serve;-;src/soc_ifc/uvmf_soc_ifc/uvmf_template_output/verification_ip/interface_packages/soc_ifc_ctrl_pkg/src/soc_ifc_ctrl_driver_bfm.sv;333;"repeat(initiator_struct.wait_cycles) @(posedge clk_i);"
 uvm;chipsalliance__caliptra-rtl;src/soc_ifc/uvmf_soc_ifc/uvmf_template_output/verification_ip/interface_packages/ss_mode_ctrl_pkg/src/ss_mode_ctrl_driver.svh;ss_mode_ctrl_driver;0;-;non serve;-;src/soc_ifc/uvmf_soc_ifc/uvmf_template_output/verification_ip/interface_packages/ss_mode_ctrl_pkg/src/ss_mode_ctrl_driver_bfm.sv;261;task initiate_and_get_response(
 uvm;chipsalliance__caliptra-rtl;src/soc_ifc/uvmf_soc_ifc/uvmf_template_output/verification_ip/interface_packages/mbox_sram_pkg/src/mbox_sram_driver.svh;mbox_sram_driver;2;dopo;sì, con memoria;-;src/soc_ifc/uvmf_soc_ifc/uvmf_template_output/verification_ip/interface_packages/mbox_sram_pkg/src/mbox_sram_driver_bfm.sv;310;"while (mbox_sram_req_i.cs !== 1'b1) @(posedge clk_i);"
-uvm;chipsalliance__caliptra-rtl;src/soc_ifc/uvmf_soc_ifc/uvmf_template_output/verification_ip/environment_packages/soc_ifc_env_pkg/src/soc_ifc_recovery_fifo_driver.svh;soc_ifc_recovery_fifo_driver;1;dopo;sì;-;src/soc_ifc/uvmf_soc_ifc/uvmf_template_output/verification_ip/environment_packages/soc_ifc_env_pkg/src/soc_ifc_recovery_fifo_model.svh;90;"configuration.vif.recovery_data_avail = data_avail;"
+uvm;chipsalliance__caliptra-rtl;src/soc_ifc/uvmf_soc_ifc/uvmf_template_output/verification_ip/environment_packages/soc_ifc_env_pkg/src/soc_ifc_recovery_fifo_driver.svh;soc_ifc_recovery_fifo_driver;1;dopo;sì;-;src/soc_ifc/uvmf_soc_ifc/uvmf_template_output/verification_ip/environment_packages/soc_ifc_env_pkg/src/soc_ifc_recovery_fifo_model.svh;241;"function void note_read_beat_committed();"
 uvm;chipsalliance__caliptra-rtl;tools/dv-classes/ahb_agent/ahb_mgr_driver.svh;ahb_mgr_driver;1;dopo;sì;yes;tools/dv-classes/ahb_agent/ahb_mgr_driver.svh;142;if (!m_vif.host_cb.hready) begin
 uvm;tenstorrent__tt-oca-harness;hw/common/dv/vip/ocah_axi_vip/uvm/ocah_axi_master_driver.svh;ocah_axi_master_driver;1;dopo;sì;yes;hw/common/dv/vip/ocah_axi_vip/uvm/ocah_axi_master_driver.svh;206;"if (cfg.vif.mon_cb.awvalid === 1'b1 && cfg.vif.mon_cb.awready === 1'b1) return;"
 uvm;tenstorrent__tt-oca-harness;hw/common/dv/vip/ocah_jtag_vip/uvm/ocah_jtag_master_driver.svh;ocah_jtag_master_driver;0;-;non serve;-;hw/common/dv/vip/ocah_jtag_vip/uvm/ocah_jtag_master_driver.svh;31;"cfg.vif.tms <= tms;"
@@ -78,40 +78,40 @@ uvm;tenstorrent__tt-oca-harness;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/
 uvm;tenstorrent__tt-oca-harness;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/uvm/env/apb/aou_apb_driver.svh;aou_apb_driver;1;dopo;sì;yes;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/uvm/env/apb/aou_apb_driver.svh;95;while (vif.drv_cb.pready !== 1'b1) begin
 uvm;tenstorrent__tt-oca-harness;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/uvm/env/axi/aou_axi_mgr_driver.svh;aou_axi_mgr_driver;1;dopo;sì;yes;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/uvm/env/axi/aou_axi_mgr_driver.svh;362;"do @(vif.mgr_cb); while (vif.mgr_cb.awready !== 1'b1);"
 uvm;tenstorrent__tt-oca-harness;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/uvm/env/l3/aou_l3_msg_driver.svh;aou_l3_msg_driver;1;dopo;sì;-;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/uvm/env/l3/aou_l3_msg_driver.svh;18;"model.send(req);"
-uvm;tenstorrent__tt-oca-harness;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/vip/ucie_fdi/uvm/l1/ucie_fdi_pl_driver.svh;ucie_fdi_pl_driver;1;dopo;sì;-;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/vip/ucie_fdi/uvm/l1/ucie_fdi_pl_driver.svh;107;"while (!(cfg.gate.rx_open() && vif.drv_cb.rst_n === 1'b1)) idle_cycle(1'b0);"
+uvm;tenstorrent__tt-oca-harness;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/vip/ucie_fdi/uvm/l1/ucie_fdi_pl_driver.svh;ucie_fdi_pl_driver;2;dopo;fermata;-;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/vip/ucie_fdi/uvm/l1/ucie_fdi_pl_driver.svh;107;"while (!(cfg.gate.rx_open() && vif.drv_cb.rst_n === 1'b1)) idle_cycle(1'b0);"
 uvm;tenstorrent__tt-oca-harness;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/vip/ucie_fdi/uvm/l2/ucie_lsm_driver.svh;ucie_lsm_driver;2;dopo;fermata;-;vendor/tenstorrent/aou/dv/upstream/hw/ip/aou/dv/vip/ucie_fdi/uvm/l2/ucie_lsm_driver.svh;347;"logic [3:0] r = lsm_vif.drv_cb.lp_state_req;"
 cocotb;MorseMicro__sdio-host-model;sdio_phy_drivers.py;CocotbSDIOHostDriver;2;dopo;fermata;-;sdio_phy_drivers.py;116;if self.bus.cmd_coco_in.value == 0:
 cocotb;MorseMicro__sdio-host-model;sdio_phy_drivers.py;CocotbSPIHostDriver;2;dopo;fermata;-;sdio_phy_drivers.py;501;while BinaryValue(value=int(self.bus.data_coco_in),bits=8,bigEndian=False)[0] == 1:
 cocotb;alexforencich__cocotbext-axi;cocotbext/axi/apb.py;ApbMaster;1;dopo;sì;yes;cocotbext/axi/apb.py;423;while not int(self.bus.pready.value):
 cocotb;alexforencich__cocotbext-axi;cocotbext/axi/apb.py;ApbRam;2;dopo;sì, con memoria;-;cocotbext/axi/apb.py;602;data = await self._read(addr, self.byte_lanes)
 cocotb;alexforencich__cocotbext-axi;cocotbext/axi/axis.py;AxiStreamSource;1;dopo;sì;-;cocotbext/axi/axis.py;530;tready_sample = (not has_tready) or self.bus.tready.value
-cocotb;alexforencich__cocotbext-axi;cocotbext/axi/axis.py;AxiStreamSink;1;dopo;sì;-;cocotbext/axi/axis.py;804;if tready_sample and tvalid_sample:
-cocotb;alexforencich__cocotbext-axi;cocotbext/axi/axi_master.py;AxiMaster;1;dopo;sì;yes;cocotbext/axi/stream.py;273;if (ready_sample and valid_sample) or (not valid_sample):
-cocotb;alexforencich__cocotbext-axi;cocotbext/axi/axi_ram.py;AxiRam;2;dopo;sì, con memoria;-;cocotbext/axi/axi_ram.py;41;async def _read(self, address, length):
-cocotb;alexforencich__cocotbext-axi;cocotbext/axi/axil_master.py;AxiLiteMaster;1;dopo;sì;yes;cocotbext/axi/stream.py;273;if (ready_sample and valid_sample) or (not valid_sample):
-cocotb;alexforencich__cocotbext-axi;cocotbext/axi/axil_ram.py;AxiLiteRam;2;dopo;sì, con memoria;-;cocotbext/axi/axil_ram.py;41;async def _read(self, address, length):
-cocotb;alexforencich__cocotbext-eth;cocotbext/eth/eth_mac.py;EthMacTx;2;dopo;sì;-;cocotbext/eth/eth_mac.py;278;cycle = await self.stream.recv()
-cocotb;alexforencich__cocotbext-eth;cocotbext/eth/gmii.py;GmiiSource;2;dopo;sì;-;cocotbext/eth/gmii.py;322;self.mii_mode = bool(int(self.mii_select.value))
+cocotb;alexforencich__cocotbext-axi;cocotbext/axi/axis.py;AxiStreamSink;0;-;non serve;-;cocotbext/axi/axis.py;841;self.bus.tready.value = not paused
+cocotb;alexforencich__cocotbext-axi;cocotbext/axi/axi_master.py;AxiMaster;1;dopo;sì;yes;cocotbext/axi/stream.py;270;ready_sample = not has_ready or self.ready.value
+cocotb;alexforencich__cocotbext-axi;cocotbext/axi/axi_ram.py;AxiRam;2;dopo;sì, con memoria;-;cocotbext/axi/axi_slave.py;281;addr = int(ar.araddr)
+cocotb;alexforencich__cocotbext-axi;cocotbext/axi/axil_master.py;AxiLiteMaster;1;dopo;sì;yes;cocotbext/axi/stream.py;270;ready_sample = not has_ready or self.ready.value
+cocotb;alexforencich__cocotbext-axi;cocotbext/axi/axil_ram.py;AxiLiteRam;2;dopo;sì, con memoria;-;cocotbext/axi/axil_slave.py;229;addr = (int(ar.araddr) // self.byte_lanes) * self.byte_lanes
+cocotb;alexforencich__cocotbext-eth;cocotbext/eth/eth_mac.py;EthMacTx;2;dopo;sì;yes;cocotbext/eth/eth_mac.py;278;cycle = await self.stream.recv()
+cocotb;alexforencich__cocotbext-eth;cocotbext/eth/gmii.py;GmiiSource;0;-;non serve;-;cocotbext/eth/gmii.py;322;self.mii_mode = bool(int(self.mii_select.value))
 cocotb;alexforencich__cocotbext-eth;cocotbext/eth/gmii.py;GmiiPhy;0;-;non serve;-;cocotbext/eth/gmii.py;627;self.rx_clk.value = 1
-cocotb;alexforencich__cocotbext-eth;cocotbext/eth/mii.py;MiiSource;1;dopo;sì;-;cocotbext/eth/mii.py;183;if self.enable is None or int(self.enable.value):
+cocotb;alexforencich__cocotbext-eth;cocotbext/eth/mii.py;MiiSource;0;-;non serve;-;cocotbext/eth/mii.py;183;if self.enable is None or int(self.enable.value):
 cocotb;alexforencich__cocotbext-eth;cocotbext/eth/mii.py;MiiPhy;0;-;non serve;-;cocotbext/eth/mii.py;454;self.rx_clk.value = 1
 cocotb;alexforencich__cocotbext-eth;cocotbext/eth/ptp.py;PtpClock;0;-;non serve;-;cocotbext/eth/ptp.py;251;self.pps.value = 1
 cocotb;alexforencich__cocotbext-eth;cocotbext/eth/ptp.py;PtpClockSimTime;0;-;non serve;-;cocotbext/eth/ptp.py;380;self.pps.value = int(self.last_ts_tod_s != self.ts_tod_s)
-cocotb;alexforencich__cocotbext-eth;cocotbext/eth/rgmii.py;RgmiiSource;2;dopo;sì;-;cocotbext/eth/rgmii.py;218;self.mii_mode = bool(int(self.mii_select.value))
+cocotb;alexforencich__cocotbext-eth;cocotbext/eth/rgmii.py;RgmiiSource;0;-;non serve;-;cocotbext/eth/rgmii.py;218;self.mii_mode = bool(int(self.mii_select.value))
 cocotb;alexforencich__cocotbext-eth;cocotbext/eth/rgmii.py;RgmiiPhy;0;-;non serve;-;cocotbext/eth/rgmii.py;498;self.rx_clk.value = 1
-cocotb;alexforencich__cocotbext-eth;cocotbext/eth/xgmii.py;XgmiiSource;1;dopo;sì;-;cocotbext/eth/xgmii.py;316;if self.enable is None or int(self.enable.value):
+cocotb;alexforencich__cocotbext-eth;cocotbext/eth/xgmii.py;XgmiiSource;0;-;non serve;-;cocotbext/eth/xgmii.py;316;if self.enable is None or int(self.enable.value):
 cocotb;alexforencich__cocotbext-pcie;cocotbext/pcie/intel/ptile/interface.py;PTilePcieSource;1;dopo;sì;-;cocotbext/pcie/intel/ptile/interface.py;430;ready_sample = self.bus.ready.value
-cocotb;alexforencich__cocotbext-pcie;cocotbext/pcie/intel/ptile/interface.py;PTilePcieSink;1;dopo;sì;-;cocotbext/pcie/intel/ptile/interface.py;608;if valid_sample and ready_sample:
+cocotb;alexforencich__cocotbext-pcie;cocotbext/pcie/intel/ptile/interface.py;PTilePcieSink;1;dopo;sì;yes;cocotbext/pcie/intel/ptile/interface.py;608;if valid_sample and ready_sample:
 cocotb;alexforencich__cocotbext-pcie;cocotbext/pcie/intel/ptile/ptile_model.py;PTilePcieDevice;2;dopo;fermata;-;cocotbext/pcie/intel/ptile/ptile_model.py;900;await self.rx_source.send(frame)
 cocotb;alexforencich__cocotbext-pcie;cocotbext/pcie/intel/s10/interface.py;S10PcieSource;1;dopo;sì;-;cocotbext/pcie/intel/s10/interface.py;396;ready_sample = self.bus.ready.value
-cocotb;alexforencich__cocotbext-pcie;cocotbext/pcie/intel/s10/interface.py;S10PcieSink;1;dopo;sì;-;cocotbext/pcie/intel/s10/interface.py;570;if valid_sample and ready_sample:
+cocotb;alexforencich__cocotbext-pcie;cocotbext/pcie/intel/s10/interface.py;S10PcieSink;1;dopo;sì;yes;cocotbext/pcie/intel/s10/interface.py;570;if valid_sample and ready_sample:
 cocotb;alexforencich__cocotbext-pcie;cocotbext/pcie/intel/s10/s10_model.py;S10PcieDevice;2;dopo;fermata;-;cocotbext/pcie/intel/s10/s10_model.py;836;app_msi_num = int(self.app_msi_num.value)
 cocotb;alexforencich__cocotbext-pcie;cocotbext/pcie/xilinx/us/interface.py;UsPcieSource;1;dopo;sì;-;cocotbext/pcie/xilinx/us/interface.py;324;if (tready_sample and tvalid_sample) or not tvalid_sample:
-cocotb;alexforencich__cocotbext-pcie;cocotbext/pcie/xilinx/us/interface.py;UsPcieSink;1;dopo;sì;-;cocotbext/pcie/xilinx/us/interface.py;460;tvalid_sample = int(self.bus.tvalid.value)
+cocotb;alexforencich__cocotbext-pcie;cocotbext/pcie/xilinx/us/interface.py;UsPcieSink;1;dopo;sì;yes;cocotbext/pcie/xilinx/us/interface.py;460;tvalid_sample = int(self.bus.tvalid.value)
 cocotb;alexforencich__cocotbext-pcie;cocotbext/pcie/xilinx/us/us_model.py;UltraScalePcieDevice;2;dopo;fermata;-;cocotbext/pcie/xilinx/us/us_model.py;1027;tlp = Tlp_us.unpack_us_rq(await self.rq_sink.recv(), self.enable_parity)
 cocotb;alexforencich__cocotbext-pcie;cocotbext/pcie/xilinx/us/usp_model.py;UltraScalePlusPcieDevice;2;dopo;fermata;-;cocotbext/pcie/xilinx/us/usp_model.py;1167;tlp = Tlp_us.unpack_us_rq(await self.rq_sink.recv(), self.enable_parity)
 cocotb;cocotb__cocotb-bus;src/cocotb_bus/drivers/__init__.py;BitDriver;0;-;non serve;-;src/cocotb_bus/drivers/__init__.py;63;self._signal.value = 1
-cocotb;cocotb__cocotb-bus;src/cocotb_bus/drivers/amba.py;AXI4Master;1;dopo;sì;yes;src/cocotb_bus/drivers/amba.py;227;await ReadOnly()
+cocotb;cocotb__cocotb-bus;src/cocotb_bus/drivers/amba.py;AXI4Master;1;dopo;sì;yes;src/cocotb_bus/drivers/amba.py;228;"if str(self.bus.AWREADY.value) == ""1"":"
 cocotb;cocotb__cocotb-bus;src/cocotb_bus/drivers/amba.py;AXI4Slave;2;stesso;sì, con memoria;-;src/cocotb_bus/drivers/amba.py;783;"if str(self.bus.AWVALID.value) == ""1"":"
 cocotb;cocotb__cocotb-bus;src/cocotb_bus/drivers/avalon.py;AvalonMaster;1;dopo;sì;yes;src/cocotb_bus/drivers/avalon.py;128;await self._wait_for_nsignal(self.bus.waitrequest)
 cocotb;cocotb__cocotb-bus;src/cocotb_bus/drivers/avalon.py;AvalonMemory;2;stesso;sì, con memoria;-;src/cocotb_bus/drivers/avalon.py;395;self._responses.append(self._mem[addr])
@@ -119,7 +119,6 @@ cocotb;cocotb__cocotb-bus;src/cocotb_bus/drivers/avalon.py;AvalonST;1;dopo;sì;-
 cocotb;cocotb__cocotb-bus;src/cocotb_bus/drivers/avalon.py;AvalonSTPkts;1;dopo;sì;-;src/cocotb_bus/drivers/avalon.py;677;"while str(self.bus.ready.value) != ""1"":"
 cocotb;cocotb__cocotb-bus;src/cocotb_bus/drivers/opb.py;OPBMaster;1;stesso;sì;yes;src/cocotb_bus/drivers/opb.py;72;while not int(self.bus.xferAck.value):
 cocotb;cocotb__cocotb-bus;src/cocotb_bus/drivers/xgmii.py;XGMII;0;-;non serve;-;src/cocotb_bus/drivers/xgmii.py;142;self.signal.value = self.bus.value
-cocotb;cocotb__cocotb;examples/matrix_multiplier/tests/matrix_multiplier_tests.py;DataValidDriver;0;-;non serve;-;examples/matrix_multiplier/tests/matrix_multiplier_tests.py;204;self._valid.value = 1
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/dccm/testbench.py;MemDriver;0;-;non serve;-;verification/block/dccm/testbench.py;57;self.dut.dccm_wren.value = 1
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/iccm/testbench.py;MemDriver;0;-;non serve;-;verification/block/iccm/testbench.py;56;self.dut.iccm_wren.value = 1
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/dec/testbench.py;DecDriver;1;dopo;sì;-;verification/block/dec/testbench.py;485;while cocotb.top.mpc_debug_halt_ack.value == 0:
@@ -136,7 +135,6 @@ cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/dmi/dmi_bfm.py;DMITestBf
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/dmi/jtag_bfm.py;JTAGBfm;0;-;non serve;-;verification/block/dmi/jtag_bfm.py;83;self.tdi.value = tdi
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/ecc_counter/testbench.py;BusDriver;0;-;non serve;-;verification/block/ecc_counter/testbench.py;40;s.value = v
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/tmr_boot_config/testbench.py;BusDriver;0;-;non serve;-;verification/block/tmr_boot_config/testbench.py;53;s.value = v
-cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/tmr_voter/testbench.py;BusDriver;0;-;non serve;-;verification/block/tmr_voter/testbench.py;86;s.value = v
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/tmr_common/if_common.py;BusDriver;0;-;non serve;-;verification/block/tmr_common/if_common.py;60;sig.value = v
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/exu_alu/testbench.py;AluDriver;0;-;non serve;-;verification/block/exu_alu/testbench.py;68;await RisingEdge(self.dut.clk)
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/exu_div/testbench.py;DivDriver;1;dopo;sì;-;verification/block/exu_div/testbench.py;79;if self.dut.finish_dly.value:
@@ -161,7 +159,7 @@ cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/tmr_recovery_fsm/testben
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/top/test_pyuvm/test_irq/irq_utils.py;IrqBfm;0;-;non serve;-;verification/top/test_pyuvm/test_irq/irq_utils.py;75;self.dut.soft_int.value = ints.soft
 cocotb;corundum__corundum;fpga/lib/eth/tb/baser.py;BaseRSerdesSource;0;-;non serve;-;fpga/lib/eth/tb/baser.py;151;await RisingEdge(self.clock)
 cocotb;corundum__corundum;fpga/lib/pcie/tb/pcie_if.py;PcieIfSource;1;dopo;sì;-;fpga/lib/pcie/tb/pcie_if.py;478;if ready_sample or not valid_sample:
-cocotb;corundum__corundum;fpga/lib/pcie/tb/pcie_if.py;PcieIfSink;1;dopo;sì;-;fpga/lib/pcie/tb/pcie_if.py;633;if ready_sample and valid_sample:
+cocotb;corundum__corundum;fpga/lib/pcie/tb/pcie_if.py;PcieIfSink;1;dopo;sì;yes;fpga/lib/pcie/tb/pcie_if.py;633;if ready_sample and valid_sample:
 cocotb;corundum__corundum;fpga/lib/pcie/tb/pcie_if.py;PcieIfDevice;2;dopo;fermata;-;fpga/lib/pcie/tb/pcie_if.py;1194;frame = await self.tx_rd_req_tlp_sink.recv()
 cocotb;corundum__corundum;fpga/lib/pcie/tb/dma_psdp_ram.py;PsdpRam;2;dopo;sì, con memoria;-;fpga/lib/pcie/tb/dma_psdp_ram.py;850;cmd_addr_sample = self.bus.rd_cmd_addr.value
 cocotb;corundum__corundum;fpga/lib/pcie/tb/dma_psdp_ram.py;PsdpRamMaster;1;dopo;sì;yes;fpga/lib/pcie/tb/dma_psdp_ram.py;557;cmd_ready_sample = self.bus.rd_cmd_ready.value
@@ -172,9 +170,9 @@ cocotb;tenstorrent__tt-oca-harness;hw/common/axi/dv/cocotb/models/ahb_lite_slave
 cocotb;tenstorrent__tt-oca-harness;hw/common/axi/dv/cocotb/models/axil_agents.py;AxilPort;1;dopo;sì;yes;hw/common/axi/dv/cocotb/models/axil_agents.py;95;self.aw = AxiLiteAWSource(bus.write.aw, clock, reset_n, reset_active_level=False)
 cocotb;tenstorrent__tt-oca-harness;hw/common/axi/dv/cocotb/models/axil_agents.py;AxilRawPort;1;dopo;no;-;hw/common/axi/dv/cocotb/tests/a2h_reset_test.py;49;"await tb.wait_until(lambda: raw.get(""arready"") == 1, 100, ""AR acceptance"")"
 cocotb;tenstorrent__tt-oca-harness;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_lite_master_driver.py;OcahAxiLiteMasterDriver;1;dopo;sì;yes;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_lite_master_driver.py;407;await First(event.wait(), ClockCycles(self._clock, int(timeout_cycles)))
-cocotb;tenstorrent__tt-oca-harness;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_lite_slave_driver.py;OcahAxiLiteSlaveDriver;2;dopo;sì, con memoria;-;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_lite_slave_driver.py;98;class OcahAxiLiteSlaveDriver(Memory, OcahFaultMixin):
-cocotb;tenstorrent__tt-oca-harness;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_master_driver.py;OcahAxiMasterDriver;1;dopo;sì;yes;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_master_driver.py;428;await edge
-cocotb;tenstorrent__tt-oca-harness;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_slave_driver.py;OcahAxiSlaveDriver;2;dopo;sì, con memoria;-;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_slave_driver.py;626;class OcahAxiSlaveDriver(Memory, OcahFaultMixin):
+cocotb;tenstorrent__tt-oca-harness;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_lite_slave_driver.py;OcahAxiLiteSlaveDriver;2;dopo;sì, con memoria;-;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_lite_slave_driver.py;79;addr = (int(ar.araddr) // self.byte_lanes) * self.byte_lanes
+cocotb;tenstorrent__tt-oca-harness;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_master_driver.py;OcahAxiMasterDriver;1;dopo;sì;yes;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_master_driver.py;62;if int(valid.value) == 0 or int(ready.value) == 0:
+cocotb;tenstorrent__tt-oca-harness;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_slave_driver.py;OcahAxiSlaveDriver;2;dopo;sì, con memoria;-;hw/common/dv/vip/ocah_axi_vip/cocotb/ocah_axi_slave_driver.py;547;addr = int(ar.araddr)
 cocotb;tenstorrent__tt-oca-harness;hw/common/dv/vip/ocah_jtag_vip/cocotb/ocah_jtag_master_driver.py;OcahJtagMasterDriver;0;-;non serve;-;hw/common/dv/vip/ocah_jtag_vip/cocotb/ocah_jtag_master_driver.py;269;self.bus.tms.value = 1
 cocotb;tenstorrent__tt-oca-harness;hw/common/dv/vip/ocah_jtag_vip/cocotb/ocah_jtag_slave_driver.py;OcahJtagSlaveDriver;2;stesso;sì, con memoria;-;hw/common/dv/vip/ocah_jtag_vip/cocotb/ocah_jtag_slave_driver.py;330;self._intf.tdo.value = tdo
 cocotb;tenstorrent__tt-oca-harness;hw/common/dv/vip/ocah_spi_vip/cocotb/ocah_spi_flash.py;OcahSpiFlash;2;stesso;sì, con memoria;-;hw/common/dv/vip/ocah_spi_vip/cocotb/ocah_spi_flash.py;689;tx_data = await self._do_read(addr)
@@ -196,5 +194,5 @@ cocotb;tenstorrent__tt-oca-harness;hw/sys/sep/dv/cocotb/env/sep_spi_lane_respond
 cocotb;tenstorrent__tt-oca-harness;hw/sys/smc/dv/cocotb/env/smc_reset_agent.py;SmcResetDriver;1;dopo;sì;-;hw/sys/smc/dv/cocotb/env/smc_reset_agent.py;42;await self._wait_state(item)
 cocotb;tenstorrent__tt-oca-harness;hw/sys/smc/dv/cocotb/env/smc_sep_ring_buffer_driver.py;SepRingBufferDriver;2;dopo;fermata;-;hw/sys/smc/dv/cocotb/env/smc_sep_ring_buffer_driver.py;144;"self.head = await self.target.read(""RB_HEAD"", self.buffer_base_addr + RB_HEAD_OFFSET)"
 cocotb;tenstorrent__tt-oca-harness;hw/sys/smc/dv/cocotb/env/smc_dft_status_driver.py;SmcDftStatusDriver;1;dopo;sì;yes;hw/sys/smc/dv/cocotb/env/smc_dft_status_driver.py;161;"observed = await self.csr.read(""MBIST_STATUS"", scratch_addr)"
-cocotb;tenstorrent__tt-oca-harness;vendor/chipsalliance/i3c-core/upstream/third_party/cocotbext-i3c/src/cocotbext_i3c/i3c_controller.py;I3cController;2;stesso;fermata;-;vendor/chipsalliance/i3c-core/upstream/third_party/cocotbext-i3c/src/cocotbext_i3c/i3c_controller.py;290;"async def wait_for_ibi_event(self, timeout=None, units=""us""):"
+cocotb;tenstorrent__tt-oca-harness;vendor/chipsalliance/i3c-core/upstream/third_party/cocotbext-i3c/src/cocotbext_i3c/i3c_controller.py;I3cController;2;stesso;fermata;-;vendor/chipsalliance/i3c-core/upstream/third_party/cocotbext-i3c/src/cocotbext_i3c/i3c_controller.py;1350;b = bool(self.sda)
 cocotb;tenstorrent__tt-oca-harness;vendor/chipsalliance/i3c-core/upstream/third_party/cocotbext-i3c/src/cocotbext_i3c/i3c_target.py;I3CTarget;2;stesso;fermata;-;vendor/chipsalliance/i3c-core/upstream/third_party/cocotbext-i3c/src/cocotbext_i3c/i3c_target.py;646;data = self._mem.read()

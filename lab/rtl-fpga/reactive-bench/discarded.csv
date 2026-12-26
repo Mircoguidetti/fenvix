@@ -106,7 +106,9 @@ cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/tmr_recovery_fsm/test_ha
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/tmr_recovery_fsm/test_halt_timeout_fatal.py;TestHaltTimeoutFatal;in a test or in a sequence
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/tmr_recovery_fsm/test_halt_timeout_reset.py;TestHaltTimeoutReset;in a test or in a sequence
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/tmr_recovery_fsm/testbench.py;BaseTest;in a test or in a sequence
+cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/tmr_voter/testbench.py;BusDriver;same text as a class counted here, in the same repository
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/tmr_voter/testbench.py;BaseTest;in a test or in a sequence
+cocotb;cocotb__cocotb;examples/matrix_multiplier/tests/matrix_multiplier_tests.py;DataValidDriver;in a test or in a sequence
 cocotb;cocotb__cocotb;examples/matrix_multiplier/tests/matrix_multiplier_tests.py;MatrixMultiplierTestbench;in a test or in a sequence
 cocotb;cocotb__cocotb;examples/mixed_signal/tests/test_regulator_trim.py;Regulator_TB;in a test or in a sequence
 cocotb;cocotb__cocotb;examples/mixed_signal/tests/test_rescap.py;ResCap_TB;in a test or in a sequence

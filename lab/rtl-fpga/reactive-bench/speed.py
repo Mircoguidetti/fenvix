@@ -14,7 +14,7 @@ RUN = pathlib.Path(__file__).parent / '../multi-fpga/github/results/run2-86c3a8f
 VERILATOR = 1000 / 19.96                    # us for one cycle of the chip: 19.96 kHz on 64 cores
 CLOCKS = 250.0, 229.9                       # MHz: the aim, the highest seen
 BENCHES = 0.0, 1.29, 2.29, 17.1, 36.0, 56.9  # us for one cycle of the chip: see RISULTATI.md
-EVERY = 1, 2, 5, 10, 100, 1020              # cycles of the chip between two answers of the computer
+EVERY = 1, 2, 5, 10, 20, 100, 1020              # cycles of the chip between two answers of the computer
 BEST = {'lane': 2064, 'no-lane': 2228}      # the best programs saved so far
 
 
@@ -38,20 +38,22 @@ def main(run):
         for c in CLOCKS:
             for b in BENCHES:
                 out.append(('B bench time', exchange, f'{b:g} us', c, slow, speed(slow, c, b)))
-            for n in EVERY:
-                for b in 0.0, 17.1:         # the bench works only when it answers, for us and for Verilator
+            for n in EVERY:                 # the bench works only when it answers, the packets at every cycle; for us and for Verilator
+                for b, p in (0.0, 0.0), (17.1, 1.29), (17.1, 2.29):
                     mean = fast + (slow - fast) / n
-                    out.append(('C one answer every n cycles', exchange, f'n={n} {b:g} us', c, mean, speed(mean, c, b / n)))
+                    out.append(('C one answer every n cycles', exchange, f'n={n} {b:g} us, packets {p:g} us', c, mean, speed(mean, c, b / n + p)))
             for saved in 0, 288, 533:       # reading without the bell, on one of the two trips
                 for earlier in 0, 250, 500, 1000:
                     v = max(slow - saved - earlier, fast)
                     for b in 0.0, 17.1:
                         out.append(('D levers', exchange, f'bell -{saved} outputs -{earlier} {b:g} us', c, v, speed(v, c, b)))
-            out.append(('E only the two trips', exchange, 'no logic at all', c, 2 * exchange, speed(2 * exchange, c)))
+            for saved in 0, 288, 533:
+                out.append(('E only the two trips', exchange, f'no logic at all, bell -{saved}', c, 2 * exchange - saved, speed(2 * exchange - saved, c)))
     for name, v in BEST.items():
         for c in CLOCKS:
-            for b in 0.0, 1.29, 2.29:
-                out.append(('F answer in the FPGA', '-', f'{name} {b:g} us', c, v, speed(v, c, b)))
+            for slower in 1.0, 1.15:        # the logic of the answers may slow the clock: 15% is an old ESTIMATE of uvm-packets
+                for b in 0.0, 1.29, 2.29:
+                    out.append(('F answer in the FPGA', '-', f'{name} {b:g} us, clock / {slower:g}', c, v, speed(v, c / slower, b)))
     for b in BENCHES[1:]:
         out.append(('G engine that takes no time', '-', f'{b:g} us', '-', 0, speed(0, 1, b)))
     for aim in 4.0, 5.5:

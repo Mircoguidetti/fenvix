@@ -17,18 +17,27 @@ B bench time;1919;2.29 us;250.0;5121.0;2.30
 B bench time;1919;17.1 us;250.0;5121.0;1.79
 B bench time;1919;36 us;250.0;5121.0;1.52
 B bench time;1919;56.9 us;250.0;5121.0;1.38
-C one answer every n cycles;1919;n=1 0 us;250.0;5121.0;2.45
-C one answer every n cycles;1919;n=1 17.1 us;250.0;5121.0;1.79
-C one answer every n cycles;1919;n=2 0 us;250.0;3654.8;3.43
-C one answer every n cycles;1919;n=2 17.1 us;250.0;3654.8;2.53
-C one answer every n cycles;1919;n=5 0 us;250.0;2775.0;4.51
-C one answer every n cycles;1919;n=5 17.1 us;250.0;2775.0;3.69
-C one answer every n cycles;1919;n=10 0 us;250.0;2481.8;5.05
-C one answer every n cycles;1919;n=10 17.1 us;250.0;2481.8;4.45
-C one answer every n cycles;1919;n=100 0 us;250.0;2217.8;5.65
-C one answer every n cycles;1919;n=100 17.1 us;250.0;2217.8;5.56
-C one answer every n cycles;1919;n=1020 0 us;250.0;2191.4;5.72
-C one answer every n cycles;1919;n=1020 17.1 us;250.0;2191.4;5.71
+C one answer every n cycles;1919;n=1 0 us, packets 0 us;250.0;5121.0;2.45
+C one answer every n cycles;1919;n=1 17.1 us, packets 1.29 us;250.0;5121.0;1.76
+C one answer every n cycles;1919;n=1 17.1 us, packets 2.29 us;250.0;5121.0;1.74
+C one answer every n cycles;1919;n=2 0 us, packets 0 us;250.0;3654.8;3.43
+C one answer every n cycles;1919;n=2 17.1 us, packets 1.29 us;250.0;3654.8;2.45
+C one answer every n cycles;1919;n=2 17.1 us, packets 2.29 us;250.0;3654.8;2.39
+C one answer every n cycles;1919;n=5 0 us, packets 0 us;250.0;2775.0;4.51
+C one answer every n cycles;1919;n=5 17.1 us, packets 1.29 us;250.0;2775.0;3.47
+C one answer every n cycles;1919;n=5 17.1 us, packets 2.29 us;250.0;2775.0;3.32
+C one answer every n cycles;1919;n=10 0 us, packets 0 us;250.0;2481.8;5.05
+C one answer every n cycles;1919;n=10 17.1 us, packets 1.29 us;250.0;2481.8;4.11
+C one answer every n cycles;1919;n=10 17.1 us, packets 2.29 us;250.0;2481.8;3.88
+C one answer every n cycles;1919;n=20 0 us, packets 0 us;250.0;2335.1;5.36
+C one answer every n cycles;1919;n=20 17.1 us, packets 1.29 us;250.0;2335.1;4.55
+C one answer every n cycles;1919;n=20 17.1 us, packets 2.29 us;250.0;2335.1;4.26
+C one answer every n cycles;1919;n=100 0 us, packets 0 us;250.0;2217.8;5.65
+C one answer every n cycles;1919;n=100 17.1 us, packets 1.29 us;250.0;2217.8;4.99
+C one answer every n cycles;1919;n=100 17.1 us, packets 2.29 us;250.0;2217.8;4.64
+C one answer every n cycles;1919;n=1020 0 us, packets 0 us;250.0;2191.4;5.72
+C one answer every n cycles;1919;n=1020 17.1 us, packets 1.29 us;250.0;2191.4;5.10
+C one answer every n cycles;1919;n=1020 17.1 us, packets 2.29 us;250.0;2191.4;4.73
 D levers;1919;bell -0 outputs -0 0 us;250.0;5121.0;2.45
 D levers;1919;bell -0 outputs -0 17.1 us;250.0;5121.0;1.79
 D levers;1919;bell -0 outputs -250 0 us;250.0;4871.0;2.57
@@ -53,25 +62,36 @@ D levers;1919;bell -533 outputs -500 0 us;250.0;4088.0;3.06
 D levers;1919;bell -533 outputs -500 17.1 us;250.0;4088.0;2.01
 D levers;1919;bell -533 outputs -1000 0 us;250.0;3588.0;3.49
 D levers;1919;bell -533 outputs -1000 17.1 us;250.0;3588.0;2.14
-E only the two trips;1919;no logic at all;250.0;3838.0;3.26
+E only the two trips;1919;no logic at all, bell -0;250.0;3838.0;3.26
+E only the two trips;1919;no logic at all, bell -288;250.0;3550.0;3.53
+E only the two trips;1919;no logic at all, bell -533;250.0;3305.0;3.79
 B bench time;1919;0 us;229.9;5121.0;2.25
 B bench time;1919;1.29 us;229.9;5121.0;2.18
 B bench time;1919;2.29 us;229.9;5121.0;2.13
 B bench time;1919;17.1 us;229.9;5121.0;1.71
 B bench time;1919;36 us;229.9;5121.0;1.48
 B bench time;1919;56.9 us;229.9;5121.0;1.35
-C one answer every n cycles;1919;n=1 0 us;229.9;5121.0;2.25
-C one answer every n cycles;1919;n=1 17.1 us;229.9;5121.0;1.71
-C one answer every n cycles;1919;n=2 0 us;229.9;3654.8;3.15
-C one answer every n cycles;1919;n=2 17.1 us;229.9;3654.8;2.40
-C one answer every n cycles;1919;n=5 0 us;229.9;2775.0;4.15
-C one answer every n cycles;1919;n=5 17.1 us;229.9;2775.0;3.46
-C one answer every n cycles;1919;n=10 0 us;229.9;2481.8;4.64
-C one answer every n cycles;1919;n=10 17.1 us;229.9;2481.8;4.14
-C one answer every n cycles;1919;n=100 0 us;229.9;2217.8;5.19
-C one answer every n cycles;1919;n=100 17.1 us;229.9;2217.8;5.12
-C one answer every n cycles;1919;n=1020 0 us;229.9;2191.4;5.26
-C one answer every n cycles;1919;n=1020 17.1 us;229.9;2191.4;5.25
+C one answer every n cycles;1919;n=1 0 us, packets 0 us;229.9;5121.0;2.25
+C one answer every n cycles;1919;n=1 17.1 us, packets 1.29 us;229.9;5121.0;1.68
+C one answer every n cycles;1919;n=1 17.1 us, packets 2.29 us;229.9;5121.0;1.67
+C one answer every n cycles;1919;n=2 0 us, packets 0 us;229.9;3654.8;3.15
+C one answer every n cycles;1919;n=2 17.1 us, packets 1.29 us;229.9;3654.8;2.33
+C one answer every n cycles;1919;n=2 17.1 us, packets 2.29 us;229.9;3654.8;2.28
+C one answer every n cycles;1919;n=5 0 us, packets 0 us;229.9;2775.0;4.15
+C one answer every n cycles;1919;n=5 17.1 us, packets 1.29 us;229.9;2775.0;3.27
+C one answer every n cycles;1919;n=5 17.1 us, packets 2.29 us;229.9;2775.0;3.14
+C one answer every n cycles;1919;n=10 0 us, packets 0 us;229.9;2481.8;4.64
+C one answer every n cycles;1919;n=10 17.1 us, packets 1.29 us;229.9;2481.8;3.85
+C one answer every n cycles;1919;n=10 17.1 us, packets 2.29 us;229.9;2481.8;3.66
+C one answer every n cycles;1919;n=20 0 us, packets 0 us;229.9;2335.1;4.93
+C one answer every n cycles;1919;n=20 17.1 us, packets 1.29 us;229.9;2335.1;4.25
+C one answer every n cycles;1919;n=20 17.1 us, packets 2.29 us;229.9;2335.1;4.00
+C one answer every n cycles;1919;n=100 0 us, packets 0 us;229.9;2217.8;5.19
+C one answer every n cycles;1919;n=100 17.1 us, packets 1.29 us;229.9;2217.8;4.64
+C one answer every n cycles;1919;n=100 17.1 us, packets 2.29 us;229.9;2217.8;4.34
+C one answer every n cycles;1919;n=1020 0 us, packets 0 us;229.9;2191.4;5.26
+C one answer every n cycles;1919;n=1020 17.1 us, packets 1.29 us;229.9;2191.4;4.74
+C one answer every n cycles;1919;n=1020 17.1 us, packets 2.29 us;229.9;2191.4;4.43
 D levers;1919;bell -0 outputs -0 0 us;229.9;5121.0;2.25
 D levers;1919;bell -0 outputs -0 17.1 us;229.9;5121.0;1.71
 D levers;1919;bell -0 outputs -250 0 us;229.9;4871.0;2.36
@@ -96,7 +116,9 @@ D levers;1919;bell -533 outputs -500 0 us;229.9;4088.0;2.82
 D levers;1919;bell -533 outputs -500 17.1 us;229.9;4088.0;1.93
 D levers;1919;bell -533 outputs -1000 0 us;229.9;3588.0;3.21
 D levers;1919;bell -533 outputs -1000 17.1 us;229.9;3588.0;2.05
-E only the two trips;1919;no logic at all;229.9;3838.0;3.00
+E only the two trips;1919;no logic at all, bell -0;229.9;3838.0;3.00
+E only the two trips;1919;no logic at all, bell -288;229.9;3550.0;3.24
+E only the two trips;1919;no logic at all, bell -533;229.9;3305.0;3.49
 A cycles;2700;lowest;250.0;2142.0;5.85
 A cycles;2700;lowest;229.9;2142.0;5.38
 A cycles;2700;median;250.0;2252.5;5.56
@@ -115,18 +137,27 @@ B bench time;2700;2.29 us;250.0;6646.5;1.81
 B bench time;2700;17.1 us;250.0;6646.5;1.54
 B bench time;2700;36 us;250.0;6646.5;1.38
 B bench time;2700;56.9 us;250.0;6646.5;1.28
-C one answer every n cycles;2700;n=1 0 us;250.0;6646.5;1.88
-C one answer every n cycles;2700;n=1 17.1 us;250.0;6646.5;1.54
-C one answer every n cycles;2700;n=2 0 us;250.0;4449.5;2.81
-C one answer every n cycles;2700;n=2 17.1 us;250.0;4449.5;2.23
-C one answer every n cycles;2700;n=5 0 us;250.0;3131.3;4.00
-C one answer every n cycles;2700;n=5 17.1 us;250.0;3131.3;3.36
-C one answer every n cycles;2700;n=10 0 us;250.0;2691.9;4.65
-C one answer every n cycles;2700;n=10 17.1 us;250.0;2691.9;4.15
-C one answer every n cycles;2700;n=100 0 us;250.0;2296.4;5.45
-C one answer every n cycles;2700;n=100 17.1 us;250.0;2296.4;5.37
-C one answer every n cycles;2700;n=1020 0 us;250.0;2256.8;5.55
-C one answer every n cycles;2700;n=1020 17.1 us;250.0;2256.8;5.54
+C one answer every n cycles;2700;n=1 0 us, packets 0 us;250.0;6646.5;1.88
+C one answer every n cycles;2700;n=1 17.1 us, packets 1.29 us;250.0;6646.5;1.52
+C one answer every n cycles;2700;n=1 17.1 us, packets 2.29 us;250.0;6646.5;1.51
+C one answer every n cycles;2700;n=2 0 us, packets 0 us;250.0;4449.5;2.81
+C one answer every n cycles;2700;n=2 17.1 us, packets 1.29 us;250.0;4449.5;2.17
+C one answer every n cycles;2700;n=2 17.1 us, packets 2.29 us;250.0;4449.5;2.13
+C one answer every n cycles;2700;n=5 0 us, packets 0 us;250.0;3131.3;4.00
+C one answer every n cycles;2700;n=5 17.1 us, packets 1.29 us;250.0;3131.3;3.18
+C one answer every n cycles;2700;n=5 17.1 us, packets 2.29 us;250.0;3131.3;3.06
+C one answer every n cycles;2700;n=10 0 us, packets 0 us;250.0;2691.9;4.65
+C one answer every n cycles;2700;n=10 17.1 us, packets 1.29 us;250.0;2691.9;3.86
+C one answer every n cycles;2700;n=10 17.1 us, packets 2.29 us;250.0;2691.9;3.66
+C one answer every n cycles;2700;n=20 0 us, packets 0 us;250.0;2472.2;5.07
+C one answer every n cycles;2700;n=20 17.1 us, packets 1.29 us;250.0;2472.2;4.34
+C one answer every n cycles;2700;n=20 17.1 us, packets 2.29 us;250.0;2472.2;4.09
+C one answer every n cycles;2700;n=100 0 us, packets 0 us;250.0;2296.4;5.45
+C one answer every n cycles;2700;n=100 17.1 us, packets 1.29 us;250.0;2296.4;4.84
+C one answer every n cycles;2700;n=100 17.1 us, packets 2.29 us;250.0;2296.4;4.51
+C one answer every n cycles;2700;n=1020 0 us, packets 0 us;250.0;2256.8;5.55
+C one answer every n cycles;2700;n=1020 17.1 us, packets 1.29 us;250.0;2256.8;4.97
+C one answer every n cycles;2700;n=1020 17.1 us, packets 2.29 us;250.0;2256.8;4.62
 D levers;2700;bell -0 outputs -0 0 us;250.0;6646.5;1.88
 D levers;2700;bell -0 outputs -0 17.1 us;250.0;6646.5;1.54
 D levers;2700;bell -0 outputs -250 0 us;250.0;6396.5;1.96
@@ -151,25 +182,36 @@ D levers;2700;bell -533 outputs -500 0 us;250.0;5613.5;2.23
 D levers;2700;bell -533 outputs -500 17.1 us;250.0;5613.5;1.70
 D levers;2700;bell -533 outputs -1000 0 us;250.0;5113.5;2.45
 D levers;2700;bell -533 outputs -1000 17.1 us;250.0;5113.5;1.79
-E only the two trips;2700;no logic at all;250.0;5400.0;2.32
+E only the two trips;2700;no logic at all, bell -0;250.0;5400.0;2.32
+E only the two trips;2700;no logic at all, bell -288;250.0;5112.0;2.45
+E only the two trips;2700;no logic at all, bell -533;250.0;4867.0;2.57
 B bench time;2700;0 us;229.9;6646.5;1.73
 B bench time;2700;1.29 us;229.9;6646.5;1.70
 B bench time;2700;2.29 us;229.9;6646.5;1.68
 B bench time;2700;17.1 us;229.9;6646.5;1.46
 B bench time;2700;36 us;229.9;6646.5;1.33
 B bench time;2700;56.9 us;229.9;6646.5;1.25
-C one answer every n cycles;2700;n=1 0 us;229.9;6646.5;1.73
-C one answer every n cycles;2700;n=1 17.1 us;229.9;6646.5;1.46
-C one answer every n cycles;2700;n=2 0 us;229.9;4449.5;2.59
-C one answer every n cycles;2700;n=2 17.1 us;229.9;4449.5;2.10
-C one answer every n cycles;2700;n=5 0 us;229.9;3131.3;3.68
-C one answer every n cycles;2700;n=5 17.1 us;229.9;3131.3;3.14
-C one answer every n cycles;2700;n=10 0 us;229.9;2691.9;4.28
-C one answer every n cycles;2700;n=10 17.1 us;229.9;2691.9;3.86
-C one answer every n cycles;2700;n=100 0 us;229.9;2296.4;5.02
-C one answer every n cycles;2700;n=100 17.1 us;229.9;2296.4;4.95
-C one answer every n cycles;2700;n=1020 0 us;229.9;2256.8;5.10
-C one answer every n cycles;2700;n=1020 17.1 us;229.9;2256.8;5.10
+C one answer every n cycles;2700;n=1 0 us, packets 0 us;229.9;6646.5;1.73
+C one answer every n cycles;2700;n=1 17.1 us, packets 1.29 us;229.9;6646.5;1.45
+C one answer every n cycles;2700;n=1 17.1 us, packets 2.29 us;229.9;6646.5;1.44
+C one answer every n cycles;2700;n=2 0 us, packets 0 us;229.9;4449.5;2.59
+C one answer every n cycles;2700;n=2 17.1 us, packets 1.29 us;229.9;4449.5;2.05
+C one answer every n cycles;2700;n=2 17.1 us, packets 2.29 us;229.9;4449.5;2.02
+C one answer every n cycles;2700;n=5 0 us, packets 0 us;229.9;3131.3;3.68
+C one answer every n cycles;2700;n=5 17.1 us, packets 1.29 us;229.9;3131.3;2.99
+C one answer every n cycles;2700;n=5 17.1 us, packets 2.29 us;229.9;3131.3;2.89
+C one answer every n cycles;2700;n=10 0 us, packets 0 us;229.9;2691.9;4.28
+C one answer every n cycles;2700;n=10 17.1 us, packets 1.29 us;229.9;2691.9;3.61
+C one answer every n cycles;2700;n=10 17.1 us, packets 2.29 us;229.9;2691.9;3.44
+C one answer every n cycles;2700;n=20 0 us, packets 0 us;229.9;2472.2;4.66
+C one answer every n cycles;2700;n=20 17.1 us, packets 1.29 us;229.9;2472.2;4.05
+C one answer every n cycles;2700;n=20 17.1 us, packets 2.29 us;229.9;2472.2;3.83
+C one answer every n cycles;2700;n=100 0 us, packets 0 us;229.9;2296.4;5.02
+C one answer every n cycles;2700;n=100 17.1 us, packets 1.29 us;229.9;2296.4;4.50
+C one answer every n cycles;2700;n=100 17.1 us, packets 2.29 us;229.9;2296.4;4.22
+C one answer every n cycles;2700;n=1020 0 us, packets 0 us;229.9;2256.8;5.10
+C one answer every n cycles;2700;n=1020 17.1 us, packets 1.29 us;229.9;2256.8;4.62
+C one answer every n cycles;2700;n=1020 17.1 us, packets 2.29 us;229.9;2256.8;4.32
 D levers;2700;bell -0 outputs -0 0 us;229.9;6646.5;1.73
 D levers;2700;bell -0 outputs -0 17.1 us;229.9;6646.5;1.46
 D levers;2700;bell -0 outputs -250 0 us;229.9;6396.5;1.80
@@ -194,19 +236,33 @@ D levers;2700;bell -533 outputs -500 0 us;229.9;5613.5;2.05
 D levers;2700;bell -533 outputs -500 17.1 us;229.9;5613.5;1.62
 D levers;2700;bell -533 outputs -1000 0 us;229.9;5113.5;2.25
 D levers;2700;bell -533 outputs -1000 17.1 us;229.9;5113.5;1.71
-E only the two trips;2700;no logic at all;229.9;5400.0;2.13
-F answer in the FPGA;-;lane 0 us;250.0;2064.0;6.07
-F answer in the FPGA;-;lane 1.29 us;250.0;2064.0;5.38
-F answer in the FPGA;-;lane 2.29 us;250.0;2064.0;4.97
-F answer in the FPGA;-;lane 0 us;229.9;2064.0;5.58
-F answer in the FPGA;-;lane 1.29 us;229.9;2064.0;5.00
-F answer in the FPGA;-;lane 2.29 us;229.9;2064.0;4.65
-F answer in the FPGA;-;no-lane 0 us;250.0;2228.0;5.62
-F answer in the FPGA;-;no-lane 1.29 us;250.0;2228.0;5.04
-F answer in the FPGA;-;no-lane 2.29 us;250.0;2228.0;4.68
-F answer in the FPGA;-;no-lane 0 us;229.9;2228.0;5.17
-F answer in the FPGA;-;no-lane 1.29 us;229.9;2228.0;4.68
-F answer in the FPGA;-;no-lane 2.29 us;229.9;2228.0;4.37
+E only the two trips;2700;no logic at all, bell -0;229.9;5400.0;2.13
+E only the two trips;2700;no logic at all, bell -288;229.9;5112.0;2.25
+E only the two trips;2700;no logic at all, bell -533;229.9;4867.0;2.37
+F answer in the FPGA;-;lane 0 us, clock / 1;250.0;2064.0;6.07
+F answer in the FPGA;-;lane 1.29 us, clock / 1;250.0;2064.0;5.38
+F answer in the FPGA;-;lane 2.29 us, clock / 1;250.0;2064.0;4.97
+F answer in the FPGA;-;lane 0 us, clock / 1.15;250.0;2064.0;5.28
+F answer in the FPGA;-;lane 1.29 us, clock / 1.15;250.0;2064.0;4.77
+F answer in the FPGA;-;lane 2.29 us, clock / 1.15;250.0;2064.0;4.45
+F answer in the FPGA;-;lane 0 us, clock / 1;229.9;2064.0;5.58
+F answer in the FPGA;-;lane 1.29 us, clock / 1;229.9;2064.0;5.00
+F answer in the FPGA;-;lane 2.29 us, clock / 1;229.9;2064.0;4.65
+F answer in the FPGA;-;lane 0 us, clock / 1.15;229.9;2064.0;4.85
+F answer in the FPGA;-;lane 1.29 us, clock / 1.15;229.9;2064.0;4.42
+F answer in the FPGA;-;lane 2.29 us, clock / 1.15;229.9;2064.0;4.15
+F answer in the FPGA;-;no-lane 0 us, clock / 1;250.0;2228.0;5.62
+F answer in the FPGA;-;no-lane 1.29 us, clock / 1;250.0;2228.0;5.04
+F answer in the FPGA;-;no-lane 2.29 us, clock / 1;250.0;2228.0;4.68
+F answer in the FPGA;-;no-lane 0 us, clock / 1.15;250.0;2228.0;4.89
+F answer in the FPGA;-;no-lane 1.29 us, clock / 1.15;250.0;2228.0;4.45
+F answer in the FPGA;-;no-lane 2.29 us, clock / 1.15;250.0;2228.0;4.18
+F answer in the FPGA;-;no-lane 0 us, clock / 1;229.9;2228.0;5.17
+F answer in the FPGA;-;no-lane 1.29 us, clock / 1;229.9;2228.0;4.68
+F answer in the FPGA;-;no-lane 2.29 us, clock / 1;229.9;2228.0;4.37
+F answer in the FPGA;-;no-lane 0 us, clock / 1.15;229.9;2228.0;4.50
+F answer in the FPGA;-;no-lane 1.29 us, clock / 1.15;229.9;2228.0;4.13
+F answer in the FPGA;-;no-lane 2.29 us, clock / 1.15;229.9;2228.0;3.90
 G engine that takes no time;-;1.29 us;-;0.0;39.84
 G engine that takes no time;-;2.29 us;-;0.0;22.88
 G engine that takes no time;-;17.1 us;-;0.0;3.93
