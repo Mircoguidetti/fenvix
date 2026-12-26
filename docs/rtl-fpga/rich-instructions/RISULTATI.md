@@ -6,7 +6,7 @@
 @@ANCHE@@
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato (misurato qui):** i cicli di lr10 su 8 FPGA con le istruzioni nuove (compilatore vero, tranne il file finale del programma); lo stesso strumento, con le istruzioni di oggi, rifà esattamente i cicli già misurati (2.064 con la corsia@@PLAIN2@@); ogni valore del programma nuovo di lr10 è uguale a quello di oggi (`results/same-values.txt`); il core e la corsia modificati calcolano giusto in Verilator (`results/circuit-test.txt`).
+- **Verificato (misurato qui):** i cicli di lr10 su 8 FPGA con le istruzioni nuove (compilatore vero, tranne il file finale del programma); lo stesso strumento, con le istruzioni di oggi, rifà esattamente i cicli già misurati (2.064 con la corsia e 2.239 senza); ogni valore del programma nuovo di lr10 è uguale a quello di oggi (`results/same-values.txt`); il core e la corsia modificati calcolano giusto in Verilator (`results/circuit-test.txt`).
 - **STIMATO:** il clock. È Yosys, non Vivado: serve a confrontare due circuiti, non a promettere MHz. Anche lo spazio (LUT) è di Yosys.
 - **NON verificato:** il clock vero con la FPGA piena; che 306 o 324 core più grossi ci stiano; il circuito della corsia veloce che l'altro account sta scrivendo (qui si è usato `corsia-calendario/registri/corsia.v`); la codifica delle istruzioni, il caricatore e il confronto ciclo per ciclo con il chip: non esistono ancora.
 
@@ -19,41 +19,42 @@ Oggi spostare o tagliare dei bit è un'istruzione a sé. Con le nuove, un'istruz
 | | Seme 1 | Seme 2 | Seme 3 | Mediana | Clock perso: foglio / severa | **Resta** |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Con la corsia, 306 core (decide)** | 2.065 → 1.817 (−12,0%) | 2.080 → 1.868 (−10,2%) | 2.064 → 1.856 (−10,1%) | −10,2% | 0 / 0 | **10,2%** |
-| Con la corsia, istruzioni nuove solo nei core | 2.065 → 1.882 (−8,9%) | 2.080 → 1.906 (−8,4%) | 2.064 → 1.921 (−6,9%) | −8,4% | 0 / 8,2 | 8,4%, severa 0,2% |
-| Senza corsia, 324 core | @@N1@@ | @@N2@@ | @@N3@@ | @@NM@@ | 0 / 8,3 | @@NR@@ |
+| Con la corsia, istruzioni nuove solo nei core | 2.065 → 1.882 (−8,9%) | 2.080 → 1.906 (−8,4%) | 2.064 → 1.921 (−6,9%) | −8,4% | 0 / 0 | 8,4% |
+| Senza corsia, 324 core | 2.414 → 2.202 (−8,8%) | 2.228 → 2.000 (−10,2%) | 2.239 → 1.956 (−12,6%) | −10,2% | 0 / 8,3 | 10,2%, severa 2,0% |
 
 Il conto lo fa `table.py`; `table_again.sh` lo rifà per una strada sua e dà gli stessi numeri.
 
 - **Perché −10% e non −14%:** le istruzioni scendono del 14,5%, ma gli altri lavori dei core scendono meno: invii −8,1% (164.051 → 150.820), copie +5,8% (43.374 → 45.893), scritture dello stato uguali (225.177). In tutto −13,2% (4.107.086 → 3.565.246, seme 3). E i core non si riempiono del tutto: nel ciclo da 1.856 il più pieno ne usa 1.718, in quello di oggi da 2.064 ne usa 1.872.
-- **Serve anche nella corsia?** Aiuta: solo nei core normali si guadagna l'8,4%, anche nella corsia il 10,2%. Si può partire dai soli core senza dare istruzioni nuove alla corsia, ma con un limite: la corsia com'è oggi arriva a 4,88 ns (STIMA) e fermerebbe il core nuovo, che arriva a 4,48. Contro i circuiti di oggi non si perde clock. Contro circuiti con l'ALU già spostata si perderebbe l'8,2%, e del guadagno non resterebbe quasi niente, a meno di spostare l'ALU anche nella corsia.
-  L'8,4% è prudente: la scelta di cosa mettere nella corsia non è stata rifatta per quel caso.
+- **Serve anche nella corsia?** Aiuta: solo nei core normali si guadagna l'8,4%, anche nella corsia il 10,2%. L'8,4% è prudente: la scelta di cosa mettere nella corsia non è stata rifatta per quel caso.
+@@JOINED@@
 - **Che cosa vuol dire per il 5,5×** (109,8 kHz: 5,5 volte i 19,96 di Verilator): cicli × 109,8 kHz. Con la corsia: 1.856 cicli → 204 MHz, contro 2.065 → 227 di oggi. CALCOLO sui cicli misurati, con lo scambio previsto di 1.919 cicli.
 
 ## 3. Clock (STIMA di Yosys, filo a 0,3 ns)
 | Circuito | Oggi | Oggi con l'ALU spostata | Con il passo in più, forma migliore |
 | --- | --- | --- | --- |
 | Core, 5 stadi | 5,42 ns | 4,11 ns | 4,48 ns |
-| Corsia, Lf 4 | 4,88 ns | 4,48 ns | 4,48 ns |
+| Corsia, Lf 4 | 4,48 ns | 4,48 ns | 4,48 ns |
 
-- **Il passo in più, messo prima dell'ALU nello stesso stadio, costa caro:** 7,82 ns nel core, 6,88 nella corsia. Ci sta senza perdere clock solo se l'ALU va in uno stadio che oggi è vuoto. L'attesa resta di 5 e 4 cicli.
-- **Quanto si perde:** con la corsia il clock lo fa il più lento dei due circuiti. Nella lettura del foglio (oggi = i circuiti come sono) 0%; in quella severa (oggi con l'ALU già spostata) 0%, perché la corsia si ferma a 4,48 in tutti e due i casi. Senza corsia: 0% e 8,3%.
+- **Il passo in più, messo prima dell'ALU nello stesso stadio, costa caro:** 7,82 ns nel core, 7,40 nella corsia. Ci sta senza perdere clock solo se l'ALU va in uno stadio che oggi è vuoto. L'attesa resta di 5 e 4 cicli.
+- **Quanto si perde:** con la corsia il clock lo fa il più lento dei due circuiti. Nella lettura del foglio (oggi = i circuiti come sono) 0%; in quella severa (oggi con l'ALU già spostata) 0%, perché la corsia si ferma a 4,48 in tutti i casi. Senza corsia: 0% e 8,3%, cioè nella lettura severa resterebbe solo il 2,0%.
 - **Attenzione:** l'ALU spostata si può fare anche senza istruzioni nuove. Quel guadagno di clock non è merito loro e qui non è contato.
+- **Quanto è fine questa stima:** un livello di logica in più o in meno vale circa 0,4 ns, l'8%. La corsia di oggi in una prima misura, senza registri agli ingressi, dava 4,88 ns; con i registri, com'è nel circuito vero, dà 4,48 (`results/longest-path-lane-no-inputs.txt`). La lettura severa sta tutta dentro questo margine: la decide solo la sintesi vera.
 
 ## 4. Che cosa costa
-- **Spazio (STIMA di Yosys): è il rischio più grosso.** Ogni core passa da 1.376 a 1.550 LUT di logica (+174), la corsia da 20.072 a 22.537. Sono circa 56.000 LUT in più, 5,4 punti, sia con 324 core sia con 306 e la corsia. A 324 core le LUT sono già all'81-83,5% (`../fewer-bram/RISULTATI.md`): si arriva all'86-89%, appena sotto la soglia del 90% che usiamo. Con la corsia il totale non è ancora contato da nessuno. Lo dice solo la sintesi vera.
+- **Spazio (STIMA di Yosys): è il rischio più grosso.** Ogni core passa da 1.376 a 1.550 LUT di logica (+174), la corsia da circa 20.000 a 21.100-22.500. Sono circa 56.000 LUT in più, 5,4 punti, sia con 324 core sia con 306 e la corsia. A 324 core le LUT sono già all'81-83,5% (`../fewer-bram/RISULTATI.md`): si arriva all'86-89%, appena sotto la soglia del 90% che usiamo. Con la corsia il totale non è ancora contato da nessuno. Lo dice solo la sintesi vera.
 - **Programma:** l'istruzione più larga del core chiede 67 bit invece di 64. Sta nei 72 di una riga di URAM, ma cambiano file del programma, caricatore e programma host. Nella corsia il MUX usa tutti i 18 bit liberi; per la LUT ne manca uno, che si recupera scrivendo insieme inizio, larghezza e posizione.
 - **Tabella delle LUT:** le 32 voci bastano solo se il compilatore rimette in ordine le sorgenti (`rich.normal`). Senza, su lr10 ne servono 38.
 
 ## 5. Che cosa propongo (*deciso da Claude, da rivedere*)
 1. **Fare il lavoro intero**, dopo che il circuito della corsia è su `claude/agenti`: tocca `fnx4_core.sv` e `fnx4_alu.sv`, gli stessi file. Il foglio stima 8-12 giorni per modello e compilatore; contratto e circuito non sono mai stati stimati.
-2. **Dirlo adesso a chi sta scrivendo il circuito della corsia:** spostare la sua ALU nello stadio vuoto costa poco finché il circuito è aperto, e serve sia al clock sia a queste istruzioni. Le istruzioni nuove nella corsia possono venire dopo.
+2. **Dirlo adesso a chi sta scrivendo il circuito della corsia:** l'istruzione nuova ci sta senza perdere clock solo se l'ALU della corsia passa nello stadio che oggi è vuoto (7,40 ns dov'è adesso, 4,48 spostata). Farlo mentre il circuito è aperto costa meno che riaprirlo.
 3. **Prima di tutto contare lo spazio** di 306 core con la corsia e il passo nuovo: se non ci sta, il guadagno non si può usare.
-4. **Spostare l'ALU nello stadio vuoto conviene comunque**, anche senza istruzioni nuove (STIMA: 5,42 → 4,11 ns nel core). È da passare a chi lavora sul clock.
+4. **Spostare l'ALU del core nello stadio vuoto conviene comunque**, anche senza istruzioni nuove (STIMA: 5,42 → 4,11 ns nel core). È da passare a chi lavora sul clock.
 
 ## 6. Prove
 | Prova | Esito |
 | --- | --- |
-| `measure.py`, istruzioni di oggi, lr10 | @@PL@@ |
+| `measure.py`, istruzioni di oggi, lr10 | 2.064 con la corsia e 2.239 senza (seme 3): identici a quelli già misurati |
 | `same_values.py`: ogni istruzione di lr10 riparte da sorgenti a caso | 8 FPGA su 8, tutti i valori giusti, per `rich` e per "solo nei core" (seme 3). Guasti messi apposta visti: 798 su 800 e 800 su 800. Fra il 5,5 e il 6,8% delle istruzioni nuove legge un passo che c'è ancora: lì la sorgente è quel passo su un valore a caso, e i guasti non ci sono messi perché spesso non cambiano niente. I riporti non passano da qui: si controlla che le istruzioni con riporto siano rimaste uguali |
 | `rich.check_schedule`: ogni valore è nel core quando si legge | circa 8 milioni di letture per compilazione, 0 errori |
 | `tests.py`: 194 chip piccoli a caso | `plain` uguale al compilatore di `multi-fpga` in tutti; tutti i tipi di guasto visti |

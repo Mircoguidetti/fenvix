@@ -95,6 +95,15 @@ def main():
                 x = statistics.median(fewer.values()) - k
                 print(f'   {reading}: median {100 * statistics.median(fewer.values()):.1f} % - clock {100 * k:.1f} % = {100 * x:.1f} %: {verdict(x)}' + ('   <- decides' if (kind, what, reading) == ('lane', 'rich', 'sheet') else ''))
 
+    # what a better compiler gives without a new circuit is not a merit of the new instructions: the rule does not look at this, the sheet writes it beside
+    have = [s for s in SEEDS if ('lane', 'joined', s) in new]
+    for s in have:
+        print(f'lane joined seed {s}: {today["lane", s]} -> {new["lane", "joined", s]["cycles"]} ({100 * (new["lane", "joined", s]["cycles"] / today["lane", s] - 1):+.1f} %) with the instructions of today')
+    for what in 'rich', 'rich-cores':
+        if len(have) == len(SEEDS) and all(('lane', what, s) in new for s in SEEDS):
+            less = [1 - new['lane', what, s]['cycles'] / new['lane', 'joined', s]['cycles'] for s in SEEDS]
+            print(f'lane {what} against joined: ' + ', '.join(f'{-100 * x:+.1f} %' for x in less) + f', median {-100 * statistics.median(less):+.1f} %')
+
 
 if __name__ == '__main__':
     main()
