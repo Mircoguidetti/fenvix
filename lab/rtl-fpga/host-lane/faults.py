@@ -87,11 +87,12 @@ faults.FAULTS = [
     ('the batches: the lane counted at s + Lf', 'words', 'check.c', 'if (t + p->L > *last) *last = t + p->L;', 'if (t + p->Lf > *last) *last = t + p->Lf;'),
     ('the collection: without the values of the lane', 'words', 'image.c', '  for (uint32_t c = 0; c <= p->cores; c++) {\n    const struct core *q', '  for (uint32_t c = 0; c < p->cores; c++) {\n    const struct core *q'),
 ]
-# Not in the list, because nobody could see them: each of these is looked at twice, by the core of the host program and by check.c, and the outcome is the same:
-# NX x NY over 2,047; the number of slots; a program past the end of the file; a name over register 2,047 of a core, or in a lane that is not there. These two,
-# `isa` 6 and the text of `isa` 105 are seen by the tests of the core, `run_tests.py lane`.
-# And `v->lane = NULL` at the end of program(): the core gives the lane again before every program of isa 5; it is there for who would forget.
-# And the bank of the ports for a SEND of a core to the lane (K7): in an instruction of a core `rd` has 11 bits, so it cannot say another one.
+# Not in the list, because the tests of this folder cannot see them: each is looked at twice, by the core of the host program and by check.c, and the outcome is the
+# same: NX x NY over 2,047; the number of slots; a program past the end of the file; a name over register 2,047 of a core, or in a lane that is not there; `isa` 6; the text
+# of `isa` 105. The tests of the core, `run_tests.py lane`, see all seven.
+# Nobody can see two more:
+# `v->lane = NULL` at the end of program(): the core gives the lane again before every program of isa 5; it is there for who would forget.
+# the bank of the ports for a SEND of a core to the lane (K7): in an instruction of a core `rd` has 11 bits, so it cannot say another one.
 
 if __name__ == '__main__':
     sys.exit(faults.main())

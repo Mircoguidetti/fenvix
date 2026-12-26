@@ -22,7 +22,7 @@ TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'images', 'pieces'
          'reset': ['reset.py', '--cases', '6', '--processes', '1', '--one'],
          'map': ['map.py', '--groups', 'cl', 'rereads'],
          'ring': ['map.py', '--groups', 'ring'],
-         'pause': ['runs.py', '--sequences', '40', '--first', '540', '--processes', '1', '--one'],
+         'pause': ['runs.py', '--sequences', '40', '--first', '2720', '--processes', '1', '--one'],
          'dead': ['cl.py', '--sequences', '6', '--first', '30000', '--processes', '1', '--one', '--often', 'dead_state'],
          'loads': ['cl.py', '--sequences', '6', '--first', '30000', '--processes', '1', '--one', '--often', 'bad_loads'],
          'lost': ['cl.py', '--sequences', '24', '--first', '61000', '--processes', '1', '--one', '--often', 'lost_access'],
