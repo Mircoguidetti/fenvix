@@ -53,6 +53,8 @@ def main(clones):
             ok = r['B'] == '-' and r['C'] in ('non serve', 'no')
         else:
             ok = r['A'] in '12' and r['B'] in ('stesso', 'dopo', 'lento') and r['C'] in ANSWERS
+        if r['reads_back'] not in ('yes', '-') or (r['reads_back'] == 'yes' and r['C'] != 'sì'):
+            ok = False
         if not ok:
             errors.append(f'{who}: votes {r["A"]} {r["B"]} {r["C"]} are outside the rules')
     named = collections.defaultdict(list)
@@ -77,7 +79,8 @@ def main(clones):
         c = collections.Counter(r['C'] for r in dep)
         b = collections.Counter(r['B'] for r in dep)
         print(f'{kind};drivers;{len(mine)};depend;{len(dep)};A1;{sum(r["A"] == "1" for r in dep)};A2;{sum(r["A"] == "2" for r in dep)}'
-              f';stesso;{b["stesso"]};dopo;{b["dopo"]};lento;{b["lento"]}' + ''.join(f';{k};{c[k]}' for k in ANSWERS))
+              f';stesso;{b["stesso"]};dopo;{b["dopo"]};lento;{b["lento"]}' + ''.join(f';{k};{c[k]}' for k in ANSWERS)
+              + f';reads_back;{sum(r["reads_back"] == "yes" for r in dep)}')
     return bool(errors)
 
 

@@ -55,6 +55,13 @@ La prima rilettura (seme 20261226) ha dato voti diversi su A per 3 piloti su 24 
 - **Il piedino che il banco trasforma in un `force` dentro il chip** è `no`, anche se il pilota scrive un piedino normale.
 - **`lento` si unisce a `dopo`** nei totali: distinguerli vuol dire contare i registri di ogni banco, le due letture non sono d'accordo, e il conto di §5 dà loro la stessa velocità.
 
+### Dopo la seconda rilettura: si cambia metodo (26/12/2026)
+La seconda rilettura ha dato A diverso per 9 piloti su 24 (38%), B per 5 (21%), C per 7 (29%): ancora sopra il limite. Una terza rilettura uguale non servirebbe, perché quasi tutte le differenze sono la stessa domanda, che le regole non facevano: **il pilota risponde per conto suo sui fili, o conta anche che il test legge un valore e sceglie l'operazione dopo?** Quindi:
+- **Il voto riguarda i fili.** La scelta dell'operazione dopo si segna a parte: colonna `reads_back` = `yes` quando il pilota riporta al test un valore letto dal chip, con C = `sì`. I totali di C si danno in due modi, contando quei piloti come `sì` e come `fermata`.
+- **Un pilota avvolto da un altro che è già in elenco** vota da solo: altrimenti lo stesso lavoro si conta due volte (`PcieIfSource` dentro `PcieIfDevice`).
+- Quando la seconda lettura aveva ragione, o il dubbio restava, è passato il suo voto: 7 piloti cambiati (due di quelli, `uvma_axi_aw` e `uvma_axi_w`, non erano fra i 24: hanno lo stesso codice di `uvma_axi_ar`).
+- **Il numero che si usa è "almeno N dipendono".** Nelle due riletture, 48 piloti in tutto, lo scarto fra "dipende" e "non dipende" è di 5, e tutti e 5 erano 0 per me e almeno 1 per chi rileggeva: mai il contrario. Due restano a 0 (`kv_write_driver`, `pv_write_driver`: solo una sequenza particolare aspetta un'altra interfaccia).
+
 ## 5. Il conto della velocità
 - **Cicli:** `cycles` e `cycles_reactive` presi dalle 60 righe vere di `lab/rtl-fpga/multi-fpga/github/results/run2-86c3a8fd2.txt`. `cycles_reactive` è STIMATO dal compilatore: ultima uscita + stadi + 2 scambi + 1 − primo ingresso, più un passo di pausa non pieno. Mediana ed estremi, separati per lo scambio previsto (1.919, i numeri principali) e lento (2.700).
 - **Il tempo del banco:** quel conto lo mette a 1 ciclo. Qui si aggiunge, da tutte e due le parti, quello MISURATO nel repository. Per UVM attaccato ai segnali: 56,9 µs per ciclo, o 17,1 corretto (`../uvm-packets/RISULTATI.md` §4). Per cocotb attivo a ogni ciclo: `lab/rtl-fpga/cocotb-k0/`. I 1,29-2,29 µs di `../uvm-attach/` valgono solo quando la risposta è nella FPGA.

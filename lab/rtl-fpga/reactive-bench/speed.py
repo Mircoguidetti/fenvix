@@ -1,0 +1,66 @@
+"""Speed of lr10 on 8 FPGAs, in times Verilator, when the test bench answers at every cycle.
+
+usage: python speed.py [RUN]   -> CSV on stdout: table;exchange;case;clock_mhz;value;speed
+RUN is the text of the compile run with the 60 RESULT rows (default: run2 of multi-fpga).
+`cycles` and `cycles_reactive` are ESTIMATED by the compiler, clocks are ESTIMATED, the time of Verilator and of the benches is MEASURED.
+speed.awk computes the same tables without this program; `diff` must find nothing.
+"""
+import json
+import pathlib
+import statistics
+import sys
+
+RUN = pathlib.Path(__file__).parent / '../multi-fpga/github/results/run2-86c3a8fd2.txt'
+VERILATOR = 1000 / 19.96                    # us for one cycle of the chip: 19.96 kHz on 64 cores
+CLOCKS = 250.0, 229.9                       # MHz: the aim, the highest seen
+BENCHES = 0.0, 1.29, 2.29, 17.1, 36.0, 56.9  # us for one cycle of the chip: see RISULTATI.md
+EVERY = 1, 2, 5, 10, 100, 1020              # cycles of the chip between two answers of the computer
+BEST = {'lane': 2064, 'no-lane': 2228}      # the best programs saved so far
+
+
+def speed(cycles, clock, bench=0.0):
+    return (VERILATOR + bench) / (cycles / clock + bench)
+
+
+def main(run):
+    rows = [json.loads(l[l.index('{'):]) for l in open(run) if l.startswith('RESULT ')]
+    out = [('table', 'exchange', 'case', 'clock_mhz', 'value', 'speed')]
+    for exchange in 1919, 2700:
+        mine = [r for r in rows if r['exchange'] == exchange]
+        assert len(mine) == 30
+        middle = {}
+        for name in 'cycles', 'cycles_reactive':
+            values = sorted(r[name] for r in mine)
+            middle[name] = statistics.median(values)
+            for case, v in ('lowest', values[0]), ('median', middle[name]), ('highest', values[-1]):
+                out += [('A ' + name, exchange, case, c, v, speed(v, c)) for c in CLOCKS]
+        fast, slow = middle['cycles'], middle['cycles_reactive']
+        for c in CLOCKS:
+            for b in BENCHES:
+                out.append(('B bench time', exchange, f'{b:g} us', c, slow, speed(slow, c, b)))
+            for n in EVERY:
+                for b in 0.0, 17.1:         # the bench works only when it answers, for us and for Verilator
+                    mean = fast + (slow - fast) / n
+                    out.append(('C one answer every n cycles', exchange, f'n={n} {b:g} us', c, mean, speed(mean, c, b / n)))
+            for saved in 0, 288, 533:       # reading without the bell, on one of the two trips
+                for earlier in 0, 250, 500, 1000:
+                    v = max(slow - saved - earlier, fast)
+                    for b in 0.0, 17.1:
+                        out.append(('D levers', exchange, f'bell -{saved} outputs -{earlier} {b:g} us', c, v, speed(v, c, b)))
+            out.append(('E only the two trips', exchange, 'no logic at all', c, 2 * exchange, speed(2 * exchange, c)))
+    for name, v in BEST.items():
+        for c in CLOCKS:
+            for b in 0.0, 1.29, 2.29:
+                out.append(('F answer in the FPGA', '-', f'{name} {b:g} us', c, v, speed(v, c, b)))
+    for b in BENCHES[1:]:
+        out.append(('G engine that takes no time', '-', f'{b:g} us', '-', 0, speed(0, 1, b)))
+    for aim in 4.0, 5.5:
+        for b in BENCHES:
+            for c in CLOCKS:                # below zero: no engine is fast enough
+                out.append((f'H cycles allowed for {aim:g}x', '-', f'{b:g} us', c, ((VERILATOR + b) / aim - b) * c, aim))
+    for r in out:
+        print(';'.join(f'{x:.1f}' if i == 4 and isinstance(x, (int, float)) else f'{x:.2f}' if i == 5 and isinstance(x, float) else str(x) for i, x in enumerate(r)))
+
+
+if __name__ == '__main__':
+    main(*(sys.argv[1:] or [RUN]))
