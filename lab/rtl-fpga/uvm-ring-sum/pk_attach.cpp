@@ -187,6 +187,11 @@ struct Attach {
         last = c;
     }
 
+    void give_up(Agent &g, const std::string &who) const {
+        if (!g.lost_places) printf("RINGS %s not checked any more from cycle %u: the chip made a request cover another one that was still to be read\n", who.c_str(), cycle);
+        g.lost_places = true;
+    }
+
     // Third defence: the sum that the logic kept while it wrote the ring. It comes with the pointers, so it belongs to this same stop; it is compared even if nothing is new.
     void same_sums(const std::vector<std::string> &base) {
         for (int a = 0; a < agents; a++) for (int r = 0; r < (a < 2 ? 1 : 2); r++) {
@@ -194,10 +199,8 @@ struct Attach {
             if (g.lost_places) continue;
             compared++;
             if (now_of(base[a] + (a < 2 ? "e_sum/sum" : r ? "d_sum/sum" : "c_sum/sum")) == g.sum[r]) continue;
-            if (g.mixed) {
-                g.lost_places = true;
-                printf("RINGS %s not checked any more from cycle %u: the chip made a request cover another one that was still to be read\n", base[a].c_str(), cycle);
-            } else throw Broken{base[a] + (a < 2 ? "event" : r ? "D" : "C") + ": the records read up to cycle " + std::to_string(cycle) + " do not have the sum of the ring"};
+            if (g.mixed) give_up(g, base[a]);
+            else throw Broken{base[a] + (a < 2 ? "event" : r ? "D" : "C") + ": the records read up to cycle " + std::to_string(cycle) + " do not have the sum of the ring"};
         }
     }
 
@@ -220,6 +223,10 @@ struct Attach {
                 g.mixed = ring_sums && now_of(b + "mixed");
                 g.out_of_step |= (now_of(b + "err") & 0x980) != 0;       // after errors 7, 8 and 11 requests and answers may not be in order any more: only the sum says if they are right
                 const uint32_t n = ((uint32_t)now_of(b + "ep") - g.seen[0]) & (2 * SLOTS - 1);
+                const uint32_t done_to = ((uint32_t)now_of(b + "dp") - (uint32_t)now_of(b + "d_valid")) & (2 * SLOTS - 1), over = (done_to - g.free_to) & (2 * SLOTS - 1);
+                // More answers than places since the last stop: only when 128 requests have been without an answer (each after the first 62 is an error 11 and a stop) and the logic, that
+                // counts them up to 127, has taken the full table for an empty one. The two pointers say it together; a fault of the link on one of them is not enough.
+                if (n > SLOTS && over + 2 > SLOTS && g.out_of_step) give_up(g, b);
                 for (uint32_t i = 0; i < n; i++) {
                     Bus x{a, g.seen[0] + i, 0, 0, 0};
                     const int s = (int)(x.index % SLOTS);   // answers go in order, so the slot is almost always this one
@@ -228,7 +235,6 @@ struct Attach {
                     br.push_back(x);
                 }
                 g.seen[0] += n;
-                const uint32_t done_to = ((uint32_t)now_of(b + "dp") - (uint32_t)now_of(b + "d_valid")) & (2 * SLOTS - 1);
                 if ((((uint32_t)now_of(b + "ap") - g.free_to) & (2 * SLOTS - 1)) >= SLOTS - 2 && done_to != g.free_to) table = true;
                 g.free_to = done_to;
                 open_n[a] = __builtin_popcountll(now_of(b + "o_v"));
@@ -287,7 +293,7 @@ struct Attach {
             const uint32_t *h = moved[i] ? at(extra, moved[i] - 1) : at(q, x.head);
             const uint32_t event = (uint32_t)bits(at(q, x.event), 6, 32), request = (uint32_t)bits(h, 56, 32);
             Agent &g = agent[x.a];
-            in_time(event, g.last[0], base[x.a] + "event");
+            if (!g.lost_places) in_time(event, g.last[0], base[x.a] + "event");
             if (checks && !g.out_of_step && (request > event || (!moved[i] && request <= g.last_request)))
                 throw Broken{base[x.a] + ": a request of cycle " + std::to_string(request) + " answered at " + std::to_string(event) + ", after one of cycle " + std::to_string(g.last_request)};
             if (!moved[i]) g.last_request = request;

@@ -13,7 +13,7 @@ seq 1 2002 | xargs -P "${PAR:-4}" -n25 bash -c 'for s; do "$T" 4 "$s" 3000 40 > 
 told=$(cat "$W"/story.* | grep -c '^GOOD' || true); given=$(cat "$W"/story.* | grep -oE '[0-9]+ buses given up' | awk '{n += $1} END {print n + 0}')
 echo "stories: $told good of 2002; $given buses given up because the chip covered a place that was still to be read" >> "$OUT"; cat "$W"/story.* | grep -E '^BAD|^BIT|FALSE ALARM|MISSED [1-9]' | head -20 >> "$OUT" || true
 # every kind of fault and every rare case must have come up, or the runs prove nothing about it
-few=$(awk '/^  FAULT/ {split($0, x, " [|] "); sub(/tried /, "", x[2]); if (x[2] + 0 < 20) print "few faults:" x[1]}
-  /^GOOD/ {for (i = 1; i < NF; i++) {if ($(i+1) == "messages") l += $i; if ($(i+1) == "of" && $(i+2) == "a" && $(i+3) == "bus") p += $i; if ($(i+1) == "answers") n += $i; if ($(i+1) == "stops" && $(i+4) == "full") f += $i; if ($2 == "mode" && $3 == 3 && $(i+1) == "stops" && $(i+3) == "a" && $(i+4) == "bus" && $(i+5) == "not") c += $i}}
-  END {if (!(l * p * n * f * c)) print "a rare case never came up: long", l, "long on a bus", p, "answer in the same cycle", n, "full ring", f, "a bus without places", c}' "$OUT"); [ -z "$few" ] || echo "$few"
+few=$(awk '/^  FAULT/ {kinds++; split($0, x, " [|] "); sub(/tried /, "", x[2]); if (x[2] + 0 < 20) print "few faults:" x[1]}
+  /^GOOD/ {for (i = 1; i < NF; i++) {if ($(i+1) == "messages") l += $i; if ($(i+1) == "of" && $(i+2) == "a" && $(i+3) == "bus") p += $i; if ($(i+1) == "answers") n += $i; if ($(i+1) == "stops" && $(i+4) == "full") f += $i; if ($i == "buses" && $(i+1) ~ /^[89a-f]..,/) c++}}
+  END {if (kinds != 17) print "kinds of fault tried:", kinds + 0; if (!(l * p * n * f * c)) print "a rare case never came up: long", l, "long on a bus", p, "answer in the same cycle", n, "full ring", f, "error 11, no place left", c}' "$OUT"); [ -z "$few" ] || echo "$few"
 good=$(grep -c '^GOOD' "$OUT"); echo "good runs: $good of $((4 * $5))"; [ "$good" = $((4 * $5)) ] && ! grep -qE '^(BAD|DIFFERENT)' "$OUT" && [ -z "$few" ] && [ "$told" = 2002 ] && [ "$given" -ge 40 ]

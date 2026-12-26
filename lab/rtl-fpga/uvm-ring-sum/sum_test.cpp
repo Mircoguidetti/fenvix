@@ -112,7 +112,7 @@ struct Bus {
     void put(const std::string &n, uint64_t x) { s[n].put(0, 0, (uint32_t)x); s[n].put(0, 1, (uint32_t)(x >> 32)); }
     // MODE 4, stories. The first ones are fixed: number 0 is used again while it is open, so the checks of the answers lag behind the answers; then the chip sends requests until a place is
     // written again before its own answer is recorded. 1: the new request is left halfway. 2: it ends in the same cycle in which the answer is recorded.
-    // 3: the new request is late as well, and is covered in its turn. From 4 on, odd: the same idea
+    // 3: the new request is late as well, and is covered in its turn. 4: more answers than places between two stops. From 5 on, odd: the same idea
     // with everything drawn: how many requests, which number is used again, the lengths, how many answers are taken, and the two channels as they come at the end. Even: the chip now takes
     // few answers and sends requests until almost no place is left, now takes some, with numbers used again and lengths of every kind.
     int sent = 0, beat = 0;
@@ -144,6 +144,10 @@ struct Bus {
             b.opcode = part ? 0 : 4; b.size = n == 1 || n == 9 || n == 65 || n == 72 || part ? 6 : 3;
             b.source = (uint64_t)(n == 0 || n == 9 ? 0 : n == 1 ? 5 : n == 64 || n == 72 ? 11 : n == 65 ? 10 : n < 5 ? n : n < 9 ? n + 1 : 12 + n % 4);
             b.valid = part ? step >= 8 && beat < 3 : n < SEND[step]; b.ready = over < HOLD[step]; b.data = dice();
+        } else if (which == 4) {                // 128 requests and no answer taken, so the logic takes the full table for an empty one; then a request and an answer in every cycle
+            b.size = 3; b.source = (uint64_t)sent % 16;
+            if (sent >= 128) after++;
+            b.ready = after > 0; b.valid = sent < 128 || (after > 12 && sent < 200); b.data = dice();
         } else if (which % 2) {
             if (!goal || sent >= slow + 67) {                                   // the late answer is the one of request slow; when its story is over, another one begins
                 again = sent + (long)(dice() % 4); slow = again + 1 + (long)one_in(4); goal = slow + 3 + (long)(dice() % 8); hold = slow + 2 + (long)(dice() % (uint64_t)(goal - slow - 1));
@@ -170,7 +174,7 @@ struct Bus {
         }
         for (const char *f : {"valid", "opcode", "param", "size", "source", "address", "mask", "data", "corrupt"}) put(std::string("a_") + f, field(b, f));
         put("d_ready", b.ready);
-        if (which < 4 && b.valid && see("a_ready")) { if (sent == (which == 1 ? 65 : which == 3 ? 129 : -1)) beat++; else sent++; }
+        if (which < 5 && b.valid && see("a_ready")) { if (sent == (which == 1 ? 65 : which == 3 ? 129 : -1)) beat++; else sent++; }
     }
     static uint64_t address_of(int size) { return (0x80000000u | (dice() & 0x1ffff)) & ~low(size); }
     void drive(int dirt, bool flood) {
@@ -350,6 +354,7 @@ int main(int argc, char **argv) {
     std::function<void(const Message &, Message &)> spoil;
     auto get = [&](Message &q) {
         Message a;
+        A.trips++;
         a.head.kind = q.head.kind;
         if (q.head.kind == HELLO) for (auto &n : A.names) {
             const bool port = n.what == "stop" || n.what == "pulse" || n.what == "input";
@@ -409,7 +414,7 @@ int main(int argc, char **argv) {
                 while (w-- > 0) pk_give_ready(b, (long long)(mode >= 3 ? ~0ull : dice() | dice()));
                 while (x-- > 0) pk_give_delay(b, one_in(3) ? 0 : (int)(dice() % 30));
             }
-            A.every = one_in(4) ? -8 : one_in(3) ? -1000 : -60;
+            A.every = mode == 4 && atol(argv[2]) == 4 ? 0 : one_in(4) ? -8 : one_in(3) ? -1000 : -60;
             const auto agents_before = A.agent;
             std::map<std::pair<uint32_t, uint32_t>, std::vector<uint32_t>> fresh;
             std::vector<Packet> news;                                       // records of the cores, in order
@@ -490,7 +495,7 @@ int main(int argc, char **argv) {
             for (auto &f : fresh) lap[f.first] = f.second;      // now what was read is one lap old for the next one
         }
     } catch (Broken &x) { printf("FALSE ALARM at cycle %u: %s\n", A.cycle, x.text.c_str()); bad = 1; }
-    if (mode == 4 && atol(argv[2]) < 4 && doubts != 1) bad = 1;                                   // the story did not happen
+    if (mode == 4 && atol(argv[2]) < 5 && doubts != 1) bad = 1;                                   // the story did not happen
     if (A.cycle < cycles || !A.compared || cycles < 1) bad = 1;              // nothing tried is not a good run
     printf("%s mode %d seed %s: %u cycles, %llu stops, %llu records summed, %llu sums compared | in the traffic: %ld stops with an error, %ld messages of a core and %ld of a bus too long, %ld answers in the cycle of the request, "
            "%ld stops with a full ring, stops halfway through a message C %ld D %ld, request %ld, answer %ld, %ld stops with a bus not checked any more, %ld buses given up, kinds of error: buses %llx, cores %llx\n", bad ? "BAD" : "GOOD", mode, argv[2], A.cycle, (unsigned long long)A.stops,
