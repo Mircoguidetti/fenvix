@@ -1,0 +1,1 @@
+module top(input clk, input [199:0] a, input signed [70:0] b, output logic [199:0] y, output signed [70:0] z, output o); always_ff @(posedge clk) y <= a ^ {3{b}}; assign z = b >>> 5; assign o = ^y; endmodule

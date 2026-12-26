@@ -1,0 +1,1 @@
+module r4(input clk, input [2:0] i, input [7:0] d, output logic [3:0][5:0] v); typedef struct packed {logic [1:0] t; logic [5:0] b;} e_t; e_t [3:0] e; for (genvar g = 0; g < 4; g++) begin always_ff @(posedge clk) if (i < 6) e[g].b[i] <= d[g]; always_ff @(posedge clk) e[g].t <= d[g+:2]; assign v[g] = e[g].b ^ e[g].t; end endmodule

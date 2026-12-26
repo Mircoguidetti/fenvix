@@ -1,0 +1,1 @@
+module top(input clk, input [0:7] a, input [9:3] b, output logic [0:7] y, output [-1:-6] z); always_ff @(posedge clk) y[1:4] <= a[2:5]; always_ff @(posedge clk) {y[0], y[5:7]} <= b[7:4]; assign z = {b[9:7], a[0:2]}; endmodule

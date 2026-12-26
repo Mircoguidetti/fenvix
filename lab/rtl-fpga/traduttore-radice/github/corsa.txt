@@ -1,7 +1,55 @@
 # one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | past COUNT SEED | variants | other known | other COUNT SEED GENERATOR | standard KIND SEED FILES | typed KIND SEED COUNT | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# thirty-first run (26/12/2026): what is known, on the corrections of the twenty-seventh reading, before the new circuits of the thirty-second
+# thirty-second run (26/12/2026), quick: the corrections of the twenty-seventh reading. The whole one is corsa_intera.txt
 plain all
 known
+scale
+past 480 370000000
 variants
 other known
+other 200 370100000 r_forms
+standard all 370200000 2
+standard place 370250000 6
+standard name 370260000 6
+standard path 370270000 4
+standard cast 370280000 6
+standard early 370290000 6
+standard default 370295000 12
+standard twice 370220000 12
+standard truth 370230000 12
 table all
+value constants 373000000 12
+value running 373100000 12
+value functions 373200000 12
+typed all 372000000 80
+fuzz 4000 370300000 r_empty
+fuzz 2000 370400000 r_whole
+fuzz 1000 370500000 r_forms
+fuzz 1500 370600000 r_const
+fuzz 1000 370700000 w16b
+fuzz 1000 370800000 p_ring
+fuzz 2000 370900000 p_start
+fuzz 1000 371000000 p_same
+fuzz 1000 371100000 p_soc
+fuzz 1000 371200000 p_begin
+fuzz 1000 371300000 init
+fuzz 1000 371400000 p_div
+fuzz 1000 371500000 p_mem
+fuzz 1000 371600000
+fuzz 1000 371800000 first
+fuzz 3000 374000000 idle
+fuzz 3000 374500000 given
+fuzz 1000 374510000 n_pow
+fuzz 1000 374520000 hb
+fuzz 1000 374530000 hc
+fuzz 1000 374540000 hd
+fuzz 1000 374550000 hs
+fuzz 1000 374560000 hz
+fuzz 1000 374570000 g_d
+fuzz 1000 374580000 g_e
+fuzz 3000 375000000 beyond
+fuzz 1000 375100000 s_core
+fuzz 1000 375200000 s_idle
+fuzz 1000 375300000 s_still
+fuzz 1000 375400000 s_wide
+plain on
+graph 1500 371700000

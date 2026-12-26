@@ -1,0 +1,1 @@
+module b9(input cc, ca, en, output logic [7:0] o, p); logic l0; always_latch if (!en) l0 = cc; wire g = en & l0; logic t; always_ff @(posedge g) t <= ~t; always_ff @(posedge t) o <= o + 1; always_ff @(posedge ca) p <= o; endmodule

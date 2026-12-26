@@ -1,0 +1,1 @@
+module fd(input clk, input [2:0] i, input [7:0] d, output logic [23:0] v); for (genvar g = 0; g < 4; g++) always_ff @(posedge clk) for (int k = 0; k < 6; k++) if (i == k) v[g*6 + k] <= d[g]; endmodule

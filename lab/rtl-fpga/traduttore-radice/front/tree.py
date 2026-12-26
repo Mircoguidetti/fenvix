@@ -14,6 +14,7 @@ import cxx
 
 OPTIONS = ["--public-flat-rw", "--x-initial", "0", "--x-assign", "0", "--no-timing", "-Wno-fatal", "-Wno-lint", "-Wno-style", "-fno-life-post"]   # what the reference of the project uses; the pass LifePost is off because with public variables Verilator 5.054 gives wrong values there (casi/giro9/F_lifepost.sv)
 KEYWORDS = {"integer": 32, "int": 32, "time": 64, "longint": 64, "shortint": 16, "byte": 8, "logic": 1, "bit": 1, "LOGIC_IMPLICIT": 1, "genvar": 32, "integer2state": 32, "chandle": None, "CData": 8, "SData": 16, "IData": 32, "QData": 64}
+DEFAULT = "the default of a port that is connected (`input logic e = 1'b1`): Verilator gives it, as initial value, to the variable that is connected there; for the standard, and here, it counts only when nothing is connected"
 DIES = "Verilator dies on this file"
 SKIPPED = {"REFDTYPE", "ENUMDTYPE", "CONSTDTYPE", "DEFIMPLICITDTYPE", "PARAMTYPEDTYPE"}
 
@@ -76,6 +77,10 @@ def last(folder):
     with open(name, errors="replace") as h: lines = [x for x in h if re.match(r"\s+[\d:]+ VAR 0x", x)]
     names = [x["addr"] for x in walk(t.root) if x["type"] == "VAR"]; found = [re.search(r"@dt=\S*w[us]?\d+/(\d+)\)", x) for x in lines]
     t.narrow = {v: int(m.group(1)) for v, m in zip(names, found) if m} if len(names) == len(lines) else None
+    powers = [x["addr"] for x in walk(t.root) if x["type"] == "POWSS"]
+    if powers:
+        with open(name, errors="replace") as h: kept = [re.search(r"@dt=\S*w[us]?\d+/(\d+)\)", x) for x in h if re.match(r"\s+[\d:]+ POWSS 0x", x)]
+        t.powers = {n: int(m[1]) for n, m in zip(powers, kept) if m} if len(powers) == len(kept) else dict.fromkeys(powers, 0)   # those of which only so many bits are kept
     return t
 
 
@@ -141,6 +146,7 @@ class Shape:
 
 class Tree:
     forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = turns = loops = places = copies = inner = None   # what is worked out only when it is needed
+    powers = {}   # see last
 
     def __init__(self, root, last=False):
         """last: the tree after the last pass, where other things are together with the processes, and nobody runs them"""
@@ -197,7 +203,33 @@ class Tree:
                 self.after[model] = {x["loc"] for x in t.at.values() if x["type"] in ("DIV", "DIVS")}, any(x["type"] == "VARREF" and x["name"].startswith("CONSARRAY_") for x in t.at.values())
                 reader = cxx.Reader(t)
                 for x, names in reader.bad.items(): models, found, copies = self.unsure.setdefault(x, ([], set(), set())); models.append(model); found |= names; copies |= reader.copies[x]
+            for x, names in self.started().items(): self.unsure[x] = ["", "only with -O0"], names, set()
         return self.unsure
+
+    def started(self):
+        """{(line, what): variables} where a port with a default (`input logic e = 1'b1`) is connected to a variable: Verilator puts one in the place of the other, and leaves the default as the initial value of the variable. An
+        input of the circuit is written over too, at the first call of eval(); nothing that is compared depends on it, because the inputs are set again before every step"""
+        def starts(t):
+            """[(variable, statement, all of it)] of the initial values"""
+            for n in t.at.values():
+                if n["type"] != "INITIALSTATIC" and n["type"] != "INITIAL": continue
+                for x in walk(n):
+                    if x["type"] == "ASSIGN" and (to := next((y["varp"] for y in walk(x["lhsp"][0]) if y["type"] == "VARREF" and y.get("access") == "WR"), None)): yield to, x, x["lhsp"][0]["type"] == "VARREF" and n["type"] == "INITIAL"
+
+        inputs = {x["loc"] for x in walk(self.written()) if x["type"] == "VAR" and x.get("direction") == "INPUT"}; ports = {x["loc"]: loc for v, x, _ in starts(self) if (loc := self.at[v].get("loc")) in inputs}   # with public variables a port stays a variable of its own
+        begun, out = {}, {}; driven = set()   # driven: what gets another value anyway before anything reads it
+        for v, x, whole in starts(self.plain) if ports else ():
+            begun.setdefault(v, []).append(x)
+            if whole: driven.add(v)
+        begun = {v: xs for v, xs in begun.items() if any(ports.get(x["loc"], self.plain.at[v].get("loc")) != self.plain.at[v].get("loc") for x in xs)}
+        if not begun: return out
+        driven |= {x["lhsp"][0]["varp"] for n in self.plain.at.values() if n["type"] == "ALWAYS" and n.get("keyword") in ("cont_assign", "always_comb") for x in n.get("stmtsp", []) if x["type"].startswith("ASSIGN") and x["lhsp"][0]["type"] == "VARREF"}
+        given = {x["addr"] for m in self.plain.at.values() if m["type"] == "MODULE" and m.get("name") == "$root" for x in m.get("stmtsp", []) if x["type"] == "VAR" and x.get("direction") == "INPUT"}
+        for v in sorted(begun.keys() - driven):
+            var, xs = self.plain.at[v], begun[v]; mine = [x for x in xs if x["loc"] in ports]; worth = {number(x["rhsp"][0]) for x in xs}
+            if worth == {0} or len(xs) > len(mine) and None not in worth and len(worth) == 1: continue   # it starts there anyway
+            for x in mine: out.setdefault((place(x), DEFAULT), set()).add(None if v in given else (var["name"], var.get("loc")))
+        return out
 
     def gone(self, place, table=False):
         """the models of Verilator (as in `doubts`) that may not have in their C++ a division that is at this place in the source and in this tree. When the place is more than one division (an instance for each

@@ -1,0 +1,1 @@
+module b11(input cc, ca, en, input [7:0] d, output logic [7:0] o, p); logic l0; always_latch if (!en) l0 = cc; logic [7:0] m [4]; always_latch if (en & l0) m[d[1:0]] = d; assign o = m[1]; assign p = 0; endmodule

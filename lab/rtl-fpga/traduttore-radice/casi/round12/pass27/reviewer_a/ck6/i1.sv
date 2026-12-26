@@ -1,0 +1,1 @@
+module i1(input clk, c2, input [7:0] d, output logic [7:0] q, r, s); wire en = d[0] & ~d[0]; always_ff @(posedge clk iff en) q <= d; always_ff @(posedge c2) r <= d; always_ff @(posedge clk iff c2) s <= r; endmodule

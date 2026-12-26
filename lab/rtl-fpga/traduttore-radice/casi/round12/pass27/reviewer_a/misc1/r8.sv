@@ -1,0 +1,1 @@
+module r8(input clk, input [2:0] i, input [7:0] d, output logic [23:0] v); logic [7:0] m [2][3]; for (genvar g = 0; g < 2; g++) always_ff @(posedge clk) if (i < 3) m[g][i[1:0]] <= d + g; else if (i == 5) m[g][i - 4] <= d; assign v = {m[0][2], m[1][0], m[0][1]}; endmodule

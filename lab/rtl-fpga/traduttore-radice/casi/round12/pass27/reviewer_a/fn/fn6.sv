@@ -1,0 +1,1 @@
+module fn6(input clk, input [2:0] i, k, input [7:0] d, output logic [23:0] v); always_comb begin v[5:0] = '0; if (i < 6) v[i] = d[0]; if (k < 6) v[k] = d[1]; end always_comb begin v[23:6] = 0; if (i > 6) v[6 + k] = 1; end endmodule

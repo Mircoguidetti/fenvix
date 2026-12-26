@@ -1,0 +1,1 @@
+module q7(input ca, cb, cc, rst, input [7:0] a, b, output logic [7:0] o, p, r); logic [3:0] l0; always_latch if (!cb) l0 = {4{cc}}; always_ff @(posedge cb) p <= {8{l0[0]}} ^ a; always_ff @(posedge ca) r <= b; endmodule

@@ -1,0 +1,1 @@
+module top(input clk, input [2:0] w, r, input we, input [31:0] d, output [31:0] q); logic [31:0] m [8]; always_ff @(posedge clk) if (we && w != 0) m[w] <= d; assign q = r == 0 ? 0 : (we && w == r) ? d : m[r]; endmodule

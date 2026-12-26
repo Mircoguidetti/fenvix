@@ -1,0 +1,1 @@
+module r3(input clk, input [2:0] i, k, input [7:0] d, output logic [3:0][5:0] v); for (genvar g = 0; g < 4; g++) always_comb begin v[g] = 6'(g); if (i < 6 && k < 6) begin v[g][i] = d[g]; v[g][k] = ~d[g]; end end endmodule

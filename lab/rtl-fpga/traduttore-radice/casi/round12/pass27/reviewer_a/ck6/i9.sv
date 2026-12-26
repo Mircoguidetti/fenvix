@@ -1,0 +1,1 @@
+module i9(input clk, c2, rst, input [7:0] d, output logic [7:0] q, r, s); logic e1; always_latch if (c2) e1 = clk & d[0]; always_ff @(posedge e1) q <= d; always_ff @(posedge c2) r <= q; assign s = r; endmodule

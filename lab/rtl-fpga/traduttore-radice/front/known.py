@@ -27,7 +27,10 @@ def one(row):
         done = subprocess.run([sys.executable, "-I", os.path.join(HERE, "guarded.py"), f"{paths[0]}:{top}"], capture_output=True, text=True, timeout=600)
         return ("different also when Verilator does not write over its variables", (done.stdout or done.stderr[-300:]).strip(), found[2]) if done.returncode else (expected, *found[1:])
     if found[0] != "no witness": return found
-    if files not in by_hand.CASES: return "no witness, and nobody has worked it out by hand", *found[1:]
+    if files not in by_hand.CASES:   # another simulator says if our value is right
+        asked = subprocess.run([sys.executable, "-I", os.path.join(HERE, "witness.py"), paths[0], top, clock or "-", found[1].rpartition("NOBODY SAYS ")[2].replace(", ", ",")], capture_output=True, text=True, timeout=600) if os.environ.get("ICARUS") and len(paths) == 1 else None
+        if asked and not asked.returncode: return found
+        return "no witness, and nobody has worked it out by hand", f"{(asked.stdout or asked.stderr[-200:]).strip()} | {found[1]}" if asked else found[1], found[2]
     done = subprocess.run([sys.executable, "-I", os.path.join(HERE, "by_hand.py"), files], capture_output=True, text=True, timeout=300)   # no model of Verilator can say if our value is still the right one
     return found if not done.returncode else ("different from what was worked out by hand", (done.stdout or done.stderr[-300:]).strip(), found[2])
 

@@ -1,0 +1,1 @@
+module b10(input cc, ca, en, input [7:0] d, output logic [7:0] o, p); logic l0; always_latch if (!en) l0 = cc; wire rn = ~(en & l0); always_ff @(posedge ca or negedge rn) if (!rn) o <= 0; else o <= d; assign p = 0; endmodule

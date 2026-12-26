@@ -1,0 +1,1 @@
+module top(input clk, input [63:0] a, b, input [64:0] c, output logic [127:0] y, output [64:0] z, output lt); always_ff @(posedge clk) y <= a * b; assign z = c - a; assign lt = $signed(c) < $signed(a); endmodule

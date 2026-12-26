@@ -534,7 +534,7 @@ def one_bit(t, every, roots, at, there, note):
             if fills(c) and id(c) not in plain and not parts(c)[1]["type"].endswith("DTYPE") and bits(parts(c)[1], there) & {1, None} and (small(parts(c)[0]) or kinds(t, there)[1](parts(c)[0])[0] in (1, None)): note(ONE, c)
 
 
-LISTED = "a value of an `enum` worked out from numbers with more bits than the `enum` (`enum logic [3:0] {S = FREQ / 10000}`), or from one with a sign and less bits: for the standard it is worked out with all of them and then cut, Verilator and this circuit cut the numbers first"
+LISTED = "a value of an `enum` worked out from numbers with more bits than the `enum` (`enum logic [3:0] {S = FREQ / 10000}`), or from less bits (`{A = ~4'd3}` on 8 bits), or from one with a sign: for the standard it is worked out with the bits of its numbers and then put into the `enum`, Verilator and this circuit give the bits of the `enum` to the numbers first"
 
 
 def enums(t, first, at, note):
@@ -553,7 +553,7 @@ def enums(t, first, at, note):
                 for to, sign in made.get(n["loc"], {(None, None)}):
                     if None in (w, to): bad = deep
                     elif w == to and (sign or s is False): bad = False
-                    else: a, b = worth(x, max(w, to), s), worth(x, to, s if sign else False); bad = deep or s is not False and not sign if None in (a, b) else a & ones(to) != b
+                    else: a, b = worth(x, w, s), worth(x, to, s if sign else False); a = a if a is None or not s else a - (a >> w - 1 << w); bad = deep or s is not False and not sign if None in (a, b) else a & ones(to) != b
                     if bad or any(y["type"] in ("SIGNED", "UNSIGNED") and y["lhsp"][0].get("name") == "'1" for y in walk(x)): note(LISTED, i)
 
 
@@ -823,15 +823,16 @@ def kinds(t, at):
         if t.copies is None:
             t.copies = []
             for m in t.wide.root.get("modulesp", []):
-                t.copies.append({})
+                t.copies.append({None: set()})   # None: every place that is still in it: what is in a branch of a `generate` that this copy does not have is not there
                 for x in walk(m):
+                    t.copies[-1][None].add(x.get("loc"))
                     if x["type"] == "VAR": t.copies[-1].setdefault(x["loc"], []).append(x)
         places, todo, seen = set(), list(ns), set()
         while todo:
             y = todo.pop()
             for z in walk(y):
                 if z["type"] in ("VARREF", "VARXREF") and (v := at.get(z.get("varp"), {})).get("loc") and v["loc"] not in places: places.add(v["loc"]); todo += v.get("valuep", []) if v.get("isParam") else []
-        found = [{k: m[k] for k in places if k in m} for m in t.copies]; found = [m for m in found if m]
+        own = {n["loc"] for n in ns}; live = [m for m in t.copies if m[None] & own] or t.copies; found = [{k: m[k] for k in places if k in m} for m in live]; found = [m for m in found if m]
         if all(sum(k in m and len(m[k]) for m in found) <= 1 for k in places): return [act()]
         out, before = [], kept
         for m in found:

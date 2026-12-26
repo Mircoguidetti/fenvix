@@ -1,0 +1,1 @@
+module top(input clk, input [7:0] \int , input [7:0] \class , input [3:0] \a.b , output logic [7:0] \new , output [7:0] \delete , output [7:0] this_, output \x[3] ); always_ff @(posedge clk) \new <= \int + \class ; assign \delete = \new ^ \a.b ; assign this_ = \class ; assign \x[3] = \a.b [2]; endmodule

@@ -1,0 +1,1 @@
+module q4(input ca, cb, cc, rst, input [7:0] a, b, output logic [7:0] o, p, r); logic l0; always_latch if (!cb) l0 = (b[3] | cc); wire gk0 = cb & l0; always_ff @(posedge gk0) if (b[0]) o[a[2:0]] <= a[0]; endmodule

@@ -1,0 +1,2 @@
+ module t0(input [15:0] a, input signed [7:0] s, input [3:0] i, input [2:0] n, input signed [3:0] m, input  c, input  clk, output logic [15:0] y, output logic [15:0] e); /*pw/ngd*/ logic [15:0] x = 3 ** 7; logic d = 1; always_ff @(posedge clk) d <= ~d; always_ff @(posedge d) x <= x + 5; assign y = x; assign e = 0; endmodule
+module t13_25(input [15:0] a, input signed [7:0] s, input [3:0] i, input [2:0] n, input signed [3:0] m, input  c, input  clk, output [15:0] y0); t0 u0(a, s, i, n, m, c, clk, y0, ); endmodule

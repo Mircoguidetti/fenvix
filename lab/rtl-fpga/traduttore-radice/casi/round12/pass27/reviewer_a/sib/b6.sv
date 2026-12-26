@@ -1,0 +1,1 @@
+module b6(input cc, en, output logic [7:0] o); function automatic logic f(input logic x); return x & cc; endfunction logic l0; always_latch if (!en) l0 = f(1'b1); wire g = en & l0; always_ff @(posedge g) o <= o + 1; endmodule

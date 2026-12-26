@@ -1,0 +1,2 @@
+ module t0(input [15:0] a, input signed [7:0] s, input [3:0] i, input [2:0] n, input signed [3:0] m, input  c, input  clk, output logic [15:0] y, output logic [15:0] e); logic [15:0] x; always_ff @(posedge clk) x <= a << 64'h100000003; assign y = x; assign e = 0; endmodule
+module t18_0(input [15:0] a, input signed [7:0] s, input [3:0] i, input [2:0] n, input signed [3:0] m, input  c, input  clk, output [15:0] y0); t0 u0(a, s, i, n, m, c, clk, y0, ); endmodule

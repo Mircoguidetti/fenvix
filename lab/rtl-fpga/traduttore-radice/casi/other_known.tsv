@@ -407,3 +407,67 @@ round12/pass26/reviewer_b/u_rst2.sv:rst2	start: the order at time 0, or a proces
 round12/pass6/reviewer_a/da1.sv:t	Icarus: a write past the end of a row of an array with more dimensions goes to the next row
 round12/pass26/reviewer_c/pw2.sv:pw2	Icarus: -1 to a power below 0 on 64 bits is 0, the standard says 1 or -1 (table 11-4)
 round12/pass26/reviewer_c/f_undriven_ev.sv:f_undriven_ev	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_a/g_e/c131.sv:c131	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_a/big/same.sv:g	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass27/reviewer_b/cases/ic_1612000021.sv:case_1612000021	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1612000194.sv:case_1612000194	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1613003096.sv:case_1613003096	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1613005005.sv:case_1613005005	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1622000043.sv:case_1622000043	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass27/reviewer_a/sc/sc1.sv:sc	Icarus: a `case` on $signed(x) compares it with the bits that it has, not as wide as the widest item (12.5.1)
+round12/pass27/reviewer_b/red_1613002025.sv:case_1613002025	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1612000121.sv:case_1612000121	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1613001028.sv:case_1613001028	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1613004075.sv:case_1613004075	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1613006009.sv:case_1613006009	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/rows_c/t11_8.sv:t11_8	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/rows_c/t7_43.sv:t7_43	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/rows_c/t11_27.sv:t11_27	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/red_156.sv:case_1612000156	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1612000058.sv:case_1612000058	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1613001020.sv:case_1613001020	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1613005091.sv:case_1613005091	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1633002219.sv:case_1633002219	Icarus: `x = 32'($signed(a)); x -= e;` in an always_comb is not worked out again at every change of a; by hand (d8 - a8 = 30, e3 - 7b = 68) the value is ours
+round12/pass27/reviewer_b/pow2.sv:q18	Icarus: 1 to a power below 0 is 0 when it has no sign, the standard says 1 (table 11-4)
+round12/pass27/reviewer_b/red_1613004106.sv:case_1613004106	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1612000156.sv:case_1612000156	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1613002078.sv:case_1613002078	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1613004106.sv:case_1613004106	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1613007002.sv:case_1613007002	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/rows_c/t7_32.sv:t7_32	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/rows_c/t11_18.sv:t11_18	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass27/rows_c/w1_27.sv:w1_27	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/rows_c/w1_51.sv:w1_51	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/rows_c/t16_19.sv:t16_19	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_a/mv1/m8.sv:m8	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass27/reviewer_b/n10.sv:a6	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/red_1613003096.sv:case_1613003096	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/spi.sv:spi	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1613002025.sv:case_1613002025	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1613004084.sv:case_1613004084	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1613006054.sv:case_1613006054	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1612000172.sv:case_1612000172	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1613003058.sv:case_1613003058	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1613004113.sv:case_1613004113	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1622000007.sv:case_1622000007	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass27/rows_c/t16_18.sv:t16_18	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/rows_c/t11_31.sv:t11_31	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass27/rows_c/t16_13.sv:t16_13	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/red_1613004113.sv:case_1613004113	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1612000171.sv:case_1612000171	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/reviewer_b/cases/ic_1613002100.sv:case_1613002100	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1613004112.sv:case_1613004112	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/two_1627009005.sv:case_1627009005	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/n1.sv:n4	Icarus: `foreach` on [7:0] goes from 0 to 7
+round12/pass27/reviewer_b/cases/ic_1613000070.sv:case_1613000070	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1613003099.sv:case_1613003099	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1613005012.sv:case_1613005012	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/reviewer_b/cases/ic_1622000058.sv:case_1622000058	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/rows_c/t16_20.sv:t16_20	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/rows_c/t16_15.sv:t16_15	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass27/own/case_1633001056.sv:case_1633001056	Icarus gives 0 for -1 to a negative power in more than 32 bits, and -1 or 1 up to 32 (each printed alone): table 11-4 of the standard says -1 or 1, as we do
+round12/pass27/own/case_1635000064.sv:case_1635000064	Icarus gives 0 for -1 to a negative power in more than 32 bits, and -1 or 1 up to 32 (each printed alone): table 11-4 of the standard says -1 or 1, as we do
+round12/pass26/reviewer_c/lat5.sv:lat5	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass26/reviewer_b/x_sync2.sv:sync2	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass26/reviewer_c/v7.sv:v7	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass26/reviewer_c/f_inner_ev.sv:f_inner_ev	race: two inputs that change in the same instant pass through a value that is in neither of the two moments; with one of them still Icarus gives our value

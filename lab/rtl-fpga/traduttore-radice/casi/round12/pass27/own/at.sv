@@ -1,0 +1,1 @@
+module d(input [15:0] a, output [15:0] y); wire [7:0] v = a; localparam int F [2] = '{3, 7}; localparam int B = $bits(v); assign y = v[F[1] +: 2] ^ v[$left(v) +: 2] ^ v[$clog2(100) +: 2] ^ v[$high(v)+1 -: 3]^ v[$bits(v) -: 3]; endmodule

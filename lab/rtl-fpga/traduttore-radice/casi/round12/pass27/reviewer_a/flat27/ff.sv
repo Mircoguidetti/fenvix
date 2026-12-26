@@ -1,0 +1,1 @@
+module ff(input clk, input [2:0] i, input [7:0] d, output logic [7:0] q); logic [7:0] m [24]; for (genvar g = 0; g < 4; g++) always_ff @(posedge clk) if (i < 6) m[g*6 + i] <= d + g; assign q = m[i + 5]; endmodule

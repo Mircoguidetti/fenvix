@@ -1,0 +1,1 @@
+module q6(input ca, cb, cc, rst, input [7:0] a, b, output logic [7:0] o, p, r); logic l0; always_latch if (!cb) l0 = (b[3] | cc); always_ff @(negedge cb) p <= a; always_ff @(posedge ca) r <= b; endmodule

@@ -1,0 +1,1 @@
+module av2b(input clk, input [7:0] a, output [1:0] y, z); wire [7:0] v = a; localparam int F [2] = '{3, 7}; assign y = v[F[1] +: 2]; localparam int Z = 14; assign z = v[(Z > 3 ? 7 : 0) +: 2]; endmodule

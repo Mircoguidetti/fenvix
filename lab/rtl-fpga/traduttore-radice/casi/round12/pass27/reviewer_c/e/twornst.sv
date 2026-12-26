@@ -1,0 +1,1 @@
+module top(input clk, input r1, input s1, input [7:0] a, output logic [7:0] y); always_ff @(posedge clk or posedge r1 or posedge s1) if (r1) y <= 0; else if (s1) y <= 8'hff; else y <= y + a; endmodule

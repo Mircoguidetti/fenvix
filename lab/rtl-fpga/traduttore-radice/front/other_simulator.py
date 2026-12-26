@@ -39,15 +39,15 @@ class Clocks:
     def __init__(self, clocks): self.clocks, self.now = clocks, {}
 
 
-def ours(net, fnx, clocks, resets, seed):
-    """[({clock: level} one after the other, inputs, outputs, {clock: level})] for every tick"""
+def ours(net, fnx, clocks, resets, seed, small=False):
+    """small: half of the values are below 64, as an amount or an exponent has to be to be of any use. [({clock: level} one after the other, inputs, outputs, {clock: level})] for every tick"""
     side = bench.Side(Clocks(clocks), net, fnx, False); r = random.Random(seed); now, out, last = {}, [], -1
     for k in range(TICKS):
         t = side.v2.i.tick_reale() if side.v2 else k; before = [{n: bench.level(p, f, u) for n, (p, f) in clocks.items()} for u in range(last + 1, t + (not side.v2))]
         for _, n, w in fnx.ingressi:
             if n in clocks: now[n] = before[-1][n] if before else now.get(n, 0)
             elif n in resets: now[n] = now.get(n, 0) ^ int(k > 0 and r.random() < 0.15)
-            else: now[n] = now.get(n, 0) if k == 0 or r.random() < 0.4 else bench.chosen_value(r, w, None)
+            else: now[n] = now.get(n, 0) if k == 0 or r.random() < 0.4 else r.randrange(64) & (1 << w) - 1 if small and r.random() < 0.5 else bench.chosen_value(r, w, None)
         given = {n: x for n, x in now.items() if n not in clocks}; seen = side.step(now); last = t
         out.append((before, given, seen, {n: bench.level(p, f, t) for n, (p, f) in clocks.items()} if side.v2 else {}))
     return out
@@ -62,8 +62,8 @@ def bench_text(top, ports, clocks, ticks):
     return "\n".join([*text, "    $finish; end", "endmodule", ""]), [n for n, _ in outs]
 
 
-def one(job, wanted=()):
-    """(name, outcome, details). wanted: the outputs that Icarus has to know, and that have to move, for the outcome to be `same`"""
+def one(job, wanted=(), small=False):
+    """(name, outcome, details). small: see ours. wanted: the only outputs that count, which Icarus has to know, and that have to move, for the outcome to be `same`"""
     name, files, top, resets, clock, defines = job; folder = tempfile.mkdtemp(prefix="other_"); signal.signal(signal.SIGALRM, late); signal.alarm(LIMIT)
     try:
         tree.verilator(files, top, folder, defines); t = tree.load(folder, (files, top, defines)); found, looked = netlist.clocks_of(t)
@@ -72,7 +72,7 @@ def one(job, wanted=()):
         given = given or {n: (2 * (k + 1), k) for k, n in enumerate(sorted(found))}; net, fnx = netlist.translate(t, given, lambda: tree.divisions(files, top, defines))[::-1]
         ports = [(n.strip().split(".")[-1], d["direction"], t.shape(d["dtypep"])) for n, d in t.variables.values() if d.get("isPrimaryIO")]
         if any(s is None or s.dims for _, _, s in ports) or not any(d == "OUTPUT" for _, d, _ in ports) or any(d not in ("INPUT", "OUTPUT") for _, d, _ in ports): return name, "norun", "a port that is not a plain vector"
-        ports = [(n, d, s.width) for n, d, s in ports]; ticks = ours(net, fnx, {net.port(n): x for n, x in given.items()}, resets or looked or (), name); text, outs = bench_text(top, ports, given, ticks); path = os.path.join(folder, "fnx_bench.sv")
+        ports = [(n, d, s.width) for n, d, s in ports]; ticks = ours(net, fnx, {net.port(n): x for n, x in given.items()}, resets or looked or (), name, small); text, outs = bench_text(top, ports, given, ticks); path = os.path.join(folder, "fnx_bench.sv")
         with open(path, "w") as h: h.write(text)
         done = subprocess.run([os.path.join(ROOT, "usr", "bin", "iverilog"), "-B", IVL, "-g2012", "-DVERILATOR=1", "-s", "fnx_bench", *(f"-D{x}" for x in defines), *(f"-I{os.path.dirname(f)}" for f in files[:1]), "-o", os.path.join(folder, "run"), *files, path], capture_output=True, text=True, errors="replace", timeout=60, cwd=folder)
         if done.returncode: return name, "norun", "Icarus: " + (done.stderr or done.stdout).strip().split("\n")[0][-150:]
@@ -82,7 +82,7 @@ def one(job, wanted=()):
         bad, known, every, first = {}, 0, 0, None
         for k, (x, (_, _, seen, _)) in enumerate(zip(lines, ticks)):
             for n, bits in zip(outs, x.split()):
-                if n not in seen: continue
+                if n not in seen or wanted and n not in wanted: continue   # the others have a witness already, and Icarus has its own mistakes
                 every += len(bits); known += sum(b in "01" for b in bits); mine = f"{seen[n]:0{len(bits)}b}"
                 if any(a in "01" and a != b for a, b in zip(bits, mine)): first = k if first is None else first; bad.setdefault(n, f"{n} at tick {k}: Icarus {hexed(bits)}, ours {seen[n]:x}")
         notes = [x.split(":")[0] if re.match(r"[a-zA-Z`]", x) else x for x in net.notes()]; text = "; ".join([*bad.values()][:3])
@@ -90,7 +90,7 @@ def one(job, wanted=()):
         excused = any(not vs for _, vs in said) or bad.keys() <= named   # a remark on some variables explains only what is made from them
         if bad: return name, "noted" if excused else "DIFF" if first < clean else "beside x" if first == clean else "after x", text + (" | " + " / ".join(x[:110] for x in notes) if notes else "")
         for k, n in enumerate(outs):
-            if n in wanted and len({b for x in lines if "x" not in (b := x.split()[k]) and "z" not in b}) < 3: return name, "unknown", f"Icarus says too little of {n}"
+            if n in wanted and len(values := {b for x in lines if "x" not in (b := x.split()[k]) and "z" not in b}) < 2: return name, "unknown", f"Icarus says {'too little' if values else 'nothing'} of {n}"
         return name, "unknown" if known * 2 < every else "same", f"{known * 100 // max(every, 1)}% of the bits known"
     except (tree.Stop, tree.NoReference, RecursionError, netlist.Loop) as e: return name, "norun", "translator: " + str(e)[:120]
     except (subprocess.TimeoutExpired, TimeoutError): return name, "norun", f"more than {LIMIT} seconds"

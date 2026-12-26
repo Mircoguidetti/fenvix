@@ -1,0 +1,1 @@
+module top(input clk, input [3:0] s, output logic [31:0] y); logic [31:0] t [16] = '{32'h00000000, 32'h00001eef, 32'h00003dde, 32'h00005ccd, 32'h00007bbc, 32'h00009aab, 32'h0000b99a, 32'h0000d889, 32'h0000f778, 32'h00011667, 32'h00013556, 32'h00015445, 32'h00017334, 32'h00019223, 32'h0001b112, 32'h0001d001}; always_ff @(posedge clk) y <= t[s]; endmodule
