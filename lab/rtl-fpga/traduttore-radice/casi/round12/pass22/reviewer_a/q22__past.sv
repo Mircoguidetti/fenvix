@@ -1,0 +1,2 @@
+// past
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [7:0] f(input [3:0] x);  case (x) 0: f = 8'd169; 1: f = 8'd142; 2: f = 8'd120; 3: f = 8'd18; 4: f = 8'd158; 5: f = 8'd3; 6: f = 8'd39; 7: f = 8'd55; 8: f = 8'd16; 9: f = 8'd101; 10: f = 8'd208; 11: f = 8'd149; 12: f = 8'd134; default: f = 8'd79; endcase endfunction always_ff @(posedge clk) g <= $past(f(a)) + f(a); endmodule

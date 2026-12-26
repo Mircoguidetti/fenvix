@@ -297,3 +297,20 @@ round12/pass21/reviewer_a/e/ev5.sv:t	start: the order at time 0, or a process th
 round12/pass21/reviewer_b/m1.sv:t_ripple	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass21/reviewer_b/m1.sv:t_rstsync	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass21/reviewer_b/w1.sv:t_sc7	Icarus: `->` works out its second operand also when the first is 0
+round12/pass22/reviewer_a/k4__foreach_packed_in_const.sv:t	Icarus: `foreach` on [7:0] goes from 0 to 7
+round12/pass22/reviewer_a/k6__st6_string_index.sv:t	Icarus: the index of a string counts from the last letter
+round12/pass22/reviewer_a/q2__fe1_foreach_packed_order_last_.sv:t	Icarus: `foreach` on [7:0] goes from 0 to 7
+round12/pass22/reviewer_a/q2__fe2_foreach_descending_unpacke.sv:t	Icarus: `foreach` on [3:0] goes from 0 to 3
+round12/pass22/reviewer_a/q2__pt2_signed_in_from_wide.sv:t	Icarus: all the bits of a signed value (a[7:0]) keep the sign, and the standard says they have none
+round12/pass22/reviewer_a/q2__un2_array_reversed.sv:t	Icarus: an array [0:1] given to one [1:0] goes by number, not from the left
+round12/pass22/reviewer_a/q2__un6_port_array_reversed.sv:t	Icarus: an array [0:1] connected to a port [1:0] goes by number, not from the left
+round12/pass22/reviewer_a/q6__l9.sv:t	Icarus: 'shff has 8 bits and a sign instead of 32
+round12/pass22/reviewer_b/a2_d/arrdir.sv:t	Icarus: an array [3:0] connected to a port [0:3] goes by number, not from the left
+round12/pass22/reviewer_b/a2_d/signs.sv:t	Icarus: a part of a packed array takes the sign of the whole array, and one of signed elements loses it
+round12/pass22/reviewer_b/a4_d/pk3.sv:t	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass22/reviewer_b/a6_d/w1.sv:t	Icarus: the value of a name of an `enum` is not made as wide as the `enum` before it is worked out
+round12/pass22/reviewer_b/a6_d/w2.sv:t	Icarus: the default of an argument is not made as wide as the argument before it is worked out
+round12/pass22/reviewer_b/a6_d/w6.sv:t	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass22/reviewer_b/b15_d/v2.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass22/reviewer_b/b5_d/g4.sv:t	Icarus: a `case` of a `generate` is not made as wide as its items before it is worked out
+round12/pass22/reviewer_b/b7_d/c5.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not

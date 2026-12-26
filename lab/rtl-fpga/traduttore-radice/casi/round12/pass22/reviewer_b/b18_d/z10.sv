@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [7:0] y); function automatic logic [7:0] rev(input logic [7:0] x); return {<<{x}}; endfunction function automatic void add(ref logic [7:0] x, input logic [7:0] b); x+=b; endfunction logic [7:0] z; always_comb begin z=rev(a); add(z,8'd1); end always_ff @(posedge clk) y<=z; endmodule

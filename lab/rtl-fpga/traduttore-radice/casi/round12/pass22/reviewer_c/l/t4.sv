@@ -1,0 +1,1 @@
+module t4(input clk, input [7:0] a, output logic [7:0] y); wire [7:0] w; assign w = f(a); function [7:0] f(input [7:0] x); f = x + g; endfunction logic [7:0] g; always_ff @(posedge clk) g<=a; assign y=w; endmodule

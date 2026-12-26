@@ -1,0 +1,2 @@
+// iface
+module dummy; endmodule interface i_t; function automatic [7:0] f(input [3:0] x);  case (x) 0: f = 8'd180; 1: f = 8'd113; 2: f = 8'd101; 3: f = 8'd62; 4: f = 8'd61; 5: f = 8'd87; 6: f = 8'd122; 7: f = 8'd140; 8: f = 8'd65; 9: f = 8'd3; 10: f = 8'd249; 11: f = 8'd204; 12: f = 8'd25; default: f = 8'd138; endcase endfunction logic [7:0] x; initial begin automatic logic [3:0] n = 3; x = f(n); end endinterface module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); i_t i(); always_ff @(posedge clk) g <= i.x + a; endmodule

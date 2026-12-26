@@ -1,0 +1,2 @@
+// noinline_init
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [7:0] f(input [3:0] x); /*verilator no_inline_task*/ case (x) 0: f = 8'd208; 1: f = 8'd118; 2: f = 8'd172; 3: f = 8'd14; 4: f = 8'd143; 5: f = 8'd83; 6: f = 8'd167; 7: f = 8'd53; 8: f = 8'd108; 9: f = 8'd136; 10: f = 8'd145; 11: f = 8'd63; 12: f = 8'd32; default: f = 8'd246; endcase endfunction logic [7:0] ROM [16]; initial for (int i = 0; i < 16; i++) ROM[i] = f(i); always_ff @(posedge clk) g <= ROM[a[3:0]]; endmodule

@@ -1,0 +1,2 @@
+// initial_addr
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [3:0] f(input [3:0] x);  case (x) 4'd0: f = 4'd13; 4'd1: f = 4'd4; 4'd2: f = 4'd0; 4'd3: f = 4'd10; 4'd4: f = 4'd11; 4'd5: f = 4'd8; 4'd6: f = 4'd3; 4'd7: f = 4'd14; 4'd8: f = 4'd3; 4'd9: f = 4'd12; 4'd10: f = 4'd3; 4'd11: f = 4'd10; 4'd12: f = 4'd3; 4'd15: f = 4'd12; 4'd14: f = 4'd6; 4'd13: f = 4'd2; default: f = 4'd0; endcase endfunction logic [7:0] m [16]; initial for (int i = 0; i < 16; i++) m[f(i)] = i; always_ff @(posedge clk) g <= m[a[3:0]]; endmodule

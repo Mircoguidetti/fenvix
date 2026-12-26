@@ -1,0 +1,1 @@
+module t(input clk, output [63:0] y,e,y1,e1); typedef enum logic [3:0] {A=3,B} en; localparam L=B; assign y={1'b1,L}; assign e=5'h14; localparam enum logic [3:0] {C=5,D} M=D; assign y1={1'b1,M}; assign e1=5'h16; endmodule

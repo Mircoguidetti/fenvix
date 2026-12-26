@@ -1,6 +1,7 @@
 """Passes all the known circuits (casi/known.tsv) through the translator and prints those whose outcome is not the one written there.
 
-  python3 -I known.py [PART/PARTS] [JOBS] [write]      write: puts the outcomes found in known.tsv"""
+  python3 -I known.py [PART/PARTS] [JOBS] [write]      write: puts the outcomes found in known.tsv
+An outcome written there can be "same or two answers": the model with -O0 reads memory that nobody wrote, as the note says, and what is there changes with the length of the path."""
 import collections
 import os
 import subprocess
@@ -38,8 +39,8 @@ def main(a):
     with ThreadPoolExecutor(int(a[1]) if len(a) > 1 else os.cpu_count()) as pool:
         for r, (outcome, text, _) in zip(mine, pool.map(one, mine)):
             total[outcome] += 1
-            if outcome != r[5]: other += 1; print("CASE", r[0], r[1], "|", outcome, "instead of", r[5], "|", text[:200], flush=True)
-            if write: r[5] = outcome
+            if outcome not in r[5].split(" or "): other += 1; print("CASE", r[0], r[1], "|", outcome, "instead of", r[5], "|", text[:200], flush=True)
+            if write and outcome not in r[5].split(" or "): r[5] = outcome
     if write:
         with open(LIST, "w") as h: h.write("\n".join([l for l in lines if l.startswith("#")] + ["\t".join(r) for r in rows]) + "\n")
     print("COUNT known", dict(total), "| not as expected:", other, f"| {len(mine)} circuits in {time.time() - start:.0f} s")

@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, output logic [7:0] y,e); logic [1:0][3:0] g; for (genvar i=0;i<2;i++) begin : b for (genvar j=0;j<4;j++) begin : c logic q; always_ff @(posedge clk) q<=a[i*4+j]^(j>0? b[i].c[(j+3)%4].q:1'b0); assign g[i][j]=q; end end assign y=g; logic [7:0] h; always_ff @(posedge clk) for (int i=0;i<8;i++) h[i]<=a[i]^((i%4)?h[i-1]:0); assign e=h; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [511:0] d, input [63:0] s, input [15:0] v, output logic [511:0] q, output logic [15:0] g); logic [31:0] m[16]; always_comb begin g=0; for (int o=0;o<16;o++) begin m[o]=0; for (int i=0;i<16;i++) if (v[i]&&s[4*i+:4]==o&&!g[o]) begin m[o]=d[32*i+:32]; g[o]=1; end end end always_ff @(posedge clk) for (int o=0;o<16;o++) if (g[o]) q[32*o+:32]<=m[o]; endmodule

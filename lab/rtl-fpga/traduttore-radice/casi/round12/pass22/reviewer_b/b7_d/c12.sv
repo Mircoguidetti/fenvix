@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y,z); logic [3:0] n; always_comb begin n=y; if (a[0]) n=n+1; if (a[1]) n[2:1]=n[1:0]; else n={n[0],n[3:1]}; end always_ff @(posedge clk) y<=n; always_ff @(posedge clk) z<=z^n; endmodule

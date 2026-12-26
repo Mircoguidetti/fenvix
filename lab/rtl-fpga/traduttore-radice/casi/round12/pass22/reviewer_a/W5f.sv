@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [7:0] g); logic [7:0] ROM = 0; always_ff @(posedge clk) if (a == 3) ROM <= ROM + 1; assign g = ROM; localparam logic [7:0] T [4] = '{3, 9, 7, 1}; initial for (int i = 0; i < 4; i++) ROM = ROM + T[i]; endmodule

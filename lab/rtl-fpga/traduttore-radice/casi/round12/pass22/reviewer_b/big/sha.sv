@@ -1,0 +1,3 @@
+module t(input clk, input [511:0] m, output reg [255:0] y);
+function automatic [31:0] rr(input [31:0] x, input integer n); rr=(x>>n)|(x<<(32-n)); endfunction
+logic [31:0] w[32]; logic [31:0] a,b,c,d,e,f,g,h,t1,t2; always_comb begin for (int i=0;i<16;i++) w[i]=m[32*i+:32]; for (int i=16;i<32;i++) w[i]=w[i-16]+w[i-7]+(rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>3))+(rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>10)); {a,b,c,d,e,f,g,h}=y; for (int i=0;i<32;i++) begin t1=h+(rr(e,6)^rr(e,11)^rr(e,25))+((e&f)^(~e&g))+w[i]+32'h9e3779b9*i; t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&b)^(a&c)^(b&c)); h=g;g=f;f=e;e=d+t1;d=c;c=b;b=a;a=t1+t2; end end always_ff @(posedge clk) y<={a,b,c,d,e,f,g,h}; endmodule

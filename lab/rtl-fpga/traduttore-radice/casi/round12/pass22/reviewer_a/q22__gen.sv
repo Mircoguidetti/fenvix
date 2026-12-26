@@ -1,0 +1,2 @@
+// gen
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [7:0] f(input [3:0] x);  case (x) 0: f = 8'd246; 1: f = 8'd61; 2: f = 8'd87; 3: f = 8'd153; 4: f = 8'd122; 5: f = 8'd10; 6: f = 8'd211; 7: f = 8'd27; 8: f = 8'd58; 9: f = 8'd174; 10: f = 8'd64; 11: f = 8'd129; 12: f = 8'd244; default: f = 8'd31; endcase endfunction for (genvar i = 0; i < 2; i++) begin : b logic [3:0] r; initial r = f(i + 3); always_ff @(posedge clk) r <= r + f(r) + a; assign g[4*i +: 4] = r; end endmodule

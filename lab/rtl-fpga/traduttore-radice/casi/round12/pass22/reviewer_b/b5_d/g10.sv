@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output [31:0] y,e,y1,e1); localparam [0:3][7:0] T={8'd1,8'd2,8'd3,8'd4}; assign y=T[a[1:0]]; assign e=a[1:0]+1; localparam logic [7:0] R[0:3]='{3:8'd9,default:8'd7}; assign y1=R[a[1:0]]; assign e1=a[1:0]==3?9:7; endmodule

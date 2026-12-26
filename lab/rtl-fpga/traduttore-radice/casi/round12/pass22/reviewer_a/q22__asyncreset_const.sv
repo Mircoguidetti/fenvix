@@ -1,0 +1,2 @@
+// asyncreset_const
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [7:0] f(input [3:0] x);  case (x) 0: f = 8'd118; 1: f = 8'd77; 2: f = 8'd199; 3: f = 8'd7; 4: f = 8'd32; 5: f = 8'd81; 6: f = 8'd21; 7: f = 8'd154; 8: f = 8'd15; 9: f = 8'd137; 10: f = 8'd242; 11: f = 8'd198; 12: f = 8'd218; default: f = 8'd202; endcase endfunction logic [3:0] m = 5; always_ff @(posedge clk or negedge rst_n) if (!rst_n) g <= f(m); else begin g <= g + a; end endmodule

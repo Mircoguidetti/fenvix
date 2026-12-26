@@ -1,31 +1,34 @@
 # one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | past COUNT SEED | variants | other known | other COUNT SEED GENERATOR | standard KIND SEED FILES | typed KIND SEED COUNT | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# twenty-fifth run (26/12/2026), quick: the corrections of the twenty-first reading, the kind `cast` of standard_check.py and two families of scale.py for the first time on GitHub. The whole one is corsa_intera.txt
+# twenty-sixth run (26/12/2026), quick: the corrections of the twenty-second reading, the kinds `early` and `default` of standard_check.py, the generator `first` and three families of scale.py for the first time on GitHub. The whole one is corsa_intera.txt
 plain all
 known
 scale
-past 480 320000000
+past 480 323000000
 variants
 other known
-other 200 320100000 r_forms
-standard all 320200000 2
-standard place 320250000 6
-standard name 320260000 6
-standard path 320270000 4
-standard cast 320280000 6
-typed all 322000000 80
-fuzz 4000 320300000 r_empty
-fuzz 2000 320400000 r_whole
-fuzz 1000 320500000 r_forms
-fuzz 1500 320600000 r_const
-fuzz 1000 320700000 w16b
-fuzz 1000 320800000 p_ring
-fuzz 2000 320900000 p_start
-fuzz 1000 321000000 p_same
-fuzz 1000 321100000 p_soc
-fuzz 1000 321200000 p_begin
-fuzz 1000 321300000 init
-fuzz 1000 321400000 p_div
-fuzz 1000 321500000 p_mem
-fuzz 1000 321600000
+other 200 323100000 r_forms
+standard all 323200000 2
+standard place 323250000 6
+standard name 323260000 6
+standard path 323270000 4
+standard cast 323280000 6
+standard early 323290000 6
+standard default 323295000 12
+typed all 325000000 80
+fuzz 4000 323300000 r_empty
+fuzz 2000 323400000 r_whole
+fuzz 1000 323500000 r_forms
+fuzz 1500 323600000 r_const
+fuzz 1000 323700000 w16b
+fuzz 1000 323800000 p_ring
+fuzz 2000 323900000 p_start
+fuzz 1000 324000000 p_same
+fuzz 1000 324100000 p_soc
+fuzz 1000 324200000 p_begin
+fuzz 1000 324300000 init
+fuzz 1000 324400000 p_div
+fuzz 1000 324500000 p_mem
+fuzz 1000 324600000
+fuzz 1000 324800000 first
 plain on
-graph 1500 321700000
+graph 1500 324700000

@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] h, input rst, output logic [3:0] v); logic [15:0] m[16]; always_ff @(posedge clk) if (rst) for (int i=0;i<16;i++) m[i]<=0; else for (int i=0;i<16;i++) if (h[i]) begin m[i]<=16'hffff; for (int j=0;j<16;j++) m[j][i]<=0; end always_comb begin v=0; for (int i=0;i<16;i++) if (m[i]==0) v=i; end endmodule

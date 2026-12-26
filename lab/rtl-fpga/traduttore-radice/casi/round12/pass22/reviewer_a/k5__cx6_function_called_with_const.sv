@@ -1,0 +1,2 @@
+// cx6 function called with constant args in logic
+module t(input [7:0] a, output [31:0] g, h); function automatic int f(input logic [3:0] x); casex (x) 4'b1xxx: f = 1; default: f = 3; endcase endfunction assign g = f(4'b1100); assign h = 1; endmodule

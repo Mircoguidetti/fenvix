@@ -1,0 +1,2 @@
+// repeat_t
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [1:0] f(input [3:0] x);  case (x) 0: f = 2'd0; 1: f = 2'd0; 2: f = 2'd3; 3: f = 2'd2; 4: f = 2'd1; 5: f = 2'd2; 6: f = 2'd0; 7: f = 2'd2; 8: f = 2'd3; 9: f = 2'd3; 10: f = 2'd2; 11: f = 2'd2; 12: f = 2'd2; default: f = 2'd1; endcase endfunction always_comb begin g = 0; for (int i = 0; i < 3; i++) if (i < f(a)) g += a; end endmodule

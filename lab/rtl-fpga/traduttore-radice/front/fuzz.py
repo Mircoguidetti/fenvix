@@ -3,7 +3,7 @@
   python3 -I fuzz.py COUNT SEED [PART/PARTS] [JOBS] [GENERATOR]     prints the circuits that are not equal, one reason for each kind of stop, and the totals
   python3 -I fuzz.py again FILE [PART/PARTS] [JOBS]                 the circuits of a list in github/, one SEED GENERATOR a line
 A seed always gives the same circuit. The generators take turns: the six of casi/a-caso, gen_clocks, gen_order and gen_chain, that puts the others together. gen_corners,
-gen_rare, gen_init, gen_zero, those of the reviewers (REVIEWERS) and gen_moments come only when they are asked for; the last one is not made of chances, and it needs all of its seeds, `fuzz.py all SEED PART/PARTS JOBS moments`."""
+gen_rare, gen_init, gen_zero, gen_first, those of the reviewers (REVIEWERS) and gen_moments come only when they are asked for; the last one is not made of chances, and it needs all of its seeds, `fuzz.py all SEED PART/PARTS JOBS moments`."""
 import collections
 import importlib
 import os
@@ -21,6 +21,7 @@ import gen_chain  # noqa: E402
 import gen_clocks  # noqa: E402
 import gen_constants  # noqa: E402
 import gen_corners  # noqa: E402
+import gen_first  # noqa: E402
 import gen_init  # noqa: E402
 import gen_mix  # noqa: E402
 import gen_moments  # noqa: E402
@@ -46,7 +47,7 @@ GENERATORS = {
     "chain": lambda n, r: gen_chain.module(n, r, piece),
 }
 TURNS = list(GENERATORS); GENERATORS["corners"] = lambda n, r: gen_corners.module(n, r, 5); GENERATORS["rare"] = lambda n, r: gen_rare.module(n, r, 6); GENERATORS["init"] = gen_init.module; GENERATORS["zero"] = gen_zero.module
-GENERATORS["twice"] = gen_twice.module; GENERATORS["refused"] = gen_twice.refused; GENERATORS["mix"] = gen_mix.module
+GENERATORS["first"] = gen_first.module; GENERATORS["twice"] = gen_twice.module; GENERATORS["refused"] = gen_twice.refused; GENERATORS["mix"] = gen_mix.module
 GENERATORS["moments"] = lambda n, r: gen_moments.module(n, r, int(n.split("_")[-1]))
 
 REVIEWERS = {**dict.fromkeys(("gcase", "gev", "gjump", "glat", "gmix", "garr", "gblk", "gclk", "gcom", "gloop", "gpart", "x_cond", "x_jump", "x_lane"), "module"),

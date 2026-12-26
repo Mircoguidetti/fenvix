@@ -1,0 +1,1 @@
+module t(input clk, input [255:0] a, output reg [255:0] y); logic [7:0] m[32]; logic [7:0] x; always_comb begin for (int i=0;i<32;i++) m[i]=a[8*i+:8]; for (int i=0;i<32;i++) for (int j=i%2;j<31;j+=2) if (m[j]>m[j+1]) begin x=m[j]; m[j]=m[j+1]; m[j+1]=x; end end always_ff @(posedge clk) for (int i=0;i<32;i++) y[8*i+:8]<=m[i]; endmodule

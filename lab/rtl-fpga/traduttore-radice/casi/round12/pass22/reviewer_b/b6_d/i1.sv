@@ -1,0 +1,2 @@
+module s1(input signed [3:0] i, output signed [3:0] o, output [3:0] u, output reg signed [3:0] r, input clk); assign o=i; assign u=i; always @(posedge clk) r<=i; endmodule
+module t(input clk, input [7:0] a, output [7:0] y,e,y1,e1,y2,e2, output [2:0] y3,e3, output [5:0] y4); s1 x(.i(a),.o(y),.u(y1),.r(y2),.clk(clk)); assign e={{4{a[3]}},a[3:0]}; assign e1=a[3:0]; reg [3:0] r; always @(posedge clk) r<=a; assign e2={{4{r[3]}},r}; s1 z(a[4],y3,{y4[1:0],y4[5:4]},,clk); assign e3={3{a[4]}} & 3'd1; assign y4[3:2]=0; endmodule

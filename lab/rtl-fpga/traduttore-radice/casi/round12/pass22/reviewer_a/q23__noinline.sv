@@ -1,0 +1,2 @@
+// noinline
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [7:0] f(input [3:0] x); /*verilator no_inline_task*/ case (x) 4'd0: f = 8'd227; 4'd1: f = 8'd68; 4'd2: f = 8'd187; 4'd3: f = 8'd49; 4'd4: f = 8'd18; 4'd5: f = 8'd69; 4'd6: f = 8'd253; 4'd7: f = 8'd111; 4'd8: f = 8'd132; 4'd9: f = 8'd223; 4'd10: f = 8'd154; 4'd11: f = 8'd215; 4'd12: f = 8'd197; 4'd15: f = 8'd173; 4'd14: f = 8'd237; 4'd13: f = 8'd41; default: f = 8'd179; endcase endfunction always_ff @(posedge clk) g <= f(a) + f(g); endmodule

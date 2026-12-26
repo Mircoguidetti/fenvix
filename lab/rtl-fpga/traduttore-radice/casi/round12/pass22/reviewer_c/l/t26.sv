@@ -1,0 +1,1 @@
+module t26(input clk, input [7:0] a, output logic [7:0] y); wire [7:0] s, c; genvar i; generate for (i=0;i<8;i=i+1) if (i==0) begin assign s[i]=a[i]; assign c[i]=a[i]; end else begin assign s[i]=a[i]^c[i-1]; assign c[i]=a[i]&c[i-1]; end endgenerate assign y=s; endmodule

@@ -1,0 +1,2 @@
+// w1 casez in constant fn for a table (sine/decoder rom)
+module t(input [3:0] a, output logic [7:0] g, h); typedef logic [15:0][7:0] rom_t; function automatic logic [7:0] seg(input logic [3:0] x); casez (x) 4'b000?: seg = 8'h3f; 4'b001?: seg = 8'h06; 4'b01??: seg = 8'h5b; default: seg = 8'h4f; endcase endfunction function automatic rom_t mk(); for (int i = 0; i < 16; i++) mk[i] = seg(i[3:0]); endfunction localparam rom_t ROM = mk(); assign g = ROM[a]; always_comb h = seg(a); endmodule

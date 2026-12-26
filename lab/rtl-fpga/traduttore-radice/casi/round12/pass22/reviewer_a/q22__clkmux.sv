@@ -1,0 +1,2 @@
+// clkmux
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [3:0] f(input [3:0] x);  case (x) 0: f = 4'd13; 1: f = 4'd3; 2: f = 4'd3; 3: f = 4'd10; 4: f = 4'd10; 5: f = 4'd7; 6: f = 4'd14; 7: f = 4'd5; 8: f = 4'd2; 9: f = 4'd10; 10: f = 4'd6; 11: f = 4'd14; 12: f = 4'd8; default: f = 4'd7; endcase endfunction logic [3:0] s = 3; always_ff @(posedge clk) s <= a; wire en = f(s) > 7; logic l; always_latch if (!clk) l = en; always_ff @(posedge (clk & l)) g <= g + a; endmodule

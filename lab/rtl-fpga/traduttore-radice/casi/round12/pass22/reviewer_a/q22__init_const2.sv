@@ -1,0 +1,2 @@
+// init_const2
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [7:0] f(input [3:0] x);  case (x) 0: f = 8'd61; 1: f = 8'd17; 2: f = 8'd97; 3: f = 8'd161; 4: f = 8'd93; 5: f = 8'd142; 6: f = 8'd174; 7: f = 8'd43; 8: f = 8'd176; 9: f = 8'd66; 10: f = 8'd215; 11: f = 8'd149; 12: f = 8'd138; default: f = 8'd237; endcase endfunction logic [3:0] n = 9; logic [7:0] q; initial q = f(n) ^ f(n + 1); always_ff @(posedge clk) begin q <= q + a; end assign g = q; endmodule

@@ -1,0 +1,1 @@
+module t(input [3:0] a, output logic [7:0] g, h); logic [7:0] ROM [16]; assign g = ROM[a]; initial for (int i = 0; i < 16; i++) ROM[i] = i; always_comb case (a) 0: h = 9; 1: h = 3; 2: h = 7; default: h = 6; endcase endmodule

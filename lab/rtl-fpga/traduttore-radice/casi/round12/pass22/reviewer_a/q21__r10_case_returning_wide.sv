@@ -1,0 +1,2 @@
+// r10 case returning wide
+module t(input clk, input [3:0] a, output logic [79:0] g); function automatic [79:0] f(input [3:0] x); case (x) 0: f = 80'h1234567890abcdef1234; 1: f = 2; 2: f = 80'hffff0000ffff0000ffff; 3: f = 4; 4: f = 5; 5: f = 80'haaaaaaaaaaaaaaaaaaaa; 6: f = 7; 7: f = 8; 8: f = 80'h11112222333344445555; default: f = 80'hdeadbeefcafebabe0000; endcase endfunction logic [79:0] ROM [16]; initial for (int i = 0; i < 16; i++) ROM[i] = f(i); always_ff @(posedge clk) g <= ROM[a]; endmodule

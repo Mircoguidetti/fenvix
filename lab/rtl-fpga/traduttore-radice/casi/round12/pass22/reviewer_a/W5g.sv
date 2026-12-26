@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [7:0] g); logic [7:0] ROM = 0; always_ff @(posedge clk) if (a == 3) ROM <= ROM + 1; assign g = ROM; initial begin automatic logic [3:0] x = 4; casez (x) 4'b000?: ROM = 3; 4'b001?: ROM = 2; 4'b01??: ROM = 9; default: ROM = 1; endcase end endmodule

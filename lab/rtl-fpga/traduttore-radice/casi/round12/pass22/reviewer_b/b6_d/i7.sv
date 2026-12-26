@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [3:0] a, output logic [3:0] y, output full); logic [3:0] m[8]; logic [3:0] wp,rp; assign full=(wp[3]!=rp[3])&&wp[2:0]==rp[2:0]; wire em=wp==rp; always_ff @(posedge clk) if (rst) begin wp<='0; rp<='0; end else begin if (a[0]&&!full) begin m[wp[2:0]]<=a; wp<=wp+1'b1; end if (a[1]&&!em) rp<=rp+1; end assign y=em?'0:m[rp[2:0]]; endmodule

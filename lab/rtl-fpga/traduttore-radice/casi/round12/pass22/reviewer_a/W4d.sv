@@ -1,0 +1,1 @@
+module t(input [3:0] a, output logic [7:0] g); logic [7:0] ROM [16]; assign g = ROM[a]; function automatic logic [7:0] seg(input logic [3:0] x); case (x) 0, 1: seg = 3; 2, 3: seg = 2; 4,5,6,7: seg = 9; default: seg = 1; endcase endfunction initial for (int i = 0; i < 16; i++) ROM[i] = seg(i[3:0]); endmodule

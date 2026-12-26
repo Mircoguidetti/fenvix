@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output [31:0] y,e,y1,e1); function automatic int lg(input int n); lg=0; while ((1<<lg)<n) lg++; endfunction localparam W=lg(37); logic [W-1:0] c; assign c='1; assign y=c; assign e=63; function automatic int fib(int n); return n<2?n:fib(n-1)+fib(n-2); endfunction localparam F=fib(10); assign y1=F; assign e1=55; endmodule

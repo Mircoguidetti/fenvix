@@ -1,0 +1,1 @@
+module t3(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] g; always_ff @(posedge clk) g<=a; function [7:0] f(input x); f = x ? g : 0; endfunction always @(posedge clk) y<=f(a[0]); endmodule

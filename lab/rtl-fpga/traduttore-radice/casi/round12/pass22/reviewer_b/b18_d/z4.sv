@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [7:0] a, output logic [7:0] y); typedef struct packed {logic [7:0] d; logic v;} s_t; s_t [2:0] p; always_ff @(posedge clk) if (rst) p<='0; else begin p[0]<='{d:a,v:1'b1}; for (int i=1;i<3;i++) p[i]<=p[i-1]; if (!p[1].v) p[2].d<=8'hee; end assign y=p[2].v?p[2].d:'0; endmodule

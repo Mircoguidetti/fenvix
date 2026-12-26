@@ -1,0 +1,2 @@
+module t(input clk, output [127:0] y,e,y1,e1,y2,e2,y3,e3,y4,e4,y5,e5); parameter A=5; localparam N=40; localparam C=(64'd1<<N)-1; assign y=C; assign e=64'hff_ffff_ffff; localparam D=40'h1_0000_0000+A; assign y1=D; assign e1=40'h1_0000_0005; localparam F=A?64'h1_0000_0000:0; assign y2=F; assign e2=64'h1_0000_0000;
+localparam G=A|48'h8000_0000_0000; assign y3=G; assign e3=48'h800000000005; localparam H='hffff_ffff_ffff; assign y4=H; assign e4='hffffffffffff; localparam I=1<<A; assign y5=I; assign e5=32; endmodule

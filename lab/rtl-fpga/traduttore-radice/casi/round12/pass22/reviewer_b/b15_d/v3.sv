@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output [31:0] y,e,y1,e1,y2,e2,y3,e3); localparam real F=2.6; localparam R=F*2; localparam int I=R; localparam integer J=F; localparam [3:0] K=F*3; assign y=I; assign e=5; assign y1=J+a; assign e1=a+3; assign y2=K; assign e2=8; localparam D=1000/(3.0); localparam int Q=D+0.5; assign y3=Q; assign e3=334; endmodule

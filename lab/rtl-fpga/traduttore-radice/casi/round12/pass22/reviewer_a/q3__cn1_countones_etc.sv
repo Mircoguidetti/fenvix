@@ -1,0 +1,2 @@
+// cn1 countones etc
+module t(input [7:0] a, output logic [15:0] g, h); assign g = {4'($countones(a)), 1'($onehot(a)), 1'($onehot0(a)), 1'($isunknown(a)), 1'b0, 8'($clog2(a))}; logic [3:0] n; always_comb begin n = 0; for (int i = 0; i < 8; i++) n += 4'(a[i]); end logic [7:0] l; always_comb begin l = 0; for (int i = 0; i < 8; i++) if (32'(a) > (1 << i)) l = i + 1; end assign h = {n, n == 1, n < 2, 2'b0, l}; endmodule

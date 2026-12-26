@@ -1,0 +1,2 @@
+// latch_t
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [7:0] f(input [3:0] x);  case (x) 4'd0: f = 8'd233; 4'd1: f = 8'd147; 4'd2: f = 8'd174; 4'd3: f = 8'd116; 4'd4: f = 8'd34; 4'd5: f = 8'd146; 4'd6: f = 8'd61; 4'd7: f = 8'd125; 4'd8: f = 8'd23; 4'd9: f = 8'd17; 4'd10: f = 8'd101; 4'd11: f = 8'd220; 4'd12: f = 8'd25; 4'd15: f = 8'd193; 4'd14: f = 8'd251; 4'd13: f = 8'd71; default: f = 8'd6; endcase endfunction always_latch if (a[7]) g = f(a); endmodule

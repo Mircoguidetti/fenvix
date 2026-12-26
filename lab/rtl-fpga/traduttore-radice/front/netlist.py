@@ -703,8 +703,9 @@ class Netlist:
         driven = {v for p in self.comb + self.edge for v in self.written(p.node)}
         wires = {v for p in self.comb for v in self.written(p.node)}
 
-        def settle(node, what):
-            """a constant: at time 0 a register that no `initial` has written yet is 0 (--x-initial 0)"""
+        def settle(node, what, own=None):
+            """a constant: at time 0 a register that no `initial` has written yet is 0 (--x-initial 0). own: this is the value of that variable; None if it has not been written, and has no value of its own (what a function
+            called in the other branch of an `if` works with)"""
             memo = {}
 
             def go(i):
@@ -718,9 +719,11 @@ class Netlist:
                     if op == "ref" and (self.tree.variables[v][1].get("noCReset") or self.tree.variables[v][1].get("noReset")): raise Stop(f"{what}: an `initial` that reads {self.names[v]} before it has a value")
                     size = self.shape(v).width
                     if op == "aref": r = self.constant_element(v, go(args[0]), w)
-                    else: r = g.const((tables[v].get(numbers[1] // size, 0) >> numbers[1] % size) & (1 << w) - 1 if v in tables else 0, w)   # an element of a table at a constant position
+                    else: r = g.const((tables[v].get(numbers[1] // size, 0) >> numbers[1] % size if v in tables else constants.get(v, 0) >> numbers[1]) & (1 << w) - 1, w)   # an element of a table at a constant position
                 else: r = self.division(i, [go(a) for a in args]) if op in ("divu", "divs") else g.op(op, w, [go(a) for a in args], numbers) if args else i
                 memo[i] = r; return r
+            while own is not None and g.nodes[node][0] == "mux" and (c := g.value(go(g.nodes[node][2][0]))) is not None: node = g.nodes[node][2][1 if c else 2]
+            if own is not None and g.nodes[node][0] == "ref" and g.nodes[node][3][0] == own and any(self.tree.variables[own][1].get(k) for k in ("noCReset", "noReset")): return None
             r = go(node)
             if g.value(r) is None: raise Stop(f"{what}: initial value that is not a constant")
             return g.value(r)
@@ -732,7 +735,9 @@ class Netlist:
                 words = {}
                 if self.flat_array(value, d["dtypep"], 0, words): self.init_array[v] = words
         tables = self.tables = {v: dict(x) for v, x in self.init_array.items()}   # they have their value from the very beginning
-        for v, x in values.items(): self.init[v] = settle(x, self.names[v])
+        constants = self.constants = dict(self.init)   # and so have these: a `case` that Verilator has turned into a table is one long number
+        for v, x in values.items():
+            if (x := settle(x, self.names[v], v)) is not None: self.init[v] = x
 
         def fill(log, v, target=self.init_array):
             shape = self.shape(v); words = target.setdefault(v, {})
@@ -740,7 +745,7 @@ class Netlist:
                 if not settle(x.cond, self.names[v]): continue
                 a, d = settle(x.address, self.names[v]), settle(x.data, self.names[v])
                 if a < shape.words(): m = (1 << g.width(x.data)) - 1; words[a] = words.get(a, 0) & ~(m << x.low) | d << x.low
-        self.declared, self.declared_array = {v: settle(x, self.names[v]) for v, x in declared[0].items()}, {}   # only what the declarations say
+        self.declared, self.declared_array = {**constants, **{v: settle(x, self.names[v]) for v, x in declared[0].items()}}, {}   # only what the declarations say
         for v, log in declared[1].items(): fill(log, v, self.declared_array)
         for v, log in arrays.items(): fill(log, v)
         early = {v: self.init.get(v, 0) for _, s in late for v in s.later}, {v: dict(self.init_array.get(v, {})) for _, s in late for v in s.array_later}
@@ -1554,7 +1559,7 @@ class Netlist:
     def beginnings(self):
         """other values that the signals may start from. With other options Verilator looks at them before or after the declarations and the `initial`, and also through the wires"""
         g = self.g; names, made, empty, through, twice = {}, {}, set(), {}, set()   # empty: the wires that are still 0, as they are the first time for Verilator, if it keeps them as variables; through: the wires that are not 0 with some of the values, and the calculations written more than once (twice), as ("node", node), because Verilator may keep them as variables too.    names: the variables that have a value at the beginning, in the order they are found; made: what the wires are made of
-        last = {0: lambda v, a: 0, 1: lambda v, a: self.declared_array.get(v, {}).get(a, 0) if self.shape(v).dims else self.declared.get(v, 0), 2: lambda v, a: self.init_array.get(v, {}).get(a, 0) if self.shape(v).dims else self.init.get(v, 0)}
+        last = {0: lambda v, a: self.tables.get(v, {}).get(a, 0) if self.shape(v).dims else self.constants.get(v, 0), 1: lambda v, a: self.declared_array.get(v, self.tables.get(v, {})).get(a, 0) if self.shape(v).dims else self.declared.get(v, 0), 2: lambda v, a: self.init_array.get(v, {}).get(a, 0) if self.shape(v).dims else self.init.get(v, 0)}
 
         looks, shared = [0], {0: {}, 1: {}, 2: {}}; begun = {v for x in (self.declared, self.init) for v, y in x.items() if y} | {v for x in (self.declared_array, self.init_array) for v, y in x.items() if any(y.values())}   # they start from something
 

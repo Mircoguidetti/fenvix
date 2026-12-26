@@ -1,0 +1,2 @@
+// m5 nested struct write
+module t(input clk, input [31:0] s, output logic [15:0] g, h); typedef struct packed {logic [3:0] a; struct packed {logic [1:0][2:0] x; logic [5:0] y;} b;} e_t; e_t q; always_ff @(posedge clk) begin q.a <= s[3:0]; q.b.x[s[4]] <= s[7:5]; q.b.y[s[9:8] +: 2] <= s[11:10]; end assign g = q; always_ff @(posedge clk) begin h[15:12] <= s[3:0]; if (s[4]) h[11:9] <= s[7:5]; else h[8:6] <= s[7:5]; h[s[9:8] +: 2] <= s[11:10]; end endmodule

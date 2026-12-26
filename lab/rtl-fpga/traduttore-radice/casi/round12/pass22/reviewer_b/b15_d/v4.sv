@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output [31:0] y,e,y1,e1,y2,e2,y3,e3); assign y={0{a}}|a; assign e=a; localparam Z=0; assign y1={{Z{1'b1}},a}; assign e1=a; assign y2={a,{Z{a}},4'd1}; assign e2={a,4'd1}; wire [7:0] v=8'bx; assign y3={4'd3,4'(a)}; assign e3={4'd3,a[3:0]}; endmodule

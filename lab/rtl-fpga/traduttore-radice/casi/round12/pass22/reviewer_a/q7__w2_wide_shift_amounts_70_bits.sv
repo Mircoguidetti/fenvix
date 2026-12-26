@@ -1,0 +1,2 @@
+// w2 wide shift amounts 70 bits
+module t(input [31:0] s, input [69:0] n, output [31:0] g, h, output [79:0] g2, h2, g3, h3); wire [69:0] m = {n[69:66] & {4{s[0]}}, 60'b0, n[5:0]}; assign g = s >> m; assign h = m > 31 ? 0 : s >> m[4:0]; assign g2 = {s,s} << m; assign h2 = m > 79 ? 0 : {s,s} << m[6:0]; assign g3 = 80'($signed({s,s,s[15:0]}) >>> m); assign h3 = m > 79 ? {80{s[31]}} : {{80{s[31]}},s,s,s[15:0]} >> m[6:0]; endmodule

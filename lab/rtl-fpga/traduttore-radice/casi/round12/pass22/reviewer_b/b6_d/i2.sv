@@ -1,0 +1,3 @@
+interface rv #(parameter W=4)(); logic [W-1:0] d; logic v; logic r; modport src(output d,v,input r); modport snk(input d,v, output r); endinterface
+module st #(parameter W=4)(input clk, rst, rv.snk i, rv.src o); logic f; logic [W-1:0] b; assign i.r=!f||o.r; assign o.v=f; assign o.d=b; always_ff @(posedge clk or posedge rst) if (rst) f<=0; else if (i.r) begin f<=i.v; b<=i.d+1; end endmodule
+module t(input clk, rst, input [7:0] a, input v, r, output [7:0] y, output yv, yr); rv #(8) l[0:4](); assign l[0].d=a; assign l[0].v=v; assign yr=l[0].r; for (genvar g=0;g<4;g++) begin : s st #(8) u(clk,rst,l[g],l[g+1]); end assign y=l[4].d; assign yv=l[4].v; assign l[4].r=r; endmodule

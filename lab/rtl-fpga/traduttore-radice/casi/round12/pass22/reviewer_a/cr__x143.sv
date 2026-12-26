@@ -1,0 +1,4 @@
+// x143
+package p; localparam int A = 3; localparam logic [3:0][7:0] V = 32'h12345678; localparam logic [7:0] U [4] = '{1,2,3,4}; typedef struct packed {logic signed [3:0] a; logic [2:0][3:0] b;} s_t; localparam s_t S = '{a: -1, b: 12'h123}; localparam s_t [1:0] SS = '{S, S}; localparam s_t SU [2] = '{S, '{a: 2, b: '1}}; typedef enum logic [3:0] {E0 = 3, E1 = 9} e_t; localparam string N = "abc"; localparam real R = 2.5; parameter signed [7:0] M = -5; localparam byte Q [2][2] = '{'{1,2},'{3,-4}}; function automatic logic [7:0] f(input logic [7:0] x); return x + 3; endfunction function automatic s_t g(input int k); g = S; g.a = k; endfunction typedef logic [1:0][7:0] pk_t; endpackage
+module c #(parameter p::s_t P = (1 ? p::V[2:1] : p::V[1]))(input [7:0] a, output [63:0] o); assign o = P ^ a; endmodule
+module t(input [7:0] a, output [63:0] g); localparam p::s_t L = (1 ? p::V[2:1] : p::V[1]); c #(.P(L)) u(a, g); endmodule

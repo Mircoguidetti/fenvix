@@ -1,0 +1,2 @@
+// i_shortc
+module t(input clk, input [7:0] a, output [31:0] g, h, g1, h1); function automatic int f2(input int z); return z * 3 + 1; endfunction function automatic [31:0] f(input logic [7:0] x); logic [31:0] r; r = 0; begin int n; n = 0; if (x[0] && (n++ == 0)) r = n; else r = n + 10; end return r; endfunction logic [31:0] ROM [256]; logic [31:0] one = f(8'd77); initial for (int i = 0; i < 256; i++) ROM[i] = f(i[7:0]); assign g = ROM[a]; assign h = f(a); assign g1 = one; logic [7:0] k = 77; always_ff @(posedge clk) begin k <= k; one <= one; end assign h1 = f(k); endmodule

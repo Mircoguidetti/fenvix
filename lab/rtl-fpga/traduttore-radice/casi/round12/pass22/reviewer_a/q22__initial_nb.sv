@@ -1,0 +1,2 @@
+// initial_nb
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [7:0] f(input [3:0] x);  case (x) 0: f = 8'd127; 1: f = 8'd137; 2: f = 8'd216; 3: f = 8'd26; 4: f = 8'd242; 5: f = 8'd165; 6: f = 8'd0; 7: f = 8'd28; 8: f = 8'd64; 9: f = 8'd23; 10: f = 8'd63; 11: f = 8'd25; 12: f = 8'd35; default: f = 8'd247; endcase endfunction logic [3:0] n = 9; logic [7:0] q; initial q <= f(n); always_ff @(posedge clk) q <= q + a; assign g = q; endmodule

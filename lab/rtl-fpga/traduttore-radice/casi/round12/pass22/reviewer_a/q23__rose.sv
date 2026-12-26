@@ -1,0 +1,2 @@
+// rose
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [7:0] f(input [3:0] x);  case (x) 4'd0: f = 8'd21; 4'd1: f = 8'd173; 4'd2: f = 8'd160; 4'd3: f = 8'd184; 4'd4: f = 8'd70; 4'd5: f = 8'd193; 4'd6: f = 8'd192; 4'd7: f = 8'd235; 4'd8: f = 8'd197; 4'd9: f = 8'd52; 4'd10: f = 8'd138; 4'd11: f = 8'd220; 4'd12: f = 8'd121; 4'd15: f = 8'd26; 4'd14: f = 8'd56; 4'd13: f = 8'd67; default: f = 8'd154; endcase endfunction wire [7:0] w = f(a); always_ff @(posedge clk) if ($rose(w[2])) g <= g + 1; endmodule

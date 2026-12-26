@@ -1,0 +1,2 @@
+// memaddr
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [3:0] f(input [3:0] x);  case (x) 0: f = 4'd13; 1: f = 4'd8; 2: f = 4'd9; 3: f = 4'd10; 4: f = 4'd0; 5: f = 4'd13; 6: f = 4'd10; 7: f = 4'd0; 8: f = 4'd12; 9: f = 4'd4; 10: f = 4'd1; 11: f = 4'd10; 12: f = 4'd14; default: f = 4'd11; endcase endfunction logic [7:0] m [16]; always_ff @(posedge clk) begin m[f(a)] <= a; g <= m[f(a[7:4])]; end endmodule

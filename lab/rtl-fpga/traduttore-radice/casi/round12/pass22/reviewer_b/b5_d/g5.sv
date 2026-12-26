@@ -1,0 +1,1 @@
+module t(input clk, input a, output [7:0] y,e,y1,e1,y2,e2); localparam logic signed [3:0] W=-3; if (W<0) assign y=1; else assign y=2; assign e=1; if (W>4'd2) assign y1=1; else assign y1=2; assign e1=1; localparam N=W; assign y2=N<0; assign e2=1; endmodule

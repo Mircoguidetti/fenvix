@@ -1,0 +1,1 @@
+module t(input [3:0] a, output logic [7:0] g); logic [7:0] ROM [16]; assign g = ROM[a]; initial for (int i = 0; i < 16; i++) case (i[3:0]) 0,1: ROM[i] = 8'h3f; 2,3: ROM[i] = 8'h06; 4,5,6,7: ROM[i] = 8'h5b; default: ROM[i] = 8'h4f; endcase endmodule

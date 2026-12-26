@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [7:0] y); localparam int LUT[4]='{1,3,5,7}; struct {logic [7:0] h; logic v;} st; always_ff @(posedge clk) begin st.h<=a+LUT[a[1:0]]; st.v<=a[0]; end assign y=st.v?st.h:0; endmodule

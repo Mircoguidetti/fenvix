@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output [63:0] y,e,y1,e1); parameter K=4; localparam N={K{8'd3}}; assign y=N; assign e=32'h03030303; localparam M={(K+2){8'd3}}; assign y1=M; assign e1=48'h030303030303; endmodule

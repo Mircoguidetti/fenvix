@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [7:0] g); logic [7:0] ROM; assign g = ROM; function automatic logic [7:0] seg(input logic [3:0] x); casez (x) 4'b000?: seg = 8'h3f; 4'b001?: seg = 8'h06; 4'b01??: seg = 8'h5b; default: seg = 8'h4f; endcase endfunction initial ROM = seg(4); always_ff @(posedge clk) if (a == 3) ROM <= seg(a); endmodule

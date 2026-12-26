@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input rn, output logic [3:0] y,z); always @(posedge clk or negedge rn) if (!rn) y<=a; else y<=y+1; wire r2=rn&a[3]; always @(posedge clk or negedge r2) if (!r2) z<=0; else z<=z+1; endmodule

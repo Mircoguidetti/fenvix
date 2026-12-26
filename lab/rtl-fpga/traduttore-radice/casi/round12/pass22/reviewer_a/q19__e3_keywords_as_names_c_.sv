@@ -1,0 +1,2 @@
+// e3 keywords as names c++
+module t(input clk, input [7:0] int_, class_, output logic [7:0] g, h); logic [7:0] \int , \bool , \new , \this , vlSelf, main; always_ff @(posedge clk) begin \int <= int_; \bool <= class_; \new <= int_ + 1; vlSelf <= 1; main <= 2; end assign g = \int + \bool + \new + vlSelf + main; logic [7:0] r; always_ff @(posedge clk) r <= int_ + int_ + class_ + 4; assign h = r & {8{i}} | (i ? 0 : 0); logic i = 0; always_ff @(posedge clk) i <= 1; endmodule

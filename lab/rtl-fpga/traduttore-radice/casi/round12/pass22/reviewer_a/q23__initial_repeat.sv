@@ -1,0 +1,2 @@
+// initial_repeat
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [1:0] f(input [3:0] x);  case (x) 4'd0: f = 2'd2; 4'd1: f = 2'd3; 4'd2: f = 2'd0; 4'd3: f = 2'd1; 4'd4: f = 2'd0; 4'd5: f = 2'd3; 4'd6: f = 2'd0; 4'd7: f = 2'd1; 4'd8: f = 2'd0; 4'd9: f = 2'd2; 4'd10: f = 2'd3; 4'd11: f = 2'd3; 4'd12: f = 2'd0; 4'd15: f = 2'd0; 4'd14: f = 2'd0; 4'd13: f = 2'd3; default: f = 2'd3; endcase endfunction logic [3:0] n = 9; initial begin g = 1; for (int i = 0; i < 4; i++) if (i < f(n)) g = g * 3; end always_ff @(posedge clk) g <= g + 1; endmodule

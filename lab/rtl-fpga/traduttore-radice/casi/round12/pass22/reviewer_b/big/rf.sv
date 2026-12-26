@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] wd,wd2, input [4:0] wa,wa2,r1,r2,r3, input we,we2,rst, output [31:0] a,b, output reg [31:0] c); reg [31:0] x[0:31]; integer i; always @(posedge clk) if (rst) for(i=0;i<32;i=i+1) x[i]<=0; else begin if (we&&wa!=0) x[wa]<=wd; if (we2) x[wa2]<=wd2; end assign a=x[r1]; assign b= r2==wa&&we?wd:x[r2]; always @(posedge clk) c<=x[r3]; endmodule

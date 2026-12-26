@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [7:0] g, h); logic [7:0] ROM [16]; always_ff @(posedge clk) g <= ROM[a]; initial for (int i = 0; i < 16; i++) ROM[i] = seg(i[3:0]); function automatic logic [7:0] seg(input logic [3:0] x); case (x) 0: seg = 9; 1: seg = 3; 2: seg = 7; default: seg = 6; endcase endfunction always_ff @(posedge clk) h <= seg(a); endmodule

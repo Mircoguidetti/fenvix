@@ -1,0 +1,1 @@
+module t1(input clk, input rst_n, input [7:0] a, output logic [7:0] y, output logic [7:0] e); always @(posedge clk or negedge rst_n) if (!rst_n) y<=8'h5; else if (a[0]) y<=a; always @(posedge clk or negedge rst_n) e <= !rst_n ? 5 : a[0] ? a : e; endmodule

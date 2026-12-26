@@ -1,0 +1,1 @@
+module t(input [3:0] a, output logic [7:0] g, h); logic [7:0] ROM [16]; assign g = ROM[a]; function automatic logic [7:0] seg(input logic [3:0] x); if (x[2]) seg = 5; else seg = 6; endfunction initial for (int i = 0; i < 16; i++) ROM[i] = seg(i[3:0]); always_comb h = seg(a); endmodule

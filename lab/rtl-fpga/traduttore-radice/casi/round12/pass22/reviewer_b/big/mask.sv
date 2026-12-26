@@ -1,0 +1,1 @@
+module t(input clk, input [511:0] d, input [63:0] be, input [5:0] ro, input we, output logic [511:0] q, output logic [511:0] rot); always_ff @(posedge clk) if (we) for (int i=0;i<64;i++) if (be[i]) q[8*i+:8]<=d[8*i+:8]; always_comb for (int i=0;i<64;i++) rot[8*i+:8]=q[8*((i+ro)%64)+:8]; endmodule

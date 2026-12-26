@@ -1,0 +1,2 @@
+// initial_if
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [0:0] f(input [3:0] x);  case (x) 0: f = 1'd0; 1: f = 1'd1; 2: f = 1'd1; 3: f = 1'd1; 4: f = 1'd1; 5: f = 1'd1; 6: f = 1'd1; 7: f = 1'd0; 8: f = 1'd0; 9: f = 1'd0; 10: f = 1'd1; 11: f = 1'd0; 12: f = 1'd1; default: f = 1'd0; endcase endfunction logic [3:0] n = 9; initial begin g = 1; if (f(n)) g = 5; if (f(n + 1)) g = g + 8; if (f(n - 4)) g = g + 16; end always_ff @(posedge clk) g <= g + 1; endmodule

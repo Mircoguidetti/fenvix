@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, output logic [4:0] y, output logic [15:0] g); always_comb begin y='0; for (int i=0,j=15;i<8;i++,j--) y+=a[i]^a[j]; end always_comb begin g=a&-a; g|=a>>1; end endmodule

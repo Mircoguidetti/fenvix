@@ -1,0 +1,2 @@
+// init_async
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [7:0] f(input [3:0] x);  case (x) 0: f = 8'd177; 1: f = 8'd213; 2: f = 8'd148; 3: f = 8'd214; 4: f = 8'd209; 5: f = 8'd18; 6: f = 8'd211; 7: f = 8'd79; 8: f = 8'd102; 9: f = 8'd2; 10: f = 8'd244; 11: f = 8'd222; 12: f = 8'd113; default: f = 8'd16; endcase endfunction logic [3:0] n = 9; logic [7:0] q; initial q = f(n); always_ff @(posedge clk, posedge q[0]) if (q[0]) q <= 2; else q <= q + a; assign g = q; endmodule

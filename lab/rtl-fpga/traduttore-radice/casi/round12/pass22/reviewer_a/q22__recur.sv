@@ -1,0 +1,2 @@
+// recur
+module t(input clk, rst_n, input [7:0] a, output logic [7:0] g); function automatic [7:0] h(input [3:0] x, input [2:0] n); if (n == 0) return f(x); return h(x + 1, n - 1) + 1; endfunction function automatic [7:0] f(input [3:0] x);  case (x) 0: f = 8'd247; 1: f = 8'd45; 2: f = 8'd176; 3: f = 8'd34; 4: f = 8'd210; 5: f = 8'd77; 6: f = 8'd10; 7: f = 8'd150; 8: f = 8'd218; 9: f = 8'd212; 10: f = 8'd60; 11: f = 8'd22; 12: f = 8'd23; default: f = 8'd193; endcase endfunction always_ff @(posedge clk) g <= h(a, 3); endmodule
