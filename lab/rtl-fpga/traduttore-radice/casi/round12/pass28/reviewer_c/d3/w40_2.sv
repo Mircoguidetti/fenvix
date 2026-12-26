@@ -1,0 +1,24 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+module w40_2(input signed [39:0] a, input signed [3:0] b, output logic [40:0] r); assign r = {1'b0, a ** b}; endmodule
+
+
+
+
+

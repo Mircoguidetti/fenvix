@@ -1,0 +1,34 @@
+module _sub(input [7:0] x, output [7:0] y); assign y = x ^ 8'h55; endmodule
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+module y23(input clk, rr, c, input [7:0] a, b, output logic [7:0] o0, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15, o16, o17, o18, o19, o20, o21, o22); wire [7:0] z = 0; wire [7:0] v = a; logic [7:0] m [12]; always_ff @(posedge clk) m[b[3:0]] <= a; assign o0 = 8'({c, a} >>> b[2:0]); always_comb if (8'({c, a} >>> b[2:0])) o1 = b; else o1 = ~b; always_comb case (8'({c, a} >>> b[2:0])) 0: o2 = 1; b: o2 = 2; default: o2 = a; endcase always_comb case (b) 8'({c, a} >>> b[2:0]): o3 = 1; default: o3 = a; endcase function automatic logic [7:0] f(input logic [7:0] x); return x + 1; endfunction assign o4 = f(8'({c, a} >>> b[2:0])); _sub u1(.x(8'({c, a} >>> b[2:0])), .y(o5)); always_ff @(posedge clk) o6 <= 8'({c, a} >>> b[2:0]); always_ff @(posedge clk) if (8'({c, a} >>> b[2:0])) o7 <= o7 + 1; logic [7:0] q [4]; always_ff @(posedge clk) q[2'(8'({c, a} >>> b[2:0]))] <= a; assign o8 = q[b[1:0]]; assign o9 = c ? 8'({c, a} >>> b[2:0]) : (8'({c, a} >>> b[2:0])) + 1; assign o10 = {4'(8'({c, a} >>> b[2:0])), 4'(b)} ^ 8'(~(8'({c, a} >>> b[2:0]))); logic [7:0] l; always_latch if (c) l = 8'({c, a} >>> b[2:0]); assign o11 = l; always_comb begin o12 = 0; for (int k = 0; k < 8; k++) if (k == 8'(8'({c, a} >>> b[2:0]))) o12[0 + k] = 1; end always_ff @(posedge clk iff ((8'({c, a} >>> b[2:0])) != 0)) o13 <= a; assign o14 = (8'({c, a} >>> b[2:0])) inside {[8'd1:8'd100], 8'd107} ? a : b; assign o15 = 8'(&(8'({c, a} >>> b[2:0]))) + 8'(^(8'({c, a} >>> b[2:0]))); function automatic logic [7:0] g(input logic [7:0] a, b, z); logic [7:0] r; r = 8'({c, a} >>> b[2:0]); r = r + 1; return r; endfunction assign o16 = g(a, b, z); wire [7:0] n1 = 8'({c, a} >>> b[2:0]); assign o17 = n1[3:0] * n1[7:4]; wire eg = 8'({c, a} >>> b[2:0]); always_ff @(posedge eg) o18 <= a; always_ff @(posedge clk or posedge rr) if (rr) o19 <= 5; else o19 <= (8'({c, a} >>> b[2:0])) + o19; assign o20 = !(8'({c, a} >>> b[2:0])) || (8'({c, a} >>> b[2:0])) && c ? 3 : 4; genvar gi; for (gi = 0; gi < 2; gi++) begin : gg assign o21[0 + 4*gi +: 4] = 4'((8'({c, a} >>> b[2:0])) >> (4*gi)); end assign o22 = (8'd3 * (8'({c, a} >>> b[2:0]))) >> 1; endmodule
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,34 @@
+module _sub(input [7:0] x, output [7:0] y); assign y = x ^ 8'h55; endmodule
+
+
+
+
+
+
+
+
+
+module y9(input clk, rr, c, input [7:0] a, b, output logic [7:0] o0, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15, o16, o17, o18, o19, o20, o21, o22); wire [7:0] z = 0; wire [7:0] v = a; logic [7:0] m [12]; always_ff @(posedge clk) m[b[3:0]] <= a; assign o0 = (a & 8'h0) / b; always_comb if ((a & 8'h0) / b) o1 = b; else o1 = ~b; always_comb case ((a & 8'h0) / b) 0: o2 = 1; b: o2 = 2; default: o2 = a; endcase always_comb case (b) (a & 8'h0) / b: o3 = 1; default: o3 = a; endcase function automatic logic [7:0] f(input logic [7:0] x); return x + 1; endfunction assign o4 = f((a & 8'h0) / b); _sub u1(.x((a & 8'h0) / b), .y(o5)); always_ff @(posedge clk) o6 <= (a & 8'h0) / b; always_ff @(posedge clk) if ((a & 8'h0) / b) o7 <= o7 + 1; logic [7:0] q [4]; always_ff @(posedge clk) q[2'((a & 8'h0) / b)] <= a; assign o8 = q[b[1:0]]; assign o9 = c ? (a & 8'h0) / b : ((a & 8'h0) / b) + 1; assign o10 = {4'((a & 8'h0) / b), 4'(b)} ^ 8'(~((a & 8'h0) / b)); logic [7:0] l; always_latch if (c) l = (a & 8'h0) / b; assign o11 = l; always_comb begin o12 = 0; for (int k = 0; k < 8; k++) if (k == 8'((a & 8'h0) / b)) o12[0 + k] = 1; end always_ff @(posedge clk iff (((a & 8'h0) / b) != 0)) o13 <= a; assign o14 = ((a & 8'h0) / b) inside {[8'd1:8'd100], 8'd107} ? a : b; assign o15 = 8'(&((a & 8'h0) / b)) + 8'(^((a & 8'h0) / b)); function automatic logic [7:0] g(input logic [7:0] a, b, z); logic [7:0] r; r = (a & 8'h0) / b; r = r + 1; return r; endfunction assign o16 = g(a, b, z); wire [7:0] n1 = (a & 8'h0) / b; assign o17 = n1[3:0] * n1[7:4]; wire eg = (a & 8'h0) / b; always_ff @(posedge eg) o18 <= a; always_ff @(posedge clk or posedge rr) if (rr) o19 <= 5; else o19 <= ((a & 8'h0) / b) + o19; assign o20 = !((a & 8'h0) / b) || ((a & 8'h0) / b) && c ? 3 : 4; genvar gi; for (gi = 0; gi < 2; gi++) begin : gg assign o21[0 + 4*gi +: 4] = 4'(((a & 8'h0) / b) >> (4*gi)); end assign o22 = (8'd3 * ((a & 8'h0) / b)) >> 1; endmodule
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

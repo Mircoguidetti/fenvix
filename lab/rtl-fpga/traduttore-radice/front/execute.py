@@ -445,7 +445,7 @@ class Runner:
         if g.value(low) is not None:   # `t.v[9:5]` with only 3 of them: with more than 64 bits the C++ gives all ones, also for the bits that are there (VL_SEL_WWII)
             beyond = g.value(low) + w > wa and self.strange(n, "bits that are read past the end of a vector")   # with less, V3Const.cpp may take them from what the vector has been cut from
             return g.extract(a, g.value(low), w) if not beyond else self.unknown(w) if wa > 64 else g.extract(g.concat([self.unknown(w), a]), g.value(low), w)
-        beyond = g.highest(low) + w > wa and not (wa >= w and g.never(g.op("ugt", 1, [low, g.const(wa - w, g.width(low))]))) and self.strange(n, "bits that may be read past the end of a vector")
+        beyond = g.highest(low) + w > wa and not (wa >= w and (g.never(g.op("ugt", 1, [low, g.const(wa - w, g.width(low))])) or g.within(st.path, low)[1] <= wa - w)) and self.strange(n, "bits that may be read past the end of a vector")
         if beyond and wa > 64: return g.mux(g.op("ugt", 1, [low, g.const(wa - w, g.width(low))]), self.unknown(w), g.extract_at(a, low, w)) if wa >= w else self.unknown(w)   # here too all ones, and not only for the bits that are not there
         wide = g.concat([self.unknown(w), a]) if beyond else g.fit(a, max(w, wa))
         r = g.extract_at(wide, low, w)
@@ -584,17 +584,22 @@ class Runner:
         raise Stop(f"{place(n)}: array made by a {t}")
 
     def places(self, n):
-        """(variable, address of every element) of a whole array"""
-        var = self.variable(n); words = self.shape(var).words(); self.seen(var)
-        return var, [self.g.const(k, words.bit_length() + 1) for k in range(words)]
+        """(variable, address of every element) of a whole array, or of a row of it that is always the same one"""
+        rows = []
+        while n["type"] == "ARRAYSEL" and (k := number(n["bitp"][0])) is not None: rows.append(k); n = n["fromp"][0]
+        if n["type"] != "VARREF": raise Stop(f"{place(n)}: whole array written through a {n['type']}")
+        var = self.variable(n); s = self.shape(var); words = s.words(); self.seen(var); first, many = 0, words
+        for k, d in zip(reversed(rows), s.dims):
+            if k >= d: raise Stop(f"{place(n)}: a row past the end of an array")
+            many //= d; first += k * many
+        return var, [self.g.const(k, words.bit_length() + 1) for k in range(first, first + many)]
 
     def assign_whole(self, n, values, st, later):
-        if n["type"] != "VARREF": raise Stop(f"{place(n)}: whole array written through a {n['type']}")
         g, (var, places) = self.g, self.places(n); s = self.shape(var)
         if len(values) != len(places) or any(g.width(x) != s.width for x in values): raise Stop(f"{place(n)}: arrays of different shapes")
         log = st.array_later if later else st.array_now
         if later: self.unordered.add(var)
-        elif var in st.array_now: self.rewritten.add(var)
+        elif var in st.array_now and (len(places) == s.words() or {g.value(x.address) for x in st.array_now[var]} & {None, *map(g.value, places)}): self.rewritten.add(var)
         for _, where in self.loops if later else (): self.turning[where][1].add(var)
         self.lanes.setdefault(var, set()).add((0, s.width))
         for a, x in zip(places, values):

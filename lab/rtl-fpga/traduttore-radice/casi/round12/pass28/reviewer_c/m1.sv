@@ -1,0 +1,21 @@
+module _b1 #(parameter type T = logic [7:0], parameter T RST = '0)(input clk, rst, input T d, output T q); always_ff @(posedge clk or posedge rst) if (rst) q <= RST; else q <= d; endmodule
+module m1(input clk, rst, input [15:0] d, output [15:0] q); typedef struct packed {logic [3:0] a; logic [11:0] b;} s; _b1 #(.T(s), .RST('{a: 4'd3, b: 12'd9})) u(clk, rst, d, q); endmodule
+module m2(input clk, rst, input [15:0] d, output [15:0] q, output [7:0] p); _b1 #(.T(logic [15:0]), .RST(16'd77)) u(clk, rst, d, q); _b1 w(clk, rst, d[7:0], p); endmodule
+module _cnt #(parameter W = 4, parameter logic [W-1:0] MAX = W'(2 ** W - 2))(input clk, rst_n, output logic [W-1:0] c, output t); always_ff @(posedge clk or negedge rst_n) if (!rst_n) c <= 0; else if (c == MAX) c <= 0; else c <= c + 1'b1; assign t = c == MAX; endmodule
+module m3(input clk, rst_n, output [3:0] a, output [2:0] b, output x, y); _cnt u(clk, rst_n, a, x); _cnt #(3, 5) w(clk, rst_n, b, y); endmodule
+module _arb #(parameter N = 4)(input clk, rst, input [N-1:0] r, output logic [N-1:0] g); logic [$clog2(N)-1:0] p; always_comb begin g = 0; for (int k = 0; k < N; k++) if (r[(p + k) % N]) begin g[(p + k) % N] = 1; break; end end always_ff @(posedge clk) if (rst) p <= 0; else for (int k = 0; k < N; k++) if (g[k]) p <= k == N - 1 ? 0 : k + 1; endmodule
+module m4(input clk, rst, input [7:0] r, output [3:0] g, output [4:0] h); _arb u(clk, rst, r[3:0], g); _arb #(5) w(clk, rst, r[4:0], h); endmodule
+module _fifo #(parameter D = 4, W = 8, localparam A = $clog2(D))(input clk, rst, w, r, input [W-1:0] d, output logic [W-1:0] q, output e, f); logic [W-1:0] m [D]; logic [A:0] wp, rp; assign e = wp == rp; assign f = wp[A-1:0] == rp[A-1:0] && wp[A] != rp[A]; always_ff @(posedge clk) if (rst) begin wp <= '0; rp <= '0; end else begin if (w && !f) begin m[wp[A-1:0]] <= d; wp <= wp + 1; end if (r && !e) begin q <= m[rp[A-1:0]]; rp <= rp + 1'b1; end end endmodule
+module m5(input clk, rst, w, r, input [15:0] d, output [7:0] q, output [15:0] q2, output e, f, e2, f2); _fifo u(clk, rst, w, r, d[7:0], q, e, f); _fifo #(8, 16) v(clk, rst, w, r, d, q2, e2, f2); endmodule
+module _crc #(parameter W = 8, POLY = 8'h07)(input clk, input [7:0] d, output logic [W-1:0] c); function automatic logic [W-1:0] nx(input logic [W-1:0] c, input logic [7:0] d); for (int k = 7; k >= 0; k--) c = {c[W-2:0], 1'b0} ^ ((c[W-1] ^ d[k]) ? W'(POLY) : '0); return c; endfunction always_ff @(posedge clk) c <= nx(c, d); endmodule
+module m6(input clk, input [7:0] d, output [7:0] a, output [15:0] b); _crc u(clk, d, a); _crc #(16, 16'h1021) w(clk, d, b); endmodule
+module _sh #(parameter N = 3, W = 8)(input clk, input [W-1:0] d, output [W-1:0] q); logic [N-1:0][W-1:0] p; always_ff @(posedge clk) p <= {p[N-2:0], d}; assign q = p[N-1]; endmodule
+module m7(input clk, input [7:0] d, output [7:0] a, output [3:0] b); _sh u(clk, d, a); _sh #(5, 4) w(clk, d[3:0], b); endmodule
+module _enc #(parameter N = 8)(input [N-1:0] a, output logic [$clog2(N)-1:0] y, output v); always_comb begin y = '0; for (int k = N-1; k >= 0; k--) if (a[k]) y = k[$clog2(N)-1:0]; end assign v = |a; endmodule
+module m8(input [15:0] a, output [2:0] y, output [3:0] z, output v, w); _enc u(a[7:0], y, v); _enc #(16) t(a, z, w); endmodule
+module _reg #(parameter N = 4)(input clk, we, input [7:0] ad, input [31:0] d, output logic [31:0] q); logic [31:0] r [N]; always_ff @(posedge clk) if (we && ad[7:2] < N) r[ad[7:2]] <= d; always_comb q = ad[7:2] < N ? r[ad[7:2]] : 32'hdead; endmodule
+module m9(input clk, we, input [7:0] ad, input [31:0] d, output [31:0] q, p); _reg u(clk, we, ad, d, q); _reg #(11) w(clk, we, ad, d, p); endmodule
+module _gray #(parameter W = 4)(input [W-1:0] b, output [W-1:0] g, c); assign g = b ^ (b >> 1); for (genvar k = 0; k < W; k++) assign c[k] = ^g[W-1:k]; endmodule
+module m10(input [15:0] a, output [3:0] g, c, output [15:0] h, d); _gray u(a[3:0], g, c); _gray #(16) w(a, h, d); endmodule
+module _mux #(parameter N = 4, W = 8)(input [N*W-1:0] a, input [$clog2(N)-1:0] s, output [W-1:0] y); wire [W-1:0] m [N]; for (genvar k = 0; k < N; k++) assign m[k] = a[k*W +: W]; assign y = m[s]; endmodule
+module m11(input [63:0] a, input [2:0] s, output [7:0] y, output [3:0] z, output [7:0] w); _mux u(a[31:0], s[1:0], y); _mux #(16, 4) v(a, {s, 1'b1}, z); _mux #(6) t(a[47:0], s, w); endmodule

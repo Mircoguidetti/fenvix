@@ -1,0 +1,24 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+module w40_3(input signed [39:0] a, input signed [3:0] b, output logic [39:0] r); assign r = a ** b; endmodule
+
+
+
+

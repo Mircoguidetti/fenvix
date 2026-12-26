@@ -1,0 +1,1 @@
+module t5(output [15:0] y, z); for (genvar g = 0; g < 2; g++) begin : G localparam logic [3:0] P = g + 2; typedef enum logic [7:0] {A = ~P} t; wire [7:0] v = A; end assign y = G[0].v, z = G[1].v; endmodule

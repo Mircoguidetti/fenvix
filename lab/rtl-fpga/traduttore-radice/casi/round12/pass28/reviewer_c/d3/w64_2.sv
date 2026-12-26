@@ -1,0 +1,24 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+module w64_2(input signed [63:0] a, input signed [3:0] b, output logic [64:0] r); assign r = {1'b0, a ** b}; endmodule
+

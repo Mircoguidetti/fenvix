@@ -1,0 +1,24 @@
+
+
+module w5_2(input signed [4:0] a, input signed [3:0] b, output logic [5:0] r); assign r = {1'b0, a ** b}; endmodule
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

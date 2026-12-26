@@ -1,0 +1,34 @@
+module _sub(input [7:0] x, output [7:0] y); assign y = x ^ 8'h55; endmodule
+
+
+
+
+
+
+
+
+
+
+
+
+module y12(input clk, rr, c, input [7:0] a, b, output logic [7:0] o0, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15, o16, o17, o18, o19, o20, o21, o22); wire [7:0] z = 0; wire [7:0] v = a; logic [7:0] m [12]; always_ff @(posedge clk) m[b[3:0]] <= a; assign o0 = v[a[3:0] +: 4]; always_comb if (v[a[3:0] +: 4]) o1 = b; else o1 = ~b; always_comb case (v[a[3:0] +: 4]) 0: o2 = 1; b: o2 = 2; default: o2 = a; endcase always_comb case (b) v[a[3:0] +: 4]: o3 = 1; default: o3 = a; endcase function automatic logic [7:0] f(input logic [7:0] x); return x + 1; endfunction assign o4 = f(v[a[3:0] +: 4]); _sub u1(.x(v[a[3:0] +: 4]), .y(o5)); always_ff @(posedge clk) o6 <= v[a[3:0] +: 4]; always_ff @(posedge clk) if (v[a[3:0] +: 4]) o7 <= o7 + 1; logic [7:0] q [4]; always_ff @(posedge clk) q[2'(v[a[3:0] +: 4])] <= a; assign o8 = q[b[1:0]]; assign o9 = c ? v[a[3:0] +: 4] : (v[a[3:0] +: 4]) + 1; assign o10 = {4'(v[a[3:0] +: 4]), 4'(b)} ^ 8'(~(v[a[3:0] +: 4])); logic [7:0] l; always_latch if (c) l = v[a[3:0] +: 4]; assign o11 = l; always_comb begin o12 = 0; for (int k = 0; k < 8; k++) if (k == 8'(v[a[3:0] +: 4])) o12[0 + k] = 1; end always_ff @(posedge clk iff ((v[a[3:0] +: 4]) != 0)) o13 <= a; assign o14 = (v[a[3:0] +: 4]) inside {[8'd1:8'd100], 8'd107} ? a : b; assign o15 = 8'(&(v[a[3:0] +: 4])) + 8'(^(v[a[3:0] +: 4])); function automatic logic [7:0] g(input logic [7:0] a, b, z); logic [7:0] r; r = v[a[3:0] +: 4]; r = r + 1; return r; endfunction assign o16 = g(a, b, z); wire [7:0] n1 = v[a[3:0] +: 4]; assign o17 = n1[3:0] * n1[7:4]; wire eg = v[a[3:0] +: 4]; always_ff @(posedge eg) o18 <= a; always_ff @(posedge clk or posedge rr) if (rr) o19 <= 5; else o19 <= (v[a[3:0] +: 4]) + o19; assign o20 = !(v[a[3:0] +: 4]) || (v[a[3:0] +: 4]) && c ? 3 : 4; genvar gi; for (gi = 0; gi < 2; gi++) begin : gg assign o21[0 + 4*gi +: 4] = 4'((v[a[3:0] +: 4]) >> (4*gi)); end assign o22 = (8'd3 * (v[a[3:0] +: 4])) >> 1; endmodule
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

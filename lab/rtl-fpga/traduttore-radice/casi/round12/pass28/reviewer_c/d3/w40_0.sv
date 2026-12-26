@@ -1,0 +1,24 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+module w40_0(input signed [39:0] a, input signed [3:0] b, output logic [79:0] r); always_comb begin r = 0; r[39:0] = a ** b; end endmodule
+
+
+
+
+
+
+

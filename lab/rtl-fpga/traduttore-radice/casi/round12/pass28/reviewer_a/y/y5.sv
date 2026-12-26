@@ -1,0 +1,1 @@
+module y5(output [7:0] y); localparam logic [3:0] K = 3; function automatic logic [3:0] f(input logic [3:0] x); return x + 1; endfunction typedef enum logic [7:0] {A = ~f(K)} t; assign y = A; endmodule

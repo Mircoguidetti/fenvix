@@ -14,6 +14,7 @@ from ops import OPS  # noqa: E402
 
 MAX_CELLS = 1 << 22   # values that Graph.tables keeps, more or less
 TRIED = 10   # bits of the leaves, at most, when all their values are tried
+SIDES = 16   # and of so many conditions with `||` between them
 CHOICES = 8  # bits of a position, at most, when all the places that it can take are listed
 COMMUTATIVE = {"and", "or", "xor", "add", "mul", "eq", "ne"}
 
@@ -41,7 +42,7 @@ class Graph:
     room = None   # how many nodes, besides constants, may still be made: only inside of `inner`
 
     def __init__(self):
-        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps = {}, 0, {}, {}; self.leaves, self.ranges = {}, {}
+        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps = {}, 0, {}, {}; self.leaves, self.ranges, self.known = {}, {}, {}
         self.holding, self.held = bytearray(), False   # for each node, 1 if one of its leaves is the old value of a latch ("held")
 
     def make(self, op, w, args=(), numbers=()):
@@ -393,41 +394,109 @@ class Graph:
         few = self.few(node); return max(self.table(node, few[0], few[2])) if few else self.highest(node)
 
     def within(self, path, node):
-        """(smallest, largest) value of a node where `path`, 1 bit, is 1. Of a path made of more conditions, only those about the same variables as the node count"""
+        """(smallest, largest) value of a node where `path`, 1 bit, is 1. Of a path made of more conditions, only those that say something about the variables of the node count, as long as all the values can be tried"""
         key = path, node
         if key not in self.ranges:
-            few = self.few(node); parts, stack = [], [path]
+            few = self.few(node); parts, stack, low, high = [], [path], *self.ranged(path, node)
             if few:
-                about = lambda i: {self.piece(x)[0] for x in self.support(i)}; mine = about(node)   # noqa: E731
+                about = lambda i: {self.piece(x)[0] for x in self.support(i)}; mine = about(node); whole = node   # noqa: E731
                 while stack:
                     i = stack.pop()
                     if self.nodes[i][0] == "and": stack += self.nodes[i][2]
-                    elif self.value(i) is None and about(i) <= mine: parts.append(i)
-                whole = self.op("concat", self.width(node) + 1, [functools.reduce(self.both, parts), node]) if parts else node; few = self.few(whole) if parts else few
-            if few: found = self.table(whole, few[0], few[2])
-            if few and parts: found = [x & ones(self.width(node)) for x in found if x >> self.width(node)]
-            self.ranges[key] = (min(found), max(found)) if few and found else self.compared(path, node)
+                    elif self.value(i) is None and (a := about(i)) & mine: parts.append((bool(a - mine), len(a), i))
+                parts, held = [i for *_, i in sorted(parts)], None
+                for i in parts:   # first those about nothing else
+                    more = i if held is None else self.both(held, i); tried = self.op("concat", self.width(node) + 1, [more, node])
+                    if found := self.few(tried): held, whole, few = more, tried, found
+                found = self.table(whole, few[0], few[2])
+                if held is not None: found = [x & ones(self.width(node)) for x in found if x >> self.width(node)]
+                if found: low, high = max(low, min(found)), min(high, max(found))
+            self.ranges[key] = (low, high) if low <= high else (self.lowest(node), self.highest(node))   # nothing gets there
         return self.ranges[key]
 
-    def compared(self, path, node):
-        """as `within`, when the values are too many to be tried: from the comparisons of the node with a number that the path is made of"""
-        w = self.width(node); low, high, stack = self.lowest(node), self.highest(node), [path]; least, most = -(1 << w - 1), (1 << w - 1) - 1   # as a number without a sign, and with
-        turned = {"ult": "ugt", "ule": "uge", "ugt": "ult", "uge": "ule", "slt": "sgt", "sle": "sge", "sgt": "slt", "sge": "sle", "eq": "eq"}; opposite = {"ult": "uge", "ule": "ugt", "ugt": "ule", "uge": "ult", "slt": "sge", "sle": "sgt", "sgt": "sle", "sge": "slt"}
+    def facts(self, path, deep=0):
+        """{node: (smallest, largest)} from the comparisons with a number that the path is made of, and {variable: [(first bit, bits, smallest, largest)]} for its pieces, and what `ranged` has found already"""
+        if path in self.known: return self.known[path]
+        if deep >= 4: return {}, {}, {}
+        turned = {"ult": "ugt", "ule": "uge", "ugt": "ult", "uge": "ule", "slt": "sgt", "sle": "sge", "sgt": "slt", "sge": "sle", "eq": "eq", "ne": "ne"}
+        opposite = {"ult": "uge", "ule": "ugt", "ugt": "ule", "uge": "ult", "slt": "sge", "sle": "sgt", "sgt": "sle", "sge": "slt", "eq": "ne", "ne": "eq"}
+        stack, sides, bounds, seen = [(path, True)], {}, {}, set()
+
+        def learn(node, low, high):
+            """the node is between low and high, and so what it is made of"""
+            todo = [(node, low, high)]
+            while todo:
+                i, low, high = todo.pop(); op, w, args, _ = self.nodes[i]; a, b = bounds.get(i, (0, ones(w))); a, b = max(a, low), min(b, high)
+                if a > b or op == "const": continue
+                bounds[i] = a, b
+                if op == "concat":
+                    for x in reversed(args):   # from the lowest bits
+                        n = self.width(x)
+                        if a >> n == b >> n: todo.append((x, a & ones(n), b & ones(n)))
+                        elif x == args[0]: todo.append((x, a, b))
+                        a, b = a >> n, b >> n
+                elif op == "add" and len(args) == 2:
+                    for x, y in (args, args[::-1]):
+                        if (k := self.value(y)) is not None and (a - k) >> w == (b - k) >> w: todo.append((x, a - k & ones(w), b - k & ones(w)))
+                elif op == "sub" and (k := self.value(args[1])) is not None and (a + k) >> w == (b + k) >> w: todo.append((args[0], a + k & ones(w), b + k & ones(w)))
+
         while stack:
-            op, _, args, _ = self.nodes[stack.pop()]; no = op == "xor" and self.value(args[1]) == 1
-            if op == "and": stack += args
-            if no: op, _, args, _ = self.nodes[args[0]]
-            if op not in turned or no and op == "eq": continue
-            a, b = args; op = opposite[op] if no else op
-            if b == node: a, b, op = b, a, turned[op]
-            if a != node or (k := self.value(b)) is None: continue
-            s = k - (k >> w - 1 << w)
-            if op in ("ult", "ule", "eq"): high = min(high, k - (op == "ult"))
-            if op in ("ugt", "uge", "eq"): low = max(low, k + (op == "ugt"))
-            if op in ("slt", "sle"): most = min(most, s - (op == "slt"))
-            if op in ("sgt", "sge"): least = max(least, s + (op == "sgt"))
-        if least >= 0: low, high = max(low, least), min(high, most)
-        return (low, high) if low <= high else (self.lowest(node), self.highest(node))
+            i, yes = stack.pop()
+            if (i, yes) in seen: continue
+            seen.add((i, yes)); op, w, args, _ = self.nodes[i]
+            if op == ("and" if yes else "or") and w == 1: stack += [(a, yes) for a in args]
+            elif op == ("or" if yes else "and") and w == 1:   # one of these: what is true in all of them
+                sides_, todo = [], [i]
+                while todo and len(sides_) <= SIDES: k = todo.pop(); todo += self.nodes[k][2] if self.nodes[k][0] == op else (); sides_ += () if self.nodes[k][0] == op else (k,)
+                each = [self.facts(k if yes else self.op("xor", 1, [k, self.const(1, 1)]), deep + 1)[0] for k in sides_] if len(sides_) <= SIDES and deep < 4 else [{}]
+                for k in set(each[0]).intersection(*each[1:]): learn(k, min(x[k][0] for x in each), max(x[k][1] for x in each))
+            elif op == "xor" and w == 1 and self.value(args[1]) == 1: stack.append((args[0], not yes))
+            elif op in turned:
+                a, b = args; op = op if yes else opposite[op]
+                if self.value(b) is None: a, b, op = b, a, turned[op]
+                if (k := self.value(b)) is None or self.value(a) is not None: continue
+                w = self.width(a); s = k - (k >> w - 1 << w)
+                if op[0] == "s" and self.nodes[a][0] == "concat":   # made wider with its sign: the number without the bits in front
+                    more, *left = self.nodes[a][2]; x = left[0] if len(left) == 1 else None
+                    if x is not None and self.nodes[more][2][:1] == (self.extract(x, self.width(x) - 1, 1),) and self.nodes[more][0] == "repl" and -(1 << self.width(x) - 1) <= s < 1 << self.width(x) - 1: a, w = x, self.width(x)
+                if op == "eq": learn(a, k, k)
+                elif op in ("ult", "ule"): learn(a, 0, k - (op == "ult"))
+                elif op in ("ugt", "uge"): learn(a, k + (op == "ugt"), ones(w))
+                elif op != "ne":
+                    least, most = sides.get(a, (-(1 << w - 1), (1 << w - 1) - 1))
+                    sides[a] = (least, min(most, s - (op == "slt"))) if op in ("slt", "sle") else (max(least, s + (op == "sgt")), most)
+        for a, (least, most) in sides.items():
+            if least >= 0 or most < 0: w = self.width(a); learn(a, least & ones(w), most & ones(w))
+            elif min(self.highest(a), bounds.get(a, (0, ones(self.width(a))))[1]) >> self.width(a) - 1 == 0: learn(a, 0, max(most, 0))
+        pieces = {}
+        for i, (a, b) in bounds.items():
+            v, low, w = self.piece(i); pieces.setdefault(v, []).append((low, w, a, b))
+        self.known[path] = bounds, pieces, {}; return self.known[path]
+
+    def ranged(self, path, node, deep=24):
+        """as `within`, when the values are too many to be tried: from the comparisons with a number that the path is made of, through what the node is made of"""
+        low, high = self.lowest(node), self.highest(node); bounds, pieces, memo = self.facts(path); op, w, args, numbers = self.nodes[node]
+        if not bounds or op == "const": return low, high
+        if node in memo: return memo[node]
+        found = [bounds[node]] if node in bounds else []; inner = lambda k: self.ranged(path, args[k], deep - 1); fits = lambda a, b: found.append((a & ones(w), b & ones(w))) if a >> w == b >> w else None   # noqa: E731
+        if op == "ref":
+            v, first, _ = self.piece(node)
+            for at, n, a, b in pieces.get(v, ()):
+                if at <= first and first + w <= at + n: fits(a >> first - at, b >> first - at)
+                elif first < at < first + w <= at + n and a >> (m := first + w - at) == b >> m: found.append(((a & ones(m)) << at - first, (b & ones(m)) << at - first | ones(at - first)))
+        elif deep and op == "concat":
+            a = b = 0
+            for k, x in enumerate(args): c, d = inner(k); a, b = a << self.width(x) | c, b << self.width(x) | d
+            found.append((a, b))
+        elif deep and op in ("add", "sub", "mul") and len(args) == 2: (a, b), (c, d) = inner(0), inner(1); fits(*((a + c, b + d) if op == "add" else (a - d, b - c) if op == "sub" else (a * c, b * d)))
+        elif deep and op == "mux": (a, b), (c, d) = inner(1), inner(2); found.append((min(a, c), max(b, d)))
+        elif deep and op == "extract": a, b = inner(0); fits(a >> numbers[0], b >> numbers[0])
+        elif deep and op == "and": found.append((0, min(inner(k)[1] for k in range(len(args)))))
+        elif deep and op == "modu" and (k := self.value(args[1])): (a, b) = inner(0); found.append((a, b) if b < k else (0, k - 1))
+        elif deep and op == "divu" and (k := self.value(args[1])): (a, b) = inner(0); found.append((a // k, b // k))
+        for a, b in found:
+            if max(low, a) <= min(high, b): low, high = max(low, a), min(high, b)
+        memo[node] = low, high; return low, high
 
     def table(self, node, leaves, bits):
         """the values of a node for all the values of its leaves. They are kept, because the condition of a round of a loop is made of the one of the round before"""

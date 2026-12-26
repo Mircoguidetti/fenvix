@@ -81,7 +81,7 @@ class Netlist:
         """fate: function that says what Verilator has made of the divisions, {place: word} (tree.divisions); it is called only if needed.
         junk: see Runner.junk. watch: adds outputs that show what registers and memories are worth at the end of a tick, also when a clock or a reset made inside is
         about to change them (Verilator has done it already, here it is the beginning of the next tick)"""
-        self.given, self.known_remarks, self.known_needs, self.known_same, self.kept_cones, self.ringed, self.known_plainest, self.known_flow, self.known_carried = clocks, None, None, None, {}, None, None, None, {}
+        self.known_reads = None; self.given, self.known_remarks, self.known_needs, self.known_same, self.kept_cones, self.ringed, self.known_plainest, self.known_flow, self.known_carried = clocks, None, None, None, {}, None, None, None, {}
         self.by_place = None; self.dropped, self.kept_clocks = set(), set()   # clocks that a translation did not need and that are ordinary inputs in the next one; those that have to be looked at as clocks all the same, though nothing comes from them (see emit)
         self.watch, self.general = watch, general   # general: the way that can do every circuit, but whose registers have no clock of their own
         self.tree, self.g, self.fate, self.junk = tree, Graph(), fate, junk
@@ -364,7 +364,7 @@ class Netlist:
             except (Stop, Loop, RecursionError): pass
         for p in everybody:
             for n, kind, a, b, size, path in (*(p.runner.risks if p.runner else ()), *(x for s in p.senses for x in s.risks)):
-                if (n["type"], n["loc"]) not in lost or always(path) == 0: continue
+                if (n["type"], n["loc"]) not in lost or kind == "sel" and number(n["lsbp"][0]) is not None or always(path) == 0: continue
                 x = always(a)
                 if kind == "sel":
                     if x is None or x + max(b, *(wide.get(y["loc"], 0) for y in walk(n["lsbp"][0]))) <= size: continue
@@ -402,7 +402,7 @@ class Netlist:
         if len(found) != 1 or None in found: return None
         x = found.pop(); x -= x >> w - 1 << w if signed else 0; return x, x
 
-    def never_moves(self, name, zero=False):
+    def never_moves(self, name, zero=False, inside=()):
         """name: (name, place where it is declared). One of these variables is worth always the same (zero: always 0), or nobody can say"""
         found = self.called(*name)
         for v in found:
@@ -410,7 +410,8 @@ class Netlist:
             try: x = self.free.resolve(self.g.make("ref", s.width * s.words(), (), (v, 0)))
             except (Stop, Loop): return True
             if self.g.value(x) is not None and not (zero and self.g.value(x)): return True
-        return not found
+        if found or name in inside: return not found
+        given = standard.arguments(self.tree).get(name); return not given or any(all(self.never_moves(x, zero, (*inside, name)) for x in read) for read in given)   # an input of a function: what it is given
 
     def unwitnessed(self, names):
         """True if every one of these is, or is made from, a variable that all the models of Verilator get wrong: then nobody can say from them if our value is right"""
@@ -650,19 +651,47 @@ class Netlist:
         clocks = {self.g.nodes[i][3][0] for i in self.closers(v) if self.g.nodes[i][0] == "clock"}
         return len(clocks) > 1 and any(self.meet({a + x, b + y}) for a in clocks for b in clocks if a < b for x in ("", "~") for y in ("", "~"))
 
+    def upstream(self, v):
+        """the wires that the logic behind v reads, one after the other, up to the registers"""
+        if self.known_reads is None:
+            self.known_reads = {}
+            for p in self.comb:
+                for w in self.written(p.node): self.known_reads.setdefault(w, set()).update(self.written(p.node, "RD"))
+        todo, out = [v], set()
+        while todo: more = self.known_reads.get(todo.pop(), set()) - out; out |= more; todo += more
+        return {w for w in out if w in self.known_reads}
+
+    def side_by_side(self, x, m, kept):
+        """the parts that the vector x is made of, one next to the other"""
+        if x not in kept:
+            g, s = self.g, self.shape(x); node = m.resolve(g.make("ref", s.width, (), (x, 0))) if not s.dims else g.const(0, 1); kept[x] = g.nodes[node][2] if g.nodes[node][0] == "concat" else (node,)
+        return kept[x]
+
+    def comes_back(self, x, parts, wires, m, kept):
+        """the logic behind a latch, that reads these wires, comes back to the vector x: through x itself, or through a wire that has the same bits as some of these parts of it, because then the pass `dfg` may read them from x"""
+        g = self.g; plain = lambda i: (g.nodes[i][0], g.nodes[i][3][0]) if g.nodes[i][0] in ("ref", "state", "input") else i   # noqa: E731
+        if x in wires: return True
+        wanted = {plain(i) for i in parts}; given = {plain(i) for i in parts if all(g.nodes[k][0] == "in" for k in g.support(i))}
+        for y in wires:
+            try:
+                made = self.side_by_side(y, m, kept)
+                if any(plain(i) in (wanted if len(made) > 1 else wanted - given) for i in made): return True   # what is only an input, or some bits of it, is read from there
+            except (Stop, Loop): return True
+        return False
+
     def close(self):
         """the latches that share a vector with something that closes them. For Verilator a vector is one variable: it looks like a loop of logic, that goes around twice"""
-        g, out, m, latches = self.g, set(), self.free, set(self.read_latches)
+        g, out, m, latches, kept = self.g, set(), self.free, set(self.read_latches), {}
         for x in self.by_variable if latches else ():
             try:
                 s = self.shape(x)
                 if s.width * s.words() < 2 or s.dims or len(self.drivers(x)) > 1 and x in self.latches: continue
                 node = m.resolve(g.make("ref", s.width, (), (x, 0)))
             except (Stop, Loop): m = Moment(self, self.free.clock, "in"); m.sample = m; continue   # a wire that nobody reads, otherwise the translation would have stopped
-            parts = [g.support(i) for i in (g.nodes[node][2] if g.nodes[node][0] == "concat" else ())]
+            whole = g.nodes[node][2] if g.nodes[node][0] == "concat" else (); parts = [g.support(i) for i in whole]
             for v in {g.nodes[i][3][0] for p in parts for i in p if g.nodes[i][0] == "state"} & latches - out:
                 mine = [k for k, p in enumerate(parts) if any(g.nodes[i][0] == "state" and g.nodes[i][3][0] == v for i in p)]; closers = {i for i in self.closers(v) if g.nodes[i][0] != "clock"}
-                if any(p & closers for k, p in enumerate(parts) if mine != [k]): out.add(v)
+                if any(p & closers for k, p in enumerate(parts) if mine != [k]) and self.comes_back(x, [whole[k] for k, p in enumerate(parts) if p & closers and mine != [k]], self.upstream(v), m, kept): out.add(v)
         self.read_latches = latches; return out   # not those of the wires that nobody reads
 
     def sort(self, active):

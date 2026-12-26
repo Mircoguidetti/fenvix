@@ -1,0 +1,24 @@
+
+
+
+
+
+module w31_1(input signed [30:0] a, input signed [3:0] b, input clk, c, output logic [38:0] r); always_ff @(posedge clk) begin if (c) r[30:0] <= a ** b; r[38:31] <= a; end endmodule
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

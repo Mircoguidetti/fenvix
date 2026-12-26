@@ -1,0 +1,24 @@
+
+
+
+
+
+
+
+
+
+module w32_1(input signed [31:0] a, input signed [3:0] b, input clk, c, output logic [39:0] r); always_ff @(posedge clk) begin if (c) r[31:0] <= a ** b; r[39:32] <= a; end endmodule
+
+
+
+
+
+
+
+
+
+
+
+
+
+

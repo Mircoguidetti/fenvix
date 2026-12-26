@@ -478,3 +478,14 @@ round12/pass12/reviewer_a/findings/rnd/g_start_c520000271.sv:c520000271	start: t
 round12/pass12/reviewer_a/findings/rnd/g_start2_c521000316.sv:c521000316	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 giro8/b/gf/gf1107.sv:gf1107	Icarus: what is connected to a port is not made as wide as the port before it is worked out
 round12/pass10/reviewer_a/d01.sv:d01	x: a division by 0 is x for the standard, and an `if` on it takes the `else`; for Verilator and here it is 0
+round12/pass28/reviewer_a/b/b12.sv:b12	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass28/reviewer_a/n/n10.sv:n10	race: a clock that goes through a latch opened by the same clock: a passing value starts the register, in one instant
+round12/pass28/reviewer_b/x.sv:t_1059	race: a latch opened by the same edge that starts the register that reads it
+round12/pass28/reviewer_a/m/m7.sv:m7	Icarus: -1 to a power below 0 on more than 32 bits is 0, the standard says 1 or -1 (table 11-4)
+round12/pass28/reviewer_c/d3/w33_0.sv:w33_0	Icarus: -1 to a power below 0 on more than 32 bits is 0, the standard says 1 or -1 (table 11-4)
+round12/pass28/reviewer_c/d3/w33_3.sv:w33_3	Icarus: -1 to a power below 0 on more than 32 bits is 0, the standard says 1 or -1 (table 11-4)
+round12/pass28/reviewer_c/d3/w40_2.sv:w40_2	Icarus: -1 to a power below 0 on more than 32 bits is 0, the standard says 1 or -1 (table 11-4)
+round12/pass28/reviewer_c/d3/w40_3.sv:w40_3	Icarus: -1 to a power below 0 on more than 32 bits is 0, the standard says 1 or -1 (table 11-4)
+round12/pass28/reviewer_c/d3/w64_0.sv:w64_0	Icarus: -1 to a power below 0 on more than 32 bits is 0, the standard says 1 or -1 (table 11-4)
+round12/pass28/reviewer_c/d3/w64_2.sv:w64_2	Icarus: -1 to a power below 0 on more than 32 bits is 0, the standard says 1 or -1 (table 11-4)
+round12/pass28/reviewer_c/d3/w64_3.sv:w64_3	Icarus: -1 to a power below 0 on more than 32 bits is 0, the standard says 1 or -1 (table 11-4)

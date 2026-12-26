@@ -20,6 +20,7 @@ standard default 311295000 30
 standard twice 311220000 30
 standard truth 311230000 30
 table all
+table copies
 value constants 335000000 30
 value running 335100000 30
 value functions 335200000 30
@@ -153,5 +154,23 @@ fuzz 2000 309400000 zero
 fuzz 16000 309500000
 fuzz 8000 309600000 chain
 fuzz 8000 309700000 corners
+fuzz 2000 317200000 ka
+fuzz 2000 317210000 kb
+fuzz 2000 317220000 kc
+fuzz 2000 317230000 kd
+fuzz 2000 317240000 ke
+fuzz 2000 317250000 kf
+fuzz 2000 317260000 kg
+fuzz 2000 317270000 kh
+fuzz 2000 317280000 ki
+fuzz 2000 317290000 km
+fuzz 2000 317300000 kc_a
+fuzz 2000 317310000 i_port
+fuzz 2000 317320000 i_guard
+fuzz 2000 317330000 i_enum
+fuzz 2000 317340000 i_early
+fuzz 2000 317350000 i_mixed
+fuzz 2000 317360000 i_clk2
+fuzz 2000 317370000 i_pw
 sample chimera/database 0-4000 20261223
 sample yosys/tests,verilator/test_regress,iverilog/ivtest,sv-tests/tests,vtr/vtr_flow/benchmarks,chimera/3k_programs_for_bugs/vloghammer,chimera/3k_programs_for_bugs/verismith,chimera/3k_programs_for_bugs/transfuzz 0-99999 20261223

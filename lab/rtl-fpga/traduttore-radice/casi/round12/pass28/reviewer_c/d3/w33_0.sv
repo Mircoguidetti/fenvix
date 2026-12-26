@@ -1,0 +1,24 @@
+
+
+
+
+
+
+
+
+
+
+
+
+module w33_0(input signed [32:0] a, input signed [3:0] b, output logic [79:0] r); always_comb begin r = 0; r[32:0] = a ** b; end endmodule
+
+
+
+
+
+
+
+
+
+
+

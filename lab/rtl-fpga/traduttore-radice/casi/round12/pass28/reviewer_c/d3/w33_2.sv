@@ -1,0 +1,24 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+module w33_2(input signed [32:0] a, input signed [3:0] b, output logic [33:0] r); assign r = {1'b0, a ** b}; endmodule
+
+
+
+
+
+
+
+
+

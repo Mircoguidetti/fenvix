@@ -20,7 +20,7 @@ SIGN = "a negative `int` in the C++ of Verilator, that brings its ones along"
 LARGE = "a calculation on small numbers that does not fit in an `int` of the C++ of Verilator: C++ does not say what it is worth, and it may change with the options of the compiler"
 SHORT = "an operation on 32 bits in the C++ of Verilator, where 64 are needed"
 POWER = "a power (**) of not more than 32 bits with an exponent of more than 32: the C++ of Verilator gives 64 bits (VL_POW_IIQ), and those past the width are not taken away where it is used in something wider"
-MINUS = "a power (**) with a sign, of which only the lowest bits are kept: the C++ of Verilator looks for a base of -1 on those bits alone (VL_POWSS_*), does not find it, and with an exponent below 0 gives 0 instead of 1 or -1"
+MINUS = "a power (**) with a sign whose base has another number of bits than the result: the C++ of Verilator looks for a base of -1 with the bits of the result (VL_POWSS_*), does not find it, and with an exponent below 0 gives 0 instead of 1 or -1"
 PAST = "bits past the width of a calculation of more than 64 bits, that the C++ of Verilator does not take away"
 TURNED = "`{<<N{x}}` with N wider than all of x: the C++ of Verilator 5.054 loses some of the bits (for the standard, and here, x stays as it is)"
 DIRTY = "a word of a vector that is read before it is written: Verilator leaves there whatever was in memory"
@@ -166,7 +166,7 @@ class Reader:
             return self.other(n, [v])
         sides = [self.value(n[k][0]) for k in ("lhsp", "rhsp") if n.get(k)]
         if t not in PASSES and any(self.soiled(n[k][0]) for k in ("lhsp", "rhsp") if n.get(k)): self.report(n, PAST)   # `>>`, a comparison, a wider type: what is past the width comes in
-        if t == "POWSS" and self.tree.powers.get(n["addr"], 64) < self.width(n["lhsp"][0]): self.report(n, MINUS)
+        if t == "POWSS" and self.tree.powers.get(n["addr"]): self.report(n, MINUS)
         if t.startswith("POW") and self.width(n) <= 32 < self.width(n["rhsp"][0]) and sides[1][0] == "w": self.powered = True; self.other(n); return "q", 0, FULL["q"][1], 32
         if any(v[0] == "w" for v in sides) or not sides: self.other(n); return ("i", 0, 1, ALL) if t in TRUTH else self.kind(n)
         a, b = sides[0], sides[-1]

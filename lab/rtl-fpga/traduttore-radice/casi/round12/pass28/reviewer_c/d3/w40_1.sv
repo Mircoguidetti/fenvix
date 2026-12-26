@@ -1,0 +1,24 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+module w40_1(input signed [39:0] a, input signed [3:0] b, input clk, c, output logic [47:0] r); always_ff @(posedge clk) begin if (c) r[39:0] <= a ** b; r[47:40] <= a; end endmodule
+
+
+
+
+
+

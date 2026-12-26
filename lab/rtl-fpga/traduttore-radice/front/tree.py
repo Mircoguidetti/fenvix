@@ -78,9 +78,10 @@ def last(folder):
     names = [x["addr"] for x in walk(t.root) if x["type"] == "VAR"]; found = [re.search(r"@dt=\S*w[us]?\d+/(\d+)\)", x) for x in lines]
     t.narrow = {v: int(m.group(1)) for v, m in zip(names, found) if m} if len(names) == len(lines) else None
     powers = [x["addr"] for x in walk(t.root) if x["type"] == "POWSS"]
-    if powers:
-        with open(name, errors="replace") as h: kept = [re.search(r"@dt=\S*w[us]?\d+/(\d+)\)", x) for x in h if re.match(r"\s+[\d:]+ POWSS 0x", x)]
-        t.powers = {n: int(m[1]) for n, m in zip(powers, kept) if m} if len(powers) == len(kept) else dict.fromkeys(powers, 0)   # those of which only so many bits are kept
+    if powers:   # the bits that the C++ gives to VL_POWSS_* for the result and for the base, which is the line after
+        with open(name, errors="replace") as h: rows = [x for x in h if re.match(r"\s+[\d:]+ \w+ 0x", x)]
+        bits = [[m and int(m[1]) for m in (re.search(r"@dt=\S*w[us]?(?:\d+/)?(\d+)\)", y) for y in rows[k:k + 2])] for k, x in enumerate(rows) if re.match(r"\s+[\d:]+ POWSS 0x", x)]
+        t.powers = {n: len(b) < 2 or None in b or b[0] != b[1] for n, b in zip(powers, bits)} if len(powers) == len(bits) else dict.fromkeys(powers, True)
     return t
 
 
@@ -145,7 +146,7 @@ class Shape:
 
 
 class Tree:
-    forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = turns = loops = places = copies = inner = None   # what is worked out only when it is needed
+    forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = turns = loops = places = copies = outlines = inner = given = None   # what is worked out only when it is needed
     powers = {}   # see last
 
     def __init__(self, root, last=False):
@@ -210,25 +211,25 @@ class Tree:
         """{(line, what): variables} where a port with a default (`input logic e = 1'b1`) is connected to a variable: Verilator puts one in the place of the other, and leaves the default as the initial value of the variable. An
         input of the circuit is written over too, at the first call of eval(); nothing that is compared depends on it, because the inputs are set again before every step"""
         def starts(t):
-            """[(variable, statement, all of it)] of the initial values"""
+            """[((variable, the copy of the module that it is in), statement, all of it)] of the initial values"""
             for n in t.at.values():
                 if n["type"] != "INITIALSTATIC" and n["type"] != "INITIAL": continue
                 for x in walk(n):
-                    if x["type"] == "ASSIGN" and (to := next((y["varp"] for y in walk(x["lhsp"][0]) if y["type"] == "VARREF" and y.get("access") == "WR"), None)): yield to, x, x["lhsp"][0]["type"] == "VARREF" and n["type"] == "INITIAL"
+                    if x["type"] == "ASSIGN" and (to := next(((y["varp"], y.get("varScopep")) for y in walk(x["lhsp"][0]) if y["type"] == "VARREF" and y.get("access") == "WR"), None)): yield to, x, x["lhsp"][0]["type"] == "VARREF" and n["type"] == "INITIAL"
 
-        inputs = {x["loc"] for x in walk(self.written()) if x["type"] == "VAR" and x.get("direction") == "INPUT"}; ports = {x["loc"]: loc for v, x, _ in starts(self) if (loc := self.at[v].get("loc")) in inputs}   # with public variables a port stays a variable of its own
+        inputs = {x["loc"] for x in walk(self.written()) if x["type"] == "VAR" and x.get("direction") == "INPUT"}; ports = {x["loc"]: loc for v, x, _ in starts(self) if (loc := self.at[v[0]].get("loc")) in inputs}   # with public variables a port stays a variable of its own
         begun, out = {}, {}; driven = set()   # driven: what gets another value anyway before anything reads it
         for v, x, whole in starts(self.plain) if ports else ():
             begun.setdefault(v, []).append(x)
             if whole: driven.add(v)
-        begun = {v: xs for v, xs in begun.items() if any(ports.get(x["loc"], self.plain.at[v].get("loc")) != self.plain.at[v].get("loc") for x in xs)}
+        begun = {v: xs for v, xs in begun.items() if any(ports.get(x["loc"], self.plain.at[v[0]].get("loc")) != self.plain.at[v[0]].get("loc") for x in xs)}
         if not begun: return out
-        driven |= {x["lhsp"][0]["varp"] for n in self.plain.at.values() if n["type"] == "ALWAYS" and n.get("keyword") in ("cont_assign", "always_comb") for x in n.get("stmtsp", []) if x["type"].startswith("ASSIGN") and x["lhsp"][0]["type"] == "VARREF"}
+        driven |= {(x["lhsp"][0]["varp"], x["lhsp"][0].get("varScopep")) for n in self.plain.at.values() if n["type"] == "ALWAYS" and n.get("keyword") in ("cont_assign", "always_comb") for x in n.get("stmtsp", []) if x["type"].startswith("ASSIGN") and x["lhsp"][0]["type"] == "VARREF"}
         given = {x["addr"] for m in self.plain.at.values() if m["type"] == "MODULE" and m.get("name") == "$root" for x in m.get("stmtsp", []) if x["type"] == "VAR" and x.get("direction") == "INPUT"}
-        for v in sorted(begun.keys() - driven):
-            var, xs = self.plain.at[v], begun[v]; mine = [x for x in xs if x["loc"] in ports]; worth = {number(x["rhsp"][0]) for x in xs}
+        for v in sorted(begun.keys() - driven, key=str):
+            var, xs = self.plain.at[v[0]], begun[v]; mine = [x for x in xs if x["loc"] in ports]; worth = {number(x["rhsp"][0]) for x in xs}
             if worth == {0} or len(xs) > len(mine) and None not in worth and len(worth) == 1: continue   # it starts there anyway
-            for x in mine: out.setdefault((place(x), DEFAULT), set()).add(None if v in given else (var["name"], var.get("loc")))
+            for x in mine: out.setdefault((place(x), DEFAULT), set()).add(None if v[0] in given else (var["name"], var.get("loc")))
         return out
 
     def gone(self, place, table=False):

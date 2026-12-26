@@ -1,0 +1,24 @@
+
+module w5_1(input signed [4:0] a, input signed [3:0] b, input clk, c, output logic [12:0] r); always_ff @(posedge clk) begin if (c) r[4:0] <= a ** b; r[12:5] <= a; end endmodule
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

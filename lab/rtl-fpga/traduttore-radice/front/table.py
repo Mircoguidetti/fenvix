@@ -1,6 +1,6 @@
 """Forms of the language in every place where they may stand, each one with the right value next to it: casi/tables/*.txt, one circuit for each line, `what comes before the module ||| what is inside of it`, @ is the number of
 the line. Output y is the form, output e the right value, 16 bits. A line where the two are not the same has to have a remark: Verilator does not do what the standard says there, and we do as Verilator.
-    table.py [PART/PARTS] [JOBS] [FILE...] [-v]"""
+    table.py [PART/PARTS] [JOBS] [FILE...] [-v] [-copies]     -copies: the lines with a `localparam`, each one in two copies with different numbers (`copied`)"""
 import glob
 import os
 import random
@@ -49,10 +49,30 @@ def run(job):
     finally: shutil.rmtree(folder, ignore_errors=True)
 
 
+NUMBER = r"-?(?:\d+)?(?:'s?[dhb])?[0-9a-fA-F]+"
+
+
+def copied(line):
+    """the same line with its `localparam T K = 5` made different in two copies: once in the two rounds of a `for` outside of a process, once as the parameters of a module that is there twice. y and e are those of the copy that has the
+    values of the line: a remark that is worked out for all the copies together, or only for the first one, is lost here"""
+    before, _, body = line.rpartition("|||"); got = []
+
+    def other(v):
+        x = int(v[-1], 16); base = 2 if re.search("'s?b", v) else 8; return v[:-1] + f"{(x + 1) % base if x < base else x - 1:x}"
+    body = re.sub(r"localparam ([^=;()]*?)((?:\w+ = " + NUMBER + r"\s*,\s*)+\w+ = " + NUMBER + ");", lambda m: " ".join(f"localparam {m[1]}{z.strip()};" for z in m[2].split(",")), body)
+    body = re.sub(r"localparam ((?:[a-z]\w*\s+)*(?:\[[^\]]*\]\s*)*)(\w+) = (" + NUMBER + ");", lambda m: got.append(m.groups()) or "", body).strip(); before = before.strip()
+    if not got or "assign e" not in body: return
+    yield f"{before} ||| for (genvar gg = 0; gg < 2; gg++) begin : G {' '.join(f'localparam {t}{k} = gg ? {other(v)} : {v};' for t, k, v in got)} logic [15:0] y; wire [15:0] e; {body} end assign y = G[0].y; assign e = G[0].e;"
+    ports = ", ".join(f"input {w} {x}" for x, w in WIDE.items()); names = ", ".join(WIDE)
+    yield (f"{before} module q@ #({', '.join(f'parameter {t}{k} = {v}' for t, k, v in got)})({ports}, output logic [15:0] y, output [15:0] e); {body} endmodule ||| logic [15:0] y2; wire [15:0] e2; "
+           f"q@ #({', '.join(f'.{k}({other(v)})' for _, k, v in got)}) other({names}, y2, e2); q@ mine({names}, y, e);")
+
+
 def main(a):
-    told = "-v" in a; a = [x for x in a if x != "-v"]; part, parts = map(int, a.pop(0).split("/")) if a and re.fullmatch(r"\d+/\d+", a[0]) else (0, 1); jobs = int(a.pop(0)) if a and a[0].isdigit() else 2; work, count = [], {}
+    told, twice = "-v" in a, "-copies" in a; a = [x for x in a if x not in ("-v", "-copies")]; part, parts = map(int, a.pop(0).split("/")) if a and re.fullmatch(r"\d+/\d+", a[0]) else (0, 1); jobs = int(a.pop(0)) if a and a[0].isdigit() else 2; work, count = [], {}
     for path in a or sorted(glob.glob(HERE + "/*.txt")):
         with open(path) as f: lines = [x.rstrip("\n") for x in f if x.strip() and x[0] != "#"]
+        if twice: lines = list(dict.fromkeys(y for x in lines for y in copied(re.sub(r"/\*.*?\*/", "", x))))
         work += [(os.path.basename(path), k, lines[k:k + EACH]) for k in range(0, len(lines), EACH)]
     with ProcessPoolExecutor(jobs) as pool:
         for name, found in pool.map(run, work[part::parts]):
