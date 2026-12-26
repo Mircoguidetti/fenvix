@@ -2,7 +2,7 @@
 # The numbers of cost_lr10.py made again with awk and sort, no code in common; exit 1 if they are not the same
 # (a value that ends exactly in 5 can be rounded in two ways: then it says DIFFERENT for one unit of the last figure, and the numbers are good). Usage: bash cost_lr10.sh CYCLES_CSV
 set -euo pipefail
-HERE=$(cd "$(dirname "$0")" && pwd); R=$HERE/..; IN=$1
+HERE=$(cd "$(dirname "$0")" && pwd); R=$HERE/..; IN=$(mktemp); trap 'rm -f "$IN"' EXIT; awk -F, 'NR == 1 || $5 == "kept"' "$1" > "$IN"
 mid() { sort -g | awk '{a[NR] = $1} END {print NR % 2 ? a[(NR + 1) / 2] : (a[NR / 2] + a[NR / 2 + 1]) / 2, a[1], a[NR]}'; }
 over() { awk -F, -v n="$1" -v b="$2" -v z="$3" 'NR > 1 && $3 == n {t[$1, $4] = $6 / $7; h[$1, $4] = $9 ? $8 / $9 : 0; r[$1]} END {for (i in r) print (t[i, b] - (b == "logic" ? h[i, b] : 0) - t[i, z]) / 1000}' "$R/uvm-packets/results/measure.csv" | mid; }
 L=$R/uvm-light-stops/results/light.csv P=$R/uvm-ring-sum/results/pair.csv

@@ -73,6 +73,7 @@ CALCOLATO il 26/12 con `cost_lr10.py --limits`, prima di compilare il primo prog
 
 ## 8. Limiti già noti
 - Il motore è un modello; il clock di 250 MHz non è mai stato ottenuto. Il massimo visto è 229,9 MHz, con 14 stadi e 64 core.
+- **I cicli valgono se lo scambio dura davvero 1.919 cicli** (stima). Il limite prudente del circuito, con un trasporto di 2.032, è più alto: `cycles.sh` lo scrive accanto (`exchange_bound`). Per i 6 programmi con 22 agenti si dà anche il ciclo con lo scambio lento (2.700), come in `multi-fpga`.
 - La fermata (`stop_next`) è un'uscita: sulla FPGA fermarsi da dentro il chip può allungare il ciclo, e il compilatore non lo conta (`stop_word` falso).
 - Il costo di UVM è del nostro banco, misurato sul chip a 22 core e portato su lr10.
 - Il chip non ha licenza: Verilog, programmi e registrazioni restano fuori dal repository e dai log.
@@ -82,3 +83,5 @@ CALCOLATO il 26/12 con `cost_lr10.py --limits`, prima di compilare il primo prog
 | --- | --- | --- | --- |
 | 1 | gstack `plan-eng-review` (`gstack/01`) | **pulito**: 0 / 0 / 2 / 2 | tempi massimi di B4, uscite oltre 64 bit, zero letture anticipate, una cifra |
 | 1 | revisore esterno nuovo (`gstack/02`) | **non pulito**: 0 / 1 / 3 / 2 | l'alto: UVM avrebbe chiesto gli anelli di 97 core e la logica ne ha 20. In più: `cores` = 97 nella logica, le memorie non a ogni ciclo. Corretti tutti |
+| 2, codice | gstack `review`, tutti gli specialisti (`gstack/03`) | **pulito**: 0 / 0 / 2 / 1 | un programma bocciato dal controllo non si riusa; accanto ai cicli anche il limite prudente dello scambio; parole sbagliate rifiutate |
+| 2, codice | revisore esterno nuovo (`gstack/04`) | **non pulito**: 0 / 1 / 1 / 1 | l'alto: un tipo di lavoro per GitHub non sarebbe mai partito. Corretti tutti |
