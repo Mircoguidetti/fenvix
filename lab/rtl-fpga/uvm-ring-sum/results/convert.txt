@@ -1,5 +1,5 @@
-tiles 0: 2342 operations, 190 registers, 34 memories
-tiles 2: 4786 operations, 436 registers, 42 memories
-tiles 6: 9643 operations, 928 registers, 58 memories
-tiles 12: 16927 operations, 1666 registers, 82 memories
-tiles 20: 26640 operations, 2650 registers, 114 memories
+tiles 0: 2430 operations, 194 registers, 34 memories
+tiles 2: 4872 operations, 440 registers, 42 memories
+tiles 6: 9729 operations, 932 registers, 58 memories
+tiles 12: 17013 operations, 1670 registers, 82 memories
+tiles 20: 26726 operations, 2654 registers, 114 memories
