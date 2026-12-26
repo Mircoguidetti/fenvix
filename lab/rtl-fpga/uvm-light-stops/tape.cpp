@@ -34,7 +34,8 @@ int wait_for_one(const char *path) {
     const auto a = address(path);
     unlink(path);
     if (l < 0 || bind(l, (const sockaddr *)&a, sizeof a) || listen(l, 1)) throw Broken{std::string("cannot listen on ") + path};
-    const int fd = accept(l, nullptr, nullptr);
+    pollfd p{l, POLLIN, 0};
+    const int fd = poll(&p, 1, 120000) == 1 ? accept(l, nullptr, nullptr) : -1;       // UVM may have ended before it connects
     unlink(path); close(l);
     if (fd < 0) throw Broken{"nobody came"};
     return fd;

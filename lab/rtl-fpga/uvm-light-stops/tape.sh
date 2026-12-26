@@ -13,4 +13,4 @@ else taskset -c 0 "$T" $([ -n "${TURNED:-}" ] && echo "turned $F $S $TURNED" || 
 taskset -c "${UVM_ON:-3}" ${VTB:-} "$U/obj/Vtb" +SOCKET="$S" +PROGRAM="$HEX" +AGENTS="$N" +verilator+seed+1 +UVM_NO_RELNOTES +STIM="$STIM" "$@" > "$LOG" 2>&1
 RC=$?; wait $P; PC=$?; [ "$WHAT" != record ] || { wait $E; EC=$?; }
 echo "$NAME | agents $N | $(cat "$S.log") | $(grep -hE '^ATTACH' "$LOG") | errors $(awk '/^UVM_ERROR :/{print $3}' "$LOG") | exit $RC, tape $PC, engine $EC"; rm -f "$S.log"
-[ "$RC$PC" = 00 ]
+[ "$RC$PC" = 00 ] && [[ "$EC" = [0-] ]]

@@ -1,5 +1,6 @@
 #!/bin/bash
-# The numbers of light4.py made again with awk and sort, no code in common; exit 1 if they are not the same. Usage: bash light4.sh PAIR_CSV LIGHT_CSV CONVERT_TXT RATIO
+# The numbers of light4.py made again with awk and sort, no code in common; exit 1 if they are not the same
+# (a value that ends exactly in 5 can be rounded in two ways: then it says DIFFERENT for one unit of the last figure, and the numbers are good). Usage: bash light4.sh PAIR_CSV LIGHT_CSV CONVERT_TXT RATIO
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); source "$HERE/../uvm-ring-sum/base.sh"; P=$1; L=$2; C=$3; X=$4; M=$BASE/uvm-packets/results
 mid() { sort -g | awk '{a[NR] = $1} END {print NR % 2 ? a[(NR + 1) / 2] : (a[NR / 2] + a[NR / 2 + 1]) / 2, a[1], a[NR]}'; }
