@@ -1,0 +1,7 @@
+PkTop (chip, packet logic and sums of the rings) converted and compiled for 8 FPGAs
+3x3, 6 cores | 189969 operations, 14535 registers, 833 memories | program check 0 errors, 334548 instructions | VCPL 3457 | prog.fnxm sha256 b89f4818
+3x3 with the faults | 190049 operations, 14536 registers, 833 memories | program check 0 errors, 335467 instructions | VCPL 3327 | prog.fnxm sha256 92dde380
+5x5, 22 cores | 611279 operations, 46868 registers, 2497 memories | program check 0 errors, 1078158 instructions | VCPL 8244 | prog.fnxm sha256 b96070a5
+3x3 | reads done one cycle early: 108, of the packet logic: 0
+3x3 with the faults | reads done one cycle early: 131, of the packet logic: 0
+5x5 | reads done one cycle early: 439, of the packet logic: 0

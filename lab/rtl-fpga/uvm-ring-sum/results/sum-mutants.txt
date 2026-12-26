@@ -1,0 +1,9 @@
+capacity: found | mode 0: 0 false alarms, 0 kinds of fault missed; mode 1: 0 false alarms, 0 kinds of fault missed; mode 2: 0 false alarms, 0 kinds of fault missed; mode 3: 1 false alarms, 0 kinds of fault missed;
+long_message: found | mode 0: 0 false alarms, 0 kinds of fault missed; mode 1: 1 false alarms, 0 kinds of fault missed; mode 2: 1 false alarms, 0 kinds of fault missed;
+long_request: found | mode 0: 0 false alarms, 0 kinds of fault missed; mode 1: 1 false alarms, 0 kinds of fault missed; mode 2: 1 false alarms, 0 kinds of fault missed;
+message_not_closed: found | mode 0: 1 false alarms, 0 kinds of fault missed; mode 1: 1 false alarms, 0 kinds of fault missed; mode 2: 1 false alarms, 0 kinds of fault missed;
+no_bypass: found | mode 0: 0 false alarms, 0 kinds of fault missed; mode 1: 1 false alarms, 0 kinds of fault missed; mode 2: 1 false alarms, 0 kinds of fault missed;
+no_data: found | mode 0: 0 false alarms, 6 kinds of fault missed; mode 1: 0 false alarms, 6 kinds of fault missed; mode 2: 0 false alarms, 6 kinds of fault missed; check_sum.py not the same
+no_mask: found | mode 0: 0 false alarms, 2 kinds of fault missed; mode 1: 0 false alarms, 1 kinds of fault missed; mode 2: 0 false alarms, 2 kinds of fault missed; check_sum.py not the same
+no_name: found | mode 0: 0 false alarms, 1 kinds of fault missed; mode 1: 0 false alarms, 1 kinds of fault missed; mode 2: 0 false alarms, 1 kinds of fault missed; check_sum.py not the same
+no_order: found | mode 0: 0 false alarms, 2 kinds of fault missed; mode 1: 0 false alarms, 3 kinds of fault missed; mode 2: 0 false alarms, 2 kinds of fault missed; check_sum.py not the same
