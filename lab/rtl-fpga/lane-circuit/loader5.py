@@ -74,7 +74,7 @@ class Loader4(_Lane, C4.Caricatore):
 
 class Loader5(_Lane, V5.Limiti):
     def __init__(self, p, sizes=None):
-        sizes = dict(SIZES, LF=p.Lf, SC=p.Sc, **(sizes or {}))
+        sizes = {**SIZES, 'LF': p.Lf, 'SC': p.Sc, **(sizes or {})}
         super().__init__(p, sizes)
         self._lane_sizes()
         C4.chiede((sizes['LF'], sizes['SC']) == (p.Lf, p.Sc), 'Lf and Sc of the program are not those of the machine')

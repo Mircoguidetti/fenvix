@@ -23,6 +23,7 @@ class _Fpga(motore4._Fpga):
         if f in getattr(m.p, 'corsie', {}):
             self.V[base].n = self.C[base].n = K.RC
             del self.M[base], self.K[base]
+            self.nuclei.remove(base)                            # the normal cores
 
 
 motore4._Fpga = _Fpga                                           # a program without a lane sees no difference
@@ -30,6 +31,16 @@ Model = motore4.Macchina                                        # the C++ model 
 
 
 class Machine(rtl4.Macchina):
+    def avvelena(self):
+        """the registers of the lane too: random, but the constants and the states"""
+        super().avvelena()
+        p = self.p
+        base, kept = p.NX * p.NY, p.posti_stato | p.costanti
+        for f in getattr(p, 'corsie', {}):
+            for r in range(K.RC):
+                if (f, base, r) not in kept:
+                    self._scrivi_reg(f, base, r, self.rnd.getrandbits(17))
+
     def ricarica(self):
         """a whole load, here and in the model: the lane too goes back to its first values"""
         p, lanes, cores = self.p, getattr(self.p, 'corsie', {}), self.p.core

@@ -164,6 +164,20 @@ def caso_ricarica(seme, conf):
     return dict(programmi=1, **m.conti)
 
 
+def caso_dopo_muto(seme, conf, quanti):
+    """un programma che non manda niente, e poi un altro caricato senza reset: a motore fermo la raccolta non deve cominciare i passi nuovi."""
+    doc, istr, _ = denso4.genera(seme, F=1, NX=conf['NX'], NY=conf['NY'], L=conf['L'])
+    m = macchina(doc, istr, conf, seme)
+    muto = carica4.Caricatore(*a_mano(conf, {(0, 0): [(0, 'SET', dict(rd=1, v=1))]}, []), limiti(conf))
+    m.scrivi_host(0, muto.scritture(0))
+    m.solo_rtl(quanti)
+    m.ricarica()
+    m.corsa(5, ingressi(m, seme))
+    m.svuota()
+    m.confronta_n1()
+    return dict(programmi=1, **m.conti)
+
+
 def a_mano(conf, istr, lotti, X=1, Q=2, vcpl=None, registri=None, uscite=None, ingr=None, init=(), F=1, cassetta=None):
     """documento v4 scritto a mano. istr: {(f, c): [(ciclo, nome, campi)]} in ordine di ciclo."""
     parole, fine = {}, 1
@@ -1097,6 +1111,7 @@ def prove(f=1.0):
     P['partenze'] = [(caso_partenza, (s, CONF[s % len(CONF)], j, c)) for s in range(n(10))
                      for j, c in ((7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7), (2 ** 31 - 3, 32765))]
     P['ricarica'] = [(caso_ricarica, (s, CONF[s % len(CONF)])) for s in range(n(20))]
+    P['dopo un programma muto'] = [(caso_dopo_muto, (s, c, q)) for s, c in enumerate(CONF) for q in (1, 2, 3)]
     P['ingressi a flusso'] = [(caso_ingressi, (s, CONF[s % len(CONF)], s // len(CONF) % 2 == 0)) for s in range(n(80))]
     P['uscite lunghe'] = [(caso_uscite, (s, CONF[s % len(CONF)])) for s in range(n(40))]
     P['periodi corti'] = [(caso_corto, (s, c, q)) for s, c in enumerate(CONF) for q in (1, 2, 3, 4, 5, 9)]
