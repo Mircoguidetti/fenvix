@@ -37,3 +37,63 @@ sample	121	no	video part of a computer board, a piece
 sample2	7	no	one queue of the OpenSPARC processor
 sample2	84	yes	MIPS32 processor
 sample	98	no	the back half of a processor
+sample3	1	no	one address generator, a piece
+sample3	5	yes	CyNAPSE neural processor; the measured top is one of its parts, large by itself
+sample3	8	no	one associative memory, a library block
+sample3	13	yes	elliptic curve encryption
+sample3	16	yes	uCISC processor
+sample3	20	yes	CAN bus controller with its example top
+sample3	24	no	one routing piece inside the tests of a tool
+sample3	39	no	test text of a simulator, not a design
+sample3	42	no	one formula computed in a single step, without a system around it
+sample3	43	yes	RISC-V processor
+sample3	44	no	copy of FemtoRV32, already in the list
+sample3	46	yes	digital radio with its processor
+sample3	52	no	text screen, a piece
+sample3	54	yes	RISC processor of a course with its memories
+sample3	63	no	ARM's Cortex-M0 with hidden names, under ARM's licence
+sample3	66	no	paging unit of an x86 processor, a piece
+sample3	68	no	one stage of a processor, a piece
+sample3	69	yes	MIPS32 processor of a course with its memories
+sample3	70	no	edge detection on images: the measured top is a part, and the whole one is over 150,000 cells with its memories
+sample3	71	no	memory calibration of the FPGA maker
+sample3	73	no	one LED driver inside a library
+sample3	75	no	one queue
+sample3	77	no	demonstration of a bus: its memories are written as registers
+sample3	79	yes	DMA for video with several channels
+sample3	81	yes	language model chip; the measured top is one of its parts, large by itself
+sample3	83	no	OpenCores project, counted in that list
+sample3	85	no	USB controller inside a larger system, a piece
+sample3	92	yes	Tiny LeViT vision accelerator
+sample3	93	yes	Reindeer RISC-V microcontroller
+sample3	95	yes	OpenMIPS processor
+sample3	96	yes	network card that trades on market data
+sample3	98	no	OpenCores project, counted in that list
+sample3	101	no	test text of a simulator, not a design
+sample3	108	yes	miniRV processor; memories written as registers: 5,035 cells of true logic
+sample3	111	yes	sorting network
+sample3	113	no	floating point part of a vector processor, a piece
+sample3	118	no	one vector adder, a piece
+sample3	122	no	same processor of a book as number 95
+sample3	126	no	triangle set-up of a graphics processor, a piece
+sample3	128	no	one interpolation block
+sample3	132	no	one memory
+sample3	140	no	floating point part of a processor, a piece
+sample3	152	no	two stages of a processor, a piece
+sample3	155	no	ARM's Cortex-M0 with hidden names, under ARM's licence
+sample3	157	no	checker of a processor, not the processor
+sample3	167	no	bus of the examples of a book, a piece
+sample3	168	yes	SystemOT computer on a chip
+sample3	172	yes	digital audio mixer
+sample3	175	no	copy of the AES of OpenTitan
+sample3	180	no	one block between network and memory, a piece
+sample3	185	yes	Sound Blaster sound card
+sample3	190	no	one cache inside a library
+sample3	195	no	68000 processor inside a console, a piece
+sample3	197	no	text screen, example of a book
+sample3	204	yes	KianV RISC-V system that runs Linux
+sample3	207	no	multiplier and divider of a processor, a piece
+sample3	209	no	one cache
+sample3	219	yes	systolic array for matrices
+sample3	230	yes	USB device controller; memories written as registers: 3,556 cells of true logic
+sample3	236	no	RISC-V processor of a chip contest: the measured top has no caches, and with them it is over 150,000 cells

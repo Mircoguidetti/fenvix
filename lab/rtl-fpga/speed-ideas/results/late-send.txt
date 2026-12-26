@@ -1,0 +1,4 @@
+14 stages 940, 5 stages 698: the send leaves 26 % earlier (the wait is 64 % shorter); waits in a row 27, part that stays 564 cycles
+14 stages 1168, 5 stages 698: the send leaves 40 % earlier (the wait is 64 % shorter); waits in a row 52, part that stays 437 cycles
+14 stages 940, 5 stages 966: the send leaves -3 % earlier (the wait is 64 % shorter); waits in a row -3, part that stays 980 cycles
+14 stages 1168, 5 stages 966: the send leaves 17 % earlier (the wait is 64 % shorter); waits in a row 22, part that stays 854 cycles

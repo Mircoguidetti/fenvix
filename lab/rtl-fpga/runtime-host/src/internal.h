@@ -18,7 +18,17 @@ struct chip_reg {
   int derived;
 };
 struct part { const char *name; uint32_t reg, bit, w; };
-struct memory { const char *name; uint32_t f, a, w, wpe, entries; size_t off; };
+struct piece { uint32_t f, a; };
+struct memory {
+  const char *name;
+  uint32_t f, a, w, wpe, entries;
+  struct piece *pieces;         /* NULL: the entries are one after the other from `a` of FPGA f. If not the memory is cut (ISA §6, `pezzi`), f and a are not used: */
+  uint32_t bank;                /* banks of `bank` entries, and in each bank a piece for each of the wpe words of an entry, one word per entry */
+  size_t off;
+  int loadable;                 /* 1: whoever wrote the program vouches that `derivati` has every value worked out from its contents (ISA §8) */
+  uint32_t *image;              /* first contents, words32(w) words per entry; NULL if the program has none for it */
+  const char *path;             /* the file that they come from, NULL if none */
+};
 struct output { const char *name; uint32_t w, np; size_t places, off, bench; };
 struct input { const char *name; uint32_t w; size_t bench; int given; };
 struct name { const char *name; int scope, type; uint32_t i; };
@@ -53,6 +63,7 @@ struct fnxrt {
   struct chip_reg *reg; uint32_t nreg;
   struct part *parts; uint32_t nparts;
   struct memory *mem; uint32_t nmem;
+  int with_images;                                              /* 1: isa 104 */
   struct output *outs; uint32_t nouts;
   struct input *ins; uint32_t nins;
   const char *cnd[16]; int ncnd;
@@ -100,6 +111,7 @@ void fnx_insert(uint32_t *d, const uint32_t *a, uint32_t bit, uint32_t w);
 /* sets the text and returns `code` */
 int fnx_error(fnxrt *rt, int code, const char *f, ...) __attribute__((format(printf, 3, 4)));
 int fnx_no_memory(fnxrt *rt);
+struct piece fnx_word(const struct memory *m, uint32_t entry, uint32_t k);        /* state.c: where word k of an entry is */
 /* 0 if the condition is good (or also must-restore, with `or_must_restore`) and we are not inside a run */
 int fnx_ready(fnxrt *rt, int or_must_restore);
 /* error returned by the backend: fixes the code, sets the text, and the condition becomes "must load" */
@@ -110,6 +122,8 @@ int fnx_prepare(fnxrt *rt, struct list *l, const fnx_place *places, uint32_t np,
 int fnx_prepare_register(fnxrt *rt, struct list *l, uint32_t r, size_t word, uint64_t k);                      /* all of them, and outside */
 int fnx_read_list(fnxrt *rt, struct list *l, uint32_t *v);      /* adds the bits: v starts from 0 */
 int fnx_write_list(fnxrt *rt, struct list *l, const uint32_t *v);
+int fnx_prepare_derived(fnxrt *rt, struct list *read, struct list *write, uint64_t k);  /* what fnx_recompute wants, in cycle k */
+int fnx_write_images(fnxrt *rt);                                /* the first contents of the memories, zeros included */
 int fnx_check_width(fnxrt *rt, const uint32_t *v, uint32_t w, const char *name); /* bits above the width read from the machine */
 void fnx_empty_queue(struct queue *c);
 

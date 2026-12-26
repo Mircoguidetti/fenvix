@@ -9,6 +9,8 @@ Ogni regola stretta violata è un `ErroreV4`. Una sola è controllata a metà: u
 quindi per i valori che legge e scrive il modello accetta tutti e due i Vcycle in volo.
 """
 import copy
+import hashlib
+import json
 import os
 import random
 import sys
@@ -17,6 +19,10 @@ from collections import defaultdict
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QUI, '..', 'fase2', 'motore'))
 import isa as ISA                                                              # noqa: E402  (usato da fuori)
+sys.path.append(os.path.join(QUI, '..', 'fase1', 'fnxir'))
+import derived as DERIVATI                                                     # noqa: E402  (come images.py)
+import images as IMMAGINI                                                      # noqa: E402
+import split_memories                                                          # noqa: E402
 
 ISA.INTERVALLI.update({'u': (0, 1), 'posto': (0, 0x7FF)})
 TABELLA = os.path.join(QUI, '..', '..', '..', 'docs', 'rtl-fpga', 'isa-v4', 'isa-v4.csv')
@@ -68,13 +74,49 @@ def alu(nome, v, a, b, c, d, cc, ca, tab):
 
 
 class Programma:
-    """Programma controllato (ISA-v4 §2, §4, §5, §8). `doc` è il JSON, `istruzioni[(f, c)]` le parole da 64 bit."""
+    """Programma controllato (ISA-v4 §2, §4, §5, §8). `doc` è il JSON, `istruzioni[(f, c)]` le parole da 64 bit.
+    `images=True`: chi chiama sa che alcune memorie possono avere un contenuto iniziale (`isa` = 104, §8)."""
 
-    def __init__(self, doc, istruzioni):
+    VERSIONE = 4
+
+    def __init__(self, doc, istruzioni, images=False):
         try:
-            self._leggi(copy.deepcopy(doc), istruzioni)
+            isa = doc.get('isa')
+            esige(isa != self.VERSIONE + 100 or images, f'isa {isa}: memorie con un contenuto iniziale (immagine), qui non gestito')
+            self.con_immagini = isa == self.VERSIONE + 100
+            self.origine = (doc, istruzioni) if self.con_immagini else None         # per `load_image`: com'era, senza quello che si aggiunge leggendolo
+            doc = copy.deepcopy(doc)
+            if self.con_immagini:
+                doc['isa'] = self.VERSIONE                      # da qui in poi tutto è come nella versione senza immagini
+            self._leggi(doc, istruzioni)
+        except IMMAGINI.ImageError as e:
+            raise ErroreV4(f'immagini del programma: {e}') from None
+        except split_memories.SplitError as e:
+            raise ErroreV4(f'documento malformato: {e}') from None
         except (KeyError, TypeError, IndexError, ValueError, AttributeError) as e:
             raise ErroreV4(f'documento malformato: {type(e).__name__} {e}') from None
+
+    @property
+    def memorie(self):
+        """le memorie, per chi non sa delle immagini: se ce n'è una ci si ferma, invece di partire da 0 in silenzio."""
+        esige(not self.con_immagini, 'memorie con un contenuto iniziale (immagine), qui non gestito')
+        return self._memorie
+
+    def memories_with_images(self):
+        """-> (le memorie, ProgramImages: immagini, nomi che si possono riempire, letture anticipate)."""
+        return self._memorie, self.immagini
+
+    def load_image(self, nome, percorso, form=None, warn=IMMAGINI.tell):
+        """-> lo stesso programma con il file al posto del contenuto della memoria `nome`, e le letture anticipate rifatte. Solo prima del
+        ciclo 0: una macchina già creata non cambia."""
+        esige(self.con_immagini, f'immagine non caricata: memoria {nome}: il programma non dice che il suo contenuto si può cambiare')
+        try:
+            return self._come_questo(IMMAGINI.replace_in_document(self.origine[0], nome, percorso, form, warn))
+        except IMMAGINI.ImageError as e:
+            raise ErroreV4(f'immagine non caricata: {e}') from None
+
+    def _come_questo(self, doc):
+        return type(self)(doc, self.origine[1], images=True)
 
     def _leggi(self, doc, istruzioni):
         self.tab = ISA.leggi_tabella(TABELLA)
@@ -106,7 +148,7 @@ class Programma:
             self.core[fc] = {'Rd': k['Rd'], 'init': [tuple(x) for x in k['init']], 'tabella': list(k['tabella']),
                              'cassetta': [tuple(x) for x in k.get('cassetta', [])]}
         # --- mappa dei nomi: posti di architettura (§2.4)
-        self.registri, self.uscite, self.memorie, self.ingressi = (doc[x] for x in
+        self.registri, self.uscite, self._memorie, self.ingressi = (doc[x] for x in
                                                                    ('registri', 'uscite', 'memorie', 'ingressi'))
         self.pacchi, self.derivati = doc.get('pacchi', {}), doc.get('derivati', [])
         self.posti_stato, self.posti_uscita = set(), set()      # nomi (f, c, r) dei registri
@@ -118,15 +160,17 @@ class Programma:
                 self._nome_posti(proprie, n, 16 * len(proprie), self.posti_stato, self.posti_stato)
         for n, x in self.uscite.items():                        # §8: due uscite possono stare nello stesso posto
             self._nome_posti(x['parole'], n, x['w'], self.posti_uscita, self.posti_stato)
-        for n, x in self.memorie.items():
+        self._pezzi = {n: dict(x) for n, x in split_memories.flat(self._memorie).items()}       # una memoria divisa: i suoi pezzi, uno per uno
+        for n, x in self._pezzi.items():
             y = (x['fpga'], x['core'])
             esige(y in self.core and x['w'] >= 1 and x['profondita'] >= 1 and x['parole_per_voce'] == parole_di(x['w']),
                   f'memoria {n}: forma sbagliata')
             x['fine'] = x['base'] + x['parole_per_voce'] * x['profondita']
             esige(0 <= x['base'] and x['fine'] <= self.W, f'memoria {n} fuori dalla memoria locale')
-            for m, z in self.memorie.items():
+            for m, z in self._pezzi.items():
                 esige(m == n or 'fine' not in z or (z['fpga'], z['core']) != y or x['fine'] <= z['base']
                       or z['fine'] <= x['base'], f'memorie {m} e {n} sovrapposte')
+        self._memorie = split_memories.regroup(self._memorie, self._pezzi)
         self.condizioni = doc.get('condizioni', [])             # §8: nome del bit i della parola della fermata
         esige(len(set(self.condizioni)) == len(self.condizioni) <= 16, 'condizioni ripetute o più di 16')
         for n, x in self.pacchi.items():                        # §8: un registro RTL che è un pezzo di un altro
@@ -135,6 +179,8 @@ class Programma:
             for m, z in self.pacchi.items():
                 esige(m == n or z['registro'] != x['registro'] or z['bit'] + z['w'] <= x['bit'] or x['bit'] + x['w'] <= z['bit'],
                       f'pezzi {m} e {n} sovrapposti')
+        self.immagini = IMMAGINI.ProgramImages({**doc, 'isa': 100 * self.con_immagini + self.VERSIONE}, {n: (x['w'], x['profondita']) for n, x in self._memorie.items()},
+                                               {n: x['w'] for n, x in self.registri.items()}, deposits=True)
         self._derivati()
         self.costanti = {(f, c, r) for (f, c), k in self.core.items() for r, _v in k['init']
                          if (f, c, r) not in self.posti_stato}
@@ -170,11 +216,14 @@ class Programma:
         self._lotti(doc['lotti'], invii)
 
     def _derivati(self):
-        """§8: in ordine di dipendenza, cioè un indirizzo non legge un derivato che viene dopo; e coni senza buchi."""
+        """§8: in ordine di dipendenza, cioè un indirizzo non legge un derivato che viene dopo; e coni senza buchi. Con le immagini le operazioni
+        sono quelle del FNX-IR e i controlli li ha già fatti `ProgramImages`; senza, sono istruzioni, come le scrive `genera_v4.py`."""
+        if self.con_immagini:
+            return
         dopo = {x['registro'] for x in self.derivati}
         esige(len(dopo) == len(self.derivati), 'registro derivato ripetuto')
         for x in self.derivati:
-            esige(x['registro'] in self.registri and x['memoria'] in self.memorie, 'registro derivato inesistente')
+            esige(x['registro'] in self.registri and x['memoria'] in self._memorie, 'registro derivato inesistente')
 
             def giusto(a, quanti):
                 if a[0] == 'r':
@@ -340,6 +389,14 @@ class Fpga:
                 self.V[c][r] = v
             for posto, v in p.core[(f, c)]['cassetta']:
                 self.K[c][posto][0] = v
+        memorie, immagini = p.memories_with_images()
+        for n, x in immagini.images.items():                    # §8: il contenuto iniziale; le altre memorie partono da 0
+            d = memorie[n]
+            for i, v in x.words.items():
+                for q in range(d['parole_per_voce']):
+                    pezzo, b = split_memories.place(d, i, q)
+                    if pezzo['fpga'] == f:
+                        self.M[pezzo['core']][b] = v >> 16 * q & M16
         self.j = 0                                              # Vcycle nello stadio 0 (o il prossimo, da fermo)
         self.stato, self.pausa, self.pause, self.t = FERMO, 0, 0, 0
         self.corsa_n, self.avvio = 0, None                      # corsa in cui è; ciclo vero in cui parte la prossima
@@ -547,7 +604,7 @@ class Fpga:
             esige(ind < p.W, f'{dove}: indirizzo {ind} fuori dalla memoria')
             self.mvolo[(c, ind)] = T + L
             if cv & 1:
-                esige(any((x['fpga'], x['core']) == (f, c) and x['base'] <= ind < x['fine'] for x in p.memorie.values()),
+                esige(any((x['fpga'], x['core']) == (f, c) and x['base'] <= ind < x['fine'] for x in p._pezzi.values()),
                       f'{dove}: scrive la parola {ind}, che non è di nessuna memoria (§2.5)')
                 esige(self.mletto.get((c, ind), k) <= k, f'{dove}: un Vcycle dopo ha già letto questa parola (§2.4)')
                 self.mscritto[(c, ind)] = k
@@ -781,21 +838,33 @@ class Macchina:
             self.fpga[f].V[c][q], self.fpga[f].C[c][q] = val >> 16 * i & M16, 0
 
     def deposita(self, registri=(), memorie=()):
-        """§6.3: registri {nome: valore} e memorie {(nome, voce): valore}; poi ricalcola i registri derivati."""
+        """§6.3: registri {nome: valore} e memorie {(nome, voce): valore}; poi ricalcola i registri derivati. Una memoria si riscrive solo se il
+        programma lo dice (`loadable`, §8): se no potrebbe esserci un registro calcolato dal suo contenuto che qui nessuno rifà."""
+        self.j                                                  # a motore non fermo è un errore
+        memorie_, immagini = self.p.memories_with_images()
+        for n, _i in dict(memorie):
+            esige(n in memorie_, f'deposito: memoria {n} inesistente')
+            esige(n in immagini.loadable, f'deposito: memoria {n}: il programma non dice che il suo contenuto si può cambiare')
         for n, v in dict(registri).items():
             self._scrivi(n, v)
         for (n, i), v in dict(memorie).items():
-            x = self.p.memorie[n]
+            x = memorie_[n]
             self.leggi_memoria(n)                               # a motore non fermo è un errore
             esige(0 <= i < x['profondita'] and 0 <= v < 1 << x['w'], f'{n}[{i}]: deposito fuori misura')
             self._scrivi_voci(x, i, [v])
         for d in self.p.derivati:                               # nell'ordine del file: una catena torna
-            x = self.p.memorie[d['memoria']]
+            x = memorie_[d['memoria']]
             ind = self._valuta(d)
             self._scrivi(d['registro'], self.leggi_memoria(d['memoria'])[ind] if ind < x['profondita'] else 0)
 
     def _valuta(self, d):
         """l'indirizzo di un registro derivato, calcolato dall'host sullo stato letto per nome."""
+        if self.p.con_immagini:                                 # operazioni del FNX-IR
+            nomi = {a[1] for _op, _w, args, _n in d['nodi'] for a in args if a[0] == 'r'} | ({d['indirizzo'][1]} if d['indirizzo'][0] == 'r' else set())
+            letti = []
+            DERIVATI.values([d], {n: self.leggi_registro(n) for n in nomi}, {n: (self.p.pacchi.get(n) or self.p.registri[n])['w'] for n in nomi},
+                            lambda _m, a: letti.append(a) or 0)
+            return letti[0]
         V = []
         val = lambda a: V[a[1]] if a[0] == 'n' else (self.leggi_registro(a[1]) if a[0] == 'r' else a[1], 0)
         for op, cost, args in d['nodi']:
@@ -816,26 +885,48 @@ class Macchina:
 
     def leggi_memoria(self, nome):
         self.j                                                  # a motore non fermo è un errore
-        x = self.p.memorie[nome]
-        m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
-        v = [sum(m[b + i] << 16 * i for i in range(n)) for b in range(x['base'], x['fine'], n)]
+        x = self.p.memories_with_images()[0][nome]
+        if 'pezzi' in x:
+            v = split_memories.whole(x, lambda y, a, quante: self.fpga[y['fpga']].M[y['core']][a:a + quante])
+        else:
+            m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
+            v = [sum(m[b + i] << 16 * i for i in range(n)) for b in range(x['base'], x['fine'], n)]
         esige(all(y >> x['w'] == 0 for y in v), f'{nome}: bit accesi sopra la larghezza {x["w"]}')
         return v
 
     def _scrivi_voci(self, x, prima, valori):
+        if 'pezzi' in x:
+            for q, v in enumerate(valori):
+                for i in range(x['parole_per_voce']):
+                    y, a = split_memories.place(x, prima + q, i)
+                    self.fpga[y['fpga']].M[y['core']][a] = v >> 16 * i & M16
+            return
         m, n = self.fpga[x['fpga']].M[x['core']], x['parole_per_voce']
         for q, v in enumerate(valori):
             b = x['base'] + (prima + q) * n
             m[b:b + n] = [v >> 16 * i & M16 for i in range(n)]
 
     def fotografia(self):
-        """§6.4: il numero del prossimo Vcycle, i registri e le uscite per nome, le memorie. Niente altro."""
-        return {'j': self.j, 'registri': {n: self.leggi_registro(n) for n in self.p.registri},
+        """§6.4: il numero del prossimo Vcycle, i registri e le uscite per nome, le memorie. Con le immagini anche l'impronta. Niente altro."""
+        foto = {'j': self.j, 'registri': {n: self.leggi_registro(n) for n in self.p.registri},
                 'uscite': {n: self.leggi_uscita(n) for n in self.p.uscite} if self.j else {},
-                'memorie': {n: list(self.leggi_memoria(n)) for n in self.p.memorie}}
+                'memorie': {n: list(self.leggi_memoria(n)) for n in self.p.memories_with_images()[0]}}
+        return {**foto, 'impronta': self._impronta(foto)} if self.p.con_immagini else foto
+
+    def _impronta(self, foto):
+        """di questo programma, delle sue immagini e di questi valori"""
+        doc, istruzioni = self.p.origine
+        return hashlib.sha256(json.dumps([doc, sorted([*fc, list(w)] for fc, w in istruzioni.items()), getattr(self.p, 'dati', b'').hex(),
+                                          [foto[k] for k in ('j', 'registri', 'uscite', 'memorie')]], sort_keys=True).encode()).hexdigest()
 
     def ripristina(self, foto):
-        """§6.4: prima j, perché i depositi vanno nella copia di j. I derivati sono registri con un nome: già giusti."""
+        """§6.4: prima j, perché i depositi vanno nella copia di j. I derivati sono registri con un nome: già giusti, se la fotografia è vera.
+        Con le immagini si vede dall'impronta; senza, almeno i registri devono esserci tutti."""
+        if self.p.con_immagini:
+            esige(foto.get('impronta') == self._impronta(foto), 'ripristino: non è una fotografia di questo programma con queste immagini: per cambiare una memoria '
+                  'c\'è load_image, o il deposito')
+        mancano = sorted(set(self.p.registri) - set(foto['registri']))
+        esige(not mancano, f'ripristino: registri che mancano: {mancano[:5]}')
         self.j                                                  # a motore non fermo è un errore
         self.pronti = self.senza_ingressi                       # la fotografia non li ha (§6.4)
         for g in self.fpga:
@@ -846,7 +937,7 @@ class Macchina:
         for n, v in foto['uscite'].items():
             self._scrivi_posti(self.p.uscite[n]['parole'], v, foto['j'] - 1)
         for n, v in foto['memorie'].items():
-            self._scrivi_voci(self.p.memorie[n], 0, v)
+            self._scrivi_voci(self.p.memories_with_images()[0][n], 0, v)
 
     def avvelena(self):
         """prova della regola §2.5: da fermo ogni registro che non è una costante né un posto di stato nella copia di
@@ -856,7 +947,7 @@ class Macchina:
         self.pronti = self.senza_ingressi
         for g in self.fpga:
             for c in g.nuclei:
-                nomi = {q for x in p.memorie.values() if (x['fpga'], x['core']) == (g.f, c) for q in range(x['base'], x['fine'])}
+                nomi = {q for x in p._pezzi.values() if (x['fpga'], x['core']) == (g.f, c) for q in range(x['base'], x['fine'])}
                 for q in set(range(p.W)) - nomi:                # parole di nessuna memoria (§2.5)
                     g.M[c][q] = self.rnd.getrandbits(16)
                 for r in range(p.R):

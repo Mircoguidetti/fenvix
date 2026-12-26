@@ -2,6 +2,8 @@
 
 **Sì, il kit è pronto e provato gratis.** Nessun server acceso, 0 € spesi. La misura vera la lancia Mirco (sì del 24/12 a una misura). Il 25/12 si è aggiunta una tappa finale con tutti i 97 core al lavoro: §6.
 
+**La misura è stata fatta il 25/12:** 19,96 kHz come riferimento (`RISULTATI-MISURA.md`). Questo documento racconta lo stato del kit prima del lancio.
+
 **Cosa vendiamo e a chi:** ore di simulazione di chip più veloci di Verilator, ad aziende che fanno chip e oggi usano Verilator. Il kit misura Verilator, cioè il numero da battere di 5,5 volte.
 
 ## Cosa ha verificato / cosa NON ha verificato

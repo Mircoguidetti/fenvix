@@ -2,6 +2,8 @@
 
 15/12/2026 · scritto da Claude su ordine di Mirco. Sostituisce `PIANO-v3.md` (che resta nel repo, non cancellato).
 
+> **Avviso del 25/12/2026: Verilator misurato da noi su lr10 fa 19,96 kHz, non 9,27** (`verilator-lr10/RISULTATI-MISURA.md`). Le "volte Verilator" su lr10 scritte in questo piano e nei documenti di prima si dividono per 2,15. I clock che servono salgono di più, perché lo scambio fra le FPGA dura gli stessi microsecondi: vanno rifatti. I conti con un banco (UVM, cocotb) non si dividono e basta: vanno rifatti. Dove il testo parte da "motore al 3×" o "al 5,5×" come ipotesi, l'ipotesi resta. Il 25/12 la stima del motore era 3,5 volte a 250 MHz; dal 26/12, con il compilatore nuovo, è 6,1 con la corsia e 5,6 senza (a 229,9 MHz 5,6 e 5,2: `multi-fpga/RISULTATI.md`). L'obiettivo di 5,5× e la regola dei 4 mesi non cambiano. Le date nuove sono in `tabella-di-marcia/TABELLA-DI-MARCIA.md`.
+
 ## 1. Le risposte, prima di tutto
 
 **Ordine delle fasi.** La fase 0 e la fase 1 partono lo stesso giorno. La fase 2 parte quando la fase 1 ha
@@ -44,22 +46,22 @@ startup di chip (RISC-V, AI) che usano Verilator e non comprano emulatori. Nessu
 prodotto non è pronto.
 
 **Obiettivo 1, misurabile:** sul SoC Rocket grande di riferimento (lr10) almeno 3 volte il miglior Verilator
-multithread, cioè 3 × 9,27 kHz = 27,8 kHz (RIPORTATO da Parendi tab. 3, riga lr10 di `lab/rtl-fpga/dati/parendi_tab3.csv`).
+multithread, cioè 3 × 19,96 kHz = 59,9 kHz (MISURATO da noi il 25/12/2026; prima erano 27,8 kHz, dai 9,27 di Parendi tab. 3, `lab/rtl-fpga/dati/parendi_tab3.csv`).
 
-**Dove siamo sull'obiettivo 1 (23/12/2026):** lr10 vero, compilato per 8 FPGA con 266 core l'una, ci arriva: **da 4,9 a 8,6
-volte** il miglior Verilator con il core v4 a 250 MHz (STIMATO da VCPL MISURATI, 3.074 e 3.164 con due divisioni;
+**Dove siamo sull'obiettivo 1 (23/12/2026):** lr10 vero, compilato per 8 FPGA con 266 core l'una, era stimato **da 4,9 a 8,6
+volte** i 9,27 kHz, cioè **da 2,3 a 4,0 volte** il Verilator misurato, con il core v4 a 250 MHz (STIMATO da VCPL MISURATI, 3.074 e 3.164 con due divisioni;
 `core-v4/CONFRONTO-D4.md` §3). Non è ancora provato su FPGA. Vale a queste condizioni:
 - **si toglie dal chip lo stato morto,** cioè i registri che non arrivano a nessuna uscita (due contatori di debug fanno quasi
-  tutto il danno). Senza toglierlo lr10 **non** ci arriva: margine 0,19-0,25, dove 1 è il traguardo (STIMATO,
+  tutto il danno). Senza toglierlo lr10 **non** ci arriva: margine 0,19-0,25, dove 1 è il traguardo (STIMATO con i 9,27 kHz, oggi ancora meno,
   `lr10-fnxir/RISULTATI-LR10.md` §4). Quei registri non si possono più guardare nel debug. Il lavoro è nella fase 3, passo 3;
 - **le FPGA si scambiano i valori da sole** attraverso la memoria dell'host (PCIM: il modulo è fatto e provato
   in simulazione, manca l'innesto nella CL: fase 3). Piano B: li sposta l'host con una barriera attiva da 1-2 µs, da misurare;
-- **il circuito regge almeno 131-138 MHz** (STIMATO): lo dicono le sintesi;
+- **il circuito regge il clock** (STIMATO, `core-v4/conti-d4/lr10_vero.py` rifatto con 19,96 kHz, scambio lento): da 204 MHz, se l'ultimo invio parte al 40% del programma, a 382-397, se parte alla fine (erano 131-138). Il motore non passa i 250, quindi con lo scambio lento il 3× c'è solo se gli invii partono presto;
 - **il banco di prova non interviene a ogni ciclo.** Se lo fa, si scambia due volte per ciclo e si va più piano.
 
 Non verificato: 8 FPGA insieme, il clock, i programmi di lr10 intero eseguiti (eseguito solo il 3x3, 6 core), e il VCPL con la regola del
 banco dei registri diviso. In `RISULTATI-LR10.md` §4 c'è un altro numero, il margine (VCPL ammesso diviso VCPL): 2,34-2,70 a
-266 core e 2,84-3,19 a 320 (STIMATO). Lì il traguardo è 1, non 3: è raggiunto. Non conta lo scambio dentro la macchina, quindi
+266 core e 2,84-3,19 a 320 (STIMATO, con i 9,27 kHz). Lì il traguardo è 1, non 3. Rifatto con 19,96 kHz, a 266 core è 0,82-1,14: non è sempre raggiunto. Non conta lo scambio dentro la macchina, quindi
 qui vale il numero di `CONFRONTO-D4.md`.
 
 **Obiettivo 2 (sì di Mirco, 22/12/2026): con un banco UVM vero, battere sia Verilator sia VCS su più core, in tempo e
@@ -76,12 +78,12 @@ e motivi: `obiettivo-uvm/OBIETTIVO.md`.
   HyperSim (annunciato da Synopsys il 12/11/2026, senza numeri di velocità; DICHIARATO).
 - **In costo:** tutto compreso (macchine, compilazione, attesa dell'ingegnere, nostro prezzo medio di 23 $/h), scrivendo
   durata, ora di lancio e corse per compilazione. Contro Verilator, per un test da 8 ore su lr10 con una corsa per compilazione, serve banco compreso circa **4×** (3,98, `obiettivo-uvm/COSTO-CLIENTE.md`, STIMATO). Contro VCS si aggiunge la licenza: la soglia è 4,3-4,8×, cioè **5×** per stare sicuri (STIMATO).
-- **Cosa ci aspettiamo contro Verilator, con il motore al 3×** (STIMATO, da misurare): con i pacchetti circa 2,5-2,7× se il
-  banco oggi pesa il 20% e circa 2,1× se pesa il 50%. **In tempo vinciamo** (senza contare la compilazione: con una corsa
+- **Cosa ci aspettiamo contro Verilator, con il motore al 3×** (STIMATO, da misurare): con i pacchetti circa 2,4-2,7× se il
+  banco oggi pesa il 20% e circa 2,0-2,1× se pesa il 50%. **In tempo vinciamo** (senza contare la compilazione: con una corsa
   sola su lr10, contandola, sotto circa 2-4 ore si perde). **In costo, a 23 $/h, solo in un caso stretto:** banco al
   20%, test da circa 3-5 a 8-9 ore lanciati alle 9, 3 corse per compilazione su lr10; con una corsa sola quasi mai. Sui test
   di giorni no, perché di notte nessuno aspetta; sulle regressioni notturne nemmeno regalando il nostro prezzo (servono
-  16,86×, `studi/prezzi/PREZZI.md` §3.3). **Quanto deve fare il motore per dare 4× con i pacchetti:** 4,92-5,56× se il banco pesa il 20%, 16-25× se pesa il 50% (STIMATO). lr10 vero è stimato a 4,9-8,6×, alle condizioni scritte nell'obiettivo 1: con il banco al 20% ci si arriva solo se il motore supera circa 5,6×, con il banco al 50% no. Su FPGA non è provato. Con il motore al 3× il 4× non si raggiunge. (Fino al
+  16,86×, `studi/prezzi/PREZZI.md` §3.3). **Quanto deve fare il motore per dare 4× con i pacchetti:** 4,92-6,53× se il banco pesa il 20%, da 16× a 79× se pesa il 50% (STIMATO, rifatto con 19,96 kHz). lr10 vero è stimato a 2,3-4,0×, alle condizioni scritte nell'obiettivo 1: oggi non ci si arriva in nessuno dei due casi. Su FPGA non è provato. Con il motore al 3× il 4× non si raggiunge. (Fino al
   22/12 qui c'era un margine da 0,56 a 1,63, stimato dal Rocket a 64 core: lr10 vero scambia molto meno.) I conti di
   questa voce restano con il motore al 3×, il caso prudente: con un motore più veloce il caso in cui si vince in costo si
   allarga, di quanto non è calcolato. Il prezzo lo decide Mirco dopo la fase 4. Contro VCS non si sa.
@@ -473,7 +475,7 @@ Verilator (2.009 casi, 0 errori, MISURATO, `core-v4/RISULTATI-core-v4.md`); cloc
 | 2. Sintesi di prova della v4, 64 core | 9-20 €, dentro le 5 già approvate; la lancia Mirco | **se il clock della v4 è sotto il 95 % di quello della strada B si fa la B.** Un clock sopra 250 MHz conta 250. Il clock della B è STIMATO: quello dei pezzi della v4 che la B avrebbe uguali. La sintesi del core di oggi ha dato 112,9 MHz (MISURATO, RIPORTATO dal coordinatore il 23/12), ma il suo percorso peggiore è il filo fra il ponte dell'host e i core, che si corregge con un registro in tutte le strade: non conta, come il buffer degli `XSEND`. Il percorso dopo quello non si conosce (i rapporti ne danno uno solo), quindi quel numero non entra nel conto. Se la v4 passa ma il conto è dubbio (raccolta o consegna lente, o pezzi di oggi più lenti dentro la v4), decide Claude con gstack (`core-v4/PIANO-sintesi-v4.md` §4). Sotto 140 MHz (passo 5) non si cambia strada: si corregge prima il punto lento. Prima di passare alla B, se la v4 è sotto il 95 %, non sta nella FPGA o supera le 16 ore, si prova una correzione sola: 1-2 g e un'altra delle 5 sintesi, sempre lanciata da Mirco (viene da `CONFRONTO-D4.md` §5; sulla scheda non c'era). Una sola eccezione: se dopo la correzione la v4 è ancora sotto, ma il pezzo più lento di tutti è la porta dell'host, si corregge lei e si chiede a Mirco un'altra sintesi, dentro le 5; se è sotto anche lì, B. Il tentativo si conta dalla prima sintesi andata male, cioè sotto il 95 % o non riuscita (tabella in `PIANO-sintesi-v4.md` §4). |
 | 3. Scambio avviato dalle FPGA nella CL (PCIM) 5 g, solo il modulo, fatto il 23/12 (l'innesto è di altri 2 g: nota sotto la tabella); programma e memoria nelle URAM 1 g; O8 2,5-3 g; compilatore per 8 FPGA 10 g (B: 6); **togliere lo stato morto** e le parole che nessuno legge, divisione in due passi, 2 g | 0 € | servono a tutte le strade. La prima parte del compilatore v4 è già in lavoro in un suo thread: registri in due parti con più FPGA, divisione in due passi, stato morto e parole non lette, memorie in 1 core su 4. È sul ramo dal 23/12, con la revisione ancora aperta (`compilatore-v4/RISULTATI-compilatore-v4.md`). Con la B si aggiungono 5 g per lo scambio veloce dentro il core. lr10 si converte con la versione fissata del convertitore (commit 8581e1fc): quella di oggi lo rifiuta (`lr10-fnxir/RISULTATI-LR10.md` §6) |
 | 4. **Prima si compila lr10** per la strada scelta (0 €, questa macchina) e si controlla che stia in tutti i limiti del core, anche nei 256 registri della rete. Poi la sintesi alla sua taglia, con la CL completa | 9-20 €, dentro le 5; **se contiene la corsia chiede un altro sì** | 331 core per FPGA con O8; con la corsia circa 309-314 (vedi sotto); se non ci stanno, 266. A 331 core la v4 vuole 1.743 BRAM su 1.680: prima si sposta la coda degli `XSEND` nelle LUT. Se i registri della rete non bastano si provano altri semi, poi il banco da 512: +1 g e 266 core. Su lr10 il massimo visto è 253 su 256 (con la corsia, programmi dell'ISA v1); sul Rocket a 64 core un seme ne ha voluti 331 (MISURATO, `divisione-urgenti/RISULTATI.md`) |
-| 5. Le 30 sintesi della tabella qui sopra | già nel costo della fase | partono solo se lr10 ci sta e il clock del passo 4 basta: **140 MHz** con i numeri di oggi. Con il compilatore finito la soglia si rifà: (VCPL + 707) / 29,6 MHz. Se manca una delle due cose, decide Mirco. Sotto 250 MHz servono altri 3 g per un clock più lento nella CL |
+| 5. Le 30 sintesi della tabella qui sopra | già nel costo della fase | partono solo se lr10 ci sta e il clock del passo 4 basta: **140 MHz** con i numeri di prima. **Dal 25/12 questa soglia non vale più** (usava i 9,27 kHz): si rifà con la strada nuova, e fino ad allora le 30 sintesi non partono. Con il compilatore finito la soglia si rifà: (VCPL + 707) / 29,6 MHz (10,3 al posto di 29,6 con i 19,96 kHz). Se manca una delle due cose, decide Mirco. Sotto 250 MHz servono altri 3 g per un clock più lento nella CL |
 
 Lavoro che manca con la v4: 35,5 g, contro 31 della B e 28 della A (STIMATI, compilatore e runtime compresi, O8 escluso). Contro
 la B la fine si sposta di circa 4,5 g, che comprendono i 3 g in più del runtime host; contro il calendario della sezione 4 non è

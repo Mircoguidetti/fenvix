@@ -222,8 +222,10 @@ int fnx_recompute(fnxrt *rt, struct list *read, struct list *write) {
       const struct memory *m = &rt->mem[x->mem];
       const uint32_t *addr = address(rt, x);
       if (compare(addr, words32(x->addr.w), &m->entries, 1) < 0) /* otherwise: outside the memory, it is 0 */
-        for (uint32_t q = 0; q < m->wpe; q++)
-          rt->lmem.x[rt->lmem.n++] = (struct access){m->f, m->a + addr[0] * m->wpe + q, 2 * rt->reg[x->reg].cache + q};
+        for (uint32_t q = 0; q < m->wpe; q++) {
+          struct piece at = fnx_word(m, addr[0], q);
+          rt->lmem.x[rt->lmem.n++] = (struct access){at.f, at.a, 2 * rt->reg[x->reg].cache + q};
+        }
     }
     if ((e = fnx_read_list(rt, &rt->lmem, rt->cache))) return e;
     for (size_t k = i; k < end; k++) {

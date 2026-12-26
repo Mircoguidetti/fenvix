@@ -1,0 +1,92 @@
+seen    aws/launch.sh: [ "${FNX_SPENDO:-}" = si ] || -> true ||: launch_price_first
+seen    aws/launch.sh: ours; [ -z "$OUT" ] || die "c'è già -> ours; true || die "c'è già: launch_twice
+seen    aws/launch.sh: "${args[@]}" --query -> "${args[@]}" --client-token "x$i" --query: launch_lost_answer
+seen    aws/launch.sh: ID=$(grep -m1 -xE 'i-[0-9a-f]+' <<<"$out") && { -> false && {: launch_lost_answer
+seen    aws/launch.sh: if ! make_alarm "$ID"; then -> make_alarm "$ID"; if false; then: launch_alarm_refused
+seen    aws/launch.sh: *InsufficientInstanceCapacity*|*Unsupported*) echo -> *Unsupported*) echo: launch_no_room
+seen    aws/launch.sh: --instance-initiated-shutdown-behavior terminate -> --instance-initiated-shutdown-behavior stop: launch_role
+seen    aws/launch.sh: "ResourceType=volume,Tags=[{Key=$TAG,Value=$TAG_VALUE}]" -> "ResourceType=volume,Tags=[{Key=x,Value=$TAG_VALUE: launch_role
+seen    aws/launch.sh: terminate "$ID" && { echo "NON FATTA -> true && { echo "NON FATTA: launch_never_starts
+seen    aws/launch.sh: known=yes || known=no -> known=yes || known=yes: launch_silent_console
+seen    aws/launch.sh: shutdown -h +$CAP_MIN "short run: cap" -> nothing: whole_turn
+seen    aws/launch.sh: nohup bash -c "sleep -> true bash -c "sleep: whole_turn
+seen    aws/launch.sh: = $h ] && exec bash -> != x ] && exec bash: machine_changed_file
+seen    aws/common.sh: --threshold 0 -> --threshold 1: alarm_works
+seen    aws/common.sh: --period 300 -> --period 60: alarm_works
+seen    aws/common.sh: ec2:terminate && -> ec2:stop &&: alarm_works
+seen    aws/common.sh: Name=InstanceId,Value=$1 -> Name=InstanceId,Value=i-0: alarm_works
+seen    aws/common.sh: && aws ec2 wait instance-terminated --instance-ids "$1" && [ "$(aws ec -> || return 1: launch_never_starts, collect_stubborn_machine
+seen    aws/common.sh: die "AWS non ha risposto -> OUT=""; return 1; die "AWS non ha risposto: collect_no_answer
+seen    aws/on_machine.sh: \|thread=8\|barriere=$BARRIERS -> \|thread=[0-9]+\|barriere=[0-9]+: machine_barrier_arguments
+seen    aws/on_machine.sh: timeout -k 5 $left stdbuf -oL "$D/barriera" -> timeout -k 5 $left "$D/barriera": machine_barrier_time
+seen    aws/on_machine.sh: timeout -k 5 $left stdbuf -> stdbuf: machine_barrier_time
+seen    aws/on_machine.sh: limit "$MEASURE_MIN" stdbuf -oL $MEASURE -> stdbuf -oL $MEASURE: machine_measure_hangs
+seen    aws/on_machine.sh: tempo finito"; return; } -> tempo finito"; end barrier; }: machine_barrier_time
+seen    aws/on_machine.sh: barrier; awscli; pages; fakes -> awscli; pages; fakes: whole_turn
+seen    aws/on_machine.sh: [ $SDK = si ]; then -> [ $SDK = si ] || end sdk; then: machine_no_network
+seen    aws/on_machine.sh: = "$h" ] || { -> != x ] || {: machine_changed_file
+seen    aws/on_machine.sh: if [ $off -lt $cap ]; then -> if true; then: machine_late
+seen    aws/on_machine.sh: + 1))|errors= -> ))|errors=: whole_turn
+seen    aws/on_machine.sh: --checksum-sha256 "$(printf -> --checksum-crc32 "$(printf: machine_aws_command
+seen    aws/on_machine.sh: *"Unknown options"*) knows=no -> *"Unknown options"*) knows=si: machine_aws_command
+seen    aws/on_machine.sh: PATH=$PATH0 type -P aws -> type -P aws: machine_aws_command
+seen    aws/on_machine.sh: [ $rc = 0 ] && [ "$n" -ge 9 ] || -> true ||: machine_pages_and_fakes
+seen    aws/on_machine.sh: sysctl -q vm.nr_hugepages=0 -> nothing: whole_turn
+seen    aws/on_machine.sh: [ $a = 0 ] || say -> true || say: machine_pages_and_fakes
+seen    aws/on_machine.sh: [ $b = 0 ] || say -> true || say: machine_pages_and_fakes
+seen    aws/on_machine.sh: [ $others = no ] && { measure --solo M8,M6; others=yes; } -> nothing: whole_turn
+seen    aws/on_machine.sh: setpci -s "$DBDF" 4.w=6; -> nothing: whole_turn
+seen    aws/on_machine.sh: measure --base 0x1100 --ocl 0x2000=0x8 --solo -> measure --solo: machine_pcim_broken
+seen    aws/on_machine.sh: --membind=$other -> --membind=$nf: machine_two_nodes
+seen    aws/collect.sh: if complete; then cp "$W/console.txt" "$W/results.txt"; -> if false; then: alarm_works
+seen    aws/collect.sh: [ "$(rows "$W/console.txt")" -ge "$want" ]; } -> :; }: collect_lost_lines
+seen    aws/collect.sh: write_verdict() { [ -s "$W/verdict" ] || -> write_verdict() { false ||: page_closed_and_late, page_closed_before_firing, page_closed, sweep
+seen    aws/collect.sh: write_verdict "$1" state -> state: collect_never_started
+seen    aws/collect.sh: terminate "$ID" || { echo -> terminate "$ID" || false && { echo: collect_stubborn_machine
+seen    aws/collect.sh: -lt $((TEST_NEEDS_MIN * 60)) ]; then -> -lt 0 ]; then: alarm_too_late
+seen    aws/collect.sh: [ $rc != 0 ] || break [ $rc = 1 ] && -> break [ $rc = 1 ] &&: alarm_no_measures, alarm_not_ready
+seen    aws/collect.sh: [ $? = 3 ] || break -> break: sweep
+seen    aws/collect.sh: [ $rc = 3 ] || return 1 -> true: alarm_not_read
+seen    aws/collect.sh: UNKNOWN+=" $ID"; -> nothing: collect_unknown_machine
+seen    aws/collect.sh: [ $KNOWN = yes ] && -> nothing: collect_never_started
+seen    aws/collect.sh: [ "${FNX_COMUNQUE:-}" = si ] && why= -> why=: collect_lost_lines
+seen    aws/collect.sh: elif [ $age -ge $((CAP_MIN + START_MAX_MIN)) ]; then -> elif false; then: collect_running
+seen    aws/collect.sh: lo rifaccio"; make_alarm "$ID" -> lo rifaccio"; true: collect_running
+seen    aws/collect.sh: ours; ids=$OUT -> ids=: collect_other_cloudshell
+seen    aws/collect.sh: exit $BAD -> exit 0: collect_stubborn_machine
+seen    aws/collect.sh: [ $STATE = gone ] && [ -s "$W/history.json" ]; then -> false; then: page_closed_and_late
+seen    aws/collect.sh: && [ -s "$W/history.json" ]; then -> ; then: page_closed_and_late
+seen    aws/collect.sh: lo faccio adesso"; make_alarm "$ID" -> lo faccio adesso"; true: alarm_missing
+seen    aws/collect.sh: [ -n "$on" ] || [ "$OUT" = 0 ] || { -> true || {: collect_disk_left
+seen    aws/collect.sh: only_one collect.sh; -> nothing: two_pages
+seen    aws/launch.sh: ; only_one launch.sh -> nothing: two_pages
+seen    aws/common.sh: [ "${AWS_REGION:-us-east-1}" = us-east-1 ] || -> true ||: other_region
+seen    aws/judge.py: if last and state == 'shutting-down': -> if False:: alarm_slow_machine
+seen    aws/judge.py: if not ours and not after: -> if False:: page_closed_before_firing
+seen    aws/judge.py: (ACTION, 'AWS_EC2.InstanceId.Terminate') -> (ACTION,): alarm_other_text
+seen    aws/judge.py: 'AlarmActions': [ACTION], -> nothing: alarm_not_ready
+seen    aws/judge.py: 'Threshold': 0.0, -> nothing: alarm_not_ready
+seen    aws/judge.py: if actions(history) or a.get('StateValue') == 'ALARM': -> if a.get('StateValue') == 'ALARM':: alarm_fired_before
+seen    aws/judge.py: if a.get('StateValue') != 'OK': -> if False:: alarm_not_ready
+seen    aws/judge.py: if not points: -> if False:: alarm_no_measures
+seen    aws/judge.py: and why == 'Client.InstanceInitiatedShutdown': -> and why == 'x':: alarm_dead_and_machine_off_by_itself
+seen    aws/judge.py: and why == 'Client.UserInitiatedShutdown' and in_time: -> and in_time:: alarm_odd_reason
+seen    aws/judge.py: 'Client.UserInitiatedShutdown' and in_time: -> 'Client.UserInitiatedShutdown':: alarm_by_hand
+seen    aws/judge.py: if 'Succeeded' in after and state == 'terminated': -> if 'Succeeded' in after:: alarm_lies
+seen    aws/judge.py: if 'Failed' in after and 'Succeeded' not in after: -> if False:: alarm_fails
+seen    aws/judge.py: if not ours and not after and state == 'running': -> if False:: alarm_ignored
+seen    aws/judge.py: if h is None: -> h = h or {} if h is None:: alarm_not_read
+seen    aws/judge.py: if state == 'terminated': -> if after and state == 'terminated':: alarm_no_action_written
+seen    aws/limits.sh: HOLD_MIN=90 -> HOLD_MIN=25: static
+seen    aws/limits.sh: SDK_MIN=10 -> SDK_MIN=40: static
+seen    aws/cost.awk: 198 / 60 -> 298 / 60: static
+seen    compare.py: good = n is not None and round(lo) <= n <= round(hi) -> good = n is not None: compare
+seen    compare.py: if call and p[2] == 'errori=0': -> if call:: compare
+seen    compare.py: 'basta' if b <= heavy else -> 'basta' if b <= light else: compare
+seen    compare.py: attiva\|thread=8 -> attiva\|thread=\d+: compare
+seen    compare.py: 'INCOMPLETO: {there} -> 'x: {there}: compare
+seen    compare.py: (5.5 * khz) -> (3 * khz): compare
+seen    compare.py: if kv.get('base') == '0x0' else None -> nothing: compare
+seen    compare.py: ours = '|base=0x0|' in line -> ours = True: compare
+seen    expected.txt: M1 beat=1| -> M1 beat=1|1: compare
+91 of 91 faults seen

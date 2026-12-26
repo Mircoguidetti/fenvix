@@ -215,9 +215,16 @@ int fnxrt_drop_groups(fnxrt *rt) {
 
 int fnxrt_load(fnxrt *rt) {
   char text[FNX_TEXT + 1] = "";
-  int e;
+  struct list read = {0}, write = {0};
+  int e = 0;
   if (rt->inside || rt->cond == BROKEN) return fnx_ready(rt, 0);
-  if ((e = rt->s.load(rt->s.x, text))) return fnx_backend_failed(rt, e, "load", text);
+  if (rt->with_images) e = fnx_prepare_derived(rt, &read, &write, 0);
+  if (!e && (e = rt->s.load(rt->s.x, text))) e = fnx_backend_failed(rt, e, "load", text);
+  /* the images are written here, over what the backend has loaded: so a backend that knows nothing of them is good too */
+  if (!e && rt->with_images && !(e = fnx_write_images(rt))) e = fnx_recompute(rt, &read, &write);
+  free(read.x);
+  free(write.x);
+  if (e) return e;
   rt->j = 0;
   rt->cond = GOOD;
   fnx_empty_queue(&rt->queue);

@@ -1,0 +1,9 @@
+L 14, exchange 1919, attempts [1, 2, 3, 4, 5, 6], schedules 96 good and 0 that do not fit
+  cycle 2871  last send 1613  period 3546  cycle with X = 0: 2560
+  per FPGA: cycle [2464, 2568, 2530, 2439, 2871, 2604, 2846, 2512] last send [1493, 1271, 1294, 1137, 1243, 1125, 1306, 1613] X = 0 [2453, 2560, 2528, 2396, 2560, 2501, 2535, 2408]
+  per FPGA: words of the longest program [1725, 1877, 1878, 1778, 1924, 1578, 1888, 1753] work for other FPGAs [6447, 1743, 1527, 6258, 1698, 15911, 1527, 7094]
+  earliest last send ever seen per FPGA [1493, 1271, 1294, 1137, 1243, 1125, 1306, 1613] -> chip 1613
+  shortest cycle among the programs already made, last send not after 1613: 2564 seeds [4, 5, 3, 4, 6, 2, 4, 5]
+  shortest cycle with every last send up to 700: none [None, None, None, None, None, None, None, None]
+  rules at 250 MHz: computation NOT ENOUGH; exchange TOO LATE: measure the deadlines first
+  rules at 229.9 MHz: computation NOT ENOUGH; exchange TOO LATE: measure the deadlines first

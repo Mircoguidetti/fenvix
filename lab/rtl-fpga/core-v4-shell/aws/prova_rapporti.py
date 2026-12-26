@@ -10,7 +10,8 @@
    sbagliato, il tempo che finisce a metà.
 3. I due clock: i core a 200 MHz, lo scambio e la shell (che nella rete di Yosys non c'è: celle scritte a mano) a 250, il passaggio metà e metà. Un percorso sul
    clock di AWS cambia solo aws=, uno da un clock all'altro niente. Il controllo del passaggio qui è finto: quello vero lo provano cl-v4-clock/aws/try_constraints.py e prova_clock.py.
-4. Il conto dei core e delle URAM, anche con un core o una memoria in meno, e il confronto con la taglia chiesta: diversa è un errore.
+4. Il conto dei core e delle URAM, anche con un core o una memoria in meno, e il confronto con la taglia chiesta: diversa è un errore. Lo stesso per
+   la forma: la cassetta e la coda di ogni core, anche con un core solo fatto in un altro modo.
 5. Le stesse prove con rapporti.tcl rotto apposta (GUASTI): devono fallire tutte.
 
 Uso: python3 prova_rapporti.py
@@ -88,10 +89,17 @@ GUASTI = (('lo scambio non è un pezzo', '  if {[regexp {^(?:.*/)?u_exchange/} $
           ('una URAM per pezzo, comunque', 'incr uram($k,$p)', 'set uram($k,$p) 1'),
           ('i core sono sempre quelli chiesti', '|core contati=[array size core]', '|core contati=4'),
           ('la taglia costruita copiata dal comando', '|contati [array size core] core, $trovati con', '|contati $chiesti core, $con con'),
-          ('una taglia diversa non è un errore', '  if {[llength $male]} { error "il circuito', '  if {0} { error "il circuito'),
+          ('una taglia diversa non è un errore', '  if {[llength $male]} { error "il circuito non ha la taglia', '  if {0} { error "il circuito non ha la taglia'),
           ('un core in più o in meno va bene', '$c != ($k < $chiesti)', '0'),
           ('ogni core con le stesse memorie', '($m >> $k) & 1 ? $dati : 0', '$d'),
           ('una URAM di dati, comunque', 'max(1, $parole / 16384)', '1'),
+          ('la forma costruita copiata dal comando', '|contati: [join [lrange $r 0 3] {; }]"', '|contati: [array size core] core con coda $coda in lut, cassetta in $cassetta"'),
+          ('una forma diversa non è un errore', '  if {[llength $male]} { error "il circuito non ha la forma', '  if {0} { error "il circuito non ha la forma'),
+          ('la forma del primo core vale per tutti', 'info exists dove($k,$m,$x)', 'info exists dove(0,$m,$x)'),
+          ('la coda del primo core vale per tutti', '[info exists punta($k)] ? 1 << $punta($k)', '[info exists punta(0)] ? 1 << $punta(0)'),
+          ('un bit in meno nella coda', '1 << $punta($k)', '2 << $punta($k)'),
+          ('di una memoria mista si vede un pezzo solo', '{ lappend $m $x } }', '{ set $m $x } }'),
+          ('una Block RAM contata come LUT', 'RAMB* { return bram }', 'RAMB* { return lut }'),
           ('la maschera letta al contrario', '($m >> $k) & 1 ?', '($m >> ($chiesti - 1 - $k)) & 1 ?'))
 
 
@@ -176,12 +184,16 @@ def celle(regs):
 
 
 def tipi(pezzo, r, urams=1):
-    """{cella: tipo}: a caso, ma ogni core ha nelle URAM il programma (una) e i dati (`urams`), come li fa Vivado"""
+    """{cella: tipo}: a caso, ma ogni core ha nelle URAM il programma (una) e i dati (`urams`), come li fa Vivado; la cassetta e la coda, da 256 posti, nelle LUT"""
     out = {n: r.choice(['FDRE', 'FDSE', 'RAMB36E2', 'RAMD64E', 'RAM64M8', 'SRL16E']) for n in pezzo}
     for n in list(out):
         if m := re.fullmatch(r'(.*/)(im|g_mem\.mem|mem)_reg_bram_0', n):
             del out[n]
             out |= {f'{m[1]}{m[2]}_reg_uram_{k}': 'URAM288' for k in range(urams if 'mem' in m[2] else 1)}
+        elif re.search(r'/(cas|xf)_reg', n):
+            out[n] = r.choice(['RAMD64E', 'RAM64M8'])
+        elif m := re.fullmatch(r'(.*/x_w)_reg', n):
+            out |= {f'{m[1]}_reg[{k}]': 'FDRE' for k in range(9)}
     return out
 
 
@@ -246,8 +258,8 @@ proc get_timing_paths {args} { global ORD GUASTO TEMPO
 '''
 
 
-def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999, strade='1 0', tcl=TCL, taglia='2 2 16384 f', male=(), tardi=(), richiesto=None):
-    """rapporti.tcl con quei percorsi: le righe FNX. `taglia`: quella chiesta a lancia.sh, core in x, core in y, parole, maschera. `male`, `tardi`: quello che dice il controllo del passaggio. `richiesto`: il limite dei
+def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999, strade='1 0', tcl=TCL, taglia='2 2 16384 f', forma='256 lut', male=(), tardi=(), richiesto=None):
+    """rapporti.tcl con quei percorsi: le righe FNX. `taglia`: quella chiesta a lancia.sh, core in x, core in y, parole, maschera. `forma`: posti nella coda e dove sta la cassetta. `male`, `tardi`: quello che dice il controllo del passaggio. `richiesto`: il limite dei
     percorsi del clock di AWS, se non è 4 ns"""
     with tempfile.TemporaryDirectory() as t:
         for d in dcp:
@@ -260,7 +272,7 @@ def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='
                     + '\n'.join(f'{graffe(n)} {clock(n)}' for n in {*cell, *(x.rpartition('/')[0] for p in percorsi for x in p[:2])}) + '\n}\nset ORD {\n'
                     + '\n'.join('{' + f'{graffe(a)} {graffe(b)} {s:.3f} {5 if (a, b, s) in core else richiesto or 4:.3f}' + '}' for a, b, s in sorted(percorsi, key=lambda x: x[2])) + '\n}\n'
                     + f'set MALE [list {" ".join(map(graffe, male))}]\nset TARDI [list {" ".join(map(graffe, tardi))}]\n'
-                    + f'set argv [list {t} fnx_cl_f2 fnx {t}/uscita {taglia} {CHIESTI}]\nsource {tcl}\n')
+                    + f'set argv [list {t} fnx_cl_f2 fnx {t}/uscita {taglia} {CHIESTI} {forma}]\nsource {tcl}\n')
         r = subprocess.run([TCLSH, os.path.join(t, 'avvio.tcl')], capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError(r.stdout[-1500:] + r.stderr[-1500:])
@@ -401,7 +413,7 @@ def due_clock(pezzo, percorsi, tcl=TCL):
     cella = {p: next(n for n in pezzo if pezzo[n] == p) for p in ('exchange', 'shell')}
     cella |= {k: next(n for n in pezzo if pezzo[n] == 'passaggio' and '/u_crossing/' in n and clock(n) == k) for k in ('clk_core', 'clk_main_a0')}
     numeri = lambda righe: dict(x.split('=') for x in next(r for r in righe if r.startswith('FNX|regola|finale|')).split('|')[3:-1])
-    cell = tipi(pezzo, random.Random(2)) | {x.rpartition('/')[0]: 'FDRE' for p in percorsi for x in p[:2] if '_uram_' not in x}
+    cell = {x.rpartition('/')[0]: 'FDRE' for p in percorsi for x in p[:2] if '_uram_' not in x} | tipi(pezzo, random.Random(2))
     prima = numeri(corri(cell, percorsi, tcl=tcl))
     for da, a in (('exchange', 'shell'), ('shell', 'exchange'), ('shell', 'shell'), ('exchange', 'clk_main_a0'), ('clk_main_a0', 'clk_core'), ('clk_core', 'clk_main_a0')):
         righe = corri(cell, percorsi + [(cella[da] + '/C', cella[a] + '/D', -9.0)], tcl=tcl)
@@ -469,6 +481,36 @@ def memorie(pezzo, percorsi, tcl=TCL):
     assert any('URAM in un altro pezzo: coda' in x for x in dice({**cell, n: 'URAM288'})[0])
 
 
+def forme(pezzo, percorsi, tcl=TCL):
+    """dove sta la cassetta e quanti posti ha la coda, di ogni core"""
+    cell = tipi(pezzo, random.Random(3))
+    di = lambda core, segnale: [n for n in cell if f'/g_core[{core}].' in n and f'/{segnale}_reg' in n]
+    bram = lambda *core: {n: 'RAMB18E2' for k in core for n in di(k, 'cas')}
+    lunga = lambda *core: {di(k, 'x_w')[0].partition('_reg')[0] + '_reg[9]': 'FDRE' for k in core}
+    tutti = range(4)
+    giusta = 'coda 256 in lut, cassetta in lut'
+    mista = {di(2, 'cas')[0]: 'RAMB18E2'}
+    for in_piu, chiesta, contati, detto in (
+            ({}, '256 lut', f'4 core con {giusta}', ''),
+            (bram(*tutti), '256 bram', '4 core con coda 256 in lut, cassetta in bram', ''),
+            (lunga(*tutti), '512 lut', '4 core con coda 512 in lut, cassetta in lut', ''),
+            (bram(*tutti) | lunga(*tutti), '512 bram', '4 core con coda 512 in lut, cassetta in bram', ''),
+            ({}, '512 lut', f'4 core con {giusta}', f'chiesta, 4 core: core 0: {giusta}; core 1: {giusta}'),
+            ({}, '256 bram', f'4 core con {giusta}', f'chiesta, 4 core: core 0: {giusta}'),
+            (bram(3), '256 lut', f'1 core con coda 256 in lut, cassetta in bram; 3 core con {giusta}', 'chiesta, 1 core: core 3: coda 256 in lut, cassetta in bram'),
+            (lunga(1), '256 lut', f'3 core con {giusta}; 1 core con coda 512 in lut, cassetta in lut', 'chiesta, 1 core: core 1: coda 512 in lut, cassetta in lut'),
+            (mista, '256 lut', f'1 core con coda 256 in lut, cassetta in bram+lut; 3 core con {giusta}', 'chiesta, 1 core: core 2: coda 256 in lut, cassetta in bram+lut'),
+            (dict.fromkeys(di(1, 'xf'), 'RAMB18E2'), '256 lut', f'1 core con coda 256 in bram, cassetta in lut; 3 core con {giusta}', 'chiesta, 1 core: core 1: coda 256 in bram'),
+            (dict.fromkeys(di(0, 'cas'), 'FDRE'), '256 lut', f'3 core con {giusta}; 1 core con coda 256 in lut, cassetta in registri', 'chiesta, 1 core: core 0: '),
+            (dict.fromkeys(di(0, 'cas') + di(0, 'x_w'), 'LUT6'), '256 lut', f'3 core con {giusta}; 1 core con coda ? in lut, cassetta in assente', 'chiesta, 1 core: core 0: '),
+            ({}, '128 lut', '', 'forma chiesta non passata'), ({}, '256 LUT', '', 'forma chiesta non passata'), ({}, '256', '', 'forma chiesta non passata')):
+        righe = corri(cell | in_piu, percorsi, tcl=tcl, forma=chiesta)
+        male = [x.partition('|forma|')[2] for x in righe if x.startswith('FNX|rapporti_errore|forma|')]
+        coda, _, cassetta = chiesta.partition(' ')
+        assert [x for x in righe if x.startswith('FNX|forma_costruita|')] == [f'FNX|forma_costruita|chiesta: coda {coda} in lut, cassetta in {cassetta}|contati: {contati}'] * bool(contati), (chiesta, righe)
+        assert len(male) == bool(detto) and detto in ''.join(male) and ended(righe) == ('unreadable' if detto else None), (detto, male)
+
+
 def main():
     regs = registri()
     pezzo = celle(regs)
@@ -489,7 +531,10 @@ def main():
     memorie(pezzo, percorsi)
     print('memorie: core e URAM contati, anche con un core, una memoria dei dati o una del programma in meno')
 
-    # 5. rapporti.tcl rotto apposta: almeno una delle quattro prove deve accorgersene, e per un conto sbagliato, non perché il programma si ferma
+    forme(pezzo, percorsi)
+    print('forma: la cassetta e la coda di ogni core, nelle quattro forme e con un core solo diverso')
+
+    # 5. rapporti.tcl rotto apposta: almeno una delle cinque prove deve accorgersene, e per un conto sbagliato, non perché il programma si ferma
     def rotto(g):
         nome, vecchio, nuovo = g
         with open(TCL) as f:
@@ -500,7 +545,7 @@ def main():
             rapporti = os.path.join(d, 'rapporti.tcl')
             with open(rapporti, 'w') as f:
                 f.write(testo.replace(vecchio, nuovo))
-            for prova in (lambda: nomi(pezzo, rapporti), lambda: disegno(pezzo, 0, rapporti), lambda: memorie(pezzo, percorsi, rapporti), lambda: due_clock(pezzo, percorsi, rapporti)):
+            for prova in (lambda: nomi(pezzo, rapporti), lambda: disegno(pezzo, 0, rapporti), lambda: memorie(pezzo, percorsi, rapporti), lambda: forme(pezzo, percorsi, rapporti), lambda: due_clock(pezzo, percorsi, rapporti)):
                 try:
                     prova()
                 except AssertionError:

@@ -1,8 +1,8 @@
 diff --git a/docs/rtl-fpga/contratti/CL.md b/docs/rtl-fpga/contratti/CL.md
-index b325d11a654ec0fec48e756bc6d7967d26e6da41..bf43261582bf09e2d63d3ef9f08d648bc05c6ed8 100644
+index 461bded326ef49cc4dd453f71d3a69edcd0ffcf4..8ff43c0b698c204a2b04843c26975f6324883ed5 100644
 --- a/docs/rtl-fpga/contratti/CL.md
 +++ b/docs/rtl-fpga/contratti/CL.md
-@@ -117,8 +117,10 @@ Le regole 1-5 sono quelle della porta (`CL-bozza.md`, provate in P3-P7); le 6-11
+@@ -123,8 +123,10 @@ Le regole 1-5 sono quelle della porta (`CL-bozza.md`, provate in P3-P7); le 6-11
  2. Fra due Vcycle l'host fa, nell'ordine: legge per nome i registri RTL, le memorie RTL e le uscite (ISA §6: a fine
     Vcycle, dai posti padroni, prima dello scambio); legge i buffer degli XSEND e consegna le caselle (ISA §5, C = 0);
     scrive gli ingressi (ISA §6, C = 0); scrive 1 in `avvio`.
@@ -14,49 +14,6 @@ index b325d11a654ec0fec48e756bc6d7967d26e6da41..bf43261582bf09e2d63d3ef9f08d648b
  4. Fotografia: l'host legge tutti i registri {C, V} e la memoria di ogni core a motore fermo; il ripristino li scrive
     con la stessa porta. La corsa dopo un ripristino è uguale a quella dopo la fotografia.
  5. Un core costruito senza memoria locale (O8) legge 0 e non scrive: un programma con `LLD`/`LST` su quel core non si
-diff --git a/docs/rtl-fpga/contratti/ISA.md b/docs/rtl-fpga/contratti/ISA.md
-index d3e8c7625709bc50a9eec17ba1e5b2a099123f37..5d694413735bcb9e8939c1e8bde8bb66365a8cf1 100644
---- a/docs/rtl-fpga/contratti/ISA.md
-+++ b/docs/rtl-fpga/contratti/ISA.md
-@@ -55,7 +55,8 @@ Cambi dalla versione 1: §9 in fondo (v2 del 19/12: banco dei registri diviso).
- ## 2. Esecuzione (un ciclo RTL = un "Vcycle")
- 
- 1. **Caricamento (una volta):** registri `V`, `C` = 0; poi i valori iniziali del programma (costanti e stato
--   iniziale dei registri RTL); tabella delle funzioni; memoria locale a 0.
-+   iniziale dei registri RTL); tabella delle funzioni; memoria locale a 0,
-+   tranne le parole delle immagini (§8.1).
- 2. **Ogni Vcycle** dura VCPL cicli del core (cicli 0 ... VCPL − 1; numero scritto nel programma, uguale per tutta
-    la macchina). Ogni core esegue il suo programma dall'inizio, in ordine, senza salti: la prima istruzione è emessa
-    al ciclo 0 e ogni istruzione è emessa al ciclo dopo la fine della precedente (`NOP #n` dura n cicli, tutte le
-@@ -204,8 +205,28 @@ Due file con lo stesso nome:
-   Binario perché sul Rocket a 64 core le istruzioni sono milioni (STIMATO: 1,5 milioni di operazioni FNX-IR,
-   MISURATO in fase 1) e in JSON come testo occuperebbero decine di MB; è anche quello che la fase 3 carica nella FPGA.
- 
-+### 8.1 Programmi con immagini (`isa` + 100)
-+Un programma in cui almeno una memoria RTL ha un contenuto iniziale ha `isa` + 100: 101, 102, 104, 105. **Senza immagini il numero e il file
-+restano quelli di prima.** Le regole sono quelle della versione senza immagini; in più il documento ha tre chiavi, tutte obbligatorie:
-+- `immagini`: per nome della memoria (almeno una): `format` (`"hex"`, `"bin"` o null), `lsb`, `start`, `end`, `path`, `sha256` (come in
-+  `FNX-IR.md` §6, null al posto di `-`) e `words`, lista di [voce, valore esadecimale] con le sole voci diverse da 0;
-+- `loadable`: i nomi delle memorie che si possono riscrivere. È una garanzia di chi scrive il programma: **ogni valore calcolato prima della
-+  corsa dal contenuto di quelle memorie è in `derivati`**;
-+- `derivati`: tutte le letture anticipate, nel formato di `ISA-v4.md` §8, con le operazioni di FNX-IR.
-+
-+I registri dei `derivati` partono già dalla parola giusta (`init` e, nella v4, `cassetta`). Le parole delle immagini **non** sono nelle istruzioni né in
-+`init`: le scrive nella memoria locale chi carica, prima del ciclo 0. Chi carica un'immagine da fuori: controlla che il nome sia in `loadable`,
-+mette a 0 tutta la memoria, scrive le parole nuove, poi rifà **tutti** i `derivati`, nell'ordine e in ogni copia. Se no si ferma. Se un'altra
-+memoria ha lo stesso `path`, quella tiene il contenuto di prima: chi carica lo dice in un avviso (l'host in `fnxrt_warnings`, già all'apertura).
-+
-+**Per chi usa il codice.** `Programma(...)` e `da_file(...)` rifiutano da 100 in su se non ricevono `images=True`, e sull'oggetto `p.memorie` è un errore:
-+chi conosce le immagini usa `p.memories_with_images()`. Nel testo dei modelli C++ (`.fnxm`) la prima riga è `FNXM 101` o `FNXM 102`, e in fondo
-+ci sono le sezioni `IMAGES`, `LOADABLE` e `DERIVED`; `fnxm_carica` rifiuta quei numeri, `fnxm_carica_images` li accetta.
-+
- ## 9. Cambi di versione
- 
-+**Immagini (24/12/2026).** `isa` + 100, §8.1. Per i programmi senza immagini non cambia niente.
-+
- **Versione 2 (19/12/2026).** Decisione di Mirco (19/12, banco dei registri diviso): i registri di un core
- sono divisi in due parti. I registri 0 ... R − Rn − 1 li scrive solo la pipeline, i registri R − Rn ... R − 1 solo la
- rete (`SEND`) (§1, §2 punto 5, §4, §8). Rn = 256 l'ha proposto Claude e l'ha confermato Mirco il 19/12 (prima aveva
 diff --git a/lab/rtl-fpga/runtime-host/include/fnx_backend.h b/lab/rtl-fpga/runtime-host/include/fnx_backend.h
 index ed263102aac79d201cb6919aa0e7a389b77fc26a..f8bd8c46e868fb9031bde3b483327de4f6384443 100644
 --- a/lab/rtl-fpga/runtime-host/include/fnx_backend.h
@@ -154,10 +111,10 @@ index 9104ea4dd504e0614016bde85045baf733b5d9b4..fb848bf5746d25e0854c80fa67fc9a1e
  void fnx_empty_queue(struct queue *c);
  
 diff --git a/lab/rtl-fpga/runtime-host/src/program.c b/lab/rtl-fpga/runtime-host/src/program.c
-index 40989833d6a657c2672c0c3897ffc578997513a3..ed151c3097a445a5cc0e2c33827d3f6e7ed6525b 100644
+index 40989833d6a657c2672c0c3897ffc578997513a3..67bd7aa961dd0fe7e7f5ed181ca1cee00a128d48 100644
 --- a/lab/rtl-fpga/runtime-host/src/program.c
 +++ b/lab/rtl-fpga/runtime-host/src/program.c
-@@ -245,6 +245,84 @@ static int memories(fnxrt *rt, const struct map *m, uint32_t o) {
+@@ -245,6 +245,90 @@ static int memories(fnxrt *rt, const struct map *m, uint32_t o) {
    return e;
  }
  
@@ -216,7 +173,10 @@ index 40989833d6a657c2672c0c3897ffc578997513a3..ed151c3097a445a5cc0e2c33827d3f6e
 +  return 0;
 +}
 +
-+/* the warnings of the backend, then one line for each memory that starts from the same file as one before it, if both can be changed */
++/* whether `a` starts from a file, the same as `b` */
++static int same_file(const struct memory *a, const struct memory *b) { return a->path && b->path && !strcmp(a->path, b->path); }
++
++/* the warnings of the backend, then one line for each memory that starts from the same file as one before it, if one of those of that file can be changed */
 +static char *all_warnings(const fnxrt *rt, const char *s) {
 +  char *out = NULL;
 +  size_t n = 0;
@@ -227,7 +187,10 @@ index 40989833d6a657c2672c0c3897ffc578997513a3..ed151c3097a445a5cc0e2c33827d3f6e
 +    for (uint32_t i = 1; i < rt->nmem; i++)
 +      for (uint32_t j = i; j-- > 0;) {
 +        const struct memory *a = &rt->mem[j], *b = &rt->mem[i];
-+        if (!a->loadable || !b->loadable || !a->path || !b->path || strcmp(a->path, b->path)) continue;
++        if (!same_file(a, b)) continue;
++        uint32_t c = 0;
++        while (c < rt->nmem && !(rt->mem[c].loadable && same_file(&rt->mem[c], b))) c++;
++        if (c == rt->nmem) break;
 +        const char *line[] = {n ? "\n" : "", "memories ", a->name, " and ", b->name, " start from the same file: fnxrt_image changes only the memory that it names"};
 +        for (size_t k = 0; k < sizeof line / sizeof *line; k++) {
 +          if (pass) strcpy(out + n, line[k]);
@@ -242,7 +205,7 @@ index 40989833d6a657c2672c0c3897ffc578997513a3..ed151c3097a445a5cc0e2c33827d3f6e
  static int conditions(fnxrt *rt, uint32_t o) {
    if (!o) return 0;
    if (X(o).type != J_LIST || X(o).n > 16) return INVALID("condizioni: a list of at most 16 names is needed");
-@@ -561,7 +639,8 @@ static int document(fnxrt *rt, struct map *m, size_t ninstr) {
+@@ -561,7 +645,8 @@ static int document(fnxrt *rt, struct map *m, size_t ninstr) {
    size_t nplaces = 0, mt = 16, ms = 16;
    if (X(0).type != J_OBJECT) return INVALID("the document is not an object");
    if (field(rt, 0, "program", "isa", 0, INT32_MAX, &v)) return -1;
@@ -252,7 +215,7 @@ index 40989833d6a657c2672c0c3897ffc578997513a3..ed151c3097a445a5cc0e2c33827d3f6e
    if (field(rt, 0, "program", "voli", 1, 2, &v)) return -1;
    if (v != 1) return fnx_error(rt, FNXRT_EUNSUITABLE, "voli = %u: this library only handles 1", v), -1;
    if (field(rt, 0, "program", "F", 1, 8, &m->F) || field(rt, 0, "program", "NX", 1, 2048, &nx) || field(rt, 0, "program", "NY", 1, 2048, &ny) ||
-@@ -590,7 +669,7 @@ static int document(fnxrt *rt, struct map *m, size_t ninstr) {
+@@ -590,7 +675,7 @@ static int document(fnxrt *rt, struct map *m, size_t ninstr) {
    rt->mtab = mt;
    m->state.m = ms;
    return registers(rt, m, o[0]) || parts(rt, p) || outputs(rt, m, o[1]) || memories(rt, m, o[2]) || inputs(rt, o[3]) ||
@@ -261,7 +224,7 @@ index 40989833d6a657c2672c0c3897ffc578997513a3..ed151c3097a445a5cc0e2c33827d3f6e
  }
  
  static int open_program(fnxrt *rt, const char *program) {
-@@ -638,8 +717,7 @@ static int open_program(fnxrt *rt, const char *program) {
+@@ -638,8 +723,7 @@ static int open_program(fnxrt *rt, const char *program) {
      if (rt->outs[i].bench != FNXRT_NO_PLACE) rt->nwout += words32(rt->outs[i].w);
    }
    s = rt->s.warnings ? rt->s.warnings(rt->s.x) : NULL;
@@ -271,7 +234,7 @@ index 40989833d6a657c2672c0c3897ffc578997513a3..ed151c3097a445a5cc0e2c33827d3f6e
    rt->group = malloc(4 * MAX_WORDS);
    rt->touched = calloc((size_t)rt->nreg + 1, sizeof *rt->touched);
    rt->held = calloc(rt->nwin + 1, sizeof *rt->held);
-@@ -665,6 +743,7 @@ void fnxrt_close(fnxrt *rt) {
+@@ -665,6 +749,7 @@ void fnxrt_close(fnxrt *rt) {
    if (!rt || rt->inside) return;
    fnx_json_free(&rt->doc);
    free(rt->json); free(rt->warnings); free(rt->instr);
@@ -484,7 +447,7 @@ index fbaa0d31bbddb9ea3619752da8aebe7f9009e183..862c2cebe8d7cbab6eec3829ec3b71d7
          h = self.h[INPUT, name]
          self._(L.fnxrt_set_input(self.r, h, to_words(v, words(self.info[h]['w']))))
 diff --git a/lab/rtl-fpga/runtime-host/tests/run_tests.py b/lab/rtl-fpga/runtime-host/tests/run_tests.py
-index 98db70deedd95dd881ccec4e671fd5797bf55d06..6b985e809f887032dc6d7cb48e19b9146b6c7356 100644
+index 98db70deedd95dd881ccec4e671fd5797bf55d06..cae539c337974160ceec76985a17b2013e9eb8cc 100644
 --- a/lab/rtl-fpga/runtime-host/tests/run_tests.py
 +++ b/lab/rtl-fpga/runtime-host/tests/run_tests.py
 @@ -247,6 +247,43 @@ def check_sequences(a, b):
@@ -625,8 +588,8 @@ index 98db70deedd95dd881ccec4e671fd5797bf55d06..6b985e809f887032dc6d7cb48e19b914
 +        with_images('path: a name is needed', (['immagini'], {'m': dict(words=[], path=1)}))
 +        same = lambda a, b: f'memories {a} and {b} start from the same file: fnxrt_image changes only the memory that it names'
 +        third = (['memorie', 'o'], dict(fpga=0, core=0, base=4000, w=8, parole_per_voce=1, profondita=1))
-+        for paths, may, said in (('abc', 'mno', ''), ('aab', 'm', ''), ('aab', 'mno', same('m', 'n')), ('abb', 'mno', same('n', 'o')), ('aba', 'mno', same('m', 'o')),
-+                                 ('aaa', 'mno', same('m', 'n') + '\n' + same('n', 'o')), ('aaa', 'mo', same('m', 'o')), ((None, 'a', None), 'mno', ''), (('a', None, 'a'), 'mno', same('m', 'o'))):
++        for paths, may, said in (('abc', 'mno', ''), ('aab', '', ''), ('aab', 'o', ''), ('aab', 'm', same('m', 'n')), ('aab', 'n', same('m', 'n')), ('aab', 'mno', same('m', 'n')), ('abb', 'mno', same('n', 'o')), ('aba', 'mno', same('m', 'o')),
++                                 ('aaa', 'mno', same('m', 'n') + '\n' + same('n', 'o')), *(('aaa', x, same('m', 'n') + '\n' + same('n', 'o')) for x in ('m', 'n', 'o', 'mo')), ((None, 'a', None), 'mno', ''), (('a', None, 'a'), 'mno', same('m', 'o'))):
 +            images = {n: dict(words=[], path=p) for n, p in zip('mno', paths)}
 +            with_images('', third, (['immagini'], images), (['loadable'], list(may)), code=0, warnings=said)
          # packs

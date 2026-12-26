@@ -38,6 +38,9 @@ import dividi_fpga as DF  # noqa: E402
 import fnx  # noqa: E402
 import isa as ISA  # noqa: E402
 import legalizza  # noqa: E402
+import derived  # noqa: E402
+import program_images  # noqa: E402
+import split_memories  # noqa: E402
 
 COPIA = 'x:'                 # prefisso degli ingressi che portano un registro di un'altra FPGA
 
@@ -180,10 +183,14 @@ def sposta_piu_lente(Ws, risultati, k, L, tab, lut, compila_=None):
         risultati[p] = r2
 
 
-def prepara(f, catene=True, bil=True):
-    """FNX-IR -> programma legalizzato: catene di mux ad albero (se catene), legalizzazione, C5a (se bil)."""
+def prepara(f, catene=True, bil=True, split=False):
+    """FNX-IR -> programma legalizzato: catene di mux ad albero (se catene), legalizzazione, C5a (se bil).
+    split=True: le memorie più grandi di un core si tagliano in pezzi; chi lo chiede deve riunirli nel documento (`split_memories.join`). Se no
+    `legalizza` si ferma."""
     if catene:
         f, _i = catene_mux.catene_mux(f)
+    if split:
+        f = split_memories.split(f)
     W = legalizza.legalizza(f)
     if bil:
         W, _b = bilancia.bilancia(W)
@@ -194,11 +201,17 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
                  lut=True, bil=True, divisione=None, solo_tagliate=True, catene=True, sposta=True):
     """divisione: una funzione g -> DivisioneFpga (le prove dividono anche a caso) o una DivisioneFpga già fatta sul
     FNX-IR con TUTTE le letture anticipate dopo le catene: `anticipa.anticipa(catene_mux.catene_mux(f)[0])` (con
-    catene=False: `anticipa.anticipa(f)`); se None, X2. Una divisione fatta su un altro FNX-IR dà errore (impronta)."""
+    catene=False: `anticipa.anticipa(f)`); se None, X2. Una divisione fatta su un altro FNX-IR dà errore (impronta).
+    Con memorie che hanno un contenuto iniziale va bene solo la funzione: l'impronta dipende dal contenuto."""
     tab = tab or ISA.leggi_tabella()
+    f, images = f.take_images()                              # il contenuto delle memorie torna nel documento alla fine
     if F == 1:
-        return compila.compila(prepara(f, catene, bil), k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut,
-                               sposta=sposta)
+        doc, prog, info = compila.compila(prepara(f, catene, bil, split=True), k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut,
+                                          sposta=sposta)
+        doc['memorie'] = split_memories.join(doc['memorie'], split_memories.big(f))
+        doc = program_images.attach(doc, images, [])
+        program_images.check(doc, f, images, {})
+        return doc, prog, info
     nomi_x = [n for _i, n, _w in f.ingressi if n.startswith(COPIA)]
     if nomi_x:
         raise ErroreCompilaFpga(f'ingressi del chip con il prefisso {COPIA!r}, riservato alle copie fra FPGA: {nomi_x[:3]}')
@@ -207,7 +220,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
     info_catene = {'catene': 0, 'mux': 0, 'piu_lunga': 0}
     if catene:
         f, info_catene = catene_mux.catene_mux(f)
-    g, letture = ANT.anticipa(f)
+    g, letture = ANT.anticipa(f, images=images)
     t1 = time.time()
     if divisione is None:
         d = DF.dividi_fpga(g, F, alfa=alfa)
@@ -225,7 +238,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
         id_d = {r['nome']: i for i, r in g.regs.items()}
         tagliate = [nome_d[n] for n in nome_d
                     if any(id_d[n] in d.letti[p] for p in range(F) if p != d.fpga_reg[id_d[n]])]
-        g, letture = ANT.anticipa(f, solo=tagliate)
+        g, letture = ANT.anticipa(f, solo=tagliate, images=images)
         d = DF.dividi_fpga(g, F, alfa=alfa, fissa=d.blocco_pozzo)
     t2 = time.time()
     pezzi = [pezzo(g, d, p) for p in range(F)]
@@ -246,7 +259,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
         if not (h.nodi or h.regs or h.mems or h.uscite or h.ingressi):
             Ws.append(None)
             continue
-        W = legalizza.legalizza(h)
+        W = legalizza.legalizza(split_memories.split(h))
         if bil:
             W, _b = bilancia.bilancia(W)
         esporta = {}
@@ -276,6 +289,9 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
     spostate = sposta_piu_lente(Ws, risultati, k, L, tab, lut) if sposta else []
     t3 = time.time()
     doc, prog, scambi = unisci(g, d, pezzi, risultati, caselle)
+    doc['memorie'] = split_memories.join(doc['memorie'], split_memories.big(f))
+    doc = program_images.attach(doc, images, derived.cones(f, letture) if images else [])
+    program_images.check(doc, f, images, letture)
     coppie = collections.Counter()
     for (o, s), dest in scambi.items():
         for p in {x[0] for x in dest}:
@@ -291,5 +307,5 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
             'sposta': spostate,
             'riparto_registri': {p: r[2]['riparto_registri'] for p, r in enumerate(risultati)
                                  if r and 'riparto_registri' in r[2]},     # REGISTRI.md §2 punto 8
-            'fnx': g}                                       # il FNX-IR compilato (letture anticipate), riferimento delle prove
+            'fnx': g.with_images({n: x.fixed() for n, x in images.items()})}     # il FNX-IR compilato (letture anticipate), riferimento delle prove
     return doc, prog, info

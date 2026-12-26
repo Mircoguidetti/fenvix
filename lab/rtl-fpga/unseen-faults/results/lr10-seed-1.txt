@@ -1,0 +1,161 @@
+The four machines of GitHub Actions run 51739546508, commit b8899a37, 25/12/2026: 20,000 states of lr10, seed 1. Lines copied from their logs.
+
+== machine 0
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  /home/runner/lr10p/10x10/chip.fnx
+same fingerprint as lr10-program: chip.fnx
+controllo del programma finito: 0 errori, 4050304 istruzioni, 36 s
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  /home/runner/lr10p/10x10/chip.fnx
+2e0420d3b3219374ab75c36d4f167f923d0acd61c7fa509332f1a453bc101a42  /home/runner/lr10p/10x10/prog.fnxp.json
+1b68ec31680a91e21a61d7dbc1658e4a015e6ca2f7648d1985f740624f274a5a  /home/runner/lr10p/10x10/prog.fnxp.bin
+c6680b8aef17b490d8ffe1ad74e4b16e540f079d3656940b720c3b6dc589b98b  /home/runner/lr10p/10x10/prog.fnxm
+same fingerprint as lr10-program: prog.fnxp.json
+same fingerprint as lr10-program: prog.fnxp.bin
+same fingerprint as lr10-program: prog.fnxm
+EQUAL: 5000 states from 0, style paths:1000, seed 1, 2926704 words of registers, outputs and memories at each: 0 differences; in one piece change up to 184459 of 184875 registers and 9775 of 9775 memories
+31-0 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_177/routers/output_unit_2_to_178/states_4_occupied
+31-1 SEEN, first at state 51: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/dcache/tlb_r_sectored_repl_addr
+31-2 SEEN, first at state 44: 7 words, first in harness/chiptop0/system/tile_prci_domain_64/tile_reset_domain_tile/dcache/tlb_r_refill_tag
+31-3 SEEN, first at state 66: 4 words, first in harness/chiptop0/system/tile_prci_domain_78/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sExp
+31-4 SEEN, first at state 642: 5 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/fpuOpt/wb_toint_exc
+31-5 SEEN, first at state 1326: 1 words, first in harness/chiptop0/system/tile_prci_domain_29/tile_reset_domain_tile/core/rf_ext/Memory
+31-6 SEEN, first at state 10: 2 words, first in harness/chiptop0/system/tile_prci_domain_72/tile_reset_domain_tile/frontend/s1_pc
+31-7 SEEN, first at state 185: 2 words, first in harness/chiptop0/system/tile_prci_domain_17/tile_reset_domain_tile/core/csr/reg_scounteren
+31-8 SEEN, first at state 4: 2 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_193/routers/input_unit_2_from_194/states_3_vc_sel_2_3
+31-9 SEEN, first at state 1: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_188/routers/input_unit_2_from_187/salloc_outs_0_flit_payload
+31-10 SEEN, first at state 54: 1 words, first in harness/chiptop0/system/tile_prci_domain_53/tile_reset_domain_tile/dcache/s1_did_read
+31-11 SEEN, first at state 30: 11 words, first in harness/chiptop0/system/tile_prci_domain_57/tile_reset_domain_tile/core/ex_reg_btb_resp_entry
+31-12 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_157/routers/input_unit_2_from_156/salloc_outs_0_flit_flow_ingress_node
+31-13 SEEN, first at state 18: 2 words, first in harness/chiptop0/system/tile_prci_domain_57/tile_reset_domain_tile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw/divSqrtRawFN/rem_Z
+31-14 SEEN, first at state 58: 1 words, first in harness/chiptop0/system/tile_prci_domain_86/tile_reset_domain_tile/frontend/tlb/special_entry_data_0
+31-15 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_71/buffer_x1_flit_0_b_virt_channel_id
+31-16 SEEN, first at state 53: 1 words, first in harness/chiptop0/system/tile_prci_domain_22/tile_reset_domain_tile/core/csr/reg_fflags
+31-17 SEEN, first at state 4: 1 words, first in harness/chiptop0/system/tile_prci_domain_36/tile_reset_domain_tile/dcache/s2_tlb_xcpt_gf_ld
+31-18 SEEN, first at state 6: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_148/routers/input_unit_1_from_138/input_buffer/heads_4
+31-19 SEEN, first at state 0: 1 words, first in harness/chiptop0/system/tile_prci_domain_71/tile_reset_domain_tile/frontend/fq/elts_4_btb_bridx
+20 of 20 faults seen
+EQUAL: 2 states from 0, style uniform, seed 9, 2926704 words at each; change 59518 of 184875 registers and 3482 of 9775 memories; 0.6 states per second
+EQUAL to the interpreter of the project: 2 states, 2456120 operations, 4616204 values; 22 s
+EQUAL: 2 states from 0, style paths:1000, seed 9, 2926704 words at each; change 67333 of 184875 registers and 3288 of 9775 memories; 0.6 states per second
+EQUAL to the interpreter of the project: 2 states, 2456120 operations, 4616204 values; 22 s
+
+== machine 1
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  /home/runner/lr10p/10x10/chip.fnx
+same fingerprint as lr10-program: chip.fnx
+controllo del programma finito: 0 errori, 4050304 istruzioni, 35 s
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  /home/runner/lr10p/10x10/chip.fnx
+2e0420d3b3219374ab75c36d4f167f923d0acd61c7fa509332f1a453bc101a42  /home/runner/lr10p/10x10/prog.fnxp.json
+1b68ec31680a91e21a61d7dbc1658e4a015e6ca2f7648d1985f740624f274a5a  /home/runner/lr10p/10x10/prog.fnxp.bin
+c6680b8aef17b490d8ffe1ad74e4b16e540f079d3656940b720c3b6dc589b98b  /home/runner/lr10p/10x10/prog.fnxm
+same fingerprint as lr10-program: prog.fnxp.json
+same fingerprint as lr10-program: prog.fnxp.bin
+same fingerprint as lr10-program: prog.fnxm
+EQUAL: 5000 states from 5000, style paths:1000, seed 1, 2926704 words of registers, outputs and memories at each: 0 differences; in one piece change up to 184458 of 184875 registers and 9775 of 9775 memories
+31-0 SEEN, first at state 5001: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_177/routers/output_unit_2_to_178/states_4_occupied
+31-1 SEEN, first at state 5057: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/dcache/tlb_r_sectored_repl_addr
+31-2 SEEN, first at state 5113: 20 words, first in harness/chiptop0/system/tile_prci_domain_64/tile_reset_domain_tile/dcache/s2_req_addr
+31-3 SEEN, first at state 5104: 6 words, first in harness/chiptop0/system/tile_prci_domain_78/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_isZero
+31-4 SEEN, first at state 5352: 4 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/core/wb_reg_wdata
+31-5 NOT SEEN
+31-6 SEEN, first at state 5260: 1 words, first in harness/chiptop0/system/tile_prci_domain_72/tile_reset_domain_tile/frontend/s1_pc
+31-7 SEEN, first at state 5355: 2 words, first in harness/chiptop0/system/tile_prci_domain_17/tile_reset_domain_tile/core/csr/reg_scounteren
+31-8 SEEN, first at state 5136: 2 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_193/routers/input_unit_2_from_194/states_3_vc_sel_2_3
+31-9 SEEN, first at state 5000: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_188/routers/input_unit_2_from_187/salloc_outs_0_flit_payload
+31-10 SEEN, first at state 5038: 1 words, first in harness/chiptop0/system/tile_prci_domain_53/tile_reset_domain_tile/dcache/s1_valid
+31-11 SEEN, first at state 5018: 3 words, first in harness/chiptop0/system/tile_prci_domain_57/tile_reset_domain_tile/core/ex_reg_cause
+31-12 SEEN, first at state 5001: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_157/routers/input_unit_2_from_156/salloc_outs_0_flit_flow_ingress_node
+31-13 SEEN, first at state 5014: 5 words, first in harness/chiptop0/system/tile_prci_domain_57/tile_reset_domain_tile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw/divSqrtRawFN/rem_Z
+31-14 SEEN, first at state 5004: 1 words, first in harness/chiptop0/system/tile_prci_domain_86/tile_reset_domain_tile/frontend/tlb/special_entry_data_0
+31-15 SEEN, first at state 5000: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_71/buffer_x1_flit_0_b_virt_channel_id
+31-16 SEEN, first at state 5126: 1 words, first in harness/chiptop0/system/tile_prci_domain_22/tile_reset_domain_tile/fpuOpt/regfile_ext/Memory
+31-17 SEEN, first at state 5000: 1 words, first in harness/chiptop0/system/tile_prci_domain_36/tile_reset_domain_tile/dcache/s2_tlb_xcpt_gf_ld
+31-18 SEEN, first at state 5008: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_148/routers/input_unit_1_from_138/input_buffer/heads_4
+31-19 SEEN, first at state 5000: 1 words, first in harness/chiptop0/system/tile_prci_domain_71/tile_reset_domain_tile/frontend/fq/elts_4_btb_bridx
+19 of 20 faults seen
+31-0 EFFECT: net of 7173, 173 bits looked at; 27 s
+31-1 EFFECT: net of 3861, 37 bits looked at; 27 s
+31-2 EFFECT: net of 37453, 492 bits looked at; 27 s
+31-3 EFFECT: net of 8820, 70 bits looked at; 26 s
+31-4 EFFECT: net of 7692, 66 bits looked at; 26 s
+31-5 EFFECT: net of 25562, 11 bits looked at; 26 s
+31-6 EFFECT: net of 14200, 22 bits looked at; 26 s
+31-7 EFFECT: net of 32733, 201 bits looked at; 26 s
+31-8 EFFECT: net of 1627, 8 bits looked at; 26 s
+31-9 EFFECT: net of 455, 9 bits looked at; 26 s
+31-10 EFFECT: net of 8758, 9 bits looked at; 26 s
+31-11 EFFECT: net of 27643, 390 bits looked at; 27 s
+31-12 EFFECT: net of 420, 8 bits looked at; 26 s
+31-13 EFFECT: net of 3956, 111 bits looked at; 26 s
+31-14 EFFECT: net of 19869, 112 bits looked at; 26 s
+31-15 EFFECT: net of 91, 3 bits looked at; 26 s
+31-16 EFFECT: net of 9509, 6 bits looked at; 26 s
+31-17 EFFECT: net of 3021, 1 bits looked at; 26 s
+31-18 EFFECT: net of 790, 2 bits looked at; 25 s
+31-19 EFFECT: net of 7509, 1 bits looked at; 25 s
+
+== machine 2
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  /home/runner/lr10p/10x10/chip.fnx
+same fingerprint as lr10-program: chip.fnx
+controllo del programma finito: 0 errori, 4050304 istruzioni, 40 s
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  /home/runner/lr10p/10x10/chip.fnx
+2e0420d3b3219374ab75c36d4f167f923d0acd61c7fa509332f1a453bc101a42  /home/runner/lr10p/10x10/prog.fnxp.json
+1b68ec31680a91e21a61d7dbc1658e4a015e6ca2f7648d1985f740624f274a5a  /home/runner/lr10p/10x10/prog.fnxp.bin
+c6680b8aef17b490d8ffe1ad74e4b16e540f079d3656940b720c3b6dc589b98b  /home/runner/lr10p/10x10/prog.fnxm
+same fingerprint as lr10-program: prog.fnxp.json
+same fingerprint as lr10-program: prog.fnxp.bin
+same fingerprint as lr10-program: prog.fnxm
+EQUAL: 5000 states from 10000, style paths:1000, seed 1, 2926704 words of registers, outputs and memories at each: 0 differences; in one piece change up to 184489 of 184875 registers and 9775 of 9775 memories
+31-0 SEEN, first at state 10000: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_177/routers/output_unit_2_to_178/states_4_occupied
+31-1 SEEN, first at state 10008: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/dcache/tlb_r_sectored_repl_addr
+31-2 SEEN, first at state 10223: 2 words, first in harness/chiptop0/system/tile_prci_domain_64/tile_reset_domain_tile/dcache/s2_probe_way
+31-3 SEEN, first at state 10546: 3 words, first in harness/chiptop0/system/tile_prci_domain_78/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sExp
+31-4 SEEN, first at state 10034: 1 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/fpuOpt/wb_toint_exc
+31-5 SEEN, first at state 12949: 1 words, first in harness/chiptop0/system/tile_prci_domain_29/tile_reset_domain_tile/core/rf_ext/Memory
+31-6 SEEN, first at state 10252: 1 words, first in harness/chiptop0/system/tile_prci_domain_72/tile_reset_domain_tile/frontend/s1_pc
+31-7 SEEN, first at state 10110: 2 words, first in harness/chiptop0/system/tile_prci_domain_17/tile_reset_domain_tile/core/csr/reg_scounteren
+31-8 SEEN, first at state 10148: 2 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_193/routers/input_unit_2_from_194/states_3_vc_sel_2_3
+31-9 SEEN, first at state 10002: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_188/routers/input_unit_2_from_187/salloc_outs_0_flit_payload
+31-10 SEEN, first at state 10036: 1 words, first in harness/chiptop0/system/tile_prci_domain_53/tile_reset_domain_tile/dcache/s1_did_read
+31-11 SEEN, first at state 10048: 9 words, first in harness/chiptop0/system/tile_prci_domain_57/tile_reset_domain_tile/core/ex_reg_btb_resp_entry
+31-12 SEEN, first at state 10000: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_157/routers/input_unit_2_from_156/salloc_outs_0_flit_flow_ingress_node
+31-13 SEEN, first at state 10000: 5 words, first in harness/chiptop0/system/tile_prci_domain_57/tile_reset_domain_tile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw/divSqrtRawFN/rem_Z
+31-14 SEEN, first at state 10054: 1 words, first in harness/chiptop0/system/tile_prci_domain_86/tile_reset_domain_tile/frontend/tlb/sectored_entries_0_0_data_1
+31-15 SEEN, first at state 10001: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_71/buffer_x1_flit_0_b_virt_channel_id
+31-16 SEEN, first at state 10003: 1 words, first in harness/chiptop0/system/tile_prci_domain_22/tile_reset_domain_tile/fpuOpt/regfile_ext/Memory
+31-17 SEEN, first at state 10000: 1 words, first in harness/chiptop0/system/tile_prci_domain_36/tile_reset_domain_tile/dcache/s2_tlb_xcpt_gf_ld
+31-18 SEEN, first at state 10003: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_148/routers/input_unit_1_from_138/input_buffer/heads_4
+31-19 SEEN, first at state 10002: 1 words, first in harness/chiptop0/system/tile_prci_domain_71/tile_reset_domain_tile/frontend/fq/elts_4_btb_bridx
+20 of 20 faults seen
+
+== machine 3
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  /home/runner/lr10p/10x10/chip.fnx
+same fingerprint as lr10-program: chip.fnx
+controllo del programma finito: 0 errori, 4050304 istruzioni, 34 s
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  /home/runner/lr10p/10x10/chip.fnx
+2e0420d3b3219374ab75c36d4f167f923d0acd61c7fa509332f1a453bc101a42  /home/runner/lr10p/10x10/prog.fnxp.json
+1b68ec31680a91e21a61d7dbc1658e4a015e6ca2f7648d1985f740624f274a5a  /home/runner/lr10p/10x10/prog.fnxp.bin
+c6680b8aef17b490d8ffe1ad74e4b16e540f079d3656940b720c3b6dc589b98b  /home/runner/lr10p/10x10/prog.fnxm
+same fingerprint as lr10-program: prog.fnxp.json
+same fingerprint as lr10-program: prog.fnxp.bin
+same fingerprint as lr10-program: prog.fnxm
+EQUAL: 5000 states from 15000, style paths:1000, seed 1, 2926704 words of registers, outputs and memories at each: 0 differences; in one piece change up to 184460 of 184875 registers and 9775 of 9775 memories
+31-0 SEEN, first at state 15000: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_177/routers/output_unit_2_to_178/states_4_occupied
+31-1 SEEN, first at state 15032: 1 words, first in harness/chiptop0/system/tile_prci_domain_4/tile_reset_domain_tile/dcache/tlb_r_sectored_repl_addr
+31-2 SEEN, first at state 15508: 1 words, first in harness/chiptop0/system/tile_prci_domain_64/tile_reset_domain_tile/dcache/s2_req_addr
+31-3 SEEN, first at state 15111: 1 words, first in harness/chiptop0/system/tile_prci_domain_78/tile_reset_domain_tile/fpuOpt/dfma/fma/roundRawFNToRecFN_io_in_b_sExp
+31-4 SEEN, first at state 15092: 5 words, first in harness/chiptop0/system/tile_prci_domain/tile_reset_domain_tile/fpuOpt/wb_toint_exc
+31-5 NOT SEEN
+31-6 SEEN, first at state 15049: 1 words, first in harness/chiptop0/system/tile_prci_domain_72/tile_reset_domain_tile/frontend/s1_pc
+31-7 SEEN, first at state 15354: 2 words, first in harness/chiptop0/system/tile_prci_domain_17/tile_reset_domain_tile/core/csr/reg_scounteren
+31-8 SEEN, first at state 15540: 2 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_193/routers/input_unit_2_from_194/states_3_vc_sel_2_3
+31-9 SEEN, first at state 15000: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_188/routers/input_unit_2_from_187/salloc_outs_0_flit_payload
+31-10 SEEN, first at state 15025: 1 words, first in harness/chiptop0/system/tile_prci_domain_53/tile_reset_domain_tile/dcache/s1_did_read
+31-11 SEEN, first at state 15011: 9 words, first in harness/chiptop0/system/tile_prci_domain_57/tile_reset_domain_tile/core/ex_reg_btb_resp_entry
+31-12 SEEN, first at state 15000: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_157/routers/input_unit_2_from_156/salloc_outs_0_flit_flow_ingress_node
+31-13 SEEN, first at state 15000: 5 words, first in harness/chiptop0/system/tile_prci_domain_57/tile_reset_domain_tile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw/divSqrtRawFN/rem_Z
+31-14 SEEN, first at state 15188: 1 words, first in harness/chiptop0/system/tile_prci_domain_86/tile_reset_domain_tile/frontend/tlb/special_entry_data_0
+31-15 SEEN, first at state 15001: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_71/buffer_x1_flit_0_b_virt_channel_id
+31-16 SEEN, first at state 15051: 1 words, first in harness/chiptop0/system/tile_prci_domain_22/tile_reset_domain_tile/fpuOpt/regfile_ext/Memory
+31-17 SEEN, first at state 15000: 1 words, first in harness/chiptop0/system/tile_prci_domain_36/tile_reset_domain_tile/dcache/s2_tlb_xcpt_gf_ld
+31-18 SEEN, first at state 15009: 1 words, first in harness/chiptop0/system/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_148/routers/input_unit_1_from_138/input_buffer/heads_4
+31-19 SEEN, first at state 15001: 1 words, first in harness/chiptop0/system/tile_prci_domain_71/tile_reset_domain_tile/frontend/fq/elts_4_btb_bridx
+19 of 20 faults seen

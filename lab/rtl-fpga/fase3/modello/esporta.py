@@ -16,9 +16,12 @@ def _hex(s):
     return s.encode('utf-8', 'surrogatepass').hex() or '-'          # '-' = testo vuoto
 
 
-def testo(p):
-    """il file `.fnxm` del programma p (un modello_rif.Programma), come stringa."""
-    righe = [f'FNXM {VERSIONE}', 'P ' + ' '.join(str(x) for x in (p.F, p.NX, p.NY, p.R, p.W, p.P, p.L, p.vcpl, p.Rn))]
+def testo(p, images=False):
+    """il file `.fnxm` del programma p (un modello_rif.Programma), come stringa. images=True: chi lo legge sa caricare il contenuto iniziale
+    delle memorie (versione VERSIONE + 100); se no un programma con immagini è un errore."""
+    memorie, immagini = p.memories_with_images() if images else (p.memorie, None)
+    con_immagini = bool(immagini and immagini.images)
+    righe = [f'FNXM {VERSIONE + 100 * con_immagini}', 'P ' + ' '.join(str(x) for x in (p.F, p.NX, p.NY, p.R, p.W, p.P, p.L, p.vcpl, p.Rn))]
     nomi = sorted(p.tab)                          # tutte le istruzioni di isa.csv
     codice = {n: i for i, n in enumerate(nomi)}
     righe.append(f'OPS {len(nomi)} ' + ' '.join(nomi))
@@ -51,11 +54,24 @@ def testo(p):
     righe.append(f'OUT {len(p.uscite)}')
     for n, d in p.uscite.items():
         righe.append(f'{_hex(n)} {d["w"]} {len(d["parole"])} 0 {posti(d["parole"])}')
-    righe.append(f'MEM {len(p.memorie)}')
-    for n, d in p.memorie.items():
-        righe.append(f'{_hex(n)} {indice[d["fc"]]} {d["w"]} {d["profondita"]} {d["parole_per_voce"]} {d["base"]}')
+    righe.append(f'MEM {len(memorie)}')
+    for n, d in memorie.items():
+        if 'pezzi' in d:                           # divisa: -1 al posto del core, poi il banco e i pezzi (core, base)
+            righe.append(f'{_hex(n)} -1 {d["w"]} {d["profondita"]} {d["parole_per_voce"]} {d["banco"]} {len(d["pezzi"])} ' +
+                         ' '.join(f'{indice[x["fc"]]} {x["base"]}' for x in d['pezzi']))
+        else:
+            righe.append(f'{_hex(n)} {indice[d["fc"]]} {d["w"]} {d["profondita"]} {d["parole_per_voce"]} {d["base"]}')
     righe.append(f'SCAMBI {len(p.scambi)}')
     for (f, cas), dest in p.scambi.items():
         righe.append(f'{f} {cas} {len(dest)} {posti(dest)}')
+    if con_immagini:                               # le voci diverse da 0, poi chi si può riempire e quante letture anticipate ci sono
+        posizione = {n: i for i, n in enumerate(memorie)}
+        righe.append(f'IMAGES {len(immagini.images)}')
+        for n, x in immagini.images.items():
+            ppv = memorie[n]['parole_per_voce']
+            righe.append(f'{posizione[n]} {len(x.words)}')
+            righe += [f'{i} ' + ' '.join(str(v >> 16 * j & 0xFFFF) for j in range(ppv)) for i, v in x.words.items()]
+        righe.append(f'LOADABLE {len(immagini.loadable)} ' + ' '.join(str(posizione[n]) for n in immagini.loadable))
+        righe.append(f'DERIVED {len(immagini.derived)}')
     righe.append('FINE')
     return '\n'.join(righe) + '\n'

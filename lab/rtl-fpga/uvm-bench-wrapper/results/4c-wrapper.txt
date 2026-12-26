@@ -1,0 +1,34 @@
+same | t6_3_1_1__FAULT_0__MAX_CYCLES_300000 | messages 7 and 7 | output 67b1fb8a96cf 67b1fb8a96cf | engine 0 and 171034 | cycles 171034 fingerprint c34d9e556b987a09
+same | t6_3_1_1__FAULT_1__MAX_CYCLES_300000 | messages 9 and 9 | output 2b410f00de64 2b410f00de64 | engine 0 and 300002 | cycles 300002 fingerprint 6e3b7411030edc95
+same | t6_3_1_1__FAULT_2__MAX_CYCLES_300000 | messages 7 and 7 | output 2d1f3c56eeff 2d1f3c56eeff | engine 0 and 169746 | cycles 169746 fingerprint bc69a811ae71af64
+same | t6_3_1_1__FAULT_3__MAX_CYCLES_300000 | messages 7 and 7 | output 7be1b1ef9bbc 7be1b1ef9bbc | engine 0 and 171034 | cycles 171034 fingerprint 6b0458d3a03233e2
+same | t6_3_1_1__FAULT_4__MAX_CYCLES_300000 | messages 7 and 7 | output b3454f75ad94 b3454f75ad94 | engine 0 and 171034 | cycles 171034 fingerprint a4c05184e9e52f34
+same | t6_3_1_1__FAULT_5__MAX_CYCLES_300000 | messages 9 and 9 | output 77e65986c385 77e65986c385 | engine 0 and 300002 | cycles 300002 fingerprint 127b61708a52db43
+same | t6_3_1_1__FAULT_6__MAX_CYCLES_300000 | messages 7 and 7 | output 170a07001e0a 170a07001e0a | engine 0 and 171034 | cycles 171034 fingerprint f26197d3eb4e2545
+same | t6_3_1_1__FAULT_7__MAX_CYCLES_300000 | messages 7 and 7 | output bcc6006d8597 bcc6006d8597 | engine 0 and 172090 | cycles 172090 fingerprint d7305544645dad4a
+same | t6_3_2_1__FAULT_0__MAX_CYCLES_300000 | messages 7 and 7 | output c88037e544fe c88037e544fe | engine 0 and 171057 | cycles 171057 fingerprint 365b3999c6eb62ca
+same | t6_3_2_1__FAULT_1__MAX_CYCLES_300000 | messages 9 and 9 | output ac969f76414c ac969f76414c | engine 0 and 300002 | cycles 300002 fingerprint 0945f75480296554
+same | t6_3_2_1__FAULT_2__MAX_CYCLES_300000 | messages 8 and 8 | output 0d859bdb14d7 0d859bdb14d7 | engine 0 and 169769 | cycles 169769 fingerprint 0b70533111dc2926
+same | t6_3_2_1__FAULT_3__MAX_CYCLES_300000 | messages 8 and 8 | output 0e98259ac491 0e98259ac491 | engine 0 and 171057 | cycles 171057 fingerprint 833c4e43d8b99815
+same | t6_3_2_1__FAULT_4__MAX_CYCLES_300000 | messages 8 and 8 | output 71d09cd3a6f6 71d09cd3a6f6 | engine 0 and 171057 | cycles 171057 fingerprint 528aa48be63fdafc
+same | t6_3_2_1__FAULT_5__MAX_CYCLES_300000 | messages 9 and 9 | output 5444ff79102f 5444ff79102f | engine 0 and 300002 | cycles 300002 fingerprint cdec5c1945db98f9
+same | t6_3_2_1__FAULT_6__MAX_CYCLES_300000 | messages 7 and 7 | output d88979621a6e d88979621a6e | engine 0 and 171057 | cycles 171057 fingerprint 74bf1f5aa00a1041
+same | t6_3_2_1__FAULT_7__MAX_CYCLES_300000 | messages 13 and 13 | output e9749b98df7d e9749b98df7d | engine 0 and 172113 | cycles 172113 fingerprint 9fa3f510f1b0fbee
+same | t6_3_4_1__FAULT_0__MAX_CYCLES_300000 | messages 7 and 7 | output 27c643de6abc 27c643de6abc | engine 0 and 171085 | cycles 171085 fingerprint 8c7266043964b8be
+same | t6_3_4_1__FAULT_1__MAX_CYCLES_300000 | messages 9 and 9 | output b603c35dd714 b603c35dd714 | engine 0 and 105729 | cycles 105729 fingerprint b5f4ff979365d606
+same | t6_3_4_1__FAULT_2__MAX_CYCLES_300000 | messages 21 and 21 | output 9927206edb0f 9927206edb0f | engine 0 and 169797 | cycles 169797 fingerprint 4b93d21f186d603a
+same | t6_3_4_1__FAULT_3__MAX_CYCLES_300000 | messages 8 and 8 | output 3b7de5920839 3b7de5920839 | engine 0 and 171085 | cycles 171085 fingerprint 4f46bc14668219da
+same | t6_3_4_1__FAULT_4__MAX_CYCLES_300000 | messages 8 and 8 | output 16d4654aedc6 16d4654aedc6 | engine 0 and 171085 | cycles 171085 fingerprint e14bce2682d144c2
+same | t6_3_4_1__FAULT_5__MAX_CYCLES_300000 | messages 11 and 11 | output ead5bfbd8925 ead5bfbd8925 | engine 0 and 300002 | cycles 300002 fingerprint cdec5c1945db98f9
+same | t6_3_4_1__FAULT_6__MAX_CYCLES_300000 | messages 8 and 8 | output 06507c699fda 06507c699fda | engine 0 and 171085 | cycles 171085 fingerprint fc5a3f07be9dab12
+same | t6_3_4_1__FAULT_7__MAX_CYCLES_300000 | messages 53 and 53 | output cb495d562d45 cb495d562d45 | engine 0 and 161600 | cycles 161600 fingerprint 06e77d9f1676965b
+same | t6_3_8_1__FAULT_0__MAX_CYCLES_300000 | messages 7 and 7 | output d5d2b532eb25 d5d2b532eb25 | engine 0 and 171085 | cycles 171085 fingerprint 8c7266043964b8be
+same | t6_3_8_1__FAULT_1__MAX_CYCLES_300000 | messages 11 and 11 | output 2de0c4505d59 2de0c4505d59 | engine 0 and 105729 | cycles 105729 fingerprint b5f4ff979365d606
+same | t6_3_8_1__FAULT_2__MAX_CYCLES_300000 | messages 53 and 53 | output e315806bde7b e315806bde7b | engine 0 and 54888 | cycles 54888 fingerprint aceead0a5273e229
+same | t6_3_8_1__FAULT_3__MAX_CYCLES_300000 | messages 20 and 20 | output 13fbbc907f5c 13fbbc907f5c | engine 0 and 171085 | cycles 171085 fingerprint 4f46bc14668219da
+same | t6_3_8_1__FAULT_4__MAX_CYCLES_300000 | messages 8 and 8 | output 17ae3d3a4342 17ae3d3a4342 | engine 0 and 171085 | cycles 171085 fingerprint e14bce2682d144c2
+same | t6_3_8_1__FAULT_5__MAX_CYCLES_300000 | messages 15 and 15 | output d7f8db78f2e5 d7f8db78f2e5 | engine 0 and 300002 | cycles 300002 fingerprint cdec5c1945db98f9
+same | t6_3_8_1__FAULT_6__MAX_CYCLES_300000 | messages 8 and 8 | output 4608068bf10b 4608068bf10b | engine 0 and 171085 | cycles 171085 fingerprint fc5a3f07be9dab12
+same | t6_3_8_1__FAULT_7__MAX_CYCLES_300000 | messages 53 and 53 | output c8a911fcb0a8 c8a911fcb0a8 | engine 0 and 88109 | cycles 88109 fingerprint 9a41372a4aaaac26
+side B: wrapper engine-program 1d851034bfa7b873 systemverilog 7111b9ce39c9b8ed c++ e4457fabca31fa95
+ALL THE SAME: 32 of 32

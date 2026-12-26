@@ -11,7 +11,7 @@
 - **NON verificato:** le memorie dentro i chip. La soglia della metà vale per i registri. Quanto si usano le memorie è scritto a parte, e in alcuni chip è poco (SERV 4-6%, mor1kx 7-9%).
 - **NON verificato:** che le uscite dei chip siano giuste rispetto alla loro specifica. Verilator è il nostro riferimento, non lo controlliamo qui.
 - **NON verificato:** quanti dei 25 il nostro traduttore accetta, e quanti stanno nelle 8 FPGA. È C1 e i passi dopo.
-- **NON finito:** il piano chiede di misurare tutti i 31 nomi grandi. Al 25/12 ne abbiamo misurati 7: OpenC910, Gemmini, CVA6, PULPissimo, VeeR EH2 e BlackParrot sono grandi, VeriGPU è medio. Snitch e Rocket a 64 core sono grandi contando solo i registri che si sono mossi. Altri 6 hanno solo una taglia pubblicata da altri e 16 non li sappiamo ancora. Tre misure lunghe si rifanno dal 25/12 su GitHub (`chip-large.yml`): Ara, Caliptra e MemPool (versione da 16 core). Gli altri hanno bisogno dei loro programmi per creare i file, o non li abbiamo ancora provati (`names.tsv`, una riga per nome).
+- **NON finito:** il piano chiede di misurare tutti i 31 nomi grandi. Al 25/12 ne abbiamo misurati 10: OpenC910, MemPool (versione da 16 core), Gemmini, Ara (2 corsie), CVA6, PULPissimo, VeeR EH2 e BlackParrot sono grandi, VeriGPU è medio, Eyeriss v2 è grande solo per le memorie. Snitch e Rocket a 64 core sono grandi contando solo i registri che si sono mossi. Altri 5 hanno solo una taglia pubblicata da altri e 14 non li sappiamo ancora. Uno è Caliptra: su GitHub non finisce in 5 ore. Gli altri hanno bisogno dei loro programmi per creare i file, o non li abbiamo ancora provati (`names.tsv`, una riga per nome).
 - **È un giudizio nostro:** quali chip medi del sorteggio sono progetti interi e quali solo pezzi (`whole.tsv`, una riga di motivo per ciascuno).
 
 ## I 25
@@ -28,22 +28,32 @@ Elenco con indirizzo e versione: `chips.tsv`. Regole scritte prima di provare, e
 
 `results/supply.txt`, scritto da `supply.py`.
 
-**Medi: gli elenchi pubblici da soli non bastano.** Ne servono 222.
-- Elenco di progetti (tutti i 137): 6 medi interi. 31 non li abbiamo misurati: quasi sempre mancano file che creano i loro programmi, o parti di altri (il motivo di ognuno è in `results/sample.tsv`).
-- OpenCores (120 presi a caso su 835): 10 medi interi. In tutto l'elenco ce ne aspettiamo circa 70, fra 34 e 124.
-- È un minimo: contano come "non medi" anche quelli che nessun programma ha letto.
-- Da un progetto grande si può ricavare più di un chip medio. Non l'ho contato.
+**Medi: con la fonte nuova probabilmente sì.** Ne servono 222, e 18 li abbiamo già. (La sera del 24/12 non bastavano: gli elenchi erano solo i primi due.)
 
-**Grandi:** ne servono 28, più 4 di scorta.
-- **11 misurati da noi**: OpenC910, Gemmini, l'encoder H.265, CVA6, OpenC906, PULPissimo, Zipline, VeeR EH2, VeeR EL2, Ternip, BlackParrot. Cinque di questi non erano nei 31 nomi del piano.
+| Dove | Progetti | Guardati | Medi interi trovati | Attesi in tutto (al 95%) |
+| --- | --- | --- | --- | --- |
+| **GitHub, 20 stelle o più** (25/12) | 2.720 che non conoscevamo | 240 a sorte | 18 | **circa 204** (123-315) |
+| OpenCores | 835 | 120 a sorte | 10 | circa 70 (34-124) |
+| Elenco di progetti | 137 | tutti | 6 | 6 |
+
+- Non è un numero esatto, nei due sensi. Contano come "non medi" anche quelli che nessun programma ha letto (39 su 240 su GitHub, 31 su 137 nell'elenco). Al contrario, se il programma legge solo una parte, il chip intero può essere più grande: un revisore ne ha trovati due (Sobel e kasirga), tolti. Degli altri abbiamo guardato che cos'è la parte misurata, ma non li abbiamo rimisurati interi.
+- **Il limite di questa fonte:** dei 18, 6 sono medi solo contando le memorie, altri 2 scrivono le memorie come registri e la loro logica vera è sotto 6.000 celle, e 8 sono processori, quasi tutti piccoli e fatti per studio. Con almeno 10.000 celle di logica vera sono 10 su 240, cioè circa 113 (55-205). In OpenCores sono 7 su 120, circa 49 (20-97). Le memorie scritte come registri le abbiamo cercate solo in alcuni: il numero può scendere ancora.
+- Gli stessi progetti possono stare in più posti. Quelli visti nel sorteggio li abbiamo contati una volta sola.
+- Se un progetto gira in Verilator e muove metà dei registri non lo sappiamo: si vede quando si prepara.
+- Ci sono altri 2.413 progetti con 10-19 stelle, non guardati.
+
+**Grandi: adesso 29.** Ne servono 28, più 4 di scorta.
+- **22 misurati da noi.** I 9 nuovi del 25/12: Ventus (scheda grafica), A2O (processore POWER), Sargantana, nano-kpu, Corundum (scheda di rete), CyNAPSE, Tiny LeViT, Toooba, SystemOT. In sei di questi (Ventus, Sargantana, nano-kpu, Corundum, CyNAPSE, Toooba) abbiamo misurato una parte, che da sola supera già la soglia. Di A2O abbiamo sommato quattro parti (`a2o.sh`).
 - **2 contati dai registri**, perché Yosys non finisce Rocket a 64 core e non legge Snitch. Nella nostra corsa in Verilator si sono mossi circa 469.000 e 212.000 bit di registro (`results/run.tsv`), e nei 28 chip misurati in tutti e due i modi le celle di logica sono sempre almeno 2,78 volte i bit di registro. La soglia è 150.000 celle.
-- **6 con la sola taglia pubblicata**, da rifare.
-- In tutto 19. **Ne mancano 13** per arrivare a 32. Restano 17 nomi da misurare (16 del piano e RedMulE) e altri da cercare.
-- **MemPool** è già misurato una volta: almeno 2.374.759 celle di logica, quindi grande. Non è ancora nel conto, perché quella corsa ha scritto 65.536 bit di memoria e i suoi sorgenti ne danno almeno 34 milioni. Con lui sarebbero 20.
-- **Errore nostro, corretto il 25/12:** sopra i 10 milioni Yosys scrive i numeri così: `1.19E+07`. `cells.py` non li leggeva e prendeva il numero di un pezzo più piccolo. Nei risultati che abbiamo ancora sul disco cambia solo la memoria di OpenC910 (11,9 milioni di bit, non 1.048.576), che era già grande. Dei progetti misurati su GitHub (`results/sample.tsv` e `sample2.tsv`) i file non ci sono più, e un numero letto male lì può dare un medio falso. Un controllo non ne trova: in tutte le 113 righe con la corsa completa le celle sono almeno la somma di logica e memoria, e nei medi falsi costruiti apposta no. È un indizio, non una prova: nel chip JPEG dei 25, contato bene, le celle sono meno della somma.
+- **5 con la sola taglia pubblicata**, da rifare.
+- **Uno tolto:** Eyeriss v2. La taglia pubblicata è 300.000, ma la parte più grande che abbiamo letto ha 113.239 celle di logica: con la nostra regola è grande solo per le memorie. 14 parti non si leggono.
+- **Ne mancano 3** per arrivare a 32. Caliptra non finisce neanche in 5 ore. Restano 15 nomi da misurare. Nel sorteggio da GitHub 4 su 240 sono grandi e interi, cioè circa 45 in tutta la fonte (12-115). Nove di quei 45 li abbiamo già contati: ne restano circa 36, e nel caso peggiore 3, giusti giusti.
+- La logica di Ventus contiene memorie scritte come registri: senza, sono circa 818.000 celle e non 1.588.546. Resta grande. Per gli altri nuovi non l'abbiamo controllato.
+- **NON verificato** per i nuovi: se girano in Verilator con ingressi che li muovono, e se stanno nelle 8 FPGA.
+- **Errore nostro, corretto il 25/12:** sopra i 10 milioni Yosys scrive i numeri così: `1.19E+07`. `cells.py` non li leggeva e prendeva il numero di un pezzo più piccolo. Nei risultati che abbiamo ancora sul disco cambia solo la memoria di OpenC910 (11,9 milioni di bit, non 1.048.576), che era già grande. MemPool, misurato la prima volta con l'errore, è stato rifatto: 34,4 milioni di bit e non 65.536, stessa logica. Dei progetti misurati su GitHub (`results/sample.tsv` e `sample2.tsv`) i file non ci sono più, e un numero letto male lì può dare un medio falso. Un controllo non ne trova: in tutte le 113 righe con la corsa completa le celle sono almeno la somma di logica e memoria, e nei medi falsi costruiti apposta no. È un indizio, non una prova: nel chip JPEG dei 25, contato bene, le celle sono meno della somma.
 - **Per leggere Ara, MemPool e PULPissimo** abbiamo tolto l'azzeramento delle loro memorie, che le trasformava in registri. Così i loro bit contano come memoria e non come logica, come per gli altri chip: uno con poca logica risulta "grande solo per le memorie".
 - **Altri cambi ai sorgenti, solo per contare:** le righe che il lettore non accetta, circa 120 in Ara e poche in MemPool e in Caliptra; in PULPissimo i piedini del chip, che sono del costruttore, e un pezzo dell'ingresso nella sua versione per FPGA; in Caliptra l'azzeramento di circa 850 gruppi di registri diventa sincrono, e alcune porte (AXI e memorie) restano dentro senza collegamento, quindi il conto può perdere un po' di logica. Tutto è scritto in `large.py` e `large_tops.sv`.
-- **Ara** con 4 corsie chiede più di 14 GB: è pronta con 2 corsie, che è una sua configurazione (`config/2_lanes.mk`).
+- **Ara** con 4 corsie chiede più di 14 GB: è misurata con 2 corsie, che è una sua configurazione (`config/2_lanes.mk`).
 - **RedMulE** non si legge ancora: il lettore rifiuta 10 punti dei suoi sorgenti. Uno è la porta della memoria, che vuole un blocco nostro che le dia le misure.
 - Una FPGA fatta da studenti, da 464.000 celle, è a parte: è grande, ma non sappiamo se una sua corsa vuol dire qualcosa.
 
@@ -51,7 +61,7 @@ Elenco con indirizzo e versione: `chips.tsv`. Regole scritte prima di provare, e
 
 `campaign.py trace` scrive tutti i segnali di una corsa, `campaign.py compare` ne confronta due e dice il primo passo diverso e quali segnali. `test_compare.py` mette un errore alla volta apposta: 231 errori in 30 chip, visti tutti. In C1 il nostro traduttore deve scrivere lo stesso file.
 
-Le revisioni sono in `REVIEWS.md`: nove giri, gli ultimi "puliti" (zero critici, zero alti).
+Le revisioni sono in `REVIEWS.md`: quattordici giri, gli ultimi "puliti" (zero critici, zero alti).
 
 ## Come si rifà
 
@@ -69,4 +79,4 @@ python3 large.py [NOME ...]                     # gli altri nomi grandi -> resul
 python3 supply.py > results/supply.txt          # il conto, in due modi
 ```
 
-I 257 progetti presi a caso si misurano sulle macchine gratuite di GitHub (`.github/workflows/chip-sample.yml`). I file degli altri non entrano nel nostro ramo.
+I progetti presi a caso (257 il 24/12, 240 il 25/12) e i 23 nomi scelti da noi si misurano sulle macchine gratuite di GitHub (`chip-sample.yml`, `chip-chosen.yml`). `sample.py list-github` e `draw-github` rifanno l'elenco e il sorteggio, `a2o.sh` misura A2O. I file degli altri non entrano nel nostro ramo.

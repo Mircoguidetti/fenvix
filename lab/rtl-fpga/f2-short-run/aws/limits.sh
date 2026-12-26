@@ -1,0 +1,21 @@
+# The only place with the times of the second short run on one f2.6xlarge (minutes). Read by launch.sh, collect.sh, on_machine.sh, cost.py and
+# cost.awk. Fixed format: NAME=number, one per line. tests/run_tests.py checks that the steps of on_machine.sh, all at their maximum, fit in CAP_MIN.
+CAP_MIN=120
+START_MAX_MIN=15
+TYPICAL_MIN=60
+HOLD_MIN=90
+TEST_NEEDS_MIN=30
+WAIT_END_MIN=10
+ALARM_READY_MIN=15
+JUDGE_MIN=10
+FETCH_MIN=5
+GIT_MIN=10
+SDK_MIN=10
+GCC_MIN=2
+IMAGE_MIN=5
+MEASURE_MIN=5
+XDMA_MIN=15
+BARRIER_MIN=2
+AWSCLI_MIN=1
+PAGES_MIN=1
+FAKES_MIN=5

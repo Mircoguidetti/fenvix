@@ -1,0 +1,38 @@
+# Written by compare.py --expected before the second run: what may change, from the numbers of December 21 (PIANO.md, section 4)
+M8 pthread_barrier|22801|19721|25881
+M6 bar4_scrivi64_rileggi|1920|1900|2266
+M6 bar4_scrivi4K_rileggi|3260|3229|3847
+M6 ocl_leggi|970|960|1090
+M5 scheda_scrive_host_vede|1610|1410|1900
+M1 beat=1|288|284|291
+M1 beat=2|294|290|297
+M1 beat=4|304|300|307
+M1 beat=8|315|311|318
+M1 beat=16|334|330|338
+M1 beat=32|344|341|368
+M1 beat=64|416|413|420
+M2 beat=1|343|339|404
+M2 beat=2|349|344|412
+M2 beat=4|359|355|416
+M2 beat=8|372|363|439
+M2 beat=16|407|399|459
+M2 beat=32|477|470|550
+M2 beat=64|614|610|690
+M3 in_volo=1 indirizzo=fisso|213257|210995|215519
+M3 in_volo=4 indirizzo=fisso|54409|53832|54986
+M3 in_volo=16 indirizzo=fisso|41641|41199|42083
+M3 in_volo=32 indirizzo=fisso|41675|41233|42117
+M3 in_volo=1 indirizzo=cresce|212943|210685|215201
+M3 in_volo=4 indirizzo=cresce|53838|53267|54409
+M3 in_volo=16 indirizzo=cresce|41624|41183|42065
+M3 in_volo=32 indirizzo=cresce|41625|41184|42066
+M4 in_volo=1 indirizzo=fisso|36644|36255|37033
+M4 in_volo=1 indirizzo=cresce|36643|36254|37032
+M7 h2c 64B|26360|23085|31108
+M7 h2c 4096B|26900|23558|31745
+M7 h2c 65536B|32880|28796|38802
+M7 h2c 1048576B|140700|123222|166043
+M7 c2h 64B|26090|22849|30789
+M7 c2h 4096B|26170|22919|30884
+M7 c2h 65536B|36060|31580|42555
+M7 c2h 1048576B|150640|131927|177774

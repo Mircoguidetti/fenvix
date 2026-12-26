@@ -1,0 +1,11 @@
+EQUAL to the interpreter of the project: 25 states, 186574 operations, 4055125 values; 5 s
+EQUAL to the interpreter of the project: 25 states, 186574 operations, 4055125 values; 5 s
+ok: chip.h with a wrong ult is found by the engine and by the interpreter
+ok: chip.h with a wrong shift is found by the engine and by the interpreter
+ok: a faulty program is DIFFERENT, a cut one is not compared; a wrong start of a register or of a copy, and an output twice, are found
+115 of 199 faults seen; 0 times cone.h alone saw one, not counted; the engine asked at every state
+124 of 199 faults seen; 1 times cone.h alone saw one, not counted; the engine asked at every state
+115 of 199 faults seen; 0 times cone.h alone saw one, not counted; the engine asked at every state
+ok: cone.h with a wrong OR is found: TROUBLE at state 0, no comparison: 21-19: the engine sees it and cone.h does not
+ok: cone.h without the borrow is found: TROUBLE at state 7, no comparison: 6-12: the engine sees it and cone.h does not
+ok: merge.py stops with a piece missing, twice, with a fault less, without the faults, or of another program, chip or list

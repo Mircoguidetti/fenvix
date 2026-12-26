@@ -34,7 +34,8 @@ module fnx4_macchina #(
   parameter int HR = 0,                     // 1: registri sulla porta dell'host, due all'andata e tre al ritorno
   parameter int CP = 256, parameter int XF = 512, parameter int CN = 8,
   parameter int NLOT = 64, parameter int NAG = 256, parameter int NRAC = 4096, parameter int NCON = 4096,
-  parameter int NRIGHE = 1024, parameter int P = 4096
+  parameter int NRIGHE = 1024, parameter int P = 4096,
+  parameter CAS_STYLE = "block"             // where the mailboxes are: "block" or "distributed" (LUTs), see fnx4_core.sv
 ) (
   input  logic        clk, rst,
   input  logic        h_req, h_we,
@@ -244,7 +245,7 @@ module fnx4_macchina #(
         assign {k_req, k_we, k_addr, k_wd} = {d_core[n], d_we, d_addr[19:0], d_wd};
         assign c_rd[n] = k_rd;
       end
-      fnx4_core #(.L(L), .W(W), .MEM(!SENZA_MEM[n]), .P(P), .CP(CP), .XF(XF)) u_core (
+      fnx4_core #(.L(L), .W(W), .MEM(!SENZA_MEM[n]), .P(P), .CP(CP), .XF(XF), .CAS_STYLE(CAS_STYLE)) u_core (
         .clk(clk), .prep_inizio(k_prep_inizio), .prep_fine(k_prep_fine), .attivo(k_attivo), .av(k_av), .fine(k_fine), .j0(k_j0),
         .rnd(k_rnd), .h_v(k_req && !k_attivo), .h_we(k_we), .h_sp(k_addr[19:18]), .h_off(k_addr[17:0]), .h_wd(k_wd),
         .h_rd(k_rd),
@@ -332,4 +333,10 @@ module fnx4_macchina #(
   if (NLOT > 64 || NRIGHE > 65535 || NX * NY > 2048 || CN < 1 || CN > 8 || XF < 2 || XF != 1 << $clog2(XF) || DT < 1 || DP < 1) begin : g_misure
     $fatal(1, "fnx4_macchina: misure impossibili. NLOT al più 64, NRIGHE 65.535, 2.048 core, CN da 1 a 8, XF potenza di 2 e almeno 2, DT e DP almeno 1");
   end
+  // a style with another name is ignored by the tools, without a word: the mailbox would go anywhere
+  /* verilator lint_off WIDTHEXPAND */
+  if (CAS_STYLE != "block" && CAS_STYLE != "distributed") begin : g_cassetta
+    $fatal(1, "fnx4_macchina: CAS_STYLE must be block or distributed");
+  end
+  /* verilator lint_on WIDTHEXPAND */
 endmodule

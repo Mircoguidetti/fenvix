@@ -19,12 +19,18 @@ DOCS = {'LAVORI-24-12.md': ('lr10-program', 'verilator-lr10', 'uvm-reference-ben
         'CONTROLLO-24-12-e2.md': ('cl-v4-merge', 'cl-v4-clock', 'host-v4'),
         'CONTROLLO-25-12-lr10-97-core.md': ('unseen-faults', 'verilator-lr10'),
         'CONTROLLO-25-12-memorie.md': ('memory-images', 'big-memories'),
-        'CONTROLLO-25-12-k1-sintesi.md': ('fewer-bram',)}
+        'CONTROLLO-25-12-k1-sintesi.md': ('fewer-bram',),
+        'CONTROLLO-25-12-orologio.md': ('small-cl', 'f2-short-run'),
+        'CONTROLLO-25-12-prossimi-lavori.md': ('uvm-registers', 'uvm-attach', 'uvm-bench-wrapper'),
+        'CONTROLLO-25-12-sera.md': ('multi-clock-wrapper', 'uvm-ring-sum')}
 # files of the public Parendi repository, not of this one
 EXTERNAL = {'TestHarness.sv', 'SimMMIOToHostSnooper.sv', 'mt-mm_32.hex',
-            'lab/rtl-fpga/g4/prova_g4.sh', 'loader.py', 'runs.py',          # on the branches of the UVM and host jobs, not here yet
+            'lab/rtl-fpga/g4/prova_g4.sh', 'loader.py', 'runs.py', 'src/aws.c', 'fnx_v4_map.h',          # on the branches of the UVM and host jobs, not here yet
             '$HOME/fnx-vl-*/machine.txt',                                   # in the AWS CloudShell of the launch
             '.github/workflows/memory-images.yml', 'lab/rtl-fpga/memory-images/ported/', '.github/workflows/verilator-lr10.yml',     # files the jobs may create
+            'docs/rtl-fpga/extra-exchange-formal/RISULTATI.md',             # on the branch claude/extra-exchange-formal
+            'chip_sync.sv',                                                 # made by g4/fnx_da_firrtl.py, never saved
+            'lr10-all-cores.yml', 'lab/rtl-fpga/cl-v4-exchange/rtl/', '.github/workflows/small-cl.yml',     # planned in old sheets, then made with another name or in another folder
             'svdpi.h'}   # svdpi.h: header of the SystemVerilog standard, shipped with Verilator
 RULES = ('claude/agenti', 'CLAUDE.md', 'installa.sh', 'Niente spese', 'niente cancellazioni', 'mai `--force`',
          'nessun messaggio agli altri thread', 'gstack e revisore esterno')

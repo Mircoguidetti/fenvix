@@ -61,6 +61,9 @@ Plan: `docs/rtl-fpga/tabella-di-marcia/PROVA-300-CHIP.md`, step C0. Only Verilat
 - **Random draw, files that are not of the project.** In 55 of the 120 OpenCores branches there are the same 37 files of two other projects (`foreign.tsv`). The first measure counted them.
   They are now left out by their content, and both lists were measured again from the start with the same program: every top that nothing else uses is tried, not only the first one,
   submodules are fetched, and file names that could be read as commands are refused.
+- **Third draw, from GitHub (25/12/2026), written before any measure of it.** The two lists cannot give the 222 medium chips. The new source is every project that is not a fork and that GitHub calls
+  Verilog or SystemVerilog, with 20 stars or more (`github.tsv`, 2,807 names). Without the ones that we already know, 240 are drawn with seed 20261225 (`sample3.tsv`) and measured with the same program, unchanged.
+  What counts as whole follows `whole.tsv` as before; a design that is also in OpenCores or in another line counts once.
 - **What is large.** `names.tsv` keeps apart a design that is large but that we do not know if we can use.
 - **Medium by memory.** With the rule as written (all the cells, memories included) four of the 18 medium chips have less than 10,000 cells of logic alone:
   AXI DMA 5,109, Ethernet MAC 7,716, PicoRV32 9,267, Hazard3 9,482. They stay medium, because the thresholds do not change after the measure.

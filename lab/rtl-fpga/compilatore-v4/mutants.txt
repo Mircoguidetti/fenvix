@@ -17,7 +17,7 @@ controlla4 | controlla | sorted -> list | sorted(vuote) | errori['istruzioni in 
 controlla4 | controlla_fpga | slice without upper | male[:MAX] | err[f'larghezza sbagliata o nome mancante: {cosa}'].append(male[:MAX])
 controlla4 | controlla_scambi | slice without upper | sorted(set(where) - set(range(doc['F'])))[:MAX] | err['FPGA that does not exist'].append(sorted(set(where) - set(range(doc['F'])))[:MAX])
 controlla4 | controlla_scambi | sorted -> list | sorted(set(where) - set(range(doc['F']))) | err['FPGA that does not exist'].append(sorted(set(where) - set(range(doc['F'])))[:MAX])
-fronte | prepara | without the last argument | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
+fronte | prepara | without the last argument | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p], split) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p], split) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
 
 # Changes only when the progress lines appear on the screen.
 compila4 | main | without the last argument | compila_su_disco(x.fnx, x.uscita, x.F, o, x.tieni_stato_morto, x.osserva, fronte.divisione_da_file(x.divisione, x.F) if x.divisione else None, x.processi, lambd
@@ -127,8 +127,8 @@ controlla4 | controlla_fpga.valore | if always | (p, c, r) in host | if (p, c, r
 # Never gets there: defaults of internal arguments. The command line passes them all, and `opzioni` checks its defaults.
 dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03, level=False):
 dividi4 | dividi | constant + 1 | 1 | def dividi(W, esporta, NX, NY, N=1, seme=1, passi=2, eps=0.03, eps_u=0.03, level=False): #2
-fronte | prepara | constant + 1 | 1 | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
-fronte | prepara | negated | False | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
+fronte | prepara | constant + 1 | 1 | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True, images=False, split=False):
+fronte | prepara | negated | False | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True, images=False, split=False):
 registri4 | sistema | constant + 1 | 2048 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
 registri4 | sistema | constant + 1 | 256 | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
 registri4 | sistema | negated | True | def sistema(W, div, L, esporta, R=2048, Rn=256, riparti=True, giri=GIRI, exchange=0):
@@ -221,7 +221,7 @@ documento | parte | constant + 1 | 0 | if max(uso.values(), default=0) > W_core:
 # Same result: a default that every caller overrides, or the same value computed again.
 fronte | prepara | without argument alfa | DF.dividi_fpga(h, F, alfa=alfa) | tried.append((h, DF.dividi_fpga(h, F, alfa=alfa)))
 compila4 | compila | without the last argument | controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab) | errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
-compila4 | compila_su_disco | without the last argument | modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())
+compila4 | compila_su_disco | without the last argument | modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella(), images=True)
 controlla4 | atteso | constant + 1 | 0 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
 controlla4 | atteso | constant + 1 | 32 | tabella, scritture = (getattr(W, 'tabella', [0] * 32), collections.defaultdict(list))
 controlla4 | controlla | line removed | tab = tab or ISA.leggi_tabella()
@@ -281,7 +281,7 @@ registri4 | _gruppi | without term 1 | q is None or q not in g.vertice | if q is
 compila4 | compila_su_disco.fai | constant + 1 | 1 | (_a, some), = PR.in_processi(_lavoro, [(lav, p, o, None, None, r['file'], by, False)], 1, lambda _a: f'spostamento, FPGA {p}')
 
 # Same result: one process per FPGA has already ended when the loop starts: the loop only throws the results away.
-fronte | prepara | without the last | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
+fronte | prepara | without the last | PR.in_processi(_una, [(p, r.pezzi[p], nomi[p], split) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}') | for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p], split) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
 
 # Same result: the fields of an instruction are always listed in the same order.
 controlla4 | _nome | sorted -> list | sorted(campi) | return nomi(nome, *((c, campi[c]) for c in sorted(campi) if c not in REGISTRI and c not in ('nome', 'rd', 'mem', 'i', 'base')), *ops)
@@ -312,6 +312,7 @@ registri4 | _scansione | without argument key | sorted(vite, key=lambda v: (v[0]
 fronte | Fronte.__init__ | line removed | self.chip = None
 
 # Same result: the value is overwritten before it is read.
+fronte | Fpga.__init__ | line removed | self.images = []
 fronte | Fronte.__init__ | constant + 1 | 1 | self.F, self.fpga, self.stati, self.divisione, self.pezzi, self.info = (1, [], {}, None, [], {})
 
 # Same result: these are the only errors that a moved tree can give.
@@ -382,7 +383,7 @@ fronte | prepara | if always | other | if other:
 fronte | prepara | if always | other | if other: #2
 
 # Same result: a default for the tests, which never have memories that do not fit; the compiler always passes its own.
-fronte | prepara | negated | True | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
+fronte | prepara | negated | True | def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True, images=False, split=False):
 
 # Same result: how many processes, by default; `processi` checks the numbers that the command line passes.
 compila4 | compila_su_disco | constant + 1 | 1 | def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divisione=None, processi=1, detto=print, f=None):
@@ -475,3 +476,9 @@ check_batches | _own_pace | constant + 1 | 1 | for n in range(2, len(vcpls) + 1)
 # Vcycle, which these changes do not touch, and an earlier step can only empty a queue sooner: the largest number stays that of the first Vcycle.
 check_batches | collection | Mult: only the left side | k * period | free = max(free + 1, r + k * period)
 check_batches | collection | Add -> Sub | r + k * period | free = max(free + 1, r + k * period)
+
+# Same result, slower: without images nobody reads the circuit that comes back, which is large.
+compila4 | _fronte | always the first | fr.di if fr.images else None | return (fr.stati, fr.info, vive, len(tolti), (fr.images, fr.derivati, fr.di if fr.images else None, fr.letture), fr.big)
+
+# Same result, slower and with more memory: without images nobody reads the cones, and `program_images.attach` gives back the document as it is.
+fronte | prepara | always the first | derived.cones(f, letture) if r.images else [] | r.di, r.letture, r.derivati = (f, letture, derived.cones(f, letture) if r.images else [])

@@ -55,7 +55,7 @@ Il rifiuto dice il motivo:
   **Le memorie grandi si contano in posti, non in parole:** oltre mezzo core (16.384 parole su 32.768) ce ne sta una per core, oltre un terzo due, oltre un quarto tre. Quando **tutti** i posti di tutti i core con memoria sono occupati, il posto si trova molto meno spesso, con le parole al 67-88 %.
   Con banchi di queste memorie, 8 FPGA e 24 core con memoria per FPGA manca 28 volte su 300 (una per core), 40 su 100 (due), 22 su 40 (tre); con 81 core con memoria (toro 18 × 18) 58 su 100 (una per core). **Con un core con memoria libero per FPGA** manca 0 volte su 440, e 4 su 100 con 81 core; con due liberi mai.
   Si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo) o con `--divisione`;
-- "più di 32.768" parole in una memoria sola: non si compila. Una memoria sta tutta in un core, e nessuna opzione rimedia;
+- una memoria di più di 32.768 parole si divide da sola in pezzi da un core l'uno (contratto `ISA.md` §6, "Memorie divise fra più core"). Se i pezzi non trovano posto valgono i rimedi scritti qui sopra;
 - "none found in two searches of 100000 steps and one core by core: there may be one": tante memorie in core quasi pieni, e la ricerca si è fermata prima di averle provate tutte. Stesso rimedio;
 - "programmi oltre" (più di 4.096 istruzioni in un core) e "registri" (più di 1.792 nella pipeline o 256 nella rete): **il compilatore non ha trovato una divisione che ci sta, ma può esistere.** Provarle tutte non si può.
   Conta quanto è pieno il core più pieno, non la media: con `--memorie-ogni 4` le istruzioni di tutte le memorie stanno in un core su quattro. Esempio: 400 memorie piccole in un solo core con memoria si rifiutano, con le istruzioni al 25 % dei programmi dei 4 core.
@@ -111,6 +111,7 @@ se tutte le FPGA partono insieme; `period_own_pace`, se ognuna riparte appena ha
 `ISA-v4.md` §8 e senza `scadenza`, che metterà `XRCV`.
 
 **I limiti del core v4.** Con X > 0 fermano la compilazione, senza l'opzione avvisano e basta: raccolta al più 4.096 passi e non più lunga del periodo, al più 512 valori in coda in un core, 255 righe per lotto, 1.024 righe per verso contando due copie.
+**La coda può essere più corta:** dal 25/12 il circuito si costruisce con 512 o con 256 posti (`FNX_CODA`, `docs/rtl-fpga/fewer-bram/RISULTATI.md`). Il compilatore non sa quale e controlla 512: un programma che ne usa da 257 a 512 si compila, e un circuito da 256 lo rifiuta al caricamento, con il motivo. Il Rocket a 64 core ne usa 72.
 Per la raccolta e la coda succede con pochi cicli di calcolo e molto scambio (per esempio 100 parole mandate a tutte le altre FPGA in 87 cicli); per le righe, con troppe parole: più di K × 8.160 da una FPGA a un'altra, o circa 16.000 in tutto che partono da una FPGA o ci arrivano (al più 16.384, 32 per riga; ogni lotto in più può costare una riga: vicino al tetto si prova `--batches 1`, che però non basta se una coppia da sola passa 8.160: lì, oltre circa il 98 % del tetto, resta il rifiuto). Prima di rifiutare si prova il programma di oggi. Si rimedia con meno FPGA, con `--batches` più alto se è la lunghezza di un lotto e più basso se sono le righe per verso, o senza l'opzione; un `--exchange` più lungo aiuta solo la raccolta e la coda, e vale solo se è vero.
 
 ## Prove

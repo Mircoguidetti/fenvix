@@ -355,8 +355,10 @@ int main(int argc, char **argv) {
         if (f) {
             long memories = 0;
             for (auto &x : p.memorie) {
-                auto b = f->word_changed.begin() + (long)((size_t)x.core * p.W + x.base);
-                memories += std::find(b, b + (long)x.prof * x.ppv, 1) != b + (long)x.prof * x.ppv;
+                bool some = false;                      // a memory can be cut in pieces: `dove` says where each word is
+                for (long e = 0; e < x.prof && !some; e++)
+                    for (int k = 0; k < x.ppv && !some; k++) some = f->word_changed[x.dove(p.W, e, k)];
+                memories += some;
             }
             printf(", memories changed %ld of %zu", memories, p.memorie.size());
         }

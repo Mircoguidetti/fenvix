@@ -15,6 +15,7 @@ import pickle
 
 import percorsi  # noqa: F401
 import anticipa as ANT
+import derived
 import bilancia
 import catene_mux
 import compila_fpga as CF
@@ -22,6 +23,7 @@ import dividi_fpga as DF
 import legalizza
 import lut as LUT
 import processi as PR
+import split_memories
 from legalizza import CAMPI_REG
 
 
@@ -40,11 +42,13 @@ class Fpga:
     def __init__(self, p, W, esterni):
         self.p, self.W, self.esterni = p, W, esterni
         self.esporta, self.arrivi, self.non_lette = {}, {}, []
+        self.images = []                                                   # le memorie con un contenuto iniziale, che W non porta
 
 
 class Fronte:
     def __init__(self):
         self.F, self.fpga, self.stati, self.divisione, self.pezzi, self.info = 1, [], {}, None, [], {}
+        self.images, self.letture, self.derivati, self.di = {}, {}, [], None    # contenuto delle memorie, letture anticipate, come rifarle, il FNX-IR da cui sono prese
         self.chip = None                                                   # il FNX-IR che si divide: con i registri delle letture anticipate
 
 
@@ -68,14 +72,16 @@ def divisione_da_file(nome, F):
     return divisione
 
 
-def _parole_scritte(W):
-    """un FNX-W per FPGA (o per tutto il chip, con F = 1) dopo legalizzazione, bilanciamento e LUT."""
+def _parole_scritte(W, split):
+    """un FNX-W per FPGA (o per tutto il chip, con F = 1) dopo il taglio delle memorie grandi (se split), legalizzazione, bilanciamento e LUT."""
+    if split:
+        W = split_memories.split(W)
     return LUT.fondi(bilancia.bilancia(legalizza.legalizza(W))[0])[0]
 
 
 def _una(argomenti):
-    p, h, nome = argomenti
-    W = _parole_scritte(h)
+    p, h, nome, split = argomenti
+    W = _parole_scritte(h, split)
     if nome is None:
         return W
     with open(nome, 'wb') as fh:
@@ -88,6 +94,14 @@ def valori_letti(W):
     letti = {d[c] for d in W.istr if d['nome'] != 'SET' for c in CAMPI_REG if c in d}
     letti |= {n for s in W.stato.values() for n in s['next']}
     return letti | {x for _n, _w, xs in W.uscite for x in xs}
+
+
+def words_of(x):
+    """the words of a memory, one number for each piece when it is bigger than a core (whoever does not ask for the cut stops later, in `legalizza`)"""
+    w, big = legalizza.parole(x['larghezza']), split_memories.BANK
+    if x['profondita'] * w <= split_memories.WORDS:
+        return [x['profondita'] * w]
+    return [min(big, x['profondita'] - e) for e in range(0, x['profondita'], big) for _s in range(w)]
 
 
 def memory_groups(g, d):
@@ -119,7 +133,7 @@ def memory_groups(g, d):
                 father[find(key)] = find(DF.chiave(g, 'm', g.nodi[x][2][0]))
     words, together = collections.defaultdict(list), collections.defaultdict(list)
     for x in g.mems.values():
-        words[find(('m', x['nome']))].append(x['profondita'] * legalizza.parole(x['larghezza']))
+        words[find(('m', x['nome']))] += words_of(x)
     for key, values in sinks:
         together[find(key)].append((key, values))
     groups, free = [], [set(x) for x in d.ops]
@@ -222,18 +236,37 @@ def _spread(groups, free, F, fits, ceiling, stay, wide):
     return where
 
 
-def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True):
-    """divisione: funzione g -> DivisioneFpga (come `compila_fpga(divisione=...)`), o None: la fa `dividi_fpga`.
+def con_contenuto(r):
+    """il contenuto delle memorie nei circuiti che escono di qui (chip e pezzi), sempre `fixed`: hanno già registri calcolati dal contenuto."""
+    fisse = {n: x.fixed() for n, x in r.images.items()}
+
+    def metti(h):
+        return h and h.with_images({d['nome']: fisse[d['nome']] for d in h.mems.values() if d['nome'] in fisse})
+    r.chip, r.pezzi = metti(r.chip), [metti(h) for h in r.pezzi]
+    for q in r.fpga:
+        if q is not None:                                                  # i nomi del pezzo: in W una memoria grande è già tagliata, con altri nomi
+            q.images = [d['nome'] for d in r.pezzi[q.p].take_images()[0].mems.values() if d['nome'] in fisse]
+
+
+def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, processi=1, detto=lambda *_: None, fits=lambda *_: True, images=False,
+            split=False):
+    """images=True: chi chiama sa che f può avere il contenuto iniziale delle memorie, e lo rimette nel programma (`r.images`, `r.derivati`).
+    split=True: le memorie più grandi di un core si tagliano in pezzi; chi chiama li riunisce nel documento con `r.big`. Se no `legalizza` si ferma.
+    divisione: funzione g -> DivisioneFpga (come `compila_fpga(divisione=...)`), o None: la fa `dividi_fpga`.
     cartella: con F > 1 e processi > 1 i pezzi si legalizzano in processi separati, passando di lì.
     fits: function (words of each memory) -> have they room in one FPGA? If in some FPGA they do not, `dividi_fpga` is followed by `spread_memories`."""
     r = Fronte()
     r.F = F
+    if images:
+        f, r.images = f.take_images()                                          # i passi lavorano sul circuito senza contenuto; `con_contenuto` lo rimette
     f, r.info['catene'] = catene_mux.catene_mux(f)
+    r.big = split_memories.big(f)
     if F == 1:
         r.pezzi, r.chip = [f], f
         r.stati = {x['nome']: (x['larghezza'], x['init'], 0) for x in f.regs.values()}
-        r.fpga = [Fpga(0, _parole_scritte(f), [])]
+        r.fpga = [Fpga(0, _parole_scritte(f, split), [])]
         r.info.update(lette=0, non_lette=0, caselle=[0])
+        con_contenuto(r)
         return r
     nomi_x = [n for _i, n, _w in f.ingressi if n.startswith(CF.COPIA)]
     if nomi_x:
@@ -243,8 +276,8 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
         g, letture = ANT.anticipa(f, solo=separate_reads(f))
     d = divisione(g) if divisione else DF.dividi_fpga(g, F, alfa=alfa)
     if not divisione:
-        there = [[x['profondita'] * legalizza.parole(x['larghezza']) for i, x in g.mems.items() if d.fpga_mem[i] == p] for p in range(F)]
-        if not all(map(fits, there)) and all(fits([w]) for some in there for w in some):       # a memory too big for a core: nothing to look for
+        there = [[w for i, x in g.mems.items() if d.fpga_mem[i] == p for w in words_of(x)] for p in range(F)]
+        if not all(map(fits, there)) and all(fits([w]) for some in there for w in some):       # no room for one alone: nothing to look for
             detto(f'the memories do not fit in an FPGA (words {[sum(x) for x in there]}): looking for another partition')
             other, tried = spread_memories(g, d, fits), [(g, d)]
             few = letture if other else separate_reads(f)
@@ -264,7 +297,8 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
     nome_d = {n: i for i, n in letture.items()}
     id_d = {x['nome']: i for i, x in g.regs.items()}
     tagliate = [nome_d[n] for n in nome_d if any(id_d[n] in d.letti[p] for p in range(F) if p != d.fpga_reg[id_d[n]])]
-    g, letture = ANT.anticipa(f, solo=tagliate)
+    g, letture = ANT.anticipa(f, solo=tagliate, images=r.images)
+    r.di, r.letture, r.derivati = f, letture, derived.cones(f, letture) if r.images else []       # a big chip has thousands of cones
     d = DF.dividi_fpga(g, F, alfa=alfa, fissa=d.blocco_pozzo)
     pezzi, r.chip = [CF.pezzo(g, d, p) for p in range(F)], g
     r.stati = {x['nome']: (x['larghezza'], x['init'], d.fpga_reg[i]) for i, x in g.regs.items()}
@@ -274,7 +308,7 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
     vive = [p for p in range(F) if r.pezzi[p] is not None]
     if cartella and processi > 1:
         nomi = {p: os.path.join(cartella, f'w{p}.pkl') for p in vive}
-        for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p]) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
+        for _x, _r in PR.in_processi(_una, [(p, r.pezzi[p], nomi[p], split) for p in vive], processi, lambda x: f'legalizzazione della FPGA {x[0]}'):
             pass
         Ws = {}
         for p in vive:
@@ -282,9 +316,10 @@ def prepara(f, F, divisione=None, alfa=1.0, tieni_parole=False, cartella=None, p
                 Ws[p] = pickle.load(fh)
             os.remove(nomi[p])
     else:
-        Ws = {p: _parole_scritte(r.pezzi[p]) for p in vive}
+        Ws = {p: _parole_scritte(r.pezzi[p], split) for p in vive}
     r.fpga = [Fpga(p, Ws[p], pezzi[p][1]) if p in Ws else None for p in range(F)]
     _caselle(r, g, tieni_parole)
+    con_contenuto(r)
     return r
 
 

@@ -1,20 +1,25 @@
 design list: 137 looked at of 137; no Verilog 30, not measured 31, small 41, medium 23, large 4, large by memory 8; medium and whole 6
 OpenCores: 120 looked at of 835; no Verilog 66, not measured 9, small 30, medium 15, large 0, large by memory 0; medium and whole 10
-  in the whole list: about 70; formula 34-124, drawing 37-118
+  medium and whole, 10 here, in the whole list: about 70; formula 34-124, drawing 38-118
+  the same with 10,000 logic cells or more, 7 here, in the whole list: about 49; formula 20-97, drawing 23-91
+GitHub, 20 stars or more: 240 looked at of 2720; no Verilog 16, not measured 39, small 106, medium 54, large 6, large by memory 19; medium and whole 18
+  medium and whole, 18 here, in the whole list: about 204; formula 123-315, drawing 135-304
+  the same with 10,000 logic cells or more, 10 here, in the whole list: about 113; formula 55-205, drawing 62-192
+  large and whole, 4 here, in the whole list: about 45; formula 12-115, drawing 17-108
 
 Large names (logic cells; * is not in the 31 names of the plan):
   large by registers that moved: 2
     Rocket, 64 cores 468,772; Snitch 212,299
-  large, published only: 6
-    NVDLA 500,000; Nyuzi 400,000; Eyeriss v2 300,000; NNgen network 170,000; Coral NPU 157,000; Vortex 156,000
-  measured, large: 11
-    OpenC910 3,634,308; Gemmini 1,288,459; h265-encoder 780,799 *; CVA6 470,941; OpenC906 412,781 *; PULPissimo 396,444; Project Zipline 344,620 *; VeeR EH2 291,950; VeeR EL2 257,960 *; Ternip 254,690 *; BlackParrot 199,089
-  measured, large by memory: 1
-    VeeR EH1 148,042 *
+  large, published only: 5
+    NVDLA 500,000; Nyuzi 400,000; NNgen network 170,000; Coral NPU 157,000; Vortex 156,000
+  measured, large: 22
+    OpenC910 3,634,308; MemPool 2,374,759; Ventus GPGPU 1,588,546 *; Gemmini 1,288,459; Ara 1,235,379; h265-encoder 780,799 *; A2O 572,813 *; Sargantana 509,050 *; CVA6 470,941; OpenC906 412,781 *; nano-kpu 406,646 *; PULPissimo 396,444; Project Zipline 344,620 *; Corundum 316,238 *; VeeR EH2 291,950; CyNAPSE 285,687 *; VeeR EL2 257,960 *; Ternip 254,690 *; Tiny LeViT 230,670 *; Toooba 214,249 *; BlackParrot 199,089; SystemOT 177,887 *
+  measured, large by memory: 2
+    VeeR EH1 148,042 *; Eyeriss v2 113,239
   measured, large, kept apart: 1
     fabric_team fpga250 463,985 *
   measured, medium: 1
     VeriGPU 21,147
-  not known: 17
-    Ara; BOOM; Caliptra; ESP; HERO; MemPool; OpenPiton; OpenTitan; RedMulE *; Tenstorrent; VTA; X-HEEP; XiangShan; bsg_manycore; garnet; openwifi; vroom
-  large for sure 13, with the published ones 19; needed 28, with spares 32: 13 missing, to find among 17 names not known yet and new ones
+  not known: 15
+    BOOM; Caliptra; ESP; HERO; OpenPiton; OpenTitan; RedMulE *; Tenstorrent; VTA; X-HEEP; XiangShan; bsg_manycore; garnet; openwifi; vroom
+  large for sure 24, with the published ones 29; needed 28, with spares 32: 3 missing, to find among 15 names not known yet and new ones

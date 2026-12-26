@@ -1,6 +1,6 @@
 # Memorie riempite da file: risultati (25/12/2026)
 
-**In breve.** Sì, funziona da un capo all'altro, in copia. Un circuito con `$readmemh` o `$readmemb` passa dal traduttore, dal compilatore (1 e 2 FPGA) e dai modelli, ed è uguale a Verilator dal ciclo 0. Lo stesso programma compilato gira con un altro file senza ricompilare. Dove cambiare il file darebbe valori sbagliati, il programma lo dice e si ferma. **Niente è stato ancora innestato:** le modifiche sono pronte, divise per padrone, e il traduttore apre per ultimo.
+**In breve.** Sì, funziona da un capo all'altro, in copia. Un circuito con `$readmemh` o `$readmemb` passa dal traduttore, dal compilatore (1 e 2 FPGA) e dai modelli, ed è uguale a Verilator dal ciclo 0. Lo stesso programma compilato gira con un altro file senza ricompilare. Dove cambiare il file darebbe valori sbagliati, il programma lo dice e si ferma. **Aggiornamento del 25/12:** le modifiche da 1 a 6 sono innestate ([INNESTO-A.md](INNESTO-A.md), [INNESTO-B.md](INNESTO-B.md)); resta la 7, il traduttore, che apre per ultimo ([PASSAGGIO.md](PASSAGGIO.md)).
 
 Le modifiche portate sui file di oggi, e che cosa manca per innestarle, sono in [PREPARAZIONE-INNESTO.md](PREPARAZIONE-INNESTO.md); questa pagina resta sui file del commit c63cefc3.
 

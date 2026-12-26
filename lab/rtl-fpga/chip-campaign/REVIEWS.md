@@ -110,3 +110,38 @@ It tried 4,000 pairs of random traces against a comparison of its own, and flipp
 |---|---|---|
 | medium | README: "a misread number cannot give a false medium" is false. Two counterexamples (400 memories of 32,768 bits: 67,682 cells instead of more than ten million) | the sentence is out; the rows are checked in another way: in the 113 rows with a complete run the cells are never less than logic plus memory bits, and in the false mediums they are (an indication, not a proof: the JPEG chip of the 25 is counted well and has fewer; found by the next reader) |
 | low | the number of rounds was not the same in the documents | corrected |
+
+## Round 10 (25/12/2026, Ara and MemPool from the GitHub run 51754433742): read together with the roadmap (`docs/rtl-fpga/tabella-di-marcia/gstack/26`)
+
+gstack review and a new reviewer from outside: the two rows are the same as in the logs, the totals (13 measured, 15 sure, 21 in all, 11 missing) add up. Nothing found on this folder.
+
+## Round 11 (25/12/2026, the third draw before it ran: gstack `review` in full mode by a new reviewer from outside): "pulito", 0 critical, 0 high, 1 medium, 0 low
+
+| Grade | Finding | What was done |
+|---|---|---|
+| medium | a design that we already knew was drawn again, because its owner changed name (openhwfoundation, before openhwgroup) | the two names are the same for the draw; drawn again before the run |
+
+## Round 12 (25/12/2026, the 23 names picked by us before they ran: gstack `review` in full mode, new reviewer): "pulito", 0 critical, 0 high, 1 medium, 0 low
+
+| Grade | Finding | What was done |
+|---|---|---|
+| medium | with 3,600 s for each top a design could pass the 350 minutes of the job and lose its row | 2,400 s; the longest took 40 minutes |
+
+## Round 13 (25/12/2026, results of the runs 51804391148 and 51805464977 and the proposal in `PROVA-300-CHIP.md`): both "pulito", 0 critical, 0 high, 3 medium, 6 low
+
+gstack `review` in full mode and `plan-ceo-review` (HOLD SCOPE; the reviewer read it up to section 4 of 11, so this one is not whole), and a new reviewer from outside.
+
+| Grade | Finding | What was done |
+|---|---|---|
+| medium | two of the 20 medium designs (Sobel, kasirga) are medium only because a part was measured | out: 18, about 204 in the whole list |
+| medium | "logic" also counts memories that a design writes as registers: at least two pass the 10,000 only thanks to them | out of that count: 10, about 113; the limit is written |
+| medium | nothing was said for the case in which the exam finds less than 100 chips | order of the fallbacks written; Mirco decides last |
+| low | about 45 large on GitHub include nine that we have already; Ventus is half memories; more processors than written; the limit on small processors was only for the first exam and not defined; the number of rounds; a large design without a verdict was skipped in silence | corrected |
+
+## Round 14 (25/12/2026, new reviewer on the corrections of round 13; also sections 5 to 11 of `plan-ceo-review`): "pulito", 0 critical, 0 high, 1 medium, 2 low
+
+| Grade | Finding | What was done |
+|---|---|---|
+| medium | the plan counts about 70 medium designs of OpenCores but measured only the rest of GitHub | the other 715 of OpenCores added: about 6 hours, about 700 designs to look at |
+| low | four of the seven OpenCores designs with enough logic are AES | at most 5 with the same function in an exam |
+| low | the number of rounds was one ahead | true with this round |

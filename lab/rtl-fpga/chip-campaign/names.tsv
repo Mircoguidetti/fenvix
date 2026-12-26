@@ -4,7 +4,7 @@ Gemmini	yes	size:gemmini	710000
 NVDLA	yes		500000	only some parts can be used; the random draw reads only a piece (262 cells)
 BlackParrot	yes	size:blackparrot	470000	
 Nyuzi	yes	large:nyuzi	400000	
-Eyeriss v2	yes		300000	
+Eyeriss v2	yes	chosen:13	300000	the published size is of the same repository; by our rule its logic is 113,239 cells: large only by memory
 NNgen network	yes		170000	the repository is a generator
 Coral NPU	yes		157000	
 Vortex	yes		156000	the files that configure it are generated; not read here
@@ -38,3 +38,12 @@ VeeR EL2	no	sample:39		the processor inside Caliptra; Caliptra itself is on its 
 Project Zipline	no	sample:31		the measured top is one Huffman compressor of it, large by itself
 h265-encoder	no	sample:93		the measured top is its reconstruction part, large by itself; the whole one needs more memory than we gave it
 RedMulE	no	large:redmule		a matrix accelerator of the PULP family
+A2O	no	a2o:a2o		POWER processor: four of its parts, the maker's memories left as closed boxes (a2o.sh)
+Ventus GPGPU	no	chosen:5		the measured top is one of its shader cores; about half of its logic is memories written as registers (818,000 cells without them)
+Sargantana	no	chosen:11		the measured top is its vector floating point part
+Corundum	no	chosen:20		network card; it needs PCI Express traffic to do something
+Toooba	no	chosen:4		the measured top is its last cache, with its control logic
+CyNAPSE	no	sample3:5		the measured top is one of its neuron blocks
+nano-kpu	no	sample3:81		the measured top is its matrix block
+Tiny LeViT	no	sample3:92		
+SystemOT	no	sample3:168		

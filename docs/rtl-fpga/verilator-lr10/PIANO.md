@@ -8,9 +8,11 @@
 
 **Aggiunta del 25/12, prima di misurare:** dopo le corse finali c'è una tappa con il programma che fa lavorare tutti i 97 core. Regole, tempi e prove in `PIANO-97-CORE.md`. Qui non cambia niente: né il numero, né i limiti, né il tetto.
 
+**Misura fatta il 25/12:** 19,92 kHz, 19,96 come riferimento per il 5,5×. Risultati in `RISULTATI-MISURA.md`. Le regole qui sotto sono quelle scritte prima e non sono cambiate.
+
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato qui:** lr10 si prepara con 4 thread in 423 s e 7,5 GB (MISURATO, `results/lr10-2-and-4-threads.txt`; una prima prova con le opzioni dell'articolo ne aveva presi 519); clang è installabile dai pacchetti di Ubuntu; l'immagine Ubuntu 24.04 del 18/12/2026 è nell'elenco pubblico di Canonical; i prezzi sono nel listino pubblico di AWS del 24/12.
-- **RIPORTATO (Parendi, arXiv 2403.04714 v2, tab. 3 e §4):** 9,27 kHz su lr10 con 28 thread, su uno Xeon 6348 con 28 core per processore; 6,27 kHz con 32 thread su un EPYC 9554. Verilator 5.006 con `-O3`, provati da 2 a 32 thread. L'articolo non nomina l'uso di profili (PGO).
+- **RIPORTATO (Parendi, arXiv 2403.04714 v2, tab. 2 e 3, §6):** 9,27 kHz su lr10 con 28 thread, su uno Xeon 6348 con 28 core per processore; 6,27 kHz con 32 thread su un EPYC 9554. Verilator 5.006 con `-O3`, provati da 2 a 32 thread. L'articolo non nomina l'uso di profili (PGO).
 - **NON verificato, lo dice solo la corsa:** la velocità con più di 4 thread, la durata vera sul server, se la quota AWS è libera quel giorno.
 
 ## 1. Che cosa si misura (fisso)

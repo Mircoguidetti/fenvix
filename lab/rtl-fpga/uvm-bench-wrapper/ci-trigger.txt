@@ -1,0 +1,3 @@
+run 1: the 7 faults on the wrapper, 4 machines
+run 2: whole lines in the logs (stdbuf), hashes of the wrapper; run 1 was stopped before its runs
+run 3: only 2 agents, whose machine of run 2 could not download a tool (503)

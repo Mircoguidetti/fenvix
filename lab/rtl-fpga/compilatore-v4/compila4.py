@@ -38,7 +38,9 @@ import documento
 import fronte
 import morti
 import processi as PR
+import program_images
 import registri4
+import split_memories
 import sposta as SP
 
 
@@ -88,6 +90,8 @@ def candidato(q, W, div, o, tab, riparti=True, exchange=0):
     """tempi, registri e documento di una FPGA con una divisione data. exchange: quanto pesano gli `XSEND` nei tempi (0: il calendario di oggi)."""
     P, div, info = registri4.sistema(W, div, o.L, q.esporta, o.R, o.Rn, riparti=riparti, exchange=exchange)
     x = documento.parte(q, div, P, tab, dividi4.parole_locali(W, o.N), o.R, o.Rn, o.L)
+    if q.images:
+        x['images'] = q.images                                             # chi unisce le parti rimette il contenuto; `documento.da_sola` si ferma
     ultimo = max((z.t for z in P.nodi if z.tipo == 'xinvio'), default=-1)
     sends = sorted((z.t, z.core, z.dest, q.receivers[z.dest]) for z in P.nodi if z.tipo == 'xinvio')
     ends = batches.ends(sends, batches.cut(sends, o.batches_per_pair, o.row_cost), o.row_cost)
@@ -286,8 +290,8 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
     tab = ISA.leggi_tabella()
     tolti = []
     if not tieni_stato:
-        f, tolti = morti.togli(f, osserva)
-    fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, detto=detto, fits=o.fits)
+        f, tolti = togli_morti(f, osserva)
+    fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, detto=detto, fits=o.fits, images=True, split=True)
     vive = [q.p for q in fr.fpga if q]
     set_receivers(fr)
     ris = candidates(vive, lambda some, level: [r for p in some for passi in o.passi for s in o.semi for r in compila_una(fr.fpga[p], o, s, passi, tab, level)])
@@ -295,6 +299,9 @@ def compila(f, F, o, tieni_stato=False, osserva=(), divisione=None, detto=lambda
         scelti, prima, provate = choose(ris, F, vive, o, lambda p, r, by: sposta_una(fr.fpga[p], r, o, tab, by), only_today)
         parti = [r and r['parte'] for r in scelti]
         doc, prog = documento.unisci(parti, F, fr.stati)
+        doc['memorie'] = split_memories.join(doc['memorie'], fr.big)
+        doc = program_images.attach(doc, fr.images, fr.derivati)
+        program_images.check(doc, fr.di, fr.images, fr.letture)
         errori, conti = controlla4.controlla(doc, prog, {p: fr.fpga[p].W for p in vive}, o.N, not o.tieni_parole, tab)
         exchange, wrong, warnings, facts = make_batches(doc, prog, o, {p: scelti[p]['vcpl'] for p in vive}, {p: scelti[p]['sends'] for p in vive},
                                                         {k: v for x in parti if x for k, v in words_of(x).items()})
@@ -315,6 +322,13 @@ def set_receivers(fr):
     who = batches.receivers(fr.fpga)
     for q in filter(None, fr.fpga):
         q.receivers = who[q.p]
+
+
+def togli_morti(f, osserva):
+    """`morti.togli` su un circuito che può avere il contenuto iniziale delle memorie: quello delle memorie tolte se ne va con loro."""
+    f, images = f.take_images()
+    f, tolti = morti.togli(f, osserva)
+    return f.with_images({n: x for n, x in images.items() if n not in set(tolti)}), tolti
 
 
 def togli_vecchi(uscita):
@@ -339,20 +353,21 @@ def togli_vecchi(uscita):
 
 def _fronte(a):
     """stato morto, divisione fra le FPGA e parole, in un processo a parte: per un chip grande sono 10 GB che si liberano quando finisce.
-    -> (stati, info, FPGA con lavoro, quanto stato è stato tolto), oppure l'errore da dare a chi compila."""
+    -> (stati, info, FPGA con lavoro, quanto stato è stato tolto, contenuti e letture anticipate, memorie tagliate), oppure l'errore da dare a chi compila."""
     nome_fnx, f, uscita, lav, F, o, tieni_stato, osserva, divisione, processi, detto = a
     if f is None:
         with open(nome_fnx, encoding='utf-8') as h:
-            f = fnx.leggi_testo(h.read())
+            f = fnx.leggi_testo(h.read(), images=True)
     tolti = []
     try:
         if not tieni_stato:
-            prima = len(f.nodi), len(f.regs), len(f.mems)
-            f, tolti = morti.togli(f, osserva)
-            detto(f'stato morto: operazioni {prima[0]} -> {len(f.nodi)}, registri {prima[1]} -> {len(f.regs)}, memorie {prima[2]} -> {len(f.mems)}')
+            memorie = lambda f: len(f.take_images()[0].mems)
+            prima = len(f.nodi), len(f.regs), memorie(f)
+            f, tolti = togli_morti(f, osserva)
+            detto(f'stato morto: operazioni {prima[0]} -> {len(f.nodi)}, registri {prima[1]} -> {len(f.regs)}, memorie {prima[2]} -> {memorie(f)}')
         with open(uscita + '.tolti.txt', 'w', encoding='utf-8') as h:
             h.write(''.join(n + '\n' for n in tolti))
-        fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, cartella=lav, processi=processi, detto=detto, fits=o.fits)
+        fr = fronte.prepara(f, F, divisione, tieni_parole=o.tieni_parole, cartella=lav, split=True, processi=processi, detto=detto, fits=o.fits, images=True)
     except (morti.ErroreMorti, fronte.ErroreFronte, PR.ErroreProcesso) as e:
         return e
     if fr.divisione is not None:
@@ -368,7 +383,7 @@ def _fronte(a):
         h.write(fr.chip.testo())
     with open(os.path.join(lav, 'stati.json'), 'w', encoding='utf-8') as h:
         json.dump(fr.stati, h)
-    return fr.stati, fr.info, vive, len(tolti)
+    return fr.stati, fr.info, vive, len(tolti), (fr.images, fr.derivati, fr.di if fr.images else None, fr.letture), fr.big
 
 
 def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divisione=None, processi=1, detto=print, f=None):
@@ -382,7 +397,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
                                   lambda _a: 'divisione fra le FPGA')
         if isinstance(r, Exception):
             raise r
-        stati, info_f, vive, tolti = r
+        stati, info_f, vive, tolti, (images, derivati, di, letture), big = r
         detto(f'fronte: parole lette {info_f["lette"]}, non lette {info_f["non_lette"]}, caselle {info_f["caselle"]}; {time.time() - t0:.0f} s')
 
         def some_candidates(some, level):
@@ -416,6 +431,9 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
                 parti[p], sends[p] = x['parte'], x['sends']
                 words.update(words_of(parti[p]))
             doc, prog = documento.unisci(parti, F, stati)
+            doc['memorie'] = split_memories.join(doc['memorie'], big)
+            doc = program_images.attach(doc, images, derivati)
+            program_images.check(doc, di, images, letture)
             fatti = [x and (x['p'], x['vcpl']) for x in parti]
             del parti
             unito = os.path.join(lav, 'unito.pkl')
@@ -442,7 +460,7 @@ def compila_su_disco(nome_fnx, uscita, F, o, tieni_stato=False, osserva=(), divi
         detto(f'controllo del programma finito: 0 errori, {sum(c["istruzioni"] for c in conti.values())} istruzioni, {time.time() - t1:.0f} s')
         for x in warnings:
             detto(x)
-        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())
+        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella(), images=True)
         with open(uscita + '.batches.json', 'w', encoding='utf-8') as h:
             json.dump(exchange, h)
         rapporto = {'vcpl': doc['vcpl'], 'vcpl_prima_dello_spostamento': prima_di_spostare, 'F': F, 'opzioni': vars(o), 'fronte': info_f, 'stato_tolto': tolti,

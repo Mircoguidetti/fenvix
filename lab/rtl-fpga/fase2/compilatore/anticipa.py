@@ -10,7 +10,10 @@ suo D (catene di memorie). La copia di ogni operazione si fa una volta sola e se
 di larghezza diversa si estendono con zeri; la costante della profondità e A* sono larghi quanto serve a contenerla.
 Ogni uso di `d` diventa un uso di `D`. La prova è `test/test_anticipa.py` (interprete della fase 1).
 
-anticipa(f, solo=None) -> (g, letture) con g il FNX-IR nuovo e letture = {id della lettura in f: nome del registro D
+Con `images` ({nome della memoria: Image}, il contenuto tolto da f all'ingresso del compilatore) il valore iniziale di D è la parola che
+l'indirizzo iniziale legge lì: 0 se è fuori dalla memoria. Come rifarlo con un altro contenuto lo dice `derived.cones(f, letture)`.
+
+anticipa(f, solo=None, images=None) -> (g, letture) con g il FNX-IR nuovo e letture = {id della lettura in f: nome del registro D
 in g}. Con `solo` (FRA-FPGA.md X1 voce B) si anticipano solo quelle letture e le letture nella catena dei loro
 indirizzi (servono al loro A*); le altre restano `memr`.
 """
@@ -19,6 +22,7 @@ import sys
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QUI, '..', '..', 'fase1', 'fnxir'))
+import derived  # noqa: E402
 import fnx  # noqa: E402
 
 PREFISSO = 'anticipa/'
@@ -70,7 +74,15 @@ def catena(f, letture):
     return tutte
 
 
-def anticipa(f, solo=None):
+def iniziali(f, nomi, images):
+    """{nome di D: valore iniziale}, dal contenuto delle memorie e dai valori iniziali dei registri."""
+    regs = {d['nome']: d['init'] for d in f.regs.values()}
+    larghezze = {d['nome']: d['larghezza'] for d in f.regs.values()}
+    larghezze.update({n: f.nodi[i][1] for i, n in nomi.items()})
+    return derived.values(derived.cones(f, nomi), regs, larghezze, lambda m, a: images[m].words.get(a, 0) if m in images else 0)
+
+
+def anticipa(f, solo=None, images=None):
     ant = anticipabili(f)
     if solo is not None:
         scelte = catena(f, set(solo) & set(ant))
@@ -90,6 +102,10 @@ def anticipa(f, solo=None):
             nome += '_'
         nomi[i] = nome
         mp[i] = g.registro(nome, f.nodi[i][1], 0, True)
+    if images:
+        valori = iniziali(f, nomi, images)
+        for i in ant:
+            g.regs[mp[i]]['init'] = valori[nomi[i]]
     for i, d in f.mems.items():
         mp[i] = g.memoria(d['nome'], d['larghezza'], d['profondita'], d['vnome'])
     for i, (op, w, args, interi) in f.nodi.items():

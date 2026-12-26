@@ -1,0 +1,5 @@
+# the graft in the real files (docs/rtl-fpga/big-memories/INNESTO.md): the whole list of 58 parts is in this file at commit 9033893b; here the ones that use the files of the
+# registers written by name (g1-g2), run again after the merge df25dcc4
+graft g4 small
+graft every 1/2 g1-g2/prova_(casi|comb_rotto|semi)
+graft every 2/2 g1-g2/prova_(casi|comb_rotto|semi)
