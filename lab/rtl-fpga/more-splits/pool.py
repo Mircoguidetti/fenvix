@@ -9,6 +9,8 @@ WEIGHT is what KaHyPar keeps even between the FPGAs:
   cost   the instructions that the legalization of the compiler makes for each operation (`../fase2/compilatore/costo.py`)
   time   the same, but an instruction of a processor of the chip (TILE in the name of its registers) counts 8 and every other one 5: with the lane that is
          how much longer the FPGA takes (`choose.py`, on the partitions measured before). It is a number of lr10, not of every chip
+  even   the instructions of `cost`, but the processors and the rest of the chip are even each on its own: KaHyPar first divides the processors (within
+         PROCESSORS), then, with those fixed, the rest (within EPSILON)
 The hypergraph of `dividi_fpga.py` does not depend on the seed or on epsilon: `prepare` runs that function until it asks KaHyPar for a hypergraph and keeps
 what it had made; `split` asks KaHyPar with the same options. For `ops` and `words` the file is the one of `../multi-fpga/github/split.py` with the same seed
 and SPLIT_EPSILON (compared in the results). The loads count the copies: an operation counts in every FPGA that needs it.
@@ -26,17 +28,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
 F, KINDS = 8, ('ops', 'words', 'cost')
 TILE, IN_TILE, OUTSIDE = '/tile_reset_domain_tile/', 8, 5
+PROCESSORS = 0.03                                                       # a processor of lr10 is 8% of an FPGA: with less than that they stay whole
 
 
 class Ready(Exception):
     """not an error: `dividi_fpga` has made everything that comes before KaHyPar"""
 
 
-def in_tile(sinks, vertices):
-    """for every vertex: are most of its registers and memories inside a processor?"""
+def in_tile(sinks, vertices, early=0):
+    """for every vertex: are most of its registers and memories inside a processor? A register of an early read has no place in its name: it is with its
+    memory, and does not count. With `early` -1 it counts as outside, which puts the memories of the processors outside: a mistake of the weight `time`,
+    kept because its partitions are made with it"""
     count = [0] * vertices
     for t, name, v in sinks:
-        count[v] += 1 if t != 'o' and TILE in name and not name.startswith('anticipa/') else -1
+        count[v] += early if t != 'o' and name.startswith('anticipa/') else 1 if t != 'o' and TILE in name else -1
     return [n > 0 for n in count]
 
 
@@ -61,7 +66,7 @@ def prepare(weight, chip, out):
     order = list(g.nodi)
     made = costo.costi(g)['op']
     each = {'ops': [1.0] * len(order), 'words': weighted_split.words(g, order), 'cost': [float(made.get(i, 0)) for i in order]}
-    if weight in ('cost', 'time'):
+    if weight in ('cost', 'time', 'even'):
         dividi_fpga.WEIGHT = lambda _g, _order: each['cost']
 
     def ready(*arguments):
@@ -81,7 +86,7 @@ def prepare(weight, chip, out):
         nv, n, starts, pins, blocks, nets, vertices = arguments
         sinks = [(*dividi_fpga.chiave(g, t, i), x['vert'][k]) for k, (t, i, _r) in enumerate(x['pozzi'])]
         if weight == 'time':
-            vertices = [w * (IN_TILE if inside else OUTSIDE) for w, inside in zip(vertices, in_tile(sinks, nv))]
+            vertices = [w * (IN_TILE if inside else OUTSIDE) for w, inside in zip(vertices, in_tile(sinks, nv, -1))]
         small = nv, n, array.array('l', starts), array.array('l', pins), blocks, array.array('l', nets), array.array('l', vertices)
         keep = dict(vertices=nv, print=x['d'].impronta, sinks=sinks,
                     alone=alone, shared=list(shared.items()), nets=x['liste'])
@@ -103,18 +108,31 @@ def split(job):
     with open(name, 'rb') as f:
         weight, ini, small = pickle.load(f)
         second = f.tell()
-    h, c = kahypar.Hypergraph(*(a.tolist() if isinstance(a, array.array) else a for a in small)), kahypar.Context()       # from here to `partition`: the lines of dividi_fpga.py
+    nv, n, starts, pins, _F, nets, vertices = (a.tolist() if isinstance(a, array.array) else a for a in small)
     del small
-    c.loadINIconfiguration(ini)
-    c.setK(F)
-    c.setEpsilon(epsilon)
-    c.setSeed(seed)
-    c.suppressOutput(True)
-    kahypar.partition(h, c)
+
+    def ask(vertices, epsilon, fixed=()):                               # the lines of dividi_fpga.py; `fixed`: [(vertex, FPGA)]
+        h, c = kahypar.Hypergraph(nv, n, starts, pins, F, nets, vertices), kahypar.Context()
+        for v, b in fixed:
+            h.fixNodeToBlock(v, b)
+        c.loadINIconfiguration(ini)
+        c.setK(F)
+        c.setEpsilon(epsilon)
+        c.setSeed(seed)
+        c.suppressOutput(True)
+        kahypar.partition(h, c)
+        return [h.blockID(v) for v in range(nv)]
+    if weight == 'even':
+        with open(name, 'rb') as f:
+            f.seek(second)
+            inside = in_tile(pickle.load(f)['sinks'], nv)
+        blocks = ask([w if i else 1 for w, i in zip(vertices, inside)], PROCESSORS)
+        blocks = ask([1 if i else w for w, i in zip(vertices, inside)], epsilon, [(v, b) for v, (b, i) in enumerate(zip(blocks, inside)) if i])
+    else:
+        blocks = ask(vertices, epsilon)
     with open(name, 'rb') as f:
         f.seek(second)
         x = pickle.load(f)
-    blocks = [h.blockID(v) for v in range(x['vertices'])]
     loads = [[0.0] * F for _ in KINDS]
     for v, sums in enumerate(x['alone']):
         for k in range(3):
@@ -136,7 +154,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = a.add_subparsers(dest='what', required=True)
     p = s.add_parser('prepare')
-    p.add_argument('weight', choices=(*KINDS, 'time'))
+    p.add_argument('weight', choices=(*KINDS, 'time', 'even'))
     p.add_argument('chip')
     p.add_argument('out')
     p = s.add_parser('split')
