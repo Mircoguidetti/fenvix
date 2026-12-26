@@ -5,7 +5,9 @@ a reset, must leave nothing of it.
 
 Usage: python3 cl_lane.py [--sequences 100] [--first 0] [--steps 10] [--processes 4] [--one]"""
 import os
+import random
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chip5  # noqa: E402
@@ -40,6 +42,26 @@ def old_lane(s):
     s.check_same()
     assert not (t := m.same(s.ref, always=True)), t
     s.tally['an old lane under a program ' + ('with the lane' if getattr(s.c.car, 'lanes', None) else 'of isa 5 without lanes' if s.c.doc['isa'] == 5 else 'of isa 4')] += 1
+
+
+def limits(registers, slots):
+    """the lane of the circuit has so many registers and so many lengths, each a place of its own, and not one more"""
+    conf, r = CONFS[2], random.Random(1)
+    p, sizes = program(1, r, conf)
+    m = cl.Machine(r, p.p.F, sizes, all_=p.p.F, lead=0)
+    base = conf['NX'] * conf['NY'] << 20
+    with tempfile.TemporaryDirectory(prefix='host-v4-') as folder:
+        s = cl.Scenario(1, r, p, m, folder)
+
+        def own(a, n):
+            values = [i + 1 for i in range(n)]
+            m.write(0, a, values)
+            return list(m.read(0, a, n)) == values
+        for what, a, n in ('registers', base, registers), ('slots', base | 3 << 18 | 32, slots):
+            assert own(a, n), f'the lane has not {n} {what}'
+            assert not own(a, n + 1), f'the lane has more than {n} {what}'
+        s.close()
+        m.close()
 
 
 def sequence(seed, steps):

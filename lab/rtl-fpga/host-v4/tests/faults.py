@@ -205,7 +205,11 @@ def one(fault):
     shutil.rmtree(os.path.dirname(d), ignore_errors=True)
     for part in ('src', 'include', 'tests'):
         shutil.copytree(os.path.join(HOST, part), os.path.join(d, part), ignore=shutil.ignore_patterns('__pycache__'))
-    os.symlink(os.path.join(os.path.dirname(HOST), 'runtime-host'), os.path.join(os.path.dirname(d), 'runtime-host'))
+    core = os.path.join(os.path.dirname(HOST), 'runtime-host'), os.path.join(os.path.dirname(d), 'runtime-host')
+    if 'runtime-host' in file:                                      # the core of the host program: `host-lane/faults.py`
+        shutil.copytree(*core, ignore=shutil.ignore_patterns('__pycache__', 'build'))
+    else:
+        os.symlink(*core)
     for part in ('scambio-pcim', 'exchange-shell'):
         shutil.copytree(os.path.join(os.path.dirname(HOST), part, 'host'), os.path.join(os.path.dirname(d), part, 'host'), ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copy(os.path.join(HOST, 'Makefile'), d)
