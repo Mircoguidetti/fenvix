@@ -9,7 +9,7 @@ ok    the cost, computed in two ways: tetto: 1345 min, 45.2341 $ = 50.84 EUR con
 ok    the test on real huge pages builds (it runs only on GitHub Actions)
       [lint: 1 s]
 ok    the AWS commands and the brakes on the fake AWS: 27 tests, 0 failed
-      [aws: 242 s]
+      [aws: 239 s]
 ok    the platform with one listed FPGA and 1-7 fakes on the fake SDK, 14 cases, with ASan and UBSan
       [platform: 30 s]
 ok    1 real and 1-7 fakes, the exchange module alone, random: 240 runs, 0 failed, 88995 lots, 86789 credits, 226837 rereads
@@ -20,7 +20,7 @@ ok    1 real and 1-7 fakes, through exchange_shell, random: 240 runs, 0 failed, 
 ok    the same, 10 cases of faults and registers
 ok    1 real and 1-7 fakes, through exchange_shell, counters about to wrap, random: 240 runs, 0 failed, 88758 lots, 86231 credits, 266523 rereads
 ok    the same, 10 cases of faults and registers
-      [peers: 46 s]
+      [peers: 63 s]
 ok    recorded and played again: matrix circuit 1 2: circuit 1, 2 FPGAs, 30 Vcycles, 300 lots in 4524 bytes; 327913 cycles, 0 rereads
 ok    recorded and played again: matrix dense 3 3: dense 3, 3 FPGAs, 30 Vcycles, 570 lots in 8820 bytes; 884330 cycles, 3487 rereads
 ok    recorded and played again: matrix long 0 2: long 0, 2 FPGAs, 12 Vcycles, 84 lots in 130536 bytes; 744636 cycles, 189492 rereads
@@ -93,7 +93,7 @@ ok    recorded and played again: broken early 2 18: does not look at the CRC of 
 ok    recorded and played again: broken long 2 0: the right circuit: seen 0 of 4
 ok    recorded and played again: long 3 3 200: 200 rounds in a row of 30 Vcycles, 3 FPGAs: 6000 Vcycles, 3071589 clock cycles, 42000 lots checked and 24000 sent, 0 rereads; recording of 8820 bytes in memory
 ok    recorded and played again: long 5 6 150: 150 rounds in a row of 30 Vcycles, 6 FPGAs: 4500 Vcycles, 1315442 clock cycles, 40500 lots checked and 45000 sent, 0 rereads; recording of 31176 bytes in memory
-      [replay: 790 s]
+      [replay: 1008 s]
 ok    one error of AWS at every call of every command, before and after it takes effect: 214 tests, 0 failed
-      [sweep: 441 s]
-ALL PASSED in 1550 s with 4 processes
+      [sweep: 427 s]
+ALL PASSED in 1768 s with 4 processes
