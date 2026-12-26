@@ -1,0 +1,64 @@
+# Guscio per chip con reset asincrono e più orologi (RA): risultati (26/12/2026)
+
+Piano e limiti completi: `PIANO.md`. Codice: `lab/rtl-fpga/g1-g2/` (`genera.py --clock`, `multi_clock.py`). Prove: `lab/rtl-fpga/multi-clock-wrapper/`.
+
+## Cosa ha verificato / cosa NON ha verificato
+- **Verificato (MISURATO):** le prove della tabella, fatte sul codice finale (commit @COMMIT@). Il confronto è sempre con il chip originale in Verilator 5.054.
+- **NON verificato:** altri simulatori oltre a Verilator; chip con più orologi più grandi di due PicoRV32; una FPGA vera (qui il motore è simulato in C++); un banco con reset asincrono e più orologi preso da un cliente.
+
+## Che cosa fa
+`genera.py` ora accetta chip con reset asincrono dato da una porta e con più orologi che arrivano da fuori. Il guscio dà le stesse uscite del chip, anche fra due fronti. Se non può, si ferma con un messaggio che dice perché.
+
+Come si usa: `--clock NOME=PERIODO[@FASE]`, una volta per ogni orologio (con un orologio solo: `--clock clk=2`). Il periodo si conta in mezzi passi: `--clock wclk=2 --clock rclk=6@1`. Senza `--clock` niente cambia.
+
+Le due scomodità di prima:
+- **`-D NOME=VALORE`** ora c'è. Un banco costruito con un valore diverso da quello del chip si ferma.
+- **Rilettura dello stato più veloce** nel confronto a caso, con un controllo intero ogni 50 cicli.
+
+## Le prove di chiusura
+@TABELLA@
+
+## Che cosa hanno trovato le revisioni
+Cinque giri sul codice (skill gstack `review` più un revisore esterno nuovo ogni volta) e una rilettura. I fogli sono in `gstack/`; il 04 e il 05 sono riassunti, gli altri sono interi. In tutte le revisioni gstack lo specialista unico e il passaggio avversario li ha fatti lo stesso revisore, perché non poteva lanciarne altri.
+
+| Giro | gstack | Revisore esterno |
+|---|---|---|
+| 1 | 1 alto, 4 bassi | 1 critico, 3 medi, 2 bassi |
+| 2 | 2 medi (pulito) | 1 critico, 2 medi |
+| 3 | 1 alto | 1 alto |
+| 4 | 1 alto, 1 medio | 1 medio (pulito) |
+| 5 | 2 medi (**pulito**) | nessuno (**pulito**) |
+| rilettura | | 4 bassi (**pulito**) |
+
+Gli errori gravi, tutti corretti e con una prova che li vede se tornano:
+1. Un banco C++ che non fa avanzare il tempo riceveva un valore sbagliato senza messaggio.
+2. Una memoria azzerata da un reset asincrono: il traduttore perde quel reset senza dirlo. Ora `genera.py` si ferma e dice come scrivere il chip.
+3. Un reset dato e tolto nello stesso istante, in tre forme diverse.
+
+**Metodo cambiato dopo il giro 3.** I rilievi erano tutti dello stesso tipo, quindi ho scritto `prova_orders.py`: mescola a caso orologi, reset e ingressi nello stesso istante, in migliaia di corse brevi. Ha trovato da sola un errore che i revisori non avevano visto: un reset e un orologio che salgono insieme al tempo 0.
+
+## Limiti
+1. **Si ferma, con un messaggio,** se il banco cambia con `=` un ingresso o un reset proprio nel fronte che lo legge. Rimedio: `<=`, o un momento diverso.
+2. **Si ferma** se un reset è dato e tolto senza un fronte attivo in mezzo.
+3. **Si ferma** se `rst_n` parte da 1 e scende prima del primo fronte, quando il valore di reset è diverso da quello iniziale. Rimedio: partire con `rst_n` a 0.
+4. **Non genera il guscio** per gli array scritti in un blocco con reset asincrono, e per altre forme che il traduttore non accetta: `if (!rst_n || clr)`, `<= #1`, un reset o un orologio fatto dentro il chip, un registro con e uno senza reset nello stesso blocco. Sono forme comuni: toglierle è lavoro del traduttore.
+5. **Prima del primo reset** un chip con `full_case` può dare valori diversi da Verilator (visto sul picorv32). Era così anche prima di questo lavoro.
+6. **Un'uscita scritta con `=`** in un blocco con reset asincrono, letta dal banco proprio nel fronte del reset, può dare il valore nuovo invece del vecchio.
+7. **Verilator stesso** con le opzioni normali può tenere vecchia per qualche nanosecondo un'uscita del chip vero, se un ingresso cambia lontano dal fronte. Il guscio dà il valore giusto.
+
+## Da fare, non in questo lavoro
+- **Traduttore:** la memoria che perde il reset asincrono, e un chip a caso in cui circt-verilog perde la scelta in `a == b ? a : c` (il confronto di `genera.py` lo ferma).
+- **Il limite 3** si può togliere con un lavoro piccolo. Lo decide gstack.
+
+## File cambiati fuori dalla cartella del lavoro
+@FILE@
+
+## Come rifare le prove
+```
+cd lab/rtl-fpga/multi-clock-wrapper        # ogni CARTELLA è nuova
+python3 -I prova_forms.py CARTELLA         # le forme di banco
+python3 -I prova_orders.py CARTELLA 1000   # orologi, reset e ingressi mescolati nello stesso istante
+python3 -I fuzz_multi.py CARTELLA 1:60 300 # chip a caso
+python3 -I prova_faults.py CARTELLA        # i guasti messi apposta
+```
+Le altre: `prova_outputs.py`, `prova_uvm_adder.sh`, `prova_rocket.py`, `prova_same.py`, `prova_reading.py`, `prova_defines.sh`, `prova_wall.py`, `prova_eval.py`; l'uso è nella prima riga di ognuna.
