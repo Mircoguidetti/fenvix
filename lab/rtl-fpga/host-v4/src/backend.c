@@ -45,8 +45,16 @@ static int program(void *x, const struct fnx_json *doc, const uint64_t *instruct
   forget(v);
   if (!(e = v4_check(v, doc, instructions, n)) && !(e = v->port.reset(v->port.x, err))) v->clean = 1;
   if (!e && !(e = v4_tables(v)) && !(e = v4_places(v))) e = run_memory(v);
+  v->lane = NULL;                               /* another program must not find the lane of this one */
+  v->nlane = 0;
   if (e) forget(v);
   return e;
+}
+static int lane(void *x, const uint64_t *words, size_t n, char *err) {
+  (void)err;
+  ((fnx_v4 *)x)->lane = words;
+  ((fnx_v4 *)x)->nlane = n;
+  return 0;
 }
 static const char *warnings(void *x) { return ((fnx_v4 *)x)->warnings; }
 
@@ -142,7 +150,7 @@ int fnx_v4_open(fnx_v4 **v, const fnx_port *port, const fnx_v4_options *o) {
 void fnx_v4_backend(fnx_v4 *v, fnx_backend *b) {
   *b = (fnx_backend){.x = v, .program = program, .warnings = warnings, .load = load, .read = read_words, .write = write_words,
                      .write_cycle = write_cycle, .held_inputs = held_inputs, .run = v4_run, .place = v4_place, .outside = v4_outside,
-                     .arrives = v4_arrives};
+                     .arrives = v4_arrives, .lane = lane};
 }
 void fnx_v4_close(fnx_v4 *v) {
   if (!v) return;
