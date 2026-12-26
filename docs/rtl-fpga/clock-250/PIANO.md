@@ -1,5 +1,7 @@
 # Core a 5 stadi pronto per la sintesi, verso 250 MHz: piano (26/12/2026)
 
+**Stato: fatto, tranne l'innesto della parte B, che aspetta la corsia. Risultati in `RISULTATI.md`.** Dove il lavoro è andato in modo diverso dal piano, qui sotto è scritto *(fatto: …)*.
+
 Incarico: `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-26-12.md` §1, lavoro 1. Costo: 0 €. Nessuna sintesi parte. Le scelte sono "decise da Claude, da rivedere".
 
 Parole usate: **stadi** sono i cicli che un'istruzione impiega nel core (oggi 14, con il compilatore nuovo 5); **raccolta** porta fuori i dati dei core, **consegna** li porta dentro; **porta dell'host** è la strada fra il computer e i core; **innesto** è mettere nei file veri le modifiche provate in copia; **percorso** è la logica fra due registri: il più lungo decide il clock.
@@ -35,19 +37,19 @@ Le prove che ci sono scrivono il numero di stadi dentro il loro codice, in più 
 | `-GL=4` | `cl-v4-exchange/bench/bridge.py`, `core-v4-shell/banco/cl4.py` |
 | `CONF`, `GRANDE` | `core-v4-shell/prove_cl4.py` |
 | `FNX4_L` | `fnx4_sizes.vh` |
-| **sbarramento:** il core della copia si ferma con un errore se lo si costruisce con altri stadi (tranne i 6 di `sizes`) | `core-v4/rtl/fnx4_core.sv`, solo nella copia |
+| **sbarramento:** il core della copia si ferma con un errore se lo si costruisce con altri stadi (tranne i 6 di `sizes`, *fatto: il core accetta 5 o 6 e basta*) | `core-v4/rtl/fnx4_core.sv`, solo nella copia |
 
 Lo sbarramento vale anche nei programmi lanciati da altri programmi: una prova rimasta a 14 o a 4 non passa in silenzio, si ferma.
 
 | Prove, nella copia | Quante |
 | --- | --- |
 | `core-v4/prove4.py`, intera | 2.022 casi; oggi 750 a 3 stadi, 425 a 4, 395 a 7, 423 a 14, 29 fissi |
-| `core-v4/guasti4.py` | 179 guasti, tutti da trovare anche a 5 |
+| `core-v4/guasti4.py` | 179 guasti, tutti da trovare anche a 5 *(fatto: due si vedono o no secondo l'istante, cioè secondo il seme: nella copia si provano quattro semi, 3, 0, 1 e 2)* |
 | `cl-v4-exchange/run_tests.py` e `run_faults.py` | tutti i gruppi, 207 guasti |
 | `cl-v4-clock/run_tests.py` | due clock |
 
 - Un guasto che a 5 stadi non si trova è un buco nelle prove: si guarda uno per uno. Se riguarda un pezzo che a 5 stadi non esiste, si scrive.
-- **I gruppi di 16 core con DT = 2** nelle prove di oggi quasi non ci sono: nessun caso di `prove4.py` ha DT = 2 e più di 16 core, e `large` è l'unico in quelle dello scambio (2 programmi). Per la parte B si aggiungono, in `clock-250/`, una macchina intera di 6 × 6 core con DT = 2 e le sole raccolta e consegna, vecchia e nuova affiancate, con 64 e 324 core.
+- **I gruppi di 16 core con DT = 2** nelle prove di oggi quasi non ci sono: nessun caso di `prove4.py` ha DT = 2 e più di 16 core, e `large` è l'unico in quelle dello scambio (2 programmi). Per la parte B si aggiungono, in `clock-250/`, una macchina intera di 6 × 6 core con DT = 2 *(`tests/whole.py`)* e le sole raccolta e consegna, vecchia e nuova affiancate, con 64 e 324 core.
 - I casi che a 5 stadi non si compilano si contano e si scrivono, non si tolgono in silenzio.
 - Le corse lunghe vanno su GitHub Actions, al massimo 8 macchine insieme.
 
@@ -89,18 +91,18 @@ Regola: **la copia deve comportarsi uguale a ogni ciclo** dove il caricatore con
 | Consegna: scelta del lotto | maschera "dopo l'ultimo servito" già in registri | uguali |
 | Consegna: crediti da rendere | un registro in più, un credito ogni due cicli (un lotto ne costa almeno 4) | +1 o +2 sul credito |
 | Consegna: reset troppo corto | `rst` su `e2_cv` ed `e3_cv` | uguali |
-| Porta dell'host: scritture a pacchetti | conti su indirizzo e corsie fatti quando arriva la battuta; errori un registro dopo | uguali verso i core, +1 sul registro degli errori |
+| Porta dell'host: scritture a pacchetti | conti su indirizzo e corsie fatti quando arriva la battuta; errori un registro dopo *(fatto: non è servito, anche gli errori restano allo stesso ciclo)* | uguali |
 
 **DT = 3 non si fa ora:** darebbe un registro in più fra consegna e core, ma cambia la compilazione. Resta la prima riserva se la sintesi dice che il filo è ancora troppo lungo.
 
-**File da cambiare insieme all'innesto**, perché cercano righe esatte del circuito: `core-v4/guasti4.py` (21 guasti nella raccolta, 37 nella consegna), `cl-v4-exchange/run_faults.py`, `core-v4-shell/fai_ponte.py` (il ponte si cambia lì, non nel file generato), `core-v4-shell/equivalenze.py`. Per ogni riga riscritta si scrive il guasto equivalente: nessuno si toglie. Il nodo sta in `fase3/`, fuori dalle tre cartelle: si prova in copia e si innesta con il resto. **Senza il nodo nuovo la sintesi a 324 core non va fatta.**
+**File da cambiare insieme all'innesto** *(fatto: li cambia tutti `clock-250/graft.py`, con i guasti riscritti; per lo stesso motivo anche `core-v4-shell/prove_ponte.py` e, quando il ramo `4odp16` sarà sul ramo comune, `f2-exchange-prep/tests/circuit_faults.py`)*, perché cercano righe esatte del circuito: `core-v4/guasti4.py` (21 guasti nella raccolta, 37 nella consegna), `cl-v4-exchange/run_faults.py`, `core-v4-shell/fai_ponte.py` (il ponte si cambia lì, non nel file generato), `core-v4-shell/equivalenze.py`. Per ogni riga riscritta si scrive il guasto equivalente: nessuno si toglie. Il nodo sta in `fase3/`, fuori dalle tre cartelle: si prova in copia e si innesta con il resto. **Senza il nodo nuovo la sintesi a 324 core non va fatta.**
 
 **Prove della parte B**
 0. Nodo: tutti i 2.048 numeri di core possibili, per ogni posizione, con le griglie 8 × 8, 12 × 8, 16 × 16, 17 × 18, 18 × 17, 18 × 18 e 19 × 14: uguale a quello di oggi.
 1. Vecchio e nuovo affiancati, con 4, 20, 64 e 324 core e DT = 1, 2 e 3 (con DT = 1 non c'è un registro da usare per i gruppi: resta la scelta diretta di oggi), stessi ingressi a caso ma leciti, compresi passi di fila dello stesso lotto e raccolta sempre piena: uscite uguali a ogni ciclo dove deve essere così; dove è ammesso un ritardo, stessi dati nello stesso ordine. Un guasto messo apposta in ogni punto cambiato si deve trovare.
 2. Reset da 1, 2, 3 e 4 cicli: 0 scritture nelle cassette.
 3. Nella copia di §2 con i file nuovi: le prove del core e del circuito a 5 e a 14 stadi, guasti compresi, e quelle dello scambio del ramo `4odp16`.
-4. Due misure, prima e dopo (`paths.py`):
+4. Due misure, prima e dopo (`paths.py`; *fatto: `results/paths.txt`*):
    - **logica (Yosys):** il percorso più lungo di raccolta, consegna, nodo e porta dell'host contro quello del core a 5 stadi, con il filo a 0,2, 0,3 e 0,4 ns per salto. Il core è a 4,72 / 5,42 / 6,12 ns. Oggi la raccolta è a 3,87 / 4,87 / 5,87 (82, 90, 96%), la consegna a 3,89 / 5,19 / 6,49 (82, 96, 106%). **Traguardo: al massimo l'85% con tutti e tre i fili.** Raccolta a 64 e 324 core. La consegna a 324 finisce la memoria di Yosys: si misura a 64 e 128 e si dice;
    - **fili:** a quanti core arriva un registro solo. Oggi tutti. **Traguardo: nessun registro di dato o di scelta di raccolta e consegna arriva a più di 16 core.** È il numero che ha a che fare con il percorso peggiore del 24/12.
 5. Spazio: LUT in più sotto l'1% del chip a 324 core.

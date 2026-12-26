@@ -1,0 +1,110 @@
+# paths.py, 26/12/2026. ESTIMATED with Yosys: which path is longest, not the clock. The core at 5 stages is 4.72 / 5.42 / 6.12 ns with 0.2 / 0.3 / 0.4 ns of wire.
+# Delivery at 324 cores: Yosys runs out of memory (tried), so 64 and 128. Rows cut to the first ones.
+
+== node, 18 columns: today
+node 18 columns {'LUT': 215, 'LUTRAM': 0, 'SRL': 0, 'FF': 228, 'BRAM36': 0, 'URAM': 0, 'DSP': 0}
+ 6.71 ns  16 levels  r -> oyw
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 5.01 / 6.71 / 8.41 ns
+
+== node, 18 columns: clock-250/rtl
+node 18 columns {'LUT': 111, 'LUTRAM': 0, 'SRL': 0, 'FF': 244, 'BRAM36': 0, 'URAM': 0, 'DSP': 0}
+ 2.03 ns   4 levels  r -> oyw
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 1.53 / 2.03 / 2.53 ns
+
+== node, 8 columns: today
+node 8 columns {'LUT': 85, 'LUTRAM': 0, 'SRL': 0, 'FF': 228, 'BRAM36': 0, 'URAM': 0, 'DSP': 0}
+ 1.63 ns   3 levels  rv -> oyw
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 1.23 / 1.63 / 2.03 ns
+
+== node, 8 columns: clock-250/rtl
+node 8 columns {'LUT': 87, 'LUTRAM': 0, 'SRL': 0, 'FF': 228, 'BRAM36': 0, 'URAM': 0, 'DSP': 0}
+ 1.63 ns   3 levels  r -> oyw
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 1.23 / 1.63 / 2.03 ns
+
+== collection, 64 cores: today
+collection 64 cores {'LUT': 8189, 'LUTRAM': 104, 'SRL': 183, 'FF': 3117, 'BRAM36': 39.0, 'URAM': 0, 'DSP': 0}
+ 4.87 ns   9 levels  fl -> $auto$ff.cc:337:slice$15169
+ 4.51 ns   9 levels  a_cp -> b_d
+ 4.17 ns   7 levels  fl -> fl
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 3.87 / 4.87 / 5.87 ns
+the register that reaches the most cores: 64, rel[1]; 39 registers with more than 16
+the register that gathers the most cores: 64, a_cd[0][13]; 128 registers with more than 16
+
+== collection, 64 cores: clock-250/rtl
+collection 64 cores {'LUT': 7388, 'LUTRAM': 104, 'SRL': 151, 'FF': 4279, 'BRAM36': 39.0, 'URAM': 0, 'DSP': 0}
+ 2.97 ns   4 levels  h1_k -> ultima_r
+ 2.95 ns   5 levels  passo -> a_dove
+ 2.95 ns   5 levels  a_ultimo -> a_inizio
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 2.47 / 2.97 / 3.55 ns
+the register that reaches the most cores: 16, g_gruppi.g_gruppo[2].chi[7]; 0 registers with more than 16
+the register that gathers the most cores: 16, g_gruppi.g_gruppo[3].del_gruppo[0][52]; 0 registers with more than 16
+
+== collection, 324 cores: today
+collection 324 cores {'LUT': 27052, 'LUTRAM': 104, 'SRL': 183, 'FF': 11957, 'BRAM36': 39.0, 'URAM': 0, 'DSP': 0}
+ 4.97 ns   9 levels  fl -> $auto$ff.cc:337:slice$39190
+ 4.51 ns   9 levels  a_cp -> b_d
+ 4.17 ns   7 levels  fl -> fl
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 3.97 / 4.97 / 5.97 ns
+the register that reaches the most cores: 324, pu[64]; 39 registers with more than 16
+the register that gathers the most cores: 324, a_cd[0][57]; 128 registers with more than 16
+
+== collection, 324 cores: clock-250/rtl
+collection 324 cores {'LUT': 23214, 'LUTRAM': 104, 'SRL': 151, 'FF': 12235, 'BRAM36': 39.0, 'URAM': 0, 'DSP': 0}
+ 2.97 ns   4 levels  h1_k -> ultima_r
+ 2.95 ns   5 levels  passo -> a_dove
+ 2.95 ns   5 levels  a_ultimo -> a_inizio
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 2.47 / 2.97 / 3.55 ns
+the register that reaches the most cores: 16, g_gruppi.g_gruppo[1].chi[7]; 0 registers with more than 16
+the register that gathers the most cores: 16, g_gruppi.g_gruppo[16].del_gruppo[1][12]; 0 registers with more than 16
+
+== delivery, 64 cores: today
+delivery 64 cores {'LUT': 11369, 'LUTRAM': 184, 'SRL': 0, 'FF': 5467, 'BRAM36': 46.0, 'URAM': 0, 'DSP': 0}
+ 5.19 ns  12 levels  stato_q -> r_copia
+ 5.19 ns  12 levels  j_su_q -> r_copia
+ 4.79 ns  11 levels  stato_q -> r_base
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 3.89 / 5.19 / 6.49 ns
+the register that reaches the most cores: 64, e3_posto[1][17]; 313 registers with more than 16
+
+== delivery, 64 cores: clock-250/rtl
+delivery 64 cores {'LUT': 11708, 'LUTRAM': 184, 'SRL': 0, 'FF': 4916, 'BRAM36': 46.0, 'URAM': 0, 'DSP': 0}
+ 3.99 ns   9 levels  i_v -> w_copia
+ 3.99 ns   9 levels  i_ultima -> w_copia
+ 3.81 ns   6 levels  sc -> aperto
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 3.11 / 3.99 / 4.99 ns
+the register that reaches the most cores: 16, g_gruppi.g_gruppo[1].chi[25]; 0 registers with more than 16
+
+== delivery, 128 cores: today
+delivery 128 cores {'LUT': 19177, 'LUTRAM': 184, 'SRL': 0, 'FF': 9179, 'BRAM36': 46.0, 'URAM': 0, 'DSP': 0}
+ 5.37 ns  10 levels  sc -> aperto
+ 5.19 ns  12 levels  stato_q -> r_copia
+ 5.19 ns  12 levels  j_su_q -> r_copia
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 4.27 / 5.37 / 6.49 ns
+the register that reaches the most cores: 128, e3_d[0][46]; 313 registers with more than 16
+
+== delivery, 128 cores: clock-250/rtl
+delivery 128 cores {'LUT': 19551, 'LUTRAM': 184, 'SRL': 0, 'FF': 7828, 'BRAM36': 46.0, 'URAM': 0, 'DSP': 0}
+ 3.99 ns   9 levels  i_v -> w_copia
+ 3.99 ns   9 levels  i_ultima -> w_copia
+ 3.81 ns   6 levels  sc -> aperto
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 3.11 / 3.99 / 4.99 ns
+the register that reaches the most cores: 16, g_gruppi.g_gruppo[1].dato[59]; 0 registers with more than 16
+
+== host port, inside the whole 2 x 2 CL: today
+bridge 4 cores {'LUT': 16013, 'LUTRAM': 2928, 'SRL': 327, 'FF': 9215, 'BRAM36': 103.5, 'URAM': 8, 'DSP': 4}
+ 4.43 ns  10 levels  p_riga -> ps
+ 4.43 ns  10 levels  p_riga -> p_strb
+ 4.43 ns  10 levels  p_riga -> p_riga
+ 4.43 ns  10 levels  p_riga -> p_dati
+ 4.43 ns  10 levels  p_riga -> p_battuta
+ 4.43 ns  10 levels  p_riga -> p_addr
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 3.33 / 4.43 / 5.53 ns
+
+== host port, inside the whole 2 x 2 CL: clock-250/rtl
+bridge 4 cores {'LUT': 16851, 'LUTRAM': 2928, 'SRL': 319, 'FF': 11322, 'BRAM36': 103.5, 'URAM': 8, 'DSP': 4}
+ 2.83 ns   6 levels  w_ok -> err
+ 2.83 ns   6 levels  p_len -> p_riga
+ 2.83 ns   6 levels  p_len -> p_fuori
+ 2.83 ns   6 levels  p_len -> p_dentro
+ 2.83 ns   6 levels  p_len -> p_aperte
+ 2.83 ns   6 levels  p_len -> p_addr
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 2.13 / 2.83 / 3.53 ns
