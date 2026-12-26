@@ -56,5 +56,6 @@ program.c	1	if (n < 2) return 0;	if (0) return 0;	with one memory there is nothi
 program.c	1	if (n < 2) return 0;	;	the same: without this line one memory is compared with nothing
 program.c	1	for (uint32_t i = 0; i < rt->nmem; i++) n += rt->mem[i].pieces ? pieces_of(&rt->mem[i]) : 1;	for (uint32_t i = 0; i <= rt->nmem; i++) n += rt->mem[i].pieces ? pieces_of(&rt->mem[i]) : 1;	the extra entry of rt->mem is always there and is 0: it asks for the memory of one span more, that nobody uses
 program.c	1	for (uint32_t i = 0; rt->mem && i < rt->nmem; i++) free(rt->mem[i].image), free(rt->mem[i].pieces);	for (uint32_t i = 0; rt->mem && i <= rt->nmem; i++) free(rt->mem[i].image), free(rt->mem[i].pieces);	the extra entry of rt->mem is always there and is 0: free of nothing
+program.c	1	int here = 0;                 /* 1: in the lane */	int here = 1;                 /* 1: in the lane */	it is read only for the third number, and the second has already set it
 program.c	1	return left < x->bank ? left : x->bank;	return left <= x->bank ? left : x->bank;	when they are equal it is the same number
 state.c	1	if (many > n) many = n;	if (many >= n) many = n;	when they are equal it is the same number
