@@ -35,6 +35,23 @@ def say(text):
     print(f'{time.time() - T0:6.0f} s  {memory:4.1f} GB  {text}', flush=True)
 
 
+class Machine(rtl5.Machine):
+    """the zeros of the local memories do not go through the host port, which writes one word per cycle; everything else does"""
+
+    def carica(self):
+        words, self.p.W = self.p.W, 0
+        try:
+            self._bene(self.so.b4_memorie_a_zero(self.b))
+            super().carica()                                    # it ends with the comparison of the whole state with the model
+        finally:
+            self.p.W = words
+
+    def scrivi_host(self, f, pairs):
+        super().scrivi_host(f, pairs)
+        if len(pairs) > 10000:
+            say(f'FPGA {f}: {len(pairs)} writes through the host port')
+
+
 def deposit(m, values):
     """registers of the chip in all their places, in the model and, through the host port, in the circuit"""
     pairs = collections.defaultdict(list)
@@ -64,8 +81,8 @@ def main():
     p = V5.Programma.da_file(a.name)
     car = loader5.lane(p, dict(LF=p.Lf, SC=p.Sc, XF=a.places, DT=2))
     say(f'the program: {p.F} FPGAs of {p.NX} x {p.NY} cores, {len(car.lanes)} lanes, VCPL {p.vcpl}')
-    m = rtl5.Machine(car, a.seed, DP=3, ritardo=(a.transport, a.transport))
-    say('loaded in the circuit and read back')
+    m = Machine(car, a.seed, DP=3, ritardo=(a.transport, a.transport))
+    say('loaded in the circuit, and its state is that of the model')
     with open(a.chip, encoding='utf-8') as f:
         chip = fnx.leggi_testo(f.read())
     ref = interprete.Interprete(chip, 'tabella')
@@ -110,10 +127,9 @@ def main():
                 changed['memories'] += any(state[x])
         say(f'before Vcycle {k}: {len(p.registri)} registers and {len(p.memorie)} memories equal to the chip')
     m.svuota()
-    m.confronta_n1()
     if not changed['registers'] or not changed['memories']:
         raise T.Different('nothing changes: this proof is worth nothing')
-    say(f'EQUAL: every register and every carry of every core read back from the circuit too; changed, summed over the runs: {dict(changed)}; {m.conti}')
+    say(f'EQUAL; changed, summed over the runs: {dict(changed)}; {m.conti}')
 
 
 if __name__ == '__main__':

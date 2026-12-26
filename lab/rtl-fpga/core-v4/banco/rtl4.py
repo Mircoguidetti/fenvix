@@ -25,7 +25,7 @@ CORSIA = [os.path.normpath(os.path.join(RADICE, '..', 'lane-circuit', 'rtl', x))
 I, U32, U64, P, L64 = ctypes.c_int, ctypes.c_uint32, ctypes.c_uint64, ctypes.c_void_p, ctypes.c_int64
 FUNZIONI = {'b4_nuovo': (P, [P, U64]), 'b4_errore_nuovo': (ctypes.c_char_p, []), 'b4_errore': (ctypes.c_char_p, [P]),
             'b4_libera': (None, [P]), 'b4_trasporto': (None, [P, I, I, I, ctypes.c_double, ctypes.c_double]),
-            'b4_scritture': (I, [P, I, P, P, ctypes.c_long]), 'b4_leggi': (I, [P, I, U32, P]),
+            'b4_scritture': (I, [P, I, P, P, ctypes.c_long]), 'b4_memorie_a_zero': (I, [P]), 'b4_leggi': (I, [P, I, U32, P]),
             'b4_corsa': (I, [P, U32, U32, I, P, ctypes.c_long, ctypes.c_long, U32, L64]),
             'b4_passa': (I, [P, L64]), 'b4_azzera': (I, [P, L64]), 'b4_svuota': (I, [P]), 'b4_confronta': (I, [P, I]),
             'b4_comando': (I, [P, I, L64, I, U32, U64]), 'b4_comando_letto': (U64, [P, I, P]),

@@ -644,6 +644,12 @@ void b4_trasporto(void *bb, int rmin, int rmax, int sfalsa, double p_tx, double 
 int b4_scritture(void *b, int f, const uint32_t *a, const uint64_t *d, long n) {
     return prova(b, [&](Banco &x) { for (long i = 0; i < n; i++) x.scrivi(f, a[i], d[i]); x.aspetta(f, "scrittura"); });
 }
+// zero in every word of the local memories without the port: for a machine of 306 cores with 32,768 words the load would be 10 million writes for each FPGA
+int b4_memorie_a_zero(void *b) {
+    return prova(b, [&](Banco &x) {
+        for (auto &f : x.s) for (int c = 0; c < NCO; c++) if (!senza_mem(c)) memset(const_cast<uint16_t *>(f.viste[c].mem), 0, WC * sizeof(uint16_t));
+    });
+}
 int b4_leggi(void *b, int f, uint32_t a, uint64_t *d) { return prova(b, [&](Banco &x) { *d = x.leggi(f, a); }); }
 int b4_corsa(void *b, uint32_t N, uint32_t maschera, int modo, const uint16_t *g, long ng, long pg, uint32_t numero, int64_t limite) {
     return prova(b, [&](Banco &x) { x.corsa(N, maschera, modo, g, ng, pg, numero, limite); });

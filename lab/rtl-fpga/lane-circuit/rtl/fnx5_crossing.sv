@@ -70,8 +70,9 @@ module fnx5_to_lane #(parameter int N = 9, parameter int SC = 4) (
       end
     end
   endgenerate
-  logic [7:0]  w_v [4:SC];                                  // 4: the OR of the clusters, then the registers in more
-  logic [23:0] w_d [4:SC][8];
+  // 4: the OR of the clusters, then the registers in more. They are there to shorten the wires: in a shift register of LUTs they would all be in one place
+  (* shreg_extract = "no" *) logic [7:0]  w_v [4:SC];
+  (* shreg_extract = "no" *) logic [23:0] w_d [4:SC][8];
   logic        e_4;
   always_ff @(posedge clk) begin : join_clusters
     logic two;
@@ -108,10 +109,17 @@ module fnx5_from_lane #(parameter int NX = 3, parameter int NY = 3, parameter in
   output logic [NX*NY-1:0] e_two
 );
   typedef struct packed { logic v; logic [7:0] x, y; logic [23:0] d; } message_t;
-  message_t w [4:SC][8];                                    // the registers in more, before the rows
-  always_comb for (int s = 0; s < 8; s++) w[4][s] = '{v: s_v[s], x: s_x[s], y: s_y[s], d: {s_rd[s], s_val[s]}};
-  always_ff @(posedge clk)
-    for (int k = 5; k <= SC; k++) for (int s = 0; s < 8; s++) w[k][s] <= w[k-1][s];
+  message_t w [8];                                          // what goes to the rows
+  if (SC > 4) begin : g_more                                // the registers in more, before the rows
+    (* shreg_extract = "no" *) message_t q [5:SC][8];
+    always_ff @(posedge clk) begin
+      for (int s = 0; s < 8; s++) q[5][s] <= '{v: s_v[s], x: s_x[s], y: s_y[s], d: {s_rd[s], s_val[s]}};
+      for (int k = 6; k <= SC; k++) for (int s = 0; s < 8; s++) q[k][s] <= q[k-1][s];
+    end
+    always_comb for (int s = 0; s < 8; s++) w[s] = q[SC][s];
+  end else begin : g_none
+    always_comb for (int s = 0; s < 8; s++) w[s] = '{v: s_v[s], x: s_x[s], y: s_y[s], d: {s_rd[s], s_val[s]}};
+  end
   generate
     for (genvar y = 0; y < NY; y++) begin : g_row
       (* keep = "true" *) logic [7:0] r_v;                  // 2: a copy for each row
@@ -119,7 +127,7 @@ module fnx5_from_lane #(parameter int NX = 3, parameter int NY = 3, parameter in
       (* keep = "true" *) logic [23:0] r_d [8], r_e [8];
       always_ff @(posedge clk)
         for (int s = 0; s < 8; s++) begin
-          r_v[s] <= w[SC][s].v && w[SC][s].y == 8'(y); r_x[s] <= w[SC][s].x; r_d[s] <= w[SC][s].d; r_e[s] <= r_d[s];
+          r_v[s] <= w[s].v && w[s].y == 8'(y); r_x[s] <= w[s].x; r_d[s] <= w[s].d; r_e[s] <= r_d[s];
         end
       for (genvar x = 0; x < NX; x++) begin : g_core
         logic       c_v;                                    // 3: is there one for this core, and of which slot

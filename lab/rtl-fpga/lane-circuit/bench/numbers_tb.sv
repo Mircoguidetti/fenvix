@@ -36,7 +36,7 @@ module numbers_tb #(parameter int NX = 18, parameter int LF = 4, parameter int S
     prep_fine <= 0; av <= 1; repeat (EACH) @(posedge clk);
     av <= 0; repeat (LF + 8) @(posedge clk);
     $display("NX %0d, LF %0d, step %0d: %0d SENDs seen, %0d wrong", NX, LF, STEP, seen, wrong);
-    if (wrong != 0 || seen != 8 * EACH) $display("NUMBERS WRONG");
+    if (wrong != 0 || seen != 8 * EACH) $display("BENCH WRONG");
     $finish;
   end
   int t = 0;                                                // cycle of issue of what is in the output registers

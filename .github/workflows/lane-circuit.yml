@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 14
+      max-parallel: 13
       matrix:
         command: ${{ fromJSON(needs.tools.outputs.commands) }}
     name: ${{ matrix.command }}
@@ -64,11 +64,22 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q autoconf bison
           DEST="$HOME/strumenti" bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/install.log" 2>&1 || { tail -20 "$RUNNER_TEMP/install.log"; exit 1; }
           python3.13 -m venv "$HOME/venv" && "$HOME/venv/bin/pip" install -q --only-binary :all: kahypar==1.3.7 numpy==2.2.6
+      - name: Yosys, and the files of AWS at the commit the project uses (only for the shell and the network)
+        if: ${{ !startsWith(matrix.command, 'core-v4/') && !contains(matrix.command, 'prove5') && !contains(matrix.command, 'compiled5') && !contains(matrix.command, 'faults5') }}
+        run: |
+          sudo apt-get install -y -q tcl
+          bash lab/rtl-fpga/fase3/f2/prendi_aws_cl.sh "$HOME/aws-fpga-f3"
+          git clone -q --filter=blob:none --no-checkout https://github.com/aws/aws-fpga.git "$HOME/aws-fpga"
+          git -C "$HOME/aws-fpga" sparse-checkout set sdk/userspace
+          git -C "$HOME/aws-fpga" checkout -q c0671419010779e0ebcc136987ba2c8fd167b063
+          python3 -m venv "$HOME/venv-yosys" && "$HOME/venv-yosys/bin/pip" install -q --only-binary :all: yowasp-yosys==0.72.0.0.post1310 yowasp-runtime==1.96 wasmtime==47.0.1 click==8.5.1 platformdirs==4.16.0
+          "$HOME/venv-yosys/bin/yowasp-yosys" -V      # the first start compiles it and writes a file: many at once break that file
       - name: ${{ matrix.command }}
         working-directory: lab/rtl-fpga
         run: |
           export DEST="$HOME/strumenti" FNX4_CARTELLA="$HOME/build" PYTHONDONTWRITEBYTECODE=1
           source "$DEST/ambiente.sh"
           export FNX_STRUMENTI="$DEST" FNX_KAHYPAR_INI="$DEST/dl/km1_kKaHyPar_sea20.ini"
+          export AWS_FPGA_CL="$HOME/aws-fpga-f3" AWS_FPGA="$HOME/aws-fpga" XCL_BUILD="$HOME/build-exchange" FNXK_BUILD="$HOME/build-clock" FNX_YOSYS="$HOME/venv-yosys/bin/yowasp-yosys"
           grep -m1 'model name' /proc/cpuinfo; nproc; verilator --version | grep -F 5.054
           "$HOME/venv/bin/python" -B ${{ matrix.command }}

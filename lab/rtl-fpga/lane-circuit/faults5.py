@@ -45,6 +45,7 @@ FAULTS = {
     'fields: FSHR reads c': (N, "5'd11, 5'd15, 5'd17", "5'd11, 5'd17", "5'd3, 5'd5, 5'd20:", "5'd3, 5'd5, 5'd20, 5'd15:"),
     'fields: SET reads a': (N, "default: fields = 4'b0000;", "default: fields = 4'b0001;"),
     'heads on when the engine is stopped': (N, "wire off = quiet[DP];", "wire off = 1'b0;"),
+    'heads off too early': (N, "wire off = quiet[DP];", "wire off = quiet[0];"),
     'heads off after the start': (N, "(DP+1)'({quiet, 1'b1}) : '0;", "(DP+1)'({quiet, 1'b1}) : (DP+1)'({quiet, 1'b0});"),
     'bank chosen by the field a of the slot before': (N, "bank[p] <= (p == 0 && !attivo) ? h_off[11:8] : at[11:8];", "bank[p] <= (p == 0 && !attivo) ? h_off[11:8] : p == 5 ? head[0][31+8 +: 4] : at[11:8];"),
     # ------------------------------------------------ the value that is being written
@@ -99,6 +100,8 @@ FAULTS = {
     'error: two messages of a group for a port': (X, "two |= (m & (m - 1'b1)) != 0;", "two |= 1'b0;"),
     'error: two messages of a cluster for a port': (X, "two |= any && g_v[g][p];", "two |= 1'b0;"),
     'error: two clusters for a port': (X, "two |= any && cl_v[c][p];", "two |= 1'b0;"),
+    'error: two XSENDs, only from two slots': (N, "(px[K] & (px[K] - 1'b1)) != 0;", "px[K][0] && px[K][5];"),
+    'error: two slots to a core, only the last': (M, "(lane_two[n] || (", "((lane_two[n] && n == N - 1) || ("),
     'error: two slots to a core': (X, "e_two[y*NX+x] <= (m & (m - 1'b1)) != 0;", "e_two[y*NX+x] <= 1'b0;"),
     'error: torus and lane together': (M, "(lane_two[n] || (lane_v[n] && arr_v[n]))", "lane_two[n]"),
     'error: of the lane not collected': (M, "if (LANE != 0) e_tutti |= e_lane;", ""),
@@ -112,11 +115,11 @@ FAULTS = {
     'cores to lane: the last group of a cluster': (X, "g < (c + 1) * C; g++", "g < (c + 1) * C - 1; g++"),
     'cores to lane: one cluster': (X, "for (int c = 0; c < NC; c++) begin two", "for (int c = 0; c < 1; c++) begin two"),
     'cores to lane: a register less': (X, "a_v = w_v[SC];", "a_v = w_v[4];"),
-    'lane to cores: row': (X, "w[SC][s].v && w[SC][s].y == 8'(y)", "w[SC][s].v"),
+    'lane to cores: row': (X, "w[s].v && w[s].y == 8'(y)", "w[s].v"),
     'lane to cores: column': (X, "m[s] = r_v[s] && r_x[s] == 8'(x);", "m[s] = r_v[s];"),
     'lane to cores: slot': (X, "m[7] | m[5] | m[3] | m[1]}", "m[5] | m[3] | m[1]}"),
     'lane to cores: the message one cycle before': (X, "<= r_e[c_i];", "<= r_d[c_i];"),
-    'lane to cores: a register less': (X, "w[k][s] <= w[k-1][s];", "w[k][s] <= w[4][s];"),
+    'lane to cores: a register less': (X, "q[k][s] <= q[k-1][s];", "q[k][s] <= q[5][s];"),
     # ------------------------------------------------ the core and the machine
     'core: a message for the lane goes into the torus': (C, "t1 = s1_lane ? 3'd7 : 3'd4;", "t1 = 3'd4;"),
     'core: port': (C, "{8'b0, s1_rd[10:8]}", "{8'b0, s1_rd[9:8], 1'b0}"),
@@ -143,6 +146,12 @@ FAULTS = {
     'host: length read as a function': (N, "r1_word <= h_off[5] ?", "r1_word <= 1'b0 ?"),
     'host: answer of the lane lost': (M, "if (LANE != 0) somma |= lane_h_rd;", ""),
     'host: the lane answers for another core': (M, "h_addr[30:20] == 11'(N);\n", "h_addr[30:20] >= 11'(N - 1);\n"),
+    # ------------------------------------------------ only a machine with more cores than those of the proofs would show them
+    'core: 8 bits of the number of the lane': (C, "testa[36:26] == 11'(LANE)", "testa[33:26] == 8'(LANE)"),
+    'core: 10 bits of the number of the lane': (C, "testa[36:26] == 11'(LANE)", "testa[35:26] == 10'(LANE)"),
+    'cores to lane: 40 clusters': (X, "for (int c = 0; c < NC; c++) begin two |= any && cl_v[c][p];", "for (int c = 0; c < NC && c < 40; c++) begin two |= any && cl_v[c][p];"),
+    'lane to cores: 6 bits of the column': (X, "r_x[s] == 8'(x);", "r_x[s][5:0] == 6'(x);"),
+    'lane to cores: 6 bits of the row': (X, "w[s].y == 8'(y)", "w[s].y[5:0] == 6'(y)"),
     'host: the lane answers for the machine': (M, "d_lane <= h_req && !rst && !h_addr[31] &&", "d_lane <= h_req && !rst &&"),
 }
 # Changes with no effect, each for a reason: they are not faults.
@@ -158,7 +167,9 @@ PROOFS += [(P.case_reset_stops_the_lane, (C0,)), (P.case_refused, (C0,)), (P.cas
 PROOFS += [(P.case_after_a_lane, (s, C0, bool(s % 2))) for s in range(6)] + [(P.case_same_cycles, (0, C0))]
 PROOFS += [(P.case_one_at_a_time, (C4,)), (P.case_errors, (C4, 'port, two groups')), (P.case_errors, (C4, 'port, two clusters'))]
 PROOFS += [(P.case_dense, (s, C4)) for s in range(4)] + [(P.case_one_at_a_time, (C2,))] + [(P.case_dense, (s, C2)) for s in range(6)] + [(P.case_random, (s, C2)) for s in range(6)]
-PROOFS += [(P.case_one_at_a_time, (C1,)), (P.case_dense, (1, C1)), (P.case_one_at_a_time, (C3,)), (P.case_dense, (3, C3)), (P.case_numbers, (18, 4, 1)), (P.case_numbers, (17, 5, 3))]
+PROOFS += [(P.case_one_at_a_time, (C1,)), (P.case_dense, (1, C1)), (P.case_one_at_a_time, (C3,)), (P.case_dense, (3, C3)), (P.case_numbers, (18, 4, 1)), (P.case_numbers, (17, 5, 3)),
+           (P.case_core_sends, (306,)), (P.case_core_sends, (2047,)), (P.case_crossings, (23, 89, 4)), (P.case_crossings, (255, 2, 5))]
+PROOFS += [(P.case_random, (64, C4))] + [(P.case_errors, (C0, w, (a, b))) for w in ('core', 'two XSENDs') for a, b in ((1, 2), (3, 7), (4, 6))]
 PROOFS += [(P.case_dense, (s, C0)) for s in range(6, 40)] + [(P.case_random, (s, C0)) for s in range(6, 40)]
 PROOFS += [(P.case_one_at_a_time, (P.WIDE,)), (P.case_dense, (9000, P.WIDE))]
 

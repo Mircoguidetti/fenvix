@@ -29,13 +29,13 @@ import prove_v5 as PV  # noqa: E402
 V5, K, C4 = loader5.V5, loader5.K, loader5.C4
 # shapes built: more registers on the crossing, a longer latency, few cores, cores that do not fill groups of 4 and clusters of 24, many registers in the machine
 CONF = [dict(NX=4, NY=3, L=5, Lf=4, Sc=4, DP=3, DT=2, XF=256), dict(NX=3, NY=2, L=14, Lf=4, Sc=4, DP=2), dict(NX=5, NY=1, L=8, Lf=6, Sc=7, DP=3, DT=2),
-        dict(NX=1, NY=1, L=5, Lf=4, Sc=5, DP=1), dict(NX=9, NY=3, L=6, Lf=5, Sc=4, DP=12, DT=3)]
+        dict(NX=1, NY=1, L=5, Lf=4, Sc=5, DP=1, LPC=1024), dict(NX=9, NY=3, L=6, Lf=5, Sc=4, DP=12, DT=3)]
 WIDE = dict(NX=10, NY=5, L=5, Lf=4, Sc=4, DP=3, DT=2, XF=256)     # 50 cores: three clusters
 CHECK = True                                                    # `faults5.py` turns it off: the programs are always the same
 
 
 def sizes(conf):
-    return dict({k: v for k, v in conf.items() if k in C4.LIMITI}, LF=conf['Lf'], SC=conf['Sc'])
+    return dict({k: v for k, v in conf.items() if k in C4.LIMITI or k == 'LPC'}, LF=conf['Lf'], SC=conf['Sc'])
 
 
 def machine(program, conf, seed, runs=2, **par):
@@ -274,26 +274,26 @@ def case_limits(conf, which):
     return done(m)
 
 
-def case_errors(conf, which):
-    """each error lights its bit, and no other: a wrong program is written on purpose"""
+def case_errors(conf, which, pair=(0, 5), port=6):
+    """each error lights its bit, and no other: a wrong program is written on purpose. `pair`: the two slots of a double message; `port`: of the lane"""
     n, L, Lf, Sc = conf['NX'] * conf['NY'], conf['L'], conf['Lf'], conf['Sc']
     doc, ist, data = PV.a_mano({}, {}, 60 + L + Sc, conf['NX'], conf['NY'], L=L, Lf=Lf, Sc=Sc, W=64, Cp=64)
     m = machine(V5.Programma(doc, ist, data), conf, 1)
     xf, base = m.car.lim['XF'], n
     core, slots, more, bit, vcpl = {}, {}, [], 3, m.p.vcpl
     if which == 'port':                                         # two cores of the same group of four, on the same port in the same cycle
-        core = {c: [(3, 'SEND', dict(core=n, rd=256 * 6 + c, a=0))] for c in (0, 1)}
+        core = {c: [(3, 'SEND', dict(core=n, rd=256 * port + c, a=0))] for c in (0, 1)}
     elif which == 'port, two groups':
         core = {c: [(3, 'SEND', dict(core=n, rd=256 * 6 + c, a=0))] for c in (0, 4)}
     elif which == 'port, two clusters':
         core = {c: [(3, 'SEND', dict(core=n, rd=256 * 6 + c, a=0))] for c in (0, 24)}
     elif which == 'core':                                       # two slots to the same core
-        slots = {s: [(3, 'SEND', dict(core=n - 1, rd=2000 + s, a=0))] for s in (2, 7)}
+        slots = {s: [(3, 'SEND', dict(core=(pair[1] * (pair[1] - 1) // 2 + pair[0]) % n, rd=2000 + s, a=0))] for s in pair}
     elif which == 'torus and lane':                             # core 0 to core 1 in one hop, and the lane in the same cycle
         first = max(0, Lf + Sc - L - 1)
         core, slots = {0: [(first, 'SEND', dict(core=1, rd=1800, a=0))]}, {4: [(first + L + 1 - Lf - Sc, 'SEND', dict(core=1, rd=1900, a=0))]}
     elif which == 'two XSENDs':
-        slots = {s: [(3, 'XSEND', dict(slot=s, a=0))] for s in (0, 5)}
+        slots = {s: [(3, 'XSEND', dict(slot=s, a=0))] for s in pair}
     elif which == 'empty':                                      # more words than cycles
         slots, bit, vcpl = {6: [(t, 'SET', dict(rd=3700, v=1)) for t in range(40)]}, 4, 30
     elif which == 'long':                                       # the period ends in the middle of a NOP
@@ -350,15 +350,32 @@ def case_refused(conf):
     return done(m)
 
 
-def case_numbers(NX, Lf, step):
-    """column and row of every core that a torus with NX columns can have, up to 2,047: the machines above have few cores. The lane alone (bench/numbers_tb.sv)"""
-    rtl = rtl5.rtl4.RTL if os.path.exists(os.path.join(rtl5.rtl4.RTL, 'fnx5_lane.sv')) else os.path.join(HERE, 'rtl')
+def _bench(top, sources, **par):
+    """a bench of `bench/`, with modules of the circuit and no machine around them -> what it saw"""
+    def path(x):
+        near = os.path.join(rtl5.rtl4.RTL, x)                       # a planted fault is there
+        return near if os.path.exists(near) else os.path.join(HERE, 'rtl', x)
     with tempfile.TemporaryDirectory(dir=os.environ.get('FNX4_TMP')) as d:
-        rtl5.rtl4._esegui(['verilator', '--binary', '-j', '1', '-Wno-fatal', '-Wno-lint', '--Mdir', d, f'-GNX={NX}', f'-GLF={Lf}', f'-GSTEP={step}', '--top-module', 'numbers_tb',
-                           os.path.join(rtl5.rtl4.RTL, 'fnx4.vlt'), os.path.join(rtl, 'fnx5_lane.sv'), os.path.join(HERE, 'bench', 'numbers_tb.sv'), '-o', 'numbers'])
-        text = subprocess.run([os.path.join(d, 'numbers')], capture_output=True, text=True).stdout
-    assert 'SENDs seen, 0 wrong' in text and 'NUMBERS WRONG' not in text, text[:300]
-    return dict(programs=1, SENDs=int(text.split(' SENDs seen')[0].split()[-1]))
+        rtl5.rtl4._esegui(['verilator', '--binary', '-j', '1', '-CFLAGS', '-O0', '-Wno-fatal', '-Wno-lint', '--Mdir', d, *(f'-G{k}={v}' for k, v in par.items()), '--top-module', top,
+                           path('fnx4.vlt'), rtl5.rtl4.FUORI[0], *map(path, sources), os.path.join(HERE, 'bench', top + '.sv'), '-o', 'bench'])
+        text = subprocess.run([os.path.join(d, 'bench')], capture_output=True, text=True, timeout=600).stdout
+    assert ' seen, 0 wrong' in text and 'BENCH WRONG' not in text, text[:300]
+    return dict(programs=1, messages=int(text.split(' seen, 0 wrong')[0].split()[-2]))
+
+
+def case_numbers(NX, Lf, step):
+    """column and row of every core that a torus with NX columns can have, up to 2,047: the machines above have few cores. The lane alone"""
+    return _bench('numbers_tb', ['fnx5_lane.sv'], NX=NX, LF=Lf, STEP=step)
+
+
+def case_crossings(NX, NY, Sc):
+    """the two crossings of a machine with up to 2,047 cores, with random messages in every cycle"""
+    return _bench('crossings_tb', ['fnx5_crossing.sv'], NX=NX, NY=NY, SC=Sc)
+
+
+def case_core_sends(lane):
+    """a core of a machine whose lane has this number: of the SENDs to every number up to 2,047 only that one goes to the lane"""
+    return _bench('core_tb', ['fnx4_alu.sv', 'fnx4_core.sv'], LANE=lane)
 
 
 ERRORS = ('port', 'core', 'torus and lane', 'two XSENDs', 'empty', 'long', 'full', 'dry')
@@ -382,8 +399,11 @@ def proofs(f=1.0):
     P['limits'] = [(case_limits, (c, w)) for c in (CONF[0], CONF[2]) for w in ('words', 'nops', 'short')]
     P['errors'] = [(case_errors, (c, w)) for c in (CONF[0], CONF[1], CONF[2]) for w in ERRORS] + \
         [(case_errors, (CONF[4], 'port, two groups')), (case_errors, (CONF[4], 'port, two clusters')), (case_errors, (WIDE, 'port, two clusters'))]
+    pairs = [(a, b) for b in range(8) for a in range(b)]
+    P['errors'] += [(case_errors, (CONF[0], w, x)) for w in ('core', 'two XSENDs') for x in pairs] + [(case_errors, (CONF[0], 'port', pairs[0], x)) for x in range(8)]
     P['refused'] = [(case_refused, (c,)) for c in CONF]
     P['core numbers'] = [(case_numbers, x) for x in ((18, 4, 1), (17, 5, 3), (1, 4, 1), (3, 4, 5), (7, 6, 1), (22, 4, 7), (100, 4, 1), (255, 7, 11))]
+    P['many cores'] = [(case_crossings, x) for x in ((18, 17, 4), (18, 17, 7), (23, 89, 4), (255, 2, 5), (7, 1, 6))] + [(case_core_sends, (x,)) for x in (1, 306, 1024, 2047)]
     return P
 
 
