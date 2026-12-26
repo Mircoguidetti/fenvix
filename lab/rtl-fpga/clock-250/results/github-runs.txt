@@ -251,3 +251,48 @@ success  five cl-v4-exchange python3 run_tests.py pair-k1-256
            ALL PASSED, part 0/1: pair-k1-256, 959 s
 success  new5 cl-v4-exchange python3 run_tests.py pair-k1-256
            ALL PASSED, part 0/1: pair-k1-256, 1020 s
+
+== run 51964736440, commit f63a56e08: 3 success, 4 failure
+failure  split5 cl-v4-clock python3 run_tests.py --mhz 200 cores rest
+           WRONG 200 MHz, sizes 0: does not build: verilator fallito:
+           WRONG 200 MHz, sizes 1: does not build: verilator fallito:
+           WRONG 200 MHz, sizes: 0 programs, 0 skipped (they do not compile for these sizes), 2 wrong, 0 cycles, 0 lots with the host
+           NOT PASSED, part 0/1: cores rest, 1083 s
+success  split5 cl-v4-exchange python3 run_tests.py --part 0/2 cores
+           ALL PASSED, part 0/2: cores, 91 s
+failure  split5 cl-v4-exchange python3 run_tests.py --part 0/2 rest
+           WRONG sizes 0: does not build: verilator fallito:
+           WRONG sizes: 0 programs, 0 skipped (they do not compile for these sizes), 1 wrong, 0 cycles, 0 lots with the host
+           NOT PASSED, part 0/2: rest, 305 s
+success  split5 cl-v4-exchange python3 run_tests.py --part 1/2 cores
+           ALL PASSED, part 1/2: cores, 79 s
+failure  split5 cl-v4-exchange python3 run_tests.py --part 1/2 rest
+           WRONG sizes 1: does not build: verilator fallito:
+           WRONG sizes: 0 programs, 0 skipped (they do not compile for these sizes), 1 wrong, 0 cycles, 0 lots with the host
+           NOT PASSED, part 1/2: rest, 227 s
+failure  split5 cl-v4-exchange python3 run_tests.py reset port form places whole
+           WRONG fault, a row at random when LLD and LST meet on it: 20 programs, 0 wrong (0 because the circuit differs), 9828 cycles, 5920 writes, 240 pairs of quarters, 42 s
+           NOT PASSED, part 0/1: reset port form places whole, 160 s
+success  split5 core-v4 python3 prove4.py
+           rifiuti: casi 5, programmi 5, cicli 24134, effetti 8400, pause 0, cicli_pausa 0, lotti 84, letture_n1 4, vcycle 12, scambio_max 0, pausa_max 0
+           2025 casi, 0 errori, 579 s
+
+== run 51966940161, commit 4d023c827: 8 success
+success  real clock-250 python3 tests/core_beside.py --seeds 40
+           ALL AS IT SHOULD BE
+success  split5 cl-v4-clock python3 run_tests.py --mhz 200 cores rest
+           ALL PASSED, part 0/1: cores rest, 1012 s
+success  split5 cl-v4-exchange python3 run_tests.py --part 0/2 cores
+           ALL PASSED, part 0/2: cores, 96 s
+success  split5 cl-v4-exchange python3 run_tests.py --part 0/2 rest
+           ALL PASSED, part 0/2: rest, 371 s
+success  split5 cl-v4-exchange python3 run_tests.py --part 1/2 cores
+           ALL PASSED, part 1/2: cores, 113 s
+success  split5 cl-v4-exchange python3 run_tests.py --part 1/2 rest
+           ALL PASSED, part 1/2: rest, 436 s
+success  split5 cl-v4-exchange python3 run_tests.py reset port form places whole random
+           ok    the host port of the machine: 150269 letture, 10979 avvii, comandi dopo l'avvio: 5381 rifiutati e 891 presi, 5836 reset
+           ALL PASSED, part 0/1: reset port form places whole random, 1065 s
+success  split5 core-v4 python3 prove4.py
+           rifiuti: casi 5, programmi 5, cicli 24134, effetti 8400, pause 0, cicli_pausa 0, lotti 84, letture_n1 4, vcycle 12, scambio_max 0, pausa_max 0
+           2025 casi, 0 errori, 436 s
