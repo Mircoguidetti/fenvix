@@ -40,7 +40,7 @@ class Graph:
     room = None   # how many nodes, besides constants, may still be made: only inside of `inner`
 
     def __init__(self):
-        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps = {}, 0, {}, {}
+        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps = {}, 0, {}, {}; self.leaves = {}
         self.holding, self.held = bytearray(), False   # for each node, 1 if one of its leaves is the old value of a latch ("held")
 
     def make(self, op, w, args=(), numbers=()):
@@ -289,6 +289,8 @@ class Graph:
 
     def support(self, node, memo=None, sampled=True):
         """leaves that a node depends on, elements of memories included; without `sampled`, not those that it reads only with $sampled"""
+        asked = memo is None and sampled   # the same thing is asked again and again of the signals that start processes
+        if asked and node in self.leaves: return set(self.leaves[node])
         out, seen, stack = set(), set() if memo is None else memo, [node]
         while stack:
             i = stack.pop()
@@ -296,6 +298,7 @@ class Graph:
             seen.add(i); op, _, args, _ = self.nodes[i]
             if op != "const" and (not args or op in ("aref", "memr")): out.add(i)
             if sampled or op != "sampled": stack += args
+        if asked and len(seen) > 200 and len(out) < 200: self.leaves[node] = frozenset(out)
         return out
 
     def touches(self, node, good, memo):

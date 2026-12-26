@@ -1,0 +1,2 @@
+
+module ti9(input clk, en, input [15:0] a, b, output logic [63:0] y, e); function automatic logic [79:0] rom(input logic [2:0] x); case(x) 0:rom=80'h11;1:rom=80'h22;2:rom=80'h33000000000000000000;3:rom=80'h44000000000000000044;4:rom=8'h55;5:rom=8'h66;6:rom=8'h77;default:rom=8'h88; endcase endfunction logic [79:0] s=rom(3); always_ff @(posedge clk) if(en) s<={5{a}}; assign y=s[79:16]; logic [79:0] r=80'h44000000000000000044; always_ff @(posedge clk) if(en) r<={5{a}}; assign e=r[79:16]; endmodule 

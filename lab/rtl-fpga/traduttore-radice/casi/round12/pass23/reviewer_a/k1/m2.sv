@@ -1,0 +1,2 @@
+//# m2
+module t(input clk, input rst, input [7:0] a, output logic [31:0] o); typedef struct packed {logic v; logic [2:0] id; logic [3:0] d;} e; e [3:0] q, n; logic [1:0] w, r; always_comb begin n = q; if (a[7]) n[w] = '{v:1, id:a[2:0], d:a[6:3]}; if (n[r].v) n[r].v = 0; end always_ff @(posedge clk or posedge rst) if (rst) begin q <= '0; w <= 0; r <= '1; end else begin q <= n; w <= w + a[7]; r <= r + 1'b1; end assign o = q; endmodule

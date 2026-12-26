@@ -1,0 +1,2 @@
+module t(input clk, input rst, input [63:0] d, input [31:0] a, output logic [63:0] o);
+logic [255:0][31:0] t; logic [255:0] v; logic [7:0] ix; logic h; always_comb begin h=0; ix=0; for (int i=0;i<256;i++) if (v[i] && t[i]==a) begin h=1; ix=i; end end always_ff @(posedge clk) if (rst) v<=0; else if (d[0]) begin t[d[15:8]]<=a; v[d[15:8]]<=1; end assign o={h,ix}; endmodule

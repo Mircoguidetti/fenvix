@@ -189,7 +189,7 @@ class Moment:
             if net.divided_up(v) and fired_once:
                 s = shares.setdefault(v, {}); x = net.next_value(p, v, 0)
                 for low, end in net.joined(p.runner.writes[v]):
-                    y = self.keep(seen.resolve(g.extract(x, low, end - low)), values, (set(), {})); s[low, end - low] = g.mux(f, g.replace(y, memo) if memo else y, g.extract(self.value(v, 0), low, end - low))
+                    y = self.keep(seen.resolve(g.extract(x, low, end - low)), values, (None, {})); s[low, end - low] = g.mux(f, g.replace(y, memo) if memo else y, g.extract(self.value(v, 0), low, end - low))
                 continue
             kept = set(), {}
             for k in net.elements(p, v):

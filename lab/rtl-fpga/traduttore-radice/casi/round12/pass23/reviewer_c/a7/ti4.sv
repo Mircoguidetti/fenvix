@@ -1,0 +1,2 @@
+package p4; localparam logic [7:0] T[8]='{8'h11,8'h22,8'h33,8'h44,8'h55,8'h66,8'h77,8'h88}; endpackage
+module ti4(input clk, en, input [15:0] a, b, output logic [63:0] y, e); logic [7:0] s=p4::T[3]; logic [7:0] m[4]='{p4::T[1],p4::T[2],p4::T[3],p4::T[4]}; always_ff @(posedge clk) begin if(en) s<=a; if(en) m[a[1:0]]<=b; end assign y={s,m[0],m[1],m[2],m[3]}; logic [39:0] r=40'h4422334455; always_ff @(posedge clk) if(en) begin r[39:32]<=a; r[31-8*a[1:0]-:8]<=b; end assign e=r; endmodule 

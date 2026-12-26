@@ -1,0 +1,2 @@
+interface if2(input clk); logic [7:0] v; endinterface
+module ti2(input clk, en, input [15:0] a, b, output logic [63:0] y, e); function automatic logic [7:0] rom(input logic [2:0] x); case(x) 0:rom=8'h11;1:rom=8'h22;2:rom=8'h33;3:rom=8'h44;4:rom=8'h55;5:rom=8'h66;6:rom=8'h77;default:rom=8'h88; endcase endfunction if2 u(clk); initial u.v=rom(3); always_ff @(posedge clk) if(en) u.v<=a; assign y=u.v; logic [7:0] r=8'h44; always_ff @(posedge clk) if(en) r<=a; assign e=r; endmodule 

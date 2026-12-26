@@ -1,0 +1,2 @@
+
+module ti8(input clk, en, input [15:0] a, b, output logic [63:0] y, e); function automatic logic [7:0] rom(input logic [2:0] x); case(x) 0:rom=8'h11;1:rom=8'h22;2:rom=8'h33;3:rom=8'h44;4:rom=8'h55;5:rom=8'h66;6:rom=8'h77;default:rom=8'h88; endcase endfunction static logic [7:0] s=rom(3); for(genvar g=0;g<4;g++) begin:G logic [7:0] s=rom(g); always_ff @(posedge clk) if(en) s<=a+g; assign y[8*g+:8]=s; logic [7:0] r=8'h11*(g+1); always_ff @(posedge clk) if(en) r<=a+g; assign e[8*g+:8]=r; end assign y[63:32]=0; assign e[63:32]=0; endmodule 

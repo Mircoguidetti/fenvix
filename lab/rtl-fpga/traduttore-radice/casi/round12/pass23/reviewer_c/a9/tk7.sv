@@ -1,0 +1,2 @@
+
+module tk7(input clk, en, input [15:0] a, b, output logic [63:0] y, e); logic signed [7:0] s; assign s=a; assign y=s>=-8'sd4&&s<=8'sd4; assign e=(a[7:0]<=4||a[7:0]>=8'hfc); endmodule 

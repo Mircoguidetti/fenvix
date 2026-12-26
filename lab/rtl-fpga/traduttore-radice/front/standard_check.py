@@ -1,6 +1,6 @@
 """Is there a remark wherever Verilator does not do what the standard says? Small circuits at random, in the forms where standard.py has to know it by itself; in each of them the same thing is written twice, the second time in a
 way that leaves nothing to be decided (one comparison for each value, a copy of the array, all the elements one by one), so that the right value is known without another simulator, also for what no other simulator reads.
-Usage: python3 standard_check.py KIND FIRST LAST: the seeds from FIRST to LAST. KIND: inside, array, list, sign, repeat, index, call, order, place, name, path, cast, early, default, or all. Every circuit where the two are not the same must have the remark. Exit 1 if one has not.
+Usage: python3 standard_check.py KIND FIRST LAST: the seeds from FIRST to LAST. KIND: inside, array, list, sign, repeat, index, call, order, place, name, path, cast, early, default, twice, truth, or all. Every circuit where the two are not the same must have the remark. Exit 1 if one has not.
 "Not needed": a remark where the two were always the same."""
 import os
 import random
@@ -26,7 +26,7 @@ def literal(w, s, v): return f"{w}'{'s' if s else ''}h{v:x}"
 
 class Inside:
     """`inside` and `case ... inside`: one == for each value, >= and <= for each range"""
-    says = ("`inside`", "case ... inside")
+    says = ("`inside`", "case ... inside", "`!(x inside {q})`")
     ports = {"x": "signed [3:0]", "y": "[3:0]", "p": "bit signed [2:0]", "q": "bit signed [3:0]", "u": "bit [4:0]", "c": ""}
 
     @staticmethod
@@ -40,8 +40,9 @@ class Inside:
             a = item()
             if r.random() < 0.45: b = item(); items.append(f"[{a}:{b}]"); right.append(f"({e} >= {a} && {e} <= {b})")
             else: items.append(a); right.append(f"({e} == {a})")
-        text = f"case ({e}) inside {', '.join(items)}: g = 1; default: g = 0; endcase" if r.random() < 0.5 else f"g = {e} inside {{{', '.join(items)}}};"
-        return f"always_comb begin {text} end assign h = {' || '.join(right)};"
+        form = f"{e} inside {{{', '.join(items)}}}"; ok = " || ".join(right)
+        text, ok = r.choice([(f"case ({e}) inside {', '.join(items)}: g = 1; default: g = 0; endcase", ok)] * 5 + [(f"g = {form};", ok)] * 2 + [(f"if ({form}) g = 1; else g = 0;", ok), (f"g = ({form}) ? 1 : 0;", ok), (f"g = !({form});", f"!({ok})"), (f"g = c && ({form});", f"c && ({ok})"), (f"g = {{{form}}} >> 0;", ok), (f"case (1'b1) {form}: g = 1; default: g = 0; endcase", ok)])   # also inside of something else
+        return f"always_comb begin {text} end assign h = {ok};"
 
 
 class Array:
@@ -126,6 +127,9 @@ class Sign:
             if k < 0.6: return f"({a} {r.choice(['<<<', '>>>', '>>'])} {r.randrange(1, 4)})", s
             b, z = make(deep - 1)
             return (f"(c ? {a} : {b})" if k < 0.7 else f"({a} {r.choice('+-*&|^')} {b})"), s and z
+        if r.random() < 0.3:   # a `case` is one expression with its items
+            a, s = make(2); b, z = make(2); bare = lambda e: e.replace("@", ""); full = lambda e: re.sub("@(.*?)@", lambda m: m[1] if s and z else f"$unsigned({m[1]})", e)   # noqa: E731
+            return f"logic v; always_comb case ({bare(a)}) {bare(b)}: v = 1; default: v = 0; endcase wire w = {full(a)} == {full(b)}; assign g = v != w; assign h = 0;"
         w = r.choice([4, 8, 12, 20]); a, s = make(3); return f"wire [{w - 1}:0] v = {a.replace('@', '')}; wire [{w - 1}:0] w = {re.sub('@(.*?)@', lambda m: m[1] if s else f'$unsigned({m[1]})', a)}; assign g = v != w; assign h = 0;"
 
 
@@ -392,7 +396,7 @@ class Early:
 
     @staticmethod
     def one(r, n):
-        ones = lambda w: (1 << w) - 1; turn = lambda x, w: x - (x >> w - 1 << w); outside = f"package p{n}; localparam int NOTHING{n} = 0; endpackage "; how = r.choice(["casez", "write", "array", "sum", "power", "inside", "joined", "import", "late", "plain"])   # noqa: E731
+        ones = lambda w: (1 << w) - 1; turn = lambda x, w: x - (x >> w - 1 << w); outside = f"package p{n}; localparam int NOTHING{n} = 0; endpackage "; how = r.choice(["casez", "write", "array", "read", "sum", "power", "inside", "joined", "import", "late", "plain"])   # noqa: E731
         if how == "joined":
             size = {f"A{k}": r.choice([None, None, 8, 16]) for k in range(3)}; value = {k: r.randrange(200) for k in size}; there = " ".join(f"{r.choice(['parameter', 'localparam'])} {k} = {value[k] if w is None else literal(w, False, value[k])};" for k, w in size.items())
             items = [r.choice(list(size)) for _ in range(r.choice([1, 2, 3, 4]))]; text = "{" + ", ".join(items) + "}"; v = 0
@@ -403,14 +407,17 @@ class Early:
         if how == "import":
             a, b, w, z = r.randrange(99), r.randrange(100, 200), r.choice([4, 8, 16]), r.choice([5, 9, 12]); inner = r.random() < 0.3; first, last = (f"import p{n}::*;", f"import q{n}::W;"); order = [first, last] if r.random() < 0.7 else [last, first]; use = "wire [W-1:0] o = '1;"
             return outside.replace("endpackage", f"localparam int W = {w}; localparam int V = {a}; endpackage") + f"package q{n}; localparam int W = {z}; localparam int V = {b}; endpackage ", (f"{order[0]} if (1) begin : k {order[1]} {use} assign g = 32'(o) != 32'd{ones(z if order[1] == last else z if order[0] == last and False else w)}; end" if inner and order[1] == last else f"{' '.join(order)} {use} assign g = 32'(o) != 32'd{ones(z)};") + " assign h = 0;"
-        if how == "late": a, b = r.randrange(1, 9), r.randrange(10, 20); early = r.random() < 0.5; mine = f"localparam int W{n} = {b};"; use = f"wire [31:0] o = W{n} + 1;"; return outside, f"localparam int W{n} = {a}; if (1) begin : k {use if early else mine} {mine if early else use} assign g = o != {(a if early else b) + 1}; end assign h = 0;"
+        if how == "late": a, b = r.randrange(1, 9), r.randrange(10, 20); early = r.random() < 0.5; mine = r.choice([f"localparam int W{n} = {b};", f"typedef enum int {{W{n} = {b}, V{n}}} e{n}_t;", f"import p{n}::*;", f"import p{n}::W{n};"]); outside = outside.replace("endpackage", f"localparam int W{n} = {b}; endpackage"); use = f"wire [31:0] o = W{n} + 1;"; return outside, f"localparam int W{n} = {a}; if (1) begin : k {use if early else mine} {mine if early else use} assign g = o != {(a if early else b) + 1}; end assign h = 0;"
         w = r.choice([4, 5, 6, 8]); x = r.getrandbits(w); out = 16
         if how == "casez":
             items, v = [], None
             for k in range(r.choice([1, 2, 3, 4])):
                 digits = "".join(r.choice("01??") if r.random() < 0.8 else str(x >> w - 1 - j & 1) for j in range(w)) if r.random() < 0.6 else f"{r.choice([x, r.getrandbits(w)]):0{w}b}"
                 items.append(f"{w}'b{digits}: f = {k + 1};"); v = k + 1 if v is None and all(d in "?" + str(x >> w - 1 - j & 1) for j, d in enumerate(digits)) else v
-            body = f"{r.choice(['casez', 'casez', 'casex'])} (x) {' '.join(items)} default: f = 9; endcase"; v = v or 9
+            body = f"{r.choice(['casez (x)', 'casez (x)', 'casex (x)', 'case (x) inside', 'case (x) inside'])} {' '.join(items)} default: f = 9; endcase"; v = v or 9
+        elif how == "read":
+            m = r.choice([3, 4, 5, 8]); start, rounds, k = r.randrange(-1, m + 1), r.randrange(1, m + 1), r.getrandbits(m); w = 8; v = sum(k >> i & 1 for i in range(start, start + rounds) if 0 <= i < m); guard = r.choice(["", "", f"i < {m} && i >= 0 && "])
+            body = f"logic [{m - 1}:0] v; v = {k}; f = 0; for (int i = {start}; i < {start + rounds}; i++) if ({guard}v[i]) f = f + 1;"
         elif how in ("write", "array"):
             m = r.choice([3, 4, 5, 8]); start, step, rounds = r.randrange(m + 2), r.choice([1, 1, 1, 2, -1]), r.randrange(1, m + 1); v = [0] * m
             for i in range(rounds):
@@ -425,8 +432,8 @@ class Early:
             for q, z, k in values: m = max(q, w); found |= ((turn(x, w) if sign and z else x) & ones(m)) == ((turn(k, q) if sign and z else k) & ones(m))
             body = f"logic {'signed ' * sign}[{w - 1}:0] s; s = x; f = s inside {{{', '.join(f'{q}{chr(39)}{z}d{k}' for q, z, k in values)}}};"; v = int(found)
         else: k = r.randrange(1, 6); body = r.choice([f"f = 0; while (x > {k}) begin f = f + 1; x = x >> 1; end", f"f = 0; for (int i = 0; i < {w}; i++) f = f + x[i];"]); v = bin(x).count("1") if "x[i]" in body else next(j for j in range(99) if x >> j <= k)
-        name = r.choice([f"p{n}::f", "f"]); text = f"function automatic logic [{out - 1}:0] f(input logic [{w - 1}:0] x); {body} endfunction"; before = outside.replace("endpackage", f"{text} endpackage") if name != "f" else outside; text = "" if name != "f" else text
-        there = r.choice([f"localparam logic [31:0] K = {name}({x}); assign g = K != {v};", f"if ({name}({x}) == {v}) assign g = 0; else assign g = 1;", f"localparam logic [31:0] K [2] = '{{{name}({x}), 0}}; assign g = K[c] != (c ? 0 : {v});", f"k{n} #(.P({name}({x}))) k(g);", *([f"wire [{name}({x}):0] o = '1; assign g = 64'(o) != 64'd{(1 << v + 1) - 1};"] if v < 40 else [])])
+        name = r.choice([f"p{n}::f", "f"]); named = r.random() < 0.3; text = f"function automatic logic [{out - 1}:0] f({'input logic [7:0] pad, ' * named}input logic [{w - 1}:0] x); {body} endfunction"; call = f"{name}(.x({x}), .pad(1))" if named else f"{name}({x})"; before = outside.replace("endpackage", f"{text} endpackage") if name != "f" else outside; text = "" if name != "f" else text
+        there = r.choice([f"localparam logic [31:0] K = {call}; assign g = K != {v};", f"if ({call} == {v}) assign g = 0; else assign g = 1;", f"localparam logic [31:0] K [2] = '{{{call}, 0}}; assign g = K[c] != (c ? 0 : {v});", f"k{n} #(.P({call})) k(g);", *([f"wire [{call}:0] o = '1; assign g = 64'(o) != 64'd{(1 << v + 1) - 1};"] if v < 40 and how != 'array' else [])])
         after = f" endmodule module k{n} #(parameter int P = 7000)(output g); assign g = P != {v};" if there.startswith("k") else ""
         return before, f"{text} {there} assign h = 0;{after}"
 
@@ -457,11 +464,102 @@ class Default:
         return f"package p{n}; {' '.join(decl)} localparam int NOTHING{n} = 0; endpackage ", f"{' '.join(mine)} wire [79:0] o; k{n} #(.P({x})) k(o); assign g = o != 80'h{e:x}; assign h = 0; endmodule module k{n} import p{n}::*; #(parameter {kind}P = {d})(output [79:0] o); assign o = {{{{80{{P < 0}}}}, P}};"
 
 
-KINDS = {x.__name__.lower(): x for x in (Inside, Array, List, Sign, Repeat, Index, Call, Order, Place, Name, Path, Cast, Early, Default)}
+class Twice:
+    """the same function written twice, or the same expression: one of the two is also worked out before the circuit is there (for a parameter, the condition of a `generate`), the other one only while the circuit runs. They have to be the same"""
+    says = ("worked out before", "`sum()`", "a power (**)", "`inside`", "case ... inside", "a `repeat`", "a cast to", "less bits than it", "past the end")
+    ports = {"x": "[15:0]", "b": "signed [7:0]", "n": "[2:0]"}
+
+    @staticmethod
+    def one(r, n):
+        def leaf(sign):
+            return r.choice(["b", "b", "b", "s", f"-{r.randrange(2, 9)}'sd{r.randrange(1, 9)}" if False else f"-4'sd{r.randrange(1, 8)}", f"8'sd{r.randrange(100)}"] if sign else ["x", "x", "x[7:0]", "x[15:8]", "n", "r", "b[6:0]", f"8'd{r.getrandbits(8)}", f"16'h{r.getrandbits(16):x}"])
+
+        def part(deep, sign):
+            """an expression, with a sign or without"""
+            k = r.randrange(12) if deep else 0; e = lambda s=sign: part(deep - 1, s)   # noqa: E731
+            if k < 3: return leaf(sign)
+            if k == 3: return f"({e()} {r.choice(['+', '-', '*', '&', '|', '^'])} {e()})"
+            if k == 4: return f"({e()} {r.choice(['>>>', '>>>', '<<', '>>'])} {r.choice(['1', '2', '3', 'n'])})"
+            if k == 5: return f"({e()} {r.choice('/%')} {r.choice(['3', '4', '7'])})" if sign else f"({e()} {r.choice('/%')} 8'd{r.choice([3, 7, 10])})"
+            if k in (6, 7, 8): return f"{r.choice([8, 12, 16, 16, 16, 32])}'({e()})" if k > 6 or sign else f"{r.choice([8, 16, 16, 32])}'({e(True)})"
+            if k == 9: return f"({test(deep - 1)} ? {e()} : {e()})"
+            if k == 10: return r.choice(["-", "~"]) + f"({e()})"
+            return f"$signed({e(False)})" if sign else r.choice([f"$unsigned({e(True)})", f"{{{e(False)}}}", f"16'({e(True)})"])
+
+        def test(deep):
+            k = r.randrange(8); sign = r.random() < 0.5
+            if k < 3: return f"({part(deep, sign)} {r.choice(['<', '>', '<=', '>=', '==', '!='])} {part(deep, sign)})"
+            if k == 3: return f"({r.choice(['b', 's'])} inside {{[-{r.randrange(1, 40)}:{r.randrange(1, 90)}]}})"
+            if k == 4: return f"(x[7:0] inside {{[{r.randrange(100)}:{r.randrange(100, 256)}], 8'h{r.getrandbits(8):x}}})"
+            if k == 5: return f"(n inside {{3'd{r.randrange(8)}, 3'b{r.choice('01?')}{r.choice('01')}?}})"
+            return r.choice(["x[3]", "b[7]", "(b < 0)", "!(b < 5)", "(&x[2:0])", "(x[1] && b > 3)"])
+
+        def some(deep):
+            k = r.randrange(13); e = part(2, r.random() < 0.3)
+            if k < 3: return f"r = {part(3, r.random() < 0.2)};"
+            if k == 3: return f"r {r.choice(['+=', '-=', '^=', '|='])} {r.choice([e, f'{r.choice([8, 12, 16])}' + chr(39) + f'({part(1, True)})'])};"
+            if k == 4: return f"s = {part(2, r.random() < 0.7)};"
+            if k == 5: return f"r[{r.choice(['7:0', '11:4', 'n +: 4', 'n + 8'])}] = {e};"
+            if k == 6: return f"m[n[0]] = {e}; r = r ^ {r.choice(['m[0]', 'm[1]', '16' + chr(39) + '(m[0] >>> 1)'])};"
+            if not deep: return f"r = r + {e};"
+            if k == 7: return f"if ({test(1)}) begin {some(deep - 1)} end else begin {some(deep - 1)} end"
+            digits = lambda: f"3'b{''.join(r.choice('01?') for _ in range(3))}"   # noqa: E731
+            if k == 8: return f"casez (n) {digits()}: begin {some(deep - 1)} end {digits()}: r = r + 1; default: r = ~r; endcase"
+            if k == 9: return f"case (n) inside {digits()}: begin {some(deep - 1)} end [3'd{r.randrange(3)}:3'd{r.randrange(3, 8)}]: r = r + 1; default: r = ~r; endcase"
+            if k == 10: return f"for (int i = 0; i < {r.choice(['3', 'n', '4'])}; i++) begin {some(deep - 1)} r = r + 16'(i); end"
+            if k == 11: return f"repeat ({r.choice(['n', '3', 'n + 3' + chr(39) + 'd1', 'n[1:0]'])}) begin {some(deep - 1)} end"
+            return f"case ({r.choice(['b', 's', 'x[1:0]', '1' + chr(39) + 'b1'])}) {r.choice(['0', '1', '-1'])}: begin {some(deep - 1)} end {r.choice(['2', '3'])}: r = r - 1; default: ; endcase" if r.random() < 0.7 else f"if ({test(1)}) return {e}; {some(deep - 1)}"
+        a, b, c = r.getrandbits(16), r.getrandbits(8), r.getrandbits(3); package = f"package p{n}; localparam int NOTHING{n} = 0; endpackage "
+        if r.random() < 0.25:   # an expression
+            e = part(3, r.random() < 0.2).replace("$signed", "signed'").replace("$unsigned", "unsigned'"); t = test(2) if r.random() < 0.5 else f"({e} {r.choice(['<', '>', '=='])} {part(1, False)})"; local = f"localparam logic [15:0] x = 16'h{a:x}; localparam logic signed [7:0] b = 8'sh{b:x}; localparam logic [2:0] n = {c}; localparam logic [15:0] r = 16'h{a ^ 0x5a5a:x}; localparam logic signed [11:0] s = 12'sh{a >> 3 & 0xfff:x};"
+            wires = f"wire [15:0] x = 16'h{a:x}; wire signed [7:0] b = 8'sh{b:x}; wire [2:0] n = {c}; wire [15:0] r = 16'h{a ^ 0x5a5a:x}; wire signed [11:0] s = 12'sh{a >> 3 & 0xfff:x};"
+            early = r.choice([f"if ({t}) assign v = 1; else assign v = 0;", f"case ({t}) 1: assign v = 1; default: assign v = 0; endcase", f"localparam logic K = {t}; assign v = K;", f"localparam K = {t} ? 5 : 6; assign v = K == 5;"])
+            return package, f"wire v, w; if (1) begin : early {local} {early} end if (1) begin : late {wires} assign w = {t}; end assign g = v != w; assign h = 0;"
+        body = " ".join(some(2) for _ in range(r.choice([1, 1, 1, 2, 3]))); of = lambda name: f"function automatic logic [15:0] {name}(input logic [15:0] x, input logic signed [7:0] b, input logic [2:0] n); logic [15:0] r; logic signed [11:0] s; logic signed [7:0] m [2]; r = 16'h1234; s = -5; m[0] = 3; m[1] = -3; {body} return r; endfunction"   # noqa: E731
+        call = f"{r.choice(['e'])}(16'h{a:x}, 8'sh{b:x}, 3'd{c})"; early = r.choice([f"localparam logic [15:0] K = {call};", f"localparam logic [15:0] K = {call};", f"wire [15:0] K; if ({call} > 16'h8000) assign K = {call}; else assign K = {call};"]); late = f"wire [15:0] y = 16'h{a:x}; wire signed [7:0] z = 8'sh{b:x}; wire [2:0] m = {c};"
+        return package, f"{of('e')} {of('l')} {early} {late} assign g = {r.choice(['e(x, b, n) != l(x, b, n)', 'K != l(y, z, m)', 'K != l(y, z, m) || e(x, b, n) != l(x, b, n)'])}; assign h = 0;"
+
+
+class Truth:
+    """something that is true or false (`inside`, ==?, !=?, ===, a comparison, a reduction, $onehot, ->), alone or put together with another one, in every place where the language asks for that. The right value is a wire of its own, written with
+    == and >= only"""
+    says = ("`inside`", "case ... inside", "`!(x inside {q})`", "=== or !==", "worked out before", "loses its sign", "their sign")
+    ports = {"x": "bit [3:0]", "y": "bit signed [3:0]", "p": "bit [3:0]", "q": "bit signed [3:0]", "i": "bit signed [31:0]", "l": "[3:0]", "c": ""}
+
+    @staticmethod
+    def one(r, n):
+        def form():
+            a = r.choice("xxyyl"); sign = a == "y"; b = r.choice("qq" if sign else "pp"); k = r.randrange(16); u = r.randrange(6); v = r.randrange(6, 15); low = r.randrange(1, 7); up = r.randrange(7)
+            ranged = (f"[-{low}:{up}]", f"({a} >= -{low} && {a} <= {up})") if sign else (f"[{u}:{v}]", f"({a} >= {u} && {a} <= {v})"); one = (f"{b}", f"({a} == {b})"); two = (f"4'{'s' * sign}d{up}", f"({a} == {up})"); wild = "".join(r.choice("01??") for _ in range(4)); mask = "".join("0" if z == "?" else "1" for z in wild); fits = f"(({'$unsigned(y)' if sign else a} & 4'b{mask}) == 4'b{wild.replace('?', '0')})"
+            if k < 6: chosen = r.sample([ranged, one, two] + ([] if sign else [(f"4'b{wild}", fits)]), r.choice([1, 1, 2, 3])); return f"({a} inside {{{', '.join(z for z, _ in chosen)}}})", "(" + " || ".join(z for _, z in chosen) + ")"
+            if k == 6: return f"({a} ==? {b})", f"({a} == {b})"
+            if k == 7: return f"({a} !=? {b})", f"({a} != {b})"
+            if k == 8: o = r.choice(["==?", "!=?"]); return f"({'x' if sign else a} {o} 4'b{wild})", ("!" * (o[0] == "!")) + fits.replace("$unsigned(y)", "x")
+            if k == 9: o = r.choice(["===", "!=="]); return f"({a} {o} {b})", f"({a} {o[:2]} {b})"
+            if k == 10: o = r.choice(["<", ">=", "<=", ">"]); return f"({a} {o} {b})", f"({a} {o} {b})"
+            if k == 11: return f"$onehot({a})", f"(({a}[0] + 32'd0) + {a}[1] + {a}[2] + {a}[3] == 1)"
+            if k == 12: return r.choice([(f"(&{a})", f"({a}[0] && {a}[1] && {a}[2] && {a}[3])"), (f"(^{a})", f"({a}[0] != {a}[1] != {a}[2] != {a}[3])"), (f"(~|{a})", f"({a}[3:0] == 4'd0)")])
+            if k == 13: o = r.choice(["->", "<->"]); return f"(c {o} ({a} == {b}))", f"(!c || ({a} == {b}))" if o == "->" else f"(c ? {a} == {b} : {a} != {b})"
+            if k == 14: return f"$countones({a}) > {r.randrange(1)}", f"({a}[3:0] != 4'd0)"
+            return f"$onehot0({a})", f"(({a}[0] + 32'd0) + {a}[1] + {a}[2] + {a}[3] <= 1)"
+        e, right = form()
+        if r.random() < 0.3: (f, more), o = form(), r.choice(["&&", "||", "&", "|", "^", "!="]); e, right = f"({e}) {o} ({f})", f"({right}) {o.replace('^', '!=')} ({more})"
+        place = r.randrange(26); more = ""
+        if r.random() < 0.3: e, right = r.choice(["!", "!" if place in (11, 15) else "~"]) + f"({e})", f"({right}) == 0"   # next to a number of 32 bits a ~ is another thing
+        text = [f"assign v = {e};", f"always_comb if ({e}) v = 1; else v = 0;", f"always_comb if ({e}) v = 0; else v = 1;", f"always_comb begin v = 0; if ({e}) v = 1; end", f"always_comb begin v = 1; if ({e}) begin end else v = 0; end", f"assign v = ({e}) ? 1 : 0;", f"assign v = ({e}) ? 1'b0 : 1'b1;", f"assign v = ({e}) ? 1'b1 : c;", f"assign v = ({e}) ? c : 1'b1;",
+            f"assign v = ({e}) ? c : 1'b0;", f"assign v = ({e}) ? 1'b0 : c;", f"assign v = ({e}) == 0;", f"assign v = ({e}) ^ 1'b1;", f"assign v = ({e}) ^ c;", f"always_comb case (1'b1) {e}: v = 1; default: v = 0; endcase", f"always_comb case ({e}) 0: v = 1; default: v = 0; endcase", f"always_comb begin v = 0; for (int k = 0; k < 1 && ({e}); k++) v = 1; end", f"always_comb begin automatic int k = 0; while (k < 2 && !({e})) k++; v = k == 0; end",
+            f"function automatic logic f(input bit z); return {e}; endfunction assign v = f(c);", f"function automatic logic f(input bit z); return z; endfunction assign v = f({e});", f"k{n} k(.a({e}), .b(v));", f"wire [2:0] z = {{1'b1, ({e}), 1'b0}}; assign v = z[1];", f"wire [1:0] z = {{2{{({e})}}}}; assign v = z[1] & z[0];", f"assign v = {{31'd0, ({e})}} + 32'd1 == 32'd2;", f"always_comb unique if ({e}) v = 1; else v = 0;", f"wire [7:0] z = ({e}) ? 8'd0 : 8'd1; assign v = z[0];"][place]
+        if place in (2, 6, 11, 12, 15, 25): right = f"!({right})"   # the opposite
+        if place in (7, 8, 9, 10, 13): right = [f"({right}) || c", f"!({right}) || c", f"({right}) && c", f"!({right}) && c", f"({right}) != c"][(7, 8, 9, 10, 13).index(place)]
+        if place == 20: more = f" endmodule module k{n}(input a, output b); assign b = a;"
+        return f"logic v; {text} wire w; assign w = {right}; assign g = v != w; assign h = 0;{more}"
+
+
+KINDS = {x.__name__.lower(): x for x in (Inside, Array, List, Sign, Repeat, Index, Call, Order, Place, Name, Path, Cast, Early, Default, Twice, Truth)}
 
 
 def run(kind, seed):
-    """(kind, seed, circuits where the two are not the same, how many have no remark: their text, remarks not needed, circuits that Verilator refuses)"""
+    """(kind, seed, circuits where the two are not the same, how many have no remark: their text, remarks not needed, circuits that Verilator refuses, or the translator)"""
     refused = set(); k, r, folder = KINDS[kind], random.Random(f"{kind}{seed}"), tempfile.mkdtemp(prefix="standard_"); one = lambda n, d: d if d.startswith("bit") else f"logic {d}"   # noqa: E731
     try:
         ports = ", ".join(f"input {one(n, d)} {n}" for n, d in k.ports.items()); made = [x if isinstance(x := k.one(r, n), tuple) else ("", x) for n in range(EACH)]   # what comes before the module, what is inside of it
@@ -469,14 +567,12 @@ def run(kind, seed):
         top = f"module top({ports}, output [{EACH - 1}:0] g, h); " + " ".join(f"t{n} i{n}({', '.join(k.ports)}, g[{n}], h[{n}]);" for n in range(EACH)) + " endmodule"; name = f"{folder}/t.sv"
         while True:
             with open(name, "w") as f: f.write("\n".join([*lines, top]) + "\n")
-            try: tree.verilator([name], "top", folder); break
-            except tree.NoReference as e:   # without that circuit, or without all of them if it does not say which one
-                bad = int(m[1]) - 1 if (m := re.search(r"/t\.sv:(\d+):", str(e))) else EACH
+            try: tree.verilator([name], "top", folder); t = tree.load(folder, ([name], "top", ())); _, net = netlist.translate(t, check.periods(netlist.clocks_of(t)[0])[0], lambda: tree.divisions([name], "top"), False, True); break
+            except (tree.NoReference, tree.Stop) as e:   # without that circuit, or without all of them if it does not say which one
+                bad = int(m[1]) - 1 if (m := re.search(r"(?:/t\.sv:|^line )(\d+):", str(e))) else EACH
                 if bad >= EACH: return kind, seed, 0, [], 0, EACH
                 refused.add(bad); lines[bad] = f"module t{bad}({ports}, output logic g, output h); assign g = 0; assign h = 0; endmodule"
-        t = tree.load(folder, ([name], "top", ()))
         noted = {int(x) - 1 for y in standard.against(t, False, EACH) if any(z in y for z in k.says) for x in re.findall(r"line (\d+)", y)}
-        _, net = netlist.translate(t, check.periods(netlist.clocks_of(t)[0])[0], lambda: tree.divisions([name], "top"), False, True)
         noted |= {int(x.partition("line ")[2]) - 1 for p in net.edge + net.comb + net.initial if p.runner for y, where in p.runner.against.items() if any(z in y for z in k.says) for x in where if x.startswith("line ")}
         noted |= {int(x.partition(":")[0][5:]) - 1 for x in net.notes() if x.startswith("line ") and any(z in x for z in k.says)}
         g = net.g; by_name = {n.split(".")[-1]: v for v, n in net.names.items() if v in net.outputs}; both = [net.free.resolve(g.make("ref", EACH, (), (by_name[x], 0))) for x in "gh"]; found = 0
@@ -493,7 +589,7 @@ def main(kind, first, last):
         for k, seed, bad, missed, more, refused in pool.map(run, *zip(*todo)):
             n = total.setdefault(k, [0] * 5); n[0] += EACH; n[4] += refused; n[1] += bad; n[2] += len(missed); n[3] += more
             for x in missed: print(f"WITHOUT A REMARK {k} {seed} | {x}")
-    for k, (n, bad, missed, more, refused) in total.items(): print(f"COUNT standard {k} | {n} circuits, {bad} where Verilator does not do what the standard says, without a remark: {missed}; remarks not needed: {more}; refused by Verilator: {refused}")
+    for k, (n, bad, missed, more, refused) in total.items(): print(f"COUNT standard {k} | {n} circuits, {bad} where Verilator does not do what the standard says, without a remark: {missed}; remarks not needed: {more}; refused: {refused}")
     sys.exit(any(x[2] for x in total.values()))
 
 

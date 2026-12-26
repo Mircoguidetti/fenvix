@@ -17,6 +17,8 @@ standard path 311270000 8
 standard cast 311280000 12
 standard early 311290000 12
 standard default 311295000 30
+standard twice 311220000 30
+standard truth 311230000 30
 typed all 311500000 150
 fuzz 6000 311300000 r_whole
 fuzz 6000 311400000 r_forms

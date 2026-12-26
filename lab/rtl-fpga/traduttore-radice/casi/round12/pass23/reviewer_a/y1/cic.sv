@@ -1,0 +1,2 @@
+//# cic
+module t(input clk, input signed [7:0] a, output signed [7:0] o); localparam R = 8, N = 2, B = 8 + N * $clog2(R); reg signed [B-1:0] i1 = 0, i2 = 0, d1 = 0, d2 = 0, c1, c2; reg [2:0] k = 0; reg signed [B-1:0] y = 0; always @* begin c1 = i2 - d1; c2 = c1 - d2; end always @(posedge clk) begin i1 <= i1 + a; i2 <= i2 + i1; k <= k + 1'b1; if (&k) begin d1 <= i2; d2 <= c1; y <= c2; end end assign o = y >>> (B - 8); endmodule

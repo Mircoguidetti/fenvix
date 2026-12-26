@@ -1,0 +1,2 @@
+module t(input clk, input rst, input [63:0] d, input [31:0] a, output logic [63:0] o);
+logic [63:0] r[32]; always_ff @(posedge clk) if (rst) for (int i=0;i<32;i++) r[i]<=0; else begin for (int b=0;b<8;b++) if (d[b]) r[a[4:0]][b*8 +: 8] <= d[b*8 +: 8]; if (a[31]) r[a[9:5]] <= d; end assign o = (a[14:10]==0 ? 0 : r[a[14:10]]) ^ r[a[19:15]] ^ r[a[24:20]]; endmodule

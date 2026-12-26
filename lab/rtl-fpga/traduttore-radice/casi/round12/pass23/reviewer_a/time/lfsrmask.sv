@@ -1,0 +1,3 @@
+module t(input clk, input [7:0] d, output logic [31:0] o);
+function automatic [95:0] m(input [31:0] ix); reg [63:0] st, dt; reg [63:0] ls [0:63]; reg [63:0] ld[0:63]; begin for (int i=0;i<64;i++) begin ls[i]=0; ls[i][i]=1; ld[i]=0; end for (int k=0;k<64;k++) begin st = ls[63]^ls[13]; dt = ld[63]^ld[13]^(64'h1<<k); for (int j=63;j>0;j--) begin ls[j]=ls[j-1]; ld[j]=ld[j-1]; end ls[0]=st; ld[0]=dt; end m = {ls[ix][47:0], ld[ix][47:0]}; end endfunction
+genvar g; wire [31:0] r; generate for (g=0; g<32; g++) begin: b localparam [95:0] M = m(g); assign r[g] = ^({o, o[15:0], d, d, o} & M); end endgenerate always_ff @(posedge clk) o <= r; endmodule

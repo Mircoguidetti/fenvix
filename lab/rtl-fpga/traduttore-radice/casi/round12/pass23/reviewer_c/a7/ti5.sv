@@ -1,0 +1,2 @@
+
+module ti5(input clk, en, input [15:0] a, b, output logic [63:0] y, e); localparam logic [7:0][7:0] T=64'h8877665544332211; logic [2:0] k=2; logic [7:0] s; initial begin s=T[k]; k=k+1; s=s^T[k]; end always_ff @(posedge clk) if(en) begin s<=T[a[2:0]]; k<=a; end assign y={k,s}; logic [7:0] r=8'h77; logic [2:0] j=3; always_ff @(posedge clk) if(en) begin r<=8'h11*(a[2:0]+1); j<=a; end assign e={j,r}; endmodule 

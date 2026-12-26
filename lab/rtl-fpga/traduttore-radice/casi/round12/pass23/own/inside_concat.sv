@@ -1,0 +1,1 @@
+module t(input logic signed [3:0] x, input logic [3:0] y, input bit signed [2:0] p, input bit signed [3:0] q, input bit [4:0] u, input logic  c, output logic g, output h); always_comb begin g = !({x} inside {q}); end assign h = !(({x} == q)); endmodule

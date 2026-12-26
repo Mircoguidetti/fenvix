@@ -1,0 +1,2 @@
+
+module ti6(input clk, en, input [15:0] a, b, output logic [63:0] y, e); function automatic logic [7:0] rom(input logic [2:0] x); case(x) 0:rom=8'h11;1:rom=8'h22;2:rom=8'h33;3:rom=8'h44;4:rom=8'h55;5:rom=8'h66;6:rom=8'h77;default:rom=8'h88; endcase endfunction logic [7:0] s; always_ff @(posedge clk) if(en) s<=rom(a[2:0]); initial s=rom(3); wire t=s[2]; logic [7:0] c=0; always_ff @(posedge t) c<=c+1; assign y=c; logic [7:0] r=8'h44,d=0; always_ff @(posedge clk) if(en) r<=8'h11*(a[2:0]+1); wire t2=r[2]; always_ff @(posedge t2) d<=d+1; assign e=d; endmodule 

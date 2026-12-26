@@ -15,7 +15,7 @@ import check  # noqa: E402
 import netlist  # noqa: E402
 import tree  # noqa: E402
 
-LIMIT, LEAST = 3.2, 5
+LIMIT, LEAST, BOTH = 3.2, 5, 4.6
 J = "\n".join
 REG = "module r(input clk, en, input [7:0] d, output logic [7:0] q); always_ff @(posedge clk) if (en) q <= d; endmodule\n"
 GATE = "module g(input clk, en, input [7:0] d, output logic [7:0] q); logic l; always_latch if (!clk) l = en; wire c = clk & l; always_ff @(posedge c) q <= d; endmodule\n"
@@ -33,7 +33,7 @@ def flat(body, n, out=8): return f"module t(input clk, input [63:0] a, input [31
 def behind(n, open_, clock, edge, start_from=""):
     """n signals that start a register, each one behind the same 20 n gates"""
     deep, last = 20 * n, range(20 * n); start = lambda i: f"if (c{i}) o[{i}] <= 0; else " if "or" in edge else ""   # noqa: E731
-    return flat(J([f" logic [63:0] s0{start_from}; always_ff @(posedge clk) s0 <= a;", *(f" wire w{i} = {f'w{i-3}' if i > 9 else f's0[{i}]'} {'&|^'[i % 3]} ~{f'w{i-7}' if i > 9 else f's0[{i + 9}]'};" for i in last),
+    return flat(J([f" /* gates */ logic [63:0] s0{start_from}; always_ff @(posedge clk) s0 <= a;", *(f" wire w{i} = {f'w{i-3}' if i > 9 else f's0[{i}]'} {'&|^'[i % 3]} ~{f'w{i-7}' if i > 9 else f's0[{i + 9}]'};" for i in last),
                    *(f" logic l{i}; always_latch {open_} l{i} = w{deep - 1 - i}; wire c{i} = {clock.format(i=i, j=deep - 1 - i)}; always_ff @({edge} c{i}) {start(i)}o[{i}] <= d[{i % 8}];" for i in range(n))]), n, n)
 
 
@@ -82,6 +82,7 @@ FAMILIES = {   # name: (first size, text of the circuit of this size)
     "rows written through a task": (250, lambda n: flat(J([f" logic [7:0] r [{n}]; task automatic k(input [7:0] x, output [7:0] y); y = x ^ 8'h5a; endtask", *(f" always_ff @(posedge clk) begin logic [7:0] z; k(d + 8'd{i % 200}, z); r[{i}] <= z; end" for i in range(n)), f" assign o = r[s % {n}];"]), n)),
     "constants in a row": (50, lambda n: flat(" localparam logic [31:0] S0 = 1; " + J(f" localparam logic [31:0] A{i} = S{i} ^ (S{i} << 13), B{i} = A{i} ^ (A{i} >> 17), S{i+1} = B{i} ^ (B{i} << 5);" for i in range(n)) + f" c #(.P(S{n})) u(clk, d, o); endmodule module c #(parameter P = 1)(input clk, input [7:0] d, output logic [7:0] q); always_ff @(posedge clk) q <= d ^ 8'(P);", n)),
     "a module inside of itself": (32, lambda n: flat(f" c #(.N({n})) u({{{n}{{d}}}}, o); endmodule module c #(parameter N = 1)(input [N*8-1:0] d, output [7:0] q); generate if (N == 1) assign q = d; else begin wire [7:0] x, y, z, w = 0; c #(.N(N/4 + (N < 4))) i(d[(N/4 + (N < 4))*8-1:0], x); c #(.N(N/2 - N/4 + 0*N)) j(d[N*8-1 -: (N/2 - N/4)*8], y); c #(.N((3*N)/4 - N/2 + (N < 4))) k(d[((3*N)/4 - N/2 + (N < 4))*8-1:0], z); assign q = x ^ y ^ z ^ w; end endgenerate", n)),
+    "a module inside of itself that hands on its width": (4, lambda n: flat(f" c #(.N(3), .W(8)) u(clk, d, o); endmodule module r #(parameter int WIDTH = 8)(input clk, input [WIDTH-1:0] d, output logic [WIDTH-1:0] q); always_ff @(posedge clk) q <= d; endmodule module c #(parameter N = 1, parameter W = 8, localparam T = {{W, 8'd1}})(input clk, input [W-1:0] d, output [W-1:0] q); generate if (N == 1) assign q = d; else begin wire [W-1:0] w [{n}]; " + J(f"if (N > {k + 1}) c #(.N(N - 1), .W(W)) i{k}(clk, d, w[{k}]); else assign w[{k}] = {k % 200}; " for k in range(n)) + f"r #(.WIDTH(W)) p(clk, w[0] ^ w[{n - 1}], q); end endgenerate", n)),
     "a function that fills a table": (64, lambda n: flat(f" function automatic logic [{8 * n - 1}:0] f(input int x); for (int i = 0; i < x; i++) for (int j = 0; j < 8; j++) f[8 * i + j] = (i * 7 >> j) & 1; endfunction localparam logic [{8 * n - 1}:0] T = f({n}); always_ff @(posedge clk) o <= T[s % {n} * 8 +: 8];", n)),
     "a function called for many parameters": (100, lambda n: flat(" function automatic logic [7:0] f(input int x); f = x; for (int i = 0; i < 8; i++) f[(i + x) % 8] = f[i] ^ x[i]; endfunction " + J(f" localparam logic [7:0] K{i} = f({i});" for i in range(n)) + " assign o = d" + "".join(f" ^ K{i}" for i in range(n)) + ";", n)),
     "a `unique if` with many conditions": (100, lambda n: flat(" always_comb begin o = 0; unique " + " else ".join(f"if (a[31:0] == {i} && s[3:0] != {i % 16} && d == {i % 256}) o = {i % 255};" for i in range(n)) + " end", n)),
@@ -102,13 +103,14 @@ def one(kind, n):
 
 def main(a):
     part, parts = map(int, a.pop(0).split("/")) if a and "/" in a[0] else (0, 1)
+    grow = {k: "gates */" in f[1](1) for k, f in FAMILIES.items()}   # n signals behind 20 n gates: twice of both is four times the work, not more
     jobs = int(a[0]) if a else 2; names = (a[1:] or list(FAMILIES))[part::parts]; slow = 0
     with ProcessPoolExecutor(jobs) as pool:
         work = {k: [(n, pool.submit(one, k, n)) for n in (FAMILIES[k][0] << s for s in range(3))] for k in names}
         for k, tries in work.items():
             found = [(n, f.result()) for n, f in tries]
             if any(isinstance(x, str) for _, x in found): print("STOP", k, [x for _, x in found if isinstance(x, str)][0], flush=True); slow += 1; continue
-            bad = [what for j, what in enumerate(("translation", "notes")) if found[2][1][j] > LEAST and found[2][1][j] > LIMIT * found[1][1][j]]; slow += bool(bad)
+            bad = [what for j, what in enumerate(("translation", "notes")) if found[2][1][j] > LEAST and found[2][1][j] > (BOTH if grow[k] else LIMIT) * found[1][1][j]]; slow += bool(bad)
             print("SLOW" if bad else "ok  ", k, *bad, "|", "; ".join(f"{n}: {x[0]:.1f} s and {x[1]:.1f} s" for n, x in found), flush=True)
     print("COUNT scale |", len(names), "families, too slow or stopped:", slow)
     return bool(slow)

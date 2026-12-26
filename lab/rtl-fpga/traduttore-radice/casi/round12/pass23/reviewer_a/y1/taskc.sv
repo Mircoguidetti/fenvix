@@ -1,0 +1,2 @@
+//# taskc
+module t(input clk, input [15:0] a, output reg [15:0] o, output [31:0] p); parameter N = 5; function integer lg(input integer v); begin v = v - 1; for (lg = 0; v > 0; lg = lg + 1) v = v >> 1; end endfunction localparam L = lg(N), M = lg(1000), Q = lg(1), R = lg(64); reg [L-1:0] c = 0; always @(posedge clk) begin c <= c == N - 1 ? 0 : c + 1; o <= a >> c; end assign p = {L[7:0], M[7:0], Q[7:0], R[7:0]} ^ lg(a); endmodule

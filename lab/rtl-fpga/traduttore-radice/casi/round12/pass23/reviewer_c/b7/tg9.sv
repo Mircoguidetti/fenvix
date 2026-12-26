@@ -1,0 +1,2 @@
+module q9 #(parameter int MIN=-8, MAX=7)(input signed [7:0] d, output logic signed [3:0] o, output logic sat); always_comb begin sat=!(d inside {[MIN:MAX]}); o=sat?(d<0?MIN:MAX):d; end endmodule
+module tg9(input clk, en, input [15:0] a, b, output logic [63:0] y, e); wire [3:0] o; wire s; q9 u(a[7:0],o,s); assign y={s,o}; wire g=(a[7:0]<=7||a[7:0]>=8'hf8); assign e={!g,g?a[3:0]:a[7]?4'h8:4'h7}; endmodule 

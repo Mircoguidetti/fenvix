@@ -1,0 +1,2 @@
+
+module ti10(input clk, en, input [15:0] a, b, output logic [63:0] y, e); function automatic logic [7:0] rom(input logic [2:0] x); case(x) 0:rom=8'h11;1:rom=8'h22;2:rom=8'h33;3:rom=8'h44;4:rom=8'h55;5:rom=8'h66;6:rom=8'h77;default:rom=8'h88; endcase endfunction logic [7:0] s; initial s=8'h44; always_latch if(en) s=rom(a[2:0]); assign y=s; logic [7:0] r=8'h44; always_latch if(en) r=8'h11*(a[2:0]+1); assign e=r; endmodule 

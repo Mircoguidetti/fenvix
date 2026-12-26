@@ -314,3 +314,31 @@ round12/pass22/reviewer_b/a6_d/w6.sv:t	Icarus: what is connected to a port is no
 round12/pass22/reviewer_b/b15_d/v2.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass22/reviewer_b/b5_d/g4.sv:t	Icarus: a `case` of a `generate` is not made as wide as its items before it is worked out
 round12/pass22/reviewer_b/b7_d/c5.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass23/reviewer_a/q1/b1.sv:t	Icarus loses the sign of `>>>` in a function that is worked out before the circuit
+round12/pass23/reviewer_b/p/u5.sv:t	Icarus takes a name of an `enum` that is declared later, for the standard and for Verilator it is the one of outside
+round12/pass23/reviewer_a/time3/param_chain.sv:t	Icarus: a parameter without a type keeps more bits than its expression has
+round12/pass23/reviewer_a/v2/fc2n.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass23/reviewer_a/time3/loose7.sv:t	Icarus: a parameter without a type keeps more bits than its expression has
+round12/pass23/reviewer_a/q1/b2.sv:t	Icarus loses the sign of `>>>` in a function that is worked out before the circuit
+round12/pass23/reviewer_a/v2/fc2m.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass23/reviewer_a/v1/fc.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass23/reviewer_b/lv1.sv:lv1	`{k, v[k]} = b`: Icarus uses the k from before the assignment, Verilator the new one; the standard does not say it in so many words
+round12/pass23/reviewer_a/q4/b5.sv:t	Icarus loses the sign of `>>>` in a function that is worked out before the circuit
+round12/pass23/reviewer_b/p/g15.sv:t	Icarus: a parameter without a type keeps more bits than its expression has
+round12/pass23/reviewer_b/p/g10.sv:t	Icarus loses the sign of a sum that has a comparison in it
+round12/pass23/reviewer_a/v1/fc2.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass23/reviewer_a/q4/b1.sv:t	Icarus loses the sign of `>>>` in a function that is worked out before the circuit
+round12/pass23/reviewer_b/p/lv_index_rev.sv:t	`{k, v[k]} = b`: Icarus uses the k from before the assignment, Verilator the new one; the standard does not say it in so many words
+round12/pass23/reviewer_b/p/foreach2.sv:t	Icarus: `foreach` on [3:0] goes from 0 to 3, for the standard from 3 to 0
+round12/pass23/reviewer_a/time3/loose5.sv:t	Icarus: a parameter without a type keeps more bits than its expression has
+round12/pass23/reviewer_b/p/lpcarry.sv:t	Icarus: a parameter without a type keeps more bits than its expression has
+round12/pass23/reviewer_a/q4/b6.sv:t	Icarus loses the sign of `>>>` in a function that is worked out before the circuit
+round12/pass23/reviewer_b/p/lv_index.sv:t	`{k, v[k]} = b`: Icarus uses the k from before the assignment, Verilator the new one; the standard does not say it in so many words
+round12/pass23/reviewer_a/c1/f5.sv:t	Icarus loses the sign of `>>>` in a function that is worked out before the circuit
+round12/pass23/reviewer_b/p/t8.sv:t	`{k, v[k]} = b`: Icarus uses the k from before the assignment, Verilator the new one; the standard does not say it in so many words
+round12/pass23/reviewer_b/p/g4.sv:t	Icarus: the value of a name of an `enum` is not made as wide as the `enum` before it is worked out
+round12/pass23/reviewer_a/q4/b4.sv:t	Icarus loses the sign of `>>>` in a function that is worked out before the circuit
+round12/pass23/reviewer_c/a8/tn1.sv:tn1	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass23/reviewer_b/p/typeparam.sv:t	Icarus: what $bits gives has no sign, for Verilator it is an integer
+round12/pass23/reviewer_c/a8/tn9.sv:tn9	Icarus: the value of a name of an `enum` is not made as wide as the `enum` before it is worked out
+round12/pass23/reviewer_b/p/port_signed_in_expr.sv:t	Icarus: what is connected to a port is not made as wide as the port before it is worked out

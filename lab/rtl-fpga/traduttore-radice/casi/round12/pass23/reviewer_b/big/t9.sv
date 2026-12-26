@@ -1,0 +1,1 @@
+module t(input [1023:0] a, b, output [1023:0] y, output [10:0] n); genvar g; for(g=0;g<1024;g++) assign y[g]=a[g]^b[(g*7+3)%1024]; logic [10:0] s; always_comb begin s=0; for(int k=0;k<1024;k++) s+=a[k]&b[k]; end assign n=s; endmodule

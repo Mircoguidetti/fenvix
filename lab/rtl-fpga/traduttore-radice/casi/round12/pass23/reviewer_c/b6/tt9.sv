@@ -1,0 +1,2 @@
+typedef enum logic [1:0] {A9,B9,C9} e9; typedef enum logic [1:0] {X9=2,Y9=0,Z9=1} f9; module p9 #(parameter type T=e9)(input [1:0] i, output [1:0] o); T t; assign t=T'(i); assign o=t.next; endmodule
+module tt9(input clk, en, input [15:0] a, b, output logic [63:0] y, e); wire [1:0] o,q; wire [1:0] z=a[1:0]==3?0:a[1:0]; p9 u(z,o); p9 #(.T(f9)) v(z,q); assign y={o,q}; assign e={z==0?2'd1:z==1?2'd2:2'd0,z==2?2'd0:z==0?2'd1:2'd2}; endmodule 

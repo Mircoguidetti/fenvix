@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] d, output logic [31:0] c); function automatic logic [31:0] crc(logic [31:0] s, logic [63:0] x); for(int i=63;i>=0;i--) s={s[30:0],1'b0}^({32{s[31]^x[i]}}&32'h04c11db7); return s; endfunction always_ff @(posedge clk) c<=crc(c,d); endmodule

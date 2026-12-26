@@ -1,0 +1,2 @@
+
+module ti3(input clk, en, input [15:0] a, b, output logic [63:0] y, e); logic [7:0] t; logic [2:0] i=5; always_comb case(i) 0:t=8'h11;1:t=8'h22;2:t=8'h33;3:t=8'h44;4:t=8'h55;5:t=8'h66;6:t=8'h77;default:t=8'h88; endcase logic [7:0] s; initial s=8'h66; always_ff @(posedge clk) begin i<=a; s<=t; end assign y=s; logic [7:0] r=8'h66,q=8'h66; always_ff @(posedge clk) begin r<=8'h11*(a[2:0]+1); q<=r; end assign e=q; endmodule 

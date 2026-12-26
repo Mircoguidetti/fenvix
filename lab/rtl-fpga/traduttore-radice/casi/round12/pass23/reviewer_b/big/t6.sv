@@ -1,0 +1,1 @@
+module c #(parameter D=1)(input [31:0] a, output [31:0] y); if (D==0) assign y=a+1; else begin wire [31:0] p,q; c #(D-1) x(a,p); c #(D-1) z(a^D,q); assign y=p+q; end endmodule module t(input [31:0] a, output [31:0] y); c #(9) u(a,y); endmodule

@@ -1,0 +1,3 @@
+module t(input clk, input [7:0] d, output logic [31:0] o);
+function automatic [65535:0] mk(input int n); int x; x = n; for (int i=0;i<4096;i++) begin x = (x * 1103515245 + 12345); mk[i*16 +: 16] = 16'(x >> 8); end endfunction
+localparam [65535:0] A = mk(1), B = mk(2), C = mk(3), E = mk(4); always_ff @(posedge clk) o <= {A[{o[3:0],d,4'b0} +: 16], B[{o[3:0],d,4'b0} +: 16]} ^ {C[{o[3:0],d,4'b0} +: 16], E[{o[3:0],d,4'b0} +: 16]}; endmodule
