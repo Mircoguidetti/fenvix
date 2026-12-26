@@ -1,9 +1,9 @@
 # Più divisioni di lr10 fra le 8 FPGA: risultati (26/12/2026)
 
-**Resta la divisione di oggi, `words-1`, con e senza corsia.** La migliore delle nuove, `time2-3-0.005`, con la corsia è più veloce in tutte le otto prove fatte, ma di poco: da 0,8% a 3,3%. La soglia del 2%, scritta prima, andava superata due volte, e non succede.
+**Resta la divisione di oggi, `words-1`, con e senza corsia.** La migliore delle nuove, `time2-3-0.005`, con la corsia e lo scambio previsto (1.919 cicli) è più veloce in tutte le otto prove fatte, ma di poco: da 0,8% a 3,3%. La soglia del 2%, scritta prima, andava superata due volte, e non succede.
 - **Con la corsia:** +2,2% sui semi 1-3, +1,3% sui semi 4-6. Tenendo il seme migliore per ogni FPGA: +0,9% e +3,3%.
 - **Il programma più corto con le istruzioni di oggi** è suo: 1.999 cicli, 6,27 volte Verilator a 250 MHz (STIMATO). Il più corto di `words-1` fa 2.046 cicli, 6,12 volte.
-- **Quel guadagno però vale solo con uno scambio veloce.** Il programma da 1.999 cicli regge uno scambio fino a 1.971 cicli; sul circuito della corsia, in simulazione, se ne sono visti 2.240 (`../lane-circuit/RISULTATI.md`). Con lo scambio lento (2.700) il guadagno è di 0-1,7%.
+- **Quel guadagno però vale solo con uno scambio veloce.** Il programma da 1.999 cicli regge uno scambio fino a 1.971 cicli; sul circuito della corsia, in simulazione, se ne sono visti 2.240 (`../lane-circuit/RISULTATI.md`). Con lo scambio lento (2.700) il guadagno è, come mediana, 1,7% e 0,7%, e zero con il seme migliore per ogni FPGA.
 - **Senza corsia** `words-1` è la migliore: `time2-3-0.005` è più lenta dell'1,8% e del 4,5%.
 
 **Cosa vendiamo e a chi** (`../PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di chip. Qui non ci sono numeri di mercato. Spesa: 0 €.
@@ -86,4 +86,4 @@ Skill gstack: `plan-eng-review` sul piano e sull'aggiunta (`gstack/01`, `04`), `
 | Codice (`gstack/03`) | 0 | 0 | 3 | 2 | pulito |
 | Risultati, giro 1 (`gstack/05`) | 0 | 0 | 3 | 4 | pulito, tutto corretto |
 | Risultati, giro 2 (`gstack/05`) | 0 | 0 | 2 | 1 | pulito, tutto corretto |
-@@ULTIMO@@
+| Risultati, giro 3 (`gstack/05`) | 0 | 0 | 0 | 2 | pulito: due parole precisate, senza un altro giro |

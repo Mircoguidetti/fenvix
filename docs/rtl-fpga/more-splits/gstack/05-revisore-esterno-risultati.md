@@ -20,4 +20,6 @@ Un'altra istanza di Claude, con solo i file e le domande. Ha rifatto tutti i con
 | MEDIO | "il programma più corto mai fatto": un altro lavoro ne ha uno da 1.856 cicli, con istruzioni nuove del core | scritto "con le istruzioni di oggi" |
 | MEDIO | il circuito della corsia ora c'è, e lì lo scambio arriva a 2.240 cicli | scritto, anche in cima: conta per il guadagno |
 | BASSO | "la più lenta è sempre la 1" e gli intervalli valgono sui semi 1-6 con la corsia | scritto |
-@@GIRO3@@
+
+## Giro 3, sulle correzioni: 0 critici, 0 alti, 0 medi, 2 bassi. Pulito
+Due frasi in cima da precisare: "più veloce in tutte le otto prove" vale con lo scambio 1.919, e i guadagni con lo scambio 2.700 sono mediane. Corrette come proposto dal revisore. Restano solo dettagli di parole, quindi non si fa un altro giro uguale.
