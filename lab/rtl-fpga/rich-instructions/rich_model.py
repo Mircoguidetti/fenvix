@@ -6,7 +6,7 @@
     m = machine(p)                                 the reference machine, `modello_v5` or `modello_v4`: every rule looked at while it runs
     m = Fast(doc, words, data)                     like `multi-fpga/fast_multi.Machine`, for a chip as big as lr10
 
-    rich_model.py CHIP.fnx NAME [--cycles 30] [--seed 1] [--every 10]     NAME against the chip it comes from, from random states: every output, register and memory of
+    rich_model.py CHIP.fnx NAME [--cycles 30] [--seed 1] [--every 10] [--held FILE]     NAME against the chip it comes from, from random states: every output, register and memory of
                                                                           every cycle (it is `multi-fpga/run_chip.py`)
 Outside this file `isa` = 6 is written with `isa_today` = 4, 5, 104 or 105: the program without its steps. A loader of today refuses 6, and does not find the file of the words."""
 import argparse
@@ -139,17 +139,17 @@ class Fast(FAST.Machine):
         return cls(*read_files(name))
 
 
-def run_program(name, out, cycles, seed, every):
+def run_program(name, out, cycles, seed, every, held):
     """`run_chip.program` with this machine; a function of this file, because the run is in a process of its own"""
     run_chip.fast_multi = types.SimpleNamespace(Machine=Fast)
-    run_chip.program(name, out, cycles, seed, every, {})
+    run_chip.program(name, out, cycles, seed, every, held)
 
 
-def against_the_chip(chip, name, cycles, seed, every, removed):
+def against_the_chip(chip, name, cycles, seed, every, removed, held={}):
     """raises `esegui.Diverso` at the first difference"""
     with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(name))) as d:
         files = [os.path.join(d, n) for n in ('program', 'chip')]
-        for f, args in ((run_program, (name, files[0], cycles, seed, every)), (run_chip.chip, (chip, files[1], cycles, seed, every, {}))):
+        for f, args in ((run_program, (name, files[0], cycles, seed, every, held)), (run_chip.chip, (chip, files[1], cycles, seed, every, held))):
             t, run = time.time(), multiprocessing.get_context('spawn').Process(target=f, args=args)
             run.start()
             run.join()
@@ -166,14 +166,16 @@ def main():
     a.add_argument('--cycles', type=int, default=30)
     a.add_argument('--seed', type=int, default=1)
     a.add_argument('--every', type=int, default=10)
+    a.add_argument('--held', help='{name: value} of the inputs and registers that keep that value, as in run_chip.py')
     x = a.parse_args()
+    held = json.load(open(x.held, encoding='utf-8')) if x.held else {}
     with open(x.chip, encoding='utf-8') as f:
         if fnx.leggi_testo(f.read(), images=True).images:
             sys.exit('memories with a first content: this comparison cannot be made')
     with open(x.name + '.removed.txt', encoding='utf-8') as f:
         removed = set(f.read().split('\n')) - {''}
     try:
-        print('EQUAL to the interpreter at every cycle:', against_the_chip(x.chip, x.name, x.cycles, x.seed, x.every, removed))
+        print('EQUAL to the interpreter at every cycle:', against_the_chip(x.chip, x.name, x.cycles, x.seed, x.every, removed, held))
     except (esegui.Diverso, CheckFailed) as e:
         sys.exit(f'DIFFERENT: {e}')
 
