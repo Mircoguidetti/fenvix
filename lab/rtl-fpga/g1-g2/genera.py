@@ -1156,6 +1156,8 @@ const char *fnxg_moves_why(void *) {{ return "stub"; }}
 int fnxg_moves_change(void *, int, int, int) {{ return 0; }}
 int fnxg_moves_open(void *, int, int, int) {{ return 0; }}
 int fnxg_moves_reads(void *, int) {{ return 0; }}
+int fnxg_moves_reset(void *, int, int, int, int) {{ return 0; }}
+int fnxg_moves_gone(void *, int, int, int, int) {{ return 0; }}
 int fnxg_moves_tick(void *) {{ return 0; }}
 int fnxg_moves_edge(void *, int, int, int) {{ return 0; }}
 int fnxg_moves_missing(void *, int) {{ return 0; }}
@@ -2016,7 +2018,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
             if backdoor else []),
           '  chandle fnx_g;',
           '  string fnx_file;',
-          '  int unsigned fnx_edges = 0, fnx_edges_done = 0;']
+          f'  {"longint" if multi else "int"} unsigned fnx_edges = 0, fnx_edges_done = 0;']
     if direttive is not None and direttive.checks:
         r += ['  // The text each macro of the chip gives where the chip uses it (see directives.py)', f'`ifndef {OTHER}',
               *direttive.compared(), '`endif']

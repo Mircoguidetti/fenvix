@@ -233,6 +233,8 @@ struct Moves {
     struct Clock { std::string name; long half, next; int level = 0; };
     std::vector<Input> inputs;
     std::vector<Clock> clocks;
+    struct Given { bool open = false; int number = 0; };        // open: the chip took the values of the reset, and no tick has read it active yet
+    std::vector<Given> given;           // for each reset
     std::string calendar, why;
     int ticks = 0, steps = 0;
     long now = -1, edges = -1;          // the base tick of the last step, and its edges: bit 2 * clock, + 1 if it falls
@@ -296,6 +298,33 @@ int fnxg_moves_open(void *mm, int k, int changes, int later) {
 int fnxg_moves_reads(void *mm, int k) {
     Moves &m = *(Moves *)mm;
     return (m.inputs[k].edges & m.edges) != 0;
+}
+
+// the edge of reset k (input i) gave its values to the registers; sampled: the last tick read it active; ticks: the number that came back
+// -> the number of this edge. Its race with a tick is also in fnxg_moves_change, but at time 0 Verilator does not run an `always @(edge x)`
+// for what an `initial` changed, and it does run an `always @(posedge x)`
+int fnxg_moves_reset(void *mm, int k, int i, int sampled, int ticks) {
+    Moves &m = *(Moves *)mm;
+    if (m.given.size() <= (size_t)k) m.given.resize(k + 1);
+    Moves::Given &g = m.given[k];
+    if (m.ticks != ticks && m.inputs[i].kind == 'R') return m.race(m.inputs[i]);
+    if (!sampled || m.ticks == ticks) g.open = true;        // else a tick of this same instant read it active
+    return g.number = following(g.number);
+}
+
+// before a tick: did reset k give its values in this same instant (number: the one that came back), or is it gone without a tick that read
+// it, whatever the bench did in between (`#0`, one instant, no time at all)? Up to here the ports are the ones of the chip. Before the
+// first tick the wrapper has its own rules for the second question
+int fnxg_moves_gone(void *mm, int k, int i, int active, int number) {
+    Moves &m = *(Moves *)mm;
+    if (m.given.size() <= (size_t)k) return 0;
+    Moves::Given &g = m.given[k];
+    if (g.number != number && m.inputs[i].kind == 'R') return m.race(m.inputs[i]);
+    bool open = g.open;
+    g.open = false;
+    if (!open || active || !m.ticks) return 0;
+    return m.stop("an asynchronous reset was given and taken away with no active edge of the clocks in between: the engine does not see a pulse "
+                  "that no edge sees");
 }
 
 int fnxg_moves_tick(void *mm) {

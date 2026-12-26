@@ -51,12 +51,19 @@ def bench(top, k):
                                 # one time in `rare`, and in most of the runs only some of the forms, so that many runs reach the end
                                 f'      if (w{j}[7:0] % rare == 0) case (one >= 0 ? one : w{j}[15:8] % {len(lines)})',
                                 *(f'        {i}: if (forms[{i}]) {x.replace("v[", f"v{j}[")}' for i, x in enumerate(lines)), '      endcase', '      #5;', '    end', '  end']))
+    # blocks that answer an edge of a reset or a change of an output in the same instant, in one run of four
+    for i, (n, _low) in enumerate(resets):
+        for j, (edge, how) in enumerate([('posedge', '#0 '), ('negedge', '#0 '), ('posedge', ''), ('negedge', ''), ('posedge', '<='), ('negedge', '<=')]):
+            does = f'{n} <= !{n}' if how == '<=' else f'{how}{n} = !{n}'
+            parts.append(f'  always @({edge} {n}) if (echo == {8 * i + j}) {does};')
+        for j, y in enumerate(outputs[:2]):
+            parts.append(f'  always @({y}) if (echo == {8 * i + 6 + j}) {n} = !{n};')
     r.shuffle(parts)
     start = ' '.join(f'if (z[{i}]) {n} = 1;' for i, (n, _l) in enumerate(resets))
     return '\n'.join(['`timescale 1ns/1ns', 'module tb;', *(f'  reg [{w - 1}:0] {n} = 0;' for n, w in ports if n not in outputs), *(f'  wire [7:0] {n};' for n in outputs),
                       f'  {top} dut({", ".join(f".{n}({n})" for n, _w in ports)});', f'  watch w({", ".join(f".{n}({n})" for n, _w in ports)});',
-                      '  integer seed, z, rare, one = -1; reg [63:0] forms;',
-                      '  initial begin if (!$value$plusargs("seed=%d", seed)) seed = 1; z = seed * 77; z = $random(z); rare = 4 + z[13:8]; forms = {$random(z), $random(z)};',
+                      '  integer seed, z, rare, one = -1, echo = -1; reg [63:0] forms;',
+                      f'  initial begin if (!$value$plusargs("seed=%d", seed)) seed = 1; z = seed * 77; z = $random(z); rare = 4 + z[13:8]; if (z[7:6] == 0) echo = z[5:0] % {8 * len(resets)}; forms = {{$random(z), $random(z)}};',
                       f'    if (z[20]) forms = forms & {{$random(z), $random(z)}};',
                       # half of the runs do one thing only, again and again, and no other thing stops them before
                       f'    if (z[21]) begin forms = 64\'d1 << (z[30:22] % {len(lines)}); one = z[30:22] % {len(lines)}; rare = 2 + z[13:8] % 8; end {start} end',

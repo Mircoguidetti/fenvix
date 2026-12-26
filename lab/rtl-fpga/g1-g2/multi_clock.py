@@ -374,7 +374,10 @@ def expected(n):
 MOVES = ('chandle fnxg_moves(input string fnx_inputs, input string fnx_clocks)', 'string fnxg_moves_why(input chandle fnx_m)',
          'int fnxg_moves_change(input chandle fnx_m, input int fnx_k, input int fnx_same, input int fnx_ticks)',
          'int fnxg_moves_open(input chandle fnx_m, input int fnx_k, input int fnx_changes, input int fnx_later)',
-         'int fnxg_moves_reads(input chandle fnx_m, input int fnx_k)', 'int fnxg_moves_tick(input chandle fnx_m)', 'int fnxg_moves_edge(input chandle fnx_m, input int fnx_k, input int fnx_v, input int fnx_steps)',
+         'int fnxg_moves_reads(input chandle fnx_m, input int fnx_k)',
+         'int fnxg_moves_reset(input chandle fnx_m, input int fnx_k, input int fnx_i, input int fnx_sampled, input int fnx_ticks)',
+         'int fnxg_moves_gone(input chandle fnx_m, input int fnx_k, input int fnx_i, input int fnx_active, input int fnx_number)',
+         'int fnxg_moves_tick(input chandle fnx_m)', 'int fnxg_moves_edge(input chandle fnx_m, input int fnx_k, input int fnx_v, input int fnx_steps)',
          'int fnxg_moves_missing(input chandle fnx_m, input int fnx_steps)')
 
 
@@ -413,7 +416,7 @@ def body(m, top, passed, outputs, copies, shown, given, checks, call, backdoor):
               f'    fnx_n_{n} = fnxg_moves_change(fnx_m, {k}, 32\'({{$realtime == 0, {n} === fnx_s_{n}}}), fnx_mt);', f'    if (fnx_n_{n} < 0) {why}',
               f'    fnx_m_{n} <= fnx_n_{n};', '  end']
     for k, x in enumerate(m.resets):
-        r += [f'  bit fnx_a_{k} = 0;    // {x.edge} seen before the first tick']
+        r += [f'  bit fnx_a_{k} = 0;    // {x.edge} seen before the first tick', f'  int fnx_g_{k} = 0, fnx_h_{k};']
     shown_by = {}
     for n, _w, q, variable, op, write in outputs:
         shown_by.setdefault(q, []).append(lambda v, w=_w, n=n, variable=variable, op=op, write=write:
@@ -426,6 +429,8 @@ def body(m, top, passed, outputs, copies, shown, given, checks, call, backdoor):
         r += [f'  always @({x.edge}) begin',
               stop('    ', f"{x.port} !== 1'b{0 if x.low else 1}", f'the asynchronous reset {x.port} is given and taken away in the same instant: the chip '
                    f'sees its edge but not its value. Keep it at least one time unit'),
+              f"    fnx_h_{k} = fnxg_moves_reset(fnx_m, {k}, {watched.index(x.port)}, 32'(fnx_s_{x.port} === 1'b{0 if x.low else 1}), fnx_mt);",
+              f'    if (fnx_h_{k} < 0) {why}', f'    fnx_g_{k} <= fnx_h_{k};',
               f'    if (fnx_edges == 0) fnx_a_{k} = 1;', *(f'    {line(v)}' for q, v in x.registers for line in shown_by.get(q, ()))]
         if backdoor:
             r += [f'    fnx_p_{k} = 1; fnx_f_{k} = 1; fnx_r = fnx_r + 1; fnx_rd <= fnx_r;']
@@ -442,6 +447,7 @@ def body(m, top, passed, outputs, copies, shown, given, checks, call, backdoor):
                  f'of the first edge, the wrapper cannot (form not proven)");']
     tick += ['    end else begin', stop('      ', 'fnx_g == null', 'an edge of a clock before the wrapper is open')]
     tick += [f'      if (fnxg_moves_open(fnx_m, {k}, fnx_m_{n}, 32\'($realtime > 0 || fnx_edges > 0)) != 0) {why}' for k, n in enumerate(watched)]
+    tick += [f"      if (fnxg_moves_gone(fnx_m, {k}, {watched.index(x.port)}, 32'({x.port} === 1'b{0 if x.low else 1}), fnx_g_{k}) != 0) {why}" for k, x in enumerate(m.resets)]
     tick += ['      fnx_n_tick = fnxg_moves_tick(fnx_m); fnx_mt <= fnx_n_tick;']
     first = []
     for k, x in enumerate(m.resets):

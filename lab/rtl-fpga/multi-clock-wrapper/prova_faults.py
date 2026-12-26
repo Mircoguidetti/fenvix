@@ -54,6 +54,8 @@ FAULTS = {
         (M, "f\"{x.port} !== 1'b{0 if x.low else 1}\"", "'0'", 'no_length,no_length_high'),
     'a pulse of a reset is lost when time stands still':
         (C, "if ((same & 1) && m.ticks && x.moved && x.kind != 'i')", "if ((same & 1) && m.ticks && x.moved && x.kind != 'i' && !first)", 'orders sel'),
+    'a pulse of a reset with #0 in a block that waits for it is not seen':
+        (C, "if (active || !m.ticks) return 0;", "return 0;", 'orders mix'),
     'by name, a reset does not reach the engine':
         (M, "f'        if (fnxg_{top}_reset(fnx_g, {k}) != 0)", "f'        if (0)", 'names'),
     'by name, a write under an active reset is accepted':

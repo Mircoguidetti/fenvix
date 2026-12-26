@@ -37,12 +37,14 @@ struct FnxgReset { int k; const char *engine; int width; const uint16_t *value; 
 int fnxg_resets(void *g, const struct FnxgReset *resets, int (*covered)(int));           // 0 = done, before fnxg_names
 int fnxg_reset(void *g, int k);                                                          // the registers of reset k take it
 // a chip with asynchronous resets or more clocks: what the changes of the inputs and the edges of the clocks say to each other, see Moves
-// in guscio_comune.cpp and body() in multi_clock.py. A result < 0 (open and missing: not 0) is a stop, and fnxg_moves_why says it
+// in guscio_comune.cpp and body() in multi_clock.py. A result < 0 (open, gone and missing: not 0) is a stop, and fnxg_moves_why says it
 void *fnxg_moves(const char *inputs, const char *clocks);
 const char *fnxg_moves_why(void *m);
 int fnxg_moves_change(void *m, int k, int same, int ticks);
 int fnxg_moves_open(void *m, int k, int changes, int later);
 int fnxg_moves_reads(void *m, int k);
+int fnxg_moves_reset(void *m, int k, int i, int sampled, int ticks);
+int fnxg_moves_gone(void *m, int k, int i, int active, int number);
 int fnxg_moves_tick(void *m);
 int fnxg_moves_edge(void *m, int k, int v, int steps);
 int fnxg_moves_missing(void *m, int steps);
