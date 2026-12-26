@@ -46,9 +46,9 @@ def changed(a, b):
 
 
 def steps(made):
-    """the steps of a cycle, from the .fnxm"""
+    """the steps of a cycle, the last number of the line P of the .fnxm"""
     text = next((v for n, v in made.items() if n.endswith('.fnxm')), [''])
-    return next((x.split()[1] for x in text if x.startswith('VCPL')), '?')
+    return next((x.split()[-1] for x in text if x.startswith('P ')), '?')
 
 
 def shape(line):
