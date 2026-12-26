@@ -5,7 +5,7 @@
 **Esito: funzionano. Il compilatore scrive lr10 intero con le istruzioni nuove in 1.856 cicli, contro i 2.064 di oggi, e il programma dà gli stessi valori del chip.** Le sei prove del piano passano. Il circuito vero non c'è ancora.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato:** i bit delle istruzioni sono gli stessi nel modello e nei circuiti di `circuit.write_machine`, core e corsia, in Verilator (300 casi); i programmi del compilatore danno i valori del chip, su 901 programmi piccoli e su lr10 intero (30 cicli); un passo sbagliato, messo apposta nel compilatore o nel programma finito, è fermato, tranne quando dà comunque lo stesso valore (3 casi).
+- **Verificato:** i bit delle istruzioni sono gli stessi nel modello e nei circuiti di `circuit.write_machine`, core e corsia, in Verilator (284 programmi); i programmi del compilatore danno i valori del chip, su 901 programmi piccoli e su lr10 intero (30 cicli); un passo sbagliato, messo apposta nel compilatore o nel programma finito, è fermato, tranne quando dà comunque lo stesso valore (3 casi).
 - **NON verificato:** il clock vero e lo spazio vero (li dà solo la sintesi); il circuito dentro la shell e il caricatore dell'host in C, che non esistono ancora. La prova contro i circuiti è su macchine piccole, da 1 a 27 core: lr10 intero gira nel modello, non in Verilator.
 
 ## 1. Che cosa c'è
@@ -43,19 +43,19 @@ lr10 è il chip da 100 core, su 8 FPGA da 306 core con la corsia, seme 3, scambi
 - **Il compilatore dà 1.856 cicli, gli stessi della misura** (`RISULTATI.md`), con gli stessi numeri FPGA per FPGA. Con le istruzioni di oggi sono 2.064.
 - **Il programma dà gli stessi valori del chip:** 30 cicli da stati a caso, 172.243 registri (82.127 cambiati), 9.773 memorie (3.846 cambiate), 43 uscite (26 cambiate), a ogni ciclo. Nessuna differenza.
 - **Prima di girare, il file passa da tutti i controlli del contratto.** La coda degli XSEND arriva al più a 12 posti, su 256.
-- **Il confronto sa dire di no:** @@NO@@
+- **Il confronto sa dire di no:** con 5 passi spostati di un bit, su 3.565.246 istruzioni (`wrong_steps.py`), risulta diverso al ciclo 22, su 2 registri. Gli altri guasti in quei 30 cicli non arrivano a un registro: è il motivo per cui la garanzia sul singolo programma la dà il controllo dei nomi.
 - **Tempi:** 67 minuti per compilare, con 2 processi e altre prove in corso; 5 minuti per il confronto.
 - **Che cosa non dice:** lo scambio di 1.919 cicli è quello previsto, non quello garantito (il conto prudente del caricatore è 2.651), come nella prova del guadagno.
 
 ## 4. Che cosa manca prima di usarle
-1. **Il circuito**, dopo che quello della corsia è su `claude/agenti`: il passo nel core e nella corsia, l'ALU nello stadio vuoto, la coda da 256, la porta dell'host per i bit alti. `circuit.write_machine` è la bozza provata qui. Va messo insieme alla divisione del core di `../clock-250/`, che usa gli stessi stadi.
+1. **Il circuito.** Quello della corsia è su `claude/agenti` dalla sera del 26/12, quindi si può cominciare quando Mirco lo dice: il passo nel core e nella corsia, l'ALU nello stadio vuoto, la coda da 256, la porta dell'host per i bit alti. `circuit.write_machine` è la bozza provata qui. Va messo insieme alla divisione del core di `../clock-250/`, che usa gli stessi stadi.
 2. **Il caricatore dell'host in C** per i file nuovi.
 3. **La sintesi**, che dice clock e spazio veri. A pagamento: serve il sì di Mirco.
 
 ## 5. Come si rifà
 ```
 python rich_tests.py all                                    le prove 1, 3, 4, 6 e i file
-python rich_circuits.py REPO --count 100                    la prova 2; REPO: una copia del repository con il circuito della corsia
+python rich_circuits.py REPO --count 100                    la prova 2; REPO: questo repository, che viene solo letto (il circuito della corsia è su `claude/agenti` dal 26/12)
 python rich_circuits.py REPO --faults --count 8            i guasti nel circuito
 python rich_compile.py CHIP.fnx --partition SPLIT.json --torus 18x17 --lane --seeds 3 --L 5 --exchange 1919 --transport 2032 --levels 3 --processes 2 --work FOLDER --out NOME
 python rich_model.py CHIP.fnx NOME --cycles 30 --held HELD.json
@@ -67,4 +67,5 @@ python rich_model.py CHIP.fnx NOME --cycles 30 --held HELD.json
 | piano | gstack `plan-eng-review` | 3 critici e 1 informativo, tutti messi nel piano prima di scrivere il codice (`gstack/01-plan-eng-review-lavoro.md`) |
 | programmi nuovi | gstack `review`, dieci specialisti e la caccia ai casi limite | 0 critici, 20 informativi, corretti tranne uno. I più utili: il comando che confronta con il chip non rifaceva i controlli del contratto sul file; con le memorie già piene la coda da 256 non era controllata; con 3 stadi il circuito non esiste e il compilatore non lo diceva; a due guasti del piano mancava la prova. La caccia ai casi limite ha confrontato 61.774 coppie di espressioni con lo stesso nome: valori sempre uguali |
 | *non corretto, con il motivo* | | `fused()` si rifà a ogni compilazione anche con la cartella di lavoro: circa 160 secondi su 40-60 minuti (stima dello specialista). Tenerlo da parte aggiunge un file da invalidare: non conviene adesso |
-@@ESTERNO@@
+| programmi nuovi e questo foglio, senza lr10 | revisore esterno nuovo | **pulito**: 0 critici, 0 alti, 1 medio, 2 bassi, corretti. Il medio: il foglio diceva "tutti visti" anche dei guasti negli interpreti. Con programmi suoi ha rovinato altri file a caso: 1.468 accettati, tutti con i valori giusti del chip |
+@@ULTIMO@@

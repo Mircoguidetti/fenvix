@@ -3,7 +3,7 @@
    space.py REPO [--processes 2] [--save FILE]            rc 1 if the two ways do not agree or no form fits
    space.py REPO --lr10 SPACE.txt [--save FILE]           from what the first command saved: the same machines with the memories that lr10 wants, 32,768 words in one core
                                                           out of 4 and none in the others (the first command has 16,384 words in every core), and with a queue of 512 places
-REPO: a copy of the repository where the circuit of the lane is (the branch of lane-circuit until it is merged): it is only read.
+REPO: the repository with the circuit of the lane, this one: it is only read.
 Pieces and the two ways of counting are those of lane-circuit/space.py. Here the core and the lane are the ones made by `circuit.write_machine`: field step, ALU one cycle later,
 program word of 72 bits. Everything else is as in REPO."""
 import argparse

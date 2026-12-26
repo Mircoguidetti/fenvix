@@ -3,7 +3,7 @@
 
     rich_circuits.py REPO [--count 60] [--from SEED] [--processes 2] [--keep FOLDER]          rc 1 when a proof does not pass
 
-REPO: like in space.py, a copy of the repository with the circuit of the lane: only read. Each program goes, through the host port of 64 bits, in three machines:
+REPO: like in space.py, the repository with the circuit of the lane: only read. Each program goes, through the host port of 64 bits, in three machines:
 the reference one (`rich_isa.with_steps`), against a C++ model at the end of the runs, registers included; the C++ model against Verilator at every cycle (`lane-circuit/rtl5.py`).
 dense    programs of lane-circuit/dense5.py, 8 slots and 8 ports busy, with a random step on most of the instructions that may have one
 cores    programs of core-v4/banco/denso4.py, without the lane, the same way

@@ -34,7 +34,7 @@ La prima colonna viene da `results/space.txt`: 16.384 parole in ogni core, come 
 Per la regola scritta prima, **ci stanno**: con la corsia una forma che i comandi di oggi sanno già chiedere resta entro il 90% nei due modi, con tutte e due le memorie. Si passa al modello e al compilatore. Prima del circuito vero resta la sintesi, a pagamento: serve il sì di Mirco.
 
 ## Come si rifà
-`python lab/rtl-fpga/rich-instructions/space.py REPO --save results/space.txt` (circa un'ora e mezza con 2 processi; REPO: una copia del repository con il circuito della corsia, che viene solo letto) poi `space.py REPO --lr10 results/space.txt --save results/space-lr10.txt` (3 minuti).
+`python lab/rtl-fpga/rich-instructions/space.py REPO --save results/space.txt` (circa un'ora e mezza con 2 processi; REPO: questo repository, dal 26/12 sera con il circuito della corsia, che viene solo letto) poi `space.py REPO --lr10 results/space.txt --save results/space-lr10.txt` (3 minuti).
 
 ## Revisioni
 In `RISULTATI.md` §8. La colonna con le memorie di lr10 l'ha chiesta il revisore esterno: la prima versione di questo foglio contava solo una memoria in ogni core, non lo diceva, e concludeva che i 324 core non ci stavano per un punto. I suoi numeri, fatti con programmi suoi, sono uguali a questi.

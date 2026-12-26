@@ -24,3 +24,11 @@ EQUAL to the interpreter at every cycle: {'cicli': 30, 'registri': 172243, 'regi
 end 0 Sat Dec 26 17:05:00 UTC 2026
 
 # places wanted in the fullest XSEND queue: 12
+
+# wrong_steps.py NAME BAD: 5 steps moved by one bit, each in another core; then rich_model.py CHIP BAD --cycles 30 --held held.json
+  124 s
+program: 1856 cycles, 8 FPGAs, 3565246 instructions, isa 5
+  61 s
+chip: 2456120 operazioni, 184875 registri, 9775 memorie
+  63 s
+DIFFERENT: ciclo 22: 2 valori diversi, for example [two names]
