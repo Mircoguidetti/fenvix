@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] s, input [3:0] a, b, output reg [3:0] y, output reg z); logic [3:0] q [2]; always_comb begin case (s) 0: q[0] = a; 1: q[0] = b; 2: q[0] = a + b; 3: q[0] = a - b; endcase q[1] = q[0] + 1; if (q[0][0]) q[0] = 5; end assign y = q[0], z = ^q[1]; endmodule

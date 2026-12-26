@@ -1,0 +1,2 @@
+module s4(input clk, input ck = 1'b1, input [3:0] d, output logic [3:0] q = 2, output logic [3:0] n = 0); always @(posedge ck) q <= d; always @(negedge ck) n <= n+1; endmodule
+module p4(input clk, input [3:0] d, output [3:0] q0,n0,q1,n1,q2,n2); s4 a(.clk,.d,.q(q0),.n(n0)); logic h = 0; always_ff @(posedge clk) h<=~h; s4 b(.clk,.ck(h),.d,.q(q1),.n(n1)); s4 c(.clk,.ck(~h),.d,.q(q2),.n(n2)); endmodule

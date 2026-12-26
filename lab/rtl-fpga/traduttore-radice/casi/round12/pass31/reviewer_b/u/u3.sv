@@ -1,0 +1,1 @@
+module u3 #(parameter N=6)(input clk, input [N-1:0][3:0] a, input [2:0] s, output logic [3:0] y, output logic [N-1:0] h, output logic [3:0] n); always_comb begin y='0; h='0; foreach(a[i]) if(s==i) y=a[i]; for(int i=N-1;i>=0;i--) h[i]=a[i][3]^a[N-1-i][0]; end always_ff @(posedge clk) begin int k; k=0; while(k<N && !a[k][1]) k++; n<=4'(k); end endmodule

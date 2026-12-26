@@ -1,0 +1,2 @@
+module lfsr #(parameter W=16, parameter [W-1:0] P=16'hB400)(input clk, input rst, input en, output logic [W-1:0] q); always_ff @(posedge clk) if(rst) q<=1; else if(en) q<={1'b0,q[W-1:1]}^({W{q[0]}}&P); endmodule
+module b5(input clk, input rst, input [3:0] en, output [15:0] a, output [22:0] b, output [6:0] c, output logic x); lfsr l0(clk,rst,en[0],a); lfsr #(23,23'h420000) l1(.clk,.rst,.en(en[1]&a[3]),.q(b)); lfsr #(.W(7),.P('h60)) l2(.clk(clk),.rst(rst|en[3]),.en(en[2]),.q(c)); always_comb x=^{a,b,c}; endmodule

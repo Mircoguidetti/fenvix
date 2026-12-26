@@ -1,0 +1,1 @@
+module u2 #(parameter N=5)(input clk, input [2:0] w, input [N-1:0] on, input [N-1:0][7:0] d, output logic [7:0] q, output logic [N-1:0][7:0] r); always_comb begin q='0; for(int i=0;i<N;i++) if(on[i]) q|=d[i]; end always_ff @(posedge clk) begin if(w<N) r[w]<=q; foreach(r[i]) if(on[i]) r[i][3:0]<=d[i][7:4]; end endmodule

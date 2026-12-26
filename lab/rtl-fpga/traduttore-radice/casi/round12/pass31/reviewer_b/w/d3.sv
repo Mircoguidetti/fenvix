@@ -1,0 +1,1 @@
+module d3(input clk, input [3:0] a, output [7:0] y, output logic [7:0] z); logic [7:0] r = 8'hA5; assign r[3:0] = a; assign y = r; initial z = {4'h0, r[7:4]}; always_ff @(posedge clk) z <= z + r; endmodule

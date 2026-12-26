@@ -1,0 +1,1 @@
+module t(input clk, input c, input [2:0] n, input [3:0] i, input [7:0] d, output reg [7:0] q); reg [7:0] m [8]; always @(posedge clk) begin if ($signed({c, n}) < 0) m[i] <= d; q <= m[n]; end endmodule

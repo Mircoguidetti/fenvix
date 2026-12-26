@@ -1,0 +1,1 @@
+module sortn #(parameter N=16,W=8)(input clk, input [N-1:0][W-1:0] x, output logic [N-1:0][W-1:0] y); logic [N-1:0][W-1:0] s; always_comb begin logic [W-1:0] t; s=x; for(int i=0;i<N;i++) for(int j=i%2;j<N-1;j+=2) if(s[j]>s[j+1]) begin t=s[j]; s[j]=s[j+1]; s[j+1]=t; end end always_ff @(posedge clk) y<=s; endmodule

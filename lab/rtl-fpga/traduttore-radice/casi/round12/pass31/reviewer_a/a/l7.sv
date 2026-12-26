@@ -1,0 +1,5 @@
+module t(input clk, input [15:0] a, output logic [15:0] y);
+  localparam int N = 5; localparam int L [N] = '{default: 3};
+  function automatic int sum(input int n); sum = 0; for (int i = 0; i < N; i++) sum += L[i]; endfunction
+  localparam int M = sum(0); assign y = a + M;
+endmodule

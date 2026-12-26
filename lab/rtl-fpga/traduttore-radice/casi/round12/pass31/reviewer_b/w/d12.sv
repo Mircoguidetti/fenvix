@@ -1,0 +1,1 @@
+module d12(input clk, input [3:0] a, input [1:0] i, output [7:0] y); typedef struct {logic [3:0] h; logic [3:0] l;} t; logic [7:0] u [2:0] = '{8'h11,8'h22,8'h33}; genvar g; generate for(g=0;g<1;g++) begin:q assign u[g][3:0] = a; end endgenerate assign y = i<3 ? u[i] : 8'h0; endmodule

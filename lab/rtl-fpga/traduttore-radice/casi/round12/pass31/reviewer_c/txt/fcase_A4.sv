@@ -1,0 +1,1 @@
+module t(input clk, output [15:0] y); localparam logic [7:0] V = 8'hff; function automatic int h(input int k); case (V[k]) 1'b1: return 1; default: return 2; endcase endfunction localparam int N = h(8); assign y = N; endmodule

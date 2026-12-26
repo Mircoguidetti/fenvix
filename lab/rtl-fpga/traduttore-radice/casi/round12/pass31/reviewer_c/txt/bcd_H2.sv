@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] s, input [3:0] a, b, output reg [3:0] y); always_comb begin case (s) 0: y[0] = a[0]; 1: y[0] = b[0]; 2: y[0] = 1; default: y[0] = 0; endcase if (y[0]) y[0] = b[1]; y[3:1] = a[3:1]; end endmodule

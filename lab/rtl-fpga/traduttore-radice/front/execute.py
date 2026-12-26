@@ -103,6 +103,7 @@ class Runner:
         self.risks = []       # only for the tree of -O0: (node, "divs" or "zero", dividend, divisor, 0, path), (node, "power", base, exponent, 0, path) and (node, "sel", position, width, bits of the vector, path), see Netlist.unfolded
         self.partial = set()  # arrays with an element read and written again to change only some bits
         self.unordered = set()   # arrays written with <= all at once, or in a loop: Verilator commits these writes in the order its processes run
+        self.given = ()   # see `here`
         self.conditional, self.covered, self.samples = 0, {}, False   # samples: it has a $sampled (also $past, $rose, $fell, $stable, $changed)
         self.clean = {}       # {variable: the nodes where `read` has already found that its old value is not there}
         self.loops, self.turning = [], {}   # the loops that are running: (label, place); {place of a loop: (variables read inside, variables written inside with <=)}
@@ -221,7 +222,9 @@ class Runner:
             return g.numbers[id(n)]
         if t == "VARREF": return self.read(n, st)
         if t in SAME_WIDTH:
-            a, b, w = self.expr(n["lhsp"][0], st), self.expr(n["rhsp"][0], st), self.width(n)
+            a, w, before = self.expr(n["lhsp"][0], st), self.width(n), self.given
+            if w == 1 and t in ("AND", "OR"): self.given = (*before, a if t == "AND" else g.invert(a))   # Verilator makes this of `&&` and `||` too
+            b = self.expr(n["rhsp"][0], st); self.given = before
             self.check(n, w, a, b)
             if t == "DIVS" and w in (32, 64) and not self.tree.folder: self.risks.append((n, "divs", a, b, 0, st.path))
             if t in ("DIV", "DIVS", "MODDIV", "MODDIVS") and not self.tree.folder: self.risks.append((n, "zero", a, b, 0, st.path))
@@ -263,7 +266,7 @@ class Runner:
         if t == "LOGNOT": return self.out(n, g.invert(self.bool(n["lhsp"][0], st)))
         if t in ("LOGAND", "LOGOR", "LOGEQ"):
             a = self.bool(n["lhsp"][0], st)
-            with Conditional(self): b = self.bool(n["rhsp"][0], st)
+            with Conditional(self, None if own_guard(n) else a if t == "LOGAND" else g.invert(a) if t == "LOGOR" else None): b = self.bool(n["rhsp"][0], st)
             return self.out(n, g.both(a, b) if t == "LOGAND" else g.either(a, b) if t == "LOGOR" else g.op("eq", 1, [a, b]))
         if t == "REDOR": return self.out(n, g.true(self.expr(n["lhsp"][0], st)))
         if t == "REDAND": a = self.expr(n["lhsp"][0], st); w = g.width(a); return self.out(n, g.op("eq", 1, [a, g.const(ones(w), w)]))
@@ -279,7 +282,9 @@ class Runner:
         if t == "COND":
             c = self.bool(n["condp"][0], st)
             if g.value(c) is not None: return self.same(n, self.expr(n["thenp" if g.value(c) else "elsep"][0], st))
-            with Conditional(self): a, b = self.expr(n["thenp"][0], st), self.expr(n["elsep"][0], st)
+            own = own_guard(n)
+            with Conditional(self, None if own else c): a = self.expr(n["thenp"][0], st)
+            with Conditional(self, None if own else g.invert(c)): b = self.expr(n["elsep"][0], st)
             self.check(n, self.width(n), a, b)
             return g.mux(c, a, b)
         if t in ("ONEHOT", "ONEHOT0"):
@@ -432,7 +437,7 @@ class Runner:
             last = base + whole - many; bad = g.const(0, 1)
             if base and g.lowest(low) < base: bad = g.op("ult", 1, [low, g.const(base, w)]) if base >> w == 0 else g.const(1, 1)
             if g.highest(low) > last: bad = g.either(bad, g.op("ugt", 1, [low, g.const(last, w)]))
-            if not g.never(g.both(st.path, bad)): places.add(place(n)); return
+            if not g.never(g.both(self.here(st) if what == "read" else st.path, bad)): places.add(place(n)); return
             if low == at and len(found) == 1: inside = base, base + whole
         return inside
 
@@ -445,17 +450,29 @@ class Runner:
 
     def select(self, n, st):
         low = self.expr(n["lsbp"][0], st); (self.pieces.discard if self.g.value(low) is None else self.pieces.add)(id(n["fromp"][0]))   # the index of a loop is a constant too
-        g, a, w = self.g, self.expr(n["fromp"][0], st), n.get("widthConst") or self.width(n)
-        wa = g.width(a); self.outside(n, low, st, "read")
+        g, w = self.g, n.get("widthConst") or self.width(n)
+        if self.settled and g.value(low) is not None and n["fromp"][0]["type"] == "VARREF" and (var := self.variable(n["fromp"][0])) in st.now: self.settle_part(st, var, g.value(low), w)
+        a = self.expr(n["fromp"][0], st); wa = g.width(a); self.outside(n, low, st, "read")
         if not self.tree.folder: self.risks.append((n, "sel", low, w, wa, st.path))
         if g.value(low) is not None:   # `t.v[9:5]` with only 3 of them: with more than 64 bits the C++ gives all ones, also for the bits that are there (VL_SEL_WWII)
             beyond = g.value(low) + w > wa and self.strange(n, "bits that are read past the end of a vector")   # with less, V3Const.cpp may take them from what the vector has been cut from
             return g.extract(a, g.value(low), w) if not beyond else self.unknown(w) if wa > 64 else g.extract(g.concat([self.unknown(w), a]), g.value(low), w)
-        beyond = g.highest(low) + w > wa and not (wa >= w and (g.never(g.op("ugt", 1, [low, g.const(wa - w, g.width(low))])) or g.within(st.path, low)[1] <= wa - w)) and self.strange(n, "bits that may be read past the end of a vector")
+        beyond = g.highest(low) + w > wa and not (wa >= w and (g.never(g.op("ugt", 1, [low, g.const(wa - w, g.width(low))])) or g.within(self.here(st), low)[1] <= wa - w)) and self.strange(n, "bits that may be read past the end of a vector")
         if beyond and wa > 64: return g.mux(g.op("ugt", 1, [low, g.const(wa - w, g.width(low))]), self.unknown(w), g.extract_at(a, low, w)) if wa >= w else self.unknown(w)   # here too all ones, and not only for the bits that are not there
         wide = g.concat([self.unknown(w), a]) if beyond else g.fit(a, max(w, wa))
         r = g.extract_at(wide, low, w)
         return g.mux(g.op("ult", 1, [low, g.const(wa, g.width(low))]), r, self.unknown(w)) if beyond and g.highest(low) > wa else r   # further on nothing of `a` is left
+
+    def here(self, st):
+        """the path of a process, with the conditions of the `?:`, `&&` and `||` that lead to the expression that is worked out: `i < 6 ? f[i] : 0`"""
+        return functools.reduce(self.g.both, self.given, st.path)
+
+    def settle_part(self, st, var, low, w):
+        """the same as `read` does for a whole variable, for the bits that are read: the others may still have to be written"""
+        g, now = self.g, st.now[var]; w = min(w, g.width(now) - low)
+        if w <= 0 or low == 0 and w == g.width(now) or g.value(now) is not None: return
+        part = g.extract(now, low, w); mine = lambda i: g.nodes[i][0] == "ref" and g.nodes[i][3][0] == var   # noqa: E731
+        if not mine(part) and any(mine(i) for i in g.support(part)) and (x := self.settled(var, part, low)) is not None: st.now[var] = g.insert(now, x, low)
 
     def first_match(self, n, st):
         """number of the first pair (mask, bits) of a constant table with value & mask == bits (AstMatchMasked::fold); the last one always matches"""
@@ -794,14 +811,19 @@ def g_fit(g, a, w, n):
     return a
 
 
+def own_guard(n):
+    """the condition that Verilator puts around a read that may be past the end (V3Unknown.cpp): it is not in the source, and has the place of the read"""
+    return n["loc"] == (n.get("condp") or n["lhsp"])[0]["loc"]
+
+
 class Conditional:
-    """inside: an expression that is computed only on some paths"""
+    """inside: an expression that is computed only on some paths; when: node, 1 on those paths, or None if they are not known"""
 
-    def __init__(self, runner): self.r = runner
+    def __init__(self, runner, when=None): self.r, self.when = runner, when
 
-    def __enter__(self): self.r.conditional += 1
+    def __enter__(self): self.before = self.r.given; self.r.conditional += 1; self.r.given = self.before if self.when is None else (*self.before, self.when)
 
-    def __exit__(self, *_): self.r.conditional -= 1
+    def __exit__(self, *_): self.r.conditional -= 1; self.r.given = self.before
 
 
 def overflows(g, a, b):

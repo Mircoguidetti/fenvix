@@ -1,0 +1,1 @@
+module t(input clk, input c, input [2:0] n, input [69:0] v, output reg [3:0] q, r); wire [31:0] k = 68; always @(posedge clk) begin q <= 0; if ($signed({c, n}) < 0) begin q <= v[k +: 4]; r <= v[70] ? 1 : 2; end end endmodule

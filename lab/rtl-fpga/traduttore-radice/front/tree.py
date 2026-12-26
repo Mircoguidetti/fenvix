@@ -14,7 +14,10 @@ import cxx
 
 OPTIONS = ["--public-flat-rw", "--x-initial", "0", "--x-assign", "0", "--no-timing", "-Wno-fatal", "-Wno-lint", "-Wno-style", "-fno-life-post"]   # what the reference of the project uses; the pass LifePost is off because with public variables Verilator 5.054 gives wrong values there (casi/giro9/F_lifepost.sv)
 KEYWORDS = {"integer": 32, "int": 32, "time": 64, "longint": 64, "shortint": 16, "byte": 8, "logic": 1, "bit": 1, "LOGIC_IMPLICIT": 1, "genvar": 32, "integer2state": 32, "chandle": None, "CData": 8, "SData": 16, "IData": 32, "QData": 64}
-DEFAULT = "the default of a port that is connected (`input logic e = 1'b1`): Verilator gives it, as initial value, to the variable that is connected there; for the standard, and here, it counts only when nothing is connected"
+DEFAULT = "the default of a port that is connected (`input logic e = 1'b1`): Verilator gives it, as initial value, to the variable that is connected there; for the standard it counts only when nothing is connected, and here also for what reads the port where it is declared (`logic r = e;`)"
+
+
+DRIVEN = "a variable with a value where it is declared, or in an `initial`, that is connected to an output of an instance (`logic w = 1'b1; sub u(.q(w));`): the usual Verilator, and with -O0, starts what drives it from there; with public variables, and here, it starts from its own value"
 DIES = "Verilator dies on this file"
 SKIPPED = {"REFDTYPE", "ENUMDTYPE", "CONSTDTYPE", "DEFIMPLICITDTYPE", "PARAMTYPEDTYPE"}
 
@@ -62,6 +65,18 @@ def customer(files, top, defines=(), options=(), unrolled=True):
         verilator(files, top, folder, defines, options, ("V3Unroll", "V3Cast") if unrolled else ("V3Active", "V3Cast"), None)
         return {x["loc"] for x in walk(dumped(folder, "unroll")) if x["type"] == "LOOP"} if unrolled else Tree(dumped(folder, "active")), last(folder)
     finally: shutil.rmtree(folder, ignore_errors=True)
+
+
+def reached(t, name):
+    """the nodes of the C++ functions of this name in the last tree, and of those that they call"""
+    todo, seen = [n for n in t.at.values() if n["type"] == "CFUNC" and n["name"].split("__")[0] == name], set()
+    while todo:
+        f = todo.pop()
+        if f["addr"] in seen: continue
+        seen.add(f["addr"])
+        for x in walk(f):
+            yield x
+            if x["type"] == "CCALL" and x.get("funcp") in t.at: todo.append(t.at[x["funcp"]])
 
 
 def dumped(folder, name):
@@ -146,7 +161,7 @@ class Shape:
 
 
 class Tree:
-    forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = turns = loops = places = copies = outlines = inner = given = None   # what is worked out only when it is needed
+    forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = casts = turns = loops = places = copies = outlines = inner = given = None   # what is worked out only when it is needed
     powers = {}   # see last
 
     def __init__(self, root, last=False):
@@ -197,18 +212,19 @@ class Tree:
     def doubts(self):
         """{(line, what): (models, variables, others that Verilator makes from these)}, each variable as in cxx.Reader: where the C++ of Verilator is not worth what its tree says (cxx.py), in the model of a customer, in the same one without optimizations and in the one with public variables"""
         if self.unsure is None:
-            self.unsure, self.after = {}, {}
+            self.unsure, self.after, self.at_once = {}, {}, set()   # at_once: the places of what the model of a customer does once, at the beginning
             if not self.source: return self.unsure
             with ThreadPoolExecutor(2) as pool: other = pool.submit(customer, *self.source, ["-O0"], False); self.left, t = customer(*self.source); self.plain, plainest = other.result(); self.plain.text = self.written()
             for model, t in (("", t), ("only with public variables", last(self.folder)), ("only with -O0", plainest)):
                 self.after[model] = {x["loc"] for x in t.at.values() if x["type"] in ("DIV", "DIVS")}, any(x["type"] == "VARREF" and x["name"].startswith("CONSARRAY_") for x in t.at.values())
                 reader = cxx.Reader(t)
                 for x, names in reader.bad.items(): models, found, copies = self.unsure.setdefault(x, ([], set(), set())); models.append(model); found |= names; copies |= reader.copies[x]
+                if model == "": self.at_once = {x["loc"] for x in reached(t, "_eval_initial") if x["type"].startswith("ASSIGN")}
             for x, names in self.started().items(): self.unsure[x] = ["", "only with -O0"], names, set()
         return self.unsure
 
     def started(self):
-        """{(line, what): variables} where a port with a default (`input logic e = 1'b1`) is connected to a variable: Verilator puts one in the place of the other, and leaves the default as the initial value of the variable. An
+        """{(line, what): variables} where a port with a default (`input logic e = 1'b1`) is connected to a variable, or a variable with a value to an output: Verilator puts one in the place of the other, and leaves the default as the initial value of the variable. An
         input of the circuit is written over too, at the first call of eval(): a latch, or an `initial`, may keep it"""
         def starts(t):
             """[((variable, the copy of the module that it is in), statement, all of it)] of the initial values"""
@@ -217,7 +233,7 @@ class Tree:
                 for x in walk(n):
                     if x["type"] == "ASSIGN" and (to := next(((y["varp"], y.get("varScopep")) for y in walk(x["lhsp"][0]) if y["type"] == "VARREF" and y.get("access") == "WR"), None)): yield to, x, x["lhsp"][0]["type"] == "VARREF" and n["type"] == "INITIAL"
 
-        inputs = {x["loc"] for x in walk(self.written()) if x["type"] == "VAR" and x.get("direction") == "INPUT"}; ports = {x["loc"]: loc for v, x, _ in starts(self) if (loc := self.at[v[0]].get("loc")) in inputs}   # with public variables a port stays a variable of its own
+        inputs = {x["loc"] for x in walk(self.written()) if x["type"] == "VAR" and x.get("direction") == "INPUT"}; ports = {x["loc"]: self.at[v[0]].get("loc") for v, x, _ in starts(self)}   # with public variables a port stays a variable of its own
         begun, out = {}, {}; driven = set()   # driven: what gets another value anyway before anything reads it
         for v, x, whole in starts(self.plain) if ports else ():
             begun.setdefault(v, []).append(x)
@@ -228,7 +244,8 @@ class Tree:
         for v in sorted(begun.keys() - driven, key=str):
             var, xs = self.plain.at[v[0]], begun[v]; mine = [x for x in xs if x["loc"] in ports]; worth = {number(x["rhsp"][0]) for x in xs}
             if worth == {0} or len(xs) > len(mine) and None not in worth and len(worth) == 1: continue   # it starts there anyway
-            for x in mine: out.setdefault((place(x), DEFAULT), set()).add((var["name"], var.get("loc")))
+            for x in mine:
+                if ports[x["loc"]] in inputs or ports[x["loc"]] != var.get("loc"): out.setdefault((place(x), DEFAULT if ports[x["loc"]] in inputs else DRIVEN), set()).add((var["name"], var.get("loc")))
         return out
 
     def gone(self, place, table=False):

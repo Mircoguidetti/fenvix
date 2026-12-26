@@ -1,0 +1,1 @@
+module t(input clk, input [383:0] a, b, output reg [383:0] y); reg c; always @* if (!clk) begin c = 0; for (int i = 0; i < 384; i++) begin y[i] = a[i] ^ b[i] ^ c; c = (a[i] & b[i]) | (c & (a[i] | b[i])); end end endmodule

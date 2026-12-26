@@ -1,0 +1,2 @@
+module b2(input [2:0] op, input [15:0] a,b, input ci, output logic [15:0] y, output logic c,z,n,v); logic [16:0] t; logic [15:0] bb;
+ always_comb begin bb=b; if(op inside {1,3}) bb=~b; t={1'b0,a}+{1'b0,bb}+17'(op==3? ci : op==1); case(op) 0,1,2,3: y=t[15:0]; 4: y=a&b; 5: y=a|b; 6: y=a^b; 7: y={a[14:0],ci}; endcase c= op<4 ? t[16] : op==7 ? a[15] : 1'b0; z=~|y; n=y[15]; v=(op<4)&&(a[15]==bb[15])&&(y[15]!=a[15]); end endmodule

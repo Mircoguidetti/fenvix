@@ -183,7 +183,7 @@ class Reference:
                           "inputs": " ".join(f"in(p, {members_of[n]});" for n, _ in self.inputs), "outputs": " ".join(f"out(p, {members_of[n]});" for n, _ in self.outputs),
                           "state": " ".join(f"out(p, {where[v]});" for v in self.state), "latches": " ".join(f"out(p, {where[v]});" for v in self.unkept), "set": " ".join(f"in(p, {where[v]});" for v in self.state)}
         self.registers = {(v, k): net.shape(v).width for v, k in net.live if v in self.state}
-        self.aims, self.numbers = aimed(fnx), written_numbers(net)
+        self.aims, self.numbers = Aims(fnx), written_numbers(net)
         path = os.path.join(folder, "bench-" + hashlib.sha1(text.encode()).hexdigest()[:10])
         if not os.path.exists(path + ".so"):   # the same circuit with other periods has the same model
             with open(path + ".cpp", "w") as h: h.write(text)
@@ -280,70 +280,207 @@ def random_value(r, w):
     return (r.choice((0, 0, 0, 1 << w, 1 << w, 1 << w - 1)) + r.choice((0, 0, 0, 1, -1, 2, -2))) & (1 << w) - 1
 
 
-def aimed(fnx, limit=20000):
-    """{input or register: [(mask, bits)]}: the values that the circuit compares it with. Chosen at random, a state of 8 bits with one bit on, or an instruction, would almost
-    never come up. It only chooses what is tried: the values that come out are always compared with Verilator"""
-    leaves = {**{i: n for i, n, _ in fnx.ingressi}, **{i: i for i in fnx.regs}}; out, seen = collections.defaultdict(set), set()
+COMPARISONS = {"eq", "ne", "ult", "ule", "slt", "sle", "ugt", "uge", "sgt", "sge"}
 
-    def aim(i, low, w, value, found):
-        """what the leaves need for the w bits of node i from `low` on to be `value`; each side of a mux is a choice of its own, and so is each leaf"""
-        if i in leaves: found.setdefault(leaves[i], [0, 0]); found[leaves[i]][0] |= ((1 << w) - 1) << low; found[leaves[i]][1] |= value << low; return
-        op, _, args, numbers = fnx.nodi[i]
-        if op == "extract": aim(args[0], low + numbers[0], w, value, found)
-        elif op == "concat":
-            at = 0
+
+class Aims:
+    """what is worth trying in a circuit. Chosen at random, a state of 8 bits with one bit on, or an instruction, would almost never come up. It only chooses what is tried: the values that come out are
+    always compared with Verilator.  alone: {leaf: [(mask, bits)]}, the values that the circuit compares each leaf with; scenes: [{leaf: (mask, bits)}], what all the leaves have to be together for a
+    comparison to be at its limit, or for the choices that lead to a place in the circuit to be made all together. A leaf is the name of an input, the number of a register, or ("mem", number) for the
+    words of a memory"""
+
+    STEPS = 1000   # for one question: the same node may be behind another one in very many ways
+
+    def __init__(self, fnx, limit=20000, steps=1_000_000):
+        """limit: how many scenes, and how many sides of a choice; steps: how many nodes are looked at in all"""
+        self.fnx, self.limit, self.steps, self.left, self.sides = fnx, limit, steps, 0, collections.deque(); self.leaves = {**{i: n for i, n, _ in fnx.ingressi}, **{i: i for i in fnx.regs}}
+        out, self.seen, self.scenes = collections.defaultdict(set), set(), []; self.out = out
+        for k, (op, _, args, _) in enumerate(fnx.nodi.values()):
+            if op not in COMPARISONS: continue
+            w = fnx.larghezze[args[0]]
+            for a, b in (args, args[::-1]):
+                if (x := self.constant(a)) is not None and self.constant(b) is None:
+                    for d in (0,) if op in ("eq", "ne") else (0, 1, -1): self.keep(b, 0, w, x + d & (1 << w) - 1)   # at the limit, and on both sides of it
+            if w > 4 and self.constant(args[0]) is self.constant(args[1]) is None:   # two things that change: by chance they would never be equal
+                for x in (random.Random(f"{k} {n}").getrandbits(w) for n in range(2)):
+                    self.keep(args[0], 0, w, x); self.keep(args[1], 0, w, x)
+                    for d in (0,) if op in ("eq", "ne") else (0, 1, -1):
+                        found = {}
+                        if self.ask((args[0], 0, w, x), (args[1], 0, w, x + d & (1 << w) - 1), found=found) and found: self.scenes.append(found)
+            while self.sides: self.keep(*self.sides.popleft())
+        self.alone = {leaf: sorted(x) for leaf, x in out.items()}; self.solve(); self.follow()
+
+    def constant(self, i): return self.fnx.nodi[i][3][0] if i in self.fnx.nodi and self.fnx.nodi[i][0] == "const" else None
+
+    def keep(self, *what):
+        found = {}; self.ask(what, found=found)
+        for leaf, x in found.items(): self.out[leaf].add(x)
+
+    def ask(self, *whats, found):
+        """`aim` for each of `whats`, as long as they go together"""
+        self.left = min(self.STEPS, self.steps); before = self.left; good = all(self.aim(*x, found) for x in whats); self.steps -= before - max(self.left, 0); return good
+
+    def aim(self, i, low, w, value, found):
+        """puts in `found` what the leaves need for the w bits of node i from `low` on to be `value`; each side of a mux is a choice of its own. False if two needs are one against the other"""
+        fnx, constant, all_ = self.fnx, self.constant, (1 << w) - 1; self.left -= 1
+        if self.left < 0: return True   # too far
+        op, _, args, numbers = fnx.nodi.get(i, (None, 0, (), ()))
+        if i in self.leaves or op == "memr":
+            leaf = self.leaves[i] if op != "memr" else ("mem", args[0]); mask, bits = found.get(leaf, (0, 0)); here = all_ << low
+            if (bits ^ value << low) & mask & here: return False
+            found[leaf] = mask | here, bits | value << low; return True
+        if op == "const": return (numbers[0] >> low & all_) == value
+        if op == "extract": return self.aim(args[0], low + numbers[0], w, value, found)
+        if op == "concat":
+            at, good = 0, True
             for a in reversed(args):
                 n = fnx.larghezze[a]; first, last = max(low, at), min(low + w, at + n)
-                if first < last: aim(a, first - at, last - first, value >> first - low & (1 << last - first) - 1, found)
+                if first < last: good &= self.aim(a, first - at, last - first, value >> first - low & (1 << last - first) - 1, found)
                 at += n
-        elif op in ("and", "or", "xor", "add", "sub") and (a := constant(args[1])) is not None or op in ("and", "or", "xor", "add") and (a := constant(args[0])) is not None:   # `(adr & 32'hffff0000) == BASE`, `adr - BASE < SIZE`
-            x = args[0] if constant(args[1]) is not None else args[1]; k, all_ = a >> low, (1 << w) - 1
-            if op in ("add", "sub"):
-                if not low: aim(x, 0, w, (value - k if op == "add" else value + k) & all_, found)
-            elif op == "xor": aim(x, low, w, (value ^ k) & all_, found)
-            elif not (value & ~k if op == "and" else k & ~value) & all_:   # the other bits may be anything
-                free = (k if op == "and" else ~k) & all_; at = 0
-                while free >> at:
-                    while not free >> at & 1: at += 1
-                    n = 1
-                    while free >> at + n & 1: n += 1
-                    aim(x, low + at, n, value >> at & (1 << n) - 1, found); at += n
-        elif op == "sub" and (a := constant(args[0])) is not None and not low: aim(args[1], 0, w, a - value & (1 << w) - 1, found)
-        elif op == "not": aim(args[0], low, w, ~value & (1 << w) - 1, found)
-        elif op == "mux" and (i, low, w, value) not in seen and len(seen) < limit:
-            seen.add((i, low, w, value))
-            for a in args[1:]: keep(a, low, w, value)
+            return good
+        if op in ("and", "or", "xor", "add", "sub") and (a := constant(args[1])) is not None or op in ("and", "or", "xor", "add") and (a := constant(args[0])) is not None:   # `(adr & 32'hffff0000) == BASE`, `adr - BASE < SIZE`
+            x = args[0] if constant(args[1]) is not None else args[1]; k = a >> low
+            if op in ("add", "sub"): return low == 0 and self.aim(x, 0, w, (value - k if op == "add" else value + k) & all_, found)
+            if op == "xor": return self.aim(x, low, w, (value ^ k) & all_, found)
+            if (value & ~k if op == "and" else k & ~value) & all_: return False
+            free, at, good = (k if op == "and" else ~k) & all_, 0, True   # the other bits may be anything
+            while free >> at:
+                while not free >> at & 1: at += 1
+                n = 1
+                while free >> at + n & 1: n += 1
+                good &= self.aim(x, low + at, n, value >> at & (1 << n) - 1, found); at += n
+            return good
+        if op == "sub" and (a := constant(args[0])) is not None: return low == 0 and self.aim(args[1], 0, w, a - value & all_, found)
+        if op == "not": return self.aim(args[0], low, w, ~value & all_, found)
+        chance = random.Random(f"{i} {low} {value}")   # the same choice every time
+        if op in ("add", "sub") and not low or op == "xor":   # two things that change: one at random, and the other follows. `adr + len > top`
+            x = chance.getrandbits(w); return self.aim(args[0], low, w, x, found) and self.aim(args[1], low, w, (value - x if op == "add" else x - value if op == "sub" else x ^ value) & all_, found)
+        if op in ("and", "or") and w == 1:   # both of them, or the one that is enough
+            if value == (op == "and"): return all([self.aim(a, low, 1, value, found) for a in args])
+            return self.aim(chance.choice(args), low, 1, value, found)
+        if op in COMPARISONS: return self.compare(op, args, value, chance, found)
+        if op == "mux" and (i, low, w, value) not in self.seen and len(self.seen) < self.limit:
+            self.seen.add((i, low, w, value))
+            self.sides += [(a, low, w, value) for a in args[1:]]
+        if op == "mux":
+            k = chance.randrange(2); good = [constant(a) is None or constant(a) >> low & all_ == value for a in args[1:]]   # the side that may be worth it
+            if not good[k]: k = 1 - k
+            return good[k] and self.aim(args[0], 0, 1, 1 - k, found) and self.aim(args[1 + k], low, w, value, found)
+        return True   # nobody knows here: as it comes
 
-    def constant(i): return fnx.nodi[i][3][0] if i in fnx.nodi and fnx.nodi[i][0] == "const" else None
+    def compare(self, op, args, value, chance, found):
+        """the same for a comparison that has to be true, or false"""
+        w = self.fnx.larghezze[args[0]]; all_ = (1 << w) - 1
+        if op in ("eq", "ne") and (op == "eq") != bool(value): return True   # different: it is almost always so
+        x, y = (self.constant(a) for a in args); k = x if x is not None else y if y is not None else chance.getrandbits(w)
+        if op not in ("eq", "ne"):   # on the side where it is so, near the limit half of the times
+            signed = 1 << w - 1 if op[0] == "s" else 0; less = (op[1:] in ("lt", "le")) == bool(value); equal = (op[2] == "e") == bool(value); k ^= signed
+            if y is None and x is not None: less = not less   # K < b
+            low, high = (0, k if equal else k - 1) if less else (k if equal else k + 1, all_)
+            if low > high: return False
+            other = (high if less else low) if chance.random() < 0.5 else chance.randint(low, high); k, other = k ^ signed, other ^ signed
+        else: other = k
+        first, second = (other, k) if x is None else (k, other)
+        return (x is not None or self.aim(args[0], 0, w, first, found)) and (y is not None or self.aim(args[1], 0, w, second, found))
 
-    def keep(*what):
-        found = {}; aim(*what, found)
-        for leaf, x in found.items(): out[leaf].add(tuple(x))
-    for k, (op, _, args, _) in enumerate(fnx.nodi.values()):
-        if op not in ("eq", "ne", "ult", "ule", "slt", "sle", "ugt", "uge", "sgt", "sge"): continue
-        w = fnx.larghezze[args[0]]
-        for a, b in (args, args[::-1]):
-            if (x := constant(a)) is not None and constant(b) is None:
-                for d in (0,) if op in ("eq", "ne") else (0, 1, -1): keep(b, 0, w, x + d & (1 << w) - 1)   # at the limit, and on both sides of it
-        if w > 4 and constant(args[0]) is constant(args[1]) is None:   # two things that change: by chance they would never be equal
-            for x in (random.Random(f"{k} {n}").getrandbits(w) for n in range(2)): keep(args[0], 0, w, x); keep(args[1], 0, w, x)
-    return {leaf: sorted(x) for leaf, x in out.items()}
+    def solve(self, cost=600_000):
+        """for the equalities that `aim` does not reach, when they are sums without carries of the bits of the leaves, as the remainder of a CRC: a system of equations. cost: how many operations it may take in all"""
+        from ops import OPS
+        fnx = self.fnx; order = {i: k for k, i in enumerate(fnx.nodi)}
+        for i, (op, _, args, _) in fnx.nodi.items():
+            if op not in ("eq", "ne") or fnx.larghezze[args[0]] < 5: continue
+            cone, leaves, todo = set(), set(), [*args]
+            while todo and len(cone) < 3000:
+                x = todo.pop()
+                if x in cone or x in leaves: continue
+                if x in self.leaves or fnx.nodi[x][0] == "memr": leaves.add(x); continue
+                cone.add(x); todo += fnx.nodi[x][2]
+            order_ = sorted(cone, key=order.__getitem__); places, bits = {}, 0
+            for x in sorted(leaves, key=str): places[x] = bits; bits += fnx.larghezze[x]
+            if todo or not 0 < bits <= 256 or not any(fnx.nodi[x][0] == "xor" for x in cone): continue
+
+            def differ(n):
+                """the bits where the two sides are not equal, with n in the leaves"""
+                v = {x: n >> at & (1 << fnx.larghezze[x]) - 1 for x, at in places.items()}
+                for x in order_: o, w, a, k = fnx.nodi[x]; v[x] = OPS[o][2](w, [fnx.larghezze[y] for y in a], [v[y] for y in a], k)
+                return v[args[0]] ^ v[args[1]]
+            cost -= (bits + 40) * len(cone); chance = random.Random(f"{i}")
+            if cost < 0: return
+            tries = [[chance.getrandbits(bits) for _ in range(3)] for _ in range(8)]
+            if any(differ(a) ^ differ(b) ^ differ(c) != differ(a ^ b ^ c) for a, b, c in tries): continue   # not a system of this kind
+            base = differ(0); rows = {}   # rows: {highest bit: (difference, the leaves that make it)}
+            free = []
+            for k in range(bits):
+                x, made = differ(1 << k) ^ base, 1 << k
+                while x and x.bit_length() in rows: y, by = rows[x.bit_length()]; x ^= y; made ^= by
+                if x: rows[x.bit_length()] = x, made
+                else: free.append(made)   # it changes nothing
+            for _ in range(4):
+                made = 0
+                for f in free: made ^= f if chance.random() < 0.5 else 0
+                x = base
+                while x and x.bit_length() in rows: y, by = rows[x.bit_length()]; x ^= y; made ^= by
+                if x: break   # they are never equal
+                found = {}
+                for y, at in places.items(): w = fnx.larghezze[y]; found[self.leaves.get(y) if y in self.leaves else ("mem", fnx.nodi[y][2][0])] = (1 << w) - 1, made >> at & (1 << w) - 1
+                self.scenes.append(found)
+
+    def follow(self):
+        """from what the circuit gives back towards what it is made of: the choices that lead to each place, all together. `if (op == ALU) case (f3) ...` needs both, and by chance they would never come together"""
+        fnx = self.fnx; roots = [i for _, i in fnx.uscite] + [d["next"] for d in fnx.regs.values()]; todo = collections.deque((i, {}) for i in roots); seen = set()
+        for d in fnx.mems.values():
+            for on, at, x in d["scritture"]:
+                here = {}
+                if self.ask((on, 0, 1, 1), found=here) and here: self.scenes.append(here)
+                todo += [(on, {}), (at, here), (x, here)]
+        while todo and len(self.scenes) < self.limit:
+            i, here = todo.popleft()
+            if i in seen or i not in fnx.nodi: continue
+            seen.add(i); op, w, args, _ = fnx.nodi[i]
+            if op == "mux" or op in ("and", "or") and w == 1:
+                sides = [(args[0], 1, args[1]), (args[0], 0, args[2])] if op == "mux" else [(args[0], int(op == "and"), args[1]), (args[1], int(op == "and"), args[0])]
+                for on, value, a in sides:
+                    more = dict(here)
+                    if not self.ask((on, 0, 1, value), found=more) or len(more) > 24: more = {}; self.ask((on, 0, 1, value), found=more)
+                    if more and more != here: self.scenes.append(more)
+                    todo.append((a, more))
+                if op == "mux": todo.append((args[0], here))
+            else:
+                if op in COMPARISONS and self.ask((i, 0, 1, 1), found=(more := dict(here))) and more != here: self.scenes.append(more)   # what is under it may be the same thing on both sides of a choice that we have lost
+                todo += [(a, here) for a in args]
+
+    def scene(self, r):
+        """{leaf: (mask, bits)}: nothing, or one of the scenes, or some of them that can be together"""
+        out = {}
+        for _ in range(r.choice((0, 1, 1, 1, 2, 3)) if self.scenes else 0):
+            more = r.choice(self.scenes)
+            if not any((out[x][1] ^ bits) & out[x][0] & mask for x, (mask, bits) in more.items() if x in out): out.update({x: (mask | out.get(x, (0, 0))[0], bits | out.get(x, (0, 0))[1]) for x, (mask, bits) in more.items()})
+        return out
 
 
 def written_numbers(net):
-    """{width: the numbers of that width in the tree that Verilator has written}: the aims come from our own translation, and a comparison that it has lost would not be there"""
-    out = collections.defaultdict(set)
+    """({width: the numbers of that width in the tree that Verilator has written}, {width: the places where a piece of that width starts}): the aims come from our own translation, and a comparison that
+    it has lost would not be there"""
+    out, places = collections.defaultdict(set), collections.defaultdict(set)
     for n in net.tree.at.values():
-        if n["type"] == "CONST" and (x := number(n)) is not None and (s := net.tree.shape(n.get("dtypep"))) and not s.dims and s.width > 2: out[s.width].add(x & (1 << s.width) - 1)
-    return {w: sorted(x - {0, (1 << w) - 1}) for w, x in out.items()}
+        if n["type"] not in ("CONST", "SEL") or not (s := net.tree.shape(n.get("dtypep"))) or s.dims or s.width < 3: continue
+        if n["type"] == "SEL" and (x := number(n["lsbp"][0])) is not None: places[s.width].add(x)   # `adr[31:12] == PAGE`
+        elif n["type"] == "CONST" and (x := number(n)) is not None: out[s.width].add(x & (1 << s.width) - 1)
+    numbers = {w: x for w, xs in out.items() if (x := sorted(xs - {0, (1 << w) - 1}))}; return numbers, {w: sorted(x) for w, x in places.items() if w in numbers}
 
 
-def chosen_value(r, w, aims, numbers=None):
-    """random_value, half of the times with the bits of one of the aims. numbers: as written_numbers says"""
+def chosen_value(r, w, aims, numbers=None, scene=None):
+    """random_value, half of the times with the bits of some of the aims. numbers: as written_numbers says; scene: the (mask, bits) that this leaf has now in Aims.scene"""
     x = random_value(r, w)
-    if numbers and numbers.get(w) and r.random() < 0.1: x = r.choice(numbers[w])
-    if aims and r.random() < 0.5: mask, bits = r.choice(aims); x = x & ~mask | bits
-    return x
+    if numbers and r.random() < 0.2:
+        whole, places = numbers; pieces = [n for n in places if n < w]
+        if w in whole and (not pieces or r.random() < 0.5): x = r.choice(whole[w])
+        elif pieces: n = r.choice(pieces); at = r.choice(places[n]); x = x & ~((1 << n) - 1 << at) | r.choice(whole[n]) << at if at + n <= w else x
+    if aims and r.random() < 0.5:
+        used = 0
+        for mask, bits in (r.choice(aims) for _ in range(r.choice((1, 1, 2, 4)))):
+            if not mask & used: x = x & ~mask | bits; used |= mask
+    return x & ~scene[0] | scene[1] if scene else x
 
 
 SAMPLES = 64   # values tried in the extra inputs to see which bits they change
@@ -442,11 +579,11 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
     ours = Side(ref, net, fnx, lowered); second = Side(ref, *junk, lowered) if junk else None; twins = [Side(ref, *free, lowered) for _ in range(TWINS)] if free else []; other = random.Random(seed + 1); loose = {}
 
     def given(k):
-        d = {}; r = random.Random(f"{seed} {k}")   # the same inputs for every model of the circuit, however many registers it shows
+        d = {}; r = random.Random(f"{seed} {k}"); scene = ref.aims.scene(random.Random(f"{seed} {k} scene"))   # the same inputs for every model of the circuit, however many registers it shows
         for n in still: d[n] = ref.now[n]
         for n, w in data:
             if n in resets: d[n] = ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter or 2 * k > ticks else 0.05))   # a reset changes rarely, so that the circuit also runs, then often
-            else: d[n] = ref.now[n] if k % 3 and r.random() < 0.7 else chosen_value(r, w, ref.aims.get(n), ref.numbers)   # two ticks out of three most inputs stay as they are: what is wrong because of one that has changed alone is seen only there
+            else: d[n] = ref.now[n] if k % 3 and r.random() < 0.7 else chosen_value(r, w, ref.aims.alone.get(n), ref.numbers, scene.get(n))   # two ticks out of three most inputs stay as they are: what is wrong because of one that has changed alone is seen only there
         return d
 
     def outputs(x):
@@ -490,11 +627,11 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
     for k in range(ticks):
         t = i.tick_reale()
         if scatter and k:   # the circuit goes on from a state chosen at random, with the clocks still where the last tick has left them
-            old = ref.read_state(); held = net.held(ours.everything(old), ref.now, t); new = {}
+            old = ref.read_state(); held = net.held(ours.everything(old), ref.now, t); new = {}; scene = ref.aims.scene(random.Random(f"{seed} {k} scene"))   # the one that the inputs have
             for v, (_, _, words, w) in zip(ref.state, ref.layout.fields):
-                r = random.Random(f"{seed} {k} {net.names[v]}")   # the same values for every model that has this variable
+                r = random.Random(f"{seed} {k} {net.names[v]}"); leaf = [("mem", net.memory_ids[v])] * words if v in net.memory_ids else [net.state_ids.get((v, j)) for j in range(words)]   # the same values for every model that has this variable
                 if v in net.memory_ids and words > LARGE: new[v] = [r.getrandbits(w) for _ in range(words)] if k == 1 else old[v]
-                else: new[v] = [old[v][j] if (v, j) in held or v not in net.memory_ids and (v, j) not in net.live or r.random() < 0.2 else chosen_value(r, w, ref.aims.get(net.state_ids.get((v, j))), ref.numbers) for j in range(words)]
+                else: new[v] = [old[v][j] if (v, j) in held or v not in net.memory_ids and (v, j) not in net.live or r.random() < 0.2 else chosen_value(r, w, ref.aims.alone.get(leaf[j]), ref.numbers, scene.get(leaf[j]) if v not in net.memory_ids or r.random() < 0.7 else None) for j in range(words)]
             ref.write_state(new); new = ref.read_state()
             for side in (ours, second) if second else (ours,): side.align(new)
         for u in range(last + 1, t):

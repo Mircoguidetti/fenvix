@@ -1,0 +1,1 @@
+module t(input clk, input [511:0] req, input [1:0] m, output reg [511:0] g); reg f; always_comb begin f = 0; case (m) 0: for (int i = 0; i < 512; i++) begin g[i] = req[i] & ~f; f = f | req[i]; end 1: for (int i = 511; i >= 0; i--) begin g[i] = req[i] & ~f; f = f | req[i]; end 2: g = req; 3: g = 0; endcase end endmodule

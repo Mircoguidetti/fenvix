@@ -1,0 +1,2 @@
+module s3(input clk, input en = 1'b1, input [3:0] d = 4'h5, output logic [3:0] q); logic [3:0] m; always_latch if (en) m = d; initial q = 1; always_ff @(posedge clk) q <= q + m; endmodule
+module p3(input clk, input e, input [3:0] x, output [3:0] q0,q1,q2,q3); s3 a(.clk,.q(q0)); s3 b(.clk,.en(e),.q(q1)); s3 c(.clk,.d(x),.q(q2)); logic z = 1; always_ff @(posedge clk) z<=~z; s3 d(.clk,.en(z),.d(x),.q(q3)); endmodule

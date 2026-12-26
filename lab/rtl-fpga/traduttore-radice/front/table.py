@@ -49,7 +49,7 @@ def run(job):
     finally: shutil.rmtree(folder, ignore_errors=True)
 
 
-NUMBER = r"-?(?:\d+)?(?:'s?[dhb])?[0-9a-fA-F]+"
+NUMBER = r"-?(?:(?:\d+)?'s?[dhb][0-9a-fA-FxXzZ?]+|\d+)"
 
 
 def copied(line):
@@ -58,9 +58,10 @@ def copied(line):
     before, _, body = line.rpartition("|||"); got = []
 
     def other(v):
+        if v[-1] in "xz?": return v[:-1] + "1"
         x = int(v[-1], 16); base = 2 if re.search("'s?b", v) else 8; return v[:-1] + f"{(x + 1) % base if x < base else x - 1:x}"
-    body = re.sub(r"localparam ([^=;()]*?)((?:\w+ = " + NUMBER + r"\s*,\s*)+\w+ = " + NUMBER + ");", lambda m: " ".join(f"localparam {m[1]}{z.strip()};" for z in m[2].split(",")), body)
-    body = re.sub(r"localparam ((?:[a-z]\w*\s+)*(?:\[[^\]]*\]\s*)*)(\w+) = (" + NUMBER + ");", lambda m: got.append(m.groups()) or "", body).strip(); before = before.strip()
+    body = re.sub(r"localparam ([^=;()]*?)((?:\w+@? = " + NUMBER + r"\s*,\s*)+\w+@? = " + NUMBER + ");", lambda m: " ".join(f"localparam {m[1]}{z.strip()};" for z in m[2].split(",")), body)
+    body = re.sub(r"localparam ((?:[a-z]\w*\s+)*(?:\[[^\]]*\]\s*)*)(\w+@?) = (" + NUMBER + ");", lambda m: got.append(m.groups()) or "", body).strip(); before = before.strip()
     if not got or "assign e" not in body: return
     yield f"{before} ||| for (genvar gg = 0; gg < 2; gg++) begin : G {' '.join(f'localparam {t}{k} = gg ? {other(v)} : {v};' for t, k, v in got)} logic [15:0] y; wire [15:0] e; {body} end assign y = G[0].y; assign e = G[0].e;"
     ports = ", ".join(f"input {w} {x}" for x, w in WIDE.items()); names = ", ".join(WIDE)
@@ -72,7 +73,9 @@ def main(a):
     told, twice = "-v" in a, "-copies" in a; a = [x for x in a if x not in ("-v", "-copies")]; part, parts = map(int, a.pop(0).split("/")) if a and re.fullmatch(r"\d+/\d+", a[0]) else (0, 1); jobs = int(a.pop(0)) if a and a[0].isdigit() else 2; work, count = [], {}
     for path in a or sorted(glob.glob(HERE + "/*.txt")):
         with open(path) as f: lines = [x.rstrip("\n") for x in f if x.strip() and x[0] != "#"]
-        if twice: lines = list(dict.fromkeys(y for x in lines for y in copied(re.sub(r"/\*.*?\*/", "", x))))
+        if twice:
+            made = [list(copied(re.sub(r"/\*.*?\*/", "", x))) for x in lines]; lines = list(dict.fromkeys(y for x in made for y in x))
+            if () in map(tuple, made): count["no copies"] = count.get("no copies", 0) + sum(not x for x in made)   # a line without a `localparam` that is a number
         work += [(os.path.basename(path), k, lines[k:k + EACH]) for k in range(0, len(lines), EACH)]
     with ProcessPoolExecutor(jobs) as pool:
         for name, found in pool.map(run, work[part::parts]):

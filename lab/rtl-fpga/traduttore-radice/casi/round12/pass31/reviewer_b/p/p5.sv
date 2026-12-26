@@ -1,0 +1,1 @@
+module p5(input clk, input [3:0] d, output logic [3:0] a = 4'h3, output logic [3:0] b, output logic [3:0] c, output logic [3:0] m[2]); logic [3:0] w; logic [3:0] tb[4] = '{1,2,4,8}; assign w = a ^ 4'h5; initial begin b = w; c = tb[a[1:0]]; m[0]=tb[2]; m[1]=w; end always_ff @(posedge clk) begin a<=a+d; b<=b^w; c<=c+tb[d[1:0]]; m[d[0]]<=m[d[1]]+1; end endmodule

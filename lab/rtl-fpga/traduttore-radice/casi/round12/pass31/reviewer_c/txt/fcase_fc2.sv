@@ -1,0 +1,1 @@
+module t(input clk, output [15:0] y); localparam logic [3:0] P = 4'b1x00;  function automatic int f(input int u); if (P[2]) return 1; else return 2; endfunction localparam int L = f(1); assign y = L; endmodule

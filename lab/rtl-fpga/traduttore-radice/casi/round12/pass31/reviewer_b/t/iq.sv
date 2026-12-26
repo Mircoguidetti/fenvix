@@ -1,0 +1,6 @@
+module iq #(parameter N=32,T=7)(input clk, input rst_n, input push, input [T-1:0] s1,s2,dt, input r1,r2, input [1:0] wbv, input [1:0][T-1:0] wbt, input [7:0] pl, output logic [T-1:0] od, output logic [7:0] op, output logic iss, output logic full);
+ typedef struct packed {logic v; logic r1,r2; logic [T-1:0] s1,s2,d; logic [7:0] p; logic [N-1:0] older;} e_t; e_t q[N]; logic [N-1:0] rdy, gr, fr; logic [$clog2(N)-1:0] fi;
+ always_comb begin for(int i=0;i<N;i++) begin rdy[i]=q[i].v&q[i].r1&q[i].r2; end for(int i=0;i<N;i++) gr[i]=rdy[i]&~|(q[i].older&rdy); iss=|rdy; od='0; op='0; for(int i=0;i<N;i++) if(gr[i]) begin od|=q[i].d; op|=q[i].p; end fi='0; full=1; for(int i=N-1;i>=0;i--) if(!q[i].v) begin fi=i[$clog2(N)-1:0]; full=0; end end
+ always_ff @(posedge clk or negedge rst_n) if(!rst_n) for(int i=0;i<N;i++) q[i]<='0; else begin for(int i=0;i<N;i++) begin for(int w=0;w<2;w++) if(wbv[w]) begin if(q[i].s1==wbt[w]) q[i].r1<=1; if(q[i].s2==wbt[w]) q[i].r2<=1; end if(gr[i]) q[i].v<=0; q[i].older<=q[i].older&~gr; end
+  if(push&&!full) begin q[fi].v<=1; q[fi].r1<=r1; q[fi].r2<=r2; q[fi].s1<=s1; q[fi].s2<=s2; q[fi].d<=dt; q[fi].p<=pl; for(int j=0;j<N;j++) q[fi].older[j]<=q[j].v&~gr[j]; end end
+endmodule

@@ -1,0 +1,1 @@
+module u5 #(parameter D=6)(input clk, input rst, input p, input [7:0] d, output logic [7:0] q, output logic [2:0] c); logic [7:0] m[D]; always_ff @(posedge clk) if(rst) c<=0; else begin if(p) begin m[c]<=d; c<= c==D-1 ? 0 : c+1; end q<=m[c]; end endmodule

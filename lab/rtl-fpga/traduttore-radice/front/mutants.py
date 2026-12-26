@@ -55,14 +55,15 @@ def mistakes(fnx):
 
 
 def everything(fnx, r, aims):
-    """what a circuit gives (outputs, next values, writes) in one random state: the state only depends on r and on the aims (bench.aimed), which are those of the right circuit"""
+    """what a circuit gives (outputs, next values, writes) in one random state: the state only depends on r and on the aims (bench.Aims), which are those of the right circuit"""
     from ops import OPS
-    v, words = {i: bench.chosen_value(r, w, aims.get(where)) for where, i, w in [*((n, i, w) for i, n, w in fnx.ingressi), *((i, i, d["larghezza"]) for i, d in fnx.regs.items())]}, {}
+    scene = aims.scene(r)
+    v, words = {i: bench.chosen_value(r, w, aims.alone.get(where), None, scene.get(where)) for where, i, w in [*((n, i, w) for i, n, w in fnx.ingressi), *((i, i, d["larghezza"]) for i, d in fnx.regs.items())]}, {}
     salt = r.random()
     for i, (op, w, args, numbers) in fnx.nodi.items():
         if op == "memr":
             m, at = args[0], v[args[1]]
-            v[i] = words.setdefault((m, at), bench.random_value(random.Random(f"{salt} {m} {at}"), w)) if at < fnx.mems[m]["profondita"] else 0
+            v[i] = words.setdefault((m, at), bench.chosen_value(random.Random(f"{salt} {m} {at}"), w, aims.alone.get(("mem", m)), None, scene.get(("mem", m)))) if at < fnx.mems[m]["profondita"] else 0
         else: v[i] = OPS[op][2](w, [fnx.larghezze[a] for a in args], [v[a] for a in args], numbers)
     out = [v[i] for _, i in fnx.uscite] + [(fnx.dom_reg[i], v[d["next"]], d["init"]) for i, d in fnx.regs.items()]
     for m, d in fnx.mems.items():
@@ -87,10 +88,10 @@ def main(a):
                 r = random.Random(f"{s} {k}"); groups = collections.defaultdict(list)
                 for kind, put in mistakes(fnx): groups[kind].append(put)
                 kind = r.choice(sorted(groups)); right = copy.deepcopy(fnx); r.choice(groups[kind])()
-                aims = bench.aimed(right); changed = sum(everything(right, random.Random(n), aims) != everything(fnx, random.Random(n), aims) for n in range(STATES))
+                aims = bench.Aims(right); changed = sum(everything(right, random.Random(n), aims) != everything(fnx, random.Random(n), aims) for n in range(STATES))
                 return f"{kind}: {changed}"
             outcome, text, _ = check.apart(120, f, name, spoil=spoil); more = False
-            if outcome == "same" and ": 0|" not in text: more = check.apart(300, f, name, spoil=spoil, ticks=LONG, runs=MORE)[0] == "different"
+            if outcome == "same" and "|" in text: more = check.apart(300, f, name, spoil=spoil, ticks=LONG, runs=MORE)[0] == "different"
             return s, k, outcome, text, more
         for s, k, outcome, text, more in pool.map(one, jobs):
             kind, bar, text = re.sub(r"^\[[^]]*\] ", "", text).partition("|")

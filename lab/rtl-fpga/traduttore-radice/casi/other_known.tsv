@@ -528,3 +528,29 @@ round12/pass30/later/case_ct.sv:a7	Icarus: `always @*` does not run before one o
 round12/pass30/later/case_ct.sv:a8	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
 round12/pass30/reviewer_a/w/w155.sv:w155	Icarus: an index past the end of a dimension writes the next row
 round12/pass30/reviewer_a/w2/w155.sv:w155	Icarus: an index past the end of a dimension writes the next row
+round12/pass30/reviewer_b/j/pe32.sv:t	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+round12/pass30/reviewer_b/s/d1.sv:t	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+giro8/b/bk/bk56.sv:bk56	Icarus: a `case` on a number with a sign, with some items that have none (`case (s) 5: 4'd13:`): it makes the number wider with its sign, for the standard nobody has one
+round12/pass31/reviewer_a/a/b1.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass31/reviewer_a/a/c4.sv:t	Icarus: in a `case` that chooses the circuit the expressions are not all made as wide as the widest one (12.5.1) before they are worked out
+round12/pass31/reviewer_a/q/r/r17.sv:t	start: a process whose list has only signals that never change: for the standard it runs once at time 0, for Verilator and here never
+round12/pass31/reviewer_a/q/r/r35.sv:t	start: a process whose list has only signals that never change: for the standard it runs once at time 0, for Verilator and here never
+round12/pass31/reviewer_a/q/s/s00.sv:t	start: a process whose list has only signals that never change: for the standard it runs once at time 0, for Verilator and here never
+round12/pass31/reviewer_a/q/s/s13.sv:t	start: a process whose list has only signals that never change: for the standard it runs once at time 0, for Verilator and here never
+round12/pass31/reviewer_a/q/s/s14.sv:t	start: a process whose list has only signals that never change: for the standard it runs once at time 0, for Verilator and here never
+round12/pass31/reviewer_a/q/v/v_cnt.sv:t	start: a process whose list has only signals that never change: for the standard it runs once at time 0, for Verilator and here never
+round12/pass31/reviewer_a/q/v/v_reg0.sv:t	start: a process whose list has only signals that never change: for the standard it runs once at time 0, for Verilator and here never
+round12/pass31/reviewer_a/q/v/v_regand.sv:t	start: a process whose list has only signals that never change: for the standard it runs once at time 0, for Verilator and here never
+round12/pass31/reviewer_a/q/v/v_undr.sv:t	start: a process whose list has only signals that never change: for the standard it runs once at time 0, for Verilator and here never
+round12/pass31/reviewer_b/k/a1.sv:a1	Icarus: `foreach` on [5:0] goes from 0 to 5, for the standard from 5 to 0
+round12/pass31/reviewer_b/n/s5.sv:s5	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass31/reviewer_b/q/q4.sv:q4	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass31/reviewer_b/r/dualrst.sv:dualrst	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass31/reviewer_c/txt/late_l3.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass31/reviewer_c/txt/quiet_q11.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass31/reviewer_c/txt/quiet_q12.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass31/reviewer_c/txt/quiet_q19.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass31/reviewer_c/txt/quiet_q22.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass31/reviewer_c/txt/quiet_q23.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass31/reviewer_c/txt/quiet_q5.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass31/reviewer_c/txt/quiet_q7.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not

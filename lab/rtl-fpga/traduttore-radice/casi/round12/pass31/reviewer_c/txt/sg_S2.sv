@@ -1,0 +1,1 @@
+module t(input clk, input c, input [2:0] n, input [7:0] v, output reg [3:0] q, r); always @(posedge clk) begin q <= 0; if ($signed({c, n}) < 0) begin q <= v[8 -: 4]; r <= v[9] ? 1 : 2; end end endmodule

@@ -1,0 +1,3 @@
+module b3 #(parameter DW=8, AW=4, AF=3)(input clk, input rst_n, input clr, input w, input r, input [DW-1:0] d, output logic [DW-1:0] q, output logic f,e,af,ae, output logic [AW:0] c); logic [DW-1:0] m[0:(1<<AW)-1]; reg [AW:0] wp,rp; wire [AW:0] nw=wp+(w&~f), nr=rp+(r&~e);
+ always_ff @(posedge clk, negedge rst_n) if(~rst_n) begin {wp,rp}<=0; {f,af}<=0; {e,ae}<=2'b11; end else if(clr) begin wp<=0; rp<=0; f<=0; af<=0; e<=1; ae<=1; end else begin wp<=nw; rp<=nr; f<= nw[AW]!=nr[AW] && nw[AW-1:0]==nr[AW-1:0]; e<=nw==nr; af<= (nw-nr)>=(1<<AW)-AF; ae<= (AW+1)'(nw-nr)<=AF; end
+ always @(posedge clk) begin if(w&~f) m[wp[AW-1:0]]<=d; if(r&~e) q<=m[rp[AW-1:0]]; end assign c=wp-rp; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [255:0] s, input [127:0] a, b, output reg [127:0] y); always_comb begin for (int i = 0; i < 128; i++) begin case (s[i*2 +: 2]) 0: y[i] = a[i]; 1: y[i] = b[i]; 2: y[i] = 1; 3: y[i] = i > 0 ? y[(i+128-1)%128] : 0; endcase if (y[i]) y[i] = a[i]; end end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] s, input [3:0] a, b, output reg [3:0] y, output reg z); typedef struct packed {logic [3:0] r; logic z;} st; st q; always_comb begin case (s) 0: q.r = a; 1: q.r = b; 2: q.r = a + b; default: q.r = a - b; endcase q.z = q.r == 0; if (q.z) q.r = 5; end assign y = q.r, z = q.z; endmodule

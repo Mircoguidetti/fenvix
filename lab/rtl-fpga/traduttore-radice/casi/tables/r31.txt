@@ -1,0 +1,114 @@
+||| logic [7:0] q; always_comb begin q = 0; if ($signed({c, n}) < 0) q[i] = 1; end assign y = q; assign e = c && i < 8 ? 1 << i : 0; /* cut */
+||| logic [7:0] q; always_comb begin q = 0; if ($signed({c, n}) >= 0) ; else q[i] = 1; end assign y = q; assign e = c && i < 8 ? 1 << i : 0; /* cutelse */
+||| logic [7:0] q; always_comb begin q = 0; if ($signed(i) < 0) q[a[3:0]] = 1; end assign y = q; assign e = i[3] && a[3:0] < 8 ? 1 << a[3:0] : 0; /* cutsig */
+||| logic [7:0] q; always_comb begin q = 0; if ($signed(a[3:0]) < 0) q[i] = 1; end assign y = q; assign e = a[3] && i < 8 ? 1 << i : 0; /* cutsel */
+||| logic [7:0] q; always_comb begin q = 0; if ($signed({c, n}) < 4'sd0) q[i] = 1; end assign y = q; assign e = c && i < 8 ? 1 << i : 0; /* cut4 */
+||| logic [7:0] q; always_comb begin q = 0; if (0 > $signed({c, n})) q[i] = 1; end assign y = q; assign e = c && i < 8 ? 1 << i : 0; /* cutrev */
+||| logic [7:0] q; always_comb begin q = 0; if (signed'({c, n}) < 0) q[i] = 1; end assign y = q; assign e = c && i < 8 ? 1 << i : 0; /* cutcast */
+||| logic [7:0] q; always_comb begin q = 0; if ($signed(i ^ 4'd3) < 0) q[a[3:0]] = 1; end assign y = q; assign e = i[3] && a[3:0] < 8 ? 1 << a[3:0] : 0; /* cutxor */
+||| logic [7:0] q; always_comb begin q = 0; if ($signed(i + n) < 0) q[a[3:0]] = 1; end logic [3:0] k; assign k = i + n; assign y = q; assign e = k[3] && a[3:0] < 8 ? 1 << a[3:0] : 0; /* cutadd */
+||| logic [7:0] q; always_comb begin q = 0; if ($signed({2{n[1:0]}}) < 0) q[a[3:0]] = 1; end assign y = q; assign e = n[1] && a[3:0] < 8 ? 1 << a[3:0] : 0; /* cutrep */
+||| logic [7:0] q; always_comb begin q = 0; if ($signed(~i) < 0) q[a[3:0]] = 1; end assign y = q; assign e = !i[3] && a[3:0] < 8 ? 1 << a[3:0] : 0; /* cutnot */
+||| logic [7:0] q; always_comb begin q = 0; if ($signed({c, n}) >= 8) ; else if ($signed({c, n}) == -1) q[i] = 1; end assign y = q; assign e = c && n == 7 && i < 8 ? 1 << i : 0; /* cuteq */
+||| logic [7:0] q; always_comb begin q = 0; if ($signed({c, n}) + 0 < 0) q[i] = 1; end assign y = q; assign e = c && i < 8 ? 1 << i : 0; /* cutadd0 */
+||| logic [7:0] q; always_comb begin q = 0; if ($signed(c) < 0) q[i] = 1; end assign y = q; assign e = c && i < 8 ? 1 << i : 0; /* cut1 */
+||| logic [2:0][3:0] q; always_comb begin q = 0; if ($signed({c, n}) < 0) q[1][i] = 1; end assign y = q; assign e = c && i < 4 ? 16 << i : 0; /* fldpk */
+||| logic [6:2] q; always_comb begin q = 0; if ($signed({c, n}) < 0) q[1 +: 2] = 3; end assign y = q; assign e = c ? 1 : 0; /* partly */
+||| logic [7:0] v; assign v = a[7:0]; logic [3:0] q; always_comb begin q = 0; if ($signed({c, n}) < 0) q = v[9:6]; end assign y = q; assign e = c ? v[7:6] : 0; /* partread */
+||| logic [7:0] q; always_comb begin q = 0; if ($signed({1'b1, n}) < 0) q[i] = 1; end assign y = q; assign e = i < 8 ? 1 << i : 0; /* cutone */
+||| logic [15:0] q; always_comb begin q = 0; if ($signed({c, a[14:0]}) < 0) q[a[4:0]] = 1; end assign y = q; assign e = c && a[4:0] < 16 ? 1 << a[4:0] : 0; /* cut16 */
+||| logic [15:0] q; assign q = $signed({c, n}) < 0 ? a >> 1 : 0; logic [7:0] w; always_comb begin w = 0; w[$signed({c, n}) < 0 ? i : 0] = 1; end assign y = w; assign e = c ? (i < 8 ? 1 << i : 0) : 1; /* tern */
+||| wire [0:15] v = a; assign y = v[~n]; assign e = a[15 - (7 - n)]; /* notasc */
+||| wire [8:1] v = a[7:0]; assign y = v[~n]; logic [2:0] k; assign k = ~n; assign e = k == 0 ? y : a[k - 1]; /* notoff */
+||| wire [0:7] v = a[7:0]; assign y = v[~n]; assign e = a[n]; /* not07 */
+||| wire [0:31] v = {a, a}; assign y = v[~i]; logic [31:0] q; assign q = {a, a}; assign e = q[31 - (15 - i)]; /* not031 */
+||| logic [3:0] mm [0:15]; for (genvar g = 0; g < 16; g++) assign mm[g] = a[15:12] ^ g; assign y = mm[~n]; logic [2:0] k; assign k = ~n; assign e = a[15:12] ^ k; /* notarr */
+||| logic [3:0] mm [1:15]; for (genvar g = 1; g < 16; g++) assign mm[g] = a[15:12] ^ g; assign y = mm[~n]; logic [2:0] k; assign k = ~n; assign e = k ? a[15:12] ^ k : y; /* notarr1 */
+||| wire [0:15] v = a; assign y = v[~n +: 2]; logic [2:0] k; assign k = ~n; logic [0:16] v2; assign v2 = {a, 1'b0}; assign e = {v2[k], v2[int'(k) + 1]}; /* notplus */
+||| wire [15:0] v = a; assign y = v[~n -: 2]; logic [2:0] k; assign k = ~n; assign e = k == 0 ? y : {a[k], a[k - 1]}; /* notminus */
+||| wire [15:0] v = a; assign y = v[~n +: 2]; logic [2:0] k; assign k = ~n; assign e = {a[k + 1], a[k]}; /* notpl0 */
+||| wire [0:3][3:0] v = a; assign y = v[~n[0]]; assign e = n[0] ? a[15:12] : a[11:8]; /* not1b */
+||| wire [0:3] v = a[3:0]; assign y = v[~c]; assign e = c ? a[3] : a[2]; /* not1c */
+||| wire [0:15] v = a; assign y = v[~c]; assign e = c ? a[15] : a[14]; /* not1c16 */
+||| wire [0:15] v = a; assign y = v[!c]; assign e = c ? a[15] : a[14]; /* lnot */
+||| logic [0:15] v; always_comb begin v = 0; v[~n] = 1; end assign y = v; logic [2:0] k; assign k = ~n; assign e = 16'h8000 >> k; /* wnot */
+||| logic [0:15] v; always_comb begin v = 0; v[~c] = 1; end assign y = v; assign e = c ? 16'h8000 : 16'h4000; /* wnotc */
+||| logic [2:1] v; always_comb begin v = 0; v[{1'b0, ~c} + 2'd1] = 1; end assign y = v; assign e = c ? 1 : 2; /* wnotconc */
+||| logic [2:1] v; always_comb begin v = 0; v[2'(~c) + 2'd1] = 1; end assign y = v; assign e = y; /* wnotcast */
+||| wire [0:15] v = a; assign y = v[n ~^ i[2:0]]; logic [2:0] k; assign k = n ~^ i[2:0]; assign e = a[15 - k]; /* xnor */
+||| wire [0:15] v = a; assign y = v[i ^ ~n]; logic [3:0] k; assign k = i ^ ~n; assign e = a[15 - k]; /* xornot */
+||| wire [0:15] v = a; assign y = v[c ? ~n : n]; logic [2:0] k; assign k = c ? ~n : n; assign e = a[15 - k]; /* ternnot */
+||| wire [0:15] v = a; assign y = v[~n & i[2:0]]; logic [2:0] k; assign k = ~n & i[2:0]; assign e = a[15 - k]; /* andnot */
+||| wire [0:15] v = a; assign y = v[~n | i[2:0]]; logic [2:0] k; assign k = ~n | i[2:0]; assign e = a[15 - k]; /* ornot */
+||| wire [0:15] v = a; assign y = v[(~n) >> 1]; logic [2:0] k; assign k = (~n) >> 1; assign e = a[15 - k]; /* notshr */
+||| wire [0:15] v = a; assign y = v[n << 2]; logic [2:0] k; assign k = n << 2; assign e = a[15 - k]; /* shl */
+||| wire [0:15] v = a; assign y = v[n ** 2]; logic [2:0] k; assign k = n ** 2; assign e = a[15 - k]; /* pow */
+||| wire [0:15] v = a; assign y = v[(n + i[2:0]) % 3'd5]; logic [2:0] k; assign k = (n + i[2:0]) % 3'd5; assign e = a[15 - k]; /* sumod */
+||| wire [0:15] v = a; assign y = v[(n + i[2:0]) / 3'd2]; logic [2:0] k; assign k = (n + i[2:0]) / 3'd2; assign e = a[15 - k]; /* sumdiv */
+||| wire [0:15] v = a; assign y = v[(n * 3'd3) % 3'd7]; logic [2:0] k; assign k = (n * 3'd3) % 3'd7; assign e = a[15 - k]; /* mulmod */
+||| wire [0:15] v = a; assign y = v[3'd7 - n]; logic [2:0] k; assign k = 3'd7 - n; assign e = a[15 - k]; /* rev */
+||| wire [15:0] v = a; assign y = v[4'd15 - i -: 1]; assign e = a[15 - i]; /* rev2 */
+||| wire [0:15] v = a; assign y = v[-n]; logic [2:0] k; assign k = -n; assign e = a[15 - k]; /* neg */
+||| wire [0:15] v = a; assign y = v[$signed(n)]; assign e = n[2] ? y : a[15 - n]; /* sg */
+||| wire [0:15] v = a; function automatic logic g@(input [2:0] n, input [0:15] v); return v[~n]; endfunction assign y = g@(n, v); logic [2:0] k; assign k = ~n; assign e = a[15 - k]; /* fun */
+||| wire [15:0] v = a; assign y = v[~n]; logic [2:0] k; assign k = ~n; assign e = a[k]; /* plain */
+||| typedef struct packed {logic [0:7] f; logic [7:0] g;} st; st v; assign v = a; assign y = v.f[~n[1:0]]; logic [1:0] k; assign k = ~n[1:0]; assign e = a[15 - k]; /* fld */
+package pa@; localparam logic [3:0] D = 12, X = 8; endpackage package pb@; import pa@::*; export pa@::D; localparam int X = 8; endpackage ||| import pb@::*; logic [7:0] mm [D + X]; assign y = $size(mm); assign e = 20; /* exp1 */
+package pa@; localparam logic [3:0] D = 12, X = 8; endpackage package pb@; import pa@::*; export pa@::D, pa@::X; endpackage ||| import pb@::*; logic [7:0] mm [D + X]; assign y = $size(mm); assign e = 4; /* exp2 */
+package pa@; localparam logic [3:0] D = 12, X = 8; endpackage package pb@; import pa@::*; export *::*; localparam logic [3:0] Z = D; endpackage ||| import pb@::D; import pa@::X; logic [7:0] mm [D + X]; assign y = $size(mm); assign e = 4; /* exp3 */
+package pa@; localparam logic [3:0] D = 12, X = 8; endpackage package pb@; import pa@::*; export pa@::*; localparam logic [3:0] ZZ = D; endpackage package pc@; import pb@::*; export pb@::*; localparam logic [3:0] YY = D; endpackage ||| import pc@::*; logic [7:0] mm [D + X]; assign y = $size(mm); assign e = 4; /* exp4 */
+package pc@; endpackage package pa@; localparam logic [3:0] D = 12, X = 8; endpackage ||| logic [7:0] mm [pa@::D + pa@::X]; assign y = $size(mm); assign e = 4; /* full */
+package pa@; localparam logic [3:0] D = 12, X = 8; endpackage ||| import pa@::*; typedef logic [7:0] tt [D + X]; tt mm; assign y = $size(mm); assign e = 4; /* typedef */
+package pa@; localparam logic [3:0] D = 12, X = 8; typedef logic [7:0] tt [D + X]; endpackage ||| pa@::tt mm; assign y = $size(mm); assign e = 4; /* pktypedef */
+||| localparam logic [3:0] D = 12, X = 8; function automatic int f@(input int u); logic [7:0] mm [D + X]; return $size(mm); endfunction assign y = f@(1); assign e = 4; /* funloc */
+||| localparam logic [3:0] D = 12, X = 8; if (1) begin : g logic [7:0] mm [D + X]; assign y = $size(mm); end assign e = 4; /* gen */
+||| localparam logic [3:0] D = 12, X = 8; logic [7:0] mm [0:D + X - 1]; assign y = $size(mm); assign e = 20; /* range */
+||| localparam logic [3:0] D = 12, X = 8; logic [7:0] mm [0:D + X]; assign y = $size(mm); assign e = 5; /* range2 */
+||| localparam logic [3:0] D = 12, X = 8; logic [D + X:0] mm; assign y = $bits(mm); assign e = 5; /* pkrange */
+||| localparam logic [3:0] D = 12, X = 8; logic mm [4][D + X]; assign y = $size(mm, 2); assign e = 4; /* dim2 */
+||| localparam logic [3:0] D = 12, X = 8; logic mm [D + X][4]; assign y = $size(mm); assign e = 4; /* dim1 */
+||| localparam logic [3:0] D = 12, X = 8; logic [1:0][D + X:0] mm; assign y = $bits(mm); assign e = 10; /* pk2 */
+||| localparam logic [3:0] D = 12, X = 8; typedef struct packed {logic [D + X:0] a;} st; assign y = $bits(st); assign e = 5; /* struct */
+||| localparam logic [3:0] D = 12, X = 8; typedef struct {logic a [D + X];} st; st q; assign y = $size(q.a); assign e = 4; /* ustruct */
+||| localparam logic [3:0] D = 12; logic [7:0] mm [D * 4'd3]; assign y = $size(mm); assign e = 4; /* mul */
+||| localparam logic [3:0] D = 12; logic [7:0] mm [D << 1]; assign y = $size(mm); assign e = 8; /* shl */
+||| localparam logic [3:0] D = 12; logic [7:0] mm [-D]; assign y = $size(mm); assign e = 4; /* neg */
+||| localparam logic [3:0] D = 12; logic [7:0] mm [~D]; assign y = $size(mm); assign e = 3; /* not */
+||| localparam logic [3:0] D = 12; logic [7:0] mm [(D + D) >> 1]; assign y = $size(mm); assign e = 4; /* sumshr */
+||| localparam logic [3:0] D = 12; logic [7:0] mm [(D + D) / 4'd2]; assign y = $size(mm); assign e = 4; /* sumdiv */
+||| localparam logic [3:0] D = 12, X = 8; logic [7:0] mm [1 ? D + X : D]; assign y = $size(mm); assign e = 4; /* tern */
+||| localparam logic [3:0] D = 12; logic [7:0] mm [D ** 2'd2 + 4'd1]; assign y = $size(mm); assign e = 1; /* pow */
+||| localparam logic [3:0] D = 12, X = 8; logic [7:0] mm [{D + X}]; assign y = $size(mm); assign e = 4; /* conc */
+||| localparam logic [3:0] D = 12, X = 8; logic [7:0] mm [4'(D + X)]; assign y = $size(mm); assign e = 4; /* cast */
+||| localparam logic [3:0] D = 12, X = 8; for (genvar g = 0; g < D + X; g++) begin : z wire w = 1; end logic [15:0] c; always_comb c = 0; if (D + X == 4'd4) assign y = 1; else assign y = 2; assign e = 1; /* geneq */
+||| localparam logic [3:0] D = 12, X = 8; wire [31:0] w; for (genvar g = 0; g < 32; g++) begin if (g < D + X) assign w[g] = 1; else assign w[g] = 0; end assign y = $countones(w); assign e = 20; /* genlt */
+||| localparam logic [3:0] D = 12, X = 8; wire [7:0] w; for (genvar g = 0; g < 8; g++) begin if (4'(g) < D + X) assign w[g] = 1; else assign w[g] = 0; end assign y = $countones(w); assign e = 4; /* genlt4 */
+||| localparam logic [3:0] D = 12, X = 8; localparam logic [D + X:0] P = '1; assign y = $countones(P); assign e = 5; /* parrange */
+||| localparam logic [3:0] D = 12, X = 8; assign y = {(D + X){1'b1}}; assign e = 15; /* repl */
+||| localparam logic [3:0] D = 12, X = 8; assign y = a[0 +: D + X]; assign e = a[3:0]; /* pluswidth */
+||| localparam logic [3:0] D = 12, X = 8; assign y = a[D + X]; assign e = a[4]; /* bit */
+||| localparam logic [3:0] D = 12, X = 8; assign y = a[D + X:0]; assign e = a[4:0]; /* slice */
+||| localparam logic [3:0] D = 12, X = 8; assign y = (D + X)'(a); assign e = a[3:0]; /* castw */
+||| localparam logic [3:0] D = 12, X = 8; assign y = a >> D + X; assign e = a >> 4; /* shr */
+||| localparam logic [3:0] D = 12, X = 8; enum logic [15:0] {A@ = D + X} q; assign y = A@; assign e = 20; /* enum */
+||| localparam logic [3:0] D = 12, X = 8; logic [7:0] mm [2]; assign mm[0] = 5; assign mm[1] = 7; assign y = mm[D + X == 4 ? 1 : 0]; assign e = 5; /* idx */
+||| localparam logic [3:0] D = 12, X = 8; localparam int LL = D + X; assign y = LL; assign e = 20; /* int */
+||| localparam logic [3:0] D = 12, X = 8; localparam LL = D + X; assign y = LL; assign e = 4; /* untyped */
+||| localparam logic [3:0] D = 12, X = 8; integer k; always_comb begin y = 0; for (k = 0; k < D + X; k++) y = y + 1; end assign e = 20; /* for */
+||| localparam logic [3:0] D = 12, X = 8; always_comb begin y = 0; repeat (D + X) y = y + 1; end assign e = 4; /* repeat */
+||| localparam logic [3:0] D = 12, X = 8; function automatic int f@(input int n); f@ = 0; repeat (D + X) f@++; endfunction localparam int L@ = f@(1); assign y = L@; assign e = 4; /* frepeat */
+module s@ #(parameter int N = 1)(output [15:0] o); assign o = N; endmodule ||| localparam logic [3:0] D = 12, X = 8; s@ #(D + X) u(y); assign e = 20; /* parint */
+module s@ #(parameter N = 1)(output [15:0] o); assign o = N; endmodule ||| localparam logic [3:0] D = 12, X = 8; s@ #(D + X) u(y); assign e = 4; /* parunt */
+module s@ (output o); assign o = 1; endmodule ||| localparam logic [3:0] D = 12, X = 8; wire [D+X-1:0] w; s@ u [D + X] (w[3:0]); assign y = w[3:0]; assign e = 15; /* arrinst */
+interface s@ #(parameter int N = 1); logic [N:0] q; endinterface ||| localparam logic [3:0] D = 12, X = 8; s@ #(D + X) u(); assign y = $bits(u.q); assign e = 21; /* ifc */
+class s@ #(parameter int N = 1); static function int f(); return N; endfunction endclass ||| localparam logic [3:0] D = 12, X = 8; assign y = s@#(D + X)::f(); assign e = 20; /* cls */
+||| localparam logic [7:0] V@ = 8'hff; function automatic int f@(input int u); case (1'b1) V@[8]: return 1; default: return 2; endcase endfunction localparam int L@ = f@(1); assign y = L@; assign e = 2; /* an item of a `case` past the end */
+||| localparam logic [7:0] V@ = 8'hff; function automatic int f@(input int k); case (1'b1) V@[k]: return 1; default: return 2; endcase endfunction localparam int L@ = f@(8); assign y = L@; assign e = 2;
+||| localparam logic [7:0] V@ = 8'hff; function automatic int f@(input int k); case (1'b1) V@[k]: return 1; default: return 2; endcase endfunction localparam int L@ = f@(7); assign y = L@; assign e = 1;
+||| localparam logic [3:0] P@ = 4'b1x00; function automatic int f@(input int u); if (P@[2]) return 1; else return 2; endfunction localparam int L@ = f@(1); assign y = L@; assign e = 2; /* here Verilator does the `else` too */
+||| localparam logic [3:0] P@ = 4'b1x00; function automatic int f@(input int u); int n; n = 0; while (P@[2] && n < 3) n++; return n; endfunction localparam int L@ = f@(1); assign y = L@; assign e = 0;
+||| localparam logic [3:0] P@ = 4'b1010; if (P@ ==? 4'b1??0) assign y = 1; else assign y = 2; assign e = 1;
+||| localparam logic [7:0] P@ = 8'h35; if (P@ inside {8'h3?, 8'h4?}) assign y = 1; else assign y = 2; assign e = 1;
+||| localparam logic [3:0] P@ = 4'b1x10; if (P@ ==? 4'b11?0) assign y = 1; else assign y = 2; assign e = 2;
+||| localparam logic [9:0] G@ = 10'h2a5; function automatic logic [9:0] f@(input logic [9:0] g); f@[9] = g[9]; for (int i = 8; i >= 0; i--) f@[i] = f@[i + 1] ^ g[i]; endfunction localparam logic [9:0] B@ = f@(G@); assign y = B@; assign e = 16'h339;
+||| logic [7:0] m [8]; always_comb begin for (int k = 0; k < 8; k++) m[k] = 1; if (c) m[3'($signed(i) - $signed(i))] = 2; end assign y = m[0]; assign e = c ? 2 : 1;
