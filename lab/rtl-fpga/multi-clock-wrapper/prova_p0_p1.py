@@ -17,7 +17,7 @@ CHIPS = [('due', os.path.join(N5, 'due.v'), ['clka=2', 'clkb=6@1']), ('tre', os.
 
 
 def main(folder, *wrappers):
-    bad, made = 0, [os.path.abspath(x) for x in wrappers]
+    bad, asked, made = 0, {}, [os.path.abspath(x) for x in wrappers]
     for top, file, clocks in CHIPS:
         for more in ([], ['--backdoor']):
             d = os.path.join(folder, top + ('-names' if more else ''))
@@ -26,6 +26,7 @@ def main(folder, *wrappers):
                 print(f'WRONG {top}: {out[-400:]}')
                 return 1
             made.append(d)
+            asked[d] = more
     stubs = []
     for d in made:
         name = os.path.basename(d)
@@ -37,6 +38,9 @@ def main(folder, *wrappers):
         text = open(os.path.join(d, sv[:-3] + '.cpp')).read()
         # the functions that the wrapper exports to the C are given here, empty: with the declarations of the C side itself
         exported = re.findall(r'export "DPI-C" function (\w+);', open(os.path.join(d, sv)).read())
+        if len(exported) != (4 if '--backdoor' in asked.get(d, ()) else 0) and d in asked:     # else a wrapper without the access by name would pass
+            print(f'WRONG {name}: {len(exported)} functions exported')
+            bad += 1
         for f in exported:
             m = re.search(rf'\b(int|void) {f}\(([^)]*)\);', text)
             text += f'\nextern "C" {m[1]} {f}({m[2]}) {{ {"return 0;" if m[1] == "int" else ""} }}\n'
