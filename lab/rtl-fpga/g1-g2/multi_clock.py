@@ -494,10 +494,7 @@ def _backdoor(m, top):
     """The access by name. When the `<=` of a reset edge are done, the reset value goes in the engine too, for every register of
     that reset (fnx_put): the next Vcycle does not change by it, a read gives it, and the copies can be read again from the engine."""
     edges = ' or '.join(dict.fromkeys(x.edge for x in m.resets))
-    r = ['  int fnx_r = 0, fnx_rd = 0;',
-         *(f'  bit fnx_p_{k} = 0, fnx_f_{k} = 0;' for k in range(len(m.resets))),
-         *(f'  bit fnx_k_{k} = 0;' for k in range(len(m.clocks))),
-         '  function void fnx_put();', '    if (fnx_r == fnx_rd && fnx_g != null) begin']
+    r = ['  function void fnx_put();', '    if (fnx_r == fnx_rd && fnx_g != null) begin']
     for k in range(len(m.resets)):
         r += [f'      if (fnx_p_{k}) begin', f'        fnx_p_{k} = 0;',
               f'        if (fnxg_{top}_reset(fnx_g, {k}) != 0) $fatal(1, "guscio {top}: %s", fnxg_{top}_errore(fnx_g));', '      end']
@@ -511,10 +508,14 @@ def _backdoor(m, top):
 
 
 def moment(m, top):
-    """The lines of fnxg_TOP_moment (guscio_comune.h): an edge that the chip uses and the wrapper has not seen yet gives 1."""
+    """The lines of fnxg_TOP_moment (guscio_comune.h): an edge that the chip uses and the wrapper has not seen yet gives 1.
+    Before it the variables of the access by name: they are used from here on, and SystemVerilog wants them declared before (P0)"""
     late = ' || '.join([f"({c} === 1'b1 && !fnx_k_{k})" for k, c in enumerate(m.clocks) if c in m.used] +
                        [f"({c} === 1'b0 && fnx_k_{k})" for k, c in enumerate(m.clocks) if c + '~' in m.used])
-    return [f'  function int fnxg_{top}_moment();', '    fnx_put;', f'    return fnx_edges != fnx_edges_done ? 2 : {late} ? 1 : 0;', '  endfunction']
+    return ['  int fnx_r = 0, fnx_rd = 0;',
+            *(f'  bit fnx_p_{k} = 0, fnx_f_{k} = 0;' for k in range(len(m.resets))),
+            *(f'  bit fnx_k_{k} = 0;' for k in range(len(m.clocks))),
+            f'  function int fnxg_{top}_moment();', '    fnx_put;', f'    return fnx_edges != fnx_edges_done ? 2 : {late} ? 1 : 0;', '  endfunction']
 
 
 def cpp(m, top, registers):
