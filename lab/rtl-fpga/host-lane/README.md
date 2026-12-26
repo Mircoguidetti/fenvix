@@ -6,6 +6,7 @@ those two folders; here there are only programs and tests. Plan and results: `do
 | File | What |
 | --- | --- |
 | `programs5.py` | where the programs come from, their three files, and the Python loader that says what is right (`lane-circuit/loader5.py`) |
+| `same.py` | proof 2: without the lane, the same words in the same order as the library of the starting commit |
 | `words.py` | proof 1: the words in C against those in Python; programs broken on purpose, by rule and at random |
 | `chip5.py` | programs and reference for the random sequences of `host-v4/tests` |
 | `runs5.py` | proof 3: those sequences on `host-v4/machines/model.cpp` with the lane |
@@ -15,7 +16,7 @@ those two folders; here there are only programs and tests. Plan and results: `do
 
     source /home/claude/strumenti/ambiente.sh; P=/home/claude/strumenti/venv/bin/python3        # with kahypar==1.3.7 and numpy==2.2.6
     make -C ../runtime-host; make -C ../host-v4
-    $P words.py; $P runs5.py; $P faults.py
+    $P words.py; $P runs5.py; $P faults.py; $P same.py OLD_TREE       # OLD_TREE: a checkout of the starting commit, with both libraries built
     AWS_FPGA=... AWS_FPGA_CL=... $P cl_lane.py                                                  # as for `host-v4/tests/cl.py`
     $P ../host-v4/tests/map.py --groups lane                                                    # proof 5: the numbers of the map; with --change --only V4_R_LANE ...
     $P lr10.py NAME WORDS.hex --cycles 10000                                                    # NAME: what `multi-fpga/compile_multi.py --lane` has written
