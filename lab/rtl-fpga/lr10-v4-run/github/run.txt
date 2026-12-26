@@ -1,8 +1,7 @@
-# run 3: lr10, with the partition chosen by more-splits (words-1) and the shortest programs for 306 cores with the lane and 324 without (job.sh says what each line does)
-whole words-1 4 lane 3
-whole words-1 2 none 3
-windows words-1 4 lane 3 30000
-windows words-1 2 none 3 30000
-windows words-1 4 lane 3 60000
-windows words-1 2 none 3 60000
-first words-1 4 lane 3
+# run 4: the windows of lr10 without the lane, that did not end in 6 hours two at a time (2 x 7.6 GB on a machine of 16): one case for each machine
+windows words-1 2 none 3 30000 longest
+windows words-1 2 none 3 30000 over
+windows words-1 2 none 3 30000 random
+windows words-1 2 none 3 60000 longest
+windows words-1 2 none 3 60000 over
+windows words-1 2 none 3 60000 random

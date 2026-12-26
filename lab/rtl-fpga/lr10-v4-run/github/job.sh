@@ -1,7 +1,7 @@
 #!/bin/bash
 # One line of run.txt on a free standard machine. Usage: bash job.sh JOB ...
 #   whole SPLIT SEED lane|none LEVELS     lr10 compiled, then the whole run (run_lr10.sh)
-#   windows SPLIT SEED lane|none LEVELS CYCLE   the same program, compiled again: from CYCLE with delays and against the interpreter of the chip (windows_lr10.sh)
+#   windows SPLIT SEED lane|none LEVELS CYCLE [CASE]   the same program, compiled again: from CYCLE with delays and against the interpreter of the chip (windows_lr10.sh). CASE: only longest, over or random
 #   first SPLIT SEED lane|none LEVELS     the same program: faults that have to be seen; without the lane the host program too (first_lr10.sh)
 #   six delays | six host (and the test of run_lr10.sh) | six faults lane|none     the proofs on the 6-core chip; each one begins with the whole comparison (check_3x3.sh)
 #   random                              the random circuits
@@ -16,7 +16,7 @@ case "$1" in
   whole)
     bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" $([ "$4" = lane ] && echo 3 || echo 2); date -u; MINUTES=$((335 - SECONDS / 60)) bash "$A/run_lr10.sh" "$4" 4; date -u;;
   windows) [ "$6" -le 60000 ] || { echo "too far for 6 hours: $6"; exit 1; }
-    bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" $([ "$4" = lane ] && echo 3 || echo 2); date -u; bash "$A/windows_lr10.sh" "$4" "$6"; date -u;;
+    bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" $([ "$4" = lane ] && echo 3 || echo 2); date -u; [ -z "${7:-}" ] || export CASES=$7 PARALLEL=1; bash "$A/windows_lr10.sh" "$4" "$6"; date -u;;
   first) bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" $([ "$4" = lane ] && echo 3 || echo 2); date -u; bash "$A/first_lr10.sh" "$4"; date -u;;
   random) $PY "$A/check_random.py" --count 1000 --from 2000;;
   six)
