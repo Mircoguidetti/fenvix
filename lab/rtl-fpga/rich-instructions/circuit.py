@@ -229,7 +229,7 @@ def write_machine(folder, rtl, lane):
     if not lane:
         return
     text = replaced(read(lane), (('localparam int K = LF - 2; ', 'localparam int K = LF - 3; '), ("5'd3, 5'd5, 5'd20: fields = 4'b0111;", "5'd3, 5'd5, 5'd20, 5'd25, 5'd26, 5'd27: fields = 4'b0111;"),
-                                  ('op0[s] <= head[s][71:67];', "op0[s] <= (head[s][71:67] inside {5'd25, 5'd26, 5'd27}) ? 5'd30 : head[s][71:67];"), ('LF < 4 ||', 'LF != 4 ||')))
+                                  ('op0[s] <= head[s][71:67];', "op0[s] <= (head[s][71:67] inside {5'd25, 5'd26, 5'd27}) ? 5'd30 : head[s][71:67];")))
     start = '  // ---------------------------------------------------------------- ALU, cycle t+2'
     end = '  // ---------------------------------------------------------------- queue of the XSENDs'
     if text.count(start) != 1 or text.count(end) != 1:
