@@ -12,7 +12,8 @@ bash "$A/setup.sh"; source "$A/env.sh"; d=$W/3x3
 case "$1" in
   whole)
     bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" 3; date -u; MINUTES=$((335 - SECONDS / 60)) bash "$A/run_lr10.sh" "$4" 4; date -u;;
-  windows) bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" 3; date -u; bash "$A/windows_lr10.sh" "$4" "$6"; date -u;;
+  windows) [ "$6" -le 60000 ] || { echo "too far for 6 hours: $6"; exit 1; }
+    bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" 3; date -u; bash "$A/windows_lr10.sh" "$4" "$6"; date -u;;
   first) bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" 3; date -u; bash "$A/first_lr10.sh" "$4"; date -u;;
   random) $PY "$A/check_random.py" --count 1000 --from 2000;;
   six)

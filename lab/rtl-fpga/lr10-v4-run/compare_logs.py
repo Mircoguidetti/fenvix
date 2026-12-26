@@ -12,9 +12,10 @@ import sys
 def read(file):
     with open(file, encoding='utf-8', errors='replace') as f:
         text = f.read()
+    text = text[max(text.rfind('RUN OF '), 0):]                     # the last launch, if a log has more than one
     runs = re.findall(r'RUN OF (lane|none) ([0-9a-f]{64}) ([0-9a-f]{64}) ', text)
-    if len(set(runs)) != 1:
-        sys.exit(f'{file}: {len(set(runs))} runs, not one')
+    if len(runs) != 1:
+        sys.exit(f'{file}: no run')
     return runs[0], 'THE WHOLE RUN IS RIGHT' in text, re.findall(r'\bmarks (\d+-\d+|of \d+ cycles) ([0-9a-f]{64})$', text, re.M)
 
 

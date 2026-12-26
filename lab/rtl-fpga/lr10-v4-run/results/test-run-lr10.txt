@@ -1,0 +1,15 @@
+refused: no time left (NOT FINISHED: stopped at cycle 0 after 0 minutes)
+a trial says that it is one
+right: from the cycle of the trial to the end
+right: the same command again, with every comparison
+the marks of the whole run
+refused: the test never ends (DIFFERENT: /tmp/lr10p/test-run/lr10/none.all.txt: test_done never comes)
+refused: the test never ends, launched again (already at cycle 78000, without the end of the test)
+refused: the last cycles are different (DIFFERENT: first in block 80000-83330, expected block 80000-83330 (cycle 0 is the last one of reset))
+refused: the last cycles are different, launched again (DIFFERENT: first in block 80000-83330, expected block 80000-83330 (cycle 0 is the last one of reset))
+refused: the memory is different (DIFFERENT memory: model 3176adb0bb1df883, published chip 3176adb0bb1df880)
+refused: the memory is different, launched again (DIFFERENT memory: model 3176adb0bb1df883, published chip 3176adb0bb1df880)
+refused: a difference at the beginning, after the first piece (DIFFERENT: block 10000-19999)
+refused: a difference at the beginning, after the first piece, launched again (DIFFERENT: block 10000-19999)
+refused: another program with the files of the first (/tmp/lr10p/test-run/lr10/none.all.* are of another program or engine: take them away first)
+run_lr10.sh: ALL RIGHT
