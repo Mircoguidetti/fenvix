@@ -64,8 +64,8 @@ FAULTS += [
     ('reset', B, 'reset', '.rst(rst || rst_core), ', '.rst(rst_core), ', "the shell's reset does not reach the machine"),
     ('reset', B, 'reset', "ar_ok <= 1'b0; rst_core <= 1'b0;", "ar_ok <= 1'b0; rst_core <= 1'b1;", 'cores in reset after the reset of the shell'),
     ('reset', B, 'reset', "ar_ok <= 1'b0; rst_core <= 1'b0;", "ar_ok <= 1'b0;", '0x30 not cleared by the reset of the shell'),
-    ('reset', B, 'reset', 'OCL_RST_CORE: rst_core <= w_d[0];', 'OCL_RST_CORE: rst_core <= |w_d;', 'the other bits of 0x30 count'),
-    ('reset', B, 'reset', 'OCL_RST_CORE: rst_core <= w_d[0];', "OCL_RST_CORE: if (w_d[0]) rst_core <= 1'b1;", '0x30 cannot be written 0'),
+    ('reset', B, 'reset', 'OCL_RST_CORE[5:0]: rst_core <= w_d[0];', 'OCL_RST_CORE[5:0]: rst_core <= |w_d;', 'the other bits of 0x30 count'),
+    ('reset', B, 'reset', 'OCL_RST_CORE[5:0]: rst_core <= w_d[0];', "OCL_RST_CORE[5:0]: if (w_d[0]) rst_core <= 1'b1;", '0x30 cannot be written 0'),
     ('reset', B, 'reset', "o_rdata <= {31'b0, rst_core};", "o_rdata <= '0;", '0x30 reads 0'),
     ('reset', B, 'reset', "OCL_RST_CORE = 32'h30", "OCL_RST_CORE = 32'h34", 'register in another place'),
     ('reset', B, 'bridge', "OCL_RST_CORE = 32'h30", "OCL_RST_CORE = 32'h2C", 'register where the tests of today want 0'),
@@ -80,9 +80,9 @@ FAULTS += [
     ('reset', B, 'reset', '(h_tocca || h_in_viaggio != 0 || p_scrittura_in_corso)', '(h_tocca || p_scrittura_in_corso)', 'requests on their way not counted'),
     ('reset', B, 'reset', '(h_tocca || h_in_viaggio != 0 || p_scrittura_in_corso)', '(h_tocca || h_in_viaggio[RIT-2:1] != 0 || p_scrittura_in_corso)', 'the last registers of the way not counted'),
     ('reset', B, 'reset', '(h_tocca || h_in_viaggio != 0 || p_scrittura_in_corso)', '(h_tocca || h_in_viaggio != 0)', 'an open PCIS write not counted'),
-    ('reset', B, 'reset', '&& aw_a == OCL_RST_CORE && w_d[0];', '&& aw_a == OCL_RST_CORE;', 'writing 0 counts as a reset'),
+    ('reset', B, 'reset', '&& aw_a == OCL_RST_CORE[5:0] && w_d[0];', '&& aw_a == OCL_RST_CORE[5:0];', 'writing 0 counts as a reset'),
     ('reset', B, 'reset', 'if (parola_scritta) parole', "if (rst_core) parole <= '0; else if (parola_scritta) parole", '0x30 clears the count of the words'),
-    ('reset', B, 'reset', 'OCL_RST_CORE: rst_core <= w_d[0];', "OCL_RST_CORE: begin rst_core <= w_d[0]; ind_addr <= '0; ind_wlo <= '0; end", '0x30 clears the registers of the indirect access'),
+    ('reset', B, 'reset', 'OCL_RST_CORE[5:0]: rst_core <= w_d[0];', "OCL_RST_CORE[5:0]: begin rst_core <= w_d[0]; ind_addr <= '0; ind_wlo <= '0; end", '0x30 clears the registers of the indirect access'),
     ('reset', B, 'reset', 'err <= (err & ~err_spegni) | err_set;', "err <= (err & ~err_spegni & {1'b1, {4{!rst_core}}}) | err_set;", '0x30 clears the other errors'),
     # the top
     ('top', T, PROGRAMS + ' crashes', '.rst_n(rst_n_qq), .rx_pronto', ".rst_n(1'b1), .rx_pronto", 'the exchange is never reset'),
@@ -137,6 +137,10 @@ SAME = {**{f'ocl_{x} always 1 between exchange and bridge': 'the exchange has it
 PROOF = {'form': r'WRONG form: asked', 'lint': r'%Warning-\w+: \S*/rtl/\w+\.sv:\d+', 'bridge': r'AssertionError|ERRORE|ERROR at', 'reset': r'ERROR at cycle \d+: ', 'port': r'ERRORE al ciclo \d+: ',
          **dict.fromkeys(('model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'random'), r'\([1-9]\d* because the circuit differs\)'), 'other': r' \d+: (Difference|NonAdatto|AssertionError): '}
 
+SLOW = ('cr_pronto always 1', 'fnxs_send.sv', 'assign cr_pronto = !c0_v && !clear;', """logic [3:0] cr_rest;
+  always_ff @(posedge clk) if (clear) cr_rest <= '0; else if (cr_v && cr_pronto) cr_rest <= 4'd12; else if (cr_rest != 0) cr_rest <= cr_rest - 4'd1;
+  assign cr_pronto = !c0_v && !clear && cr_rest == 0;""")      # (fault, file, text, new text): an exchange that takes the credits slowly, without which this fault is almost never seen
+
 
 def one(n, build, fault=None):
     group, path, tests, old, new, name = fault or FAULTS[n]
@@ -150,6 +154,16 @@ def one(n, build, fault=None):
     with open(p, 'w', encoding='utf-8') as f:
         f.write(text.replace(old, new))
     said = 'every test passes'
+    if name == SLOW[0]:
+        slow = open(make_rtl.file(SLOW[1]), encoding='utf-8').read()
+        if slow.count(SLOW[2]) != 1:
+            return False, f'the text to change in {SLOW[1]} is there {slow.count(SLOW[2])} times'
+        with open(os.path.join(rtl, SLOW[1]), 'w', encoding='utf-8') as f:
+            f.write(slow.replace(SLOW[2], SLOW[3]))
+        if fault is None:                                            # first without the fault
+            good, text = one(n, os.path.join(build, 'slow'), (group, path, tests, 'endmodule', 'endmodule', name))
+            if text != 'every test passes':
+                return False, 'with the slow exchange alone: ' + text
     for test in tests.split():
         cmd = [sys.executable, os.path.join(HERE, 'run_tests.py'), '--quick', '--processes', '2', test]
         try:

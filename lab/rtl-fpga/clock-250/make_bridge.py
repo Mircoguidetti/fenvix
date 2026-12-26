@@ -88,6 +88,10 @@ def bridge():
 
 
 if __name__ == '__main__':
+    with open(TODAY, encoding='utf-8') as f:
+        if CHANGES[1][0] not in f.read():                            # after the graft the bridge of the circuit is already the short one, and fai_ponte.py writes it with shorter()
+            print('core-v4-shell/rtl/fnx4_cl.sv already has the shorter paths: `core-v4-shell/fai_ponte.py --controlla` checks it')
+            sys.exit(0)
     if '--check' in sys.argv:
         good = os.path.exists(MINE) and open(MINE, encoding='utf-8').read() == bridge()
         print('rtl/fnx4_cl.sv: the right one' if good else 'rtl/fnx4_cl.sv is NOT the one of make_bridge.py')

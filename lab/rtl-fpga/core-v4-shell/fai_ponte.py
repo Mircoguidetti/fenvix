@@ -12,6 +12,9 @@ Uso: python3 fai_ponte.py              riscrive rtl/fnx4_cl.sv
 import os
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'clock-250'))
+import make_bridge  # noqa: E402  (i percorsi più corti)
+
 QUI = os.path.dirname(os.path.abspath(__file__))
 OGGI, MIO = os.path.join(QUI, '..', 'fase3', 'rtl', 'fnx_cl.sv'), os.path.join(QUI, 'rtl', 'fnx4_cl.sv')
 
@@ -196,7 +199,7 @@ def fai():
             vecchio = t[i:t.index(vecchio.a, i)]
         assert t.count(vecchio) == 1, f'«{vecchio}» c\'è {t.count(vecchio)} volte nel ponte di oggi'
         t = t.replace(vecchio, nuovo)
-    return t
+    return make_bridge.shorter(t)
 
 
 if __name__ == '__main__':

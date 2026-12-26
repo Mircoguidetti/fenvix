@@ -174,7 +174,13 @@ module fnx_cl #(
   logic [7:0]   p_len, p_battuta;
   logic         p_cattivo;                     // burst non INCR o AxSIZE diverso da 6: niente porta
   logic [511:0] p_dati;
-  logic [63:0]  p_strb;
+  // i conti sulla battuta si fanno quando entra, quelli sull'indirizzo durante la battuta prima: qui si leggono solo registri
+  logic [7:0]   p_piena, p_vuota;              // corsie con tutti i byte, e con nessuno: la [0] è quella in corso
+  logic         p_fuori;                       // la battuta è sopra i 32 GiB della finestra
+  logic         p_dentro;                      // !p_fuori && !p_cattivo
+  logic [57:0]  p_riga_dopo;                   // p_riga + 1, buona dal ciclo dopo
+  logic         p_fuori_dopo;                  // buona dal ciclo dopo ancora: una battuta ne dura almeno 8
+  logic         p_finisce;                     // scrittura, corsia 7, non è l'ultima battuta
   logic         p_ultima;
   logic [2:0]   p_corsia;
   logic [511:0] p_rbuf;
@@ -191,13 +197,10 @@ module fnx_cl #(
   logic         p_chiede;                      // una battuta si sta chiedendo
   logic         p_tutte;                       // tutte le battute chieste
 
-  wire [7:0]  strb_c = p_strb[p_corsia*8 +: 8];
-  wire [60:0] parola_c = {p_riga, p_corsia};   // indirizzo / 8 della corsia
-  wire        fuori_c = parola_c[60:32] != 0;  // sopra i 32 GiB della finestra
-  wire        w_ultima_corsia = ps == P_WCORSIE && p_corsia == 3'd7;
-  wire        w_corsia_va = !(p_cattivo || fuori_c || strb_c != 8'hFF);   // questa corsia va alla porta
+  wire [31:0] parola_c = {p_riga[28:0], p_corsia};     // indirizzo / 8 della corsia
+  wire        w_corsia_va = p_dentro && p_piena[0];      // questa corsia va alla porta
   wire        w_corsia_fatta = ps == P_WCORSIE && (!w_corsia_va || p_grant);
-  wire        r_corsia_va = !(p_cattivo || fuori_c);
+  wire        r_corsia_va = p_dentro;
   wire        r_corsia_fatta = ps == P_RCORSIE && p_chiede && (!r_corsia_va || p_grant);
   wire        r_presa = p_rv && pcis_rready;     // la shell prende una battuta
   wire [1:0]  aperte_n = p_aperte - {1'b0, r_presa};
@@ -206,7 +209,7 @@ module fnx_cl #(
     pcis_awready = ps == P_LIBERO && !rst;
     pcis_arready = ps == P_LIBERO && !pcis_awvalid && !rst;
     // un dato si prende in P_WDATO, o alla fine dell'ultima corsia se la battuta non era l'ultima (8 cicli per battuta)
-    pcis_wready = (ps == P_WDATO) || (w_ultima_corsia && w_corsia_fatta && !p_ultima);
+    pcis_wready = (ps == P_WDATO) || (p_finisce && !(p_dentro && p_piena[0] && o_req));
     pcis_bvalid = ps == P_BRESP;
     pcis_bid = p_id;
     pcis_bresp = 2'b00;
@@ -215,13 +218,15 @@ module fnx_cl #(
     pcis_rdata = p_rbuf;
     pcis_rresp = 2'b00;
     pcis_rlast = p_uscita == p_len;
-    p_req = 1'b0; p_we = 1'b0; p_addr = parola_c[31:0]; p_wd = p_dati[p_corsia*64 +: 64];
+    p_req = 1'b0; p_we = 1'b0; p_addr = parola_c; p_wd = p_dati[p_corsia*64 +: 64];
     if (ps == P_WCORSIE && w_corsia_va) begin p_req = 1'b1; p_we = 1'b1; end
     if (ps == P_RCORSIE && p_chiede && r_corsia_va) p_req = 1'b1;
   end
 
   always_ff @(posedge clk) begin
+    p_riga_dopo <= p_riga + 1; p_fuori_dopo <= p_riga_dopo[57:29] != 0;
     if (rst) begin
+      p_finisce <= 1'b0;
       ps <= P_LIBERO; p_corsia <= '0; p_battuta <= '0;
       p_va <= '0; p_composta <= 1'b0; p_rv <= 1'b0; p_aperte <= '0; p_chiede <= 1'b0;
     end else begin
@@ -238,28 +243,31 @@ module fnx_cl #(
         P_LIBERO:
           if (pcis_awvalid) begin
             p_id <= pcis_awid; p_riga <= pcis_awaddr[63:6]; p_len <= pcis_awlen; p_battuta <= '0;
-            p_cattivo <= pcis_awburst != INCR || pcis_awsize != SIZE64;
+            p_cattivo <= pcis_awburst != INCR || pcis_awsize != SIZE64; p_fuori <= pcis_awaddr[63:35] != 0;
+            p_dentro <= !(pcis_awburst != INCR || pcis_awsize != SIZE64 || pcis_awaddr[63:35] != 0);
             ps <= P_WDATO;
           end else if (pcis_arvalid) begin
             p_id <= pcis_arid; p_riga <= pcis_araddr[63:6]; p_len <= pcis_arlen; p_battuta <= '0;
-            p_cattivo <= pcis_arburst != INCR || pcis_arsize != SIZE64;
+            p_cattivo <= pcis_arburst != INCR || pcis_arsize != SIZE64; p_fuori <= pcis_araddr[63:35] != 0;
+            p_dentro <= !(pcis_arburst != INCR || pcis_arsize != SIZE64 || pcis_araddr[63:35] != 0);
             p_corsia <= '0; p_uscita <= '0; p_aperte <= 2'd1; p_chiede <= 1'b1; p_tutte <= 1'b0;
             ps <= P_RCORSIE;
           end
         P_WDATO:
           if (pcis_wvalid) begin
-            p_dati <= pcis_wdata; p_strb <= pcis_wstrb; p_ultima <= pcis_wlast; p_corsia <= '0;
+            p_dati <= pcis_wdata; for (int i = 0; i < 8; i++) begin p_piena[i] <= &pcis_wstrb[i*8 +: 8]; p_vuota[i] <= ~|pcis_wstrb[i*8 +: 8]; end p_ultima <= pcis_wlast; p_corsia <= '0;
             ps <= P_WCORSIE;
           end
         P_WCORSIE:
           if (w_corsia_fatta) begin
             p_corsia <= p_corsia + 1;
+            p_finisce <= p_corsia == 3'd6 && !p_ultima; p_piena <= p_piena >> 1; p_vuota <= p_vuota >> 1;
             if (p_corsia == 3'd7) begin
               if (p_ultima) ps <= P_BRESP;
               else begin
-                p_riga <= p_riga + 1; p_battuta <= p_battuta + 1;
+                p_riga <= p_riga_dopo; p_fuori <= p_fuori_dopo; p_dentro <= !p_cattivo && !p_fuori_dopo; p_battuta <= p_battuta + 1;
                 if (pcis_wvalid) begin          // battuta dopo presa subito (pcis_wready alto)
-                  p_dati <= pcis_wdata; p_strb <= pcis_wstrb; p_ultima <= pcis_wlast; p_corsia <= '0;
+                  p_dati <= pcis_wdata; for (int i = 0; i < 8; i++) begin p_piena[i] <= &pcis_wstrb[i*8 +: 8]; p_vuota[i] <= ~|pcis_wstrb[i*8 +: 8]; end p_ultima <= pcis_wlast; p_corsia <= '0;
                 end else ps <= P_WDATO;
               end
             end
@@ -274,7 +282,7 @@ module fnx_cl #(
               p_chiede <= 1'b0;
               if (p_battuta == p_len) p_tutte <= 1'b1;
               else begin
-                p_riga <= p_riga + 1; p_battuta <= p_battuta + 1;
+                p_riga <= p_riga_dopo; p_fuori <= p_fuori_dopo; p_dentro <= !p_cattivo && !p_fuori_dopo; p_battuta <= p_battuta + 1;
                 if (aperte_n < 2'd2) begin p_chiede <= 1'b1; p_aperte <= aperte_n + 2'd1; end
               end
             end
@@ -293,7 +301,9 @@ module fnx_cl #(
   typedef enum logic [2:0] {O_LIBERO, O_PORTA, O_RISPOSTA, O_BRESP, O_RRESP} o_stato_t;
   o_stato_t os;
   logic        aw_ok, w_ok, ar_ok, o_scrive;
-  logic [31:0] aw_a, w_d, ar_a;
+  logic [31:0] w_d;
+  logic [5:0]  aw_a, ar_a;                     // di un indirizzo da 0x40 in su che non è un registro della macchina: NESSUNO
+  logic        aw_macch, ar_macch;             // registro della macchina: con l'indirizzo, così qui si guardano pochi bit
   logic [31:0] ind_addr, ind_wlo, ind_whi, ind_rlo, ind_rhi, o_rdata;
   logic        o_cmd_lettura;                  // la risposta della porta va in ind_rlo/ind_rhi (comando indiretto)
   logic [RIT:1] o_atteso;                      // la richiesta in viaggio: la risposta arriva quando è in [RIT]
@@ -302,6 +312,10 @@ module fnx_cl #(
   /* verilator lint_off UNUSEDSIGNAL */
   function automatic logic e_macch(input logic [31:0] a);
     return a[31:6] == 26'(OCL_MACCH >> 6) && a[1:0] == 2'b00;
+  endfunction
+  localparam logic [5:0] NESSUNO = 6'h3F;      // nessun registro sta qui: tutti sono a multipli di 4
+  function automatic logic [5:0] basso(input logic [31:0] a);
+    return a[31:6] == 26'(OCL_MACCH >> 6) && a[1:0] == 2'b00 || a[31:6] == 0 ? a[5:0] : NESSUNO;
   endfunction
   /* verilator lint_on UNUSEDSIGNAL */
 
@@ -328,20 +342,20 @@ module fnx_cl #(
     err_set = '0;
     err_spegni = '0;
     parola_scritta = ps == P_WCORSIE && w_corsia_va && p_grant;
-    if (ps == P_WCORSIE && !p_cattivo && !fuori_c && strb_c != 8'hFF && strb_c != 8'h00) err_set[0] = 1'b1;
-    if (ps == P_WCORSIE && !p_cattivo && fuori_c && strb_c != 8'h00) err_set[1] = 1'b1;
-    if (ps == P_RCORSIE && p_chiede && !p_cattivo && fuori_c) err_set[1] = 1'b1;
+    if (ps == P_WCORSIE && p_dentro && !p_piena[0] && !p_vuota[0]) err_set[0] = 1'b1;
+    if (ps == P_WCORSIE && !p_cattivo && p_fuori && !p_vuota[0]) err_set[1] = 1'b1;
+    if (ps == P_RCORSIE && p_chiede && !p_cattivo && p_fuori) err_set[1] = 1'b1;
     if (ps == P_LIBERO && pcis_awvalid && (pcis_awburst != INCR || pcis_awsize != SIZE64)) err_set[3] = 1'b1;
     if (ps == P_LIBERO && !pcis_awvalid && pcis_arvalid && (pcis_arburst != INCR || pcis_arsize != SIZE64))
       err_set[3] = 1'b1;
-    if (os == O_LIBERO && aw_ok && w_ok && aw_a == OCL_ERRORI) err_spegni = w_d[4:0];
-    rst_core_va = os == O_LIBERO && aw_ok && w_ok && aw_a == OCL_RST_CORE && w_d[0];
+    if (os == O_LIBERO && aw_ok && w_ok && !aw_macch && aw_a == OCL_ERRORI[5:0]) err_spegni = w_d[4:0];
+    rst_core_va = os == O_LIBERO && aw_ok && w_ok && !aw_macch && aw_a == OCL_RST_CORE[5:0] && w_d[0];
     if (rst_core && h_tocca) err_set[4] = 1'b1;
     if (rst_core_va && (h_tocca || h_in_viaggio != 0 || p_scrittura_in_corso)) err_set[4] = 1'b1;
     // `avvio` dall'OCL con una scrittura PCIS non finita: rifiutato
     if (os == O_LIBERO && aw_ok && w_ok && p_scrittura_in_corso &&
-        ((e_macch(aw_a) && e_avvio(32'h8000_0000 | 32'(aw_a[5:2]))) ||
-         (aw_a == OCL_IND_CMD && w_d[0] && e_avvio(ind_addr))))
+        ((aw_macch && e_avvio(32'h8000_0000 | 32'(aw_a[5:2]))) ||
+         (!aw_macch && aw_a == OCL_IND_CMD[5:0] && w_d[0] && e_avvio(ind_addr))))
       err_set[2] = 1'b1;
   end
 
@@ -352,24 +366,24 @@ module fnx_cl #(
       o_q_we <= 1'b0; o_q_addr <= '0; o_q_wd <= '0; o_cmd_lettura <= 1'b0; o_scrive <= 1'b0; o_atteso <= '0;
     end else begin
       o_atteso <= {o_atteso[RIT-1:1], o_req};
-      if (ocl_awvalid && ocl_awready) begin aw_ok <= 1'b1; aw_a <= ocl_awaddr; end
+      if (ocl_awvalid && ocl_awready) begin aw_ok <= 1'b1; aw_a <= basso(ocl_awaddr); aw_macch <= e_macch(ocl_awaddr); end
       if (ocl_wvalid && ocl_wready) begin w_ok <= 1'b1; w_d <= ocl_wdata; end
-      if (ocl_arvalid && ocl_arready) begin ar_ok <= 1'b1; ar_a <= ocl_araddr; end
+      if (ocl_arvalid && ocl_arready) begin ar_ok <= 1'b1; ar_a <= basso(ocl_araddr); ar_macch <= e_macch(ocl_araddr); end
       unique case (os)
         O_LIBERO:
           if (aw_ok && w_ok) begin                     // le scritture prima delle letture
             o_scrive <= 1'b1;
             o_cmd_lettura <= 1'b0;
             os <= O_BRESP;
-            if (e_macch(aw_a)) begin
+            if (aw_macch) begin
               o_q_we <= 1'b1; o_q_addr <= 32'h8000_0000 | 32'(aw_a[5:2]); o_q_wd <= {32'b0, w_d};
               if (!(p_scrittura_in_corso && e_avvio(32'h8000_0000 | 32'(aw_a[5:2])))) os <= O_PORTA;
             end else unique case (aw_a)
-              OCL_IND_ADDR: ind_addr <= w_d;
-              OCL_IND_WLO: ind_wlo <= w_d;
-              OCL_IND_WHI: ind_whi <= w_d;
-              OCL_RST_CORE: rst_core <= w_d[0];
-              OCL_IND_CMD: begin
+              OCL_IND_ADDR[5:0]: ind_addr <= w_d;
+              OCL_IND_WLO[5:0]: ind_wlo <= w_d;
+              OCL_IND_WHI[5:0]: ind_whi <= w_d;
+              OCL_RST_CORE[5:0]: rst_core <= w_d[0];
+              OCL_IND_CMD[5:0]: begin
                 o_q_we <= w_d[0]; o_q_addr <= ind_addr; o_q_wd <= {ind_whi, ind_wlo};
                 o_cmd_lettura <= !w_d[0];
                 if (!(w_d[0] && p_scrittura_in_corso && e_avvio(ind_addr))) os <= O_PORTA;
@@ -379,21 +393,21 @@ module fnx_cl #(
           end else if (ar_ok) begin
             o_scrive <= 1'b0;
             os <= O_RRESP;
-            if (e_macch(ar_a)) begin
+            if (ar_macch) begin
               o_q_we <= 1'b0; o_q_addr <= 32'h8000_0000 | 32'(ar_a[5:2]);
               o_cmd_lettura <= 1'b0;
               os <= O_PORTA;
             end else unique case (ar_a)
-              OCL_ID: o_rdata <= ID;
-              OCL_VERSIONE: o_rdata <= VERSIONE;
-              OCL_ERRORI: o_rdata <= {27'b0, err};
-              OCL_PAROLE: o_rdata <= parole;
-              OCL_IND_ADDR: o_rdata <= ind_addr;
-              OCL_IND_WLO: o_rdata <= ind_wlo;
-              OCL_IND_WHI: o_rdata <= ind_whi;
-              OCL_IND_RLO: o_rdata <= ind_rlo;
-              OCL_IND_RHI: o_rdata <= ind_rhi;
-              OCL_RST_CORE: o_rdata <= {31'b0, rst_core};
+              OCL_ID[5:0]: o_rdata <= ID;
+              OCL_VERSIONE[5:0]: o_rdata <= VERSIONE;
+              OCL_ERRORI[5:0]: o_rdata <= {27'b0, err};
+              OCL_PAROLE[5:0]: o_rdata <= parole;
+              OCL_IND_ADDR[5:0]: o_rdata <= ind_addr;
+              OCL_IND_WLO[5:0]: o_rdata <= ind_wlo;
+              OCL_IND_WHI[5:0]: o_rdata <= ind_whi;
+              OCL_IND_RLO[5:0]: o_rdata <= ind_rlo;
+              OCL_IND_RHI[5:0]: o_rdata <= ind_rhi;
+              OCL_RST_CORE[5:0]: o_rdata <= {31'b0, rst_core};
               default: o_rdata <= '0;
             endcase
           end
