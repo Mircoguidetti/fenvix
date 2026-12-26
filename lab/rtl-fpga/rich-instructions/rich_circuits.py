@@ -251,6 +251,8 @@ def main():
     x = a.parse_args()
     if x.inside:
         return inside(x)
+    if not x.repo:
+        a.error('REPO: a copy of the repository with the circuit of the lane')
     import circuit_test
     faults = [None] if not x.faults else [('fnx4_core.sv', f) for f in circuit_test.CORE_FAULTS] + [('fnx5_lane.sv', f) for f in LANE_FAULTS]
     bad = 0

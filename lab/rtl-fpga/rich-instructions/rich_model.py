@@ -2,12 +2,12 @@
 """Runs programs with a field step in their instructions (`isa` = 6): the reference machine of the contract and the fast one.
 
     doc, words, data = read_files(NAME)            NAME.fnxp.json, .fnxr.bin (words of the cores, 16 bytes each) and, with the lane, .fnxc.bin
-    p, loader = load(doc, words, data)             every check of the contract and of the core we build, with queues of 256 places
+    p, loader = load(doc, words, data)             every check of the contract and of the core we build, with queues of 256 places; `Fast` trusts it
     m = machine(p)                                 the reference machine, `modello_v5` or `modello_v4`: every rule looked at while it runs
     m = Fast(doc, words, data)                     like `multi-fpga/fast_multi.Machine`, for a chip as big as lr10
 
     rich_model.py CHIP.fnx NAME [--cycles 30] [--seed 1] [--every 10] [--held FILE]     NAME against the chip it comes from, from random states: every output, register and memory of
-                                                                          every cycle (it is `multi-fpga/run_chip.py`)
+                                                                          every cycle (it is `multi-fpga/run_chip.py`), after `load`
 Outside this file `isa` = 6 is written with `isa_today` = 4, 5, 104 or 105: the program without its steps. A loader of today refuses 6, and does not find the file of the words."""
 import argparse
 import hashlib
@@ -20,7 +20,6 @@ import time
 import types
 
 import rich_isa
-import compile_multi as CM
 import esegui
 import esegui_grande
 import fast_multi
@@ -30,29 +29,36 @@ from lane import compile_lane, modello_v5, paths
 
 rich_isa.install()
 RICH, QUEUE = 6, 256                                        # SPAZIO.md: with 512 places in the queue of a core the new cores do not fit
+SHORTEST = 4                                                # stages of a core, and of the lane: the ALU works two cycles after the issue (`circuit.write_machine`)
 for limits in (modello_v5.CARICA.LIMITI, paths.LOADER4.LIMITI):
     limits['XF'] = QUEUE
-CheckFailed = compile_lane.CheckFailed
+CheckFailed, CompileError = compile_lane.CheckFailed, compile_lane.CompileError
 
 
 def _luts_with_a_step(doc, words, data):
     """(what, table, entry) of every LUT with a step, from the bits of the words"""
     for k in doc['core']:
-        for w in words.get((k['fpga'], k['core']), ()):
-            if w >> 70 and w >> 60 & 15 == 15:
-                yield f'core {k["core"]} of FPGA {k["fpga"]}', k['tabella'], w >> 55 & 16 | w & 15
+        for f in map(rich_isa.core_stepped_lut, words.get((k['fpga'], k['core']), ())):
+            if f is not None:
+                yield f'core {k["core"]} of FPGA {k["fpga"]}', k['tabella'], f
     for k in doc.get('corsie', ()):
         for first, n in k['posti']:
             for i in range(16 * first, 16 * (first + n), 16):
-                w = int.from_bytes(data[i:i + 16], 'little')
-                if rich_isa.LANE_LUT <= w >> 67 < rich_isa.LANE_LUT + 3:
-                    yield f'lane of FPGA {k["fpga"]}', k['tabella'], w >> 2 & 31
+                f = rich_isa.lane_stepped_lut(int.from_bytes(data[i:i + 16], 'little'))
+                if f is not None:
+                    yield f'lane of FPGA {k["fpga"]}', k['tabella'], f
 
 
 def load(doc, words, data):
-    """-> (the program as the reference machine reads it, the loader of the built core: None with first contents in the memories, which it does not have yet)"""
+    """-> (the program as the reference machine reads it, the loader of the built core; with first contents in the memories, which it does not have yet: of the
+    same program without them)"""
     if doc['isa'] > 100:
-        out = (modello_v5.Programma(doc, words, data, images=True) if doc['isa'] == 105 else paths.MODEL4.Programma(doc, words, images=True)), None
+        loader = compile_lane.load(dict({k: x for k, x in doc.items() if k not in ('immagini', 'loadable', 'derivati')}, isa=doc['isa'] - 100), words, data)[1]
+        try:
+            p = (modello_v5.Programma(doc, words, data, images=True) if doc['isa'] == 105 else paths.MODEL4.Programma(doc, words, images=True))
+        except (paths.MODEL4.ErroreV4, modello_v5.ErroreV4, modello_v5.Errore) as e:
+            raise CheckFailed(f'the contract refuses the program: {e}') from None
+        out = p, loader
     else:
         out = compile_lane.load(doc, words, data)
     for where, table, f in _luts_with_a_step(doc, words, data):
@@ -66,8 +72,14 @@ def machine(p, seed=0, **how):
 
 
 # -------------------------------------------------------------------------------------------------------------------------------------------- files
+def _long_enough(doc):
+    if doc['L'] < SHORTEST or doc.get('Lf', SHORTEST) < SHORTEST:
+        raise CheckFailed(f'L {doc["L"]}, Lf {doc.get("Lf")}: a machine with steps has at least {SHORTEST} stages')
+
+
 def contents(doc, words, data):
     """{end of the name: bytes}, the document last"""
+    _long_enough(doc)
     doc, flat = json.loads(json.dumps(doc)), []
     for k in doc['core']:
         w = words[k['fpga'], k['core']]
@@ -92,11 +104,15 @@ def read_files(name):
         with open(name + '.fnxc.bin', 'rb') as f:
             data = f.read()
     flat, words, at = [int.from_bytes(binary[i:i + 16], 'little') for i in range(0, len(binary), 16)], {}, 0
-    for k in doc['core']:
-        first, n = k.pop('inizio'), k.pop('lunghezza')
-        if first != at or n < 0 or at + n > len(flat):
-            raise CheckFailed(f'{name}: the words of core {k["core"]} of FPGA {k["fpga"]} are not after those before')
-        words[k['fpga'], k['core']], at = flat[at:at + n], at + n
+    try:
+        _long_enough(doc)
+        for k in doc['core']:
+            first, n = k.pop('inizio'), k.pop('lunghezza')
+            if first != at or n < 0 or at + n > len(flat):
+                raise CheckFailed(f'{name}: the words of core {k["core"]} of FPGA {k["fpga"]} are not after those before')
+            words[k['fpga'], k['core']], at = flat[at:at + n], at + n
+    except (KeyError, TypeError) as e:
+        raise CheckFailed(f'{name}.fnxp.json: {type(e).__name__} {e}') from None
     if at != len(flat):
         raise CheckFailed(f'{name}: words of nobody')
     doc['isa'] = doc.pop('isa_today')
@@ -139,6 +155,13 @@ class Fast(FAST.Machine):
         return cls(*read_files(name))
 
 
+def checked(name):
+    try:
+        load(*read_files(name))
+    except (CheckFailed, CompileError) as e:
+        sys.exit(f'{name}: {e}')
+
+
 def run_program(name, out, cycles, seed, every, held):
     """`run_chip.program` with this machine; a function of this file, because the run is in a process of its own"""
     run_chip.fast_multi = types.SimpleNamespace(Machine=Fast)
@@ -149,7 +172,7 @@ def against_the_chip(chip, name, cycles, seed, every, removed, held={}):
     """raises `esegui.Diverso` at the first difference"""
     with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(name))) as d:
         files = [os.path.join(d, n) for n in ('program', 'chip')]
-        for f, args in ((run_program, (name, files[0], cycles, seed, every, held)), (run_chip.chip, (chip, files[1], cycles, seed, every, held))):
+        for f, args in ((checked, (name,)), (run_program, (name, files[0], cycles, seed, every, held)), (run_chip.chip, (chip, files[1], cycles, seed, every, held))):
             t, run = time.time(), multiprocessing.get_context('spawn').Process(target=f, args=args)
             run.start()
             run.join()

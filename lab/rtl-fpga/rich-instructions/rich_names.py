@@ -9,7 +9,7 @@ import rich_isa
 from rich_isa import SOURCES, rich
 from lane import verify_program
 
-F, M16 = rich.F, 0xFFFF
+F = rich.F
 
 
 @functools.lru_cache(None)

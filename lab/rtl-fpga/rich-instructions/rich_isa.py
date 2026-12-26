@@ -26,6 +26,14 @@ def stepped(x, f):
     return (x >> lo & (1 << w) - 1) << pos
 
 
+def taken(v, a, b, c):
+    """sources a, b, c as the instruction uses them"""
+    if 'fld' in v:
+        s, f = v['fld']
+        a, b, c = (stepped(x, f) if q == s else x for q, x in zip(SOURCES, (a, b, c)))
+    return a, b, c >> v.get('bit', 0)
+
+
 def packed(v):
     """the step and the bit of an instruction in one number, for the fast programs in C; 0: neither"""
     c, (lo, w, pos) = v.get('fld', ('', (0, 1, 0)))
@@ -90,6 +98,11 @@ def core_read(tab, w):
     return name, v
 
 
+def core_stepped_lut(w):
+    """the entry of the table of a LUT with a step, or None"""
+    return w >> 55 & 16 | w & 15 if w >> 70 and w >> 60 & 15 == 15 else None
+
+
 # ------------------------------------------------------------------------------------------------------------------------------------------- lane
 class _K:
     """errors of the lane have the number of the check: words are check 2"""
@@ -129,14 +142,15 @@ def lane_read(tab, w):
     return name, v
 
 
+def lane_stepped_lut(w):
+    return w >> 2 & 31 if LANE_LUT <= w >> 67 < LANE_LUT + 3 else None
+
+
 # ------------------------------------------------------------------------------------------------------------------------------------------- meaning
 def with_steps(alu):
     """the `alu` of the reference machine, on the sources after the step"""
     def calculate(name, v, a, b, c, d, cc, ca, tab):
-        if 'fld' in v:
-            s, f = v['fld']
-            a, b, c = (stepped(x, f) if q == s else x for q, x in zip(SOURCES, (a, b, c)))
-        return alu(name, v, a, b, c >> v.get('bit', 0), d, cc, ca, tab)
+        return alu(name, v, *taken(v, a, b, c), d, cc, ca, tab)
     calculate.steps = True
     return calculate
 

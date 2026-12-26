@@ -9,6 +9,7 @@ The options are those of `compile_multi.py`; `--today` leaves the instructions a
 - the contract, with queues of 256 places;
 - `verify_multi.py` with the names of `rich_names.py`, against the instructions BEFORE `rich.fused`.
 """
+import argparse
 import os
 import sys
 
@@ -110,10 +111,15 @@ steps(True)
 
 
 def main(argv):
-    if '--today' in argv:
-        steps(False)
-        argv = [x for x in argv if x != '--today']
-    return CM.main(argv)
+    a = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    a.add_argument('--today', action='store_true')
+    x, rest = a.parse_known_args(argv)
+    a.add_argument('--L', type=int, default=rich_model.SHORTEST)
+    if a.parse_known_args(argv)[0].L < rich_model.SHORTEST:
+        a.error(f'--L: a machine with steps has at least {rich_model.SHORTEST} stages')
+    CM.__doc__ = __doc__                                    # what --help says
+    steps(not x.today)
+    return CM.main(rest)
 
 
 if __name__ == '__main__':

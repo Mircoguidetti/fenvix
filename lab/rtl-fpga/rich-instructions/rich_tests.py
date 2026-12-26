@@ -51,7 +51,7 @@ def modules():
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------- 1
-def random_fields(r, m, name, names, registers):
+def random_fields(r, names, registers):
     v = {}
     for f in names:
         v[f] = r.randrange(registers) if f in ('rd', 'a', 'b', 'c', 'd') else dict(
@@ -79,7 +79,7 @@ def words_case(seed):
             for step in (False, True) if name in I.FIELD_OK else (False,):
                 for bit in (False, True) if name == 'MUX' else (False,):
                     for _ in range(12):
-                        v = random_fields(r, m, name, names, 2048 if where == 'core' else 4096)
+                        v = random_fields(r, names, 2048 if where == 'core' else 4096)
                         if step:
                             random_step(r, m, name, v)
                         if bit:
@@ -223,35 +223,44 @@ def faults_case(seed):
                 seen['a finished program: another step with the same value'] += 1
                 continue
             seen[f'a finished program, {"lane" if at is None else "core"}, {what}: seen'] += 1
-    # in the fusion, when `fuse.same` does not see it: the names are those of the instructions before
+    # in the fusion: seen by the values, `fuse.same`; and without it by the names, which are those of the instructions before
     fused, same = m.C.rich.fused, m.C.rich.F.same
+    for eyes, function, says in ('values', same, 'does not compute the same'), ('names', lambda *_: True, 'does not compute the chip'):
+        q, did = random.Random(f'fusion {seed}'), []
 
-    def spoiled(W):
-        W, n = fused(W)
-        k, d = r.choice([(k, d) for k, d in enumerate(W.istr) if m.C.rich.rich(d)] or [(None, None)])
-        if d and (made := other_steps(r, 'SHR' if d['nome'] == 'FLD' else d['nome'], d)):
-            what = r.choice([x for x in made if 'step' not in x] or [None])
-            if what:
-                W.istr[k] = made[what]
-                spoiled.did.append(what)
-        return W, n
-    spoiled.did = []
-    m.C.rich.fused, m.C.rich.F.same = spoiled, lambda *_: True
-    try:
-        compiled(m, seed)
-        need(not spoiled.did, 'a wrong fusion is not seen', spoiled.did)
-    except m.M.CheckFailed as e:
-        need('does not compute the chip' in str(e), e)
-        seen['a wrong fusion: seen by the names'] += 1
-    finally:
-        m.C.rich.fused, m.C.rich.F.same = fused, same
+        def spoiled(W):
+            W, n = fused(W)
+            all_ = [(k, what, x) for k, d in enumerate(W.istr) if m.C.rich.rich(d) for what, x in other_steps(q, 'SHR' if d['nome'] == 'FLD' else d['nome'], d).items()
+                    if what != 'no step' or d['nome'] != 'FLD']
+            if all_ and not did:
+                what = q.choice(sorted({x[1] for x in all_}))
+                k, _what, x = q.choice([x for x in all_ if x[1] == what])
+                W.istr[k] = x
+                did.append(what)
+            return W, n
+        m.C.rich.fused, m.C.rich.F.same = spoiled, function
+        try:
+            out = compiled(m, seed)
+        except m.M.CheckFailed as e:
+            need(did and (says in str(e) or eyes == 'values' and 'does not compute the chip' in str(e)), e)       # hidden on some random values: then the names see it
+            seen[f'a wrong fusion, {did[0]}: seen by the ' + (eyes if says in str(e) else 'names, not by the values')] += 1
+        else:
+            need(not did or all(equal(m, *out, k) for k in range(5)), 'a wrong fusion is not seen', did)
+            seen['a fusion with another step with the same value'] += bool(did)
+        finally:
+            m.C.rich.fused, m.C.rich.F.same = fused, same
     # in the machines: the values are wrong, when somebody looks at them
-    right, packed = m.I.stepped, m.I.packed
+    right, packed, taken = m.I.stepped, m.I.packed, m.I.taken
     wrong = dict(lo=lambda x, f: right(x, (f[0] ^ 1, *f[1:])), w=lambda x, f: right(x, (f[0], f[1] - 1, f[2])), pos=lambda x, f: right(x, (f[0], f[1], f[2] ^ 1)) & 0xFFFF, none=lambda x, f: x)
     for what, g in wrong.items():
         m.I.stepped = g
         seen[f'reference machine, {what}: ' + ('hidden' if equal(m, f, p, seed) else 'seen')] += 1
     m.I.stepped = right
+    other = lambda v: dict(v, fld=(m.I.SOURCES[m.I.SOURCES.index(v['fld'][0]) - 1], v['fld'][1])) if 'fld' in v else v
+    for what, g in dict(source=lambda v, *x: taken(other(v), *x), bit=lambda v, a, b, c: taken(v, a, b, c ^ (c << 1 | c >> 1) if v.get('bit') else c)).items():
+        m.I.taken = g
+        seen[f'reference machine, {what}: ' + ('hidden' if equal(m, f, p, seed) else 'seen')] += 1
+    m.I.taken = taken
     for what, bits in dict(source=1 << 16, lo=1 << 12, w=1 << 8, pos=1 << 4, bit=1).items() if not p.doc['memorie'] else ():     # it does not look at addresses: a wrong one is anywhere
         m.I.packed = lambda v, bits=bits: packed(v) ^ (bits if 'fld' in v or bits == 1 else 0)
         seen[f'fast machine, {what}: ' + ('hidden' if fast_equal(m, f, p, seed) else 'seen')] += 1
@@ -305,6 +314,37 @@ def today_case(seed):
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------- files
+def damaged(m, name, seen):
+    """the document, or the words with a right hash, with one thing wrong: refused by `read_files`"""
+    with open(name + '.fnxp.json', encoding='utf-8') as h:
+        text = h.read()
+    with open(name + '.fnxr.bin', 'rb') as h:
+        binary = h.read()
+
+    def core(d, **x):
+        d['core'][0].update(x)
+    more = binary + bytes(16)
+    for what, spoil in {'isa of today': lambda d: d.update(isa=5), 'isa_today of nobody': lambda d: d.update(isa_today=6), 'no isa_today': lambda d: d.pop('isa_today'), 'no core': lambda d: d.pop('core'),
+                        'no first word': lambda d: d['core'][0].pop('inizio'), 'no number of words': lambda d: d['core'][0].pop('lunghezza'), 'another first word': lambda d: core(d, inizio=1),
+                        'fewer words than none': lambda d: core(d, lunghezza=-1), 'too many words': lambda d: core(d, lunghezza=len(binary)), 'a word is text': lambda d: core(d, lunghezza='1'),
+                        'words of nobody': lambda d: d.update(bin_sha256=hashlib.sha256(more).hexdigest()), 'no hash': lambda d: d.pop('bin_sha256'), 'three stages': lambda d: d.update(L=3),
+                        'no stages': lambda d: d.pop('L')}.items():
+        d = json.loads(text)
+        spoil(d)
+        for end, content in ('.fnxp.json', json.dumps(d).encode()), ('.fnxr.bin', more if what == 'words of nobody' else binary):
+            with open(name + '.bad' + end, 'wb') as h:
+                h.write(content)
+        if not os.path.exists(name + '.bad.fnxc.bin'):
+            with open(name + '.bad.fnxc.bin', 'wb'):
+                pass
+        try:
+            m.M.read_files(name + '.bad')
+        except m.M.CheckFailed:
+            seen['a wrong document: refused'] += 1
+        else:
+            raise Failed(f'a document with {what} is read')
+
+
 def files_case(seed):
     m, seen, r = modules(), collections.Counter(), random.Random(f'files {seed}')
     f = m.T.circuits.circuit(seed)
@@ -320,7 +360,30 @@ def files_case(seed):
         if code:
             return {'refused': 1}
         doc, words, data = m.M.read_files(name)
-        p, _loader = m.M.load(doc, words, data)
+        p, loader = m.M.load(doc, words, data)
+        steps = lambda words, data: sum('fld' in x[2] or 'bit' in x[2] for x in decoded(m, doc, words, data))
+        for today in ['--today'], []:                       # the switch is for one compilation only
+            with contextlib.redirect_stdout(io.StringIO()):
+                need(m.C.main([*args[:-1 - (seed % 2)], os.path.join(d, 'again'), *args[len(args) - seed % 2:], *today]) == 0, 'not compiled again')
+            _doc, *got = m.M.read_files(os.path.join(d, 'again'))
+            need(steps(*got) == 0 if today else got == [words, data], 'compiled again', today, steps(*got))
+            seen['--today, then without it' if not today and steps(words, data) else 'other compilations'] += 1
+        limits = m.T.V5.CARICA.LIMITI, m.T.lane.LOADER4.LIMITI
+        need([x['XF'] for x in limits] == [256, 256], 'places of the queue', limits)
+        if max(loader.picco.values(), default=0) > 2:
+            for x in limits:
+                x['XF'] = 2
+            try:
+                m.M.load(doc, words, data)
+            except m.M.CompileError:
+                seen['a queue that is too full: refused'] += 1
+                seen['a queue that is too full, memories with a first content: refused'] += doc['isa'] > 100
+            else:
+                raise Failed('a queue that is too full is loaded')
+            finally:
+                for x in limits:
+                    x['XF'] = 256
+        damaged(m, name, seen)
         q = m.CM.compile_chip(f, 2, m.CM.Options(2, 2, 1, (1,), 30, 5, lane=bool(seed % 2)))
         need((json.loads(json.dumps(q.doc)), q.words, q.data) == (doc, words, data), 'the files and the program made in memory are different')
         seen['programs written and read'] += 1
@@ -348,14 +411,14 @@ def files_case(seed):
             seen['a file with a wrong bit: refused'] += 1
         else:
             raise Failed(f'{end} with a wrong bit is read')
-        loader = m.T.V5.Programma
-        for read in (lambda: loader.da_file(name), lambda: m.T.lane.MODEL4.Programma.da_file(name)):
-            try:
-                read()
-            except Exception:
-                seen['the reader of today refuses it'] += 1
-            else:
-                raise Failed('a reader of today takes a program with steps')
+        P, wrong, more = (m.T.V5.Programma, (m.T.V5.ErroreV4, m.T.V5.Errore), (data,)) if doc['isa'] % 100 == 5 else (m.T.lane.MODEL4.Programma, m.T.lane.MODEL4.ErroreV4, ())
+        try:
+            P(dict(doc, isa=m.M.RICH), words, *more)
+        except wrong as e:
+            need('isa' in str(e), 'refused for something else:', e)
+            seen['a reader of today refuses isa 6'] += 1
+        else:
+            raise Failed('a reader of today takes a program with steps')
     return seen
 
 
@@ -364,9 +427,11 @@ NEEDS = {'words': [f'{w}: {x}' for w in ('core', 'lane') for x in ('written and 
          'chips': ['programs with the lane', 'programs without the lane', '8 FPGAs', 'memories with a first content, the lane and early reads', *(f'{w}: {x}' for w in ('core', 'lane') for x in (
              'MUX with a bit', 'SHR with a step on a', 'LUT with a step on a', 'LUT with a step on b', 'LUT with a step on c', 'OR with a step on a', 'MUX with a step on a', 'MUX with a step on b'))],
          'faults': [*(f'a finished program, {w}, {x}: seen' for w in ('core', 'lane') for x in ('lo', 'w', 'pos', 'bit', 'no step', 'the step of another source', 'LUT: the step of another source')),
-                    'a wrong fusion: seen by the names', 'a LUT with a step that looks at d: refused', *(f'reference machine, {x}: seen' for x in ('lo', 'w', 'pos', 'none')),
+                    *(f'a wrong fusion, {x}: seen by the {y}' for y in ('values', 'names') for x in ('lo', 'w', 'pos', 'bit', 'no step', 'the step of another source', 'LUT: the step of another source')),
+                    'a LUT with a step that looks at d: refused', *(f'reference machine, {x}: seen' for x in ('lo', 'w', 'pos', 'none', 'source', 'bit')),
                     *(f'fast machine, {x}: seen' for x in ('source', 'lo', 'w', 'pos', 'bit'))],
-         'today': ['the program of today'], 'files': ['programs written and read', 'programs equal to the chip', 'a file with a wrong bit: refused']}
+         'today': ['the program of today'], 'files': ['programs written and read', 'programs equal to the chip', 'a file with a wrong bit: refused', '--today, then without it', 'a wrong document: refused', 'a reader of today refuses isa 6',
+                                                             'a queue that is too full: refused', 'a queue that is too full, memories with a first content: refused']}
 
 
 def guarded(a):

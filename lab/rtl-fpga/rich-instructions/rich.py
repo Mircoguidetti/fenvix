@@ -6,7 +6,7 @@
     plain_lane(W, W2, div, fast) -> (W3, div3, fast3)      the same, when the lane has only the instructions of today
     check_schedule(graph, result) -> number of values followed; raises when an instruction reads a value that is not there yet
 
-This is a measure: there is no encoding, no program file and no circuit for these instructions.
+The words of these instructions are in `rich_isa.py`, the program and its files in `rich_model.py`; the compiler that uses `fused` is `rich_compile.py`.
 """
 import collections
 import functools
