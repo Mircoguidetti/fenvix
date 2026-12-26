@@ -190,7 +190,7 @@ def account_launch(w):
     data = open(w.aws + "/user-data.sh").read()
     assert f" FNX_AFI=chiaro FNX_BUCKET={w.bucket()}\n" in data and "TETTO_MIN=1160" in data and len(data) < 16000, data
     names = re.findall(r"[0-9a-f]{64} (\S+);", data)
-    assert len(names) == 34 and len({os.path.basename(n) for n in names}) == 34, names
+    assert len(names) == 36 and len({os.path.basename(n) for n in names}) == 36, names
     assert [n for n in names if n.startswith("lab/rtl-fpga/small-cl/aws/")] == ["lab/rtl-fpga/small-cl/aws/" + x for x in ("tetto.sh", "check_crossings.tcl", "afi_on_machine.sh", "afi_encrypt.tcl", "save_dcp.sh")]
     w.run("storage.sh", "delete", ok=False, says="esiste ancora")               # the machine that writes in the bucket is still on
 
