@@ -8,6 +8,7 @@ Afterwards: tests/fault_texts.py TREE, that looks for the text of every fault, t
 import hashlib
 import os
 import shutil
+import signal
 import subprocess
 import sys
 
@@ -157,6 +158,7 @@ def graft(lab):
             wrong.append(f'{folder}: {r.stderr.strip().splitlines()[-1]}')
     if wrong:
         raise SystemExit('nothing written.\n' + '\n'.join(wrong))
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))          # `timeout` and the end of a session: as an error, so that the files go back
     before = {}                                                      # whatever happens from here on, all the files or none
     for name in [*(f'{place}/{f}' for f, place in PLACE.items()), *out, 'core-v4-shell/rtl/fnx4_cl.sv', 'cl-v4-exchange/sources.txt']:
         with open(os.path.join(lab, name), 'rb') as f:

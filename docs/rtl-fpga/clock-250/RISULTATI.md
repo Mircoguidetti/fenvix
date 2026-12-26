@@ -2,7 +2,7 @@
 
 Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-26-12.md`. Costo: 0 €. Nessuna sintesi è partita.
 
-**In breve.** I comandi della sintesi ora chiedono il numero di stadi e lo controllano nel circuito finito. Il core e il circuito a 5 stadi passano le prove. I quattro pezzi lenti fuori dal core sono stati accorciati, fanno quello che fanno quelli di oggi (le tre differenze volute sono al punto 2), e sono pronti da innestare dopo la corsia. **Questo lavoro da solo non porta a 250 MHz:** nella sintesi vera del 24/12 il core si fermava a 229,9 MHz, e il core è della corsia. Con la proposta del punto 5 il tetto a 5 stadi è circa 235 MHz; per 250 servono un sesto stadio e i fili fra macchina e core più corti.
+**In breve.** I comandi della sintesi ora chiedono il numero di stadi e lo controllano nel circuito finito. Il core e il circuito a 5 stadi passano le prove. I quattro pezzi lenti fuori dal core sono stati accorciati, fanno quello che fanno quelli di oggi (le tre differenze volute sono al punto 2), e sono pronti da innestare dopo la corsia. **Questo lavoro da solo non porta a 250 MHz:** nella sintesi vera del 24/12 il core si fermava a 229,9 MHz, e il core è della corsia. La proposta del punto 5 divide i suoi tre percorsi più lenti restando a 5 stadi: in una copia funziona. Per 250 MHz vanno accorciati anche i fili fra macchina e core, e il clock vero lo dirà solo la sintesi.
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **MISURATO:** le prove dei punti 1 e 2. La tabella del punto 6 dice, riga per riga, quale corsa su GitHub la sostiene e che cosa è stato corretto dopo: nessuna delle prime tre corse è passata tutta al primo colpo.
@@ -10,7 +10,7 @@ Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-2
 - **LETTO:** la sintesi vera del 24/12 (64 core, 14 stadi): `lab/rtl-fpga/clock-250/results/synthesis-24-12.txt`.
 - **NON verificabile gratis:** il clock vero. Serve una sintesi con Vivado, che si paga.
 - **NON verificato:** come Vivado chiama i registri degli stadi in tutti i casi. Se il conto non torna, il rapporto lo scrive come errore, non lo nasconde.
-- **NON verificata:** la proposta per il core (punto 5).
+- **Provata solo in una copia:** la proposta per il core (punto 5). I suoi guasti messi apposta non sono stati rifatti.
 - **Sul ramo comune:** la parte A, insieme alla modifica dei comandi di `small-cl` (sì di Mirco, 26/12/2026). La parte B è pronta e provata, ma **non è nel circuito**: aspetta la corsia.
 
 ## 1. Parte A: 5 stadi nei comandi
@@ -20,8 +20,8 @@ Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-2
 | Rapporto della sintesi | conta gli stadi di ogni core e li confronta con quelli chiesti; se sono diversi è un errore |
 | Prove finte dei comandi e del rapporto | tutte passate; 40 guasti su 40 trovati nel rapporto, 17 controlli su 17 sul circuito |
 | Core a 5 stadi, prova intera | 2.022 casi, 0 errori; 515 non sono partiti, perché il programma a caso non sta nel calendario di quella macchina (con gli stadi di oggi sono 509) |
-| Core a 5 stadi, guasti | 179 su 179 trovati, con i file nuovi della parte B. Con quelli di oggi 177 nella corsa; gli altri 2 si vedono con un seme diverso, aggiunto dopo |
-| Circuito a 5 stadi, con lo scambio | tutte passate, guasti compresi (corse 1, 2 e 4); 34 circuiti a caso su cui il compilatore rinuncia (oggi 29) |
+| Core a 5 stadi, guasti | 179 su 179 trovati, con i file di oggi (corse 1 e 5) e con quelli nuovi della parte B (corsa 2) |
+| Circuito a 5 stadi, con lo scambio | tutte passate, guasti compresi (corse 1, 2, 4, 5 e 6); 34 circuiti a caso su cui il compilatore rinuncia (oggi 29) |
 | Circuito a 5 stadi, con due clock | tutte passate, con i core a 200 MHz; 260 guasti su 260 trovati, con i file di oggi e con quelli nuovi (altri 7 non cambiano niente, e infatti non si vedono) |
 | Forma da 324 core (18 × 18) e da 306 (18 × 17) | i comandi li stampa `python3 clock-250/forms.py`, che oggi scrive **non pronte**: a tutte e due manca il nodo nuovo (punto 3), a quella da 306 anche la corsia |
 | Spazio (STIMATO) | 324 core: BRAM 85,0%, LUT 83,4%, URAM 60,8%. 306 core: 80,7%, 79,0%, 57,2% |
@@ -78,20 +78,32 @@ La riga della porta dell'host è misurata con tutti e quattro i pezzi nuovi. Con
 Fusione di prova con il ramo della corsia: tre conflitti piccoli, già descritti al suo thread.
 
 ## 5. Proposta per il core, dopo la corsia
-Dopo questo lavoro il percorso più lento resta nel core. Dentro il core i percorsi sotto i 250 MHz sono due (LETTO nella sintesi del 24/12):
+I percorsi del core sotto i 250 MHz nella sintesi del 24/12 (LETTO):
 
-| Percorso del core | Oggi | Si può accorciare con 5 stadi? |
+| Percorso | 24/12 | Con la proposta |
 | --- | --- | --- |
-| lettura dei registri e calcolo, nello stesso ciclo | 229,9 MHz | sì: si divide in due cicli |
-| uscita della memoria e scelta del valore, nello stesso ciclo | 235,4 MHz | non insieme al primo |
+| lettura dei registri e calcolo, nello stesso ciclo | 229,9 MHz | diviso |
+| lettura dei registri e indirizzo della memoria, nello stesso ciclo | 230,0 MHz | diviso |
+| uscita della memoria e scelta del valore, nello stesso ciclo | 235,4 MHz | diviso |
+| nodo della rete, scrittura nei registri del core | 242,2 MHz | **resta** |
 
-A 5 stadi c'è **un solo ciclo di attesa**, l'ultimo: nel terzo si sceglie già fra memoria, cassetta e calcolo. La divisione fra lettura e calcolo lo usa. Quindi, sui dati veri che abbiamo, **a 5 stadi il core arriverebbe a circa 235 MHz, non a 250**. Per dividere anche il secondo serve un ciclo in più, cioè **6 stadi** (i comandi accettano già da 3 a 14).
+A 5 stadi, dopo la scelta del valore ci sono due cicli che aspettano e basta. La proposta li usa tutti e due: un ciclo solo per leggere i registri, uno per il calcolo, uno solo per la memoria, poi la scelta. **Il numero di stadi resta 5 e il compilatore non cambia.** È un programma, `clock-250/core_split.py`, che cambia una copia: il file vero del core è della corsia e non è stato toccato.
 
-Ci sono poi i fili fra la macchina e i core, fra 234,5 e 242,5 MHz: porta dell'host, reset, inizio del Vcycle. Sono nella tabella del piano (§3), quasi tutti in file della corsia. **Per 250 MHz vanno accorciati anche quelli.**
+| Che cosa | Esito |
+| --- | --- |
+| Prova corta del core, a 5 stadi | 308 casi, 0 errori (MISURATO) |
+| Prova intera del core e del circuito | @@SPLIT@@ |
+| Percorso più lungo del core, STIMATO con Yosys nel circuito da 4 core | da 5,02 / 5,82 / 6,93 ns a meno di 4,83 con il filo da 0,3. Il più lungo del circuito diventa un altro, `lv` in `fnx4_passo.sv`: 4,53 / 5,73 / 6,93 ns. Anche quel file è della corsia |
+| Spazio | circa 13 LUT e 155 registri in più per core |
 
-Da provare prima: la memoria del core potrebbe vedere una scrittura un ciclo dopo, e allora il compilatore dovrebbe saperlo. Quanto costa il sesto stadio in cicli per programma si misura con il compilatore. **Non ho verificato** né l'uno né l'altro: quei file sono in lavorazione nel thread della corsia. Anche i 235 MHz sono un tetto letto da quella sintesi, non una misura del core cambiato.
+**Non è una promessa di 250 MHz.** Restano da accorciare il percorso del nodo qui sopra e i fili fra la macchina e i core, fra 234,5 e 242,5 MHz: porta dell'host, reset, inizio del Vcycle. Sono nella tabella del piano (§3), quasi tutti in file della corsia. E il clock vero lo dice solo Vivado.
 
-Riserva, se la sintesi dirà che i fili della consegna sono ancora troppo lunghi: un registro in più fra consegna e core (`DT` = 3), che cambia anche la compilazione.
+**Che cosa controllare quando si mette nel core vero:**
+- la memoria si legge un ciclo dopo. Il contratto (`ISA-v4`, §2.4) vieta già di leggere una parola mentre la si sta scrivendo, e le prove passano;
+- i guasti messi apposta nel core cercano le righe vecchie: vanno riscritti. Non è stato fatto;
+- vale solo per 5 stadi.
+
+Riserve: un sesto stadio, oppure, se i fili della consegna sono ancora troppo lunghi, un registro in più fra consegna e core (`DT` = 3). Tutti e due cambiano la compilazione.
 
 ## 6. Da dove viene ogni riga
 Gli esiti di ogni prova su GitHub sono in `lab/rtl-fpga/clock-250/results/github-runs.txt`. Le prove dei banchi sono nella stessa cartella. **Nessun errore era del circuito:** erano prove che a 5 stadi, o con i file nuovi, andavano adattate.
@@ -102,7 +114,9 @@ Gli esiti di ogni prova su GitHub sono in `lab/rtl-fpga/clock-250/results/github
 | 2 (51936082563) | innesto, a 5 stadi e agli stadi di oggi | 30 su 32 | 4 guasti non visti: corsa 3 |
 | 3 (51949730532) | due clock con i guasti, pezzi nuovi | 21 su 25 | un conteggio dei programmi e un seme erano quelli di oggi: corsa 4 |
 | 4 (51953975524) | le prove corrette, consegna con programmi grandi, guasti della fase 3 sul nodo nuovo | 10 su 12 | un programma su 2.045 vedeva una differenza fra il core di oggi e quello vecchio, a 5 stadi, con e senza i file nuovi. Era un falso allarme: confrontava il segnale "coda piena" all'accensione, prima del primo avvio, quando i contatori sono a caso. Ora si guarda dal primo avvio: quel programma passa, e il gruppo intero è rifatto nella corsa 6 |
-| 5 (51956302931) | i pezzi della corsa 1 con guasti non visti | @@R5@@ | @@R5B@@ |
+| 5 (51956302931) | i pezzi della corsa 1 con guasti non visti | 6 su 6 | niente |
+| 6 (51961702731) | il gruppo corretto dopo la corsa 4 | @@R6@@ | @@R6B@@ |
+| 7 | la proposta per il core | @@R7@@ | @@R7B@@ |
 
 ## 7. Revisioni
 @@REVIEW@@

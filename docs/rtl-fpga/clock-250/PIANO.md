@@ -72,7 +72,7 @@ Lo sbarramento vale anche nei programmi lanciati da altri programmi: una prova r
 
 A 64 core, fuori dal core pesano i **fili**: un registro solo che arriva a tutti. A 324 core è peggio, perché i core sono 5 volte tanti. Yosys non vede i fili: dice solo quali catene di logica sono lunghe. Quindi due misure, non una (punto 4 delle prove).
 
-**Fin dove si arriva.** Il core di oggi resta a 229,9 MHz e non è nostro. La parte B toglie gli altri ostacoli che si possono togliere qui; da sola **non porta a 250**. La proposta per il core si scrive e si fa dopo la corsia: con 5 stadi c'è un ciclo di sola attesa, l'ultimo *(corretto il 26/12: prima qui c'era scritto "il 3 e il 4", ma nel terzo si sceglie il valore)*, quindi lettura dei registri e calcolo si possono dividere in due senza cambiare il numero di stadi. Resta però l'uscita della memoria (235,4 MHz): vedi `RISULTATI.md`, punto 5. NON verificato: la memoria del core potrebbe vedere scritture un ciclo dopo.
+**Fin dove si arriva.** Il core di oggi resta a 229,9 MHz e non è nostro. La parte B toglie gli altri ostacoli che si possono togliere qui; da sola **non porta a 250**. La proposta per il core si scrive e si fa dopo la corsia: con 5 stadi due cicli sono solo attesa, quindi lettura dei registri e calcolo si possono dividere in due senza cambiare il numero di stadi *(provato in una copia il 26/12, insieme all'uscita della memoria: `RISULTATI.md`, punto 5)*. NON verificato: la memoria del core potrebbe vedere scritture un ciclo dopo.
 
 Regola: **la copia deve comportarsi uguale a ogni ciclo** dove il caricatore conta i cicli, perché `carica4.py` è del thread della corsia. Un ciclo in più è ammesso solo dove chi riceve aspetta comunque (righe verso l'altra FPGA, crediti).
 

@@ -1,5 +1,4 @@
 # side_by_side.py: collection and bridge from run 51949730532 on GitHub; the delivery here, 26/12/2026, with programs up to 64 lots, 200 rows and 2,200 steps
-# side_by_side.py: collection and bridge from run 51949730532, the delivery with large programs from run 51953975524 (same circuit files)
 ok    collection SAME N 4 DT 1 seed 1: 66447 cycles compared, 11268 rows, 3360 lots, 1005 lots one behind the other, 222 periods without a pause, 4946 waits for a copy, 12 resets, 12 large programs, 0 wrong
 ok    collection SAME N 4 DT 1 seed 2: 45481 cycles compared, 7150 rows, 2442 lots, 615 lots one behind the other, 191 periods without a pause, 372 waits for a copy, 15 resets, 9 large programs, 0 wrong
 ok    collection SAME N 4 DT 1 seed 3: 36409 cycles compared, 7545 rows, 2273 lots, 629 lots one behind the other, 232 periods without a pause, 654 waits for a copy, 13 resets, 7 large programs, 0 wrong
@@ -42,7 +41,6 @@ ok    delivery SAME N 33 DT 3 seed 3: 73559 cycles compared, 247290 words writte
 ok    delivery SAME N 324 DT 2 seed 1: 52714 cycles compared, 145853 words written, 1348 lots entered, 460 words of the stop, 7314 credits, 6924 cycles in which the credits are not together, 14 resets, 8 large programs, 0 wrong
 ok    delivery SAME N 324 DT 2 seed 2: 67142 cycles compared, 271376 words written, 1621 lots entered, 418 words of the stop, 8348 credits, 7713 cycles in which the credits are not together, 14 resets, 10 large programs, 0 wrong
 ok    delivery SAME N 324 DT 2 seed 3: 91668 cycles compared, 340666 words written, 1893 lots entered, 431 words of the stop, 10815 credits, 9871 cycles in which the credits are not together, 12 resets, 13 large programs, 0 wrong
-# side_by_side.py: collection and bridge from run 51949730532, the delivery with large programs from run 51953975524 (same circuit files)
 ALL AS IT SHOULD BE
 ok    bridge SAME seed 1: 68100 cycles compared, 33719 words to the port, 6325 beats written, 4865 one behind the other, 169 last lanes held by the OCL, 258 beats read, 10237 OCL answers, errors seen 11111, 40 resets, 0 wrong
 ok    bridge SAME seed 2: 65700 cycles compared, 32490 words to the port, 6304 beats written, 4831 one behind the other, 223 last lanes held by the OCL, 225 beats read, 10714 OCL answers, errors seen 11111, 40 resets, 0 wrong
