@@ -16,7 +16,7 @@ Peso `time`: 8 per le istruzioni dei processori, 5 per le altre. Tolleranza di K
 Le stesse divisioni con tolleranza 1% stanno fra 2.007 e 2.012. Fra le sei le differenze stimate non contano: decide la misura.
 **Attesa:** 2.010-2.030 cicli con la corsia, cioè circa il 2-3% in meno. La soglia è il 2%: può passare o no.
 
-## Cambio delle candidate (26/12, 10:35 UTC), dopo i primi risultati di due divisioni
+## Cambio delle candidate (26/12, 10:25 UTC), dopo i primi risultati di due divisioni
 **Che cosa ho visto** (5 lavori su 6 di `time-1-0.005` e `time-2-0.005`): 2.133-2.146 cicli, **peggio** di `words-1` (2.065). Sette FPGA su otto vanno come previsto, intorno ai 1.980 cicli. Una sola ne fa 2.080-2.100: quella con pochi processori e quasi tutta la rete del chip.
 **Perché la stima ha sbagliato lì:** aveva visto una sola FPGA fatta così, e molto più scarica. In più contava le memorie dei processori fuori dai processori (`in_tile`, corretto).
 **Che cosa cambia:**
@@ -26,3 +26,4 @@ Le stesse divisioni con tolleranza 1% stanno fra 2.007 e 2.012. Fra le sei le di
 
 **Le sei diventano:** `time-1-0.005`, `time-2-0.005` (misurate), `time-4-0.005` (stima 1.998), `time-3-0.01` (2.004), e le due `even` con la stima migliore fra i semi 1-8, che si stanno facendo adesso.
 **Che cosa vuol dire per le regole:** scelta e soglie non cambiano. Le candidate nuove sono scelte dopo aver visto risultati, ma di altre divisioni; la conferma resta sui semi 4-6, che non ha visto nessuno.
+**11:05 UTC:** delle `even` ne sono state fatte 4 (37 minuti l'una): la migliore è `even-1-0.03`, stima 2.008, con il 50% in più di scambio. È la quinta. Per la sesta si rifà il peso `time` con le memorie al posto giusto (`time2`, 3 e 2): la migliore fra quelle senza una FPGA quasi tutta di rete.

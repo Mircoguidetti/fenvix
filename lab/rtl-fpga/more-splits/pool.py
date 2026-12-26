@@ -9,6 +9,7 @@ WEIGHT is what KaHyPar keeps even between the FPGAs:
   cost   the instructions that the legalization of the compiler makes for each operation (`../fase2/compilatore/costo.py`)
   time   the same, but an instruction of a processor of the chip (TILE in the name of its registers) counts 8 and every other one 5: with the lane that is
          how much longer the FPGA takes (`choose.py`, on the partitions measured before). It is a number of lr10, not of every chip
+  time2  the same made again on 48 FPGAs and with the memories of the processors where they belong: 3 and 2
   even   the instructions of `cost`, but the processors and the rest of the chip are even each on its own: KaHyPar first divides the processors (within
          PROCESSORS), then, with those fixed, the rest (within EPSILON)
 The hypergraph of `dividi_fpga.py` does not depend on the seed or on epsilon: `prepare` runs that function until it asks KaHyPar for a hypergraph and keeps
@@ -27,7 +28,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
 F, KINDS = 8, ('ops', 'words', 'cost')
-TILE, IN_TILE, OUTSIDE = '/tile_reset_domain_tile/', 8, 5
+TILE = '/tile_reset_domain_tile/'
+TIME = {'time': (8, 5, -1), 'time2': (3, 2, 0)}                          # weight inside and outside the processors, and what an early read counts in `in_tile`
 PROCESSORS = 0.03                                                       # a processor of lr10 is 8% of an FPGA: with less than that they stay whole
 
 
@@ -66,7 +68,7 @@ def prepare(weight, chip, out):
     order = list(g.nodi)
     made = costo.costi(g)['op']
     each = {'ops': [1.0] * len(order), 'words': weighted_split.words(g, order), 'cost': [float(made.get(i, 0)) for i in order]}
-    if weight in ('cost', 'time', 'even'):
+    if weight not in ('ops', 'words'):
         dividi_fpga.WEIGHT = lambda _g, _order: each['cost']
 
     def ready(*arguments):
@@ -85,8 +87,9 @@ def prepare(weight, chip, out):
                 to[k] += sums[k]
         nv, n, starts, pins, blocks, nets, vertices = arguments
         sinks = [(*dividi_fpga.chiave(g, t, i), x['vert'][k]) for k, (t, i, _r) in enumerate(x['pozzi'])]
-        if weight == 'time':
-            vertices = [w * (IN_TILE if inside else OUTSIDE) for w, inside in zip(vertices, in_tile(sinks, nv, -1))]
+        if weight in TIME:
+            processors, rest, early = TIME[weight]
+            vertices = [w * (processors if inside else rest) for w, inside in zip(vertices, in_tile(sinks, nv, early))]
         small = nv, n, array.array('l', starts), array.array('l', pins), blocks, array.array('l', nets), array.array('l', vertices)
         keep = dict(vertices=nv, print=x['d'].impronta, sinks=sinks,
                     alone=alone, shared=list(shared.items()), nets=x['liste'])
@@ -154,7 +157,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = a.add_subparsers(dest='what', required=True)
     p = s.add_parser('prepare')
-    p.add_argument('weight', choices=(*KINDS, 'time', 'even'))
+    p.add_argument('weight', choices=(*KINDS, *TIME, 'even'))
     p.add_argument('chip')
     p.add_argument('out')
     p = s.add_parser('split')
