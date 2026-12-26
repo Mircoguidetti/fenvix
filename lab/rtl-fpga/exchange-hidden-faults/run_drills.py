@@ -1,7 +1,7 @@
 """Runs drills. Usage: run_drills.py [names] [--right] [--faults] [--cut] [--seeds 1] [--processes 3] [--out results.jsonl] [--cross results.jsonl]
 --right: on the right circuit, with every FPGA in the place of the real one and from both starts; --faults: each drill on the circuits it must see broken; --cut: the same without the ingredient;
---cross: the faults that in those results neither give wrong values nor keep silent, or are not there, each on every drill that is not its own (not `clocks_`): one of them may do worse than
-what its own drill shows"""
+--cross: the faults that in those results never give a wrong value in silence, or are not there, each on every drill that is not its own (without the long ones and `clocks_`): one of them
+may do worse than what its own drill shows. Whether it does is for check.py to say"""
 import argparse
 import concurrent.futures
 import json
@@ -27,18 +27,22 @@ def good(x):
     if x['kind'] == 'faults':
         return x['seen'] is not None
     if x['kind'] == 'cross':
-        return x['seen'] != 'silent'
+        return True
     return x['seen'] is None and bool(x['fault'] or not x['referee'] or drills.DRILLS[x['drill']].nowhere)
+
+
+def crossed(name):
+    return not drills.DRILLS[name].long and not name.startswith('clocks_')
 
 
 def cross(names, a):
     with open(a.cross, encoding='utf-8') as f:
-        bad = {x['fault'] for x in map(json.loads, f) if x['kind'] == 'faults' and x['seen'] in ('silent', 'mute')}
-    for n in names:
+        bad = {x['fault'] for x in map(json.loads, f) if x['kind'] == 'faults' and x['seen'] == 'silent'}
+    for n in filter(crossed, names):
         d = drills.DRILLS[n]
         for s in range(1, a.seeds + 1):
             for f in drills.B.HIDDEN:
-                if f not in bad and f not in d.sees and not n.startswith('clocks_'):
+                if f not in bad and f not in d.sees:
                     yield 'cross', n, f, s % d.F, s, STARTS[s % 2]
 
 
@@ -52,8 +56,8 @@ def jobs(names, a):
                         yield 'right', n, None, real, s, run
                     if a.right and a.cut:
                         yield 'cut', n, None, real, s, run
-                    for f in d.sees if not a.right and real not in d.blind else ():
-                        if a.faults:
+                    for f in d.sees if not a.right else ():
+                        if a.faults and real not in d.blind:
                             yield 'faults', n, f, real, s, run
                         if a.cut:
                             yield 'cut', n, f, real, s, run

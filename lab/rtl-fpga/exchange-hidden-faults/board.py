@@ -18,7 +18,7 @@ import record_replay as rr  # noqa: E402
 
 C4, patches, rtl4, real_cores = rr.C4, rr.patches, rr.rtl4, rr.real_cores
 LAB = os.path.dirname(HERE)
-READ = sorted({os.path.normpath(m.__file__) for m in list(sys.modules.values()) if getattr(m, '__file__', None) and os.path.normpath(m.__file__).startswith(LAB + os.sep)})      # the programs of the other folders that make the circuit, the loading and the faults
+READ = sorted({os.path.normpath(m.__file__) for m in list(sys.modules.values()) if getattr(m, '__file__', None) and os.path.normpath(m.__file__).startswith(LAB + os.sep) and os.path.dirname(os.path.abspath(m.__file__)) != HERE})      # the programs of the other folders that make the circuit, the loading and the faults
 I, L, P, U32, U64 = ctypes.c_int, ctypes.c_long, ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint64
 BUILD = os.path.join(rr.BUILD, 'hidden')
 FAULTS = circuit_faults.all_faults()

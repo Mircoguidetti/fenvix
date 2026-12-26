@@ -1,16 +1,16 @@
 """The table of the 106 faults, made from saved runs, and the rules it must obey. It stops if one is broken.
 
 Usage: check.py --plan                                   every fault is in a drill or in a reason (before running anything)
-       check.py results.jsonl refutations.jsonl [--cross cross.jsonl] [--table where.md]
+       check.py results.jsonl refutations.jsonl cross.jsonl [--table where.md]
 
 Rules: 1. every fault of not_shown.txt has a row, and nobody else;
-       2. the class is the worst one seen in a run: silent, mute, stops, times; or `nothing` / `times` with a reason that no stimulus has proved wrong (refute.py);
+       2. the class is the worst one seen in a run: silent, mute, stops, times; or the class of a reason that no stimulus has proved wrong (refute.py);
        3. a fault that is silent or mute has a drill that sees it on one FPGA among fakes and that a program on the board can do. The drills `bus_` ask for something that only the shell
           can do: they do not count, and their faults go in the exceptions;
        4. that drill sees it in every run, except those `timing_`: these go by attempts, and the table says in how many runs out of how many;
        5. without its ingredient the drill does not see the fault, in any run;
        6. the runs are of the drills and of the circuit that are in the repository now;
-       7. the runs of `run_drills.py --cross` never show a wrong value given in silence by a fault of a lighter class;
+       7. the runs of `run_drills.py --cross` are all there, and none shows something worse than the class of its fault;
        8. the right circuit passes every drill, with and without the ingredient, with every FPGA in the place of the real one, from both starts, without a word from the referee of the bus."""
 import argparse
 import collections
@@ -30,6 +30,7 @@ EXCEPTIONS = {
     'exchange, a header with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
     'exchange, a line with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
     'exchange, `idle` with a bell still to ring': 'serve che il guscio smetta di prendere indirizzi proprio con un campanello pronto',
+    'exchange, `idle` with lines queued for itself': 'il falso dura poche decine di cicli, e una lettura sulla scheda circa 240: quando la risposta arriva è già vero; lo vede la prova simulata `clocks_half_status_while_lines_for_itself_wait`',
     'exchange, writes in flight without a limit': 'serve che il guscio tenga in sospeso 64 scritture senza confermarle',
 }
 
@@ -76,6 +77,8 @@ def table(rows, tries):
             kind, bad = verdicts[f]
             if bad:
                 stop(f'{f}: {bad}')
+            if (kind == 'mute') != (f in EXCEPTIONS):
+                stop(f'{f} is {kind}, and {"" if f in EXCEPTIONS else "not "}among the exceptions')
             mine = [x for x in tries if x['fault'] == f]
             out[f] = dict(kind=kind, drill=', '.join(sorted({x['stimulus'] for x in mine})), runs=f'{len(mine)} corse', text=refute.REASONS[f][1], reason=True)
             continue
@@ -105,6 +108,16 @@ def table(rows, tries):
     return out
 
 
+def crossed(t, others):
+    names = [n for n in drills.DRILLS if n not in refute.STIMULI and run_drills.crossed(n)]
+    missing = {(n, f) for f, x in t.items() if x['kind'] != 'silent' for n in names if f not in drills.DRILLS[n].sees} - {(x['drill'], x['fault']) for x in others if x['kind'] == 'cross'}
+    if missing:
+        stop(f'{len(missing)} crossed runs are missing, for example {min(missing)}')
+    for x in others:
+        if x['seen'] and ORDER.index(x['seen']) < ORDER.index(t[x['fault']]['kind']):
+            stop(f'{x["fault"]} is `{t[x["fault"]]["kind"]}`, and in {x["drill"]} it is worse: {x["seen"]}, {x["text"]}')
+
+
 def markdown(t):
     count = collections.Counter(x['kind'] for x in t.values())
     lines = ['# I 106 guasti, uno per uno', '', 'Scritta da `check.py` con le corse salvate in `lab/rtl-fpga/exchange-hidden-faults/results/`: non si tocca a mano.', '',
@@ -129,24 +142,21 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('results', nargs='?')
     p.add_argument('refutations', nargs='?')
+    p.add_argument('cross', nargs='?')
     p.add_argument('--plan', action='store_true')
-    p.add_argument('--cross')
     p.add_argument('--table')
     a = p.parse_args()
     plan()
     if a.plan:
         sys.exit(print(f'ok: {len(B.HIDDEN)} faults, {len(B.HIDDEN) - len(refute.REASONS)} in {len(drills.DRILLS) - len(refute.STIMULI)} drills, {len(refute.REASONS)} with a reason and {len(refute.STIMULI)} stimuli against it'))
-    if not a.refutations:
-        p.error('both files are needed')
-    rows, tries = read(a.results), read(a.refutations)
-    others = read(a.cross) if a.cross else []
+    if not a.cross:
+        p.error('the three files are needed')
+    rows, tries, others = read(a.results), read(a.refutations), read(a.cross)
     old = {x['version'] for x in rows + tries + others} - {drills.version()}
     if old:
         stop(f'runs of another version of the drills or of the circuit: {old}, today it is {drills.version()}')
     t = table(rows, tries)
-    for x in others:
-        if x['seen'] == 'silent' and t[x['fault']]['kind'] != 'silent':
-            stop(f'{x["fault"]} is `{t[x["fault"]]["kind"]}`, and in {x["drill"]} it gives a wrong value: {x["text"]}')
+    crossed(t, others)
     if a.table:
         with open(a.table, 'w', encoding='utf-8') as f:
             f.write(markdown(t))

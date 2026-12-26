@@ -17,10 +17,11 @@ import shape
 from board import HOST, REG
 from drills import C4, Z, Prog, QUIET, Seen, drill, expect, lots_for_itself, machine, many_starts, out_of, wait_stop
 
-# fault: (class, reason). The class `nothing`: every output the same in every cycle; `times`: the values and their order are the same
+# fault: (class, reason). The class `nothing`: every output the same in every cycle; `times`: the values and their order are the same; `mute`: a register tells something false, for so
+# short a time that nobody on a real board can find out
 REASONS = {
-    'exchange, `idle` with lines queued for itself': ('times',
-        'A line for itself waits in the short queue only as long as the machine does not take it: one cycle with one clock, and in that cycle the sender still says that it has seen it go by. '
+    'exchange, `idle` with lines queued for itself': ('mute',
+        'The status says that there is nothing left, and there is. A line for itself waits in the short queue only as long as the machine does not take it: one cycle with one clock, and in that cycle the sender still says that it has seen it go by. '
         'With slower cores up to 16 lines may wait, a few tens of cycles, and the status says 1 that much earlier. Whoever has read it can turn off only when the answer has come back and '
         'the command has gone, and by then the lines are in the queue of the crossing: nothing is lost, and no other register tells the difference.'),
     'exchange, `stopped` with writes halfway': ('nothing',
@@ -368,7 +369,7 @@ def verdict(rows):
             bad = f'not put to the test enough ({AT_LEAST} seeds each): {", ".join(few)}'
         elif not bad and kind == 'nothing' and not all(x['same'] for x in mine):
             bad = 'an output is different: ' + next(x['stimulus'] for x in mine if not x['same'])
-        elif not bad and kind == 'times' and all(x['same'] for x in mine):
+        elif not bad and kind != 'nothing' and all(x['same'] for x in mine):
             bad = 'no stimulus changes anything: the fault has not been put to the test, or it is `nothing`'
         out[fault] = kind, bad
     return out
