@@ -1,0 +1,1 @@
+module sqrt(input clk, input [63:0] a, output logic [31:0] q); logic [31:0] r; logic [63:0] x, m, t; always_comb begin x=a; r=0; t=0; m=64'h4000_0000_0000_0000; for(int i=0;i<32;i++) begin if (x>=(t|m)) begin x=x-(t|m); t=(t>>1)|m; end else t=t>>1; m=m>>2; end r=t[31:0]; end always_ff @(posedge clk) q<=r; endmodule

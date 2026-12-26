@@ -1,0 +1,1 @@
+module pk2(input clk,rst, input [5:0] a, input [2:0] f, input [7:0] w, output logic [7:0] o); typedef struct packed {logic v; logic [4:0][7:0] p; logic [2:0] c;} e_t; e_t [63:0] t; always_ff @(posedge clk) if (rst) t<='0; else begin t[a].p[f]<=w; t[a].v<=1; for(int i=0;i<64;i++) if (t[i].v && t[i].p[f]==w) t[i].c<=t[i].c+1; end assign o=t[a].p[f]; endmodule

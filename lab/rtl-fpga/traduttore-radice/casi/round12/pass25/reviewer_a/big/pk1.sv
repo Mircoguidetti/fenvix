@@ -1,0 +1,1 @@
+module pk1 #(parameter N=64,M=64)(input clk, input [N-1:0][M-1:0] d, input [5:0] r, output logic [N-1:0][M-1:0] q); always_ff @(posedge clk) for(int i=0;i<N;i++) for(int j=0;j<M;j++) q[j][i]<=d[i][j]^d[i][r]; endmodule

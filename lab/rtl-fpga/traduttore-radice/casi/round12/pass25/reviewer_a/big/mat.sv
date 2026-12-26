@@ -1,0 +1,1 @@
+module mat(input clk, input signed [7:0][7:0][7:0] a,b, output logic signed [19:0] c [8][8]); always_ff @(posedge clk) for(int i=0;i<8;i++) for(int j=0;j<8;j++) begin automatic logic signed [19:0] s=0; for(int k=0;k<8;k++) s+=20'($signed(a[i][k])*$signed(b[k][j])); c[i][j]<=s; end endmodule

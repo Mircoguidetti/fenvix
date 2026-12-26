@@ -1,0 +1,1 @@
+module rr(input clk, rst, input [63:0] req, output logic [63:0] gnt); logic [5:0] p; logic f; always_comb begin gnt=0; f=0; for(int i=0;i<64;i++) begin automatic logic [5:0] j=p+i[5:0]; if (!f && req[j]) begin gnt[j]=1; f=1; end end end always_ff @(posedge clk) if (rst) p<=0; else for(int i=0;i<64;i++) if (gnt[i]) p<=i+1; endmodule

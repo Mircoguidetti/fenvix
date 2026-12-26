@@ -1,0 +1,1 @@
+module t(input signed [1:0][7:0] v, input signed [2:0][3:0] u, input [7:0] a, output [23:0] y, z, w, output lt, output [15:0] sh, k); assign y = v[1:0]; assign z = u[2:1]; assign w = {v[1:0]}; assign lt = v[1:0] < 0; assign sh = v[1:0] >>> 2; assign k = v[1:0]; endmodule

@@ -1,0 +1,1 @@
+module ports(input clk, input [7:0] we, input [7:0][5:0] wa, input [7:0][63:0] wd, input [15:0][5:0] ra, output logic [15:0][63:0] rd); logic [63:0] rf [64]; always_ff @(posedge clk) for(int i=0;i<8;i++) if (we[i]) rf[wa[i]]<=wd[i]; always_comb for(int i=0;i<16;i++) begin rd[i]=rf[ra[i]]; for(int j=0;j<8;j++) if (we[j]&&wa[j]==ra[i]) rd[i]=wd[j]; end endmodule

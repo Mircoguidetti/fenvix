@@ -1,0 +1,1 @@
+module div #(parameter N=64)(input clk, input [N-1:0] a,b, output logic [N-1:0] q,r); logic [N:0] t; logic [N-1:0] qq; always_comb begin t=0; qq=0; for(int i=N-1;i>=0;i--) begin t={t[N-1:0],a[i]}; if (t>={1'b0,b}) begin t=t-{1'b0,b}; qq[i]=1; end end end always_ff @(posedge clk) begin q<=qq; r<=t[N-1:0]; end endmodule

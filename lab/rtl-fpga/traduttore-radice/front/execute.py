@@ -406,7 +406,11 @@ class Runner:
         if not self.tree.folder or n["loc"] not in standard.fields(self.tree): return
         g, places = self.g, self.against.setdefault(standard.INNER[what], set())
         if place(n) in places: return
-        for whole, many, base in standard.fields(self.tree)[n["loc"]]:
+        k = n["lsbp"][0]; found = standard.fields(self.tree)[n["loc"]]
+        if len({b for *_, b in found}) > 1:   # the copies of a `generate` have the same place: this one is the one that starts where this sum starts
+            if k["type"] == "CONST": found = [] if any(b is not None and b <= g.value(at) <= b + whole - many for whole, many, b in found) else found
+            else: start = standard.number(k["lhsp"][0]) if k["type"] == "ADD" else 0; found = [x for x in found if x[2] in (None, start)] or found
+        for whole, many, base in found:
             k, low, w = n["lsbp"][0], at, g.width(at)
             if base is None:   # where the field starts is a part of the sum
                 if k["type"] == "ADD" and not any(y["type"] in ("CCALL", "EXPRSTMT", "SAMPLED") for y in walk(k)): low = self.expr(k["rhsp"][0], st); base, w = 0, g.width(low)

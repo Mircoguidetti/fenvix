@@ -1,0 +1,1 @@
+module ecc(input clk, input [255:0] d, output logic [9:0] p); function automatic [9:0] f(input [255:0] x); int k; f=0; k=0; for(int i=1;i<512;i++) if ((i & (i-1))!=0 && k<256) begin for(int j=0;j<9;j++) if (i[j]) f[j]^=x[k]; k++; end f[9]=^x^^f[8:0]; endfunction always_ff @(posedge clk) p<=f(d); endmodule

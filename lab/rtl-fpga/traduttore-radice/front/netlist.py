@@ -82,6 +82,7 @@ class Netlist:
         junk: see Runner.junk. watch: adds outputs that show what registers and memories are worth at the end of a tick, also when a clock or a reset made inside is
         about to change them (Verilator has done it already, here it is the beginning of the next tick)"""
         self.given, self.known_remarks, self.known_needs, self.known_same, self.kept_cones, self.ringed, self.known_plainest, self.known_flow = clocks, None, None, None, {}, None, None, None
+        self.dropped, self.kept_clocks = set(), set()   # clocks that a translation did not need and that are ordinary inputs in the next one; those that have to be looked at as clocks all the same, though nothing comes from them (see emit)
         self.watch, self.general = watch, general   # general: the way that can do every circuit, but whose registers have no clock of their own
         self.tree, self.g, self.fate, self.junk = tree, Graph(), fate, junk
         self.edge, self.comb, self.initial, self.senses, self.statics, self.closed = [], [], [], {}, 0, {}
@@ -1923,6 +1924,8 @@ class Netlist:
                 for i in g.support(x, passed.setdefault(reader.get(x) if reader.get(x) in self.unset else None, set())) if x not in seen else ():
                     op, _, _, numbers = g.nodes[i]
                     if op == "clock": raise Stop(f"clock {numbers[0]} read as data, in a circuit with more than one clock" if len(self.period) > 1 else f"clock {numbers[0]} read as data, and nothing starts on its edges")
+                    if op in ("in", "was") and numbers[0] in self.dropped:   # as an ordinary input it would be looked at only before the edges: low, and a latch that follows it would never open
+                        self.clocks, self.kept_clocks, self.dropped = {n: x for n, x in ((self.port(n), x) for n, x in self.given.items()) if n in self.clocks or n in self.dropped}, self.dropped, set(); return self.translate()
                     if op == "junk": junk.add(i)
                     if op in ("keep", "fresh", "ref", "aref"): raise Stop(f"internal: leaf {op} {numbers} without a place")
                     if op == "mixed": raise Stop("$sampled, $past or $rose of an input that also starts a process, or of a wire that changes together with an input or a clock: its value depends on the options of Verilator")
@@ -1936,9 +1939,9 @@ class Netlist:
             for i in self.edge_helpers: extra.setdefault(i, self.helper(i))   # `*` means every tick only if every edge is one
         self.leftover = sorted({self.names[v] for v, _ in known if self.tree.variables[v][1].get("varType") == "BLOCKTEMP" and not self.tree.variables[v][1].get("isSigPublic")})
         used = {x[0].rstrip("~") for x in [*(self.nexts[c] for c in chosen), *(e[2:] for e in extra.values()), *(w[1:] for w in self.memory_writes)]}
-        idle = set(self.clocks) & set(self.period) - used
+        idle = set(self.clocks) & set(self.period) - used - self.kept_clocks
         if idle & self.read_inputs() and not self.general: raise Stop(f"clock {min(idle)}: no register changes on its edges, but something reads its level")
-        if idle: self.clocks = {n: x for n, x in self.clocks.items() if n not in idle}; return self.translate()   # their registers never change, or they only start messages: inputs like the others
+        if idle: self.dropped |= idle; self.clocks = {n: x for n, x in self.clocks.items() if n not in idle}; return self.translate()   # their registers never change, or they only start messages: inputs like the others
         for n, (period, phase) in self.period.items():
             if n in used: f.aggiungi_clock(n, period, phase)
         f.clock = None
@@ -1949,7 +1952,7 @@ class Netlist:
             while n in taken: n += "~2"   # `\\a.b ` and b inside a: the same name for Verilator too
             taken.add(n); return n
         for v, n in self.inputs.items():
-            for x in ports(n, self.shape(v)) if n not in self.clocks else (): ids[g.make("in", self.shape(v).width, (), (x,))] = f.ingresso(x, self.shape(v).width)
+            for x in ports(n, self.shape(v)) if n not in self.clocks or n in self.kept_clocks else (): ids[g.make("in", self.shape(v).width, (), (x,))] = f.ingresso(x, self.shape(v).width)
         for i in sorted(junk): n = f"junk~{g.nodes[i][3][0]}"; ids[i] = f.ingresso(n, g.width(i)); taken.add(n)
         self.state_ids, self.memory_ids, self.views = {}, {}, {}
         for v, k in sorted(chosen, key=lambda x: (self.order[x[0]], x[1])):

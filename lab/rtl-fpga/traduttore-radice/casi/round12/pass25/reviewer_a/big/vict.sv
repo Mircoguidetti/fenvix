@@ -1,0 +1,1 @@
+module vict(input clk,rst, input [5:0] a, input u, output logic [2:0] v); logic [7:0][7:0] m [64]; logic [2:0] w; always_comb begin w=0; for(int i=0;i<8;i++) if (m[a][i]==0) w=i; end always_ff @(posedge clk) if (rst) for(int i=0;i<64;i++) m[i]<='0; else if (u) begin m[a][w]<='1; for(int i=0;i<8;i++) m[a][i][w]<=0; end assign v=w; endmodule

@@ -358,3 +358,5 @@ round12/pass24/own/case_sign1.sv:t	Icarus: in a `case` that chooses the circuit 
 round12/pass24/own/case_sign2.sv:t	Icarus: in a `case` that chooses the circuit the expressions are not all made as wide as the widest one (12.5.1) before they are worked out
 round12/pass24/own/case_sign3.sv:t	Icarus: in a `case` that chooses the circuit the expressions are not all made as wide as the widest one (12.5.1) before they are worked out
 round12/pass24/own/case_sign4.sv:t	Icarus: in a `case` that chooses the circuit the expressions are not all made as wide as the widest one (12.5.1) before they are worked out
+round12/pass25/reviewer_a/q12/t1.sv:t1	not a difference: the circuit prints with $write just before the line of the bench, and the printed 1 is read as the first digit of the value
+round12/pass25/reviewer_c/s/s10.sv:top	Icarus: `int k;` inside the loop of an automatic function keeps the value of the turn before; it starts from 0 at each turn (6.21)

@@ -1,0 +1,1 @@
+module gf(input clk, input [15:0][7:0] a,b, output logic [7:0] s); function automatic [7:0] m(input [7:0] x,y); logic [7:0] p,t; p=0;t=x; for(int i=0;i<8;i++) begin if (y[i]) p^=t; t={t[6:0],1'b0}^(t[7]?8'h1d:8'h0); end return p; endfunction logic [7:0] x; always_comb begin x=0; for(int i=0;i<16;i++) x=m(x,8'h02)^m(a[i],b[i]); end always_ff @(posedge clk) s<=x; endmodule

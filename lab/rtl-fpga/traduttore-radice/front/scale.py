@@ -38,6 +38,7 @@ def behind(n, open_, clock, edge, start_from=""):
 
 
 FAMILIES = {   # name: (first size, text of the circuit of this size)
+    "values given with `defparam`": (500, lambda n: "module lut(output O, input I0, I1, I2, I3); parameter INIT = 16'h0; wire [3:0] k = {I3, I2, I1, I0}; assign O = INIT[k]; endmodule\n" + flat(J(f" defparam u{i}.INIT = 16'h{i * 40503 % 65536:x}; lut u{i}(o[{i}], a[{i % 64}], a[{(i + 7) % 64}], s[{i % 4}], d[{i % 8}]);" for i in range(n)), n, n)),
     "registers": (1000, lambda n: many("r u(clk, a[i%64], d + 8'(i), o[8*i +: 8]);", n, REG)),
     "gated clocks": (200, lambda n: many("g u(clk, a[i%64], d + 8'(i), o[8*i +: 8]);", n, GATE)),
     "gates behind logic": (40, lambda n: behind(n, "if (!clk)", "clk & l{i}", "posedge")),

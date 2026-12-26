@@ -21,9 +21,9 @@ Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rt
 | `python3 -I variants.py [PARTE/PARTI] [PROCESSI]` | ogni caso noto con due risposte, messo dentro un altro circuito: l'avviso ci deve essere ancora |
 | `python3 -I standard_check.py TIPO DAL_SEME AL_SEME` | la stessa cosa scritta due volte a caso, la seconda senza dubbi per lo standard (sedici tipi, o `all`): dove Verilator non dà lo stesso ci deve essere l'avviso |
 | `python3 -I typed_check.py TIPO DAL_SEME AL_SEME` | circuiti a caso su vettori, strutture, array ed elenchi, con i valori giusti calcolati dal programma stesso secondo lo standard, senza simulatori (`logic`, `registers`, `wide`, o `all`) |
-| `python3 -I table.py [PARTE/PARTI] [PROCESSI] [FILE...] [-v]` | le tabelle di `casi/tables/`: ogni forma in ogni posto del linguaggio, una riga per circuito, `forma ~ valore giusto`: dove il valore non è quello ci deve essere l'avviso |
+| `python3 -I table.py [PARTE/PARTI] [PROCESSI] [FILE...] [-v]` | le tabelle di `casi/tables/`: ogni forma in ogni posto del linguaggio, una riga per circuito, `quello che viene prima del modulo ||| quello che c'è dentro`, dove `y` è la forma ed `e` il valore giusto, 16 bit: dove il valore non è quello ci deve essere l'avviso |
 | `python3 -I by_value/constants.py DAL_SEME AL_SEME` (anche `running.py`, `functions.py`; `J=` processi) | espressioni a caso in tutti i posti dove serve un numero, mentre il circuito gira, e dentro le funzioni; il valore giusto lo calcola il programma secondo lo standard |
-| `python3 -I scale.py [PARTE/PARTI] [PROCESSI] [FAMIGLIA...]` | 48 famiglie di circuiti a tre misure (parti da 0), ognuna il doppio della prima: `SLOW` se il tempo della traduzione o degli avvisi cresce come il quadrato |
+| `python3 -I scale.py [PARTE/PARTI] [PROCESSI] [FAMIGLIA...]` | 49 famiglie di circuiti a tre misure (parti da 0), ognuna il doppio della prima: `SLOW` se il tempo della traduzione o degli avvisi cresce come il quadrato |
 | `python3 -I covered.py [PROCESSI] [GENERATORE QUANTI SEME]...` | i pezzi del traduttore che nessun circuito ha mai usato (traduce soltanto) |
 | `python3 -I cost.py FILE.v TOP CLOCK=PERIODO` | istruzioni nel motore, traduttore di oggi contro nuovo |
 
@@ -36,7 +36,7 @@ I generatori scritti qui: `gen_clocks.py` (clock e reset), `gen_order.py` (dove 
 Due si chiamano per nome: `gen_corners.py` (`fuzz.py QUANTI SEME PARTE/PARTI PROCESSI corners`: `$past`, divisioni negli indici, blocchi spenti, tre clock) e `gen_moments.py`
 (`fuzz.py all SEME PARTE/PARTI PROCESSI moments`: tutte le 12.204 combinazioni fra modi di scrivere e di leggere un segnale).
 
-Dalla ventiduesima lettura anche `gen_first.py` (`first`): registri, memorie e fili che partono da una tabella. Dal giro 11 anche `gen_rare.py` (`rare`), `gen_init.py` (`init`) e `gen_zero.py` (`zero`): asserzioni con un'azione, più scrittori, latch con un clock loro, valori al tempo zero.
+Dalla ventiduesima lettura anche `gen_first.py` (`first`): registri, memorie e fili che partono da una tabella. Dalla venticinquesima anche `gen_idle.py` (`idle`): due clock, latch aperti da uno dei due e processi che partono dai latch. Dal giro 11 anche `gen_rare.py` (`rare`), `gen_init.py` (`init`) e `gen_zero.py` (`zero`): asserzioni con un'azione, più scrittori, latch con un clock loro, valori al tempo zero.
 
 Dal giro 12 `gen_twice.py` (`twice`, `refused`): tutti i processi di due istruzioni che possono leggere una variabile prima di scriverla. Sono 136.900, un `if` può guardare anche le variabili del processo. `gen_mix.py` (`mix`): tutti i modi di scrivere insieme a tutti i modi di uscire da un `if` o da un ciclo. E i generatori dei revisori (elenco: `REVIEWERS` in `fuzz.py`), in `casi/round12/generators/`
 (i nomi sono in `fuzz.py`, `REVIEWERS`). `FRONT_PLAIN=all` confronta anche con Verilator senza ottimizzazioni (`-O0`).

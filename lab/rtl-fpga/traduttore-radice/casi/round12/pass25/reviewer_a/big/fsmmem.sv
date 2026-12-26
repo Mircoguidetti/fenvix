@@ -1,0 +1,1 @@
+module fsmmem(input clk, input [9:0] a, input [15:0] be, input [127:0] d, input [6:0] sh, output logic [127:0] q); logic [127:0] m [1024]; always_ff @(posedge clk) begin for(int i=0;i<16;i++) if (be[i]) m[a][8*i+:8]<=d[8*i+:8]; q<=m[a]>>sh; end endmodule

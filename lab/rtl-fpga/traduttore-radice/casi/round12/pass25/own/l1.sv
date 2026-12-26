@@ -1,0 +1,1 @@
+module t(input [7:0] a, input signed [1:0][7:0] v, output [7:0] y, output [23:0] z); localparam logic signed [3:0] K = 2; let near(x) = x inside {[-4:4]}; localparam int W = near(K) ? 3 : 6; assign y = {<<(8'(K)){a}}; assign z = v[1:0]; endmodule

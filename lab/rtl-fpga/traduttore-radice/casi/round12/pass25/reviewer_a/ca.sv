@@ -1,0 +1,1 @@
+module ca(input clk,input [3:0] i, input signed [3:0] m, output [15:0] y,z,w,v,u); assign y=16'(i+4'd15); assign z=int'(i+4'd15); assign w=16'(~i); assign v=-(-4'sd8); assign u = m <= -4'sd8 + 0; endmodule

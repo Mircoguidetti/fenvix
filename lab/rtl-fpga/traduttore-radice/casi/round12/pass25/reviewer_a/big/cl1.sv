@@ -1,0 +1,1 @@
+module cl1(input clk, input [255:0][31:0] a, input [7:0] s, output logic [255:0][31:0] q); always_ff @(posedge clk) begin for(int i=0;i<256;i++) for(int b=0;b<4;b++) if (s[b]) q[i][8*b +: 8] <= a[255-i][8*(3-b) +: 8]; end endmodule

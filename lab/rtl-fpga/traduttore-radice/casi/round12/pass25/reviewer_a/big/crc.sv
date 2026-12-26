@@ -1,0 +1,1 @@
+module crc(input clk, rst, input [511:0] d, output logic [31:0] c); function automatic [31:0] f(input [31:0] c, input [511:0] d); logic [31:0] r; r=c; for(int i=511;i>=0;i--) r={r[30:0],1'b0}^((r[31]^d[i])?32'h04c11db7:32'h0); return r; endfunction always_ff @(posedge clk) if (rst) c<='1; else c<=f(c,d); endmodule
