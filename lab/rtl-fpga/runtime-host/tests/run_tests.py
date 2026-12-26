@@ -7,6 +7,7 @@ Exits with 1 if one fails; stops at the first."""
 import argparse
 import collections
 import concurrent.futures as cf
+import copy
 import ctypes as C
 import hashlib
 import json
@@ -1503,6 +1504,163 @@ def check_limits():
                 lib.L.fnxrt_snap_free(rt.snap_from(file))
                 rt.close()
     return f'{cases} derived registers'
+
+
+def check_lane():
+    """isa 5: the third file, the lane that goes to the backend before the program, and names that live in the lane, which is core NX * NY"""
+    import fake
+    import lib
+    from lib import EFILE, EMEMORY, EPROGRAM, EUNSUITABLE
+    words = [0x1122334455667788 + (i << 64) + (i << 100) for i in range(5)]
+    data = b''.join(w.to_bytes(16, 'little') for w in words)
+    slots = lambda *n: [[sum(n[:i]), x] for i, x in enumerate(n)]
+    first, second = slots(1, 0, 0, 2, 0, 0, 0, 0), [[a + 3, n] for a, n in slots(0, 0, 0, 0, 0, 0, 0, 2)]
+    good = lambda: dict(
+        isa=5, voli=1, F=3, NX=2, NY=1, R=2048, W=16, Lf=4, Sc=4, Pc=4096, corsia_sha256=hashlib.sha256(data).hexdigest(),
+        corsie=[dict(fpga=2, posti=copy.deepcopy(first)), dict(fpga=0, posti=copy.deepcopy(second))],
+        core=[dict(fpga=0, core=0, inizio=0, lunghezza=0), dict(fpga=1, core=1, inizio=0, lunghezza=0)],
+        registri={'a': dict(w=20, padrone=[[0, 2, 4095], [2, 2, 2048]], copie=[[[0, 0, 7], [2, 2, 2048]]]), 'b': dict(w=16, padrone=[[1, 1, 2047]], copie=[[[0, 2, 0]]])},
+        uscite={'o': dict(w=32, parole=[[2, 2, 9], [1, 1, 3]])}, ingressi={}, memorie={'m': dict(fpga=0, core=0, base=0, w=8, parole_per_voce=1, profondita=4)}, loadable=['m'], derivati=[])
+    cases = 0
+    with tempfile.TemporaryDirectory() as t:
+        name = os.path.join(t, 'p')
+
+        class Machine:
+            def __init__(self, lane=True, fault=0):
+                self.places, self.calls, self.fault = {}, [], fault
+                self.s = lib.Backend(x=None)
+                for n in ('program', 'load', 'read', 'write', 'write_cycle', 'held_inputs', 'run', *(['lane'] if lane else [])):
+                    setattr(self.s, n, lib.FUNCTIONS[n](getattr(self, n, lambda *_a: 0)))
+
+            def lane(self, _x, w, n, e):
+                self.calls.append(('lane', [w[2 * i] | w[2 * i + 1] << 64 for i in range(n)]))
+                if self.fault:
+                    C.memmove(e, b'no lane today\0', 14)
+                return self.fault
+
+            def program(self, _x, _doc, _w, n, _e):
+                self.calls.append(('program', n))
+                return 0
+
+            def read(self, _x, f, a, d, n, _e):
+                for i in range(n):
+                    d[i] = self.places.get((f, a + i), 0)
+                return 0
+
+            def write(self, _x, f, a, d, n, _e):
+                for i in range(n):
+                    self.places[f, a + i] = d[i]
+                return 0
+
+            def run(self, _x, c, done, _e):
+                done[0] = c[0].N
+                return any(c[0].outputs(c[0].n, c[0].j0 + k, (C.c_uint32 * 1)(), 0) for k in range(c[0].N))
+
+        def opens(doc=None, third=data, lane=True, fault=0):
+            fake.write_files(name, doc or good())
+            if third is not None:
+                with open(name + '.fnxc.bin', 'wb') as o:
+                    o.write(third)
+            elif os.path.exists(name + '.fnxc.bin'):
+                os.remove(name + '.fnxc.bin')
+            m = Machine(lane, fault)
+            return m, lib.Rt(name, m.s)
+
+        m, rt = opens()
+        assert m.calls == [('lane', words), ('program', 0)], m.calls
+        rt.load()
+        rt.deposit([('a', 0, [0xabcde]), ('b', 0, [0x1234])])
+        assert m.places == {(0, 2 << 20 | 4095): 0xbcde, (2, 2 << 20 | 2048): 0xa, (0, 7): 0xbcde, (1, 1 << 20 | 2047): 0x1234, (0, 2 << 20): 0x1234}, m.places
+        m.places.update({(2, 2 << 20 | 9): 0x5555, (1, 1 << 20 | 3): 0x6666})
+        assert rt.run(1)[:2] == (0, 1)
+        assert (rt.read(lib.STATE, 'a'), rt.read(lib.STATE, 'b'), rt.read(lib.OUTPUT, 'o')) == (0xabcde, 0x1234, 0x66665555)
+        f, before = rt.snapshot(), dict(m.places)
+        rt.deposit([('a', 0, [0]), ('b', 0, [1])])
+        assert m.places != before
+        rt.restore(f)
+        lib.L.fnxrt_snap_free(f)
+        assert {k: m.places[k] for k in before} == before, 'the snapshot has forgotten the lane'
+        rt.close()
+        empty = dict(good(), corsie=[], corsia_sha256=hashlib.sha256(b'').hexdigest(), registri={}, uscite={})
+        m, rt = opens(empty, b'')
+        assert m.calls == [('lane', []), ('program', 0)], m.calls
+        rt.close()
+        m, rt = opens(dict(empty, isa=4, corsia_sha256=7), None)                        # with isa 4 nobody looks for a lane
+        assert m.calls == [('program', 0)], m.calls
+        rt.close()
+
+        def refused(code, text, doc=None, **k):
+            nonlocal cases
+            cases += 1
+            try:
+                opens(doc, **k)[1].close()
+                got = 0, ''
+            except lib.LibError as e:
+                got = e.code, e.text
+            assert got[0] == code and text in got[1], f'{text}: {got}'
+        refused(EFILE, '.fnxc.bin', third=None)
+        refused(EUNSUITABLE, 'does not take a program with the lane', lane=False)
+        refused(EUNSUITABLE, 'no lane today', fault=EUNSUITABLE)
+        refused(EPROGRAM, 'corsia_sha256', third=data[:-1])
+        refused(EPROGRAM, 'corsia_sha256', third=data[:-16])
+        x = data + bytes(8)
+        refused(EPROGRAM, 'corsia_sha256', dict(good(), corsia_sha256=hashlib.sha256(x).hexdigest()), third=x)
+        x = data + bytes(16)
+        refused(EPROGRAM, '1 extra words', dict(good(), corsia_sha256=hashlib.sha256(x).hexdigest()), third=x)
+        refused(EUNSUITABLE, 'isa 105', dict(good(), isa=105))
+        for v in (0, 3, 6, 7, 103, 106):
+            refused(EPROGRAM, f'isa {v}', dict(good(), isa=v))
+        for k in ('Lf', 'Sc', 'Pc', 'corsie', 'corsia_sha256'):
+            refused(EPROGRAM, k, {a: b for a, b in good().items() if a != k}, third=None)               # before the file is looked for
+            refused(EPROGRAM, k, dict(good(), **{k: 1.5}))
+        refused(EPROGRAM, 'at most 2047 cores', dict(good(), NX=2, NY=1024))
+        big = dict(empty, NX=2047, core=[dict(fpga=0, core=2046, inizio=0, lunghezza=0)], corsie=[dict(fpga=0, posti=slots(*[0] * 8))], registri={'a': dict(w=16, padrone=[[0, 2047, 4095]], copie=[])},
+                   memorie={}, loadable=[])
+        m, rt = opens(big, b'')
+        rt.load()
+        rt.deposit([('a', 0, [5])])
+        assert m.places == {(0, 2047 << 20 | 4095): 5}
+        rt.close()
+
+        def spoiled(change, code, text):
+            doc = good()
+            change(doc)
+            refused(code, text, doc)
+
+        def put(place, value):
+            def f(doc):
+                x = doc
+                for k in place[:-1]:
+                    x = x[k]
+                x[place[-1]] = value
+            return f
+        a = ('registri', 'a', 'padrone', 0)
+        for place, value, text in (
+                (('corsie', 0, 'fpga'), 3, 'fpga'), (('corsie', 0, 'fpga'), 0, 'two lanes'), (('corsie', 0, 'fpga'), None, 'fpga'), (('corsie', 0, 'posti'), 7, 'posti'),
+                (('corsie', 0, 'posti'), first[:7], '7 slots'), (('corsie', 0, 'posti'), [*first, [3, 0]], '9 slots'), (('corsie', 0, 'posti', 0), [0, 1, 2], 'a slot is'), (('corsie', 0, 'posti', 0), 3, 'a slot is'),
+                (('corsie', 0, 'posti', 0), [1, 1], 'does not follow'), (('corsie', 0, 'posti', 0), [0, 2], 'does not follow'), (('corsie', 1, 'posti', 7), [3, 3], 'goes past the end'),
+                (('corsie', 1, 'posti', 7), [3, 1], '1 extra words'), (('corsie', 0, 'posti', 0), [0, -1], 'slot'), (('corsie', 0, 'posti', 0), ['0', 1], 'slot'),
+                (a, [0, 2, 4096], '4096 outside'), (a, [0, 3, 0], '3 outside'), (a, [1, 2, 0], 'does not exist'), (a, [0, 1, 0], 'does not exist'), (a, [0, 0, 2048], '2048 outside'),
+                (('registri', 'b', 'padrone', 0), [0, 2, 4095], 'already taken'), (('uscite', 'o', 'parole', 0), [2, 2, 2048], 'belongs to a register'),
+                (('memorie', 'm', 'core'), 2, 'core')):
+            spoiled(put(place, value), EPROGRAM, text)
+        refused(EPROGRAM, 'outside', dict(good(), isa=4))                               # the same places, in a program that has no lane
+        n = 1
+        while n:                                                # one request of memory refused at a time
+            fake.write_files(name, good())
+            with open(name + '.fnxc.bin', 'wb') as o:
+                o.write(data)
+            m = Machine()
+            lib.alloc.value = n
+            try:
+                lib.Rt(name, m.s).close()
+                code = 0
+            except lib.LibError as e:
+                code = e.code
+            reached, lib.alloc.value = lib.alloc.value == 0, 0
+            assert code == (EMEMORY if reached else 0), f'request {n}: {code}'
+            n, cases = n + 1 if reached else 0, cases + 1
+    return f'{cases} programs refused or without memory'
 
 
 def check_shape():

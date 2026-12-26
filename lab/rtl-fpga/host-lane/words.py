@@ -512,7 +512,7 @@ def main():
     print('faults put by name (what both loaders say):')
     for k in sorted(by_name):
         print(f'        {k}: ' + ', '.join(f'{x} {n}' for x, n in by_name[k].items()))
-        if not a.only and not (by_name[k].get('wrong') or by_name[k].get('unsuitable')):
+        if not a.only and not set(by_name[k]) - {'good', None}:
             bad.append(f'{k}: never refused')
     if not a.only:
         bad += [f'no program refused by K{k}' for k in range(1, 14) if not tally['refused by', k]]
