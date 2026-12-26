@@ -1,0 +1,50 @@
+# Istruzioni più ricche: modello e compilatore, risultati (26/12/2026)
+
+**Cosa vendiamo e a chi** (`../PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di chip. Qui non ci sono numeri di mercato. Spesa: 0 €, nessuna macchina GitHub.
+
+**Esito: @@ESITO@@**
+
+## Cosa ha verificato / cosa NON ha verificato
+- **Verificato:** @@VERIFICATO@@
+- **NON verificato:** il clock vero e lo spazio vero (li dà solo la sintesi); il circuito dentro la shell e il caricatore dell'host in C, che non esistono ancora. La prova contro i circuiti è su macchine piccole, da 1 a 27 core: lr10 intero gira nel modello, non in Verilator.
+
+## 1. Che cosa c'è
+Tutto in `lab/rtl-fpga/rich-instructions/`, senza toccare nessun file dell'altro account. Il formato è in `CONTRATTO.md`, il piano in `PIANO-LAVORO.md`.
+
+| Programma | Che cosa fa |
+| --- | --- |
+| `rich_isa.py` | l'unico posto dove stanno i bit e il significato del passo |
+| `rich_model.py` | l'interprete di riferimento, l'esecutore veloce per lr10, la lettura dei file con tutti i controlli, il confronto con il chip |
+| `rich_names.py` | il controllo dei nomi: vedi sotto |
+| `rich_compile.py` | il compilatore: le opzioni sono quelle di `compile_multi.py`; `--today` spegne le istruzioni nuove |
+| `rich_tests.py`, `rich_circuits.py` | le prove |
+
+**Una cosa in più del piano: il controllo parte dalle istruzioni di prima.** Il piano chiedeva di confrontare il programma fuso con quello di prima su valori a caso. Si fa ancora, ma adesso c'è anche una prova che non dipende dai valori: `rich_names.py` dà lo stesso nome a tutti i modi di fare lo stesso passo (SLICE, SHL, SHR, AND con una maschera, un passo dentro un'istruzione, due passi di fila), e il programma finito si confronta con le istruzioni **prima** della fusione. Un errore della fusione è un nome sbagliato, per ogni ingresso e ogni stato.
+
+## 2. Le prove del piano
+| | Prova | Esito |
+| --- | --- | --- |
+@@PROVE@@
+
+## 3. lr10 intero
+@@LR10@@
+
+## 4. Che cosa manca prima di usarle
+1. **Il circuito**, dopo che quello della corsia è su `claude/agenti`: il passo nel core e nella corsia, l'ALU nello stadio vuoto, la coda da 256, la porta dell'host per i bit alti. `circuit.write_machine` è la bozza provata qui. Va messo insieme alla divisione del core di `../clock-250/`, che usa gli stessi stadi.
+2. **Il caricatore dell'host in C** per i file nuovi.
+3. **La sintesi**, che dice clock e spazio veri. A pagamento: serve il sì di Mirco.
+
+## 5. Come si rifà
+```
+python rich_tests.py all                                    le prove 1, 3, 4, 6 e i file
+python rich_circuits.py REPO --count 100                    la prova 2; REPO: una copia del repository con il circuito della corsia
+python rich_circuits.py REPO --faults --count 8            i guasti nel circuito
+python rich_compile.py CHIP.fnx --partition SPLIT.json --torus 18x17 --lane --seeds 3 --L 5 --exchange 1919 --transport 2032 --levels 3 --processes 2 --work FOLDER --out NOME
+python rich_model.py CHIP.fnx NOME --cycles 30 --held HELD.json
+```
+
+## 6. Revisioni
+| Giro | Chi | Critici / alti / medi / bassi |
+| --- | --- | --- |
+| piano | gstack `plan-eng-review` | 3 critici e 1 informativo, tutti messi nel piano prima di scrivere il codice (`gstack/01-plan-eng-review-lavoro.md`) |
+@@REVISIONI@@

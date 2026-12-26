@@ -1,0 +1,36 @@
+   1147  chips: instructions with a step or a bit
+   2487  core: AND with a step on a
+   2523  core: AND with a step on b
+   1710  core: LUT with a step on a
+   1667  core: LUT with a step on b
+   1665  core: LUT with a step on c
+   5883  core: MUX with a bit
+   2550  core: MUX with a step on a
+   2482  core: MUX with a step on b
+   2764  core: OR with a step on a
+   2803  core: OR with a step on b
+   2461  core: SEQ with a step on a
+   2495  core: SEQ with a step on b
+   4923  core: SHR with a step on a
+   2455  core: XOR with a step on a
+   2527  core: XOR with a step on b
+   1151  lane: AND with a step on a
+   1094  lane: AND with a step on b
+    761  lane: LUT with a step on a
+    775  lane: LUT with a step on b
+    814  lane: LUT with a step on c
+   2664  lane: MUX with a bit
+   1134  lane: MUX with a step on a
+   1142  lane: MUX with a step on b
+   1099  lane: OR with a step on a
+   1135  lane: OR with a step on b
+   1045  lane: SEQ with a step on a
+   1127  lane: SEQ with a step on b
+   2212  lane: SHR with a step on a
+   1232  lane: XOR with a step on a
+   1274  lane: XOR with a step on b
+     16  programs left out
+    100  programs, chips
+     84  programs, cores
+    100  programs, dense
+300 programs, 0 wrong; 428 s

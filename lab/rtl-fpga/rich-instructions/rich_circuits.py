@@ -219,7 +219,7 @@ def one(job):
 
 def inside(a):
     t, seen, wrong = time.time(), collections.Counter(), 0
-    jobs = [(k, s) for s in range(a.first, a.first + a.count) for k in a.only or KINDS]
+    jobs = [(k, a.first + a.step * i) for i in range(a.count) for k in a.only or KINDS]
     with multiprocessing.get_context('spawn').Pool(a.processes) as pool:
         for job, s, error in pool.imap_unordered(one, jobs):
             seen.update(s)
@@ -242,6 +242,7 @@ def main():
     a.add_argument('--count', type=int, default=60)
     a.add_argument('--from', type=int, default=0, dest='first')
     a.add_argument('--processes', type=int, default=2)
+    a.add_argument('--step', type=int, default=1, help='5: only the first shape of machine, one to build')
     a.add_argument('--only', nargs='+', choices=list(KINDS))
     a.add_argument('--first-only', action='store_true', help='stop at the first difference')
     a.add_argument('--keep', help='where the machines built by Verilator stay')
@@ -258,17 +259,19 @@ def main():
             script = overlay(os.path.abspath(x.repo), os.path.join(d, 'repo'), fault)
             env = dict(os.environ, FNX4_CARTELLA=os.path.abspath(x.keep) if x.keep and not fault else os.path.join(d, 'built'))
             env.pop('FNX4_RTL', None)
-            if 'chips' in (x.only or KINDS):
+            only = (['dense'] if 'lane' in fault[0] else ['cores', 'dense']) if fault else x.only
+            if 'chips' in (only or KINDS):
                 env['RICH_CHIPS'] = os.path.join(d, 'chips')
                 os.mkdir(env['RICH_CHIPS'])
                 with multiprocessing.get_context('spawn').Pool(x.processes) as pool:
-                    pool.map(compiled, [(env['RICH_CHIPS'], s) for s in range(x.first, x.first + x.count)])
-            args = [sys.executable, '-B', script, '--inside', '--count', str(x.count), '--from', str(x.first), '--processes', str(x.processes), *(['--only', *x.only] if x.only else []),
+                    pool.map(compiled, [(env['RICH_CHIPS'], x.first + x.step * i) for i in range(x.count)])
+            args = [sys.executable, '-B', script, '--inside', '--count', str(x.count), '--from', str(x.first), '--processes', str(x.processes), '--step', str(5 if fault else x.step), *(['--only', *only] if only else []),
                     *(['--first-only'] if fault or x.first_only else [])]
             r = subprocess.run(args, env=env, capture_output=bool(fault), text=True)
         if fault:
-            seen = r.returncode and 'WRONG' in r.stdout
-            print(f'{"seen" if seen else "NOT SEEN"}: {fault[0]}: {fault[1][1]}', flush=True)
+            why = next((x for x in r.stdout.splitlines() if x.startswith('WRONG')), '')
+            seen = 'DifferenzaRTL' in why                   # not a circuit that Verilator refuses
+            print(f'{"seen" if seen else "NOT SEEN"}: {fault[0]}: {fault[1][1]}\n      {why[:200] or r.stderr[-300:]}', flush=True)
             bad += not seen
         else:
             bad += r.returncode
