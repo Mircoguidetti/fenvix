@@ -45,7 +45,7 @@ LOUD = {
     'exchange, a wrong lot starts again halfway': "la prima riga sbagliata accende l'errore 4 in ogni caso, prima che il guasto conti",
     'exchange, the lines of a discarded lot stay in the buffer': "c'è già l'errore 4 del lotto scartato, e il lotto dopo parte con righe non sue: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge",
     'exchange, message without room in the ring': 'riscrive righe non ancora lette: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge',
-    'exchange, one credit more than 16': 'la testata dice 17 crediti e il contratto ne ammette 16: chi la rifiuta la rilegge per sempre; chi la prendesse avrebbe un credito in meno e uno di troppo, cioè un blocco o l'errore 7 (copie oltre Q)',
+    'exchange, one credit more than 16': 'la testata dice 17 crediti e il contratto ne ammette 16: chi la rifiuta la rilegge per sempre; chi la prendesse avrebbe un credito in meno e uno di troppo, cioè un blocco o errore 7 (copie oltre Q)',
     'exchange, the credits alone leave only when there are no lots': 'i crediti partono più tardi o mai: può solo far aspettare',
     'exchange, the credits for who has no room stop the others': 'i crediti partono più tardi o mai: può solo far aspettare',
     'core, scolo: non aspetta la pipeline': "provato con periodi di 4, 5, 6 e 8 cicli: escono numeri di corsa sbagliati, ma si accende l'errore 6 della macchina",
