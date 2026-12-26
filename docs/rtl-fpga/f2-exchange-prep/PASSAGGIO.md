@@ -12,6 +12,7 @@ Vale quello che è scritto in cima a `RISULTATI.md`: provato qui e su GitHub con
 - Codice, in inglese: `lab/rtl-fpga/f2-exchange-prep/`. Si parte da `README.md`, che dice anche come installare gli strumenti.
 - Documenti per Mirco, in italiano: `docs/rtl-fpga/f2-exchange-prep/`, cioè `PIANO.md`, `RISULTATI.md`, i rapporti dei revisori in `gstack/`.
 - Prove su GitHub: `.github/workflows/f2-exchange-prep.yml`.
+- `PASSAGGIO-giro12.patch`: correzioni del giro 12, già applicate. Resta come storia, non va applicata di nuovo.
 - Si scrive solo lì. Il resto (`scambio-pcim/`, `core-v4/`, `exchange-shell/`) si legge e non si cambia. Se una correzione chiede di toccarlo, ci si ferma e si chiede.
 
 L'incarico: `docs/rtl-fpga/tabella-di-marcia/QUOTA-AWS.md` (parte di QK) e, per le sei prove che lo chiudono, il file `CONTROLLO-24-12-scambio.md` (si trova con `git ls-files | grep CONTROLLO-24-12-scambio`).
