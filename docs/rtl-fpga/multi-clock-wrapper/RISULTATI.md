@@ -23,7 +23,7 @@ Le due scomodità di prima:
 | 3 | Le 25 forme di banco di N5, più 21 chieste dai revisori | 46 su 46 giuste: le 13 buone di N5 danno i valori del chip, le 12 da fermare si fermano |
 | 4 | Chip a caso con 1, 2 e 3 orologi | 60 chip, 316.907 istanti confrontati: 378 corse uguali e 66 fermate con un messaggio, su 56 chip; 3 chip rifiutati dal traduttore e 1 fermato in tutte le corse. **Mai un valore diverso senza messaggio.** Il confronto a caso di `genera.py` copre questi chip e resta acceso |
 | 5 | Accesso per nome | Rocket originale: 1.000 cicli, 943 scritture, 640 registri e 35 memorie riletti due volte per ciclo, tutto uguale al chip. Questo guscio nasce dal FIRRTL (`rocket_v2.py` e `--fnx`), perché dal solo Verilog Rocket non si converte in questa macchina (`g3-g4/RISULTATI-g4.md`), e senza il confronto a caso di `genera.py`: lo sostituiscono le prove 1 e 5. Ora anche i 3 registri con reset asincrono hanno un nome |
-| 6 | Un chip a un orologio non cambia | 56 chip, con e senza `--backdoor` (112 gusci): tutti i file uguali a prima, byte per byte |
+| 6 | Un chip a un orologio non cambia | 112 chip, 56 con `--backdoor` e 56 senza: 103 gusci con i file uguali a prima, byte per byte (tranne le righe con il comando e le versioni), 9 fermati con lo stesso messaggio di prima |
 | 7 | Lettura veloce e `-D` | Stesso esito di prima su 4 chip, buoni e con un guasto (8 prove su 8). Con 1.500 registri rileggere lo stato costa 0,9 ms invece di 2,8 (`read_speed.py`, le due versioni insieme); sui chip piccoli il tempo totale non cambia, perché lo decide la costruzione di Verilator. `-D`: 7 prove su 7 |
 | 8 | Guasti messi apposta nel codice nuovo | 23 guasti, 23 visti |
 | 9 | Prove di G1-G3, registri per nome, P0 e P1 | `rifai_g12.sh`: 17 passi su 17, 216 casi su 216 come attesi. `rifai_uvm.sh`: tutte le parti giuste, 73 guasti su 73 visti, 60 prove con i chip di G3 su 60. P0 e P1 su 9 gusci nuovi, compreso Rocket: 0 sbagliati |
@@ -48,6 +48,7 @@ Cinque giri sul codice (skill gstack `review` più un revisore esterno nuovo ogn
 | rilettura 2 | | 1 basso (**pulito**) |
 | questo foglio | 1 medio, 4 bassi (**pulito**) | 1 alto, 5 medi, 1 basso |
 | rilettura del foglio | | 1 medio, 5 bassi (**pulito**) |
+| seconda rilettura | | 1 medio (**pulito**) |
 
 Gli errori gravi, tutti corretti e con una prova che li vede se tornano:
 1. Un banco C++ che non fa avanzare il tempo riceveva un valore sbagliato senza messaggio.

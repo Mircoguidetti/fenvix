@@ -1,6 +1,6 @@
 """Test 6: a chip with one clock does not change. For every chip of g1-g2/chip and uvm-registers/chips that is one file, the genera.py of
 another folder (the one before this work, a git worktree) and this one give the same files, byte for byte, except the lines that say the
-command and the versions of the tools; or both stop with the same message. Half of the chips also with --backdoor.
+command and the versions of the tools; or both stop with the same message. Every second chip is tried with --backdoor, the others without.
 Usage: python3 -I prova_same.py NEW_FOLDER BASE/lab/rtl-fpga/g1-g2/genera.py [FROM:TO]"""
 import concurrent.futures as cf
 import glob
