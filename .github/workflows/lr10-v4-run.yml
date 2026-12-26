@@ -1,0 +1,62 @@
+# lr10 from reset to the end with the programs for 8 FPGAs, without the lane and with it (docs/rtl-fpga/lr10-v4-run/PIANO.md): free standard machines, at most 3 together.
+# Starts only when lab/rtl-fpga/lr10-v4-run/github/run.txt changes. The chip Verilog has no license: every machine downloads it, only numbers and fingerprints come out.
+name: lr10-v4-run
+on:
+  push:
+    branches: [claude/project-thread-jg0mhu]
+    paths: [lab/rtl-fpga/lr10-v4-run/github/run.txt]
+defaults:
+  run:
+    shell: bash
+permissions:
+  contents: read
+concurrency:
+  group: lr10-v4-run
+  cancel-in-progress: false
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.l.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "jobs=$(python3 lab/rtl-fpga/lr10-v4-run/github/jobs.py)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: list
+    name: ${{ matrix.job }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        job: ${{ fromJSON(needs.list.outputs.jobs) }}
+    env:
+      FNX_STRUMENTI: /home/runner/strumenti
+      DEST: /home/runner/strumenti
+      DEMO: /home/runner/parendi
+      W: /home/runner/lr10p
+      JOB: ${{ matrix.job }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the converter is read from git at its commit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          update-environment: false
+        id: py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: packages, disk, swap, and the path of the Python that convert.sh uses
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get update -q
+          sudo apt-get install -y -q autoconf bison clang lld llvm python3-venv make g++ perl numactl
+          [ -x /usr/bin/python3.11 ] || sudo ln -s "${{ steps.py.outputs.python-path }}" /usr/bin/python3.11
+          sudo fallocate -l 24G /swap-fnx && sudo chmod 600 /swap-fnx && sudo mkswap -q /swap-fnx && sudo swapon /swap-fnx
+          free -g; nproc; lscpu | grep 'Model name'
+      - run: bash lab/rtl-fpga/lr10-v4-run/github/job.sh $JOB
