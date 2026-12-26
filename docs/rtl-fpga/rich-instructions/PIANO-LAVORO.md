@@ -38,6 +38,7 @@ Un compilatore che scrive il programma **intero** di lr10 con le istruzioni nuov
 ## 4. Rischi
 - **Il passo sbagliato in un caso raro.** Per questo le prove 3 e 5 confrontano con il chip di partenza, non con il programma già fuso; e il compilatore, a ogni compilazione, confronta il programma fuso con quello di prima su valori a caso (`fuse.same`) e si ferma se è diverso: il controllo dei nomi parte dal programma già fuso e da solo non se ne accorgerebbe.
 - **Memoria di questa macchina:** una compilazione di lr10 usa 8-9 GB. Mai due insieme.
+- **Gli stadi vuoti del core li usa anche la proposta di `../clock-250/`** (§5). Non tocca modello e compilatore, perché l'attesa resta 5; il circuito, dopo, deve mettere insieme le due cose.
 - **Doppione con l'altro account:** il suo compilatore può cambiare mentre si lavora. Le sostituzioni si fermano con un errore se il testo da cui partono è cambiato.
 
 ## 5. Da decidere (gstack)
