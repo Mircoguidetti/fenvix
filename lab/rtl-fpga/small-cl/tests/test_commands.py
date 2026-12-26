@@ -26,7 +26,7 @@ import test_aws  # noqa: E402
 SHAPE = "4 3 32768 fff 210 512 bram"
 ENV = {"FNX_CORE_X": "4", "FNX_CORE_Y": "3", "FNX_PAROLE": "32768", "FNX_MASCHERA": "2048'hfff", "FNX_MHZ": "210", "FNX_CODA": "512", "FNX_CASSETTA": "bram"}
 CASES = "chiaro cifrato muto non_cifrato cifrato_da_solo violata lento interrotti frequenza nascosti salvataggio secondo torna torna_tardi taglia coda coda_ignota coda_nascosta forma dopo copia tardi".split()
-PATHS = ["core-v4-shell", "core-v4/rtl", "fase3", "scambio-pcim/rtl", "exchange-shell/rtl", "n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v", "small-cl/aws", "cl-v4-exchange/frozen",
+PATHS = ["core-v4-shell", "core-v4/rtl", "lane-circuit/rtl", "fase3", "scambio-pcim/rtl", "exchange-shell/rtl", "n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v", "small-cl/aws", "cl-v4-exchange/frozen",
          "cl-v4-clock/bench", "f2-exchange-prep/aws"]
 
 
