@@ -62,11 +62,16 @@ Modelli di riferimento, che contano cicli veri, ritardi e pause. Si parte da uno
 | 6 core, con e senza corsia, da 5 punti | il massimo promesso dal compilatore (1.919) | 500 per programma | uguali | **0** |
 | | un ciclo in più | 500 | uguali | sì: 1 per punto con la corsia, 3 senza |
 | | a caso, fino a 3 volte tanto | 500 | uguali | tante |
-@@LR10@@
+| **lr10 con la corsia**, dai cicli 30.000 e 60.000 | il massimo che il programma sopporta (1.992) | 60 | uguali | **0** |
+| | un ciclo in più (1.993) | 60 | uguali | sì, 1 per punto |
+| | a caso, fino a 3 volte 1.919 | 60 | uguali | tante |
+| **lr10 senza corsia**, dagli stessi punti | 1.965, 1.966, a caso | 60 per caso | **in corso** | **in corso** |
 
 **Che cosa vuol dire:** se lo scambio vero dura quanto previsto le FPGA non aspettano mai. Se dura di più i risultati restano giusti, il motore va solo più piano.
 
-@@INTERPRETE@@
+**Contro l'interprete del chip**, che non sa niente del compilatore: dagli stessi due punti, 50 cicli ciascuno, con e senza corsia. Uscite e tutti i 172.243 registri uguali a ogni ciclo; tutte le memorie uguali a un ciclo e alla fine, per nome. In quei 50 cicli cambiano 15.005 e 19.741 registri, 546 e 670 memorie.
+
+La prova con i ritardi senza corsia al primo tentativo non è finita nelle 6 ore di GitHub: due modelli insieme vogliono 15,3 GB su una macchina da 16 (da soli 7,6, MISURATO), e molto probabilmente la macchina passava il tempo a spostare memoria su disco. Rifatta con un caso per macchina.
 
 ## 4. Il programma host vero, 8 FPGA simulate
 Il programma senza corsia, caricato dal caricatore in C e comandato dal programma host, con lotti e crediti che arrivano con ritardi a caso.
@@ -103,4 +108,13 @@ Le prove del programma host finora arrivavano a 3 FPGA. Le FPGA qui sono il mode
 **Quindi restano tre cose:** il circuito con 5-8 FPGA (o la scelta scritta di fermarsi al modello), i cambiamenti a macchina su `multi-fpga/`, e i due fogli da aggiornare.
 
 ## 7. Revisioni
-@@REVISIONI@@
+Un giro è gstack più un revisore esterno nuovo. Voti: critici / alti / medi / bassi.
+
+| Giro | gstack | Revisore esterno |
+| --- | --- | --- |
+| Piano | 0 / 3 / 6 / 2 (`gstack/01`) | 0 / 0 / 5 / 2, pulito (`gstack/01b`) |
+| Codice, 1 | 1 / 1 / 5 / 4 (`gstack/02`) | 0 / 1 / 1 / 3 (`gstack/02b`) |
+| Codice, 2 | 0 / 1 / 3 / 3 (`gstack/03`) | 0 / 1 / 1 / 0 (`gstack/03b`) |
+| Codice, 3 | 0 / 0 / 0 / 4, **pulito** (`gstack/04`) | 0 / 0 / 0 / 0, **pulito** (`gstack/04b`) |
+
+Il critico: lo script della corsa lunga poteva dire "uguale" anche se il test non finiva mai. Corretto prima di lanciarla, e provato (§5, ultima riga). Nessun revisore ha trovato un errore nel motore.
