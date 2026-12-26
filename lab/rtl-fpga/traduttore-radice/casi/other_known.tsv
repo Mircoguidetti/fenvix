@@ -471,3 +471,10 @@ round12/pass26/reviewer_c/lat5.sv:lat5	start: the order at time 0, or a process 
 round12/pass26/reviewer_b/x_sync2.sv:sync2	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass26/reviewer_c/v7.sv:v7	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass26/reviewer_c/f_inner_ev.sv:f_inner_ev	race: two inputs that change in the same instant pass through a value that is in neither of the two moments; with one of them still Icarus gives our value
+giro8/b/ck/ck8.sv:ck8	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+giro8/b/ck/ck9.sv:ck9	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+clocks/ch1.sv:ch1	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass12/reviewer_a/findings/rnd/g_start_c520000271.sv:c520000271	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass12/reviewer_a/findings/rnd/g_start2_c521000316.sv:c521000316	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+giro8/b/gf/gf1107.sv:gf1107	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass10/reviewer_a/d01.sv:d01	x: a division by 0 is x for the standard, and an `if` on it takes the `else`; for Verilator and here it is 0
