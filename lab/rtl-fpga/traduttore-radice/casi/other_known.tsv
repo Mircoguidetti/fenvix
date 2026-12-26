@@ -281,3 +281,19 @@ round12/pass20/reviewer_c/h/lp3.sv:t_lp3	Icarus: a localparam without a type kee
 round12/pass20/reviewer_c/j/fcase.sv:t_fcase	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass20/reviewer_c/m/swap2.sv:t_swap2	order: the same element is written by two pieces of one `{m[i], m[j]} = ...`, and the standard does not say which one is last
 round12/pass20/reviewer_c/q/nar4.sv:t_nar4	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+giro8/b/bk/bk78.sv:bk78	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
+round11/run5/case_11200536.sv:case_11200536	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass12/reviewer_a/findings/f/ga3.sv:ga3	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass12/reviewer_a/findings/rnd/g_start2_c521000044.sv:c521000044	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass12/reviewer_a/findings/rnd/g_start2_c521000254.sv:c521000254	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass18/reviewer_a/g429.sv:g18_1050000429	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
+round12/pass9/reviewer_c/a_a2.sv:a2	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass21/own/i.sv:i0	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
+round12/pass21/own/i.sv:i1	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
+round12/pass21/own/i.sv:i2	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
+round12/pass21/own/i.sv:i3	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
+round12/pass21/own/i.sv:i4	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
+round12/pass21/reviewer_a/e/ev5.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass21/reviewer_b/m1.sv:t_ripple	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass21/reviewer_b/m1.sv:t_rstsync	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass21/reviewer_b/w1.sv:t_sc7	Icarus: `->` works out its second operand also when the first is 0

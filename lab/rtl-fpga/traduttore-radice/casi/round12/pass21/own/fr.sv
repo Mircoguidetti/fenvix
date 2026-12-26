@@ -1,0 +1,8 @@
+module fr1(input clk, input [3:0] n, output reg [1:0] q); function [1:0] enc(input [3:0] n); case (n) 1: enc = 1; 2: enc = 2; endcase endfunction always @(posedge clk) q <= enc(n); endmodule
+module fr2(input clk, input [3:0] n, output reg [7:0] q); function [7:0] f(input [3:0] n); integer i; for (i=0;i<8;i=i+2) f[i] = n[0]; endfunction always @(posedge clk) q <= f(n); endmodule
+module fr3(input clk, input [3:0] n, output reg [7:0] q); reg [7:0] w; task k(input [3:0] n); reg [7:0] t; begin if (n[0]) t = n; w = t; end endtask always @(posedge clk) begin k(n); q <= w; end endmodule
+module fr4(input clk, input [3:0] n, m, output reg [7:0] q, r); task k(input [3:0] n, output [7:0] w); reg [7:0] t; begin if (n[0]) t = n; w = t; end endtask always @(posedge clk) begin k(n, q); k(m, r); end endmodule
+module fr5(input clk, input [3:0] n, m, output reg [7:0] q, r); reg [7:0] w, x; task k(input [3:0] n); reg [7:0] t; begin if (n[0]) t = n; w = t; end endtask always @(posedge clk) begin k(n); q <= w; k(m); r <= w; end endmodule
+module fr6(input clk, input [3:0] n, m, output reg [7:0] q, r); function [7:0] k(input [3:0] n); reg [7:0] t; begin if (n[0]) t = n; k = t; end endfunction always @(posedge clk) begin q <= k(n); r <= k(m); end endmodule
+module fr7(input clk, input [3:0] n, m, output reg [7:0] q); task k(input [3:0] n, inout [7:0] w); begin if (n[0]) w = n; end endtask always @(posedge clk) begin k(n, q); end endmodule
+module fr8(input clk, input [3:0] n, m, output reg [7:0] q, r); function [7:0] k(input [3:0] n); integer t; begin t = t + n; k = t; end endfunction always @(posedge clk) begin q <= k(n); r <= k(m); end endmodule

@@ -1,0 +1,1 @@
+module t_o3b(input clk, input [3:0] a, input [1:0] n, output reg [3:0] y, e); task lp(input [3:0] x, input [1:0] m, output [3:0] r); integer i,j; begin j=m; while(j!=0) begin for(i=0;i<4;i=i+1) r[i]=x[i]; j=j-1; end end endtask always @(posedge clk) lp(a,n,y); always @(posedge clk) if(n!=0) e<=a; endmodule

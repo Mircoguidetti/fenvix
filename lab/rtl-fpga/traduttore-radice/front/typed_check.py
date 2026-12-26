@@ -4,7 +4,7 @@ Usage: python3 typed_check.py KIND FIRST LAST: the seeds from FIRST to LAST. KIN
 import collections,os,random,re,shutil,sys,tempfile
 from concurrent.futures import ProcessPoolExecutor
 F=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,F); sys.setrecursionlimit(20000)
-SAYS=("list of values","own elements","a power (**)","`inside`","default: ","divided by -1","turned round")   # the remarks on the forms that are written here: another one, as that on the resets that are active when high, does not explain a value
+SAYS=("list of values","a cast to less bits","own elements","a power (**)","`inside`","default: ","divided by -1","turned round")   # the remarks on the forms that are written here: another one, as that on the resets that are active when high, does not explain a value
 KINDS={"logic":{},"registers":{"SEQ":"1"},"wide":{"WIDE":"1"}}
 ones=lambda w:(1<<w)-1
 # ---------- types: ("v",l,r,signed) ("a",l,r,elem) packed; ("s",[(name,type)],signed,tname); ("u",l,r,elem) unpacked; 

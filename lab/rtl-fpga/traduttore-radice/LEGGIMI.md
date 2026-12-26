@@ -19,9 +19,9 @@ Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rt
 | `python3 -I past_end.py QUANTI SEME [PARTE/PARTI] [PROCESSI]` | scritture a posizioni a caso: dice se manca l'avviso su una che può finire oltre la fine (qui il confronto con Verilator non può vedere niente) |
 | `python3 -I other_simulator.py known [PARTE/PARTI] [PROCESSI]`, o `fuzz GENERATORE DA A`, o `FILE.sv:TOP` | il circuito tradotto contro Icarus 12, un secondo simulatore (`ICARUS=CARTELLA`, scompattato dal .deb): dove il valore è un altro ci deve essere un avviso, o una riga con il motivo in `casi/other_known.tsv` |
 | `python3 -I variants.py [PARTE/PARTI] [PROCESSI]` | ogni caso noto con due risposte, messo dentro un altro circuito: l'avviso ci deve essere ancora |
-| `python3 -I standard_check.py TIPO DAL_SEME AL_SEME` | la stessa cosa scritta due volte a caso, la seconda senza dubbi per lo standard (undici tipi, o `all`): dove Verilator non dà lo stesso ci deve essere l'avviso |
+| `python3 -I standard_check.py TIPO DAL_SEME AL_SEME` | la stessa cosa scritta due volte a caso, la seconda senza dubbi per lo standard (dodici tipi, o `all`): dove Verilator non dà lo stesso ci deve essere l'avviso |
 | `python3 -I typed_check.py TIPO DAL_SEME AL_SEME` | circuiti a caso su vettori, strutture, array ed elenchi, con i valori giusti calcolati dal programma stesso secondo lo standard, senza simulatori (`logic`, `registers`, `wide`, o `all`) |
-| `python3 -I scale.py [PARTE/PARTI] [PROCESSI] [FAMIGLIA...]` | 42 famiglie di circuiti a tre misure (parti da 0), ognuna il doppio della prima: `SLOW` se il tempo della traduzione o degli avvisi cresce come il quadrato |
+| `python3 -I scale.py [PARTE/PARTI] [PROCESSI] [FAMIGLIA...]` | 44 famiglie di circuiti a tre misure (parti da 0), ognuna il doppio della prima: `SLOW` se il tempo della traduzione o degli avvisi cresce come il quadrato |
 | `python3 -I covered.py [PROCESSI] [GENERATORE QUANTI SEME]...` | i pezzi del traduttore che nessun circuito ha mai usato (traduce soltanto) |
 | `python3 -I cost.py FILE.v TOP CLOCK=PERIODO` | istruzioni nel motore, traduttore di oggi contro nuovo |
 

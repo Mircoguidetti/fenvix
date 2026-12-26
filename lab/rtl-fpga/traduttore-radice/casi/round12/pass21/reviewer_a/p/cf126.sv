@@ -1,0 +1,4 @@
+
+module t(input clk, input logic c, input logic [31:0] s, input logic [7:0] a, b, output logic [31:0] g, h);
+ function automatic logic signed [69:0] f(input logic signed [69:0] x); logic [69:0] t; logic [9:0] u; int n; logic signed [5:0] sg; logic [7:0] m[4]; begin t = x; u = 3; n = 1; sg = -2; m[0]=1; m[1]=x; m[2]=5; m[3]=9; f = 0; {t[3:0], u} = t[1+:3]; t[n[1:0]] = (n * u); end endfunction wire zz = s[3:0] == a[3:0] && s[3:0] != a[3:0]; localparam logic [63:0] P0 = 64'(f(70'h33682df0ec6abef3e0)); localparam logic [63:0] P1 = 64'(f(70'h1f7aa3ad41476c5f61)); localparam logic [63:0] P2 = 64'(f(70'hf641500484125f43)); localparam logic [63:0] P3 = 64'(f(70'h4a108d379ca887e6c)); assign g = 32'(P0)*1^32'(P1)*3^32'(P2)*5^32'(P3)*7; assign h = 32'(64'(f(70'h33682df0ec6abef3e0 | 70'(zz))))*1^32'(64'(f(70'h1f7aa3ad41476c5f61 | 70'(zz))))*3^32'(64'(f(70'hf641500484125f43 | 70'(zz))))*5^32'(64'(f(70'h4a108d379ca887e6c | 70'(zz))))*7;
+endmodule

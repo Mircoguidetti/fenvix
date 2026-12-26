@@ -1,0 +1,6 @@
+module i0(input clk, input [7:0] a, output reg [6:0] o); function signed [6:0] fk(input signed [1:0] x); integer i; begin fk = 0; for (i = 0; i < 7; i = i + 1) if (x[i % 3]) fk = fk + (x >> i); end endfunction always @(posedge clk) o <= fk(a); endmodule
+module i1(input clk, input [7:0] a, output reg [6:0] o); function signed [6:0] fk(input [1:0] x); integer i; begin fk = 0; for (i = 0; i < 3; i = i + 1) if (x[i]) fk = fk + 1; end endfunction always @(posedge clk) o <= fk(a); endmodule
+module i2(input clk, input [7:0] a, output reg [6:0] o); integer i; always @(posedge clk) begin o = 0; for (i = 0; i < 7; i = i + 1) if (a[i % 9 + 4]) o = o + 1; end endmodule
+module i3(input clk, input [7:0] a, output reg [6:0] o); function signed [6:0] fk(input signed [1:0] x); integer i; begin fk = 0; for (i = 0; i < 7; i = i + 1) if (x[i % 3]) fk = fk + 1; end endfunction always @(posedge clk) o <= fk(a); endmodule
+module i4(input clk, input [7:0] a, output reg [6:0] o); integer i; reg [1:0] x; always @(posedge clk) begin x = a; o = 0; for (i = 0; i < 7; i = i + 1) if (x[i % 3]) o = o + 1; end endmodule
+module i5(input clk, input [7:0] a, output reg [6:0] o); function [6:0] fk(input signed [1:0] x); fk = x[2] + x[0]; endfunction always @(posedge clk) o <= fk(a); endmodule

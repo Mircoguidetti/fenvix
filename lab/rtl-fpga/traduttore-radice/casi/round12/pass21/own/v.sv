@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, input [1:0] i, output logic [31:0] o, p, q, s, u, w); logic [0:3][7:0] v; assign v = a; assign o = v[0:3]; assign p = v[0:3] >> i; assign q = 8'(v[0:3] >>> i); assign s = 8'(v[0:3]); assign u = 8'(v >>> i); assign w = 16'(v[0:3]); endmodule

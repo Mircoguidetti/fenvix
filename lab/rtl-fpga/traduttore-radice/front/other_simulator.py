@@ -84,7 +84,9 @@ def one(job):
                 every += len(bits); known += sum(b in "01" for b in bits); mine = f"{seen[n]:0{len(bits)}b}"
                 if any(a in "01" and a != b for a, b in zip(bits, mine)): first = k if first is None else first; bad.setdefault(n, f"{n} at tick {k}: Icarus {hexed(bits)}, ours {seen[n]:x}")
         notes = [x.split(":")[0] if re.match(r"[a-zA-Z`]", x) else x for x in net.notes()]; text = "; ".join([*bad.values()][:3])
-        if bad: return name, "noted" if notes else "DIFF" if first < clean else "after x", text + (" | " + " / ".join(x[:110] for x in notes) if notes else "")
+        said = [(x, vs) for x, vs, *_ in net.remarks() if not x.startswith("resets that are active when high")]; named = {n.split(".")[-1].split("[")[0] for n in net.affected(set().union(*(vs for _, vs in said)))} if said else set()
+        excused = any(not vs for _, vs in said) or bad.keys() <= named   # a remark on some variables explains only what is made from them
+        if bad: return name, "noted" if excused else "DIFF" if first < clean else "after x", text + (" | " + " / ".join(x[:110] for x in notes) if notes else "")
         return name, "unknown" if known * 2 < every else "same", f"{known * 100 // max(every, 1)}% of the bits known"
     except (tree.Stop, tree.NoReference, RecursionError, netlist.Loop) as e: return name, "norun", "translator: " + str(e)[:120]
     except (subprocess.TimeoutExpired, TimeoutError): return name, "norun", f"more than {LIMIT} seconds"

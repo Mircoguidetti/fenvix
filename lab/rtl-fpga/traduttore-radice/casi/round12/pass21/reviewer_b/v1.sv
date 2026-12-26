@@ -1,0 +1,16 @@
+module t_uc1(input clk, input [1:0] s, input [3:0] a, output reg [3:0] y, e); always_latch unique case(s) 0:y=a; 1:y=~a; 2:y=a+1; endcase always_latch if(s==0) e=a; else if(s==1) e=~a; else if(s==2) e=a+1; endmodule
+module t_uc2(input clk, input [1:0] s, input [3:0] a, output reg [3:0] y, e); always @* case(s) //synopsys full_case
+ 0:y=a; 1:y=~a; 2:y=a+1; endcase
+ always @* if(s==0) e=a; else if(s==1) e=~a; else if(s==2) e=a+1; endmodule
+module t_uc3(input clk, input [1:0] s, input [3:0] a, output reg [3:0] y, e); always @(posedge clk) (* full_case, parallel_case *) case(s) 0:y<=a; 1:y<=~a; 2:y<=a+1; endcase always @(posedge clk) if(s==0) e<=a; else if(s==1) e<=~a; else if(s==2) e<=a+1; endmodule
+module t_uc4(input clk, input [3:0] s, input [3:0] a, output reg [3:0] y, e); always_ff @(posedge clk) unique case(1'b1) s[0]:y<=a; s[1]:y<=~a; s[3]&s[2]:y<=a+1; endcase always @(posedge clk) if(s[0]) e<=a; else if(s[1]) e<=~a; else if(s[3:2]==3) e<=a+1; endmodule
+module t_uc5(input clk, input [2:0] s, input [3:0] a, output reg [3:0] y, e); typedef enum logic [2:0] {A,B,C,D,F} t; t x; assign x=t'(s); always_comb begin y=a; unique case(x) A:y=1; B:y=2; C:y=3; D:y=4; F:y=5; endcase end always_comb begin e=a; if(s<5) e=s+1; end endmodule
+module t_uc6(input clk, input [2:0] s, input [3:0] a, output reg [3:0] y, e); always_comb begin priority if(s[0]) y=1; else if(s[1]) y=2; else y=0; end always_comb e=s[0]?1:s[1]?2:0; endmodule
+module t_uc7(input clk, input [2:0] s, input [3:0] a, output reg [3:0] y, e); always_ff @(posedge clk) begin priority if(s[0]) y<=1; else if(s[1]) y<=2; end always_ff @(posedge clk) if(s[0]) e<=1; else if(s[1]) e<=2; endmodule
+module t_uc8(input clk, input [2:0] s, input [3:0] a, output reg [3:0] y, e); always_ff @(posedge clk) begin unique if(s==0) y<=1; else if(s==1) y<=2; end always_ff @(posedge clk) if(s==0) e<=1; else if(s==1) e<=2; endmodule
+module t_uc9(input clk, input [2:0] s, input [3:0] a, output reg [3:0] y, e); always_comb begin unique case(s) inside 0,1:y=1; [2:3]:y=2; 3'b1?0:y=3; default:y=4; endcase end always_comb e=s<2?1:s<4?2:!s[0]?3:4; endmodule
+module t_ua(input clk, input [2:0] s, input [3:0] a, output reg [3:0] y, e); always_comb begin unique if(s==0) y=1; else unique if(s==1) y=2; else if (s[0]) y=3; else y=4; end always_comb e=s==0?1:s==1?2:s[0]?3:4; endmodule
+module t_ub(input clk, input [2:0] s, input [3:0] a, output reg [3:0] y, e); always_comb begin y=0; for(int i=0;i<3;i++) unique if (s[i]) y=i+1; else if (a==i) y=i+8; end always_comb begin e=0; for(int i=0;i<3;i++) if (s[i]) e=i+1; else if (a==i) e=i+8; end endmodule
+module t_uca(input clk, input [2:0] s, input [3:0] a, output reg [3:0] y, e); always_comb begin y=0; unique case(1'b1) (s==1): y=1; (s==1||s==2): y=2; s[2]&s[0]: y=3; s[2]: y=4; endcase end always_comb e=s==1?1:s==2?2:s[2]&s[0]?3:s[2]?4:0; endmodule
+module t_arrsl(input clk, input [15:0] a, output reg [15:0] y, e); logic [3:0] m[4], n[0:3]; always_comb begin m='{a[3:0],a[7:4],a[11:8],a[15:12]}; n[0:1]=m[2:3]; n[2:3]=m[0:1]; y={n[0],n[1],n[2],n[3]}; end assign e={a[11:8],a[15:12],a[3:0],a[7:4]}; endmodule
+module t_asexp(input clk, input [7:0] a, output reg [7:0] y, e); logic [7:0] b; always_comb begin y=(b=a+1)+2; if((b=a)==5) y=9; y+=b; end always_comb e=(a==5?9:a+3)+a; endmodule
