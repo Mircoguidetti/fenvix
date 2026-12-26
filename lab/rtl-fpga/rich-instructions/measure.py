@@ -59,9 +59,9 @@ def finish_here(*a):
 FINISH, CM.finish = CM.finish, finish_here
 
 
-def make_rich(part, name):
-    """the FPGA with its program fused, in a file -> ((name, hash), numbers)"""
-    W2, n = rich.fused(part.W)
+def make(part, name, how):
+    """the FPGA with its program after `rich.fused` or `rich.joined`, in a file -> ((name, hash), numbers)"""
+    W2, n = getattr(rich, how)(part.W)
     if not F.same(part.W, W2, SEEDS_OF_VALUES):
         raise rich.Wrong(f'FPGA {part.p}: the fused program does not compute the same')
     part.W = W2
@@ -100,7 +100,7 @@ def main():
     a.add_argument('--levels', type=int, default=3)
     a.add_argument('--processes', type=int, default=1)
     a.add_argument('--work', required=True)
-    a.add_argument('--only', nargs='+', choices=('plain', 'rich'), default=['plain', 'rich'])
+    a.add_argument('--only', nargs='+', choices=('plain', 'joined', 'rich'), default=['plain', 'joined', 'rich'])
     x = a.parse_args()
     NX, NY = map(int, x.torus.split('x'))
     t0, tell = time.time(), lambda s: print(f'{time.time() - t0:6.0f} s  {s}', flush=True)
@@ -135,17 +135,19 @@ def main():
 
     if 'plain' in x.only:
         measure('plain', front.parts, placed(front.parts), {})
-    if 'rich' in x.only:
+    for kind, how in ('joined', 'joined'), ('rich', 'fused'):
+        if kind not in x.only:
+            continue
         team, made = CM.Team(front.parts, x.processes), [None] * len(front.parts.parts)
         total = collections.Counter()
-        for p, (part, n) in zip(live, team.run(make_rich, [(p, (os.path.join(os.path.abspath(x.work), f'rich{p}.pkl'),)) for p in live])):
+        for p, (part, n) in zip(live, team.run(make, [(p, (os.path.join(os.path.abspath(x.work), f'{kind}{p}.pkl'), how)) for p in live])):
             made[p] = part
             total.update(n)
             tell(f'FPGA {p}: {n}')
         parts = WF.Parts(made)
         where = placed(parts)
-        measure('rich', parts, where, dict(total))
-        if x.lane:
+        measure(kind, parts, where, dict(total))
+        if kind == 'rich' and x.lane:
             again, back = list(made), {p: q for p, q in where.items() if isinstance(q, str)}         # an FPGA that does not fit is refused here too
             jobs = [(p, (o, where[p], os.path.join(os.path.abspath(x.work), f'cores{p}.pkl'), front.parts.parts[p])) for p in live if not isinstance(where[p], str)]
             for (p, _a), (part, q) in zip(jobs, CM.Team(parts, x.processes).run(cores_only, jobs)):

@@ -1,6 +1,7 @@
 """Richer instructions on the program of one FPGA: `road/fuse.py`, used from outside, and what it does not have.
 
     normal(W) -> W1                               the LUTs with the sources in the order that a field step wants
+    joined(W) -> (W2, numbers)                    fewer instructions with the ones of today only: what `fused` would do without a new circuit
     fused(W) -> (W2, numbers)                     the same program, where every instruction may take one source through a field step (see fuse.py)
     plain_lane(W, W2, div, fast) -> (W3, div3, fast3)      the same, when the lane has only the instructions of today
     check_schedule(graph, result) -> number of values followed; raises when an instruction reads a value that is not there yet
@@ -32,6 +33,44 @@ def fused(W):
     for d in out.istr:                                      # the bits of the step are in the place of source d
         if d['nome'] == 'LUT' and 'fld' in d and (d['fld'][0] == 'd' or not d_is_free(out.tabella[d['f']])):
             raise Wrong('a LUT with a field step and no place for it')
+    return out, numbers
+
+
+def joined(W):
+    """what a compiler can do with the instructions of today: two field steps in a row become one when a SLICE, a SHL or a SHR makes it, and a MUX does not need a step
+    that keeps bit 0 of its condition where it is. What this gives is not a merit of the new instructions"""
+    out, numbers = F.copy.copy(W), collections.Counter()
+    carries = {d['c'] for d in W.istr if d['nome'] in ('ADDC', 'SUBB')} | {d['a'] for d in W.istr if d['nome'] == 'GETC'}
+    const, steps, istr = {d['rd']: d['v'] for d in W.istr if d['nome'] == 'SET'}, {}, []
+    for d in W.istr:
+        step = F.as_field(d, const) if d['rd'] not in carries else None
+        if step:
+            x, f = step
+            if x in steps:
+                y, g = steps[x][0], F.then(steps[x][1], f)
+                if g and (g[2] == 0 or g[0] == 0 and g[1] == 16 - g[2]):
+                    x, f = y, g
+                    d = dict(nome='SHL', rd=d['rd'], a=x, k=f[2]) if f[2] else dict(nome='SLICE', rd=d['rd'], a=x, lo=f[0], w=f[1])
+                    numbers['steps joined'] += 1
+            steps[d['rd']] = x, f
+        elif d['nome'] == 'MUX' and d['c'] in steps and steps[d['c']][1][0] == steps[d['c']][1][2] == 0:
+            d = dict(d, c=steps[d['c']][0])
+            numbers['conditions taken'] += 1
+        istr.append(d)
+    alive = {x for _n, _w, xs in W.uscite for x in xs} | {x for s in W.stato.values() for x in s['next']}
+    kept = []
+    for d in reversed(istr):
+        if d['nome'] == 'LST' or d['rd'] in alive:
+            kept.append(d)
+            alive.update(d[c] for c in F.REGS if c in d)
+    out.istr, out.origine = kept[::-1], list(W.origine)
+    for d in W.istr:
+        if d['rd'] is not None:
+            out.origine[d['rd']] = None
+    for j, d in enumerate(out.istr):
+        if d['rd'] is not None:
+            out.origine[d['rd']] = ('istr', j)
+    numbers['instructions before'], numbers['instructions after'] = (sum(d['nome'] != 'SET' for d in x.istr) for x in (W, out))
     return out, numbers
 
 

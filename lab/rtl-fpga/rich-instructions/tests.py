@@ -76,13 +76,14 @@ def case(seed):
         finally:
             CM.emit_multi.Part, CM.finish = measure.Measured, measure.finish_here
     got = {x[1]: None if x[4].startswith('refused') else json.loads(x[4]) for x in rows}
-    assert set(got) == {'plain', 'rich'} | ({'rich-cores'} if with_lane else set()), got.keys()
+    assert set(got) == {'plain', 'joined', 'rich'} | ({'rich-cores'} if with_lane else set()), got.keys()
     assert (got['plain'] and got['plain']['cycles']) == ours, (seed, got['plain'], ours)
     seen.update({f'{x} compiled' if v else f'{x} refused': 1 for x, v in got.items()})
     for x, v in got.items():
         if v:
             seen[f'cycles {x}'] += v['cycles']
             seen[f'{x}: new instructions in the lane'] += v['rich_in_lane']
+    assert not got['joined'] or got['joined']['rich_in_lane'] == 0 and got['joined']['nodes'] <= got['plain']['nodes']
     if with_lane and got['rich-cores']:
         assert got['rich-cores']['rich_in_lane'] == 0
     seen.update((got['rich'] or {}).get('fuse', {}))
@@ -111,6 +112,9 @@ def faults(seed, f, n, NX, NY, every, L, X, k, with_lane):
         if part is None:
             continue
         before = part.W
+        again, _n = rich.joined(before)
+        assert F.same(before, again, range(MODELS)) and not any(rich.rich(d) for d in again.istr), 'joined: other values, or a new instruction'
+        seen['joined: instructions taken away'] += len(before.istr) - len(again.istr)
         part.W, _n = rich.fused(before)
         assert F.same(before, part.W, range(3)), 'fused: other values'
         with_step = [j for j, d in enumerate(part.W.istr) if 'fld' in d]
