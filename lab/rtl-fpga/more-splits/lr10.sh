@@ -3,9 +3,10 @@
 # The same steps and options as ../multi-fpga/github/lr10.sh; only the partition is made by pool.py, and it has to be the one chosen before (SHA).
 # The chip has no license: every machine downloads it; only numbers and fingerprints come out.
 # Usage: bash lr10.sh WEIGHT-SEED-EPSILON SHA SEED lane|none         SHA: first characters of the sha256 of the partition; SEED: of the split between the cores
+#        SEED may be FIRST-LAST: every FPGA keeps the seed of its own shortest computation (compile_multi.py --seeds); the result is called WEIGHT-SEED-EPSILON-of-N, seed FIRST
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); LAB=$HERE/..; M=$LAB/multi-fpga; split=$1 sha=$2 seed=$3 kind=$4
-[[ $split =~ ^(ops|words|cost|time2?|even)-[0-9]+-0\.[0-9]+$ && $sha =~ ^[0-9a-f]{8,}$ && $seed =~ ^[0-9]+$ && $kind =~ ^(lane|none)$ ]] || { echo "arguments: $*"; exit 1; }
+[[ $split =~ ^(ops|words|cost|time2?|even)-[0-9]+-0\.[0-9]+$ && $sha =~ ^[0-9a-f]{8,}$ && $seed =~ ^[0-9]+(-[0-9]+)?$ && $kind =~ ^(lane|none)$ ]] || { echo "arguments: $*"; exit 1; }
 export FNX_STRUMENTI=${FNX_STRUMENTI:?} DEMO=${DEMO:?} W=${W:?}; export FERMO=$W/pinned
 S=$FNX_STRUMENTI; mkdir -p "$W"
 echo "COMPILER $(git -C "$HERE" rev-parse HEAD)"
@@ -30,12 +31,15 @@ fi
 sha256sum "$W/split.json"
 sha256sum "$W/split.json" | grep -q "^$sha" || { echo "another partition than the one chosen"; exit 1; }
 [ "$kind" = lane ] && toruses=18x17 extra=--lane jobs=3 || { toruses="18x18 22x15" extra= jobs=2; }
+seeds=$(seq -s ' ' "${seed%-*}" "${seed#*-}") name=$split; [ -n "$seeds" ] || { echo "no seeds: $seed"; exit 1; }
+[[ $seed != *-* ]] || name=$split-of-$(wc -w <<< "$seeds")
+seed=${seed%-*}
 for torus in $toruses; do for X in 1919 2700; do
   date -u; out=$W/$torus-$X
-  $PY "$M/compile_multi.py" "$W/10x10/chip.fnx" --fpgas 8 --torus $torus --memories-every 4 --seeds "$seed" --exchange $X --transport 2032 --levels 3 --L 5 $extra \
+  $PY "$M/compile_multi.py" "$W/10x10/chip.fnx" --fpgas 8 --torus $torus --memories-every 4 --seeds $seeds --exchange $X --transport 2032 --levels 3 --L 5 $extra \
     --partition "$W/split.json" --work "$W/work" --processes $jobs --out "$out" > "$out.log" 2>&1 || { tail -20 "$out.log" | cut -c1-1500; exit 1; }
   grep -v '^{' "$out.log" | cut -c1-400
-  echo "RESULT $split $seed $kind $torus $(python3 -c "import json,sys; r=json.load(open(sys.argv[1])); print(json.dumps(r))" "$out.report.json")"
+  echo "RESULT $name $seed $kind $torus $(python3 -c "import json,sys; r=json.load(open(sys.argv[1])); print(json.dumps(r))" "$out.report.json")"
   date -u; $PY "$M/run_chip.py" "$W/10x10/chip.fnx" "$out" --cycles 30 --seed "$seed" --every 10
 done; done
 date -u

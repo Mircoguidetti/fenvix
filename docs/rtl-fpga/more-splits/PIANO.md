@@ -42,3 +42,9 @@ Macchine gratuite di GitHub, al massimo 9 insieme (3 al lavoro 2, 12 in due). Og
 | una divisione più pari taglia più parole e lo scambio torna a frenare | si vede nei cicli; accanto c'è il calcolo di ogni FPGA |
 | la migliore vince per caso sui semi 1-3 | la conferma sui semi 4-6 |
 | una divisione non entra nei registri o nei lotti | il lavoro è rosso, la divisione resta fuori e si scrive |
+
+## 5. Aggiunta (26/12, 17:35 UTC): il seme migliore per ogni FPGA
+**Perché:** la prova del §2 è chiusa e resta `words-1`. Ma nei dati si vede perché `time2-3-0.005` guadagna poco: le sue 8 FPGA sono pari, quindi ne basta una con un seme sfortunato per allungare il ciclo, e con un seme solo una sfortunata c'è quasi sempre. `compile_multi.py --seeds` con più semi tiene già, per ogni FPGA, il seme con il calcolo più corto. Con i semi 1-6 la FPGA più lenta sarebbe di **1.979 cicli con `time2-3-0.005` e di 2.042 con `words-1`** (STIMATO da `table.py`, senza i cicli che aggiunge lo scambio, finora 6-25 e 4-17): circa il 3% in meno. A `words-1` i semi in più servono poco, perché la sua FPGA lenta ha proprio più lavoro.
+**Prova:** quattro programmi con la corsia, scambio 1.919 (e 2.700 accanto): `words-1` e `time2-3-0.005`, ognuno con i semi 1-6 e con i semi 7-12. I semi 7-12 non li ha visti nessuno.
+**Regola, scritta prima:** si passa a `time2-3-0.005` con 6 semi per FPGA se batte `words-1` con gli stessi 6 semi di almeno il 2% **in tutte e due** le sestine. Se no resta `words-1` e ci si ferma. Vale solo con la corsia: senza, sui semi 1-3 `time2-3-0.005` è più lenta dell'1,8%.
+**Costo:** 0 €, circa 4 ore a lavoro invece di 75 minuti. La compilazione di lr10 diventa più lunga, il ciclo no.
