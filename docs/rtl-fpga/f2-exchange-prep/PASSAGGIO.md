@@ -21,7 +21,7 @@ L'incarico: `docs/rtl-fpga/tabella-di-marcia/QUOTA-AWS.md` (parte di QK) e, per 
 - **Quando è decisa la forma dell'immagine vera:** rifare le registrazioni per quella forma, poi `circuit_faults.py --sizes`, `stuck.py` e l'elenco `not_seen.txt`.
 
 ## 3. Come si rifanno le prove
-- Qui: `run_tests.py` intero, 26 minuti con 4 processi; `run_faults.py` intero, 25 minuti. Le righe stampate vanno in `results/`.
+- Qui: `run_tests.py` intero, circa 30 minuti con 4 processi; `run_faults.py` intero, 25 minuti. Le righe stampate vanno in `results/`.
 - Su GitHub, in fila e con 4 macchine: comandi AWS, 12 parti `held` (da 1 a 4 ore l'una), 20 parti `circuit` (da 1 a 5 ore l'una). In tutto circa 20 ore.
 - L'elenco `not_seen.txt` si fa dalle righe delle 12 parti: `stuck.py --merge <i 12 log> --write`. Senza l'elenco le parti `held` finiscono rosse: è voluto.
 - Come leggere le parti `circuit`: `HOLE` è un difetto vero, si corregge. `UNDECLARED` e `STALE` dicono quali nomi devono entrare o uscire da `tests/not_shown.txt`.
@@ -34,11 +34,12 @@ gh api repos/mircoguidetti/fenvix/actions/jobs/<id>/logs | sed 's/^[^ ]* //' | g
 Per nove giri gli alti sono stati quasi sempre dello stesso tipo, "manca una misura". Non si aggiunge più un programma alla volta: quello che la ripetizione non vede lo scrive la macchina, in `not_seen.txt` (bit dei registri) e `not_shown.txt` (difetti delle liste). Un rilievo che è già in uno dei due elenchi è un limite dichiarato, e il voto lo dà il revisore. Il ragionamento è in `PIANO-metodo.md`.
 
 ## 5. Trappole
+- **`small-cl` impacchetta i nostri file.** Dopo ogni cambio in `host/`, anche di un commento, `python3 lab/rtl-fpga/small-cl/aws/pack.py --check` deve dire ancora di sì, altrimenti chi segue `small-cl` rifà l'archivio. Le registrazioni nel suo archivio sono quelle di prima di questa chiusura: le rifà quel lavoro (`../small-cl/PASSAGGIO.md`, paragrafo 3).
 - **Strumenti.** Verilator 5.054 da `lab/rtl-fpga/installa.sh`: in ogni comando va caricato il suo `ambiente.sh`, altrimenti `peers` e `replay` falliscono con "No such file verilator". Il kit AWS serve al commit `c0671419`, la CLI è `awscli==1.46.3` in una cartella isolata.
 - **AWS finto.** Le prove passano da `aws/tests/bin/aws`. Non lanciare mai a mano i comandi di `aws/` fuori dalle prove: due letture sono finite per sbaglio sull'AWS vero (paragrafo 6 di `RISULTATI.md`), adesso ci sono due blocchi.
 - **Numeri delle rotture nel workflow.** Le parti `run_faults.py 37-50 …` sono posizioni in una lista: una rottura nuova va in fondo, altrimenti i numeri scorrono. Lo stesso vale per `BROKEN` in `record_replay.py`, usato per numero da `run_tests.py`.
 - **Il testo da cambiare di una rottura deve esserci una volta sola** nel file: `run_faults.py` lo dice, ma solo quando la lancia.
-- **Quando parte il workflow.** Parte a ogni push che tocca i file elencati in `paths`. Un `[skip ci]` non vale se in cima c'è un commit di merge. Le parti AWS partono solo se cambia `aws/`.
+- **Quando parte il workflow.** Parte a ogni push che tocca i file elencati in `paths`. `[skip ci]` vale solo se sta nel messaggio del commit in cima, anche quando è una merge. Le parti AWS partono solo se cambia `aws/`.
 - **Macchine di GitHub.** Sono 20 per tutto l'account, divise fra tutti i lavori: la coda può durare ore. Annullare solo le proprie corse superate.
 - **Un secondo `Replay` creato prima di liberare il primo** cancella i contatori dei bit.
 - **Il circuito simulato va creato dopo il sorteggio**, altrimenti i registri senza reset partono sempre da zero e certe rotture sembrano innocue.

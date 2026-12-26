@@ -2,14 +2,14 @@
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** i due alti del giro 13 (`gstack/13`, `gstack/13b`); il prototipo `tests/stuck.py` si costruisce, e il circuito giusto passa le ripetizioni con ogni registro mascherato.
-- **NON verificato:** la durata della prova intera (stima sotto), e se l'elenco che ne esce chiude davvero questo tipo di rilievo: lo dirà il giro 14.
+- **NON verificato:** la durata della prova intera (stima sotto), e se l'elenco che ne esce chiude davvero questo tipo di rilievo: lo diceva il giro 14. **Com'è andata (26/12):** in `RISULTATI.md`, paragrafo 7 e tabella dei giri.
 
 ## Il problema
 Dal giro 8 al 13 gli alti sono quasi tutti dello stesso tipo: un revisore taglia un contatore, un indirizzo o un confronto di qualche bit, nessuno dei programmi registrati se ne accorge, e nessun elenco lo dice. `not_moved.txt` non basta: "mosso" non vuol dire "guardato", e per tre volte il conto è risultato sbagliato (accensione, prima FPGA, istanze diverse unite).
 
 ## La proposta
 `tests/stuck.py`: nel testo del circuito ogni `registro <= valor;` diventa `registro <= valore & maschera;`. La maschera si sceglie all'avvio, quindi il circuito si costruisce una volta sola per forma. Per ogni bit di ogni registro, memorie comprese (566 voci per 559 registri: una voce è un modo di scrivere un registro; quanti bit lo stampa la prova), si tiene il bit a 0 e si rifanno le ripetizioni: se nessuna si ferma, il bit va in `not_seen.txt`, scritto dalla macchina. Un registro più stretto del dovuto è un registro con dei bit a 0. Non copre i confronti che ignorano dei bit: quelli restano in `circuit_faults.py`.
-Scorciatoie, tutte dalla parte prudente (allungano l'elenco, non lo accorciano): 6 giri e non 24; solo la prima e l'ultima FPGA di ogni programma al posto della vera; un bit a cui nessun programma dà mai 1 non si prova, perché a 0 non cambia niente.
+Scorciatoie, tutte dalla parte prudente (allungano l'elenco, non lo accorciano): 6 giri e non 24 (2 per tre programmi); solo la prima e l'ultima FPGA di ogni programma al posto della vera; un bit a cui nessun programma dà mai 1 non si prova, perché a 0 non cambia niente.
 
 **Che cosa resta fuori, da scrivere nei documenti:** bit tenuti a 1, due bit insieme, una copia sola (core, corsia, posto di tabella), i confronti che ignorano dei bit, i fili che non passano da un registro, i quattro registri non provati (`e1`, `passo[1]`, `testa`).
 

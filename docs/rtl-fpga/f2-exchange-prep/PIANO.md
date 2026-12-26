@@ -103,3 +103,5 @@ Un giro = skill gstack fatta da un'altra istanza di Claude, più un revisore est
 | 11 (codice) | `review` completa: 0 / 1 / 2 / 1 NON PULITO (`gstack/11`) | 0 / 2 / 0 / 4 NON PULITO (`gstack/11b`) | corretti tutti, ognuno con una prova nuova. Quarto giro con una misura che manca: cambiato metodo, prova 8, e i programmi dei limiti del core nella prova 7 |
 | 12 (codice) | `review` completa: 0 / 2 / 0 / 2 NON PULITO (`gstack/12`) | 0 / 1 / 1 / 1 NON PULITO (`gstack/12b`) | corretti tutti, ognuno con una prova nuova |
 | 13 (codice) | `review` completa: 0 / 1 / 0 / 2 NON PULITO (`gstack/13`) | 0 / 1 / 0 / 4 NON PULITO (`gstack/13b`) | corretti tutti, ognuno con una prova nuova. Cambiato metodo, prova 8 rifatta (`PIANO-metodo.md`, `gstack/14-plan-eng-review-metodo.md`) |
+
+I giri dal 14 in poi sono nella tabella di `RISULTATI.md`.

@@ -20,7 +20,7 @@ Nothing here has run on AWS or on a real FPGA yet. The commands in `aws/` spend 
 | `tests/circuit_faults.py` | 305 faults, the lists of the core and of the exchange and ours, put in the real circuit: does the replay see them? (on GitHub). `not_shown.txt`: those that no program shows |
 | `tests/stuck.py` | every bit of every register of the real circuit held at 0, one at a time: which ones do the replays not notice? It writes them in `not_seen.txt` (on GitHub, 12 parts). `--check`: the tool itself, two minutes |
 | `tests/moved.py`, `not_moved.txt` | superseded by the line above, and the list is known to be wrong: it counts part of the power-up as movement |
-| `run_tests.py`, `run_faults.py` | every test, and one fault at a time in our files; results in `results/` |
+| `run_tests.py`, `run_faults.py` | every test, and one fault at a time in our files; results in `results/` (the wide run of GitHub is `results/circuit_faults.txt`) |
 
 ```
 bash lab/rtl-fpga/installa.sh && source <its ambiente.sh>      # Verilator 5.054
@@ -39,7 +39,7 @@ if (mx_open(&m, &c)) die(m.error);        /* the real FPGA is off, the rings are
 if (fnxs_turn_on(&m.host)) die("...");
 struct recording rec; struct replay r;
 if (recording_load(&rec, "run.fnxr", e, sizeof e) || replay_open(&r, &rec, &m.peers, &m.host, 3)) die("...");
-/* board: how to load, start and check the cores (replay.h). It stops at the first thing wrong. At least REPLAY_TRIALS (24) rounds: in each one another
+/* board: how to load, start and check the cores (replay.h); `check` must also read the Vcycles counted (register 5 of the core). It stops at the first thing wrong. At least REPLAY_TRIALS (24) rounds: in each one another
    participant keeps its credits, another one is late, some lots come before the start or at the last moment, and some messages
    are wrong at first, so an FPGA that does not wait or does not check is seen. replay_rereads(&r) goes next to the result.
    What is seen depends on the program: do it with every program of tests/circuit_faults.py, made again for the shape of the
