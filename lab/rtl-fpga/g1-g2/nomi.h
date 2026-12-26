@@ -19,4 +19,9 @@ int fnxn_da_foto(void *n, int i);
 long fnxn_offset(void *n, int i);                    // place in the picture of the state (fnxm_stato)
 int fnxn_leggi(void *n, void *m, int i, long voce, uint16_t *parole);
 int fnxn_scrivi(void *n, void *m, int i, const uint16_t *parole);
+// one word of a memory (entry `voce`), with the early reads done again; 0 = done. fnxn_early gives first how their addresses are made
+// (early_reads.py), and must be called if the program has any. fnxn_no_word: why the memory i cannot be written, or nullptr
+int fnxn_early(void *n, const char *text);
+const char *fnxn_no_word(void *n, int i);
+int fnxn_scrivi_parola(void *n, void *m, int i, long voce, const uint16_t *parole);
 }

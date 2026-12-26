@@ -61,12 +61,46 @@ class Reset:
         return f'{"neg" if self.low else "pos"}edge {self.port}'
 
 
+def _with_edges(f):
+    """A register with an active-high reset is read as mux(R, V, q) by the converter of N5: right only if the chip saw the edge of a reset that is 1. A
+    reset that is 1 from its declaration has no edge, and the register keeps its first value until its clock. So, for each such reset with a
+    register whose first value is not V, E becomes `R and not R at the tick before (1 at the start)`, the form of an active-low one. Done here,
+    before abbassa.py: where E is not R it keeps `R at the edge of the clock gives V` in the next value. f as it is, if no reset needs it."""
+    ports = {i: n for i, n, _w in f.ingressi}
+    high = {q: r for q, (r, _v, e) in f.areset.items() if r in ports and e == r}
+    need = dict.fromkeys(r for q, r in high.items() if f.nodi[f.areset[q][1]][3][0] % (1 << f.regs[q]['larghezza']) != f.regs[q]['init'])
+    if not need:
+        return f
+    free, came = max([*f.larghezze, *f.mems, *f.nodi, *f.regs]) + 1, {}
+    registers, operations, nexts, domains = [], [], [], []
+    for r in need:
+        before, one, no, e = range(free, free + 4)
+        free, came[r] = free + 4, e
+        registers.append(f'reg %{before} fnx_rh_{ports[r]} 1 1 interno')
+        operations += [f'%{one} = const 1 #1', f'%{no} = xor 1 %{before} %{one}', f'%{e} = and 1 %{r} %{no}']
+        nexts.append(f'next %{before} %{r}')
+        domains.append(f'dom %{before} {FNX2.OGNI_TICK}')
+    reads = {f'%{i}': came[a[0]] for i, (op, _w, a, _k) in f.nodi.items() if op == 'mux' and high.get(a[2], None) == a[0] and a[0] in came}
+    resets = {f'%{q}': came[r] for q, r in high.items() if r in came}
+    out = []
+    for line in f.testo().split('\n'):
+        x = line.split()
+        e = reads.get(x[0]) if line.startswith('%') else resets.get(x[1]) if x[:1] == ['areset'] else None
+        out.append(line if e is None else ' '.join([*x[:4], f'%{e}', *x[5:]]))
+    # the new lines in front of the first one of their kind; `reg` before the images, which come after all the registers
+    for first, lines in (('reg ', registers), ('%', operations), ('next ', nexts), ('dom ', domains)):
+        at = next(i for i, x in enumerate(out) if x.startswith(first))
+        out[at:at] = lines
+    return FNX2.leggi_testo('\n'.join(out), images=True)
+
+
 class Multi:
     """What the wrapper needs to know that the one-clock FNX-IR g does not say.
     clocks: {name: (period, phase)}, the used ones; ports: every clock port, in order, the ones that no register uses too;
     used: the domains (`clk`, `clk~`); resets: [Reset]; alias: {node mux(E, V, q) of g: q}; ticks: the active ticks of a period."""
 
     def __init__(self, f2, more_clocks=()):
+        f2 = _with_edges(f2)
         self.f2 = f2
         try:
             self.g, self.info = AB.abbassa(f2)
@@ -130,16 +164,19 @@ class Multi:
 
     def _came(self, e, port, low, inputs):
         """node e says that the reset of that port came: the port itself, or its level and not the level at the tick before"""
-        if not low:
-            return inputs.get(e) == port
+        if not low and inputs.get(e) == port:
+            return True
+
+        def level(x):
+            return inputs.get(self._not(x) if low else x)
         op, _w, a, _k = self.f2.nodi.get(e, ('', 0, (), ()))
         if op != 'and':
             return False
         for r, p in (a, a[::-1]):
             before = self._not(p)
-            if inputs.get(self._not(r)) == port and before in self.f2.regs:
+            if level(r) == port and before in self.f2.regs:
                 d = self.f2.regs[before]
-                return d['init'] == 1 and self.f2.dom_reg[before][0] == FNX2.OGNI_TICK and inputs.get(self._not(d['next'])) == port
+                return d['init'] == 1 and self.f2.dom_reg[before][0] == FNX2.OGNI_TICK and level(d['next']) == port
         return False
 
     @property
@@ -150,6 +187,11 @@ class Multi:
     def always_reset(self, x):
         """The registers of the reset start with their reset value: before the first tick no form of the reset changes them."""
         return all(self.g.regs[q]['init'] == v for q, v in x.registers)
+
+    @property
+    def starts(self):
+        """Some reset can change its registers before the first tick (see body): the wrapper needs their table (cpp)"""
+        return any(not self.always_reset(x) for x in self.resets)
 
     def readers(self):
         """{input: the domains whose registers and memory writes read it, through any logic, or None: every tick}"""
@@ -460,17 +502,14 @@ def body(m, top, passed, outputs, copies, shown, given, checks, call, backdoor):
     for k, x in enumerate(m.resets):
         if m.always_reset(x):
             continue
-        if x.low:
-            first += [stop('        ', f'fnx_a_{k}', f'the asynchronous reset {x.port} falls before the first active edge of the clocks: the engine starts '
-                           f'with this reset at 0 and does not see it. Start the simulation with {x.port} at 0, or let it fall after that edge')]
-        else:
-            first += [stop('        ', f'{x.port} !== fnx_a_{k}', f'the asynchronous reset {x.port} is 1 from its declaration, or it rises in the same instant as that first '
-                           f'active edge of the clocks, or it is given and taken away up to it: the chip and the engine would start in different '
-                           f'states. Start with {x.port} at 0, let it rise at a moment without an edge (for example after #1) and keep it until after the next one, or take it away with `<=`')]
+        # its edge came before the first tick: the engine has the first values, and E does not see that edge (the level at the start is 1, active)
+        first += [stop('        ', f"fnx_a_{k} && {x.port} !== 1'b{0 if x.low else 1}", f'the asynchronous reset {x.port} is given and taken away before the first '
+                       f'active edge of the clocks: the engine does not see it. Keep it until after that edge, or take it away with `<=`'),
+                  f'        if (fnx_a_{k} && fnxg_{top}_reset(fnx_g, {k}) != 0) $fatal(1, "guscio {top}: %s", fnxg_{top}_errore(fnx_g));']
     if first:
         tick += ['      if (fnx_edges == 0) begin', *first, '      end']
     if backdoor:
-        tick += ['      fnx_put;', stop('      ', 'fnx_was_written && fnx_written == $realtime', 'a register written by the bench at the same instant as an edge '
+        tick += ['      fnx_put;', stop('      ', 'fnx_was_written && fnx_written == $realtime', 'a register or a memory written by the bench at the same instant as an edge '
                  'of a clock: the chip would mix old and new values there. Write it at another moment, for example one time unit after the edge'),
                  '      fnx_was_written = 0;', *(f'      fnx_f_{k} = 0;' for k in range(len(m.resets)))]
     tick += ['      fnx_edges = fnx_edges + 1; fnx_edges_done <= fnx_edges;', *(f'      {x}' for x in checks),

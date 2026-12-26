@@ -136,6 +136,23 @@ class Cone:
               [*sorted(self.inputs.items()), *((x, variable[x]) for x in self.registers)]]
         return r + [f'  wire [{v[1] - 1}:0] {net(i)} = {self.expression(i, reduced)};' for i, v in self.nodes.items()]
 
+    def word(self, name):
+        """The function with which a bench writes one word of a copy of a memory (guscio_comune.h, fnxg_memories): memory number fnx_k, 32
+        bits at a time, part 0 last. Never at an edge, so `=` cannot meet a `<=` of updates()."""
+        f, r = self.f, []
+        for k, m in enumerate(self.memories):
+            w, depth = f.mems[m]['larghezza'], f.mems[m]['profondita']
+            index = f'fnx_at[{max(1, (depth - 1).bit_length()) - 1}:0]'
+            if w <= 32:
+                r.append(f"      {k}: fnx_m_{m}[{index}] = fnx_v[{w - 1}:0];")
+            else:
+                parts = -(-w // 32)
+                r += [f'      {k}: begin', f"        fnx_d_{m}[fnx_part * 32 +: 32] = fnx_v;", f'        if (fnx_part == 0) fnx_m_{m}[{index}] = fnx_d_{m}[{w - 1}:0];', '      end']
+                r.insert(0, f'  bit [{32 * parts - 1}:0] fnx_d_{m};')
+        wide = [x for x in r if x.startswith('  bit')]
+        return [*wide, f'  function int {name}(input int fnx_k, input int fnx_at, input int fnx_part, input int fnx_v);', '    case (fnx_k)',
+                *(x for x in r if x not in wide), '      default: return 1;', '    endcase', '    return 0;', '  endfunction']
+
     def updates(self):
         """The writes of the memories at the edge, from the values that the engine gave (fnx_t_NAME), in their order.
         With `<=` as the copies of the registers: the converter stops on a variable that the chip writes with `=` at an
