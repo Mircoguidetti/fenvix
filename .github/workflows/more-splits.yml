@@ -11,7 +11,7 @@ defaults:
 permissions:
   contents: read
 concurrency:
-  group: more-splits
+  group: more-splits-${{ github.run_id }}      # runs may overlap: run.txt says how many machines each one may take, 9 in all
   cancel-in-progress: false
 jobs:
   list:
@@ -19,10 +19,11 @@ jobs:
     timeout-minutes: 5
     outputs:
       jobs: ${{ steps.l.outputs.jobs }}
+      machines: ${{ steps.l.outputs.machines }}
     steps:
       - uses: actions/checkout@v4
       - id: l
-        run: echo "jobs=$(python3 lab/rtl-fpga/more-splits/jobs.py)" >> "$GITHUB_OUTPUT"
+        run: python3 lab/rtl-fpga/more-splits/jobs.py >> "$GITHUB_OUTPUT"
   lr10:
     needs: list
     name: ${{ matrix.job }}
@@ -30,7 +31,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 9
+      max-parallel: ${{ fromJSON(needs.list.outputs.machines) }}
       matrix:
         job: ${{ fromJSON(needs.list.outputs.jobs) }}
     env:

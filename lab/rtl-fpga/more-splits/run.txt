@@ -1,3 +1,9 @@
-# run 1: the control of rule 2 (docs/rtl-fpga/more-splits/PIANO.md): the partition used until now, seed 3, has to give 2,064 and 2,234 cycles again
+# run 2: the first two of the six new partitions, with the lane, on the seeds of the choice (docs/rtl-fpga/more-splits/PIANO.md)
 # partition WEIGHT-SEED-EPSILON, first characters of its sha256, seed of the split between the cores, lane or none
-words-1-0.03 bfb3fb4a 3 lane
+machines 6
+time-1-0.005 b31061fdadb9911f 1 lane
+time-2-0.005 f6349b6189430d70 1 lane
+time-1-0.005 b31061fdadb9911f 2 lane
+time-2-0.005 f6349b6189430d70 2 lane
+time-1-0.005 b31061fdadb9911f 3 lane
+time-2-0.005 f6349b6189430d70 3 lane
