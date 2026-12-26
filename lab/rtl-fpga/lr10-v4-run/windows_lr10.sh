@@ -9,4 +9,4 @@ for c in "$@"; do [ $((c % 10000)) = 0 ] && [ "$c" -gt 0 ] || { echo "not a mult
 [ -z "${GITHUB_ACTIONS:-}" ] || [ "$last" -le 60000 ] || { echo "too far for a job of 6 hours: $last"; exit 1; }
 LIMIT_CYCLES=$((last + 100)) bash "$HERE/run_lr10.sh" "$kind" 4; date -u
 CHIP=$W/10x10/chip.fnx bash "$HERE/windows.sh" "$W/lr10/$kind" "$o" "${N:-30}" "${PARALLEL:-$([ "$kind" = lane ] && echo 2 || echo 1)}" "$@"
-echo "EVERY WINDOW OF lr10 IS RIGHT: $kind, from $*"
+echo "RIGHT on lr10, $kind, from $*: the interpreter and the transports ${CASES:-longest over random}"

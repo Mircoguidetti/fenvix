@@ -12,21 +12,22 @@ Parole: **corsia** è un'unità in più dentro ogni FPGA che esegue le istruzion
 **Verificato (MISURATO il 26/12, su macchine gratuite di GitHub e in questo container):**
 - lr10 dal reset alla fine, con e senza corsia, contro le impronte del chip pubblicato in Verilator (§1);
 - il chip piccolo (6 core, stesso Verilog) dal reset alla fine: anche tutti i registri e le memorie alla fine, uno per uno, contro Verilator (§2);
-- i ritardi dello scambio, a parte, su pezzi della corsa: valori sempre uguali, e nessuna pausa quando lo scambio dura quanto promesso (§3);
+- i ritardi dello scambio, a parte, su pezzi della corsa: valori sempre uguali, e nessuna pausa finché lo scambio non supera quello che il programma sopporta (§3);
 - il programma senza corsia passa dal caricatore vero e dal programma host vero con 8 FPGA (§4);
 - le prove vedono gli errori: guasti messi apposta (§5).
 
 **NON verificato:**
-- **niente FPGA vera:** né clock, né trasporto vero, né velocità. Lo scambio di 1.919 cicli è STIMATO;
+- **niente FPGA vera:** né clock, né trasporto vero, né velocità. Lo scambio di 1.919 cicli è STIMATO, **e sul circuito in simulazione se ne sono visti 2.240** (`../lane-circuit/RISULTATI.md`, viaggio di 2.032 cicli, che è un'ipotesi). I due programmi di qui ne sopportano 1.992 e 1.965. Con 2.240 i valori resterebbero giusti, ma le FPGA farebbero pause: servirebbero i programmi fatti per 2.700 cicli, che ci sono (2.142 cicli con la corsia, `../more-splits/RISULTATI.md`) ma non hanno fatto la corsa intera;
 - **la corsa intera non conta i ritardi.** Con i ritardi il modello farebbe un ciclo di lr10 in 2-3 minuti: per tutta la corsa ci vorrebbero anni. Per questo i ritardi sono provati su pezzi;
 - **su lr10 i registri interni non sono confrontati con Verilator uno per uno.** Ci sono i bus a ogni ciclo, la memoria alla fine, e i registri confrontati fra i due programmi e, in due punti, con l'interprete del progetto. I due programmi hanno in comune la prima metà del compilatore: un errore lì si vedrebbe solo sui bus, nella memoria o in quei due punti;
-- **per gran parte della corsa i bus stanno fermi** (`../lr10-all-cores/RISULTATI.md`): lì parlano solo le impronte dei registri;
-- **il programma con la corsia non passa dal programma host**, che accetta solo il formato 4, e il circuito della corsia per 8 FPGA qui non è provato;
+- **solo 19 dei 40 segnali si muovono**, nel chip vero e qui, e per gran parte della corsa stanno fermi (`../lr10-all-cores/RISULTATI.md`): lì parlano solo le impronte dei registri;
+- **i pezzi con i ritardi e contro l'interprete sono nel primo 12% della corsa.** Dopo il ciclo 80.000 altri 19.403 registri cambiano per la prima volta: lì ci sono i bus e il confronto fra i due programmi;
+- **il programma con la corsia non passa dal programma host**, che accetta solo il formato 4, e il circuito della corsia qui non è provato: c'è, ed è provato con 12 cicli di lr10 in `../lane-circuit/RISULTATI.md`;
 - 12.634 registri e memorie che non arrivano a nessuna uscita: il compilatore li toglie, quindi non ci sono da confrontare;
 - programmi di clienti: questo è scritto apposta per muovere il chip.
 
 ## 1. La corsa intera di lr10
-La divisione fra le FPGA è `words-1`: il lavoro 3 ne ha provate altre e ha tenuto questa.
+La divisione fra le FPGA è `words-1`: il lavoro 3 ne ha provate altre e ha tenuto questa (`../more-splits/RISULTATI.md`).
 
 | | Con la corsia | Senza corsia |
 | --- | --- | --- |
@@ -50,16 +51,17 @@ La divisione fra le FPGA è `words-1`: il lavoro 3 ne ha provate altre e ha tenu
 | 83.479 cicli contro lo stesso Verilog, 43 uscite | 0 differenze |
 | Stato finale contro Verilator, per nome: 13.715 registri e 780 memorie | 0 differenze |
 | Impronte dei registri fra i due programmi, 83.479 cicli | uguali |
-| Corsa spezzata in 3 e corsa con un thread solo | uguali a quella intera |
+| Corsa spezzata in 3 pezzi | uguale a quella intera |
+| Corsa con un thread solo | uguale nei primi 5.000 cicli, i soli provati |
 
-Il motore nuovo (`run_v4.cpp`) è provato prima su **1.300 chip a caso** da 1 a 8 FPGA, contro l'interprete del chip: 0 programmi sbagliati. Un caso dei primi 300 era un errore della prova, non del motore: corretto e rifatto.
+Il motore nuovo (`run_v4.cpp`) è provato prima su **1.300 chip a caso** da 1 a 8 FPGA, contro l'interprete del chip, 8 cicli ciascuno più 8 da registri a caso: 0 programmi sbagliati. Dei 2.000 programmi degli ultimi 1.000 chip, 176 li ha rifiutati il compilatore e non sono stati eseguiti. Un caso dei primi 300 era un errore della prova, non del motore: corretto e rifatto (`results/first-300-random.txt`, `run2-random.txt`).
 
 ## 3. I ritardi dello scambio
 Modelli di riferimento, che contano cicli veri, ritardi e pause. Si parte da uno stato della corsa, si va avanti e si confrontano uscite a ogni ciclo e tutto lo stato alla fine.
 
 | Chip | Lo scambio dura | Cicli del chip | Valori | Pause |
 | --- | --- | --- | --- | --- |
-| 6 core, con e senza corsia, da 5 punti | il massimo promesso dal compilatore (1.919) | 500 per programma | uguali | **0** |
+| 6 core, con e senza corsia, da 5 punti | il massimo che il programma sopporta (1.919, quello chiesto) | 500 per programma | uguali | **0** |
 | | un ciclo in più | 500 | uguali | sì: 1 per punto con la corsia, 3 senza |
 | | a caso, fino a 3 volte tanto | 500 | uguali | tante |
 | **lr10 con la corsia**, dai cicli 30.000 e 60.000 | il massimo che il programma sopporta (1.992) | 60 | uguali | **0** |
@@ -67,11 +69,12 @@ Modelli di riferimento, che contano cicli veri, ritardi e pause. Si parte da uno
 | | a caso, fino a 3 volte 1.919 | 60 | uguali | tante |
 | **lr10 senza corsia**, dagli stessi punti | 1.965, 1.966, a caso | 60 per caso | **in corso** | **in corso** |
 
-**Che cosa vuol dire:** se lo scambio vero dura quanto previsto le FPGA non aspettano mai. Se dura di più i risultati restano giusti, il motore va solo più piano.
+**Che cosa vuol dire:** finché lo scambio sta entro quello che il programma sopporta, le FPGA non aspettano. Se dura di più i risultati restano giusti, il motore va solo più piano. Il numero non è una garanzia: il compilatore stesso, con il suo conto prudente, dice che lo scambio può arrivare a 2.585 cicli con la corsia e 2.588 senza.
+Le pause sono contate con gli ingressi fermi e senza il programma host.
 
-**Contro l'interprete del chip**, che non sa niente del compilatore: dagli stessi due punti, 50 cicli ciascuno, con e senza corsia. Uscite e tutti i 172.243 registri uguali a ogni ciclo; tutte le memorie uguali a un ciclo e alla fine, per nome. In quei 50 cicli cambiano 15.005 e 19.741 registri, 546 e 670 memorie.
+**Contro l'interprete del chip**, che non sa niente del compilatore: dagli stessi due punti, 50 cicli ciascuno, con e senza corsia. Uscite e tutti i 172.243 registri uguali a ogni ciclo; tutte le memorie uguali a un ciclo e alla fine. A ogni ciclo si confrontano le impronte, alla fine i valori uno per uno per nome: è meno del piano, che voleva i nomi a ogni ciclo. In quei 50 cicli cambiano 15.005 e 19.741 registri, 546 e 670 memorie.
 
-La prova con i ritardi senza corsia al primo tentativo non è finita nelle 6 ore di GitHub: due modelli insieme vogliono 15,3 GB su una macchina da 16 (da soli 7,6, MISURATO), e molto probabilmente la macchina passava il tempo a spostare memoria su disco. Rifatta con un caso per macchina.
+La prova con i ritardi senza corsia al primo tentativo non è finita nelle 6 ore di GitHub: due modelli insieme vogliono 15,3 GB su una macchina da 16 (da soli 7,6, MISURATO, `results/memory-delays.txt`), e molto probabilmente la macchina passava il tempo a spostare memoria su disco. Rifatta con un caso per macchina.
 
 ## 4. Il programma host vero, 8 FPGA simulate
 Il programma senza corsia, caricato dal caricatore in C e comandato dal programma host, con lotti e crediti che arrivano con ritardi a caso.
@@ -81,31 +84,31 @@ Il programma senza corsia, caricato dal caricatore in C e comandato dal programm
 | 6 core | tutti: 83.479, con 3 serie di ritardi | uscite uguali a ogni ciclo; alla fine 13.847 registri e 780 memorie uguali |
 | **lr10** | 12.000, una serie di ritardi | uscite uguali a ogni ciclo; alla fine 172.243 registri e 9.773 memorie uguali |
 
-Le prove del programma host finora arrivavano a 3 FPGA. Le FPGA qui sono il modello in C++ del core v4, non il circuito.
+Le prove del programma host nel repository arrivavano a 3 FPGA; un revisore ne aveva provate 8 su chip piccoli. Le FPGA qui sono il modello in C++ del core v4, non il circuito.
 
 ## 5. Gli errori si vedono?
 | Guasto messo apposta | Quanti | Visti |
 | --- | --- | --- |
-| Un bit di un registro cambiato, 6 core | 20 | **20**, tutti al ciclo giusto. I soli bus ne vedono 6 |
-| Un bit di un registro cambiato, lr10 | 6 | **6**, al ciclo giusto |
-| Una istruzione che calcola un'altra cosa, 6 core | 50 | 25 dalle impronte dei registri; i soli bus ne vedono 12. Gli altri 25 in questa corsa non cambiano niente: stesso stato finale, stesse uscite |
-| Una riga cambiata nelle impronte di Verilator | 2 | 2 |
-| Corsa che non finisce, ultimi cicli, primi cicli o memoria diversi, programma scambiato | 5 | 5, anche rilanciando |
+| Un bit di un registro cambiato, 6 core | 10, in tutti e due i programmi | **tutti**, al ciclo giusto. I soli bus ne vedono 3 |
+| Un bit di un registro cambiato, lr10 | 3, in tutti e due i programmi | **tutti**, al ciclo giusto |
+| Una istruzione che calcola un'altra cosa, 6 core | 50, 25 per programma | 25 dalle impronte dei registri; i soli bus ne vedono 12. Gli altri 25 in questa corsa non cambiano niente: stesso stato finale, stesse uscite |
+| Una riga cambiata nelle impronte di Verilator, lr10 | 1, in tutti e due i programmi | sì |
+| Lo script della corsa intera, sul 6 core senza corsia: corsa che non finisce, ultimi cicli, primi cicli o memoria diversi, programma scambiato | 5 | 5; i primi 4 anche rilanciando |
 
 **Nessun guasto ha cambiato le uscite o lo stato finale senza farsi vedere dalle impronte.**
 
 ## 6. Che cosa resta di `../compilatore-v4/PASSAGGIO.md` §5
 | Punto | Oggi |
 | --- | --- |
-| Ogni ciclo uguale all'interprete sul modello Python, sul modello C++ e sul circuito, con 2-8 FPGA | **Quasi.** Python: fatto, 1-8 FPGA. C++: fatto, 8 FPGA, qui (§4). Circuito vero in Verilator: 200 programmi con **2-4 FPGA** (`../multi-fpga/RISULTATI.md` §4). Da 5 a 8 sul circuito non è fatto; per 8 il piano accetta il solo modello C++, dichiarandolo: è quello che c'è. Mai fatto sul circuito della corsia |
-| Il caricatore accetta i programmi compilati, i limiti li dice il compilatore | **Fatto senza corsia** (lr10 e 6 core, caricatore in Python e in C). Con la corsia no: i limiti sono STIMATI e il programma host rifiuta il formato 5 |
-| Il periodo non è più lungo di quello calcolato | **Fatto nei modelli:** 0 pause con lo scambio promesso (§3). Sul circuito vero con 2-4 FPGA, in `../multi-fpga/` |
+| Ogni ciclo uguale all'interprete sul modello Python, sul modello C++ e sul circuito, con 2-8 FPGA | **Fatto**, da tre lavori insieme. Python: 1-8 FPGA (`../multi-fpga/RISULTATI.md` §4). Circuito vero in Verilator, confrontato a ogni ciclo con il modello C++: 200 programmi senza corsia con 2-4 FPGA (là), altri 200 con 1-8 FPGA sul circuito con la corsia, 171 dei quali la usano (`../lane-circuit/RISULTATI.md`, T3). Modello C++ con 8 FPGA e programmi lunghi: qui (§4) |
+| Il caricatore accetta i programmi compilati, i limiti li dice il compilatore | **Fatto senza corsia** (lr10 e 6 core, caricatore in Python e in C). Con la corsia il programma host rifiuta ancora il formato 5: `PASSAGGIO.md` §7 lascia la corsia fuori da questo lavoro |
+| Il periodo non è più lungo di quello calcolato | **Fatto:** 0 pause finché lo scambio sta nel limite, nei modelli (§3) e sul circuito (`../multi-fpga/`, `../lane-circuit/`) |
 | Senza le opzioni nuove i programmi escono come prima | **Fatto:** `golden.py` rilanciato oggi, 753 casi su 753 uguali (`results/golden.txt`) |
 | Prove, guasti, regole e cambiamenti a macchina, con pezzi nuovi per il codice nuovo | **In parte:** 87 guasti su 87 visti per il codice nuovo (`../multi-fpga/RISULTATI.md`). I cambiamenti a macchina di `coverage_check.py` guardano la cartella vecchia: per `multi-fpga/` non ho trovato una prova così |
-| Revisioni gstack ed esterno puliti | **Fatto** per `multi-fpga/` (là) e per questo lavoro (§7) |
+| Revisioni gstack ed esterno puliti | **Fatto** per `../multi-fpga/`; per questo lavoro al §7 |
 | Risultati, `CONSEGNA.md` e il foglio aggiornati | **Manca:** `PASSAGGIO.md` e `CONSEGNA.md` dicono ancora che questo lavoro non è partito. Sono file di un altro lavoro: qui non li ho toccati |
 
-**Quindi restano tre cose:** il circuito con 5-8 FPGA (o la scelta scritta di fermarsi al modello), i cambiamenti a macchina su `multi-fpga/`, e i due fogli da aggiornare.
+**Quindi restano due cose:** i cambiamenti a macchina su `multi-fpga/` e i due fogli da aggiornare. Nessuna delle due mette in dubbio i programmi provati qui.
 
 ## 7. Revisioni
 Un giro è gstack più un revisore esterno nuovo. Voti: critici / alti / medi / bassi.
@@ -116,5 +119,7 @@ Un giro è gstack più un revisore esterno nuovo. Voti: critici / alti / medi / 
 | Codice, 1 | 1 / 1 / 5 / 4 (`gstack/02`) | 0 / 1 / 1 / 3 (`gstack/02b`) |
 | Codice, 2 | 0 / 1 / 3 / 3 (`gstack/03`) | 0 / 1 / 1 / 0 (`gstack/03b`) |
 | Codice, 3 | 0 / 0 / 0 / 4, **pulito** (`gstack/04`) | 0 / 0 / 0 / 0, **pulito** (`gstack/04b`) |
+| Risultati, 1, con il codice cambiato dopo | 0 / 0 / 5 / 8, pulito (`gstack/05`) | 0 / 1 / 1 / 4 (`gstack/05b`) |
+@@GIRO2@@
 
-Il critico: lo script della corsa lunga poteva dire "uguale" anche se il test non finiva mai. Corretto prima di lanciarla, e provato (§5, ultima riga). Nessun revisore ha trovato un errore nel motore.
+Il critico: lo script della corsa lunga poteva dire "uguale" anche se il test non finiva mai. Corretto prima di lanciarla, e provato (§5, ultima riga). L'alto dei risultati: il §6 diceva mancante una prova sul circuito che un altro lavoro aveva finito lo stesso giorno. Nel motore nessun calcolo sbagliato; due difetti bassi, corretti.

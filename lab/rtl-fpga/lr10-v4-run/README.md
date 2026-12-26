@@ -19,11 +19,11 @@ Nothing outside this folder is changed: the chip and its fingerprints come from 
 | `results/` | logs |
 
 ## On GitHub Actions
-`.github/workflows/lr10-v4-run.yml` starts when `github/run.txt` changes on `claude/project-thread-jg0mhu`: one job for each line, three at a time. The lines are explained in `github/job.sh`.
+`.github/workflows/lr10-v4-run.yml` starts when `github/run.txt` changes on `claude/project-thread-jg0mhu`: one job for each line, at most seven at a time. The lines are explained in `github/job.sh`.
 
 ## By hand (4 CPUs, 16 GB)
 ```
 bash ../installa.sh; source env.sh; bash setup.sh
 python check_random.py; bash build_3x3.sh; bash check_3x3.sh; bash test_run_lr10.sh        # about an hour and a half; python: $PY
-bash build_lr10.sh words-1 3 lane; bash first_lr10.sh lane; bash run_lr10.sh lane           # about an hour, 5 minutes, 2 hours and 40
+bash build_lr10.sh words-1 4 lane; bash first_lr10.sh lane; bash run_lr10.sh lane           # about an hour, 5 minutes, 2 hours and 40
 ```
