@@ -13,13 +13,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import stages_copy  # noqa: E402
 
-S1 = ('v', ''), ('op', '[4:0]'), ('lo', '[4:0]'), ('w', '[4:0]'), ('f', '[4:0]'), ('imm', '[15:0]'), ('k', '[3:0]'), ('k2', '[3:0]'), ('base', '[14:0]'), ('rd', '[10:0]'), ('core', '[10:0]')
+S1 = ('v', ''), ('op', '[4:0]'), ('lo', '[4:0]'), ('w', '[4:0]'), ('f', '[4:0]'), ('imm', '[15:0]'), ('k', '[3:0]'), ('k2', '[3:0]'), ('base', '[14:0]'), ('rd', '[10:0]'), ('core', '[10:0]'), ('to_lane', '')
 SECOND = '''  // ---------------------------------------------------------------- stage 2 (cycle t+2): the instruction and the four values just read, in registers
 ''' + ''.join(f'  logic {w:7}s2_{n};\n' for n, w in S1) + '''  logic [16:0] q0, q1, q2, q3;
   always_ff @(posedge clk) begin
 ''' + ''.join(f'    s2_{n} <= s1_{n};\n' for n, _ in S1) + '''    q0 <= rd0; q1 <= rd1; q2 <= rd2; q3 <= rd3;
   end
+  wire         s2_lane = LANE != 0 && s2_to_lane;                       // the message is for the lane
 '''
+LANE = '  wire         s1_lane = LANE != 0 && s1_to_lane;                       // the message is for the lane\n'
 HOST = '  wire h_scrive = h_v && h_we && !attivo;'
 FIRST, PIPE, WRITES = '  logic [2:0]  t1;\n', '  always_ff @(posedge clk) begin\n    st_t[2] <= t1;', '  // ---------------------------------------------------------------- scritture\n'
 LAST = '''  logic [15:0] cas_q2, mem_r;
@@ -44,12 +46,12 @@ LAST = '''  logic [15:0] cas_q2, mem_r;
 
 def split(text):
     text = stages_copy.change(text, [
-        (HOST, SECOND + HOST),
+        (LANE, ''), (HOST, SECOND + HOST),
         ('.s1_op(s1_op), .s1_imm(s1_imm), .s1_k(s1_k), .s1_k2(s1_k2), .s1_lo(s1_lo), .s1_w(s1_w), .s1_f(s1_f),\n    .rd0(rd0), .rd1(rd1), .rd2(rd2), .rd3(rd3), .ris(alu)',
          '.s1_op(s2_op), .s1_imm(s2_imm), .s1_k(s2_k), .s1_k2(s2_k2), .s1_lo(s2_lo), .s1_w(s2_w), .s1_f(s2_f),\n    .rd0(q0), .rd1(q1), .rd2(q2), .rd3(q3), .ris(alu)'),
         ("{1'b0, s1_base} + rd0[15:0]", "{1'b0, s2_base} + q0[15:0]")], 'fnx4_core.sv')
     a, b, c = (text.index(x) for x in (FIRST, PIPE, WRITES))
-    kind = stages_copy.change(text[a:b], [('s1_rd', 's2_rd'), ('s1_v', 's2_v'), ('s1_op', 's2_op'), ('s1_core', 's2_core'), ('rd2[0]', 'q2[0]')], 'the kind of instruction')
+    kind = stages_copy.change(text[a:b], [('s1_rd', 's2_rd', 2), ('s1_lane', 's2_lane', 2), ('s1_v', 's2_v'), ('s1_op', 's2_op'), ('s1_core', 's2_core'), ('rd2[0]', 'q2[0]')], 'the kind of instruction')
     return text[:a] + kind + LAST + text[c:]
 
 
