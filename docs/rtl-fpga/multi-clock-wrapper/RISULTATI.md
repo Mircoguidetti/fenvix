@@ -16,10 +16,26 @@ Le due scomodità di prima:
 - **Rilettura dello stato più veloce** nel confronto a caso, con un controllo intero ogni 50 cicli.
 
 ## Le prove di chiusura
-@TABELLA@
+| # | Prova | Risultato |
+|---|---|---|
+| 1 | Stesso banco su chip e guscio, uscite confrontate ogni volta che qualcosa cambia, reset a caso anche fra i fronti | **Uguali** su 6 chip: sommatore pubblico (16 corse), `due.v` (16), `tre.v` (9, altre 7 fermate con un messaggio), `async_fifo` (4, altre 12 fermate), due PicoRV32 su due orologi (16), Rocket piccolo **originale** con i suoi reset asincroni (16). @TREFIFO@ |
+| 2 | Banco UVM pubblico del sommatore, non cambiato | @UVM@ |
+| 3 | Le 25 forme di banco di N5, più 21 chieste dai revisori | 46 su 46 giuste: le 13 buone di N5 danno i valori del chip, le 12 da fermare si fermano |
+| 4 | Chip a caso con 1, 2 e 3 orologi | @FUZZ@ Il confronto a caso di `genera.py` copre questi chip e resta acceso |
+| 5 | Accesso per nome | Rocket originale: 1.000 cicli, 943 scritture, 640 registri e 35 memorie riletti due volte per ciclo, tutto uguale al chip. Ora anche i 3 registri con reset asincrono hanno un nome |
+| 6 | Un chip a un orologio non cambia | @SAME@ |
+| 7 | Lettura veloce e `-D` | @READ@ `-D`: 7 prove su 7 |
+| 8 | Guasti messi apposta nel codice nuovo | @FAULTS@ |
+| 9 | Prove di G1-G3, registri per nome, P0 e P1 | @NINE@ |
+| 10 | gstack e revisore esterno | Ultimo giro pulito per tutti e due: vedi sotto |
+
+In più:
+- **Ordini mescolati** (`prova_orders.py`): 16.000 corse, 4.455 uguali fino in fondo, 11.545 uguali fino a una fermata con messaggio, 0 diverse.
+- **Banchi C++**: 20 corse su 20 giuste, con il tempo che avanza e fermo.
+- **`-Wall`**: il guscio non aggiunge avvisi (6 gusci).
 
 ## Che cosa hanno trovato le revisioni
-Cinque giri sul codice (skill gstack `review` più un revisore esterno nuovo ogni volta) e una rilettura. I fogli sono in `gstack/`; il 04 e il 05 sono riassunti, gli altri sono interi. In tutte le revisioni gstack lo specialista unico e il passaggio avversario li ha fatti lo stesso revisore, perché non poteva lanciarne altri.
+Cinque giri sul codice (skill gstack `review` più un revisore esterno nuovo ogni volta) e due riletture brevi delle ultime correzioni. I fogli sono in `gstack/`; il 04 e il 05 sono riassunti, gli altri sono interi. In tutte le revisioni gstack lo specialista unico e il passaggio avversario li ha fatti lo stesso revisore, perché non poteva lanciarne altri.
 
 | Giro | gstack | Revisore esterno |
 |---|---|---|
@@ -28,12 +44,15 @@ Cinque giri sul codice (skill gstack `review` più un revisore esterno nuovo ogn
 | 3 | 1 alto | 1 alto |
 | 4 | 1 alto, 1 medio | 1 medio (pulito) |
 | 5 | 2 medi (**pulito**) | nessuno (**pulito**) |
-| rilettura | | 4 bassi (**pulito**) |
+| rilettura 1 | | 4 bassi (**pulito**) |
+| rilettura 2 | | 1 basso (**pulito**) |
 
 Gli errori gravi, tutti corretti e con una prova che li vede se tornano:
 1. Un banco C++ che non fa avanzare il tempo riceveva un valore sbagliato senza messaggio.
 2. Una memoria azzerata da un reset asincrono: il traduttore perde quel reset senza dirlo. Ora `genera.py` si ferma e dice come scrivere il chip.
 3. Un reset dato e tolto nello stesso istante, in tre forme diverse.
+
+4. Trovato dalle prove finali, non dai revisori: con reset asincrono e accesso per nome insieme, il guscio usava alcune variabili prima di dichiararle. Verilator lo accetta, lo standard no. Corretto, con una prova nuova (`prova_p0_p1.py`).
 
 **Metodo cambiato dopo il giro 3.** I rilievi erano tutti dello stesso tipo, quindi ho scritto `prova_orders.py`: mescola a caso orologi, reset e ingressi nello stesso istante, in migliaia di corse brevi. Ha trovato da sola un errore che i revisori non avevano visto: un reset e un orologio che salgono insieme al tempo 0.
 
@@ -51,7 +70,19 @@ Gli errori gravi, tutti corretti e con una prova che li vede se tornano:
 - **Il limite 3** si può togliere con un lavoro piccolo. Lo decide gstack.
 
 ## File cambiati fuori dalla cartella del lavoro
-@FILE@
+Tutti in `lab/rtl-fpga/g1-g2/`. L'elenco riga per riga: `git diff 32d3599e -- lab/rtl-fpga/g1-g2`.
+
+| File | Righe | Perché |
+|---|---|---|
+| `multi_clock.py` | nuovo, 536 | tutto quello che riguarda reset asincrono e più orologi |
+| `genera.py` | +198 −75 | `--clock`, `-D`, i ganci verso `multi_clock.py`, le fermate nuove |
+| `guscio_comune.cpp`, `.h` | +194 | il controllo di fronti, ingressi e reset |
+| `confronto_casuale.py` | +43 −13 | la rilettura veloce |
+| `cone.py` | +6 −3 | un'uscita legge la copia di un registro con reset asincrono |
+| `deposit_check.py`, `.cpp` | +61 −15 | il controllo delle scritture per nome con più orologi |
+| `firtool_names.py` | +7 −4 | i nomi dei registri con reset asincrono, da FNX-IR v2 |
+
+`programma.py` e `nomi.cpp` non sono stati toccati, né i file di `uvm-registers/`: la prova 5 non ne ha avuto bisogno.
 
 ## Come rifare le prove
 ```
