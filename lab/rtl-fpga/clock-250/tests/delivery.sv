@@ -63,6 +63,18 @@ module bench;
     if (quiet && (cv[1] != 0 || ev[1].pv || ev[1].fv || cr_v[1])) wrong("something is written after the reset");
   end
 
+  // the credits go around: while a lot has one to give back, no more than one lap of the others may pass in front of it
+  int passed [NLOT], longest = 0;
+  always @(posedge clk) if (rst_n || !look) for (int l = 0; l < NLOT; l++) passed[l] = 0;
+    else for (int l = 0; l < NLOT; l++) begin
+      if (!u_new.deve_b[l] || u_new.cr_prende && u_new.cs_l == 6'(l)) passed[l] = 0;
+      else if (u_new.cr_prende) begin
+        passed[l]++;
+        if (passed[l] > longest) longest = passed[l];
+        if (passed[l] > nl + 1) begin wrong("a lot waits for its credit while others get more than one"); passed[l] = 0; end
+      end
+    end
+
   int ready = 100;
   always @(negedge clk) cr_pronto = int'($urandom_range(99)) < ready;
   function automatic int r(int a, int b); return int'($urandom_range(b, a)); endfunction

@@ -180,14 +180,14 @@ GUASTI = {                                                      # nome: (che cos
 
 
 def main():
-    a = argparse.ArgumentParser()
-    a.add_argument('--design')
-    a.add_argument('--taglia', help='core in x, core in y, parole, maschera, coda (256 o 512), cassetta (lut o bram), stadi (da 3 a 14); per la frequenza dei core c\'è prova_clock.py')
-    a = a.parse_args()
+    p = argparse.ArgumentParser()
+    p.add_argument('--design')
+    p.add_argument('--taglia', help='core in x, core in y, parole, maschera, coda (256 o 512), cassetta (lut o bram), stadi (da 3 a 14); per la frequenza dei core c\'è prova_clock.py')
+    a = p.parse_args()
     if a.design and not a.taglia:
-        a.error('--design vuole --taglia')
+        p.error('--design vuole --taglia')
     if a.taglia and (len(a.taglia.split()) != 7 or a.taglia.split()[5] not in CASSETTA):
-        a.error('--taglia: sette cose, la sesta lut o bram e l\'ultima gli stadi')
+        p.error('--taglia: sette cose, la sesta lut o bram e l\'ultima gli stadi')
     if a.taglia:
         cartella, tutto = (a.design, None) if a.design else prepara(a.taglia)
         try:

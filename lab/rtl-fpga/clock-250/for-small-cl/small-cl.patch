@@ -1,5 +1,46 @@
+diff --git a/docs/rtl-fpga/small-cl/PASSAGGIO.md b/docs/rtl-fpga/small-cl/PASSAGGIO.md
+index aaf7f6c74..4fb9f6905 100644
+--- a/docs/rtl-fpga/small-cl/PASSAGGIO.md
++++ b/docs/rtl-fpga/small-cl/PASSAGGIO.md
+@@ -44,7 +44,7 @@ Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3`
+ | `python3 aws/pack.py --check CARTELLA` | secondi | archivi uguali ai file |
+ | `python3 tests/on_the_circuit.py stop CARTELLA` | 2 minuti | passa |
+ | `python3 tests/test_commands.py` | circa 15 minuti | 33 gruppi su 33, con la forma 512 e `bram`; vedi sotto |
+-| `python3 ../core-v4-shell/aws/prova_design.py --taglia "4 3 32768 fff 512 bram"` | 1-2 minuti | passa |
++| `python3 ../core-v4-shell/aws/prova_design.py --taglia "4 3 32768 fff 512 bram 14"` | 1-2 minuti | passa |
+ 
+ Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule update --init hdk/common/ip hdk/common/shell_stable/hlx`, con `GIT_LFS_SKIP_SMUDGE=1`). Senza, `test_macchina_rapporti_tempo` non passa nel caso `ip_assenti`, anche con i comandi originali: era questo il gruppo che il 25/12 mattina non passava.
+ 
+diff --git a/docs/rtl-fpga/small-cl/PIANO.md b/docs/rtl-fpga/small-cl/PIANO.md
+index 086f4b54d..a527d43cb 100644
+--- a/docs/rtl-fpga/small-cl/PIANO.md
++++ b/docs/rtl-fpga/small-cl/PIANO.md
+@@ -53,7 +53,7 @@ fai_aws.py (di oggi) ─> make_commands.py ─> lancia.sh, sulla_macchina.sh ...
+ | 4 | `on_machine.sh` com'è, S3 finto (quello di `f2-exchange-prep`), scheda finta | AFI che non si carica; driver che non si installa; corsa ferma; stop a metà con lo scambio ancora acceso; risultati troppo grandi; programma fermo 5 ms durante una prova (ripetuto e contato); un errore vero in mezzo (le altre registrazioni vanno avanti, l'esito resta fallito). In più il conto, in due modi, di quante ripetizioni stanno in 20 ore e se si passano 16.777.216 righe |
+ | 5 | da una cartella vuota, con i soli file che scarica `on_machine.sh`: user-data, impronte, compilazione; su GitHub una compilazione breve in Rocky 8 (**dopo** aver chiesto le macchine al coordinatore) | file cambiato |
+ | 6 | Vivado e AWS finti | cifratura diversa da quella scelta; deposito muto; tempi violati, anche con `FNX_FORZA=si`; passaggio lento sul circuito finito; rapporti interrotti; nomi nascosti; altra frequenza; (a2) che non riesce |
+-| 7 | `prova_design.py --taglia "4 3 32768 fff 512 bram"` | già nella prova |
++| 7 | `prova_design.py --taglia "4 3 32768 fff 512 bram 14"` | già nella prova |
+ | 8 | `../small-cl/RISULTATI-Q2.md`: che cosa vuol dire ogni esito, scritto prima; `cost.py` in due modi | due tetti: 68 € per le ore di FPGA (oggi al massimo 50,84 €), 20 € per la sintesi. Sopra, si ferma |
+ 
+ I 301 guasti di `circuit_faults.py` girano una volta sola, alla fine, sulle macchine di GitHub che il coordinatore assegna.
+diff --git a/lab/rtl-fpga/small-cl/aws/afi_on_machine.sh b/lab/rtl-fpga/small-cl/aws/afi_on_machine.sh
+index 0e6e637ac..d5f762f01 100644
+--- a/lab/rtl-fpga/small-cl/aws/afi_on_machine.sh
++++ b/lab/rtl-fpga/small-cl/aws/afi_on_machine.sh
+@@ -77,6 +77,10 @@ afi_prove() { # after the reports. Every reason is written; one is enough to lea
+   [ -z "$q" ] || [ "$n" = $((FNX_CORE_X * FNX_CORE_Y)) ] || why+="la coda degli invii è scritta solo per $n core su $((FNX_CORE_X * FNX_CORE_Y)); "
+   n=$(awk -v w=$FNX_CODA '$1 == w { n += $2 } END { print n + 0 }' <<<"$q")
+   [ "$n" = $((FNX_CORE_X * FNX_CORE_Y)) ] || dice "afi_coda|contata di $FNX_CODA posti in $n core su $((FNX_CORE_X * FNX_CORE_Y)): sugli altri vedi forma_costruita"
++  # the stages of the cores, counted in the same line: with another number the cycles are not those of the program, whatever the queue is. A `?` is only written, as above
++  n=$(sed -n 's/^FNX|forma_costruita|.*|contati: //p' $D/rapporti.out 2>/dev/null | tail -1 | tr ';' '\n' | sed -nE 's/^ *([0-9]+) core con .* ([0-9?]+) stadi$/\2 \1/p' | awk -v w=$FNX_STADI '$1 != w && $1 != "?" { n += $2 } END { print n + 0, NR + 0 }')
++  [ "${n#* }" != 0 ] || why+="gli stadi dei core del circuito finito non sono stati contati; "
++  [ "${n% *}" = 0 ] || why+="gli stadi non sono $FNX_STADI in ${n% *} core del circuito finito; "
+   bad=$(grep -E '^FNX\|rapporti_errore\|(taglia|passaggio|instradamento|clk_core|clk_main_a0)\|' $LOG | cut -d'|' -f3- | cut -c1-120 | tr '\n' ' ')
+   [ -z "$bad" ] || why+="errore nei rapporti: $bad; "
+   [ -z "$why" ] || { dice "ERRORE|afi|FILE NON PROVATO, non se ne fa un'immagine: $why"; return; }
 diff --git a/lab/rtl-fpga/small-cl/aws/lancia.sh b/lab/rtl-fpga/small-cl/aws/lancia.sh
-index f2090b47..e2a0f356 100644
+index f2090b470..e2a0f356c 100644
 --- a/lab/rtl-fpga/small-cl/aws/lancia.sh
 +++ b/lab/rtl-fpga/small-cl/aws/lancia.sh
 @@ -6,6 +6,7 @@
@@ -56,7 +97,7 @@ index f2090b47..e2a0f356 100644
  nohup bash -c "sleep \${FNX_FRENO_S:-\$((TETTO_MIN*60))}; poweroff -f" >/dev/null 2>&1 &
  D=\${FNX_DIR:-/root/fnx}; mkdir -p \$D; cd \$D
 diff --git a/lab/rtl-fpga/small-cl/aws/sulla_macchina.sh b/lab/rtl-fpga/small-cl/aws/sulla_macchina.sh
-index ac46e0fb..72f80dae 100644
+index ac46e0fbf..72f80dae0 100644
 --- a/lab/rtl-fpga/small-cl/aws/sulla_macchina.sh
 +++ b/lab/rtl-fpga/small-cl/aws/sulla_macchina.sh
 @@ -57,12 +57,12 @@ for c in "NX $FNX_CORE_X" "NY $FNX_CORE_Y" "W $FNX_PAROLE" "MEM_MASK 2048'h$M";
@@ -85,7 +126,7 @@ index ac46e0fb..72f80dae 100644
    grep -a '^FNX|' $D/rapporti.out | cut -c1-300 | tee -a $LOG >> $CON
    dice "rapporti|codice=$rc|$(minuti)min"
 diff --git a/lab/rtl-fpga/small-cl/shape.py b/lab/rtl-fpga/small-cl/shape.py
-index 0ee29170..2bac0304 100644
+index 0ee291703..2bac03042 100644
 --- a/lab/rtl-fpga/small-cl/shape.py
 +++ b/lab/rtl-fpga/small-cl/shape.py
 @@ -14,7 +14,7 @@ with open(os.path.join(HERE, 'shape.json')) as _f:
@@ -107,18 +148,45 @@ index 0ee29170..2bac0304 100644
  
  
  def header():
+diff --git a/lab/rtl-fpga/small-cl/tests/machine_afi_cases.sh b/lab/rtl-fpga/small-cl/tests/machine_afi_cases.sh
+index ce9f1995b..da0ea5c99 100644
+--- a/lab/rtl-fpga/small-cl/tests/machine_afi_cases.sh
++++ b/lab/rtl-fpga/small-cl/tests/machine_afi_cases.sh
+@@ -29,6 +29,7 @@ case $c in
+   torna_tardi) copy=yes; reason="afi_aspetta|il deposito non risponde, riprovo"; export FNX_AFI_SAVE_S=20;;     # and here after the first save that follows them
+   taglia) want=unproved; reason="errore nei rapporti: taglia|il circuito non ha la taglia chiesta: core 11 assente";;
+   coda) want=unproved; reason="la coda degli invii non è di 512 posti in 1 core del circuito finito";;
++  stadi) want=unproved; reason="gli stadi non sono 14 in 1 core del circuito finito";;
+   coda_ignota) copy=yes; reason="afi_coda|contata di 512 posti in 11 core su 12";;          # the pointer of a core has another name
+   coda_nascosta) want=unproved; reason="la coda degli invii è scritta solo per 11 core su 12";;      # a queue of 64 behind four other forms
+   forma) copy=yes; reason="rapporti_errore|forma|il circuito non ha la forma chiesta, 12 core"; export FORMA=sbagliata;;      # the mailbox elsewhere: the values are the same
 diff --git a/lab/rtl-fpga/small-cl/tests/test_commands.py b/lab/rtl-fpga/small-cl/tests/test_commands.py
-index 02340945..e68d808b 100644
+index 023409453..d33f6a96c 100644
 --- a/lab/rtl-fpga/small-cl/tests/test_commands.py
 +++ b/lab/rtl-fpga/small-cl/tests/test_commands.py
-@@ -23,8 +23,8 @@ sys.path[:0] = [F2X_TESTS, OURS]
+@@ -23,9 +23,9 @@ sys.path[:0] = [F2X_TESTS, OURS]
  import make_commands  # noqa: E402
  import test_aws  # noqa: E402
  
 -SHAPE = "4 3 32768 fff 210 512 bram"
 -ENV = {"FNX_CORE_X": "4", "FNX_CORE_Y": "3", "FNX_PAROLE": "32768", "FNX_MASCHERA": "2048'hfff", "FNX_MHZ": "210", "FNX_CODA": "512", "FNX_CASSETTA": "bram"}
+-CASES = "chiaro cifrato muto non_cifrato cifrato_da_solo violata lento interrotti frequenza nascosti salvataggio secondo torna torna_tardi taglia coda coda_ignota coda_nascosta forma dopo copia tardi".split()
 +SHAPE = "4 3 32768 fff 210 512 bram 14"
 +ENV = {"FNX_CORE_X": "4", "FNX_CORE_Y": "3", "FNX_PAROLE": "32768", "FNX_MASCHERA": "2048'hfff", "FNX_MHZ": "210", "FNX_CODA": "512", "FNX_CASSETTA": "bram", "FNX_STADI": "14"}
- CASES = "chiaro cifrato muto non_cifrato cifrato_da_solo violata lento interrotti frequenza nascosti salvataggio secondo torna torna_tardi taglia coda coda_ignota coda_nascosta forma dopo copia tardi".split()
++CASES = "chiaro cifrato muto non_cifrato cifrato_da_solo violata lento interrotti frequenza nascosti salvataggio secondo torna torna_tardi taglia coda stadi coda_ignota coda_nascosta forma dopo copia tardi".split()
  PATHS = ["core-v4-shell", "core-v4/rtl", "fase3", "scambio-pcim/rtl", "exchange-shell/rtl", "n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v", "small-cl/aws", "cl-v4-exchange/frozen",
           "cl-v4-clock/bench", "f2-exchange-prep/aws"]
+ 
+@@ -76,9 +76,10 @@ def machine_script(lab):
+     text = swap(text, 's|__TCLSH__|$TCLSH|"', 's|__TCLSH__|$TCLSH|g"')
+     text = swap(text, "proc fnxk_late {} {}", 'proc fnxk_late {} { set f [open __T__/afi_case]; set c [string trim [read $f]]; close $f; return [expr {$c eq "lento" ? "late" : ""}] }')
+     text = swap(text, "{$k < [misura NX] * [misura NY]}", "{$k < [misura NX] * [misura NY] - $::LESS}")
+-    text = swap(text, "proc misura {n}", "set f [open __T__/afi_case]; set c [string trim [read $f]]; close $f; set LESS [expr {$c eq \"taglia\"}]; set SHORT [expr {$c eq \"coda\" ? 8 : $c eq \"coda_nascosta\" ? 6 : 0}]; set OTHER [expr {$c eq \"coda_ignota\" ? {x_other} : {x_w}}]\nproc misura {n}")
++    text = swap(text, "proc misura {n}", "set f [open __T__/afi_case]; set c [string trim [read $f]]; close $f; set LESS [expr {$c eq \"taglia\"}]; set SHORT [expr {$c eq \"coda\" ? 8 : $c eq \"coda_nascosta\" ? 6 : $c eq \"stadi\" ? 5 : 0}]; set OTHER [expr {$c eq \"coda_ignota\" ? {x_other} : {x_w}}]\nproc misura {n}")
++    text = swap(text, "[expr {[misura L] - 1}]; lappend r", "[expr {[misura L] - 1 - ($::SHORT == 5 && $k == 11)}]; lappend r")
+     text = swap(text, "$c/x_w_reg", "$c/[expr {$k == 11 ? $::OTHER : {x_w}}]_reg")
+-    text = swap(text, "[misura XF] == 256 ? 8 : 9", "$::SHORT && $k == 11 ? $::SHORT : [misura XF] == 256 ? 8 : 9")
++    text = swap(text, "[misura XF] == 256 ? 8 : 9", "$::SHORT > 5 && $k == 11 ? $::SHORT : [misura XF] == 256 ? 8 : 9")
+     text = swap(text, "lappend r $c/cas_reg_", "if {$::SHORT == 6 && $k < 3} { if {$k != 0} { lappend r $c/cas_reg_lutram_1 }; if {$k != 1} { lappend r $c/xf_reg_bram_1 } }; lappend r $c/cas_reg_")
+     text = swap(text, "  */rapporti.tcl)\n", r'''  */afi_encrypt.tcl)
+     [ $(cat $T/afi_case) != copia ] || { echo "ERROR: [Common 17-345] A valid license was not found for feature finto"; echo "FNX|afi_copia|Vivado: licenza"; exit 1; }

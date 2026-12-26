@@ -1,0 +1,13 @@
+diff --git a/lab/rtl-fpga/fewer-bram/short_tests.sh b/lab/rtl-fpga/fewer-bram/short_tests.sh
+index 0c2c0d041..59811fcbd 100644
+--- a/lab/rtl-fpga/fewer-bram/short_tests.sh
++++ b/lab/rtl-fpga/fewer-bram/short_tests.sh
+@@ -15,7 +15,7 @@ export -f one
+ S=core-v4-shell; X=cl-v4-exchange
+ printf '%s\0' \
+   "$S/aws|prova_rapporti|python3 prova_rapporti.py" "$S/aws|prova_clock|python3 prova_clock.py" "$S/aws|prova_design|python3 prova_design.py" \
+-  "$S/aws|prova_design_324|python3 prova_design.py --taglia '18 18 32768 $(printf '1%.0s' $(seq 81)) 256 lut'" \
++  "$S/aws|prova_design_324|python3 prova_design.py --taglia '18 18 32768 $(printf '1%.0s' $(seq 81)) 256 lut 14'" \
+   "$S/aws|test_macchina_1|bash test_macchina.sh passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta" \
+   "$S/aws|test_macchina_2|bash test_macchina.sh vincoli memoria uccisa forma mmcm mmcm_cascata" \
+   "$S/aws|test_macchina_all_the_rest|bash test_macchina.sh \$(sed -n 's/^VUOLE=.*mmcm_cascata \([a-z_ ]*\)}.*/\1/p' test_macchina.sh)" \

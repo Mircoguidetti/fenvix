@@ -52,6 +52,7 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
    `FNX_MHZ` è la frequenza dei core, da 170 a 250, con al più un decimale (200, 225, 187.5): le porte di AWS restano a 250. Se il generatore non sa farla esatta, `lancia.sh` si ferma prima di accendere.
    `FNX_CODA` sono i posti nella coda degli invii di ogni core; `FNX_CASSETTA` è dove sta la memoria con cui un core riceve i dati dalle altre FPGA: `lut`, o `bram` (mezza Block RAM per core, come prima). Nemmeno loro hanno valori di riserva.
    `FNX_STADI` sono gli stadi di un core, da 3 a 14: devono essere quelli con cui si è compilato il programma, e non hanno un valore di riserva.
+   Le righe per le forme a 5 stadi da 324 core (18 × 18) e da 306 (18 × 17, quella con la corsia) le stampa `python3 ../clock-250/forms.py`, che dice anche se sono pronte. **Oggi non lo sono:** con 18 colonne il nodo della rete di oggi è più lento del core, e il nodo nuovo entra con `clock-250/graft.py`. A quella da 306 manca anche la corsia.
    Il programma che carica i dati legge i posti e gli stadi dal circuito, e rifiuta un programma che vuole più posti o altri stadi.
    Solo se una corsa prima è finita SENZA NUMERI perché Vivado non riesce a piazzare il generatore del clock, si aggiunge `export FNX_MMCM_CASCADE=1`.
    La taglia sta nel messaggio a Mirco insieme al commit, e non ha valori di riserva: se manca, `lancia.sh` si ferma prima di accendere. Le parole sono 1.024, 2.048, 4.096, 8.192, 16.384 o 32.768. La maschera è la riga che stampa `memory_mask.py`, per esempio

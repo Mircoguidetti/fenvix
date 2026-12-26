@@ -43,9 +43,16 @@ C = {
     'the last row is found one later': ("ultima_r <= riga + 8'd2 == h2_righe;", "ultima_r <= riga + 8'd1 == h2_righe;"),
     'a lot of one row is not seen': ("ultima_r <= h1_righe == 8'd1;", "ultima_r <= 1'b0;"),
     'the rows do not go on in the memory': ("m_ra <= m_ra + 1'b1;", "m_ra <= m_ra;"),
+    # sizes: only programs as large as the real ones see these
+    'the table has 64 steps': ("pw[i*64 +: 64] <= tr[ia];", "pw[i*64 +: 64] <= tr[RB'(ia[5:0])];"),
+    'the cycle of a step has 8 bits': ("atterra ? !atterra_fine && ta >= q[i].d[15:0] : ta > q[i].d[15:0]", "atterra ? !atterra_fine && ta >= {8'd0, q[i].d[7:0]} : ta > {8'd0, q[i].d[7:0]}"),
+    'the queue of the lots to send has 32 places': ("localparam int FB = LB + 2;", "localparam int FB = LB - 1;"),
+    'the last row has 3 bits': ("ultima_r <= riga + 8'd2 == h2_righe;", "ultima_r <= 3'(riga + 8'd2) == h2_righe[2:0];"),
+    'the rows of a copy have 3 bits': ("a_inizio + HB'(a_righe);", "a_inizio + HB'(a_righe[2:0]);"),
     'the lots waiting are not thrown away by the reset': ("fr <= '0; h1_v <= 1'b0; h2_v <= 1'b0; tx_v <= 1'b0;", "fr <= '0; tx_v <= 1'b0;"),
 }
 D = {
+    'the credits do not go around': ("cl_dopo <= rst ? oltre('0) : oltre(cs_l);", "cl_dopo <= '0;"),
     # place of the lot, read before
     'a place more than there are': ("wire r_giro = {1'b0, x_copia} + 3'd1 == q_max;", "wire r_giro = {1'b0, x_copia} == q_max;"),
     'the place does not go on': ("n_copia <= r_giro ? 2'd0 : x_copia + 2'd1;", "n_copia <= r_giro ? 2'd0 : x_copia;"),

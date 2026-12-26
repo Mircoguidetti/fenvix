@@ -35,7 +35,7 @@ module bench;
   always_comb for (int n = 0; n < N; n++) x_testa[n] = 16'(n * 40503) ^ 16'(taken[n] * 257 + 1);
 
   int bad = 0, checked = 0, rows = 0, lots = 0, held = 0, tight = 0, fast = 0;
-  int resets = 0;
+  int resets = 0, sized = 0;
   bit quiet = 0;
   bit look = 0;                                    // the two have had the same life since the last load
   riga_t late [2][$];
@@ -76,14 +76,18 @@ module bench;
 
   int nl, np, vcpl, q;
   int quando [$];
-  task automatic load(bit silent, bit dense);
-    int who [$], left [NLOT], righe [NLOT], base, single;
+  // `big`: the sizes of the real programs: up to 64 lots, one of them of up to 120 rows, more than 256 steps, a period of more than 256 cycles
+  task automatic load(bit silent, bit dense, bit big = 0);
+    int who [$], left [NLOT], righe [NLOT], base, single, room;
     look = 0;
     q = r(1, 4); nl = r(1, 8); base = 0; single = int'(dense && r(0, 1));
     if (single) begin nl = r(1, 2); q = 4; end
+    if (big) begin q = r(2, 4); nl = r(40, 64); end
+    room = NRIGHE / q - nl;                        // rows that can still be given, over one for each lot
     who.delete(); quando.delete();
     for (int l = 0; l < nl; l++) begin
       righe[l] = single ? 1 : r(1, 4); left[l] = single ? 1 : r(1, 6);
+      if (big) begin righe[l] = l == 0 ? r(33, 120) : r(1, 4); if (righe[l] > room + 1) righe[l] = room + 1; room -= righe[l] - 1; left[l] = l == 0 ? r(30, 90) : r(3, 8); end
       dp_we = 1; dp_wa = {6'(l * 7), 1'b0}; wd = 64'({8'(righe[l]), 16'(base)}); step();
       dp_wa = {6'(l * 7), 1'b1}; wd = 64'({16'(l * 7), 8'(l == 0 ? 255 : l)}); step();
       base += righe[l] * q;
@@ -92,7 +96,7 @@ module bench;
     dp_we = 0;
     who.shuffle();
     np = who.size();
-    vcpl = dense ? np + r(0, 1) : np + r(0, 60);
+    vcpl = dense ? np + r(0, 1) : big ? np + r(150, 400) : np + r(0, 60);
     for (int s = 0; s < np; s++) quando.push_back(dense ? 0 : r(0, vcpl - 1));
     quando.sort();
     for (int s = 0; s < np; s++) begin
@@ -122,7 +126,7 @@ module bench;
       forever begin
         bit free;
         free = 1;
-        if (n_passi != 0) for (int l = 0; l < nl; l++) for (int s = 0; s < 2; s++) if (p - sent[s][l*7] >= q) free = 0;
+        if (n_passi != 0) for (int l = 0; l < nl; l++) for (int s = 0; s < 2; s++) if (p - sent[s][6'(l*7)] >= q) free = 0;
         if (free) break;
         held++; step();
         if (cut != 0 && ++cycles >= cut) return;
@@ -141,7 +145,7 @@ module bench;
     if (n_passi != 0) for (int i = 0; ; i++) begin
       bit all;
       all = 1;
-      for (int l = 0; l < nl; l++) for (int s = 0; s < 2; s++) if (sent[s][l*7] != periods) all = 0;
+      for (int l = 0; l < nl; l++) for (int s = 0; s < 2; s++) if (sent[s][6'(l*7)] != periods) all = 0;
       if (all) break;
       step();
       if (i > 100000) begin wrong("not every lot was sent"); return; end
@@ -162,19 +166,19 @@ module bench;
     void'($urandom(seed));
     step(5); reset(4);
     for (int k = 0; k < turns; k++) begin
-      bit dense;
-      dense = r(0, 2) == 0;
-      ready = dense || r(0, 1) ? 100 : r(30, 90);
+      bit dense, big;
+      dense = r(0, 2) == 0; big = !dense && r(0, 3) == 0;
+      ready = big ? r(0, 2) == 0 ? 100 : r(10, 40) : dense || r(0, 1) ? 100 : r(30, 90);
       if (r(0, 5) == 0) begin                      // a program without steps, then another one with no reset. The one of today is wrong here: it gets a reset
         load(1, 0); run(r(1, 3), 0, 0);
         look = 0; rst_o = 1; step(); rst_o = 0;
       end
-      load(0, dense);
-      repeat (r(1, 3)) run(dense ? r(3, 12) : r(1, 6), !dense, 0);
+      load(0, dense, big); sized += int'(big);
+      repeat (big ? 1 : r(1, 3)) run(dense ? r(3, 12) : r(1, 6), !dense, 0);
       if (r(0, 2) == 0) begin int c; c = r(1, 4); run(6, r(0, 1) == 1, r(5, 200)); reset(c); end
     end
-    $display("%s N %0d DT %0d seed %0d: %0d cycles compared, %0d rows, %0d lots, %0d lots one behind the other, %0d periods without a pause, %0d waits for a copy, %0d resets, %0d wrong",
-             bad == 0 && rows > 100 && tight > 10 && held > 10 && fast > 10 && resets > 3 ? "SAME" : "NOT THE SAME", N, DT, seed, checked, rows, lots, tight, fast, held, resets, bad);
+    $display("%s N %0d DT %0d seed %0d: %0d cycles compared, %0d rows, %0d lots, %0d lots one behind the other, %0d periods without a pause, %0d waits for a copy, %0d resets, %0d large programs, %0d wrong",
+             bad == 0 && rows > 100 && tight > 10 && held > 10 && fast > 10 && resets > 3 && sized > 2 ? "SAME" : "NOT THE SAME", N, DT, seed, checked, rows, lots, tight, fast, held, resets, sized, bad);
     $finish;
   end
 endmodule

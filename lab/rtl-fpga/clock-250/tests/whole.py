@@ -65,7 +65,7 @@ def main():
         for name, said, ran, skipped, s in pool.imap(job, [(n, os.path.abspath(a.copy)) for n in (None, *FAULTS)], chunksize=1):
             fine = bool(said) == bool(name)
             good &= fine
-            print(f'{"ok   " if fine else "WRONG"} {"fault, " + name if name else "6 x 6 cores, DT 2, 3 groups"}: {said or f"{ran} cases, 0 differences, {skipped} of them skipped by the compiler"}, {s:.0f} s', flush=True)
+            print(f'{"ok   " if fine else "WRONG"} {"fault, " + name if name else "6 x 6 cores, DT 2, 3 groups"}: {said or f"{ran - skipped} cases, 0 differences; {skipped} more do not compile for this machine"}, {s:.0f} s', flush=True)
     print('ALL AS IT SHOULD BE' if good else 'NOT AS IT SHOULD BE')
     return not good
 
