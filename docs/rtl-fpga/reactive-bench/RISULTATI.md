@@ -60,8 +60,8 @@ lr10 su 8 FPGA, i 30 programmi con lo scambio previsto, valore di mezzo. Volte V
 | | UVM corretto, 17,1 µs | **1,8×** | 1,7× |
 | | cocotb, circa 36 µs | 1,5× | 1,5× |
 | | UVM di oggi, 56,9 µs | 1,4× | 1,4× |
-| **Nella FPGA**, programma con corsia (2.064 cicli) | pacchetti, 1,29-2,29 µs | **5,0-5,4×** | 4,7-5,0× |
-| | lo stesso, motore più lento del 15% | 4,5-4,8× | 4,2-4,4× |
+| **Nella FPGA**, programma con corsia (2.064 cicli) | pacchetti, 1,29-2,29 µs | **5,0-5,4×** | 4,6-5,0× |
+| | lo stesso, motore più lento del 15% | 4,4-4,8× | 4,2-4,4× |
 | **Nella FPGA**, senza corsia (2.228 cicli) | pacchetti, 1,29-2,29 µs | **4,7-5,0×** | 4,4-4,7× |
 | | lo stesso, motore più lento del 15% | 4,2-4,5× | 3,9-4,1× |
 
@@ -77,7 +77,7 @@ lr10 su 8 FPGA, i 30 programmi con lo scambio previsto, valore di mezzo. Volte V
 
    | Una risposta del computer ogni | 1 ciclo | 2 | 5 | 10 | 20 | 100 |
    | --- | --- | --- | --- | --- | --- | --- |
-   | Volte Verilator | 1,7-1,8 | 2,4 | 3,3-3,5 | **3,9-4,1** | 4,3-4,5 | 4,6-5,0 |
+   | Volte Verilator | 1,7-1,8 | 2,4-2,5 | 3,3-3,5 | **3,9-4,1** | 4,3-4,5 | 4,6-5,0 |
 
    Quindi anche i piloti "si ferma" vanno bene, se fra una fermata e l'altra passano almeno 10-20 cicli, contando tutti i piloti del banco insieme. Vale per 16 dei 21: gli altri 5 rispondono nello stesso ciclo.
 3. **Leggere senza campanello:** al massimo 288 cicli in meno (il tempo MISURATO di una lettura) o 533 (STIMATI). Da 2,4× a 2,6-2,7× senza contare il banco; contandolo resta a 1,8-1,9×. Tocca il circuito dello scambio, dell'altro account: qui c'è solo il conto.
