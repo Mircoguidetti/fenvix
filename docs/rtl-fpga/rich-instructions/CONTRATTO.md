@@ -42,7 +42,7 @@ Una parola con un bit acceso fuori da questi campi, con un passo su una sorgente
 - Il file `.fnxp.bin` di oggi non c'è. Un lettore di oggi rifiuta `isa` = 6 e non trova le parole.
 
 ## 4. Le misure della macchina
-- **Coda degli XSEND di un core: al più 256 posti**, non 512. Con 512 e la corsia i core nuovi passano il 90% di LUT (`SPAZIO.md`). Chi carica rifiuta un programma che ne vuole di più, anche quando le memorie sono già piene (`isa_today` 104 e 105).
+- **Coda degli XSEND di un core: al più 256 posti**, non 512. I 512 costano 4 punti di LUT: con una memoria in ogni core, o senza corsia, si passa il 90% (`SPAZIO.md`). Chi carica rifiuta un programma che ne vuole di più, anche quando le memorie sono già piene (`isa_today` 104 e 105).
 - **Porta dell'host:** resta di 64 bit. Per una parola del programma di un core si scrivono prima i bit 71:64, all'indirizzo della parola con il bit 17 acceso, poi i bit 63:0. La corsia ha già due metà.
 - Tutto il resto (cassette, tabella di 32 voci, lotti, scadenze) è come oggi.
 

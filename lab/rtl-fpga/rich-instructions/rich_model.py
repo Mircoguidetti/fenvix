@@ -28,7 +28,7 @@ import run_chip
 from lane import compile_lane, modello_v5, paths
 
 rich_isa.install()
-RICH, QUEUE = 6, 256                                        # SPAZIO.md: with 512 places in the queue of a core the new cores do not fit
+RICH, QUEUE = 6, 256                                        # SPAZIO.md: 512 places in the queue of every core are 4 % of the LUTs, and the machines are close to 90 %
 SHORTEST = 4                                                # stages of a core, and of the lane: the ALU works two cycles after the issue (`circuit.write_machine`)
 for limits in (modello_v5.CARICA.LIMITI, paths.LOADER4.LIMITI):
     limits['XF'] = QUEUE
