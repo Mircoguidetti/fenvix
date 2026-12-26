@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Do the cores with the field step fit in the FPGA? 306 with the lane, and 324 without. Yosys, not Vivado: ESTIMATED. The rule is in docs/.../rich-instructions/SPAZIO.md.
    space.py REPO [--processes 2] [--save FILE]            rc 1 if the two ways do not agree or no form fits
+   space.py REPO --queue [--save FILE]                    only one core of the machine with the lane, mailbox in block RAM: queue of 512 places and of 256
 REPO: a copy of the repository where the circuit of the lane is (the branch of lane-circuit until it is merged): it is only read.
 Pieces and the two ways of counting are those of lane-circuit/space.py. Here the core and the lane are the ones made by `circuit.write_machine`: field step, ALU one cycle later,
 program word of 72 bits. Everything else is as in REPO."""
@@ -43,6 +44,7 @@ def main():
     a.add_argument('repo')
     a.add_argument('--processes', type=int, default=2)
     a.add_argument('--save')
+    a.add_argument('--queue', action='store_true')
     a = a.parse_args()
     lab = os.path.join(os.path.abspath(a.repo), 'lab', 'rtl-fpga')
     sys.path[:0] = [os.path.join(lab, x) for x in ('cl-v4-merge', 'core-v4-shell', os.path.join('core-v4-shell', 'aws'))]
@@ -54,12 +56,21 @@ def main():
         P = S.P = pieces_of([ours.pop(os.path.basename(f), f) for f in S.V4])
         if ours:
             raise SystemExit(f'not in the list of the sources: {sorted(ours)}')
+        if a.queue:
+            files = P['node of 2'][0]
+            P.clear()
+            P.update({f'core, queue of {n}': (files, 'fnx4_core', f'-GL=5 -GLANE=306 -GXF={n}') for n in (512, 256)})
         order = sorted(P, key=lambda n: ('CL 5' not in n, 'CL 4' not in n, 'collection' not in n and 'delivery' not in n))
         r = {}
         with multiprocessing.get_context('fork').Pool(a.processes) as pool:
             for n, v in pool.imap_unordered(S.one, order, chunksize=1):
                 r[n] = v
                 print(n, v, file=sys.stderr, flush=True)
+    say = lambda lines: print('\n'.join(lines)) or a.save and open(a.save, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    if a.queue:
+        more = r['core, queue of 512']['LUT'] - r['core, queue of 256']['LUT']
+        say([*(f'{n}: {v}' for n, v in r.items()), f'306 queues of 512: {306 * more} LUTs more, {100 * 306 * more / CHIP["LUT"]:.1f} % of those that the shell leaves free'])
+        return False
     row = lambda n, v: f'{n:28s}' + ''.join(f'{v[k]:10g}' for k in CHIP)
     lines = ['# Yosys 0.72: MEASURED with Yosys, an ESTIMATE for Vivado. Core and lane with the field step. LUT: also memories and shift registers, which LUTMEM counts apart',
              f'{"":28s}' + ''.join(f'{k:>10s}' for k in CHIP), *(row(n, r[n]) for n in P)]
@@ -97,10 +108,7 @@ def main():
             lines.append(f'  {"above" if over else "below"} {100 * S.ROOM:.0f} %' + (f' of {", ".join(over)}' if over else ' of everything'))
     lines += ['', f'percentages: of the {CHIP["LUT"]} LUTs, {CHIP["BRAM36"]} block RAMs, {CHIP["URAM"]} URAMs and {CHIP["LUTMEM"]} LUTs for memories that the shell leaves free, counted by Vivado on 24/12',
               *(f'{SHAPES[k][0] * SHAPES[k][1]} cores{" and the lane" if k else ""}: {"it fits" if any(v) else "IT DOES NOT FIT"}' for k, v in fits.items()), *(['NOT PASSED: ' + '; '.join(bad)] if bad else ['the two ways agree'])]
-    print('\n'.join(lines))
-    if a.save:
-        with open(a.save, 'w', encoding='utf-8') as f:
-            f.write('\n'.join(lines) + '\n')
+    say(lines)
     return bool(bad) or not any(fits[1])
 
 
