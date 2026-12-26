@@ -273,7 +273,7 @@ struct Attach {
             if (ring_sums) { uint64_t &s = agent[x.k].sum[x.ring]; s = ring_sum::tile_record(s, h, at(q, x.data)); summed++; }
             if (bits(h, 49, 1)) for (int j = 0; j < 8; j++) if (h[1] >> (9 + j) & 1) pk_push_word(j, (long long)bits(at(q, x.data + (size_t)j), 0, 64));
         }
-        // More answers than places since the last stop: the first events are covered. It happens only when 128 requests have been without an answer (each after the first 62 is an error 11 and
+        // More answers than places since the last stop: the first events are covered. It happens only when 128 requests have been without an answer (each after the first 63 is an error 11 and
         // a stop) and the logic, that counts them up to 127, has taken the full table for an empty one. The ring itself says it: every place holds an event of after the last stop. The
         // pointers alone are not believed: with fewer than 64 answers in the stop some event is old, and wrong or old pointers are a fault of the link. With exactly 64 a pointer that is
         // too high is still taken for the chip's fault: it takes 128 requests without an answer and a fault of the link at that very stop.

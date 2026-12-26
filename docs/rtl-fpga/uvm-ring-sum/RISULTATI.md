@@ -40,7 +40,7 @@ Piano: `PIANO.md`. Codice: `lab/rtl-fpga/uvm-ring-sum/`. Tutto nel container, 0 
 **Restano fuori dalla somma:**
 - un errore della logica **prima** che scriva il pacchetto: la somma prende il dato già sbagliato;
 - le parole dei messaggi vietati più lunghi di 8 parole: UVM ha già dato l'errore del chip;
-- un bus dove il chip, molto guasto, ha coperto una richiesta ancora da leggere. Lì chi legge trova un misto di due richieste anche con il collegamento sano. Lo dice la logica con un bit (`mixed`): se in quella fermata la somma non torna, il log lo scrive e quel bus non si controlla più. UVM ha già dato l'errore del chip. Lo stesso se in una fermata arrivano più di 64 risposte, cioè più dei posti: succede solo dopo più di 128 richieste senza risposta, e lo si riconosce dai pacchetti stessi. Con esattamente 64 risposte e un puntatore rovinato proprio lì, il lettore dà la colpa al chip invece che al collegamento: rarissimo, lasciato così;
+- un bus dove il chip, molto guasto, ha coperto una richiesta ancora da leggere. Lì chi legge trova un misto di due richieste anche con il collegamento sano. Lo dice la logica con un bit (`mixed`): se in quella fermata la somma non torna, il log lo scrive e quel bus non si controlla più. UVM ha già dato l'errore del chip. Lo stesso se in una fermata arrivano più di 64 risposte, cioè più dei posti: succede solo dopo almeno 128 richieste senza risposta, e lo si riconosce dai pacchetti stessi. Con esattamente 64 risposte e un puntatore rovinato proprio lì, il lettore dà la colpa al chip invece che al collegamento: rarissimo, lasciato così;
 - un messaggio intero di una fermata prima, coerente con se stesso: le risposte arrivano solo una fermata dopo. Tocca alla somma e al numero di ogni messaggio;
 - i registri di stato e quello che UVM manda al chip: li copre la somma di ogni messaggio, che sulla FPGA dovrà fare il guscio.
 
@@ -124,7 +124,7 @@ Ogni giro: gstack `review` completa, e un revisore esterno nuovo (un'altra istan
 | 2 | codice | 0 / **1** / 0 / 2 | 0 / **1** / 1 / 1 | sui bus due bit sbagliati in due richieste vicine si annullavano sempre: la somma avanza di 1.024 bit per richiesta |
 | 3 | codice | 0 / 0 / 2 / 1 | 0 / **1** / 3 / 0 | un falso allarme con un chip molto guasto |
 | 4 | codice | 0 / **1** / 2 / 0 | 0 / **1** / 0 / 0 | di nuovo lo stesso tipo: **cambiato metodo**, lo dice la logica (`mixed`) e una prova lo conta a parte |
-| 5 | codice | **pulito** 0 / 0 / 1 / 1 | **pulito** 0 / 0 / 0 / 2 | più di 128 richieste senza risposta; le prove |
+| 5 | codice | **pulito** 0 / 0 / 1 / 1 | **pulito** 0 / 0 / 0 / 2 | almeno 128 richieste senza risposta; le prove |
 | 6 | correzioni del 5 | (nel giro 7) | **pulito** 0 / 0 / 2 / 0 | puntatori vecchi scusati per sbaglio; una prova troppo buona |
 | 7 | correzioni del 6 e risultati | **pulito** 0 / 0 / 5 / 2 | **pulito** 0 / 0 / 2 / 4 | puntatori vecchi ancora scusati in un caso raro: era il secondo giro con lo stesso tipo, quindi **cambiato metodo**, ora lo dicono i pacchetti; frasi troppo larghe in questo foglio |
-| 8 | correzioni del 7 | non rifatta | **pulito** 0 / 0 / 0 / 3 | un caso limite rarissimo, scritto qui e nel piano e non corretto; due frasi |
+| 8 | correzioni del 7 | **pulito** 0 / 0 / 0 / 3 | **pulito** 0 / 0 / 0 / 3 | un caso limite rarissimo, scritto qui e nel piano e non corretto; frasi |
