@@ -1,0 +1,1 @@
+module z3(input clk, input [7:0] d, output logic [7:0] o, output e1); logic [7:0] x; assign x = 8'h11; function automatic logic [7:0] f(input logic [7:0] q); logic [7:0] y; y = x + q; begin logic [7:0] x; x = q; y = y + x; end return y; endfunction assign o = f(d); assign e1 = o != 8'(8'h11 + d + d); endmodule

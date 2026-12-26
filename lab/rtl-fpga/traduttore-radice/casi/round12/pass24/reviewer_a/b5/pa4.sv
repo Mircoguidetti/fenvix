@@ -1,0 +1,3 @@
+module pa4(input clk, input [7:0] a, b, input signed [3:0] s, input signed [7:0] t, input [3:0] n, output e1, e2, e3, e4, e5, output [7:0] o);
+wire [3:0] r1, r2, r3; wire [7:0] r4; inv u1 [3:0] (.a(a[3:0]), .b(b[0]), .o(r1)); inv u2 [0:3] (.a(a[3:0]), .b(b[0]), .o(r2)); assign e1 = r1 != (a[3:0] ^ {4{b[0]}}); assign e2 = r2 != (a[3:0] ^ {4{b[0]}}); and g [3:0] (r3, a[3:0], b[3:0]); assign e3 = r3 != (a[3:0] & b[3:0]); inv2 u3 [1:2] (.a(a), .o(r4)); assign e4 = r4 != ~a; wire [3:0] r5; xor h [0:3] (r5, a[3:0], b[7:4], b[0]); assign e5 = r5 != (a[3:0] ^ b[7:4] ^ {4{b[0]}}); assign o = 0; endmodule module inv(input a, b, output o); assign o = a ^ b; endmodule module inv2(input [3:0] a, output [3:0] o); assign o = ~a;
+endmodule

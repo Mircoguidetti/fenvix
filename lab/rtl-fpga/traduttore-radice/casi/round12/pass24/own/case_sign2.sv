@@ -1,0 +1,1 @@
+module t(output [3:0] y); localparam logic [36:0] A0 = 37'd1; case (-2'sd2 / 2'sd1 ) A0: assign y = 1; 37'h3: assign y=2; 37'h2: assign y=3; 37'h0: assign y=4; 37'h1fffffffff: assign y=5; 37'h1ffffffffe: assign y=6; default: assign y = 7; endcase endmodule

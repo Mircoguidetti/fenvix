@@ -1,0 +1,3 @@
+module pe(input clk, rst_n, en, input signed [7:0] a, b, output logic signed [7:0] ao, bo, output logic signed [23:0] acc); always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin ao <= 0; bo <= 0; acc <= 0; end else if (en) begin ao <= a; bo <= b; acc <= acc + a * b; end endmodule
+module tg4 #(parameter N = 16)(input clk, rst_n, en, input [N-1:0][7:0] a, b, output logic [N-1:0][N-1:0][23:0] c);
+logic signed [7:0] h [N][N+1], v [N+1][N]; for (genvar i = 0; i < N; i++) begin : r assign h[i][0] = a[i]; assign v[0][i] = b[i]; for (genvar j = 0; j < N; j++) begin : c_ pe p(.clk, .rst_n, .en, .a(h[i][j]), .b(v[i][j]), .ao(h[i][j+1]), .bo(v[i+1][j]), .acc(c[i][j])); end end endmodule

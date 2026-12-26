@@ -1,0 +1,1 @@
+module a2(input clk, input [7:0] d, output logic [7:0] q, output e1); logic [7:0] fifo [0:3]; always_ff @(posedge clk) begin fifo[1:3] <= fifo[0:2]; fifo[0] <= d; end assign q = fifo[3]; assign e1 = 0; endmodule

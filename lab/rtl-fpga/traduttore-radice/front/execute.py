@@ -401,6 +401,22 @@ class Runner:
                 if g.width(a) <= w or g.never(g.both(st.path, g.true(g.extract(a, w, g.width(a) - w)))): continue
             places.add(place(n)); return
 
+    def outside(self, n, at, st, what):
+        """n: bits that are written, or read (what), at: their position in the variable, or in the element of an array. Verilator, and this circuit, look only at the end of that, not at the end of the field"""
+        if not self.tree.folder or n["loc"] not in standard.fields(self.tree): return
+        g, places = self.g, self.against.setdefault(standard.INNER[what], set())
+        if place(n) in places: return
+        for whole, many, base in standard.fields(self.tree)[n["loc"]]:
+            k, low, w = n["lsbp"][0], at, g.width(at)
+            if base is None:   # where the field starts is a part of the sum
+                if k["type"] == "ADD" and not any(y["type"] in ("CCALL", "EXPRSTMT", "SAMPLED") for y in walk(k)): low = self.expr(k["rhsp"][0], st); base, w = 0, g.width(low)
+                elif g.value(at) is not None: continue
+                else: places.add(place(n)); return
+            last = base + whole - many; bad = g.const(0, 1)
+            if base and g.lowest(low) < base: bad = g.op("ult", 1, [low, g.const(base, w)]) if base >> w == 0 else g.const(1, 1)
+            if g.highest(low) > last: bad = g.either(bad, g.op("ugt", 1, [low, g.const(last, w)]))
+            if not g.never(g.both(st.path, bad)): places.add(place(n)); return
+
     def shorter(self, i, size):
         """an index without the zeros that a wider type puts in front"""
         op, w, args, numbers = self.g.nodes[i]
@@ -411,7 +427,7 @@ class Runner:
     def select(self, n, st):
         low = self.expr(n["lsbp"][0], st); (self.pieces.discard if self.g.value(low) is None else self.pieces.add)(id(n["fromp"][0]))   # the index of a loop is a constant too
         g, a, w = self.g, self.expr(n["fromp"][0], st), n.get("widthConst") or self.width(n)
-        wa = g.width(a)
+        wa = g.width(a); self.outside(n, low, st, "read")
         if not self.tree.folder: self.risks.append((n, "sel", low, w, wa, st.path))
         if g.value(low) is not None:   # `t.v[9:5]` with only 3 of them: with more than 64 bits the C++ gives all ones, also for the bits that are there (VL_SEL_WWII)
             r = g.extract(a, g.value(low), w); return self.unknown(w) if wa > 64 and g.value(low) + w > wa and self.strange(n, "bits that are read past the end of a vector") else r
@@ -468,6 +484,10 @@ class Runner:
             if self.frames and g.value(c) is None and g.never(g.both(st.path, c)): c = g.const(0, 1)   # where a function that calls itself ends
             elif self.frames and g.value(c) is None and g.never(g.both(st.path, g.invert(c))): c = g.const(1, 1)
             jump = f"{place(n)}: a jump (return, break, continue, disable) from inside an `if` that goes on for the other paths: the pass `dfg` of Verilator 5.054 gives it the wrong value"
+            if g.value(c) == 0 and n.get("isBoundsCheck"):   # nothing is written because it starts below 0 (`v[j +: 2]` with j = 1 and a `logic [6:2] v`), but its last bits would be inside
+                for x in (y for z in n.get("thensp", []) for y in walk(z) if y["type"] == "SEL" and y["loc"] == n["loc"] and (y.get("widthConst") or 1) > 1):
+                    k = g.value(self.expr(x["lsbp"][0], st))
+                    if k is not None and k + x["widthConst"] > 1 << self.width(x["lsbp"][0]): self.against.setdefault(standard.PARTLY, set()).add(place(x))
             if g.value(c) is not None:
                 if n["condp"][0]["type"] != "CONST" and self.jumps(n): self.jumped.add(jump)   # the pass `dfg` does not know yet that only one path is possible
                 return self.block(n.get("thensp" if g.value(c) else "elsesp", []), st)
@@ -618,7 +638,7 @@ class Runner:
     def assign(self, n, value, st, later):
         t, g = n["type"], self.g
         low, w, at = 0, g.width(value), None   # at: the position in the variable or in the element, when it is only a part. Verilator joins a part of a part
-        if t == "SEL": at = self.expr(n["lsbp"][0], st); self.wraps(n, n["lsbp"][0], st); n = n["fromp"][0]; t = n["type"]
+        if t == "SEL": at = self.expr(n["lsbp"][0], st); self.wraps(n, n["lsbp"][0], st); self.outside(n, at, st, "write"); n = n["fromp"][0]; t = n["type"]
         if t == "VARREF":
             var = self.variable(n); s = self.shape(var)
             if not later and var in st.now: self.rewritten.add(var)

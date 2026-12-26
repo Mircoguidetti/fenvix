@@ -1,0 +1,1 @@
+module z5(input clk, input [7:0] d, output logic [7:0] o, output e1); function automatic logic [7:0] f(input logic [7:0] a); return a + 1; endfunction if (1) begin : g wire [7:0] w = f(8'd3); function automatic logic [7:0] f(input logic [7:0] a); return a + 2; endfunction assign e1 = w != 5; end assign o = d; endmodule

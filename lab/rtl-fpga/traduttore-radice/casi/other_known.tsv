@@ -342,3 +342,19 @@ round12/pass23/reviewer_c/a8/tn1.sv:tn1	Icarus: what is connected to a port is n
 round12/pass23/reviewer_b/p/typeparam.sv:t	Icarus: what $bits gives has no sign, for Verilator it is an integer
 round12/pass23/reviewer_c/a8/tn9.sv:tn9	Icarus: the value of a name of an `enum` is not made as wide as the `enum` before it is worked out
 round12/pass23/reviewer_b/p/port_signed_in_expr.sv:t	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass24/reviewer_a/b2/ea_byte.sv:ea_byte	Icarus: in a function worked out before the circuit is there it loses the sign of an argument or of a variable (`k++ of a byte past 127`); the same function with the same values while the circuit runs gives our value in Icarus too (e1)
+round12/pass24/reviewer_a/b2/ea_cmpmix.sv:ea_cmpmix	Icarus: in a function worked out before the circuit is there it loses the sign of an argument or of a variable (`b < 3`); the same function with the same values while the circuit runs gives our value in Icarus too (e1)
+round12/pass24/reviewer_a/b2/ea_divs.sv:ea_divs	Icarus: in a function worked out before the circuit is there it loses the sign of an argument or of a variable (`b / 3`); the same function with the same values while the circuit runs gives our value in Icarus too (e1)
+round12/pass24/reviewer_a/b2/ea_divs2.sv:ea_divs2	Icarus: in a function worked out before the circuit is there it loses the sign of an argument or of a variable (`q / 3`); the same function with the same values while the circuit runs gives our value in Icarus too (e1)
+round12/pass24/reviewer_a/b2/eb_s9.sv:eb_s9	Icarus: in a function worked out before the circuit is there it loses the sign of an argument or of a variable (`shortint k < 0`); the same function with the same values while the circuit runs gives our value in Icarus too (e1)
+round12/pass24/reviewer_a/b2/eb_t7.sv:eb_t7	Icarus: in a function worked out before the circuit is there it loses the sign of an argument or of a variable (`b >>> 3`); the same function with the same values while the circuit runs gives our value in Icarus too (e1)
+round12/pass24/reviewer_a/b2/eb_u3.sv:eb_u3	Icarus: in a function worked out before the circuit is there it loses the sign of an argument or of a variable (`b < 0`); the same function with the same values while the circuit runs gives our value in Icarus too (e1)
+round12/pass24/reviewer_a/b2/eb_v6.sv:eb_v6	Icarus: in a function worked out before the circuit is there it loses the sign of an argument or of a variable (`$signed(n)`); the same function with the same values while the circuit runs gives our value in Icarus too (e1)
+round12/pass24/reviewer_a/b3/ga6.sv:ga6	Icarus: 16'(S >>> 2) with S = -16 is made without the sign of S; by hand 20 - 4 = 16
+round12/pass24/reviewer_a/b4/a7.sv:a7	Icarus: a field with a sign of a struct inside of a union loses its sign
+round12/pass24/reviewer_a/b5/pa1.sv:pa1	Icarus: an element of a `logic signed [1:0][3:0]` has no sign for the standard (7.4.1), one of a type that is signed by itself has it: Icarus does the opposite
+round12/pass24/own/case_power2.sv:t	Icarus: in a `case` that chooses the circuit the expressions are not all made as wide as the widest one (12.5.1) before they are worked out
+round12/pass24/own/case_sign1.sv:t	Icarus: in a `case` that chooses the circuit the expressions are not all made as wide as the widest one (12.5.1) before they are worked out
+round12/pass24/own/case_sign2.sv:t	Icarus: in a `case` that chooses the circuit the expressions are not all made as wide as the widest one (12.5.1) before they are worked out
+round12/pass24/own/case_sign3.sv:t	Icarus: in a `case` that chooses the circuit the expressions are not all made as wide as the widest one (12.5.1) before they are worked out
+round12/pass24/own/case_sign4.sv:t	Icarus: in a `case` that chooses the circuit the expressions are not all made as wide as the widest one (12.5.1) before they are worked out

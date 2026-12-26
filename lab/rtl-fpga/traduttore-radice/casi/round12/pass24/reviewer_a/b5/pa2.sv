@@ -1,0 +1,3 @@
+module pa2(input clk, input [7:0] a, b, input signed [3:0] s, input signed [7:0] t, input [3:0] n, output e1, e2, e3, e4, e5, output [7:0] o);
+sub u(s, x1, e1); wire signed [7:0] x1; wire [7:0] x2, x3; assign e2 = x1 != {{4{s[3]}}, s}; sub2 v(.i(s), .o(x2)); assign e3 = x2 != {{4{s[3]}}, s}; sub2 w(.i($unsigned(s)), .o(x3)); assign e4 = x3 != {{4{s[3]}}, s}; wire [7:0] f = fn(s); assign e5 = f != {{4{s[3]}}, s}; assign o = 0; function [7:0] fn(input [7:0] q); fn = q; endfunction endmodule module sub(input [7:0] i, output signed [3:0] o, output e); assign o = i[3:0]; assign e = i != {{4{i[3]}}, i[3:0]}; endmodule module sub2(input [3:0] i, output signed [3:0] o); assign o = i;
+endmodule

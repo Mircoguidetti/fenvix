@@ -1,0 +1,1 @@
+module a5(input clk, input [7:0] d, output logic [7:0] q, output e1); struct packed {logic signed [7:0] x; logic signed [7:0] y;} p; always_ff @(posedge clk) begin p <= '{x: d, y: -signed'(d)}; q <= p.x + p.y; end assign e1 = q != 0; endmodule

@@ -30,6 +30,8 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == mutants ]]; then python3 -I "$RADICE/front/mutants.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == variants ]]; then python3 -I "$RADICE/front/variants.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == standard ]]; then python3 -I "$RADICE/front/standard_check.py" "$modo" "$(( quanti + $1 * seme ))" "$(( quanti + $1 * seme + seme - 1 ))" || esito=1; continue; fi
+  if [[ "$elenco" == table ]]; then python3 -I "$RADICE/front/table.py" "$1/$2" 4 || esito=1; continue; fi
+  if [[ "$elenco" == value ]]; then [[ "$modo" == constants ]] && export EXTRA=1 || unset EXTRA; J=4 python3 -I "$RADICE/front/by_value/$modo.py" "$(( quanti + $1 * seme ))" "$(( quanti + $1 * seme + seme ))" || esito=1; continue; fi
   if [[ "$elenco" == typed ]]; then python3 -I "$RADICE/front/typed_check.py" "$modo" "$(( quanti + $1 * seme ))" "$(( quanti + $1 * seme + seme - 1 ))" || esito=1; continue; fi
   if [[ "$elenco" == other ]]; then   # "other known" or "other COUNT SEED GENERATOR" (COUNT for each part): against Icarus 12, that is only unpacked, not installed
     export ICARUS="$RACC_LAVORO/icarus"

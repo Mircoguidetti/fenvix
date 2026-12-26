@@ -1,0 +1,3 @@
+module tg2 #(parameter N = 128)(input clk, input we, input [6:0] wa, input [31:0] key, look, output logic [6:0] hit, output logic any, output logic [N-1:0] m);
+logic [31:0] cam [N]; logic [N-1:0] val; initial val = 0; always_ff @(posedge clk) if (we) begin cam[wa] <= key; val[wa] <= 1; end
+always_comb for (int i = 0; i < N; i++) m[i] = val[i] && cam[i] == look; always_comb begin hit = 0; for (int i = N - 1; i >= 0; i--) if (m[i]) hit = 7'(i); any = |m; end endmodule

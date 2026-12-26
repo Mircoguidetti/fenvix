@@ -1,0 +1,4 @@
+module cc(input clk, input [15:0] u, input bit [15:0] ub, input signed [7:0] s, input [3:0] n, output e1, e2, e3, e4, e5, output [15:0] o);
+logic signed [15:0] t; assign t = s >>> 2; logic [15:0] g; assign g = u + t;
+typedef struct packed {logic [15:0] addr; logic v;} r_t; r_t r; function automatic r_t mk(input [15:0] b, input signed [7:0] f); return '{addr: b + 16'(f >>> 2), v: 1}; endfunction assign r = mk(u, s); assign e1 = r.addr != g; logic [1:0][15:0] pv; assign pv = '{u + 16'(s >>> 2), 16'd1}; assign e2 = pv[1] != g; r_t [1:0] ra; assign ra = '{'{u + 16'(s >>> 2), 1'b0}, '{16'd3, 1'b1}}; assign e3 = ra[1].addr != g; k x(.r('{u + 16'(s >>> 2), 1'b1}), .o(kk)); wire [15:0] kk; assign e4 = kk != g; assign e5 = 0; assign o = r.addr; endmodule module k(input struct packed {logic [15:0] a; logic v;} r, output [15:0] o); assign o = r.a;
+endmodule

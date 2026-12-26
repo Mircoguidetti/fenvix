@@ -1,0 +1,3 @@
+module pb3(input clk, input [7:0] a, b, input signed [3:0] s, input signed [7:0] t, input [3:0] n, output e1, e2, e3, e4, e5, output [7:0] o);
+logic [3:0][7:0] m; assign m = {a, b, a, b}; logic [7:0] sum; always_comb begin sum = 0; foreach (m[i]) sum = sum + m[i] * i; end assign e1 = sum != 8'(b * 0 + a * 1 + b * 2 + a * 3); logic [1:0][1:0][3:0] w; assign w = {a, b}; logic [7:0] x2; always_comb begin x2 = 0; foreach (w[i, j]) x2 = x2 + (w[i][j] << (i + j)); end assign e2 = x2 != 8'((a[7:4] << 2) + (a[3:0] << 1) + (b[7:4] << 1) + b[3:0]); logic [2:0] cnt; always_comb begin cnt = 0; foreach (w[i,,k]) cnt = cnt + 1; end assign e3 = cnt != 0; assign e4 = $size(w, 3) != 4; assign e5 = $left(m) != 3; assign o = 0;
+endmodule

@@ -1,0 +1,2 @@
+module tg5(input clk, input [511:0] d, input [8:0] s, output logic [511:0] q, output logic [9:0] pc, output logic [8:0] lz); always_ff @(posedge clk) q <= (d << s) | (d >> (10'd512 - s)); 
+always_comb begin pc = 0; for (int i = 0; i < 512; i++) pc += d[i]; end always_comb begin lz = 0; for (int i = 0; i < 512; i++) if (d[i]) lz = 9'(511 - i); end endmodule

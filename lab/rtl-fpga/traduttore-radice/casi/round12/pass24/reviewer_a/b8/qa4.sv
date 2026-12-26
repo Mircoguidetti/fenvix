@@ -1,0 +1,3 @@
+module qa4(input clk, input [7:0] a, b, input signed [3:0] s, input signed [7:0] t, input [3:0] n, output e1, e2, e3, e4, e5, output [7:0] o);
+wire [3:0] i = n; wire [7:0] y = a[i[2:0]] ? a >> i : a << i; assign e1 = y != (a[n[2:0]] ? (n > 7 ? 0 : a >> n[2:0]) : (n > 7 ? 0 : 8'(a << n[2:0]))); wire signed [7:0] z = t >>> n; assign e2 = z != (n > 7 ? {8{t[7]}} : 8'($signed({{8{t[7]}}, t}) >>> n[2:0])); wire [7:0] w = t >>> s; assign e3 = w != (s < 0 ? {8{t[7]}} : 8'($signed({{8{t[7]}}, t}) >>> n) & 8'hff) && s >= 0 && w != 8'($signed({{8{t[7]}}, t}) >>> s[2:0]); assign e4 = s < 0 && w != {8{t[7]}}; assign e5 = 0; assign o = 0;
+endmodule

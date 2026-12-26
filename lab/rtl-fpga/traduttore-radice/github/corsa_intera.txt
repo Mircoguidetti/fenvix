@@ -19,6 +19,10 @@ standard early 311290000 12
 standard default 311295000 30
 standard twice 311220000 30
 standard truth 311230000 30
+table all
+value constants 335000000 30
+value running 335100000 30
+value functions 335200000 30
 typed all 311500000 150
 fuzz 6000 311300000 r_whole
 fuzz 6000 311400000 r_forms

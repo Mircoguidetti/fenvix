@@ -1,0 +1,1 @@
+module b2(input clk, input [15:0] a, b, output logic [16:0] q, r, output e1); typedef struct packed {logic [16:0] sum; logic [16:0] avg; logic c;} t; t x; assign x = '{sum: a + b, avg: 17'(a + b) >> 1, c: a > b}; logic [16:0] s1, s2; assign s1 = a + b; assign s2 = 17'(a + b) >> 1; assign q = x.avg; assign r = s2; assign e1 = x.sum != s1 || x.avg != s2; endmodule

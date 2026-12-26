@@ -1,0 +1,1 @@
+module min_pos(input clk, input [15:0] base, input signed [7:0] off, output [16:0] o, right); typedef struct packed {logic we; logic [15:0] addr;} req_t; req_t r; assign r = '{1'b1, base + 16'(off >>> 2)}; assign o = r; assign right = {1'b1, base + 16'(off >>> 2)}; endmodule

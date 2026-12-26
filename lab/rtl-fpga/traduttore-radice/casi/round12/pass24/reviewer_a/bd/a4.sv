@@ -1,0 +1,1 @@
+module a4(input clk, input [7:0] d, input [1:0] s, output logic [7:0] q, output e1); wire [7:0] m [4]; assign m = '{d, ~d, d + 8'd1, 8'd0}; assign q = m[s]; assign e1 = q != (s == 0 ? d : s == 1 ? ~d : s == 2 ? 8'(d + 1) : 0); endmodule

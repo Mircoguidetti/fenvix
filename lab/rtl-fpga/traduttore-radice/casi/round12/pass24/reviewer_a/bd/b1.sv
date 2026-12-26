@@ -1,0 +1,1 @@
+module b1(input clk, input [15:0] base, input signed [15:0] imm, output logic [15:0] q, r, output e1); typedef struct packed {logic [15:0] addr; logic [2:0] size;} req_t; req_t rq; always_ff @(posedge clk) rq <= '{addr: base + (signed'(imm) >>> 2) , size: 3'd1}; always_ff @(posedge clk) r <= base + (signed'(imm) >>> 2); assign q = rq.addr; assign e1 = q != r; endmodule

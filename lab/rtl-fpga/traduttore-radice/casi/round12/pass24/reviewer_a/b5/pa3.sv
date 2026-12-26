@@ -1,0 +1,3 @@
+module pa3(input clk, input [7:0] a, b, input signed [3:0] s, input signed [7:0] t, input [3:0] n, output e1, e2, e3, e4, e5, output [7:0] o);
+logic [3:0] x [0:3], y [3:0]; always_comb begin y[3] = a[7:4]; y[2] = a[3:0]; y[1] = b[7:4]; y[0] = b[3:0]; x = y; end assign e1 = {x[0], x[1], x[2], x[3]} != {a, b}; logic [3:0] z [2:5]; assign z = x; assign e2 = z[2] != a[7:4] || z[5] != b[3:0]; sar q(.i(y), .e(e3)); wire k; assign k = x == y; assign e4 = !k; logic [3:0] w [2]; assign w = y[2:1]; assign e5 = w[0] != a[3:0] || w[1] != b[7:4]; assign o = 0; endmodule module sar(input [3:0] i [0:3], output e); wire [3:0] c = i[0]; assign o = 0; assign e = 0;
+endmodule

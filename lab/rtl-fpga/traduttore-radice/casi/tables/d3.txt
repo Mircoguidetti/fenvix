@@ -1,0 +1,6 @@
+function automatic logic [15:0] f@(inout logic [15:0] q); q++; return q; endfunction logic [15:0] z; always_comb begin z = a; y = z + f@(z); end assign e = a + a + 1;
+function automatic logic [15:0] f@(inout logic [15:0] q); q++; return q; endfunction logic [15:0] z; always_comb begin z = a; y = f@(z) - f@(z); end assign e = 16'hffff;
+function automatic logic [15:0] f@(input logic q); z = z + 1; return z; endfunction logic [15:0] z; always_comb begin z = a; y = z + f@(c); end assign e = a + a + 1;
+function automatic logic [15:0] f@(output logic [15:0] q); q = 5; return 1; endfunction logic [15:0] z; always_comb begin z = a; y = z + f@(z); end assign e = a + 1;
+function automatic logic [15:0] f@(ref logic [15:0] q); q = 5; return 1; endfunction logic [15:0] z; always_comb begin z = a; y = z + f@(z); end assign e = a + 1;
+function automatic logic [15:0] f@(inout logic [15:0] q); q++; return q; endfunction logic [15:0] z; always_comb begin z = a; if (z == f@(z)) y = 1; else y = 0; end assign e = 0;

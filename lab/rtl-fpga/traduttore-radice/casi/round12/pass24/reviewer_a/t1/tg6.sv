@@ -1,0 +1,2 @@
+module tg6(input clk, we0, we1, input [4:0] wa0, wa1, input [31:0] wd0, wd1, input [4:0] ra [6], output logic [31:0] rd [6]); logic [31:0] rf [32]; always_ff @(posedge clk) begin if (we0 && wa0 != 0) rf[wa0] <= wd0; if (we1 && wa1 != 0) rf[wa1] <= wd1; end
+always_comb foreach (rd[i]) rd[i] = ra[i] == 0 ? 0 : (we1 && wa1 == ra[i]) ? wd1 : (we0 && wa0 == ra[i]) ? wd0 : rf[ra[i]]; endmodule

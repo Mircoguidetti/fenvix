@@ -1,0 +1,3 @@
+module y1 #(parameter int unsigned DEPTHS [3] = '{4, 8, 16}, parameter bit [2:0] EN = 3'b101)(input clk, input [7:0] d, output logic [7:0] o, output e1);
+function automatic int unsigned tot(); tot = 0; for (int i = 0; i < 3; i++) if (EN[i]) tot += DEPTHS[i]; endfunction function automatic int unsigned off(input int k); off = 0; for (int i = 0; i < k; i++) off += DEPTHS[i]; endfunction
+localparam int T = tot(); assign e1 = T != 20 || off(2) != 12; logic [T-1:0][7:0] m; for (genvar i = 0; i < 3; i++) if (EN[i]) begin : g localparam int O = off(i); always_ff @(posedge clk) m[O % T] <= d + i; end assign o = m[0]; endmodule

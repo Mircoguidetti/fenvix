@@ -1,0 +1,1 @@
+module z4(input clk, input [7:0] d, output logic [7:0] o, output e1); logic [7:0] x; assign x = 8'h11; logic [7:0] r; always_comb begin : bl o = x + d; begin : in automatic logic [7:0] y = x; logic [7:0] x; x = 3; r = x + y; end end assign e1 = r != 8'h14; endmodule
