@@ -32,6 +32,8 @@ case $c in
   stadi) want=unproved; reason="gli stadi non sono 14 in 1 core del circuito finito";;
   coda_ignota) copy=yes; reason="afi_coda|contata di 512 posti in 11 core su 12";;          # the pointer of a core has another name
   coda_nascosta) want=unproved; reason="la coda degli invii è scritta solo per 11 core su 12";;      # a queue of 64 behind four other forms
+  corsia) want=unproved; reason="la corsia non è quella chiesta (0): contate 8 9 URAM e registri; errore nei rapporti: corsia|il circuito non ha la corsia chiesta: non deve esserci";;      # a lane that nobody asked for
+  corsia_ignota) want=unproved; reason="la corsia del circuito finito non è stata contata";;
   forma) copy=yes; reason="rapporti_errore|forma|il circuito non ha la forma chiesta, 12 core"; export FORMA=sbagliata;;      # the mailbox elsewhere: the values are the same
   dopo) copy=yes; reason="afi_pacchetto|la build si è fermata (codice 1) dopo aver scritto il circuito finito";;
   copia) reason="afi_copia|NON riuscita (codice 1): resta il file in chiaro, già salvo";;

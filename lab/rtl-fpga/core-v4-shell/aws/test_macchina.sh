@@ -7,7 +7,7 @@
 # ls-files, dnf, shutdown, poweroff. I finti scrivono DCP e rapporti finti secondo il caso.
 # Uso: bash test_macchina.sh [caso ...]   (senza argomenti tutti i casi)
 set -uo pipefail
-read -r CX CY PAROLE MASCHERA MHZ CODA CASSETTA STADI <<<"${TAGLIA:-4 2 32768 41}"; MHZ=${MHZ:-187.5}; CODA=${CODA:-256}; CASSETTA=${CASSETTA:-lut}; STADI=${STADI:-5}; MASCHERA="2048'h$MASCHERA"
+read -r CX CY PAROLE MASCHERA MHZ CODA CASSETTA STADI CORSIA <<<"${TAGLIA:-4 2 32768 41}"; MHZ=${MHZ:-187.5}; CODA=${CODA:-256}; CASSETTA=${CASSETTA:-lut}; STADI=${STADI:-5}; CORSIA=${CORSIA:-1}; MASCHERA="2048'h$MASCHERA"
 QUI=$(cd "$(dirname "$0")" && pwd); RADICE=$(cd "$QUI/../../../.." && pwd)
 COMMIT=c0671419010779e0ebcc136987ba2c8fd167b063
 BASE=${FNX_KIT_BASE:-/tmp/p10/af-p10}
@@ -126,13 +126,14 @@ proc report_route_status {args} {
   if {[set i [lsearch $args -file]] >= 0} { set fd [open [lindex $args $i+1] w]; puts $fd "  # of routable nets... : 9 :"; close $fd; return }
   return [expr {[lindex $args end] eq "ROUTED_FULLY"}] }
 proc get_cells {args} { set r {}
-  foreach n {u_passo/t_reg u_raccolta/riga_reg g_core\[0\].u_core/cas_q_reg g_core\[0\].u_core/st_val_reg\[2\]} { lappend r WRAPPER/CL/u_fnx/u_m/u_m4/$n }
+  foreach n [list u_passo/t_reg u_raccolta/riga_reg {g_core[0].u_core/cas_q_reg} "g_core\[0\].u_core/st_val_reg\[[expr {[misura L] < 5 ? 2 : 3}]\]"] { lappend r WRAPPER/CL/u_fnx/u_m/u_m4/$n }
   set m 0x[misura MEM_MASK]; set dati [expr {max(1, [misura W] / 16384)}]
   for {set k 0} {$k < [misura NX] * [misura NY]} {incr k} {
     lappend r "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core/im_reg_uram_0"
     set c "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core"; lappend r $c/cas_reg_[expr {([misura CAS_STYLE] eq {"block"}) != [file exists $::T/forma_sbagliata] ? {bram} : {lutram}}]_0 $c/xf_reg_lutram_0 "$c/x_w_reg\[[expr {[misura XF] == 256 ? 8 : 9}]\]"
     set u [expr {[misura L] - 1}]; lappend r [expr {$u == 2 ? "$c/st_val_reg\[2\]\[3\]" : "$c/g_st\[$u\].st_val_reg\[$u\]\[3\]"}]
     for {set j 0} {(($m >> $k) & 1) && $j < $dati} {incr j} { lappend r "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core/g_mem.mem_reg_uram_$j" } }
+  if {[misura LANE] != [file exists $::T/corsia_sbagliata]} { lappend r WRAPPER/CL/u_fnx/u_m/u_m4/g_lane.u_lane/left_reg; for {set j 0} {$j < 8} {incr j} { lappend r "WRAPPER/CL/u_fnx/u_m/u_m4/g_lane.u_lane/g_slot\[$j\].im_reg_uram_0" } }
   return [linsert $r 0 WRAPPER/CL/u_exchange/u_x/u_send/st_reg WRAPPER/IO_SHIM/x_reg] }
 proc get_pins {args} { return pin }
 proc get_timing_paths {args} { return [expr {[lindex $args [expr {[lsearch $args -from] + 1}]] eq {clk_main_a0} ? {s2} : {s1}}] }
@@ -179,7 +180,7 @@ mkdir -p $T/sistema; for d in /usr/local/bin /usr/bin /bin; do for f in $d/*; do
 # $1 nome; variabili: REPO (radice da cui copiare i file), MODO_SIM, MODO_BUILD, PY (nuovo|vecchio), LFS (ok|puntatori),
 # DNF (ok|fallisce), SENZA_WGET (0|1), SOLO_SIM (0|1), SHA_SBAGLIATO (0|1)
 corri() {
-  local n=$1; C=$T/caso-$n; okc=1; rm -rf $C $T/af $T/*.log $T/modo_* $T/py_vecchio $T/lfs_puntatori $T/dnf_fallisce $T/dnf_lento $T/curl_lento $T/rapporti_lento $T/vincoli_sbagliati $T/forma_sbagliata $T/pid_finti $T/top.xsim.f $T/waves_usato.tcl
+  local n=$1; C=$T/caso-$n; okc=1; rm -rf $C $T/af $T/*.log $T/modo_* $T/py_vecchio $T/lfs_puntatori $T/dnf_fallisce $T/dnf_lento $T/curl_lento $T/rapporti_lento $T/vincoli_sbagliati $T/forma_sbagliata $T/corsia_sbagliata $T/pid_finti $T/top.xsim.f $T/waves_usato.tcl
   rm -f $T/vecchio/python3.11; printf '#!/bin/bash\ncase "$*" in *version_info*) echo 3.6; exit 0;; esac\nexec /usr/bin/python3 "$@"\n' > $T/vecchio/python3.11; chmod +x $T/vecchio/python3.11
   rm -f $T/sistema/wget
   mkdir -p $C/fnx; cp -a $BASE $T/af
@@ -193,10 +194,11 @@ corri() {
   [ "${IP_ASSENTI:-0}" = 1 ] && rm -f $T/af/hdk/common/ip/VIVADO_VERSION
   [ "${VINCOLI:-}" = sbagliati ] && touch $T/vincoli_sbagliati
   [ "${FORMA:-}" = sbagliata ] && touch $T/forma_sbagliata
+  [ "${CORSIA_FINTA:-}" = sbagliata ] && touch $T/corsia_sbagliata
   [ "${RAPPORTI:-}" = lento ] && touch $T/rapporti_lento
   local R=${REPO:-$RADICE}
   local SORG=$R; [ "${CURL:-}" = lento ] && { touch $T/curl_lento; SORG=""; echo $R > $T/repo_curl; }
-  HOME=$C/home FNX_CORE_X=$CX FNX_CORE_Y=$CY FNX_PAROLE=$PAROLE FNX_MASCHERA=$MASCHERA FNX_MHZ=$MHZ FNX_CODA=$CODA FNX_CASSETTA=$CASSETTA FNX_STADI=$STADI FNX_SHA=0123456789abcdef FNX_LOCALE=$R FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \
+  HOME=$C/home FNX_CORE_X=$CX FNX_CORE_Y=$CY FNX_PAROLE=$PAROLE FNX_MASCHERA=$MASCHERA FNX_MHZ=$MHZ FNX_CODA=$CODA FNX_CASSETTA=$CASSETTA FNX_STADI=$STADI FNX_CORSIA=$CORSIA FNX_SHA=0123456789abcdef FNX_LOCALE=$R FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \
     bash $R/lab/rtl-fpga/core-v4-shell/aws/lancia.sh > $C/lancia.out 2>&1 || { echo "FALLITO ($n): lancia.sh: $(tail -2 $C/lancia.out)"; ok=0; okc=0; return; }
   local UD=$(sed -n 's/^solo user-data: //p' $C/lancia.out)
   [ -n "${REPO:-}" ] && [ "${SHA_SBAGLIATO:-0}" = 1 ] && echo "# cambiato dopo lancia.sh" >> $R/lab/rtl-fpga/core-v4-shell/aws/sulla_macchina.sh
@@ -214,14 +216,14 @@ non_ha() { grep -qF -- "$2" <<<"$CONS" && { echo "ERRATO ($1): c'è $2"; ok=0; o
 righe_giuste() { local a v; a=$(grep -a 'FNX|FINE|' <<<"$CONS" | sed -n 's/.*|righe=\([0-9]*\)|.*/\1/p'); v=$(grep -c '^FNX|' <<<"$CONS")
   [ -n "$a" ] && [ "$a" = "$v" ] || { echo "ERRATO ($1): righe=$a nella riga FINE, $v sulla console"; ok=0; okc=0; }; }
 verdict() { local want A=$RADICE/lab/rtl-fpga/core-v4-shell
-  case $1 in tempi|fino_opt|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file|vincoli|mmcm|memoria|uccisa) want='SENZA NUMERI';; rapporti_tempo|rotta|mmcm_cascata|forma) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
+  case $1 in tempi|fino_opt|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file|vincoli|mmcm|memoria|uccisa) want='SENZA NUMERI';; rapporti_tempo|rotta|mmcm_cascata|forma|corsia) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
   cp $C/console $C/console-x.txt
   got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
   # the table of regola.py is for 64 cores: with another number only the clocks, even when Vivado stops before there is a circuit to count
   [ $((CX*CY)) != 64 ] && [[ $want = V4 || $want = 'NON RIESCE' ]] && want='NON SI DECIDE NIENTE CON LA TABELLA'
   grep -q "^$want: " <<<"$got" || { echo "WRONG ($1): expected $want, regola.py says: $got"; ok=0; okc=0; }; }
 fatto() { verdict $1; [ $okc = 1 ] && echo "caso $1: ok" || echo "caso $1: FALLITO"; }
-VUOLE=" ${*:-tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta vincoli memoria uccisa forma mmcm mmcm_cascata py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file_tempo file} "
+VUOLE=" ${*:-tutto passa tempi rapporti_tempo violata fino_phys_opt fino_opt rotta vincoli memoria uccisa forma corsia mmcm mmcm_cascata py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file_tempo file} "
 vuole() { [[ "$VUOLE" == *" $1 "* || "$VUOLE" == *" tutto "* ]] && [ "$1" != tutto ]; }
 
 if vuole passa; then corri passa
@@ -240,10 +242,11 @@ if vuole passa; then corri passa
   read -r N CON D <<<"$(python3 -c 'import sys; x, y, w = map(int, sys.argv[1:4]); print(x * y, bin(int(sys.argv[4][6:], 16)).count("1"), max(1, w // 16384))' $CX $CY $PAROLE $MASCHERA)"
   ha passa "FNX|taglia|$CX x $CY core|$PAROLE parole|maschera ${MASCHERA#*h}"
   ha passa "FNX|taglia_costruita|chiesti $N core, $CON con la memoria di $PAROLE parole|contati $N core, $CON con la memoria, $((N + CON*D)) URAM"
-  ha passa "FNX|forma|coda $CODA|cassetta $CASSETTA|stadi $STADI"; f="coda $CODA in lut, cassetta in $CASSETTA, $STADI stadi"; ha passa "FNX|forma_costruita|chiesta: $f|contati: $N core con $f"
+  ha passa "FNX|forma|coda $CODA|cassetta $CASSETTA|stadi $STADI|corsia $CORSIA"; f="coda $CODA in lut, cassetta in $CASSETTA, $STADI stadi"; ha passa "FNX|forma_costruita|chiesta: $f|contati: $N core con $f"
+  ha passa "FNX|corsia_costruita|chiesta: $CORSIA|contati: $((8*CORSIA)) URAM, $((9*CORSIA)) registri e memorie"
   ha passa "FNX|memoria_vivado|build|picco scritto da Vivado, MB: 41234|libera al minimo durante la build, MB: "; non_ha passa "non letta|"; non_ha passa "memoria_finita"
   ULTIMI=(alu=1 " stadi=$N"); [ $STADI = 3 ] && ULTIMI=(alu=$((N+1)) "")      # the last stage of a core that has 3 is the end of the ALU
-  ha passa "FNX|pezzi|${ULTIMI[0]} cassetta=$((N+1)) coda=$((2*N)) memoria=$((CON*D)) passo=1 programma=$N raccolta=1${ULTIMI[1]}"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|clock=$(LC_ALL=C printf %.1f $MHZ)|S=179.1|oggi=179.1|scambio=179.1|memoria=179.1|host=?|aws=250.0|passaggio=ok|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"
+  ha passa "FNX|pezzi|${ULTIMI[0]} cassetta=$((N+1)) coda=$((2*N))$([ $CORSIA = 0 ] || echo " corsia=1") memoria=$((CON*D)) passo=1 programma=$((N + 8*CORSIA)) raccolta=1${ULTIMI[1]}"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|clock=$(LC_ALL=C printf %.1f $MHZ)|S=179.1|oggi=179.1|scambio=179.1|memoria=179.1|host=?|aws=250.0|passaggio=ok|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"
   ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"
   ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"
   [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_exchange; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }
@@ -289,6 +292,8 @@ if vuole uccisa; then MODO_BUILD=uccisa corri uccisa   # ucciso da altro: non è
   ha uccisa "FNX|build|codice_1|"; ha uccisa "Vivado exited with status "; non_ha uccisa "memoria_finita"; righe_giuste uccisa; fatto uccisa; fi
 if vuole forma; then FORMA=sbagliata corri forma   # Vivado non segue il consiglio e mette la cassetta altrove
   ha forma "FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, $((CX*CY)) core: core 0: coda $CODA in lut, cassetta in "; righe_giuste forma; fatto forma; fi
+if vuole corsia; then CORSIA_FINTA=sbagliata corri corsia   # il circuito finito ha la corsia quando non è chiesta, o non ce l'ha quando è chiesta
+  ha corsia "FNX|rapporti_errore|corsia|il circuito non ha la corsia chiesta: "; non_ha corsia "FNX|rapporti_errore|forma|"; righe_giuste corsia; fatto corsia; fi
 if vuole vincoli; then VINCOLI=sbagliati corri vincoli   # il controllo dei due clock ferma Vivado: si legge perché, e non conta come tentativo
   ha vincoli "FNX|passaggio|FNXK CROSSING WRONG (after the synthesis): the cores have 0 clocks"; ha vincoli "FNX|build|codice_1|"; righe_giuste vincoli; fatto vincoli; fi
 if vuole mmcm; then MODO_BUILD=mmcm corri mmcm   # il generatore del clock che non si piazza non dice niente sul core

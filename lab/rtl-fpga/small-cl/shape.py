@@ -38,7 +38,7 @@ def differences(top=os.path.join(LAB, 'core-v4-shell', 'rtl', 'fnx_cl_f2.sv')):
 def exports():
     return {'FNX_CORE_X': SHAPE['NX'], 'FNX_CORE_Y': SHAPE['NY'], 'FNX_PAROLE': SHAPE['W'], 'FNX_MASCHERA': f"2048'h{SHAPE['MEM_MASK']}", 'FNX_MHZ': SHAPE['MHZ'],
             'FNX_CODA': SHAPE['XF'], 'FNX_CASSETTA': 'bram',                       # where the mailbox is changes no cycle
-            'FNX_STADI': SHAPE['L']}
+            'FNX_STADI': SHAPE['L'], 'FNX_CORSIA': 0}                               # the small machine has no lane
 
 
 def header():
