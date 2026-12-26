@@ -240,7 +240,7 @@ if vuole passa; then corri passa
   read -r N CON D <<<"$(python3 -c 'import sys; x, y, w = map(int, sys.argv[1:4]); print(x * y, bin(int(sys.argv[4][6:], 16)).count("1"), max(1, w // 16384))' $CX $CY $PAROLE $MASCHERA)"
   ha passa "FNX|taglia|$CX x $CY core|$PAROLE parole|maschera ${MASCHERA#*h}"
   ha passa "FNX|taglia_costruita|chiesti $N core, $CON con la memoria di $PAROLE parole|contati $N core, $CON con la memoria, $((N + CON*D)) URAM"
-  ha passa "FNX|forma|coda $CODA|cassetta $CASSETTA|stadi $STADI"; f="$STADI stadi, coda $CODA in lut, cassetta in $CASSETTA"; ha passa "FNX|forma_costruita|chiesta: $f|contati: $N core con $f"
+  ha passa "FNX|forma|coda $CODA|cassetta $CASSETTA|stadi $STADI"; f="coda $CODA in lut, cassetta in $CASSETTA, $STADI stadi"; ha passa "FNX|forma_costruita|chiesta: $f|contati: $N core con $f"
   ha passa "FNX|memoria_vivado|build|picco scritto da Vivado, MB: 41234|libera al minimo durante la build, MB: "; non_ha passa "non letta|"; non_ha passa "memoria_finita"
   ULTIMI=(alu=1 " stadi=$N"); [ $STADI = 3 ] && ULTIMI=(alu=$((N+1)) "")      # the last stage of a core that has 3 is the end of the ALU
   ha passa "FNX|pezzi|${ULTIMI[0]} cassetta=$((N+1)) coda=$((2*N)) memoria=$((CON*D)) passo=1 programma=$N raccolta=1${ULTIMI[1]}"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|clock=$(LC_ALL=C printf %.1f $MHZ)|S=179.1|oggi=179.1|scambio=179.1|memoria=179.1|host=?|aws=250.0|passaggio=ok|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"
@@ -288,7 +288,7 @@ if vuole memoria; then MODO_BUILD=memoria corri memoria   # il sistema ferma Viv
 if vuole uccisa; then MODO_BUILD=uccisa corri uccisa   # ucciso da altro: non è la memoria
   ha uccisa "FNX|build|codice_1|"; ha uccisa "Vivado exited with status "; non_ha uccisa "memoria_finita"; righe_giuste uccisa; fatto uccisa; fi
 if vuole forma; then FORMA=sbagliata corri forma   # Vivado non segue il consiglio e mette la cassetta altrove
-  ha forma "FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, $((CX*CY)) core: core 0: $STADI stadi, coda $CODA in lut, cassetta in "; righe_giuste forma; fatto forma; fi
+  ha forma "FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, $((CX*CY)) core: core 0: coda $CODA in lut, cassetta in "; righe_giuste forma; fatto forma; fi
 if vuole vincoli; then VINCOLI=sbagliati corri vincoli   # il controllo dei due clock ferma Vivado: si legge perché, e non conta come tentativo
   ha vincoli "FNX|passaggio|FNXK CROSSING WRONG (after the synthesis): the cores have 0 clocks"; ha vincoli "FNX|build|codice_1|"; righe_giuste vincoli; fatto vincoli; fi
 if vuole mmcm; then MODO_BUILD=mmcm corri mmcm   # il generatore del clock che non si piazza non dice niente sul core

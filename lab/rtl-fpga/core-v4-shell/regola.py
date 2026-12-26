@@ -471,7 +471,7 @@ def check_runs():
         assert 'ne ha 324.' in from_run(run(asked(18, 18).replace(old, new) + stopped + 'ERROR: [Place 30-487] x'), '1'), (old, new)
     wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|taglia|il circuito non ha la taglia chiesta: core 1: URAM 1+2, attese 1+0\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
     assert 'NON SI DECIDE NIENTE: core' in wrong and 'strada B' not in wrong, wrong
-    wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, 1 core: core 1: 14 stadi, coda 256 in lut, cassetta in lut\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
+    wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, 1 core: core 1: coda 256 in lut, cassetta in lut, 14 stadi\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
     assert 'NON SI DECIDE NIENTE: gli stadi' in wrong and 'strada B' not in wrong, wrong
     for what, said in (('forma', 'gli stadi'), ('taglia', 'core, memorie')):          # also when the circuit is whole: the reason is this, not a failed search
         wrong = from_run(run(asked(18, 18) + f'FNX|rapporti_errore|{what}|il circuito non ha la {what} chiesta\n' + final + numbers('190.0', routed, errors=1)), '1')

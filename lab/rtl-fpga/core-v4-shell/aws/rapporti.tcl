@@ -310,12 +310,12 @@ proc forma {} {
   foreach k [lsort -integer [array names core]] {
     foreach m {cas xf} { set $m {}; foreach x {bram lut registri uram} { if {[info exists dove($k,$m,$x)]} { lappend $m $x } }; set $m [expr {[llength [set $m]] ? [join [set $m] +] : {assente}}] }
     set posti [expr {[info exists punta($k)] ? 1 << $punta($k) : {?}}]
-    set f "[expr {[info exists ultimo($k)] ? $ultimo($k) + 1 : {?}}] stadi, coda $posti in $xf, cassetta in $cas"
+    set f "coda $posti in $xf, cassetta in $cas, [expr {[info exists ultimo($k)] ? $ultimo($k) + 1 : {?}}] stadi"
     incr quanti($f)
-    if {$f ne "$stadi stadi, coda $coda in lut, cassetta in $cassetta"} { lappend male "core $k: $f" }
+    if {$f ne "coda $coda in lut, cassetta in $cassetta, $stadi stadi"} { lappend male "core $k: $f" }
   }
   set r {}; foreach f [lsort [array names quanti]] { lappend r "$quanti($f) core con $f" }
-  puts "FNX|forma_costruita|chiesta: $stadi stadi, coda $coda in lut, cassetta in $cassetta|contati: [join [lrange $r 0 3] {; }]"
+  puts "FNX|forma_costruita|chiesta: coda $coda in lut, cassetta in $cassetta, $stadi stadi|contati: [join [lrange $r 0 3] {; }]"
   if {[llength $male]} { error "il circuito non ha la forma chiesta, [llength $male] core: [join [lrange $male 0 1] {; }]" }
 }
 

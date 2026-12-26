@@ -517,22 +517,22 @@ def forme(pezzo, percorsi, tcl=TCL):
             (dict.fromkeys(di(0, 'cas'), 'FDRE'), '256 lut', f'3 core con {giusta}; 1 core con coda 256 in lut, cassetta in registri', 'chiesta, 1 core: core 0: '),
             (dict.fromkeys(di(0, 'cas') + di(0, 'x_w'), 'LUT6'), '256 lut', f'3 core con {giusta}; 1 core con coda ? in lut, cassetta in assente', 'chiesta, 1 core: core 0: '),
             # the stages: all of them longer (the last two as Vivado writes them) or shorter, one core only, and not one register left
-            (stadio(12, *tutti) | stadio(13, *tutti), '256 lut 14', f'4 core con 14 stadi, {giusta}', ''),
-            (corti(*tutti), '256 lut 3', f'4 core con 3 stadi, {giusta}', ''),
-            ({}, '256 lut 14', f'4 core con 5 stadi, {giusta}', f'chiesta, 4 core: core 0: 5 stadi, {giusta}'),
-            (stadio(12, *tutti) | stadio(13, *tutti), '256 lut 5', f'4 core con 14 stadi, {giusta}', f'chiesta, 4 core: core 0: 14 stadi, {giusta}'),
-            (stadio(5, 2), '256 lut 5', f'3 core con 5 stadi, {giusta}; 1 core con 6 stadi, {giusta}', f'chiesta, 1 core: core 2: 6 stadi, {giusta}'),
-            (corti(1), '256 lut 5', f'1 core con 3 stadi, {giusta}; 3 core con 5 stadi, {giusta}', f'chiesta, 1 core: core 1: 3 stadi, {giusta}'),
-            (senza(3), '256 lut 5', f'3 core con 5 stadi, {giusta}; 1 core con ? stadi, {giusta}', f'chiesta, 1 core: core 3: ? stadi, {giusta}'),
+            (stadio(12, *tutti) | stadio(13, *tutti), '256 lut 14', f'4 core con {giusta}, 14 stadi', ''),
+            (corti(*tutti), '256 lut 3', f'4 core con {giusta}, 3 stadi', ''),
+            ({}, '256 lut 14', f'4 core con {giusta}, 5 stadi', f'chiesta, 4 core: core 0: {giusta}, 5 stadi'),
+            (stadio(12, *tutti) | stadio(13, *tutti), '256 lut 5', f'4 core con {giusta}, 14 stadi', f'chiesta, 4 core: core 0: {giusta}, 14 stadi'),
+            (stadio(5, 2), '256 lut 5', f'3 core con {giusta}, 5 stadi; 1 core con {giusta}, 6 stadi', f'chiesta, 1 core: core 2: {giusta}, 6 stadi'),
+            (corti(1), '256 lut 5', f'1 core con {giusta}, 3 stadi; 3 core con {giusta}, 5 stadi', f'chiesta, 1 core: core 1: {giusta}, 3 stadi'),
+            (senza(3), '256 lut 5', f'3 core con {giusta}, 5 stadi; 1 core con {giusta}, ? stadi', f'chiesta, 1 core: core 3: {giusta}, ? stadi'),
             *(({}, x, '', 'forma chiesta non passata') for x in ('128 lut 5', '256 LUT 5', '256', '256 lut', '256 lut 2', '256 lut 15', '256 lut 05', '256 lut x'))):
         # what is written above without the stages has 5 of them, asked and built
-        cinque = lambda x: re.sub(r'(core con |core \d: )(?=coda)', r'\g<1>5 stadi, ', x)
+        cinque = lambda x: re.sub(r'(cassetta in [a-z+]+)(?!.* stadi)', r'\g<1>, 5 stadi', x)
         contati, detto = cinque(contati), cinque(detto)
         chiesta += ' 5' * (chiesta in ('256 lut', '512 lut', '256 bram', '512 bram') and detto != 'forma chiesta non passata')
         righe = corri(cell | in_piu, percorsi, tcl=tcl, forma=chiesta)
         male = [x.partition('|forma|')[2] for x in righe if x.startswith('FNX|rapporti_errore|forma|')]
         coda, cassetta, stadi = (chiesta.split() + ['', ''])[:3]
-        assert [x for x in righe if x.startswith('FNX|forma_costruita|')] == [f'FNX|forma_costruita|chiesta: {stadi} stadi, coda {coda} in lut, cassetta in {cassetta}|contati: {contati}'] * bool(contati), (chiesta, righe)
+        assert [x for x in righe if x.startswith('FNX|forma_costruita|')] == [f'FNX|forma_costruita|chiesta: coda {coda} in lut, cassetta in {cassetta}, {stadi} stadi|contati: {contati}'] * bool(contati), (chiesta, righe)
         assert len(male) == bool(detto) and detto in ''.join(male) and ended(righe) == ('unreadable' if detto else None), (detto, male)
 
 
