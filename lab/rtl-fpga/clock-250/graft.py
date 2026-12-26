@@ -146,21 +146,35 @@ def graft(lab):
                 wrong.append(f'{name}: this text is there {text.count(old)} times, not once: {old}')
             text = text.replace(old, new)
         out[name] = text
+    mine, theirs = (os.path.join(x, 'make_bridge.py') for x in (HERE, os.path.join(lab, 'clock-250')))
+    if not os.path.exists(theirs) or open(mine, 'rb').read() != open(theirs, 'rb').read():
+        wrong.append('clock-250/make_bridge.py, which will write the bridge, is not there or is not the one beside this program')
     # the fourth file, the bridge, is written by two programs of TREE: here they are tried with the texts that they will have. First, because this program writes only if everything fits
     now = "import sys, fai_ponte; sys.path.insert(0, sys.argv[1]); import make_bridge; t = fai_ponte.fai(); make_bridge.shorter(t); sys.exit(open(fai_ponte.MIO).read() != t and 'rtl/fnx4_cl.sv is not the one of fai_ponte.py')"
-    for folder, what in (('core-v4-shell', ['-c', now, HERE]), ('cl-v4-exchange', ['-c', "import make_rtl; make_rtl.check()"])):
+    for folder, what in (('core-v4-shell', ['-c', now, HERE]), ('cl-v4-exchange', ['-c', "import sys, make_rtl; sys.exit('; '.join(make_rtl.check()) or None)"])):
         r = subprocess.run([sys.executable, *what], cwd=os.path.join(lab, folder), capture_output=True, text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
         if r.returncode:
             wrong.append(f'{folder}: {r.stderr.strip().splitlines()[-1]}')
     if wrong:
         raise SystemExit('nothing written.\n' + '\n'.join(wrong))
-    for f, place in PLACE.items():
-        shutil.copy(os.path.join(HERE, 'rtl', f), os.path.join(lab, place, f))
-    for name, text in out.items():
-        with open(os.path.join(lab, name), 'w', encoding='utf-8') as f:
-            f.write(text)
-    for program in ('core-v4-shell/fai_ponte.py', 'cl-v4-exchange/make_rtl.py'):
-        subprocess.run([sys.executable, os.path.join(lab, program)], check=True, stdout=subprocess.DEVNULL)
+    before = {}                                                      # whatever happens from here on, all the files or none
+    for name in [*(f'{place}/{f}' for f, place in PLACE.items()), *out, 'core-v4-shell/rtl/fnx4_cl.sv', 'cl-v4-exchange/sources.txt']:
+        with open(os.path.join(lab, name), 'rb') as f:
+            before[name] = f.read()
+    try:
+        for f, place in PLACE.items():
+            shutil.copy(os.path.join(HERE, 'rtl', f), os.path.join(lab, place, f))
+        for name, text in out.items():
+            with open(os.path.join(lab, name), 'w', encoding='utf-8') as f:
+                f.write(text)
+        for program in ('core-v4-shell/fai_ponte.py', 'cl-v4-exchange/make_rtl.py'):
+            subprocess.run([sys.executable, os.path.join(lab, program)], check=True, stdout=subprocess.DEVNULL)
+    except BaseException:
+        for name, data in before.items():
+            with open(os.path.join(lab, name), 'wb') as f:
+                f.write(data)
+        print('stopped half way: every file is again as it was', file=sys.stderr)
+        raise
 
 
 if __name__ == '__main__':

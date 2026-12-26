@@ -1,4 +1,4 @@
-# side_by_side.py --faults: collection and bridge from run 51949730532, the delivery with the faults of size from run 51953975524
+# side_by_side.py --faults: collection and bridge from run 51949730532 on GitHub; the delivery here, 26/12/2026
 ok    collection, fault, a place more than there are in the queue: 20 cores, DT 2: WRONG at 2581: the values taken from the queues
 ok    collection, fault, only four places used: 20 cores, DT 2: WRONG at 2585: the values taken from the queues
 ok    collection, fault, the last step is not known: 20 cores, DT 2: WRONG at 4547: the values taken from the queues
@@ -41,6 +41,39 @@ ok    collection, fault, the queue of the lots to send has 32 places: 20 cores, 
 ok    collection, fault, the last row has 3 bits: 20 cores, DT 2: WRONG at 6491: a row: lot 0 row 4 k 1550017646, the new one lot 0 row 4 k 1550017646
 ok    collection, fault, the rows of a copy have 3 bits: 20 cores, DT 2: WRONG at 6531: a row: lot 0 row 5 k 1550017646, the new one lot 0 row 5 k 1550017646
 ok    collection, fault, the lots waiting are not thrown away by the reset: 20 cores, DT 2: WRONG at 23: something moves after the reset
+ok    delivery, fault, the credits do not go around: 20 cores, DT 2: WRONG at 3725: a lot waits for its credit while others get more than one
+ok    delivery, fault, size: rows of a copy, 3 bits: 20 cores, DT 2: WRONG at 98605: core 5: 200d in cf4, the new one 8d14 in cf4
+ok    delivery, fault, size: rows of a copy, 7 bits: 20 cores, DT 2: WRONG at 56289: core 2: 8e76 in e2c, the new one 356d in e2c
+ok    delivery, fault, size: first row, 8 bits: 20 cores, DT 2: WRONG at 30039: the word of the stop
+ok    delivery, fault, size: steps of a lot, 3 bits: 20 cores, DT 2: WRONG at 30159: which cassettes are written
+ok    delivery, fault, size: steps of a lot, 11 bits: 20 cores, DT 2: WRONG at 165745: events 013b304, the new one 813b304
+ok    delivery, fault, size: first step, 6 bits: 20 cores, DT 2: WRONG at 30159: which cassettes are written
+ok    delivery, fault, size: the turn of the credits stops at lot 48: 20 cores, DT 2: WRONG at 30279: the word of the stop
+ok    delivery, fault, a place more than there are: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one 53c3 in d30
+ok    delivery, fault, the place does not go on: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one f96d in d30
+ok    delivery, fault, the first row does not go on: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one 53c3 in d30
+ok    delivery, fault, the first place does not start from the base: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one d940 in d30
+ok    delivery, fault, a lot that arrives is not seen: 20 cores, DT 2: WRONG at 159: events 0b10c3a, the new one 0b10c38
+ok    delivery, fault, a lot that left is still seen: 20 cores, DT 2: WRONG at 153: events 0110c3a, the new one 0110c38
+ok    delivery, fault, the lots are not forgotten by the reset: 20 cores, DT 2: WRONG at 95: a credit for nobody
+ok    delivery, fault, the turn starts always from the first lot: 20 cores, DT 2: WRONG at 489: which cassettes are written
+ok    delivery, fault, the lot just served comes first again: 20 cores, DT 2: WRONG at 503: which cassettes are written
+ok    delivery, fault, two lanes for the same core are put together: 20 cores, DT 2: WRONG at 173: core 17: 2362 in e22, the new one 7b66 in e66
+ok    delivery, fault, of two lanes for the same core the first one stays: 20 cores, DT 2: WRONG at 173: core 17: 2362 in e22, the new one 5966 in c46
+ok    delivery, fault, an empty lane counts as double: 20 cores, DT 2: WRONG at 173: which cassettes are written
+ok    delivery, fault, the cassettes are still being written and it says it is still: 20 cores, DT 2: WRONG at 181: events 81039b4, the new one 81039b6
+ok    delivery, fault, the words of the first register are not reset: 20 cores, DT 2: WRONG at 100515: something is written after the reset
+ok    delivery, fault, the words of the second register are not reset: 20 cores, DT 2: WRONG at 100513: something is written after the reset
+ok    delivery, fault, the words of the groups are not reset: 20 cores, DT 2: WRONG at 100511: something is written after the reset
+ok    delivery, fault, the words of the cores are not reset: 20 cores, DT 2: WRONG at 100509: something is written after the reset
+ok    delivery, fault, every group writes the word: 20 cores, DT 2: WRONG at 173: which cassettes are written
+ok    delivery, fault, the copy is the other one: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one b4de in d31
+ok    delivery, fault, the word goes to the neighbour too: 20 cores, DT 2: WRONG at 173: which cassettes are written
+ok    delivery, fault, a credit is given twice: 20 cores, DT 2: WRONG at 133: a lot waits for its credit while others get more than one
+ok    delivery, fault, the credit chosen changes while it waits: 20 cores, DT 2: WRONG at 24571: a lot waits for its credit while others get more than one
+ok    delivery, fault, the count of the credits goes down while it waits: 20 cores, DT 2: WRONG at 94960: lot 0: 3 copies, 2 credits of the new one
+ok    delivery, fault, the credits are not forgotten by the reset: 20 cores, DT 2: WRONG at 93: a credit for nobody
+ok    delivery, fault, the credit chosen is not forgotten by the reset: 20 cores, DT 2: WRONG at 12205: something is written after the reset
 ok    bridge, fault, a lane with some bytes counts as whole: WRONG at 1265: the port of the machine
 ok    bridge, fault, the lanes do not move on: WRONG at 1259: the port of the machine
 ok    bridge, fault, an empty lane is an error: WRONG at 8117: the errors 00001, the new one 00000
@@ -67,37 +100,4 @@ ok    bridge, fault, a read with a bit too many is a register of the bridge: WRO
 ok    bridge, fault, a register of the machine turns the errors off: WRONG at 3253: the errors 11111, the new one 01110
 ok    bridge, fault, a register of the machine resets the cores: WRONG at 9429: the errors 00100, the new one 10100
 ok    bridge, fault, a register of the machine is a command: WRONG at 24005: the errors 11010, the new one 11110
-ok    delivery, fault, the credits do not go around: 20 cores, DT 2: WRONG at 3725: a lot waits for its credit while others get more than one
-ok    delivery, fault, size: rows of a copy, 3 bits: 20 cores, DT 2: WRONG at 89305: core 0: 40c1 in 821, the new one 18c2 in 821
-ok    delivery, fault, size: rows of a copy, 7 bits: 20 cores, DT 2: WRONG at 144245: core 0: af3a in a79, the new one d2d9 in a79
-ok    delivery, fault, size: first row, 8 bits: 20 cores, DT 2: WRONG at 35531: the word of the stop
-ok    delivery, fault, size: steps of a lot, 3 bits: 20 cores, DT 2: WRONG at 35713: events 1063094, the new one 9063094
-ok    delivery, fault, size: steps of a lot, 9 bits: 20 cores, DT 2: WRONG at 37223: events 0a6b2cc, the new one 8a6b2cc
-ok    delivery, fault, size: first step, 6 bits: 20 cores, DT 2: WRONG at 35713: which cassettes are written
-ok    delivery, fault, size: the turn of the credits stops at lot 48: 20 cores, DT 2: WRONG at 36307: the word of the stop
-ok    delivery, fault, a place more than there are: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one 53c3 in d30
-ok    delivery, fault, the place does not go on: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one f96d in d30
-ok    delivery, fault, the first row does not go on: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one 53c3 in d30
-ok    delivery, fault, the first place does not start from the base: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one d940 in d30
-ok    delivery, fault, a lot that arrives is not seen: 20 cores, DT 2: WRONG at 159: events 0b10c3a, the new one 0b10c38
-ok    delivery, fault, a lot that left is still seen: 20 cores, DT 2: WRONG at 153: events 0110c3a, the new one 0110c38
-ok    delivery, fault, the lots are not forgotten by the reset: 20 cores, DT 2: WRONG at 95: a credit for nobody
-ok    delivery, fault, the turn starts always from the first lot: 20 cores, DT 2: WRONG at 489: which cassettes are written
-ok    delivery, fault, the lot just served comes first again: 20 cores, DT 2: WRONG at 503: which cassettes are written
-ok    delivery, fault, two lanes for the same core are put together: 20 cores, DT 2: WRONG at 173: core 17: 2362 in e22, the new one 7b66 in e66
-ok    delivery, fault, of two lanes for the same core the first one stays: 20 cores, DT 2: WRONG at 173: core 17: 2362 in e22, the new one 5966 in c46
-ok    delivery, fault, an empty lane counts as double: 20 cores, DT 2: WRONG at 173: which cassettes are written
-ok    delivery, fault, the cassettes are still being written and it says it is still: 20 cores, DT 2: WRONG at 181: events 81039b4, the new one 81039b6
-ok    delivery, fault, the words of the first register are not reset: 20 cores, DT 2: WRONG at 91709: something is written after the reset
-ok    delivery, fault, the words of the second register are not reset: 20 cores, DT 2: WRONG at 91707: something is written after the reset
-ok    delivery, fault, the words of the groups are not reset: 20 cores, DT 2: WRONG at 91705: something is written after the reset
-ok    delivery, fault, the words of the cores are not reset: 20 cores, DT 2: WRONG at 62733: something is written after the reset
-ok    delivery, fault, every group writes the word: 20 cores, DT 2: WRONG at 173: which cassettes are written
-ok    delivery, fault, the copy is the other one: 20 cores, DT 2: WRONG at 173: core 0: b4de in d30, the new one b4de in d31
-ok    delivery, fault, the word goes to the neighbour too: 20 cores, DT 2: WRONG at 173: which cassettes are written
-ok    delivery, fault, a credit is given twice: 20 cores, DT 2: WRONG at 133: a lot waits for its credit while others get more than one
-ok    delivery, fault, the credit chosen changes while it waits: 20 cores, DT 2: WRONG at 18287: a lot waits for its credit while others get more than one
-ok    delivery, fault, the count of the credits goes down while it waits: 20 cores, DT 2: WRONG at 43160: lot 0: 3 copies, 2 credits of the new one
-ok    delivery, fault, the credits are not forgotten by the reset: 20 cores, DT 2: WRONG at 93: a credit for nobody
-ok    delivery, fault, the credit chosen is not forgotten by the reset: 20 cores, DT 2: WRONG at 12205: something is written after the reset
 ALL AS IT SHOULD BE

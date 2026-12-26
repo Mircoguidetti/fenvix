@@ -9,3 +9,22 @@ ok    19 x 14: 98304 cycles, 0 different; with a message that goes on in x 69194
 ok    1 x 4: 98304 cycles, 0 different; with a message that goes on in x 0, in y 80732, that arrives 249
 ok    4 x 1: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80650, that arrives 249
 THE SAME
+
+# node.py --faults
+ok    8 x 8: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 3991
+ok    12 x 8: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 5963
+ok    16 x 16: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 15308
+ok    18 x 17: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 18029
+ok    17 x 18: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 18029
+ok    18 x 18: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 19016
+ok    19 x 14: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80732, that arrives 15866
+ok    1 x 4: 98304 cycles, 0 different; with a message that goes on in x 0, in y 80732, that arrives 249
+ok    4 x 1: 98304 cycles, 0 different; with a message that goes on in x 69194, in y 80650, that arrives 249
+ok    fault, the rest of the low bits: seen by 18 x 3
+ok    fault, the high bits forgotten: seen by 18 x 3
+ok    fault, the last column of a row: seen by 8 x 8, 18 x 3
+ok    fault, the first column of a row: seen by 8 x 8, 18 x 3
+ok    fault, the column looked at on the y input: seen by 8 x 8, 18 x 3
+ok    fault, the core after this one: seen by 8 x 8, 18 x 3
+ok    fault, from x to y without looking at the core: seen by 8 x 8, 18 x 3
+THE SAME

@@ -22,7 +22,7 @@ Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-2
 | Core a 5 stadi, prova intera | 2.022 casi, 0 errori; 515 non sono partiti, perché il programma a caso non sta nel calendario di quella macchina (con gli stadi di oggi sono 509) |
 | Core a 5 stadi, guasti | 179 su 179 trovati, con i file nuovi della parte B. Con quelli di oggi 177 nella corsa; gli altri 2 si vedono con un seme diverso, aggiunto dopo |
 | Circuito a 5 stadi, con lo scambio | tutte passate, guasti compresi (corse 1, 2 e 4); 34 circuiti a caso su cui il compilatore rinuncia (oggi 29) |
-| Circuito a 5 stadi, con due clock | tutte passate, con i core a 200 MHz; tutti i 266 guasti trovati, con i file di oggi e con quelli nuovi |
+| Circuito a 5 stadi, con due clock | tutte passate, con i core a 200 MHz; 260 guasti su 260 trovati, con i file di oggi e con quelli nuovi (altri 7 non cambiano niente, e infatti non si vedono) |
 | Forma da 324 core (18 × 18) e da 306 (18 × 17) | i comandi li stampa `python3 clock-250/forms.py`, che oggi scrive **non pronte**: a tutte e due manca il nodo nuovo (punto 3), a quella da 306 anche la corsia |
 | Spazio (STIMATO) | 324 core: BRAM 85,0%, LUT 83,4%, URAM 60,8%. 306 core: 80,7%, 79,0%, 57,2% |
 | `small-cl` | la modifica è pronta in `clock-250/for-small-cl/small-cl.patch`, **non applicata**. Conta anche gli stadi del circuito finito. Le sue 34 prove passano |
@@ -36,7 +36,7 @@ Le prove a 5 stadi girano in una copia fatta da `clock-250/stages_copy.py`: lì 
 | --- | --- | --- |
 | Nodo della rete | sì, tutti i 2.048 numeri di core su 9 griglie | 7 su 7 |
 | Raccolta | sì, 7 forme da 1 a 324 core, con programmi fino a 64 lotti e lotti fino a 120 righe | 42 su 42 |
-| Consegna | sì, stesse forme, con programmi fino a 64 lotti, lotti fino a 200 righe e 900 passi, compreso l'ordine dei crediti | 33 su 33 |
+| Consegna | sì, stesse forme, con programmi fino a 64 lotti, lotti fino a 200 righe e 2.200 passi, compreso l'ordine dei crediti | 33 su 33 |
 | Porta dell'host | sì, 60 semi | 26 su 26 |
 | Macchina intera, 36 core in 3 gruppi | 50 casi, 0 differenze | 4 su 4 |
 
@@ -45,7 +45,7 @@ Le prove a 5 stadi girano in una copia fatta da `clock-250/stages_copy.py`: lì 
 - con un reset di 1-4 cicli il vecchio può sbagliare, il nuovo no;
 - con un programma che non manda niente all'host il vecchio può sbagliare, il nuovo no.
 
-L'innesto è un programma, `clock-250/graft.py`: mette i file nuovi al loro posto e riscrive i guasti che cercavano le righe vecchie. Nessun guasto è stato tolto. Se un file è cambiato rispetto a quello su cui è stato preparato, si ferma e non scrive niente (provato con 6 file cambiati apposta: `tests/graft_stops.py`). È stato provato in due copie, a 5 stadi e con gli stadi di oggi (corsa 2: 30 gruppi di prove su 32 al primo colpo; negli altri due c'erano 4 guasti che non si vedevano più, riscritti e ora trovati). Nessun errore dei circuiti nuovi.
+L'innesto è un programma, `clock-250/graft.py`: mette i file nuovi al loro posto e riscrive i guasti che cercavano le righe vecchie. Nessun guasto è stato tolto. Se un file è cambiato rispetto a quello su cui è stato preparato, si ferma e non scrive niente (se si ferma dopo aver scritto, rimette tutto com'era: 10 casi provati apposta con `tests/graft_stops.py`). È stato provato in due copie, a 5 stadi e con gli stadi di oggi (corsa 2: 30 gruppi di prove su 32 al primo colpo; negli altri due c'erano 4 guasti che non si vedevano più, riscritti e ora trovati). Nessun errore dei circuiti nuovi.
 Anche le prove corte dello scambio registrato (`f2-exchange-prep`, gruppo `replay`) passano con i file nuovi.
 
 ## 3. Quanto si accorcia
@@ -72,7 +72,7 @@ La riga della porta dell'host è misurata con tutti e quattro i pezzi nuovi. Con
 ## 4. Per fare l'innesto, dopo la corsia
 1. Prendere la punta di `claude/agenti` con la corsia dentro e lanciare `python3 clock-250/make_bridge.py --check`: dice se il ponte è cambiato.
 2. `python3 clock-250/graft.py CARTELLA_DEL_REPOSITORY`. Se una riga non si trova più, si ferma e dice quale. Poi `python3 clock-250/tests/fault_texts.py CARTELLA_DEL_REPOSITORY`: controlla che ogni guasto trovi ancora la sua riga.
-3. Rilanciare **tutte** le prove di `clock-250/github/after-graft.txt` (60, su GitHub): corsia e pezzi nuovi insieme, agli stadi di oggi e a 5. Quelle di `run.txt` dopo l'innesto non valgono più, perché confrontano i file nuovi con quelli vecchi.
+3. Rilanciare **tutte** le prove di `clock-250/github/after-graft.txt` (94, su GitHub): corsia e pezzi nuovi insieme, agli stadi di oggi e a 5. Le ultime 32, dello scambio registrato, durano ore e vogliono prima il passo 4. Quelle di `run.txt` dopo l'innesto non valgono più, perché confrontano i file nuovi con quelli vecchi.
 4. Rifare con i programmi di `f2-exchange-prep/tests` gli elenchi dei registri che le prove non muovono (`not_moved.txt`, `not_shown.txt`, `not_seen.txt`): contengono nomi di registri di raccolta e consegna, che cambiano.
 
 Fusione di prova con il ramo della corsia: tre conflitti piccoli, già descritti al suo thread.
@@ -98,7 +98,7 @@ Gli esiti di ogni prova su GitHub sono in `lab/rtl-fpga/clock-250/results/github
 
 | Corsa | Che cosa | Al primo colpo | Che cosa mancava, e dove è passato |
 | --- | --- | --- | --- |
-| 1 (51923476535) | parte A, circuito di oggi | 18 su 26 | 2 guasti del core e 4 dello scambio non visti: corsa 5. Il nucleo vecchio messo accanto a quello nuovo era rimasto a 14 stadi: corsa 2. Yosys non trovato sulla macchina: corsa 3 |
+| 1 (51923476535) | parte A, circuito di oggi | 18 su 26 | 2 guasti del core e 4 dello scambio non visti: corsa 5. In una prova il core vecchio messo accanto a quello nuovo era rimasto a 14 stadi: rifatta qui, e nella corsa 2. Yosys non trovato sulla macchina: rifatta qui, e a 5 stadi nella corsa 3 |
 | 2 (51936082563) | innesto, a 5 stadi e agli stadi di oggi | 30 su 32 | 4 guasti non visti: corsa 3 |
 | 3 (51949730532) | due clock con i guasti, pezzi nuovi | 21 su 25 | un conteggio dei programmi e un seme erano quelli di oggi: corsa 4 |
 | 4 (51953975524) | le prove corrette, consegna con programmi grandi, guasti della fase 3 sul nodo nuovo | @@R4@@ | @@R4B@@ |

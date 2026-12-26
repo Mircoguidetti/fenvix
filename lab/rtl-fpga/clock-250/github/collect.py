@@ -9,7 +9,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = 'repos/mircoguidetti/fenvix/actions'
-TELLS = re.compile(r'^(ALL |NOT PASSED|NOT SEEN|WRONG|MISSED|TUTT|FALLITE|NON PRES|ESCAPED|\d+ (of|su) \d+|.*\b(AS THEY MUST BE|AS IT SHOULD BE|casi|presi|caught|guasti)\b)')
+TELLS = re.compile(r'^(ALL |NOT PASSED|NOT SEEN|WRONG|MISSED|MALE|TUTT|FALLITE|NON PRES|ESCAPED|\d+ (of|su) \d+|.*\b(AS THEY MUST BE|AS IT SHOULD BE|casi|presi|caught|guasti)\b)')
 
 
 def api(path):
@@ -32,7 +32,7 @@ def main(runs):
             end = next((i for i, x in enumerate(lines) if x.startswith('Post job cleanup')), len(lines))
             body = [x for x in lines[first + 1:end] if x.strip() and not x.startswith('##[')]
             told = [x for x in body if TELLS.match(x)]
-            wrong = [x for x in told if x.startswith(('WRONG', 'MISSED', 'NOT SEEN', 'NON PRES'))][:4]
+            wrong = [x for x in told if x.startswith(('WRONG', 'MISSED', 'MALE', 'NOT SEEN', 'NON PRES'))][:4]
             out += [f'           {x[:230]}' for x in [*wrong, *[x for x in told[-2:] if x not in wrong]] or body[-1:]]
     with open(os.path.join(HERE, '..', 'results', 'github-runs.txt'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')

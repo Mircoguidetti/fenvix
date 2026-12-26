@@ -58,7 +58,7 @@ D = {
     'size: rows of a copy, 7 bits': ("x_base + HB'(sf[27:18]);", "x_base + HB'(sf[24:18]);"),
     'size: first row, 8 bits': ("x_base <= r_base[sl];", "x_base <= HB'(r_base[sl][7:0]);"),
     'size: steps of a lot, 3 bits': ("s_passi = sf[59:44];", "s_passi = 16'(sf[46:44]);"),
-    'size: steps of a lot, 9 bits': ("s_passi = sf[59:44];", "s_passi = 16'(sf[52:44]);"),
+    'size: steps of a lot, 11 bits': ("s_passi = sf[59:44];", "s_passi = 16'(sf[54:44]);"),
     'size: first step, 6 bits': ("ip <= sf[28 +: RB];", "ip <= RB'(sf[28 +: 6]);"),
     'size: the turn of the credits stops at lot 48': ("oltre[i] = i > 32'(ultimo);", "oltre[i] = i > 32'(ultimo) && i < 48;"),
     # place of the lot, read before

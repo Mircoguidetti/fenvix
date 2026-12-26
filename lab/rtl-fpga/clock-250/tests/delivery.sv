@@ -33,7 +33,7 @@ module bench;
   end
 
   int bad = 0, checked = 0, writes = 0, entered = 0, stops = 0, credits = 0, late = 0, resets = 0, sized = 0;
-  bit big = 0, closing = 0;                        // big: the sizes of the real programs, up to 64 lots, a lot up to 200 rows and 900 steps; closing: only the lots that are half way go on
+  bit big = 0, closing = 0;                        // big: the sizes of the real programs, up to 64 lots, a lot up to 200 rows and 2,200 steps; closing: only the lots that are half way go on
   bit look = 0, quiet = 0;                         // quiet: after a reset the new one must not write anything
   int back [2][NLOT];
   int nl, q, nr;
@@ -94,8 +94,8 @@ module bench;
       righe[l] = kind == 2 ? 1 : r(1, 4);
       steps = kind == 2 || r(0, 9) == 0 ? 0 : r(1, 6);
       if (big && l < 2) begin                      // two long ones: they get half of the rows of the network, or they would never be whole
-        kind = l; righe[l] = r(100, 200); steps = r(300, 900);
-      end else if (big && kind != 2) begin righe[l] = r(1, 16); if (steps != 0) steps = r(1, 30); end
+        kind = l; righe[l] = r(100, 200); steps = l == 0 ? r(900, 2200) : r(100, 300);
+      end else if (big && kind != 2) begin righe[l] = r(1, 16); if (steps != 0) steps = r(1, 25); end
       if (righe[l] > room + 1) righe[l] = room + 1;
       room -= righe[l] - 1;
       da_we = 1; da_wa = {6'(l * 5), 1'b0}; wd = {4'b0, 16'(steps), 16'(first), 10'(righe[l]), 16'(base), 2'(kind)}; step();
@@ -181,7 +181,7 @@ module bench;
         corsa += 16'(r(0, 1)); j = r(0, 3) == 0 ? 32'hFFFFFFFE : $urandom;
         repeat (r(0, 30)) cycle(often, turn);
         stato = 1; repeat (4) cycle(often, turn);
-        stato = 2; repeat (big ? r(500, 1500) : r(20, 300)) cycle(often, turn);
+        stato = 2; repeat (big ? r(1000, 3000) : r(20, 300)) cycle(often, turn);
         stato = 3; repeat (r(1, 40)) cycle(often, turn);
         stato = 0; repeat (r(0, 20)) cycle(often, turn);
       end
