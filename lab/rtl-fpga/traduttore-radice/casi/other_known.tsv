@@ -377,3 +377,8 @@ giro8/a/b6/f12_const_reset.sv:f12_const_reset	x: a value that nobody has written
 giro8/b/ck/ck206.sv:ck206	Icarus: what is connected to a port is not made as wide as the port before it is worked out
 giro8/b/gf/gf1077.sv:gf1077	Icarus: what is connected to a port is not made as wide as the port before it is worked out
 round12/pass12/reviewer_b/findings/fz_g3/c_520000199.sv:c_520000199	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+giro8/b/ck/ck111.sv:ck111	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass12/reviewer_a/findings/rnd/g_start2_c521000286.sv:c521000286	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass12/reviewer_a/findings/rnd/g_start_c520000173.sv:c520000173	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass14/reviewer_b/findings/s/v.sv:t_v6	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass17/reviewer_a/x/n/t_4.sv:t_4	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not

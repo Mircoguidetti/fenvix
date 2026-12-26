@@ -35,12 +35,12 @@ def module(r,n):
     for i in range(r.randrange(2,4)): names.append((f"A{i}",r.choice(W),r.random()<.5,0))
     tot=sum(x[1] for x in names); p=", ".join(f"input {'signed ' * s}[{w-1}:0] {a}" for a,w,s,v in names)
     e=g0(r,3,names); f=g0(r,2,names); c=t0(r,2,names); tw=r.choice(W); ts=r.random()<.5; T=f"logic {'signed ' * ts}[{tw-1}:0]"; asg=lambda e:lambda:e.ev(max(tw,e.w),e.s)&M(tw)
-    how=r.randrange(24); ext=lambda v,w,s:(S(v,w) if s else v)&M(200); o="y"; b=""; val=None; more=""; pre=""
+    how=r.randrange(24); ext=lambda v,w,s:(S(v,w) if s else v)&M(200); wide=lambda x,s,*others:x.ev(max(200,x.w,*(z.w for z in others)),s)&M(200); o="y"; b=""; val=None; more=""; pre=""
     args=", ".join(a for a,*_ in names); fp=", ".join(f"input logic {'signed ' * s}[{w-1}:0] {a}" for a,w,s,v in names)
     out=lambda x:ext(x,tw,ts)
     if how==0: b=f"{T} k; assign k = {e.t}; assign y = k;"; val=lambda:out(asg(e)())
-    elif how==1: b=f"assign y = {e.t};"; val=lambda:e.ev(200,e.s)
-    elif how==2: b=f"always_comb if ({c.t}) y = {e.t}; else y = {f.t};"; val=lambda:(e if c.self() else f).ev(200,(e if c.self() else f).s)
+    elif how==1: b=f"assign y = {e.t};"; val=lambda:wide(e,e.s)
+    elif how==2: b=f"always_comb if ({c.t}) y = {e.t}; else y = {f.t};"; val=lambda:wide(x:=e if c.self() else f,x.s)
     elif how==3: b=f"always_comb case ({e.t}) {f.t}: y = 1; {c.t}: y = 2; default: y = 3; endcase"; w=max(e.w,f.w,c.w); s=e.s and f.s and c.s; val=lambda:1 if e.ev(w,s)==f.ev(w,s) else 2 if e.ev(w,s)==c.ev(w,s) else 3
     elif how==4: b=f"function automatic {T} g({fp}); if ({c.t}) return {e.t}; return {f.t}; endfunction assign y = g({args});"; val=lambda:out(asg(e if c.self() else f)())
     elif how==5: b=f"k{n} u({e.t}, y);"; more=f" module k{n}(input {T} a, output [199:0] y); assign y = a; endmodule"; val=lambda:out(asg(e)())
@@ -54,10 +54,10 @@ def module(r,n):
     elif how==9: b=f"logic [199:0] v; always_comb begin v = '1; v[7 +: {min(tw,190)}] = {e.t}; end assign y = v;"; z=min(tw,190); val=lambda:M(200)&~(M(z)<<7)|(e.ev(max(z,e.w),e.s)&M(z))<<7
     elif how==10: b=f"struct packed {{logic a; {T} b; logic c;}} s; assign s = '{{a: 1'b1, b: {e.t}, c: {c.t}}}; assign y = {{s}};"; val=lambda:(1<<tw+1|asg(e)()<<1|c.self())&M(200)
     elif how==11: b=f"task automatic q({fp}, output {T} o, output logic o2); o = {e.t}; o2 = {c.t}; endtask {T} k; logic k2; always_comb q({args}, k, k2); assign y = {{k, k2}};"; val=lambda:(asg(e)()<<1|c.self())&M(200)
-    elif how==12: b=f"always_comb begin y = 0; for (int i = 0; i < 4; i++) begin if ({c.t}) continue; y = (y << 3) + ({e.t}); end end"; val=lambda:0 if c.self() else __import__('functools').reduce(lambda a,_:((a<<3)+e.ev(200,False))&M(200),range(4),0)
+    elif how==12: b=f"always_comb begin y = 0; for (int i = 0; i < 4; i++) begin if ({c.t}) continue; y = (y << 3) + ({e.t}); end end"; val=lambda:0 if c.self() else __import__('functools').reduce(lambda a,_:((a<<3)+wide(e,False))&M(200),range(4),0)
     elif how==13: b=f"{T} m [2]; assign m = '{{{e.t}, {f.t}}}; assign y = m[{c.t}];"; val=lambda:out(asg(f if c.self() else e)())
     elif how==14 and e.w<200: b=f"assign y = ({e.t}) >>> ({c.t});"; val=lambda:(S(e.ev(200,e.s),200)>>c.self())&M(200) if e.s else e.ev(200,e.s)>>c.self()
-    elif how==15: b=f"let lt(a, b) = a ? b : {f.t}; assign y = lt(({c.t}), ({e.t}));"; s=e.s and f.s; val=lambda:(e if c.self() else f).ev(200,s)
+    elif how==15: b=f"let lt(a, b) = a ? b : {f.t}; assign y = lt(({c.t}), ({e.t}));"; s=e.s and f.s; val=lambda:wide(e if c.self() else f,s,e,f)
     elif how==16: b=f"wire [{e.w-1}:0] z; assign z = {{{e.t}}}; assign y = z;"; val=lambda:e.self()
     elif how==17: b=f"assign y[199:1] = '0; assign y[0] = {c.t};"; val=lambda:c.self()
     elif how==18: b=f"{T} k; always_comb begin k = 0; unique case (1'b1) ({c.t}): k = {e.t}; default: k = {f.t}; endcase end assign y = k;"; val=lambda:out(asg(e if c.self() else f)())
