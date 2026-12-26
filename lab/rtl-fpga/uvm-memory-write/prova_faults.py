@@ -22,7 +22,7 @@ FAULTS = [
     ('bits above the width taken', M, 'if (high < 16 && words[x.ppv - 1] >> high)', 'if (false)', 'refused', 'WRONG: written'),
     ('an entry out of the memory taken', M, 'if (entry < 0 || entry >= x.prof)', 'if (false)', 'refused', 'WRONG|exit -'),
     ('the early reads not done again', N, "        if (n->early.empty()) return 0;\n        memcpy", "        return 0;\n        memcpy", 'random chain 2', 'DIFFERENT|then give different'),
-    ('the copies of an early read not written', N, 'for (const auto &copy : r.copie) to(', 'for (const auto &copy : decltype(r.copie)()) to(', 'random picorv32 2', 'DIFFERENT|then give different'),
+    ('the copies of an early read not written', N, 'for (const auto &copy : r.copie) to(', 'for (const auto &copy : decltype(r.copie)()) to(', 'random chain 2', 'DIFFERENT|then give different'),
     ('the early reads not compared before', N, 'if (compare(was[k], n->now(m, n->early[k].reg)))', 'if (false)', 'refused', 'WRONG: written'),
     ('an early read in the address of another: the old word', E, "f'e {place[a[1]]}' if a[1] in place else ", '', 'random chain 2', 'DIFFERENT|then give different'),
     ('an address of another circuit not seen', E, 'if got != reads or again.testo()', 'if False and again.testo()', 'refused', 'WRONG|Error'),
@@ -96,7 +96,8 @@ def one(folder, k, name, file, old, new, test, says):
             break
     row = next((x for x in out.split('\n') if re.search(says, x)), None) if says else None
     if not file:        # the copy without a fault: everything must be right
-        good = not r.returncode and not re.search('WRONG|DIFFERENT|then give different', out)
+        # prova_refused.py has `then give different` in its right lines: there it takes the rule away on purpose
+        good = not r.returncode and not re.search('WRONG|DIFFERENT' + ('' if test == 'refused' else '|then give different'), out)
         return good, f'no fault, {test}: {"right" if good else out[-500:]}'
     return row is not None, f'{name}: {"seen by" if row else "NOT SEEN by"} {test}: {(row or out[-300:])[:200]}'
 
