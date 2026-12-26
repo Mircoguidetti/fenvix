@@ -122,4 +122,4 @@ Gli esiti di ogni prova su GitHub sono in `lab/rtl-fpga/clock-250/results/github
 | 9 | la proposta per il core, versione di adesso (la 8 l'ho fermata prima che partisse) | 8 su 8 | niente |
 
 ## 7. Revisioni
-Otto giri con revisori esterni, sempre nuovi; la skill gstack nei giri 1, 2 e 7 (nel 7 su tutto quello che è cambiato dopo il giro 1). **Ultimo esito: @@R8@@** Nei quattro circuiti nuovi e nel core diviso nessun giro ha trovato un errore. I rilievi, giro per giro, sono in `gstack/03-revisioni.md`; quelli sul piano in `gstack/02-revisore-esterno.md`.
+Otto giri con revisori esterni, sempre nuovi; la skill gstack nei giri 1, 2 e 7 (nel 7 su tutto quello che è cambiato dopo il giro 1). **Ultimo esito: pulito, 0 critici, 0 alti.** Nei quattro circuiti nuovi e nel core diviso nessun giro ha trovato un errore. I rilievi, giro per giro, sono in `gstack/03-revisioni.md`; quelli sul piano in `gstack/02-revisore-esterno.md`.

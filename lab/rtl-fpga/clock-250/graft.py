@@ -158,14 +158,14 @@ def graft(lab):
             wrong.append(f'{folder}: {r.stderr.strip().splitlines()[-1]}')
     if wrong:
         raise SystemExit('nothing written.\n' + '\n'.join(wrong))
-    stops = [s for s in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM) if signal.getsignal(s) != signal.SIG_IGN]      # the terminal that closes (not under nohup), Ctrl-C, `timeout`
+    arrived = []                                                     # the terminal that closes (not under nohup), Ctrl-C, `timeout`: only noted, and looked at between one step and the next
+    for s in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):         # (less than a second), so that nothing is ever left half done, not even the way back
+        if signal.getsignal(s) != signal.SIG_IGN:
+            signal.signal(s, lambda number, _: arrived.append(number))
 
-    def stop(number, _):                                             # as an error, so that the files go back; and a second signal does not stop them half way
-        for s in stops:
-            signal.signal(s, signal.SIG_IGN)
-        sys.exit(128 + number)
-    for s in stops:
-        signal.signal(s, stop)
+    def go_on():
+        if arrived:
+            sys.exit(128 + arrived[0])
     before = {}                                                      # whatever happens from here on, all the files or none
     for name in [*(f'{place}/{f}' for f, place in PLACE.items()), *out, 'core-v4-shell/rtl/fnx4_cl.sv', 'cl-v4-exchange/sources.txt']:
         with open(os.path.join(lab, name), 'rb') as f:
@@ -173,14 +173,15 @@ def graft(lab):
     try:
         for f, place in PLACE.items():
             shutil.copy(os.path.join(HERE, 'rtl', f), os.path.join(lab, place, f))
+            go_on()
         for name, text in out.items():
             with open(os.path.join(lab, name), 'w', encoding='utf-8') as f:
                 f.write(text)
+            go_on()
         for program in ('core-v4-shell/fai_ponte.py', 'cl-v4-exchange/make_rtl.py'):
             subprocess.run([sys.executable, os.path.join(lab, program)], check=True, stdout=subprocess.DEVNULL)
+            go_on()
     except BaseException:
-        for s in stops:
-            signal.signal(s, signal.SIG_IGN)
         for name, data in before.items():
             with open(os.path.join(lab, name), 'wb') as f:
                 f.write(data)

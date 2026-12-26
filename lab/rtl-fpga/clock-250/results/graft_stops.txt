@@ -9,14 +9,14 @@ ok    another program that makes the bridge: stops, 0 files changed. nothing wri
 ok    it stops when everything is already written: stops, 0 files changed. on purpose stopped half way: every file is again as it was
 ok    the list of the exchange cannot be read: stops, 0 files changed. nothing written. cl-v4-exchange: ValueError: not enough values to unpack (expected 3, got 2)
 ok    SIGHUP: 10 files already written, 0 left changed, code 129
-ok    SIGHUP, twice: 10 files already written, 0 left changed, code 129
-ok    SIGHUP, with its children: 10 files already written, 0 left changed, code 129
+ok    SIGHUP, again and again: 10 files already written, 0 left changed, code -1
+ok    SIGHUP, with its children: 10 files already written, 0 left changed, code 1
 ok    SIGINT: 10 files already written, 0 left changed, code 130
-ok    SIGINT, twice: 10 files already written, 0 left changed, code 130
-ok    SIGINT, with its children: 10 files already written, 0 left changed, code 130
+ok    SIGINT, again and again: 10 files already written, 0 left changed, code -2
+ok    SIGINT, with its children: 10 files already written, 0 left changed, code 1
 ok    SIGTERM: 10 files already written, 0 left changed, code 143
-ok    SIGTERM, twice: 10 files already written, 0 left changed, code 143
-ok    SIGTERM, with its children: 10 files already written, 0 left changed, code 143
+ok    SIGTERM, again and again: 10 files already written, 0 left changed, code -15
+ok    SIGTERM, with its children: 10 files already written, 0 left changed, code 1
 ok    nothing spoiled: 11 files written 
 ok    a second graft: stops, 0 files written
 ALL AS IT SHOULD BE
