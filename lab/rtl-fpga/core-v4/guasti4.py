@@ -295,8 +295,10 @@ if __name__ == '__main__':
     a = argparse.ArgumentParser()
     a.add_argument('--processi', type=int, default=4)
     a.add_argument('--solo', default='')
+    a.add_argument('--parte', default='0/1', help='k/n: solo un guasto ogni n, per più macchine insieme')
     a = a.parse_args()
-    nomi = [n for n in GUASTI if a.solo in n]
+    k, parti = (int(x) for x in a.parte.split('/'))
+    nomi = [n for n in GUASTI if a.solo in n][k::parti]
     for n in nomi:
         sorgente(n)
     t0, sfuggiti = time.time(), []

@@ -1,26 +1,18 @@
 # One command for each machine, from lab/rtl-fpga. A change of this file starts .github/workflows/lane-circuit.yml
-# run 4: only the commands that failed in run 3 (51942493535) because of files of the tests left behind: the machine that stands in for the real one did not have the
-# four parameters of the lane, core_alone.py waited for 2,022 programs of prove4.py and they are 2,037, and the clock tests looked for Yosys in another folder
+# run 5: after the merge with claude/agenti (the number of stages is now a size of the CL): what sees the top of the CL again, and the faults of the core in six parts
+core-v4/guasti4.py --parte 0/6
+core-v4/guasti4.py --parte 1/6
+core-v4/guasti4.py --parte 2/6
+core-v4/guasti4.py --parte 3/6
+core-v4/guasti4.py --parte 4/6
+core-v4/guasti4.py --parte 5/6
+lane-circuit/cl5.py
+lane-circuit/same_net.py
 cl-v4-exchange/run_tests.py lint bridge reset port whole
-cl-v4-exchange/run_tests.py --part 0/2 model
-cl-v4-exchange/run_tests.py --part 1/2 model
-cl-v4-exchange/run_tests.py --part 0/2 pair-e2
-cl-v4-exchange/run_tests.py --part 1/2 pair-e2
-cl-v4-exchange/run_tests.py --part 0/2 pair
-cl-v4-exchange/run_tests.py --part 1/2 pair
-cl-v4-exchange/run_tests.py --part 0/2 random
-cl-v4-exchange/run_tests.py --part 1/2 random
-cl-v4-exchange/run_faults.py --part 0/8
-cl-v4-exchange/run_faults.py --part 1/8
-cl-v4-exchange/run_faults.py --part 2/8
-cl-v4-exchange/run_faults.py --part 3/8
-cl-v4-exchange/run_faults.py --part 4/8
-cl-v4-exchange/run_faults.py --part 5/8
-cl-v4-exchange/run_faults.py --part 6/8
-cl-v4-exchange/run_faults.py --part 7/8
+cl-v4-exchange/run_tests.py --part 0/3 cores
+cl-v4-exchange/run_tests.py --part 1/3 cores
+cl-v4-exchange/run_tests.py --part 2/3 cores
 cl-v4-clock/run_tests.py lint wires connections constraints
 cl-v4-clock/run_tests.py bridge same
-cl-v4-clock/run_tests.py --part 0/2 start
-cl-v4-clock/run_tests.py --part 1/2 start
 cl-v4-clock/run_tests.py reset headers
 cl-v4-merge/fault_in_real_file.py bridge machine top sizes
