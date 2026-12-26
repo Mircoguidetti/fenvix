@@ -54,7 +54,7 @@ Il conto lo fa `table.py`; `table_again.sh` lo rifà per una strada sua e dà gl
 | Prova | Esito |
 | --- | --- |
 | `measure.py`, istruzioni di oggi, lr10 | @@PL@@ |
-| `same_values.py`: ogni istruzione di lr10 riparte da sorgenti a caso | 8 FPGA su 8, tutti i valori giusti, per `rich` e per "solo nei core" (seme 3). Guasti messi apposta visti: 798 su 800 e 800 su 800. Il 6-7% delle istruzioni nuove legge un passo che c'è ancora: lì la sorgente è quel passo su un valore a caso, e i guasti non ci sono messi perché spesso non cambiano niente. I riporti non passano da qui: si controlla che le istruzioni con riporto siano rimaste uguali |
+| `same_values.py`: ogni istruzione di lr10 riparte da sorgenti a caso | 8 FPGA su 8, tutti i valori giusti, per `rich` e per "solo nei core" (seme 3). Guasti messi apposta visti: 798 su 800 e 800 su 800. Fra il 5,5 e il 6,8% delle istruzioni nuove legge un passo che c'è ancora: lì la sorgente è quel passo su un valore a caso, e i guasti non ci sono messi perché spesso non cambiano niente. I riporti non passano da qui: si controlla che le istruzioni con riporto siano rimaste uguali |
 | `rich.check_schedule`: ogni valore è nel core quando si legge | circa 8 milioni di letture per compilazione, 0 errori |
 | `tests.py`: 194 chip piccoli a caso | `plain` uguale al compilatore di `multi-fpga` in tutti; tutti i tipi di guasto visti |
 | `circuit_test.py`: core e corsia in Verilator | 26 prove su 26, compresi 16 guasti messi apposta, tutti visti |
