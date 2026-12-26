@@ -1,10 +1,13 @@
 ok  old: programs of today, ALU at t + 2: 0 wrong []; {'programmi': 10, 'istruzioni': 14693, 'effetti': 429426, 'vcycle': 318}
 ok  old: programs of today, ALU at t + 3: 0 wrong []; {'programmi': 10, 'istruzioni': 14693, 'effetti': 429426, 'vcycle': 318}
+ok  old: the core of today with its ALU at t + 2: 0 wrong []; {'programmi': 10, 'istruzioni': 14693, 'effetti': 429426, 'vcycle': 318}
+ok  old: the core of today with its ALU at t + 3: 0 wrong []; {'programmi': 10, 'istruzioni': 14693, 'effetti': 429426, 'vcycle': 318}
 ok  core: field step, ALU at t + 1: 0 wrong []; {'field steps': 3796, 'field step in AND': 225, 'field step in OR': 203, 'field step in SHR': 448, 'field step in MUX': 447, 'field step in ADD': 234, 'field step in SEQ': 218, 'field step in MUL': 206, 'MUX with a bit': 430, 'field step in LUT': 224, 'field step in ADDC': 205, 'field step in SUB': 243, 'field step in SUBB': 236, 'field step in MULH': 225, 'field step in SLTS': 237, 'field step in XOR': 236, 'field step in SLTU': 209, 'writes compared': 7600}
 ok  core: field step, ALU at t + 2: 0 wrong []; {'field steps': 3796, 'field step in AND': 225, 'field step in OR': 203, 'field step in SHR': 448, 'field step in MUX': 447, 'field step in ADD': 234, 'field step in SEQ': 218, 'field step in MUL': 206, 'MUX with a bit': 430, 'field step in LUT': 224, 'field step in ADDC': 205, 'field step in SUB': 243, 'field step in SUBB': 236, 'field step in MULH': 225, 'field step in SLTS': 237, 'field step in XOR': 236, 'field step in SLTU': 209, 'writes compared': 7600}
 ok  core: field step, ALU at t + 3: 0 wrong []; {'field steps': 3796, 'field step in AND': 225, 'field step in OR': 203, 'field step in SHR': 448, 'field step in MUX': 447, 'field step in ADD': 234, 'field step in SEQ': 218, 'field step in MUL': 206, 'MUX with a bit': 430, 'field step in LUT': 224, 'field step in ADDC': 205, 'field step in SUB': 243, 'field step in SUBB': 236, 'field step in MULH': 225, 'field step in SLTS': 237, 'field step in XOR': 236, 'field step in SLTU': 209, 'writes compared': 7600}
 ok  lane: field step, ALU at t + 2: 0 wrong []; {'field steps': 12109, 'MUX with a bit': 803, 'posto a distanza LF': 9438, 'posto a distanza LF+1': 9593, 'writes compared': 28824}
 ok  lane: field step, ALU at t + 3: 0 wrong []; {'field steps': 12109, 'MUX with a bit': 803, 'posto a distanza LF': 9438, 'posto a distanza LF+1': 9593, 'writes compared': 28824}
+ok  lane: the lane of today with its ALU at t + 3: 0 wrong []; {'posto a distanza LF': 9348, 'posto a distanza LF+1': 9607, 'writes compared': 28789}
 ok  fault in the core: 16'({fx, 16'd0} >> s1_rot): seen in 6 programs
 ok  fault in the core: (4'd15 - {testa[65:64], 2'b11}): seen in 6 programs
 ok  fault in the core: s1_rot <= testa[69:66] ^ 4'd8;: seen in 6 programs
@@ -21,4 +24,4 @@ ok  fault in the lane: t0[h] ^ 4'd1;: seen in 48 programs
 ok  fault in the lane: 4'b0111: seen in 48 programs
 ok  fault in the lane: b1_s[y] <= b0[y];: seen in 48 programs
 ok  fault in the lane: w1[g2] == 2'd0) opnd_f: seen in 48 programs
-23 proofs, 0 not passed
+26 proofs, 0 not passed

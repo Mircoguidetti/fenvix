@@ -89,6 +89,8 @@ def lane_steps():
 
 
 P = lane_steps()
+sys.path.append(REGISTRI)
+import prova_corsia as TODAY  # noqa: E402  (programs of today)
 value = P.esegui                                            # an instruction of today on sources of 17 bits, written for the lane from isa.csv
 
 
@@ -192,20 +194,22 @@ def core_case(alu, seeds, change=None):
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------- lane
-def lane_case(late, seeds, change=None):
+def lane_case(late, seeds, change=None, field=True):
     wrong, count, cycles = [], collections.Counter(), 200
     with tempfile.TemporaryDirectory() as d:
-        circuit.write_lane(d, True, late)
+        circuit.write_lane(d, field, late)
         spoil(d, 'corsia.v', change)
         bench = source(os.path.join(REGISTRI, 'tb_corsia.sv'), (('1 + 5 + 12 * 5 + 5,', '1 + 5 + 12 * 5 + 5 + 18,'), ('  reg [S-1:0] v;', '  reg [S*18-1:0] fw; reg [S-1:0] v;'),
-                                                                 ('        ff[s*5 +: 5] = r[o+66 +: 5];', '        ff[s*5 +: 5] = r[o+66 +: 5]; fw[s*18 +: 18] = r[o+71 +: 18];'), ('.ff(ff),', '.ff(ff), .fw(fw),')))
+                                                                 ('        ff[s*5 +: 5] = r[o+66 +: 5];', '        ff[s*5 +: 5] = r[o+66 +: 5]; fw[s*18 +: 18] = r[o+71 +: 18];'), ('.ff(ff),', '.ff(ff), .fw(fw),' if field else '.ff(ff),')))
         with open(os.path.join(d, 'tb.sv'), 'w') as f:
             f.write(bench)
         N = 300 + cycles
         built(d, ['corsia.v', 'tb.sv'], 'tb_corsia', '-GNCOP=4', '-GLF=4', f'-GN={N}')
         for seed in seeds:
-            first, rows, want, n = P.genera(f'lane {seed}', cycles, 4, 4)
+            first, rows, want, n = (P if field else TODAY).genera(f'lane {seed}', cycles, 4, 4)
             count.update({k: v for k, v in n.items() if 'field' in k or 'MUX' in k or 'LF' in k})
+            for x in first + rows:
+                x.setdefault('fw', [0] * P.S)
             lines = P.impacca(first, rows, 4)
             with open(os.path.join(d, 'stimoli.hex'), 'w') as f:
                 f.write('\n'.join(lines + ['0'] * (N - len(lines))) + '\n')
@@ -223,15 +227,15 @@ def lane_case(late, seeds, change=None):
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------- programs of today
-def old_case(alu, seeds):
+def old_case(alu, seeds, field=True):
     sys.path[:0] = [os.path.join(LAB, 'core-v4')]
     import prove4
     import rtl4
     count = collections.Counter()
     with tempfile.TemporaryDirectory() as d:
         rtl = os.path.join(d, 'rtl')
-        shutil.copytree(rtl4.RTL, rtl)
-        circuit.write(rtl, True, alu)
+        shutil.copytree(circuit.RTL, rtl)
+        circuit.write(rtl, field, alu)
         rtl4.RTL = rtl
         for seed in seeds:
             for conf in (dict(NX=3, NY=2, L=5, DP=2), dict(NX=2, NY=2, L=7, DP=3)):
@@ -262,10 +266,12 @@ def main():
     seeds, jobs = range(x.count), []
     if 'old' in x.what:
         jobs += [(f'old: programs of today, ALU at t + {alu}', ('old_case', alu, range(max(2, x.count // 4)))) for alu in (2, 3)]
+        jobs += [(f'old: the core of today with its ALU at t + {alu}', ('old_case', alu, range(max(2, x.count // 4)), False)) for alu in (2, 3)]
     if 'core' in x.what:
         jobs += [(f'core: field step, ALU at t + {alu}', ('core_case', alu, seeds)) for alu in (1, 2, 3)]
     if 'lane' in x.what:
         jobs += [(f'lane: field step, ALU at t + {3 if late else 2}', ('lane_case', late, seeds)) for late in (False, True)]
+        jobs += [('lane: the lane of today with its ALU at t + 3', ('lane_case', True, seeds, None, False))]
     if 'faults' in x.what:
         jobs += [(f'fault in the core: {new}', ('core_case', 2, range(TRIES), (old, new))) for old, new in CORE_FAULTS]
         jobs += [(f'fault in the lane: {new}', ('lane_case', True, range(TRIES), (old, new))) for old, new in LANE_FAULTS]

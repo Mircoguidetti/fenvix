@@ -13,7 +13,6 @@ import collections
 import concurrent.futures as cf
 import copy
 import io
-import itertools
 import json
 import multiprocessing
 import os
@@ -42,7 +41,7 @@ F, lut = rich.F, rich.lut
 MODELS = 12                                                 # random values for a planted fault: a wrong step is often hidden by what reads it
 
 
-def options(r, with_lane):
+def options(r):
     NX, NY = r.choice([(2, 1), (2, 2), (3, 2), (4, 3)])
     return NX, NY, r.choice([1, 2]), r.choice([5, 5, 7]), r.choice([1, 20, 60, 150]), r.randrange(1, 9), r.choice([1, 3])
 
@@ -51,7 +50,7 @@ def case(seed):
     """one circuit through `measure.main`, and through the compiler of today"""
     r, seen, with_lane = random.Random(f'rich {seed}'), collections.Counter(), seed % 2 == 1
     f, n = circuits.circuit(seed), r.choice([1, 2, 3, 4])
-    NX, NY, every, L, X, k, levels = options(r, with_lane)
+    NX, NY, every, L, X, k, levels = options(r)
     try:
         alive = morti.togli(f)[0]
     except morti.ErroreMorti:
@@ -93,11 +92,12 @@ def case(seed):
 
 
 def refused(f, *a):
+    """why `f` refuses, or nothing"""
     try:
         f(*a)
-    except rich.Wrong:
-        return True
-    return False
+    except rich.Wrong as e:
+        return str(e)
+    return ''
 
 
 def faults(seed, f, n, NX, NY, every, L, X, k, with_lane):
@@ -165,6 +165,27 @@ def faults(seed, f, n, NX, NY, every, L, X, k, with_lane):
             old, z.t = z.t, result.vcpl + 1
             seen['an end after the Vcycle seen' if refused(rich.check_schedule, graph, result) else 'END NOT SEEN'] += 1
             z.t = old
+        with_k = [z for z in graph.nodes if z.tipo == 'op' and z.k is not None]
+        if len(with_k) > 1:
+            y, z = r.sample(with_k, 2)
+            for what, other, why in ('an instruction twice', y.k, 'twice'), ('a missing instruction', None, 'missing'):
+                old, z.k = z.k, other
+                seen[f'{what} seen' if why in refused(rich.check_schedule, graph, result) else f'{what} NOT SEEN'.upper()] += 1
+                z.k = old
+        fast = [z for z in graph.nodes if z.core == graph.lane]
+        if len(fast) > 8:
+            old = [z.t for z in fast]
+            for z in fast[:9]:                              # after everything they read, and nine together
+                z.t = result.vcpl - graph.L
+            seen['nine in a cycle of the lane seen' if 'same place' in refused(rich.check_schedule, graph, result) else 'NINE NOT SEEN'] += 1
+            for z, t in zip(fast, old):
+                z.t = t
+        copies = [z for z in graph.nodes if z.tipo in ('scrivi', 'copia')]
+        if copies:
+            z = r.choice(copies)
+            graph.nodes.remove(z)
+            seen['a new value that never comes seen' if 'does not arrive' in refused(rich.check_schedule, graph, result) else 'NEVER COMES NOT SEEN'] += 1
+            graph.nodes.insert(z.n, z)
         rich.check_schedule(graph, result)
     return seen
 
@@ -206,7 +227,7 @@ def main():
             total.update(c)
     for k in sorted(total):
         print(f'{k}: {total[k]}')
-    needed = ('plain is the compiler of today', 'rich compiled', 'rich-cores compiled', 'late sources seen', 'wrong steps seen', 'an end after the Vcycle seen', 'state written too early seen', 'two in a cycle seen', 'a word before its deadline seen', 'rich: new instructions in the lane')
+    needed = ('plain is the compiler of today', 'rich compiled', 'rich-cores compiled', 'late sources seen', 'wrong steps seen', 'an end after the Vcycle seen', 'state written too early seen', 'two in a cycle seen', 'an instruction twice seen', 'a missing instruction seen', 'nine in a cycle of the lane seen', 'a new value that never comes seen', 'a word before its deadline seen', 'rich: new instructions in the lane')
     bad = [k for k in total if k.isupper()] + [k for k in needed if not total[k]]
     print('not passed: ' + ', '.join(bad) if bad else 'all passed')
     return bool(bad)

@@ -16,14 +16,13 @@ import time
 
 import rich  # first: the folders
 import fuse as F
-import lane
 import compila4
 import compile_multi as CM
 import work_folder as WF
 from multi_graph import Behind
 from placement import Placed, Search
 
-SEEDS_OF_VALUES = range(3)
+SEEDS_OF_VALUES = range(12)
 ENCODED = CM.emit_multi.Part
 
 
@@ -147,7 +146,7 @@ def main():
         where = placed(parts)
         measure('rich', parts, where, dict(total))
         if x.lane:
-            again, back = list(made), {}
+            again, back = list(made), {p: q for p, q in where.items() if isinstance(q, str)}         # an FPGA that does not fit is refused here too
             jobs = [(p, (o, where[p], os.path.join(os.path.abspath(x.work), f'cores{p}.pkl'), front.parts.parts[p])) for p in live if not isinstance(where[p], str)]
             for (p, _a), (part, q) in zip(jobs, CM.Team(parts, x.processes).run(cores_only, jobs)):
                 again[p], back[p] = part, q

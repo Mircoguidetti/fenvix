@@ -35,8 +35,9 @@ def cycles_new(logs):
                 m = re.match(r'RESULT (\S+) (\S+) (\d+) (.*)', line)
                 if not m:
                     continue
-                if m[4].startswith('refused'):
-                    sys.exit(f'{name}: {line[:300]}')
+                if m[4].startswith('refused'):              # the seed is missing: see main
+                    print(f'{name}: {line[:300].strip()}')
+                    continue
                 r = json.loads(m[4])
                 if r['exchange'] != EXCHANGE or r['L'] != 5:
                     continue
@@ -71,9 +72,13 @@ def verdict(x):
 
 def main():
     today, new, lost = cycles_today(), cycles_new(sys.argv[2:]), clock_lost(sys.argv[1])
+    proven = set()                                          # with the instructions of today the instrument has to give the cycles of today
     for (kind, what, seed), r in sorted(new.items()):
         if what == 'plain':
-            print(f'instrument: {kind} seed {seed}: {r["cycles"]} cycles, the compiler gave {today[kind, seed]}: {"the same" if r["cycles"] == today[kind, seed] else "DIFFERENT"}')
+            if r['cycles'] != today[kind, seed]:
+                sys.exit(f'{kind} seed {seed}: {r["cycles"]} cycles with the instructions of today, the compiler gave {today[kind, seed]}: the instrument is wrong')
+            proven.add(kind)
+            print(f'instrument: {kind} seed {seed}: {r["cycles"]} cycles, the compiler gave {today[kind, seed]}')
     for kind in 'lane', 'none':
         for what in ('rich', 'rich-cores') if kind == 'lane' else ('rich',):
             have = [s for s in SEEDS if (kind, what, s) in new]
@@ -81,6 +86,9 @@ def main():
             print(f'{kind} {what}: ' + ', '.join(f'seed {s}: {today[kind, s]} -> {new[kind, what, s]["cycles"]} ({-100 * fewer[s]:+.1f} %)' for s in have))
             if len(have) < len(SEEDS):
                 print('   a seed is missing: the rule is not read')
+                continue
+            if kind not in proven:
+                print('   no run with the instructions of today: the instrument is not proven, the rule is not read')
                 continue
             for reading in 'sheet', 'strict':
                 k = lost[kind, reading]
