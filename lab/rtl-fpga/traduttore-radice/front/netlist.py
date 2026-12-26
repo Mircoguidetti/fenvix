@@ -81,7 +81,7 @@ class Netlist:
         """fate: function that says what Verilator has made of the divisions, {place: word} (tree.divisions); it is called only if needed.
         junk: see Runner.junk. watch: adds outputs that show what registers and memories are worth at the end of a tick, also when a clock or a reset made inside is
         about to change them (Verilator has done it already, here it is the beginning of the next tick)"""
-        self.given, self.known_remarks, self.known_needs, self.known_same, self.kept_cones, self.ringed, self.known_plainest, self.known_flow = clocks, None, None, None, {}, None, None, None
+        self.given, self.known_remarks, self.known_needs, self.known_same, self.kept_cones, self.ringed, self.known_plainest, self.known_flow, self.known_carried = clocks, None, None, None, {}, None, None, None, {}
         self.by_place = None; self.dropped, self.kept_clocks = set(), set()   # clocks that a translation did not need and that are ordinary inputs in the next one; those that have to be looked at as clocks all the same, though nothing comes from them (see emit)
         self.watch, self.general = watch, general   # general: the way that can do every circuit, but whose registers have no clock of their own
         self.tree, self.g, self.fate, self.junk = tree, Graph(), fate, junk
@@ -288,7 +288,7 @@ class Netlist:
             at = low + w
             for y in g.nodes[x][2] if g.nodes[x][0] == "concat" else (x,):
                 at -= g.width(y)
-                k = g.value(y); bits = sum(map(g.width, leaves := tuple(sorted(g.support(y))))) if k is None else 0
+                k = g.value(y); bits = g.spread(leaves := tuple(sorted(g.support(y))))[1] if k is None else 0
                 began = g.value(self.constant_bits(v, at, g.width(y)))
                 if k is not None: same = ones(g.width(y))
                 elif bits <= MAX_SURE: found = g.table(y, leaves, bits); k = found[0]; same = functools.reduce(lambda a, b: a & ~(b ^ k), found, ones(g.width(y)))   # `en ? 0 : en`: always the same, but not written as a number
@@ -395,8 +395,10 @@ class Netlist:
         found = set()
         for v in self.called(n["name"].split(".")[-1], self.tree.wide.at.get(n.get("varp"), {}).get("loc")):
             if (s := self.shape(v)).dims: return None
+            before = set(self.empty)
             try: found.add(self.g.value(self.free.resolve(self.g.make("ref", s.width, (), (v, 0)))))
             except (Stop, Loop): return None
+            finally: self.empty = before   # nobody reads it because of this question
         if len(found) != 1 or None in found: return None
         x = found.pop(); x -= x >> w - 1 << w if signed else 0; return x, x
 
@@ -520,13 +522,16 @@ class Netlist:
     def carried(self, n):
         """what this process of the tree of -O0 writes, and what is made from it there: in this tree some of them are numbers by now, and nobody can see what they come from"""
         plain = self.tree.plain
+        if n["addr"] in self.known_carried: return self.known_carried[n["addr"]]
         if self.known_flow is None:
             self.known_flow = {}
-            for p in (p for a in plain.active for p in a.get("stmtsp", [])):
-                for v in plain.touches(p, "RD"): self.known_flow.setdefault(v, []).append(plain.touches(p, "WR"))
+            for a in plain.active:
+                asked = frozenset().union(*(plain.touches(x, "RD") for x in plain.senses(a)))   # also what starts it, or says after `iff` if it does
+                for p in a.get("stmtsp", []):
+                    for v in plain.touches(p, "RD") | asked: self.known_flow.setdefault(v, []).append(plain.touches(p, "WR"))
         todo = [*plain.touches(n, "WR")]; reached = set(todo)
         while todo: more = {w for wrote in self.known_flow.get(todo.pop(), ()) for w in wrote} - reached; reached |= more; todo += more
-        names = {n: v for v, n in self.names.items()}; return self.same_writes(n) | {names[x] for v in reached if (x := plain.variables[v][0]) in names}
+        names = {n: v for v, n in self.names.items()}; self.known_carried[n["addr"]] = r = self.same_writes(n) | {names[x] for v in reached if (x := plain.variables[v][0]) in names}; return r
 
     def same_writes(self, n):
         """the variables of this circuit that process n of the tree of -O0 writes. There it may write the port and here the variable inside the module, or the other way round"""
@@ -1761,8 +1766,9 @@ class Netlist:
         return {self.g.nodes[i][3][0] for s in self.senses.values() if s.condition is not None for i in self.g.support(s.condition) if self.g.nodes[i][0] in ("ref", "aref")}
 
     def read_inputs(self):
-        """names of the inputs that an output or a process with a clock may read, directly or through wires (what starts the processes does not count, the conditions of `iff` do)"""
-        seen, todo = set(), [*self.outputs, *(v for p in self.edge for v in self.written(p.node, "RD")), *self.conditions()]
+        """names of the inputs that something may read, directly or through wires and latches: an output, a process with a clock, the condition of an `iff`, or a signal that starts a process"""
+        g = self.g; seen, todo = set(), [*self.outputs, *(v for p in self.edge for v in self.written(p.node, "RD")), *self.conditions()]
+        todo += [g.nodes[i][3][0] for s in self.senses.values() for x in s.nodes for i in g.support(x) if g.nodes[i][0] in ("ref", "aref")]
         while todo:
             v = todo.pop()
             if v not in seen: seen.add(v); todo += [x for p in self.by_variable.get(v, ()) for x in self.written(p.node, "RD")]
@@ -1944,7 +1950,7 @@ class Netlist:
                 v, k = queue.pop()
                 if v not in self.owners: self.nexts[v, k] = (*self.next_latch(v, k), None)
                 x = self.view(v, k) if self.watch else None
-                if self.watch and x != g.make("state", self.shape(v).width, (), (v, k)): views[v, k] = x; todo.append(x)
+                if self.watch and x != g.make("state", self.shape(v).width, (), (v, k)): views[v, k] = x; todo.append(x); reader.setdefault(x, v)   # its own old value
                 _, y, forced = self.nexts[v, k]; todo += [y, *(forced or ())]; reader[y] = v
             while todo:
                 x = todo.pop()

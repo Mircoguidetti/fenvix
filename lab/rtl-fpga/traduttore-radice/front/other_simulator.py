@@ -62,7 +62,8 @@ def bench_text(top, ports, clocks, ticks):
     return "\n".join([*text, "    $finish; end", "endmodule", ""]), [n for n, _ in outs]
 
 
-def one(job):
+def one(job, wanted=()):
+    """(name, outcome, details). wanted: the outputs that Icarus has to know, and that have to move, for the outcome to be `same`"""
     name, files, top, resets, clock, defines = job; folder = tempfile.mkdtemp(prefix="other_"); signal.signal(signal.SIGALRM, late); signal.alarm(LIMIT)
     try:
         tree.verilator(files, top, folder, defines); t = tree.load(folder, (files, top, defines)); found, looked = netlist.clocks_of(t)
@@ -88,6 +89,8 @@ def one(job):
         said = [(x, vs) for x, vs, *_ in net.remarks() if not x.startswith("resets that are active when high")]; named = {n.split(".")[-1].split("[")[0] for n in net.affected(set().union(*(vs for _, vs in said)))} if said else set()
         excused = any(not vs for _, vs in said) or bad.keys() <= named   # a remark on some variables explains only what is made from them
         if bad: return name, "noted" if excused else "DIFF" if first < clean else "beside x" if first == clean else "after x", text + (" | " + " / ".join(x[:110] for x in notes) if notes else "")
+        for k, n in enumerate(outs):
+            if n in wanted and len({b for x in lines if "x" not in (b := x.split()[k]) and "z" not in b}) < 3: return name, "unknown", f"Icarus says too little of {n}"
         return name, "unknown" if known * 2 < every else "same", f"{known * 100 // max(every, 1)}% of the bits known"
     except (tree.Stop, tree.NoReference, RecursionError, netlist.Loop) as e: return name, "norun", "translator: " + str(e)[:120]
     except (subprocess.TimeoutExpired, TimeoutError): return name, "norun", f"more than {LIMIT} seconds"
@@ -122,9 +125,14 @@ def jobs(a):
         for x in a: files, _, top = x.rpartition(":"); yield files, [os.path.abspath(f) for f in files.split(",")], top, [], "", []
 
 
-def main(a):
+def ready():
+    """start_from_zero.c, as Icarus wants it"""
     zero = os.environ["FNX_ZERO"] = tempfile.mkdtemp(prefix="other_zero_")
     subprocess.run(["gcc", "-shared", "-fPIC", "-I", os.path.join(ROOT, "usr", "include", "iverilog"), "-o", os.path.join(zero, "start_from_zero.vpi"), os.path.join(HERE, "start_from_zero.c")], check=True)
+
+
+def main(a):
+    ready()
     with open(EXPECTED) as h: expected = {x.split("\t")[0] for x in h if not x.startswith("#")}
     count = collections.Counter(); workers = int(a.pop()) if len(a) > {"known": 2, "fuzz": 4}.get(a[0], len(a)) else 4
     with ProcessPoolExecutor(workers) as pool:

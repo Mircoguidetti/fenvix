@@ -87,6 +87,8 @@ FAMILIES = {   # name: (first size, text of the circuit of this size)
     "a function that fills a table": (64, lambda n: flat(f" function automatic logic [{8 * n - 1}:0] f(input int x); for (int i = 0; i < x; i++) for (int j = 0; j < 8; j++) f[8 * i + j] = (i * 7 >> j) & 1; endfunction localparam logic [{8 * n - 1}:0] T = f({n}); always_ff @(posedge clk) o <= T[s % {n} * 8 +: 8];", n)),
     "a function called for many parameters": (100, lambda n: flat(" function automatic logic [7:0] f(input int x); f = x; for (int i = 0; i < 8; i++) f[(i + x) % 8] = f[i] ^ x[i]; endfunction " + J(f" localparam logic [7:0] K{i} = f({i});" for i in range(n)) + " assign o = d" + "".join(f" ^ K{i}" for i in range(n)) + ";", n)),
     "a `unique if` with many conditions": (100, lambda n: flat(" always_comb begin o = 0; unique " + " else ".join(f"if (a[31:0] == {i} && s[3:0] != {i % 16} && d == {i % 256}) o = {i % 255};" for i in range(n)) + " end", n)),
+    "digits x in a long choice": (400, lambda n: flat(" assign o = " + "".join(f"a[11:0] == {i} ? 8'h{i % 16:x}x : " for i in range(n)) + "d;", n)),
+    "a decoder with digits x": (200, lambda n: flat(" logic [23:0] c; wire [3:0] z = 0; always_comb begin c = 'x; casez (a[31:0]) " + " ".join(f"32'b{i:012b}????????{i % 16:04b}????????: c = {{z, 12'd{i}, 8'b{i % 8:04b}xx01}};" for i in range(n)) + " endcase end assign o = c[7:0];", n)),
     "functions": (200, lambda n: many("function automatic [7:0] f(input [7:0] x); f = x[0] ? (x >> 1) ^ 8'h8c : x >> 1; endfunction logic [7:0] q; always_ff @(posedge clk) q <= f(f(f(q ^ d))); assign o[8*i +: 8] = q;", n)),
 }
 

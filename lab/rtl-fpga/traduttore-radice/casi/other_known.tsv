@@ -382,3 +382,28 @@ round12/pass12/reviewer_a/findings/rnd/g_start2_c521000286.sv:c521000286	race: t
 round12/pass12/reviewer_a/findings/rnd/g_start_c520000173.sv:c520000173	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass14/reviewer_b/findings/s/v.sv:t_v6	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
 round12/pass17/reviewer_a/x/n/t_4.sv:t_4	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass26/reviewer_a/m_rip2.sv:rip2	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass26/reviewer_a/m_rip.sv:rip	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass26/reviewer_b/crit2_f9c.sv:f9c	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass26/own/co.sv:co	Icarus: a cast of a sum with $bits or $clog2 loses its sign
+round12/pass26/own/gq.sv:gq	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass26/own/gr.sv:gr	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass26/own/mx8.sv:mx8	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass26/own/bq.sv:bq	Icarus: the amount of a shift written as `<<=` or `>>>=` is not worked out on its own bits
+round12/pass26/own/ps5.sv:ps5	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+giro8/b/bk/bk52.sv:bk52	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass26/reviewer_a/m_rstx.sv:rstx	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass17/reviewer_a/x/n/t_a.sv:t_a	Icarus: a function in an `assign` is not called again when only something else of the expression changes
+giro8/b/gf/gf131.sv:gf131	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass26/reviewer_c/x3.sv:x3	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round11/run5/case_10307371.sv:case_10307371	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass12/reviewer_a/findings/rnd/g_start_c520000267.sv:c520000267	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass12/reviewer_a/findings/rnd/g_start_c520000268.sv:c520000268	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass19/reviewer_a/e2.sv:t_q4	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass19/reviewer_a/e2.sv:t_q5	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass19/reviewer_c/e/w5.sv:t	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass26/own/mx4.sv:mx4	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass26/reviewer_b/u_rst2.sv:rst2	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass6/reviewer_a/da1.sv:t	Icarus: a write past the end of a row of an array with more dimensions goes to the next row
+round12/pass26/reviewer_c/pw2.sv:pw2	Icarus: -1 to a power below 0 on 64 bits is 0, the standard says 1 or -1 (table 11-4)
+round12/pass26/reviewer_c/f_undriven_ev.sv:f_undriven_ev	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not

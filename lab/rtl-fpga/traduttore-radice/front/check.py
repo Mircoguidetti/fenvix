@@ -100,11 +100,11 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         if found and not spoil: found = go(translation(True, watch)); unknown.update(x[2] for x in found if x[1] == "undefined")
         return [x for x in found if x[1] != "undefined"], sum(x[1] == "undefined" for x in found)
 
-    def outputs_of(folder, tidy=False):
-        """the differences of the outputs with the model in this folder, whose registers are not looked at. tidy: but the bits past their width are taken away, as in the first comparison"""
+    def outputs_of(folder, tidy=False, loose=False):
+        """the differences of the outputs with the model in this folder, whose registers are not looked at. tidy: but the bits past their width are taken away, as in the first comparison. loose: without the values that the C++ does not define, also if none has come out so far"""
         second = bench.Reference(folder, net, fnx, outside, CACHE); second.unseen = tidy
         if not tidy: second.state = []
-        return [(*x, False) for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False, free=translation(True, True) if undefined or net.empty else None) if x[1] == "output"]
+        return [(*x, False) for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False, free=translation(True, True) if undefined or net.empty or loose else None) if x[1] == "output"]
 
     def outputs_only(options, public):
         """the same with a model made in another way, from the same inputs"""
@@ -118,6 +118,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
             try: mine = {(x[0], x[2]): x[4] for x in theirs()} if found else {}
             except tree.NoReference: continue   # a model that is not there excuses nothing
             found = [x for x in found if (x[0], x[2]) in mine and (mine[x[0], x[2]] == x[4] or not net.beyond({x[2]}))]   # two models that read what lies beyond a vector, and find two things, do not agree against us
+        if found and not undefined and not net.empty: mine = {(x[0], x[2]) for x in outputs_of(folder, True, True)}; found = [x for x in found if (x[0], x[2]) in mine]   # a value that is not defined may come out for the first time with these inputs, the same in all the models: with more than 64 bits what is read past the end is all ones
         return found
 
     def differences(found, note=""):
@@ -175,7 +176,8 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     loose = undefined and not (warned and net.explained(unknown, PUBLIC))   # a value that the C++ does not define, and nothing says so
     if found:
         lines, text = differences(found, note)
-        return "no witness" if again and not spoil and net.unwitnessed({x[2] for x in again}) else "different" if again else "two answers" if warned and all(net.explained(names & lines.keys(), model) for model, names in where) and not loose else "unwarned", text
+        if again and not spoil and net.unwitnessed(asked := {x[2] for x in again}): return "no witness", f"{text}; NOBODY SAYS {', '.join(sorted(asked))}"   # witness.py asks another simulator for these
+        return "different" if again else "two answers" if warned and all(net.explained(names & lines.keys(), model) for model, names in where) and not loose else "unwarned", text
     if loose: return "unwarned", f"0 differenze{note}"
     moved, bits = ref.moved(); note = f", {moved * 100 // max(bits, 1)}% of the bits moved{note}"   # first too: exam.py looks for it
     text = f"0 differenze ({len(fnx.regs)} registers, {len(fnx.mems)} memories, {len(fnx.nodi)} operations{note})"

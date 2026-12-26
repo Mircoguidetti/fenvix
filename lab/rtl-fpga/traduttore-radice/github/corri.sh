@@ -12,6 +12,11 @@ source "$DEST/ambiente.sh"
 verilator --version | grep -F "5.054"            # se manca si ferma qui
 circt-verilog --version | grep -F "1.165.0"
 echo "TEMPO strumenti $(( $(date +%s) - t0 )) s"
+icarus() {   # Icarus 12, only unpacked: nothing is installed
+  export ICARUS="$RACC_LAVORO/icarus"
+  [[ -d "$ICARUS/usr" ]] || (mkdir -p "$RACC_LAVORO" && cd "$RACC_LAVORO" && apt-get download iverilog && dpkg-deb -x iverilog_12*.deb "$ICARUS")
+}
+
 esito=0
 while read -r elenco modo quanti seme; do
   [[ -z "$elenco" || "$elenco" == \#* ]] && continue
@@ -22,7 +27,7 @@ while read -r elenco modo quanti seme; do
   # "plain off", "plain on" (the usual one) or "plain all": the lines after it are not, or are, also compared with a model that has no public variables (check.PLAIN), and with one made with -O0 too (check.WITHOUT)
   if [[ "$elenco" == plain ]]; then if [[ "$modo" == on ]]; then unset FRONT_PLAIN; elif [[ "$modo" == all ]]; then export FRONT_PLAIN=all; else export FRONT_PLAIN=0; fi; continue; fi
   if [[ "$elenco" == known ]]; then python3 -I "$RADICE/front/known.py" "$1/$2" 4 || esito=1; continue; fi
-  if [[ "$elenco" == fuzz ]]; then python3 -I "$RADICE/front/fuzz.py" "$modo" "$quanti" "$1/$2" 4 $seme || esito=1; continue; fi
+  if [[ "$elenco" == fuzz ]]; then icarus || unset ICARUS; python3 -I "$RADICE/front/fuzz.py" "$modo" "$quanti" "$1/$2" 4 $seme || esito=1; continue; fi
   if [[ "$elenco" == graph ]]; then python3 -I "$RADICE/front/test_graph.py" "$modo" "$(( quanti + $1 * modo ))" || esito=1; continue; fi
   if [[ "$elenco" == regress ]]; then python3 -I "$RADICE/front/regress.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == past ]]; then python3 -I "$RADICE/front/past_end.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
@@ -34,8 +39,7 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == value ]]; then [[ "$modo" == constants ]] && export EXTRA=1 || unset EXTRA; J=4 python3 -I "$RADICE/front/by_value/$modo.py" "$(( quanti + $1 * seme ))" "$(( quanti + $1 * seme + seme ))" || esito=1; continue; fi
   if [[ "$elenco" == typed ]]; then python3 -I "$RADICE/front/typed_check.py" "$modo" "$(( quanti + $1 * seme ))" "$(( quanti + $1 * seme + seme - 1 ))" || esito=1; continue; fi
   if [[ "$elenco" == other ]]; then   # "other known" or "other COUNT SEED GENERATOR" (COUNT for each part): against Icarus 12, that is only unpacked, not installed
-    export ICARUS="$RACC_LAVORO/icarus"
-    [[ -d "$ICARUS/usr" ]] || { (cd "$RACC_LAVORO" && apt-get download iverilog && dpkg-deb -x iverilog_12*.deb "$ICARUS") || { esito=1; continue; }; }
+    icarus || { esito=1; continue; }
     if [[ "$modo" == known ]]; then python3 -I "$RADICE/front/other_simulator.py" known "$1/$2" 4 || esito=1
     else python3 -I "$RADICE/front/other_simulator.py" fuzz "$seme" "$(( quanti + $1 * modo ))" "$(( quanti + $1 * modo + modo ))" 4 || esito=1; fi
     continue

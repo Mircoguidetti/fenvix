@@ -4,6 +4,7 @@ written), plus the leaves that moment.py and netlist.py replace: "ref" (bits of 
 not worked out yet), "keep" (the same, for the bits that a `<=` leaves alone), "aref" (an element of an array), "sampled" (its argument as it was when the evaluation of
 Verilator began), those of Moment, and "junk" (Runner.junk)."""
 import bisect
+import functools
 import itertools
 import os
 import sys
@@ -40,7 +41,7 @@ class Graph:
     room = None   # how many nodes, besides constants, may still be made: only inside of `inner`
 
     def __init__(self):
-        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps = {}, 0, {}, {}; self.leaves = {}
+        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps = {}, 0, {}, {}; self.leaves, self.ranges = {}, {}
         self.holding, self.held = bytearray(), False   # for each node, 1 if one of its leaves is the old value of a latch ("held")
 
     def make(self, op, w, args=(), numbers=()):
@@ -353,28 +354,86 @@ class Graph:
             if op == "sampled": memo[i] = args[0]
         return self.replace(node, memo) if memo else node
 
+    def spread(self, leaves):
+        """({leaf: its lowest bit}, bits in all) in one number that gives a value to all the leaves. Two pieces of the same variable (`n` and its 2 lowest bits) take theirs from the same place: tried one by one they could have values that never come together"""
+        whole, at, bits = {}, {}, 0
+
+        for i in leaves: k, low, w = self.piece(i); whole.setdefault(k, []).append((low, low + w, i))
+        for found in whole.values():
+            end = None
+            for a, b, i in sorted(found):
+                if end is None or a >= end: start, end = bits - a, a   # nothing in common with those before
+                at[i] = start + a
+                if b > end: bits += b - end; end = b
+        return at, bits
+
+    def piece(self, i):
+        """(variable, first bit, bits) of a leaf"""
+        op, w, args, numbers = self.nodes[i]; return ((op, numbers[0]), numbers[1], w) if op == "ref" and not args and len(numbers) == 2 else (i, 0, w)
+
+    def few(self, node):
+        """(leaves, where they are in one number, bits in all) if all the values of the leaves of a node can be tried, otherwise None"""
+        seen = set(); leaves = tuple(sorted(self.support(node, seen))); places, bits = self.spread(leaves)
+        return None if bits > TRIED or any(self.nodes[i][0] in ("memr", "aref", "sampled") for i in seen) else (leaves, places, bits)
+
     def never(self, node):
         """True if a 1 bit node is surely 0: all the values of its leaves are tried, when they are few"""
         if self.value(node) is not None: return self.value(node) == 0
         if node not in self.nevers:
-            seen = set(); leaves = sorted(self.support(node, seen)); widths = [self.width(i) for i in leaves]; bits = sum(widths); self.nevers[node] = bits <= TRIED and not any(self.nodes[i][0] in ("memr", "aref", "sampled") for i in seen)
-            for n in {0, ones(bits), *(k * 619 & ones(bits) for k in range(1, 7))} if self.nevers[node] else ():   # most nodes are 1 with some of these
-                given = {}
-                for i, w in zip(leaves, widths): given[i] = n & ones(w); n >>= w
-                if self.compute(node, given, None): self.nevers[node] = False; break
-            if self.nevers[node]: self.nevers[node] = not any(self.table(node, tuple(leaves), bits))
+            few = self.few(node); self.nevers[node] = few is not None
+            if few:
+                leaves, places, bits = few
+                for n in {0, ones(bits), *(k * 619 & ones(bits) for k in range(1, 7))}:   # most nodes are 1 with some of these
+                    if self.compute(node, {i: n >> low & ones(self.width(i)) for i, low in places.items()}, None): self.nevers[node] = False; break
+                if self.nevers[node]: self.nevers[node] = not any(self.table(node, leaves, bits))
         return self.nevers[node]
 
     def most(self, node):
         """the largest value of a node, tried with all the values of its leaves when they are few (`b < 90 ? b : 3` is at most 89); otherwise as `highest` says"""
-        seen = set(); leaves = tuple(sorted(self.support(node, seen))); bits = sum(map(self.width, leaves))
-        return self.highest(node) if bits > TRIED or any(self.nodes[i][0] in ("memr", "aref", "sampled") for i in seen) else max(self.table(node, leaves, bits))
+        few = self.few(node); return max(self.table(node, few[0], few[2])) if few else self.highest(node)
+
+    def within(self, path, node):
+        """(smallest, largest) value of a node where `path`, 1 bit, is 1. Of a path made of more conditions, only those about the same variables as the node count"""
+        key = path, node
+        if key not in self.ranges:
+            few = self.few(node); parts, stack = [], [path]
+            if few:
+                about = lambda i: {self.piece(x)[0] for x in self.support(i)}; mine = about(node)   # noqa: E731
+                while stack:
+                    i = stack.pop()
+                    if self.nodes[i][0] == "and": stack += self.nodes[i][2]
+                    elif self.value(i) is None and about(i) <= mine: parts.append(i)
+                whole = self.op("concat", self.width(node) + 1, [functools.reduce(self.both, parts), node]) if parts else node; few = self.few(whole) if parts else few
+            if few: found = self.table(whole, few[0], few[2])
+            if few and parts: found = [x & ones(self.width(node)) for x in found if x >> self.width(node)]
+            self.ranges[key] = (min(found), max(found)) if few and found else self.compared(path, node)
+        return self.ranges[key]
+
+    def compared(self, path, node):
+        """as `within`, when the values are too many to be tried: from the comparisons of the node with a number that the path is made of"""
+        w = self.width(node); low, high, stack = self.lowest(node), self.highest(node), [path]; least, most = -(1 << w - 1), (1 << w - 1) - 1   # as a number without a sign, and with
+        turned = {"ult": "ugt", "ule": "uge", "ugt": "ult", "uge": "ule", "slt": "sgt", "sle": "sge", "sgt": "slt", "sge": "sle", "eq": "eq"}; opposite = {"ult": "uge", "ule": "ugt", "ugt": "ule", "uge": "ult", "slt": "sge", "sle": "sgt", "sgt": "sle", "sge": "slt"}
+        while stack:
+            op, _, args, _ = self.nodes[stack.pop()]; no = op == "xor" and self.value(args[1]) == 1
+            if op == "and": stack += args
+            if no: op, _, args, _ = self.nodes[args[0]]
+            if op not in turned or no and op == "eq": continue
+            a, b = args; op = opposite[op] if no else op
+            if b == node: a, b, op = b, a, turned[op]
+            if a != node or (k := self.value(b)) is None: continue
+            s = k - (k >> w - 1 << w)
+            if op in ("ult", "ule", "eq"): high = min(high, k - (op == "ult"))
+            if op in ("ugt", "uge", "eq"): low = max(low, k + (op == "ugt"))
+            if op in ("slt", "sle"): most = min(most, s - (op == "slt"))
+            if op in ("sgt", "sge"): least = max(least, s + (op == "sgt"))
+        if least >= 0: low, high = max(low, least), min(high, most)
+        return (low, high) if low <= high else (self.lowest(node), self.highest(node))
 
     def table(self, node, leaves, bits):
         """the values of a node for all the values of its leaves. They are kept, because the condition of a round of a loop is made of the one of the round before"""
         if self.cells > MAX_CELLS: self.tables, self.cells = {}, 0
-        memo = self.tables.setdefault(leaves, {}); low, stack = 0, [node]
-        for i in leaves: w = self.width(i); memo[i] = [n >> low & ones(w) for n in range(1 << bits)]; low += w
+        memo = self.tables.setdefault(leaves, {}); stack = [node]
+        for i, low in self.spread(leaves)[0].items(): w = self.width(i); memo[i] = [n >> low & ones(w) for n in range(1 << bits)]
         while stack:
             i = stack[-1]
             if i in memo: stack.pop(); continue

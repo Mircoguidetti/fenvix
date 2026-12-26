@@ -9,6 +9,7 @@ import importlib
 import os
 import random
 import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -23,6 +24,7 @@ import gen_clocks  # noqa: E402
 import gen_constants  # noqa: E402
 import gen_corners  # noqa: E402
 import gen_first  # noqa: E402
+import gen_given  # noqa: E402
 import gen_idle  # noqa: E402
 import gen_init  # noqa: E402
 import gen_mix  # noqa: E402
@@ -49,7 +51,7 @@ GENERATORS = {
     "chain": lambda n, r: gen_chain.module(n, r, piece),
 }
 TURNS = list(GENERATORS); GENERATORS["corners"] = lambda n, r: gen_corners.module(n, r, 5); GENERATORS["rare"] = lambda n, r: gen_rare.module(n, r, 6); GENERATORS["init"] = gen_init.module; GENERATORS["zero"] = gen_zero.module
-GENERATORS["first"] = gen_first.module; GENERATORS["idle"] = gen_idle.module; GENERATORS["beyond"] = gen_beyond.module; GENERATORS["twice"] = gen_twice.module; GENERATORS["refused"] = gen_twice.refused; GENERATORS["mix"] = gen_mix.module
+GENERATORS["first"] = gen_first.module; GENERATORS["idle"] = gen_idle.module; GENERATORS["given"] = gen_given.module; GENERATORS["beyond"] = gen_beyond.module; GENERATORS["twice"] = gen_twice.module; GENERATORS["refused"] = gen_twice.refused; GENERATORS["mix"] = gen_mix.module
 GENERATORS["moments"] = lambda n, r: gen_moments.module(n, r, int(n.split("_")[-1]))
 
 REVIEWERS = {**dict.fromkeys(("gcase", "gev", "gjump", "glat", "gmix", "garr", "gblk", "gclk", "gcom", "gloop", "gpart", "x_cond", "x_jump", "x_lane"), "module"),
@@ -92,7 +94,11 @@ def main(a):
             with open(f, "w") as h: h.write(text)
             clocks = text.partition("\n")[0][4:].strip() if text.startswith("//C ") else None   # a circuit that says its clocks gets those, as from a customer
             clocks, _, resets = clocks.partition(" ") if clocks else (None, None, "")   # and its resets, after a space
-            return s, k, *check.apart(120, [f], name, resets.split() if clocks else None, clocks)
+            outcome, text, seconds = check.apart(120, [f], name, resets.split() if clocks else None, clocks)
+            if outcome == "no witness" and os.environ.get("ICARUS"):   # all the models of Verilator have the same mistake: another simulator says if our value is right
+                asked = subprocess.run([sys.executable, "-I", os.path.join(HERE, "witness.py"), f, name, clocks or "-", text.rpartition("NOBODY SAYS ")[2].replace(", ", ",")], capture_output=True, text=True, timeout=600); text = f"{(asked.stdout or asked.stderr[-200:]).strip()} | {text}"
+                if not asked.returncode: outcome = "same as another simulator"
+            return s, k, outcome, text, seconds
         for s, k, outcome, text, seconds in pool.map(one, jobs):
             total[k, outcome] += 1; undefined += outcome == "same" and "does not define" in text; reason = re.sub(r"^[^ ]*\d[^ ]*:|\d+", "#", text)[:90]; reasons[reason] += outcome == "stop"
             if outcome not in ("same", "stop") or outcome == "stop" and reasons[reason] == 1: print("CASE", s, k, "|", f"{outcome}: {text[:300]}", f"| {seconds}s", flush=True)
