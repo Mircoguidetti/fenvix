@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""graft.py does all its work or writes nothing: in a copy of the repository, one thing at a time that does not fit, then the good one, then a second graft on top.   graft_stops.py"""
+import hashlib
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SPOILED = {                                                          # what: (file, text, new text)
+    'the collection has changed': ('core-v4/rtl/fnx4_raccolta.sv', 'module fnx4_raccolta', '// other\nmodule fnx4_raccolta'),
+    'the node has changed': ('fase3/rtl/fnx_nodo.sv', 'module fnx_nodo', '// other\nmodule fnx_nodo'),
+    'a fault has another text': ('core-v4/guasti4.py', 'cr_lotto <= d_capo[cc[LB-1:0]][23:8]"', 'cr_lotto  <= d_capo[cc[LB-1:0]][23:8]"'),
+    'a line that the bridge changes, in the file it comes from': ('fase3/rtl/fnx_cl.sv', 'p_strb <= pcis_wstrb;', 'p_strb  <= pcis_wstrb;'),
+    'the bridge is not the one of its program': ('core-v4-shell/rtl/fnx4_cl.sv', 'module fnx_cl ', '// other\nmodule fnx_cl '),
+    'the list of the exchange cannot be read': ('cl-v4-exchange/sources.txt', '# ', '<<<<<<< HEAD\n# '),
+}
+
+
+def state(tree):
+    out = {}
+    for d, _, files in os.walk(tree):
+        for f in files:
+            with open(os.path.join(d, f), 'rb') as g:
+                out[os.path.relpath(os.path.join(d, f), tree)] = hashlib.sha256(g.read()).hexdigest()
+    return out
+
+
+def main():
+    good = True
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+    with tempfile.TemporaryDirectory(prefix='graft-') as tree:
+        subprocess.run([sys.executable, os.path.join(HERE, '..', 'stages_copy.py'), tree, '--keep-stages'], check=True, stdout=subprocess.DEVNULL, env=env)
+        lab = os.path.join(tree, 'lab', 'rtl-fpga')
+
+        def graft():
+            before = state(lab)
+            r = subprocess.run([sys.executable, os.path.join(HERE, '..', 'graft.py'), tree], capture_output=True, text=True, env=env)
+            after = state(lab)
+            return r.returncode, sorted(f for f in before.keys() | after.keys() if before.get(f) != after.get(f)), (r.stderr or r.stdout).strip().splitlines()
+
+        def say(ok, what, note):
+            nonlocal good
+            good &= ok
+            print('ok   ' if ok else 'WRONG', f'{what}: {note}', flush=True)
+
+        for what, (name, old, new) in SPOILED.items():
+            path = os.path.join(lab, name)
+            with open(path, encoding='utf-8') as f:
+                text = f.read()
+            assert old in text, (name, old)
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(text.replace(old, new, 1) if name != 'fase3/rtl/fnx_cl.sv' else text.replace(old, new))
+            if name == 'fase3/rtl/fnx_cl.sv':                        # the change is taken in, as whoever makes it would do: only its shorter paths do not fit any more
+                subprocess.run([sys.executable, os.path.join(lab, 'core-v4-shell', 'fai_ponte.py')], check=True, stdout=subprocess.DEVNULL, env=env)
+            code, changed, said = graft()
+            say(code != 0 and not changed, what, f'stops, {len(changed)} files written. {said[1][:150] if len(said) > 1 else said}')
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(text)
+            if name == 'fase3/rtl/fnx_cl.sv':
+                subprocess.run([sys.executable, os.path.join(lab, 'core-v4-shell', 'fai_ponte.py')], check=True, stdout=subprocess.DEVNULL, env=env)
+        code, changed, said = graft()
+        say(code == 0 and len(changed) == 11, 'nothing spoiled', f'{len(changed)} files written {"" if code == 0 else said}')
+        code, changed, said = graft()
+        say(code != 0 and not changed and 'already the new one' in ' '.join(said), 'a second graft', f'stops, {len(changed)} files written')
+    print('ALL AS IT SHOULD BE' if good else 'NOT PASSED')
+    return not good
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -54,6 +54,8 @@ CHANGES = {
                                    ('GRANDE = dict(NX=8, NY=8, L=14,', f'GRANDE = dict(NX=8, NY=8, L={S},')],
     'core-v4-shell/banco/cl4.py': [("'-GL=4'", f"'-GL={S}'")],
     'cl-v4-exchange/bench/bridge.py': [("'-GL=4'", f"'-GL={S}'")],
+    'cl-v4-exchange/bench/core_alone.py': [('PROGRAMS = 2022 ', 'PROGRAMS = 2025 ')],                                            # the three more of caso_attimo_avvio, above
+    'cl-v4-clock/run_tests.py': [("('circuits', 0), ('circuits', 1),", "('circuits', 3), ('circuits', 1),")],                    # the 0 is one of SKIPPED
     'cl-v4-exchange/bench/mailbox_net.py': [('fnx4_core_before #(.P(64)', f'fnx4_core_before #(.L({S}), .P(64)')],       # the frozen core next to ours: it would keep its 14
     'cl-v4-exchange/bench/cl_cores.py': [
         ('SIZES = [dict(NX=2, NY=2, L=4, DP=3, DT=2), dict(NX=3, NY=2, L=14,', f'SIZES = [dict(NX=2, NY=2, L={S}, DP=3, DT=2), dict(NX=3, NY=2, L={S},'),

@@ -53,6 +53,14 @@ C = {
 }
 D = {
     'the credits do not go around': ("cl_dopo <= rst ? oltre('0) : oltre(cs_l);", "cl_dopo <= '0;"),
+    # sizes that only large programs reach
+    'size: rows of a copy, 3 bits': ("x_base + HB'(sf[27:18]);", "x_base + HB'(sf[20:18]);"),
+    'size: rows of a copy, 7 bits': ("x_base + HB'(sf[27:18]);", "x_base + HB'(sf[24:18]);"),
+    'size: first row, 8 bits': ("x_base <= r_base[sl];", "x_base <= HB'(r_base[sl][7:0]);"),
+    'size: steps of a lot, 3 bits': ("s_passi = sf[59:44];", "s_passi = 16'(sf[46:44]);"),
+    'size: steps of a lot, 9 bits': ("s_passi = sf[59:44];", "s_passi = 16'(sf[52:44]);"),
+    'size: first step, 6 bits': ("ip <= sf[28 +: RB];", "ip <= RB'(sf[28 +: 6]);"),
+    'size: the turn of the credits stops at lot 48': ("oltre[i] = i > 32'(ultimo);", "oltre[i] = i > 32'(ultimo) && i < 48;"),
     # place of the lot, read before
     'a place more than there are': ("wire r_giro = {1'b0, x_copia} + 3'd1 == q_max;", "wire r_giro = {1'b0, x_copia} == q_max;"),
     'the place does not go on': ("n_copia <= r_giro ? 2'd0 : x_copia + 2'd1;", "n_copia <= r_giro ? 2'd0 : x_copia;"),

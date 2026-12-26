@@ -3,7 +3,7 @@
 
    graft.py TREE     TREE: a copy of the repository, or, the day of the graft, the working copy itself. Puts the new files at the place of the real ones, and with them what looks
                      for their exact lines: for every fault of today whose line is gone, the same fault on the line that does that work now. No fault goes away.
-                     It writes nothing if a file to replace is not one that the new files were made from (BEFORE), or if a text is not there.
+                     It writes nothing if a file to replace is not one that the new files were made from (BEFORE), if a text is not there, or if the bridge cannot be made from the one of TREE.
 Afterwards: tests/fault_texts.py TREE, that looks for the text of every fault, then the tests of github/run.txt."""
 import hashlib
 import os
@@ -132,7 +132,11 @@ def graft(lab):
     for f, place in PLACE.items():
         with open(os.path.join(lab, place, f), 'rb') as g:
             found = hashlib.sha256(g.read()).hexdigest()
-        if found not in BEFORE[f]:
+        with open(os.path.join(HERE, 'rtl', f), 'rb') as g:
+            done = hashlib.sha256(g.read()).hexdigest() == found
+        if done:
+            wrong.append(f'{place}/{f} is already the new one')
+        elif found not in BEFORE[f]:
             wrong.append(f'{place}/{f} is not one that the new file was made from ({found[:12]}): put its changes in clock-250/rtl/{f}, try it again beside it (tests/side_by_side.py), then add it to BEFORE')
     for name in LISTS:
         with open(os.path.join(lab, name), encoding='utf-8') as f:
@@ -142,6 +146,12 @@ def graft(lab):
                 wrong.append(f'{name}: this text is there {text.count(old)} times, not once: {old}')
             text = text.replace(old, new)
         out[name] = text
+    # the fourth file, the bridge, is written by two programs of TREE: here they are tried with the texts that they will have. First, because this program writes only if everything fits
+    now = "import sys, fai_ponte; sys.path.insert(0, sys.argv[1]); import make_bridge; t = fai_ponte.fai(); make_bridge.shorter(t); sys.exit(open(fai_ponte.MIO).read() != t and 'rtl/fnx4_cl.sv is not the one of fai_ponte.py')"
+    for folder, what in (('core-v4-shell', ['-c', now, HERE]), ('cl-v4-exchange', ['-c', "import make_rtl; make_rtl.check()"])):
+        r = subprocess.run([sys.executable, *what], cwd=os.path.join(lab, folder), capture_output=True, text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
+        if r.returncode:
+            wrong.append(f'{folder}: {r.stderr.strip().splitlines()[-1]}')
     if wrong:
         raise SystemExit('nothing written.\n' + '\n'.join(wrong))
     for f, place in PLACE.items():

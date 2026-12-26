@@ -203,6 +203,7 @@ if __name__ == '__main__':
         uguale = os.path.exists(MIO) and open(MIO).read() == fai()
         print('ponte: uguale a quello che esce da fase3/rtl/fnx_cl.sv' if uguale else 'DIVERSO: rtl/fnx4_cl.sv non è quello che esce da fai_ponte.py')
         sys.exit(not uguale)
+    t = fai()                                                        # prima di aprire il file: se si ferma, quello di oggi resta
     with open(MIO, 'w') as f:
-        f.write(fai())
+        f.write(t)
     print('fatto rtl/fnx4_cl.sv')

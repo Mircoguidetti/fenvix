@@ -3,29 +3,18 @@
 #   new, new5   the same two with the whole graft of part B inside (graft.py): the new files of the circuit, and the faults that look for their lines
 # Run 1 (51923476535): part A, `real` and `five`.
 # Run 2 (51936082563): the graft of part B, tried before doing it, at 5 stages and at those of today: 30 of 32 passed; the other two had five faults that were no longer seen, rewritten since.
-# Run 3: what the reviews found not tried yet (two clocks with their faults, pairs of cores), and what has changed after run 2. The circuits are the same as in run 2.
-new clock-250 python3 tests/fault_texts.py $COPY
-new5 clock-250 python3 tests/fault_texts.py $COPY
-five cl-v4-exchange python3 run_tests.py pair pair-e2 pair-k1 pair-k1-256 random
-new5 cl-v4-exchange python3 run_tests.py pair pair-e2 pair-k1 pair-k1-256 random
-new5 cl-v4-exchange python3 run_faults.py --part 0/6
-new core-v4-shell python3 prove_ponte.py --guasti --parte 2/3
-new core-v4-shell python3 equivalenze.py
-five cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
-new5 cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
-five cl-v4-clock python3 run_faults.py --part 0/5
-five cl-v4-clock python3 run_faults.py --part 1/5
-five cl-v4-clock python3 run_faults.py --part 2/5
-five cl-v4-clock python3 run_faults.py --part 3/5
-five cl-v4-clock python3 run_faults.py --part 4/5
-new5 cl-v4-clock python3 run_faults.py --part 0/5
-new5 cl-v4-clock python3 run_faults.py --part 1/5
-new5 cl-v4-clock python3 run_faults.py --part 2/5
-new5 cl-v4-clock python3 run_faults.py --part 3/5
-new5 cl-v4-clock python3 run_faults.py --part 4/5
-new f2-exchange-prep python3 run_tests.py --quick --processes 4 lint replay
-real clock-250 python3 tests/side_by_side.py --faults
-real clock-250 python3 tests/side_by_side.py
-real clock-250 python3 tests/side_by_side.py bridge --seeds 60
-real clock-250 python3 tests/node.py
-real clock-250 python3 tests/node.py --faults
+# Run 3 (51949730532): two clocks with their faults at 5 stages, and what had changed after run 2. The pairs of cores did not start (a count of the programs was that of today).
+# Run 4: those, with the count of the copy; the delivery with large programs; the graft that writes everything or nothing; the faults of fase3 on the new node.
+# After the graft the list is another one: after-graft.txt.
+five cl-v4-exchange python3 run_tests.py model pair pair-e2
+five cl-v4-exchange python3 run_tests.py pair-k1 pair-k1-256 random
+new5 cl-v4-exchange python3 run_tests.py model pair pair-e2
+new5 cl-v4-exchange python3 run_tests.py pair-k1 pair-k1-256 random
+five cl-v4-clock python3 run_tests.py same connections constraints
+new5 cl-v4-clock python3 run_tests.py same connections constraints
+real clock-250 python3 tests/side_by_side.py delivery
+real clock-250 python3 tests/side_by_side.py delivery --faults
+real clock-250 python3 tests/graft_stops.py
+new fase3/banco python3 test_guasti_rtl.py --parte 0/3
+new fase3/banco python3 test_guasti_rtl.py --parte 1/3
+new fase3/banco python3 test_guasti_rtl.py --parte 2/3

@@ -32,7 +32,8 @@ module bench;
     initial #6 for (int a = 0; a < NRIGHE; a++) begin u_old.g_mem[i].m[a] = 16'(a * 1103 + i * 977 + 5); u_new.g_mem[i].m[a] = 16'(a * 1103 + i * 977 + 5); end
   end
 
-  int bad = 0, checked = 0, writes = 0, entered = 0, stops = 0, credits = 0, late = 0, resets = 0;
+  int bad = 0, checked = 0, writes = 0, entered = 0, stops = 0, credits = 0, late = 0, resets = 0, sized = 0;
+  bit big = 0, closing = 0;                        // big: the sizes of the real programs, up to 64 lots, a lot up to 200 rows and 900 steps; closing: only the lots that are half way go on
   bit look = 0, quiet = 0;                         // quiet: after a reset the new one must not write anything
   int back [2][NLOT];
   int nl, q, nr;
@@ -84,14 +85,19 @@ module bench;
   logic [15:0] c_of [NLOT];
   logic [31:0] k_of [NLOT];
   task automatic load();
-    int base, first;
+    int base, first, room;
     look = 0; quiet = 0;
-    q = r(1, 4); nl = r(1, 10); base = 0; first = 0; q_max = 3'(q);
+    q = r(1, 4); nl = big ? r(40, 64) : r(1, 10); room = NRIGHE / q - nl; base = 0; first = 0; q_max = 3'(q);
     for (int l = 0; l < nl; l++) begin
       int steps, kind;
       kind = r(0, 5) == 0 ? 2 : r(0, 1);
       righe[l] = kind == 2 ? 1 : r(1, 4);
       steps = kind == 2 || r(0, 9) == 0 ? 0 : r(1, 6);
+      if (big && l < 2) begin                      // two long ones: they get half of the rows of the network, or they would never be whole
+        kind = l; righe[l] = r(100, 200); steps = r(300, 900);
+      end else if (big && kind != 2) begin righe[l] = r(1, 16); if (steps != 0) steps = r(1, 30); end
+      if (righe[l] > room + 1) righe[l] = room + 1;
+      room -= righe[l] - 1;
       da_we = 1; da_wa = {6'(l * 5), 1'b0}; wd = {4'b0, 16'(steps), 16'(first), 10'(righe[l]), 16'(base), 2'(kind)}; step();
       da_wa = {6'(l * 5), 1'b1}; wd = 64'({16'(1000 + l * 3), 8'((1000 + l * 3) * 7)}); step();
       da_we = 0;
@@ -114,7 +120,9 @@ module bench;
     rx_v = 0;
     if (r(0, 99) < often) begin
       int l, b;
-      l = r(0, nl - 1); b = back[0][l] < back[1][l] ? back[0][l] : back[1][l];
+      l = r(0, big && r(0, 1) == 1 ? 1 : nl - 1);
+      if (closing) for (int i = 0; i < nl && row[l] == 0; i++) l = (l + 1) % nl;
+      b = back[0][l] < back[1][l] ? back[0][l] : back[1][l];
       if (row[l] != 0 || sent[l] - b < q) begin
         if (row[l] == 0) begin
           int c;
@@ -122,7 +130,7 @@ module bench;
           c_of[l] = c == 0 ? corsa - 1 : c == 1 ? corsa + 1 : corsa;
           k_of[l] = j + 32'(r(0, 4)) - 2;
         end
-        rx_v = 1; rx_lotto = 16'(l * 5); rx_corsa = c_of[l]; rx_k = k_of[l]; rx_riga = 8'(row[l]); ultima = row[l] == righe[l] - 1;
+        rx_v = 1; rx_lotto = 16'(6'(l * 5)); rx_corsa = c_of[l]; rx_k = k_of[l]; rx_riga = 8'(row[l]); ultima = row[l] == righe[l] - 1;
         for (int i = 0; i < 16; i++) rx_d[i*32 +: 32] = $urandom;
         if (ultima) begin row[l] = 0; sent[l]++; end else row[l]++;
       end
@@ -136,6 +144,7 @@ module bench;
   endtask
   task automatic drain();                          // everything that waits becomes old, and is thrown away
     bit more;
+    closing = big;
     for (int i = 0; i < 100000; i++) begin
       more = 0;
       for (int l = 0; l < nl; l++) if (row[l] != 0) more = 1;
@@ -143,7 +152,7 @@ module bench;
       cycle(100, 1000000);
       // only lots that are half way go on
     end
-    rx_v = 0; step(4);
+    closing = 0; rx_v = 0; step(4);
     stato = 0; corsa += 16'd50; step(1);
     stato = 1; step(3); stato = 0;
     for (int i = 0; i < 5000; i++) begin
@@ -164,6 +173,7 @@ module bench;
     for (int k = 0; k < turns; k++) begin
       int often, turn;
       ready = r(0, 1) == 1 ? 100 : r(20, 90);
+      big = r(0, 3) == 0; sized += int'(big);
       load();
       look = 1;
       repeat (r(1, 4)) begin
@@ -171,7 +181,7 @@ module bench;
         corsa += 16'(r(0, 1)); j = r(0, 3) == 0 ? 32'hFFFFFFFE : $urandom;
         repeat (r(0, 30)) cycle(often, turn);
         stato = 1; repeat (4) cycle(often, turn);
-        stato = 2; repeat (r(20, 300)) cycle(often, turn);
+        stato = 2; repeat (big ? r(500, 1500) : r(20, 300)) cycle(often, turn);
         stato = 3; repeat (r(1, 40)) cycle(often, turn);
         stato = 0; repeat (r(0, 20)) cycle(often, turn);
       end
@@ -183,8 +193,8 @@ module bench;
         rst_o = 0; step(2); quiet = 0;
       end else drain();
     end
-    $display("%s N %0d DT %0d seed %0d: %0d cycles compared, %0d words written, %0d lots entered, %0d words of the stop, %0d credits, %0d cycles in which the credits are not together, %0d resets, %0d wrong",
-             bad == 0 && writes > 100 && entered > 100 && stops > 5 && late > 10 && resets > 3 ? "SAME" : "NOT THE SAME", N, DT, seed, checked, writes, entered, stops, credits, late, resets, bad);
+    $display("%s N %0d DT %0d seed %0d: %0d cycles compared, %0d words written, %0d lots entered, %0d words of the stop, %0d credits, %0d cycles in which the credits are not together, %0d resets, %0d large programs, %0d wrong",
+             bad == 0 && writes > 100 && entered > 100 && stops > 5 && late > 10 && resets > 3 && sized > 2 ? "SAME" : "NOT THE SAME", N, DT, seed, checked, writes, entered, stops, credits, late, resets, sized, bad);
     $finish;
   end
 endmodule

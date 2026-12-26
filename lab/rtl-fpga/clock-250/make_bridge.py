@@ -92,5 +92,6 @@ if __name__ == '__main__':
         good = os.path.exists(MINE) and open(MINE, encoding='utf-8').read() == bridge()
         print('rtl/fnx4_cl.sv: the right one' if good else 'rtl/fnx4_cl.sv is NOT the one of make_bridge.py')
         sys.exit(not good)
+    new = bridge()                                                   # before the file is opened: if it stops, the one of today stays
     with open(MINE, 'w', encoding='utf-8') as f:
-        f.write(bridge())
+        f.write(new)
