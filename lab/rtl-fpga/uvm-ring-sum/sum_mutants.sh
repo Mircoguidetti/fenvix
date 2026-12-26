@@ -24,8 +24,8 @@ P
     "$d/out/sum_test" $x 3000 > "$d/out.txt" 2>&1 || true        # found: a false alarm or a missed fault, not a program that does not start
     a=$(grep -c 'FALSE ALARM' "$d/out.txt" || true); k=$(grep -cE 'MISSED [1-9]|^BIT' "$d/out.txt" || true); [ "$a$k" = 00 ] || v=found; r="$r mode ${x%% *}: $a false alarms, $k faults missed or wrong bits mixed;"
   done
-  for s in $(seq 1 400); do "$d/out/sum_test" 4 $s 3000 40 || true; done > "$d/stories.txt" 2>&1
-  a=$(grep -c 'FALSE ALARM' "$d/stories.txt" || true); k=$(grep -cE 'MISSED [1-9]|^BIT' "$d/stories.txt" || true); [ "$a$k" = 00 ] || v=found; r="$r 400 stories: $a false alarms, $k faults missed or wrong bits mixed;"
+  { for s in $(seq 1 400); do "$d/out/sum_test" 4 $s 3000 40 || true; done; for s in 3001 3002 3003 3004; do "$d/out/sum_test" 4 $s 20000 300 || true; done; } > "$d/stories.txt" 2>&1
+  a=$(grep -c 'FALSE ALARM' "$d/stories.txt" || true); k=$(grep -cE 'MISSED [1-9]|^BIT' "$d/stories.txt" || true); [ "$a$k" = 00 ] || v=found; r="$r 404 stories: $a false alarms, $k faults missed or wrong bits mixed;"
   "$d/out/sum_test" vector < "$W/vector.txt" > /dev/null 2>&1 || r="$r check_sum.py not the same"
   echo "$n: $v |$r"
 }
@@ -41,9 +41,9 @@ m no_bypass rtl/pk_ring_sum.sv "now ? closed : stored" "stored"
 m no_doubt pk_attach.cpp "if (g.mixed)" "if (false)"
 m log_only pk_attach.cpp "if (g.mixed)" "if (a < 2)"
 m broad pk_attach.cpp "(now_of(b + \"err\") & 0x980) != 0;" "(now_of(b + \"err\") & 0x980) != 0; g.mixed |= g.out_of_step;"
-m many_answers pk_attach.cpp "if (n > SLOTS && n < 80 && over + 2 > SLOTS && g.no_place)" "if (false)"
-m old_pointers pk_attach.cpp "n < 80 && over + 2 > SLOTS && g.no_place" "over + 2 > SLOTS && g.out_of_step"
-m first_error pk_attach.cpp "if (n > SLOTS && n < 80 && over + 2 > SLOTS && g.no_place)" "if (g.out_of_step)"
+m many_answers pk_attach.cpp "if (n > SLOTS && fresh && agent[a].no_place)" "if (false)"
+m old_pointers pk_attach.cpp "n > SLOTS && fresh &&" "n > SLOTS &&"
+m first_error pk_attach.cpp "if (n > SLOTS && fresh && agent[a].no_place)" "if (agent[a].out_of_step)"
 m orders pk_attach.cpp "if (checks && !g.out_of_step &&" "if (checks &&"
 m mixed_same_cycle rtl/pk_slave.sv "(fa | (a_left != 5'd0))" "(a_left != 5'd0)"
 m mixed_halfway rtl/pk_slave.sv "(fa | (a_left != 5'd0))" "fa"

@@ -115,6 +115,7 @@ struct Bus {
     // 3: the new request is late as well, and is covered in its turn. 4: more answers than places between two stops. From 5 on, odd: the same idea
     // with everything drawn: how many requests, which number is used again, the lengths, how many answers are taken, and the two channels as they come at the end. Even: the chip now takes
     // few answers and sends requests until almost no place is left, now takes some, with numbers used again and lengths of every kind.
+    // From 3000 on: 64 requests without an answer once, so an error 11 and no place covered; then only good traffic, with long times between the stops, for the pointers of some stops before.
     int sent = 0, beat = 0;
     long after = 0, hold = 0, goal = 0, wait = 0, again = 0, slow = 0, answers = 0, step = 0;
     bool drain = false;
@@ -148,6 +149,16 @@ struct Bus {
             b.size = 3; b.source = (uint64_t)sent % 16;
             if (sent >= 128) after++;
             b.ready = after > 0; b.valid = sent < 128 || (after > 12 && sent < 200); b.data = dice();
+        } else if (which >= 3000) {
+            const bool flood = sent < 64;
+            if (!on) {
+                int f = -1;
+                for (int i = 0; i < 16 && f < 0; i++) if (!(see("o_v") >> ((sent + i) & 15) & 1)) f = (sent + i) & 15;
+                if (flood) f = sent % 16; else if (after < 400) { after++; f = -1; } else if (which % 2 && !one_in(6)) f = -1;
+                if (f >= 0) { m = {}; m.address = 0x80000000u; m.opcode = 4; m.size = 3; m.source = (uint64_t)f; on = true; }
+            }
+            b = m; b.mask = 0xff; b.data = dice(); b.valid = on; b.ready = !flood;
+            if (b.valid && see("a_ready")) { on = false; sent++; }
         } else if (which % 2) {
             if (!goal || sent >= slow + 67) {                                   // the late answer is the one of request slow; when its story is over, another one begins
                 again = sent + (long)(dice() % 4); slow = again + 1 + (long)one_in(4); goal = slow + 3 + (long)(dice() % 8); hold = slow + 2 + (long)(dice() % (uint64_t)(goal - slow - 1));
@@ -415,7 +426,7 @@ int main(int argc, char **argv) {
                 while (w-- > 0) pk_give_ready(b, (long long)(mode >= 3 ? ~0ull : dice() | dice()));
                 while (x-- > 0) pk_give_delay(b, one_in(3) ? 0 : (int)(dice() % 30));
             }
-            A.every = mode == 4 && atol(argv[2]) == 4 ? 0 : one_in(4) ? -8 : one_in(3) ? -1000 : -60;
+            A.every = mode == 4 && (atol(argv[2]) == 4 || atol(argv[2]) >= 3000) ? 0 : one_in(4) ? -8 : one_in(3) ? -1000 : -60;
             const auto agents_before = A.agent;
             std::map<std::pair<uint32_t, uint32_t>, std::vector<uint32_t>> fresh;
             std::vector<Packet> news;                                       // records of the cores, in order
@@ -441,7 +452,7 @@ int main(int argc, char **argv) {
                 const auto agents_after = A.agent;
                 const auto status = A.status;
                 for (int n = 0; n < 6 && faults > 0; n++) {
-                    const Fault kind = (Fault)(dice() % KINDS);
+                    const Fault kind = mode == 4 && atol(argv[2]) >= 3000 ? OLD : (Fault)(dice() % KINDS);
                     const auto from = dice;
                     bool struck = false, unsummed = false, thrown[2], changed = false, said = false, excused = false;
                     for (int sums = 0; sums < 2; sums++) {                  // the same fault, first without the sums of the rings

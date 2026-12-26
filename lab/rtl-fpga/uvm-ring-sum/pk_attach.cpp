@@ -224,11 +224,7 @@ struct Attach {
                 g.out_of_step |= (now_of(b + "err") & 0x980) != 0;       // after errors 7, 8 and 11 requests and answers may not be in order any more: only the sum says if they are right
                 g.no_place |= (now_of(b + "err") & 0x800) != 0;
                 const uint32_t n = ((uint32_t)now_of(b + "ep") - g.seen[0]) & (2 * SLOTS - 1);
-                const uint32_t done_to = ((uint32_t)now_of(b + "dp") - (uint32_t)now_of(b + "d_valid")) & (2 * SLOTS - 1), over = (done_to - g.free_to) & (2 * SLOTS - 1);
-                // More answers than places since the last stop: only when 128 requests have been without an answer (each after the first 62 is an error 11 and a stop) and the logic, that
-                // counts them up to 127, has taken the full table for an empty one. The two pointers say it together, so a fault of the link on one of them is not enough. No more than 79 answers
-                // fit in one stop (16 numbers that were open and about 62 new requests): two pointers that are both a few answers old make a number close to 128, and that is a fault of the link.
-                if (n > SLOTS && n < 80 && over + 2 > SLOTS && g.no_place) give_up(g, b);
+                const uint32_t done_to = ((uint32_t)now_of(b + "dp") - (uint32_t)now_of(b + "d_valid")) & (2 * SLOTS - 1);
                 for (uint32_t i = 0; i < n; i++) {
                     Bus x{a, g.seen[0] + i, 0, 0, 0};
                     const int s = (int)(x.index % SLOTS);   // answers go in order, so the slot is almost always this one
@@ -276,6 +272,15 @@ struct Attach {
             pk_push_tile(x.k, x.ring, h);
             if (ring_sums) { uint64_t &s = agent[x.k].sum[x.ring]; s = ring_sum::tile_record(s, h, at(q, x.data)); summed++; }
             if (bits(h, 49, 1)) for (int j = 0; j < 8; j++) if (h[1] >> (9 + j) & 1) pk_push_word(j, (long long)bits(at(q, x.data + (size_t)j), 0, 64));
+        }
+        // More answers than places since the last stop: the first events are covered. It happens only when 128 requests have been without an answer (each after the first 62 is an error 11 and
+        // a stop) and the logic, that counts them up to 127, has taken the full table for an empty one. The ring itself says it: every place holds an event of after the last stop. The
+        // pointers alone are not believed: if they are wrong or old some event is old too, and that is a fault of the link.
+        for (int a = 0; a < std::min(agents, 2); a++) {
+            uint32_t n = 0;
+            bool fresh = true;
+            for (auto &x : br) if (x.a == a) { const uint32_t c = (uint32_t)bits(at(q, x.event), 6, 32); n++; fresh &= c > before && c <= cycle; }
+            if (n > SLOTS && fresh && agent[a].no_place) give_up(agent[a], base[a]);
         }
         // records of the buses: first the ones whose slot was not the expected one
         List extra;
