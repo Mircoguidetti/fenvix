@@ -1,3 +1,4 @@
+# rich_circuits.py REPO --count 100
    1147  chips: instructions with a step or a bit
    2487  core: AND with a step on a
    2523  core: AND with a step on b
@@ -33,4 +34,4 @@
     100  programs, chips
      84  programs, cores
     100  programs, dense
-300 programs, 0 wrong; 428 s
+300 programs, 0 wrong; 370 s

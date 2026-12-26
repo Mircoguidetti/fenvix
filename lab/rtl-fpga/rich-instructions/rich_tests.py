@@ -348,6 +348,8 @@ def damaged(m, name, seen):
 def files_case(seed):
     m, seen, r = modules(), collections.Counter(), random.Random(f'files {seed}')
     f = m.T.circuits.circuit(seed)
+    if seed % 3 == 2:                                       # first contents, as in `random_case`
+        f = f.with_images({d['nome']: m.T.images.Image({i: r.getrandbits(d['larghezza']) for i in range(d['profondita'])}, r.random() < .5) for d in f.mems.values()})
     with tempfile.TemporaryDirectory() as d:
         chip, name = os.path.join(d, 'chip.fnx'), os.path.join(d, 'out')
         with open(chip, 'w', encoding='utf-8') as h:
@@ -422,7 +424,7 @@ def files_case(seed):
     return seen
 
 
-CASES = {'words': (words_case, 20), 'chips': (chips_case, 1000), 'faults': (faults_case, 200), 'today': (today_case, 10), 'files': (files_case, 12)}
+CASES = {'words': (words_case, 20), 'chips': (chips_case, 1000), 'faults': (faults_case, 200), 'today': (today_case, 10), 'files': (files_case, 18)}
 NEEDS = {'words': [f'{w}: {x}' for w in ('core', 'lane') for x in ('written and read', 'refused words', 'refused fields', 'other words that are read')],
          'chips': ['programs with the lane', 'programs without the lane', '8 FPGAs', 'memories with a first content, the lane and early reads', *(f'{w}: {x}' for w in ('core', 'lane') for x in (
              'MUX with a bit', 'SHR with a step on a', 'LUT with a step on a', 'LUT with a step on b', 'LUT with a step on c', 'OR with a step on a', 'MUX with a step on a', 'MUX with a step on b'))],

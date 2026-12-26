@@ -1,0 +1,318 @@
+# rich_tests.py words
+  340520  core: other words that are read
+   79200  core: refused fields
+  290200  core: refused words
+    8640  core: written and read
+  331775  lane: other words that are read
+   74160  lane: refused fields
+  246385  lane: refused words
+    7920  lane: written and read
+words: 20 cases, 0 wrong; 11 s
+
+# rich_tests.py chips --from 0, 250, 500, 750 --count 250
+      29  1 FPGAs
+      61  2 FPGAs
+      21  3 FPGAs
+      58  4 FPGAs
+      25  6 FPGAs
+      32  8 FPGAs
+    3616  Vcycles
+      21  a Vcycle longer for the batches
+     160  a deadline over 0
+     129  a test bench that answers takes just the cycles said
+     226  a test bench that answers to the outputs
+      24  a word for two FPGAs with two deadlines
+    3062  a word of another FPGA enters the lane
+     134  a word that leaves so late that only its deadline allows it
+      46  an exchange longer than the Vcycle
+      68  core: AND with a step on a
+      21  core: AND with a step on b
+       1  core: LUT with a step on a
+      93  core: LUT with a step on b
+      10  core: LUT with a step on c
+     137  core: MUX with a bit
+     172  core: MUX with a step on a
+      31  core: MUX with a step on b
+      55  core: OR with a step on a
+      53  core: OR with a step on b
+      67  core: SEQ with a step on a
+      69  core: SEQ with a step on b
+    1056  core: SHR with a step on a
+      15  core: XOR with a step on a
+      27  core: XOR with a step on b
+   28167  core: instructions
+       3  cores with SENDs that wait for a register
+      13  lane: AND with a step on a
+      13  lane: AND with a step on b
+       6  lane: LUT with a step on a
+      27  lane: LUT with a step on b
+       7  lane: LUT with a step on c
+      86  lane: MUX with a bit
+      33  lane: MUX with a step on a
+      11  lane: MUX with a step on b
+      48  lane: OR with a step on a
+      13  lane: OR with a step on b
+      15  lane: SEQ with a step on a
+       3  lane: SEQ with a step on b
+     455  lane: SHR with a step on a
+       5  lane: XOR with a step on a
+      21  lane: XOR with a step on b
+   11049  lane: instructions
+      13  memories with a first content
+       2  memories with a first content, the lane and early reads
+     226  one cycle more than the latest makes a pause
+     223  pauses with a slower transport
+     108  programs with the lane
+     118  programs without the lane
+      19  refused: FPGA #: no seed fits: ['FPGA #, seed #: CompileError: registers: core 
+       1  refused: FPGA #: no seed fits: ['seed #: GraphError: # input words are needed, 
+       4  refused: no output depends on a register or a memory: use --keep-dead-state
+      69  the lane sends to another FPGA
+      85  three copies on their way
+chips: 250 cases, 0 wrong; 165 s
+      26  1 FPGAs
+      57  2 FPGAs
+      34  3 FPGAs
+      59  4 FPGAs
+      29  6 FPGAs
+      24  8 FPGAs
+    3664  Vcycles
+      22  a Vcycle longer for the batches
+     167  a deadline over 0
+     129  a test bench that answers takes just the cycles said
+     229  a test bench that answers to the outputs
+      34  a word for two FPGAs with two deadlines
+    1922  a word of another FPGA enters the lane
+     142  a word that leaves so late that only its deadline allows it
+      38  an exchange longer than the Vcycle
+      90  core: AND with a step on a
+      27  core: AND with a step on b
+       6  core: LUT with a step on a
+     122  core: LUT with a step on b
+       9  core: LUT with a step on c
+     136  core: MUX with a bit
+     169  core: MUX with a step on a
+      41  core: MUX with a step on b
+      57  core: OR with a step on a
+      73  core: OR with a step on b
+      63  core: SEQ with a step on a
+      74  core: SEQ with a step on b
+    1137  core: SHR with a step on a
+      12  core: XOR with a step on a
+      24  core: XOR with a step on b
+   24323  core: instructions
+       1  cores with SENDs that wait for a register
+      10  lane: AND with a step on a
+      11  lane: AND with a step on b
+      24  lane: LUT with a step on b
+       6  lane: LUT with a step on c
+     104  lane: MUX with a bit
+      40  lane: MUX with a step on a
+      13  lane: MUX with a step on b
+      48  lane: OR with a step on a
+       9  lane: OR with a step on b
+      17  lane: SEQ with a step on a
+       1  lane: SEQ with a step on b
+     467  lane: SHR with a step on a
+       5  lane: XOR with a step on a
+      14  lane: XOR with a step on b
+    7270  lane: instructions
+      16  memories with a first content
+       4  memories with a first content, the lane and early reads
+     229  one cycle more than the latest makes a pause
+     224  pauses with a slower transport
+     100  programs with the lane
+     129  programs without the lane
+      17  refused: FPGA #: no seed fits: ['FPGA #, seed #: CompileError: registers: core 
+       1  refused: FPGA #: no seed fits: ['seed #: GraphError: # input words are needed, 
+       3  refused: no output depends on a register or a memory: use --keep-dead-state
+      69  the lane sends to another FPGA
+      78  three copies on their way
+chips: 250 cases, 0 wrong, never happened: ['lane: LUT with a step on a']; 138 s
+      29  1 FPGAs
+      54  2 FPGAs
+      23  3 FPGAs
+      62  4 FPGAs
+      27  6 FPGAs
+      25  8 FPGAs
+    3520  Vcycles
+      17  a Vcycle longer for the batches
+     161  a deadline over 0
+     109  a test bench that answers takes just the cycles said
+     220  a test bench that answers to the outputs
+      31  a word for two FPGAs with two deadlines
+    2190  a word of another FPGA enters the lane
+     138  a word that leaves so late that only its deadline allows it
+      32  an exchange longer than the Vcycle
+      97  core: AND with a step on a
+      25  core: AND with a step on b
+       1  core: LUT with a step on a
+     107  core: LUT with a step on b
+      16  core: LUT with a step on c
+     122  core: MUX with a bit
+     172  core: MUX with a step on a
+      37  core: MUX with a step on b
+      37  core: OR with a step on a
+      67  core: OR with a step on b
+      75  core: SEQ with a step on a
+      92  core: SEQ with a step on b
+    1026  core: SHR with a step on a
+       9  core: XOR with a step on a
+      33  core: XOR with a step on b
+   22825  core: instructions
+       2  cores with SENDs that wait for a register
+      16  lane: AND with a step on a
+      13  lane: AND with a step on b
+      33  lane: LUT with a step on b
+       6  lane: LUT with a step on c
+      69  lane: MUX with a bit
+      50  lane: MUX with a step on a
+       9  lane: MUX with a step on b
+      29  lane: OR with a step on a
+       7  lane: OR with a step on b
+      26  lane: SEQ with a step on a
+       3  lane: SEQ with a step on b
+     443  lane: SHR with a step on a
+       8  lane: XOR with a step on a
+      11  lane: XOR with a step on b
+    9934  lane: instructions
+      19  memories with a first content
+       6  memories with a first content, the lane and early reads
+     220  one cycle more than the latest makes a pause
+     214  pauses with a slower transport
+     103  programs with the lane
+     117  programs without the lane
+      24  refused: FPGA #: no seed fits: ['FPGA #, seed #: CompileError: registers: core 
+       1  refused: FPGA #: no seed fits: ['seed #: GraphError: # input words are needed, 
+       5  refused: no output depends on a register or a memory: use --keep-dead-state
+      75  the lane sends to another FPGA
+      66  three copies on their way
+chips: 250 cases, 0 wrong, never happened: ['lane: LUT with a step on a']; 151 s
+      23  1 FPGAs
+      56  2 FPGAs
+      28  3 FPGAs
+      70  4 FPGAs
+      28  6 FPGAs
+      21  8 FPGAs
+    3616  Vcycles
+      15  a Vcycle longer for the batches
+     176  a deadline over 0
+     122  a test bench that answers takes just the cycles said
+     226  a test bench that answers to the outputs
+      36  a word for two FPGAs with two deadlines
+    2095  a word of another FPGA enters the lane
+     149  a word that leaves so late that only its deadline allows it
+      40  an exchange longer than the Vcycle
+      79  core: AND with a step on a
+      14  core: AND with a step on b
+       2  core: LUT with a step on a
+      84  core: LUT with a step on b
+      29  core: LUT with a step on c
+     159  core: MUX with a bit
+     165  core: MUX with a step on a
+      35  core: MUX with a step on b
+      62  core: OR with a step on a
+      56  core: OR with a step on b
+      51  core: SEQ with a step on a
+      55  core: SEQ with a step on b
+    1006  core: SHR with a step on a
+      15  core: XOR with a step on a
+      22  core: XOR with a step on b
+   23434  core: instructions
+       2  cores with SENDs that wait for a register
+      12  lane: AND with a step on a
+      16  lane: AND with a step on b
+       1  lane: LUT with a step on a
+      25  lane: LUT with a step on b
+       4  lane: LUT with a step on c
+      62  lane: MUX with a bit
+      24  lane: MUX with a step on a
+      15  lane: MUX with a step on b
+      49  lane: OR with a step on a
+      12  lane: OR with a step on b
+      21  lane: SEQ with a step on a
+       1  lane: SEQ with a step on b
+     456  lane: SHR with a step on a
+       5  lane: XOR with a step on a
+      11  lane: XOR with a step on b
+    9298  lane: instructions
+      17  memories with a first content
+       4  memories with a first content, the lane and early reads
+     226  one cycle more than the latest makes a pause
+     218  pauses with a slower transport
+     109  programs with the lane
+     117  programs without the lane
+      20  refused: FPGA #: no seed fits: ['FPGA #, seed #: CompileError: registers: core 
+       2  refused: FPGA #: no seed fits: ['seed #: GraphError: # input words are needed, 
+       2  refused: no output depends on a register or a memory: use --keep-dead-state
+      75  the lane sends to another FPGA
+      67  three copies on their way
+chips: 250 cases, 0 wrong; 142 s
+
+# rich_tests.py faults
+      63  a LUT with a step that looks at d: refused
+      24  a finished program, core, LUT: the step of another source: seen
+     104  a finished program, core, bit: seen
+     700  a finished program, core, lo: seen
+     701  a finished program, core, no step: seen
+     700  a finished program, core, pos: seen
+     188  a finished program, core, the step of another source: seen
+     696  a finished program, core, w: seen
+      11  a finished program, lane, LUT: the step of another source: seen
+      23  a finished program, lane, bit: seen
+     259  a finished program, lane, lo: seen
+     259  a finished program, lane, no step: seen
+     259  a finished program, lane, pos: seen
+      59  a finished program, lane, the step of another source: seen
+     258  a finished program, lane, w: seen
+       3  a finished program: another step with the same value
+       4  a wrong fusion, LUT: the step of another source: seen by the names
+       1  a wrong fusion, LUT: the step of another source: seen by the names, not by the values
+       3  a wrong fusion, LUT: the step of another source: seen by the values
+      25  a wrong fusion, bit: seen by the names
+       3  a wrong fusion, bit: seen by the names, not by the values
+      22  a wrong fusion, bit: seen by the values
+      40  a wrong fusion, lo: seen by the names
+       1  a wrong fusion, lo: seen by the names, not by the values
+      39  a wrong fusion, lo: seen by the values
+      18  a wrong fusion, no step: seen by the names
+       6  a wrong fusion, no step: seen by the names, not by the values
+      12  a wrong fusion, no step: seen by the values
+      31  a wrong fusion, pos: seen by the names
+      31  a wrong fusion, pos: seen by the values
+      26  a wrong fusion, the step of another source: seen by the names
+       5  a wrong fusion, the step of another source: seen by the names, not by the values
+      21  a wrong fusion, the step of another source: seen by the values
+      46  a wrong fusion, w: seen by the names
+      12  a wrong fusion, w: seen by the names, not by the values
+      34  a wrong fusion, w: seen by the values
+      54  fast machine, bit: hidden
+      27  fast machine, bit: seen
+       1  fast machine, lo: hidden
+      80  fast machine, lo: seen
+       3  fast machine, pos: hidden
+      78  fast machine, pos: seen
+       2  fast machine, source: hidden
+      79  fast machine, source: seen
+       4  fast machine, w: hidden
+      77  fast machine, w: seen
+      10  programs without a step
+     151  reference machine, bit: hidden
+      39  reference machine, bit: seen
+      19  reference machine, lo: hidden
+     171  reference machine, lo: seen
+      15  reference machine, none: hidden
+     175  reference machine, none: seen
+      20  reference machine, pos: hidden
+     170  reference machine, pos: seen
+      16  reference machine, source: hidden
+     174  reference machine, source: seen
+      29  reference machine, w: hidden
+     161  reference machine, w: seen
+faults: 200 cases, 0 wrong; 90 s
+
+# rich_tests.py today
+      21  refused, both
+     179  the program of today
+today: 10 cases, 0 wrong; 72 s
+

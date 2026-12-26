@@ -24,7 +24,16 @@ Tutto in `lab/rtl-fpga/rich-instructions/`, senza toccare nessun file dell'altro
 ## 2. Le prove del piano
 | | Prova | Esito |
 | --- | --- | --- |
-@@PROVE@@
+| 1 | Parole: ogni istruzione con ogni forma del passo va e torna; tutto il resto è rifiutato | 16.560 parole scritte e rilette uguali (8.640 core, 7.920 corsia); 153.360 istruzioni fuori misura e 536.585 parole sbagliate rifiutate; le parole di oggi non cambiano |
+| 2 | Modello contro circuito in Verilator, core e corsia, dalla porta a 64 bit | **284 programmi, 0 differenze**; altri 16 lasciati fuori perché il passo messo a caso li rende non validi per il contratto (`results/circuits.txt`) |
+| 3 | Chip piccoli a caso, 1-8 FPGA, con e senza corsia | 1.000 casi, **901 programmi, 0 sbagliati**; gli altri 99 il compilatore li rifiuta perché troppo piccoli o senza posto, come fa oggi |
+| 4 | Guasti messi apposta | 200 casi: nei programmi finiti, nel compilatore, nei due interpreti, **tutti visti**. Nei circuiti: 17 su 17 (`results/circuit-faults.txt`) |
+| 5 | lr10 intero | §3 |
+| 6 | Istruzioni nuove spente | 200 casi: 179 programmi identici a quelli di oggi, 21 rifiutati da tutti e due |
+| in più | File: scritti, riletti, rovinati | @@FILE@@ |
+
+- **Un guasto che non era un guasto.** Il primo giro nei circuiti ne ha lasciato uno non visto. Toglieva un controllo che nella corsia non serve: il bit scelto lo guarda solo un MUX. Al suo posto adesso c'è un guasto vero, il MUX che guarda sempre il bit 0, ed è visto.
+- **I valori a caso da soli non bastano.** Nelle prove 4, 28 fusioni sbagliate su 190 passano il confronto sui valori a caso, e le ferma il controllo dei nomi.
 
 ## 3. lr10 intero
 @@LR10@@
