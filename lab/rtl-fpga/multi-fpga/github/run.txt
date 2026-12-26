@@ -1,4 +1,4 @@
-# run 3: the compiler with a limit of the deadlines for each FPGA; the splits are chosen on seeds 1-3 and confirmed on 4-6 (gstack/03)
+# run 4: the compiler with a deadline between the earliest and the latest for each word; the splits are chosen on seeds 1-3 and confirmed on 4-6 (gstack/03)
 # split between the FPGAs, seed of the split between the cores, lane or none
 words-1 1 lane
 words-1 1 none

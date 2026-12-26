@@ -1,19 +1,17 @@
 """The deadline of every word that goes from one FPGA to another (docs/rtl-fpga/multi-fpga/PIANO.md §3.4).
 
-A word may arrive as late as the work behind it allows, in every FPGA that reads it. When part of that work ends in a word for another FPGA, its
-exchange counts too, less the deadline of that word: so the deadlines are found together, from the latest ones down, until none has to move.
-The answer looks only at the dependencies; how many instructions a core can issue is seen by the schedule that follows, and the shortest one is kept.
+A word may arrive as late as the work behind it allows, in every FPGA that reads it, and it cannot arrive before the work that makes it is done and the
+exchange has carried it. When a word is made from words of other FPGAs, or part of the work behind it ends in a word for another FPGA, these limits depend on
+the limits of those words: they are found together, moving them until none has to move. Any deadline between the two, at the same part of the way for all the
+words, respects the dependencies. How many instructions a core can issue is seen by the schedule that follows: some parts of the way are tried.
 """
-import collections
-
 LEVELS = 7                                                  # batches between two FPGAs (compilatore-v4/batches.py), one for each deadline
 
 
-def latest(behinds, cycles, share=1, caps=None, rounds=1000):
-    """-> ({word: latest deadline}, all of them at most `share` of the Vcycle, or `caps` {word: cycle}; can the dependencies end in `cycles`?). `behinds`: a
-    `multi_graph.Behind` for each FPGA. Where the answer is no, a word that should have arrived before cycle 0 has 0, and the schedule will be longer"""
-    top = max(0, min(cycles - 1, int(cycles * share)))
-    out, fits = {w: top if caps is None else max(0, min(cycles - 1, caps[w])) for b in behinds for _i, w in b.arriving}, True
+def latest(behinds, cycles, rounds=1000):
+    """-> ({word: latest deadline}, can the dependencies end in `cycles`?). `behinds`: a `multi_graph.Behind` for each FPGA. Where the answer is no, a word
+    that should have arrived before cycle 0 has 0, and the schedule will be longer"""
+    out, fits = {w: max(0, cycles - 1) for b in behinds for _i, w in b.arriving}, True
     for _ in range(rounds):
         new = dict(out)
         for b in behinds:
@@ -28,6 +26,19 @@ def latest(behinds, cycles, share=1, caps=None, rounds=1000):
     return out, False
 
 
+def earliest(behinds, cycles, late):
+    """-> {word: the deadline that its sender can respect when it does nothing before it that is not needed}; never after `late`"""
+    out = dict.fromkeys(late, 0)
+    while True:
+        new = dict(out)
+        for b in behinds:
+            for w, v in b.before(out).items():
+                new[w] = min(late[w], max(new[w], v - cycles))
+        if new == out:
+            return out
+        out = new
+
+
 def shortest(behinds, low, high):
     """the shortest Vcycle, from `low` on, that the dependencies allow with the exchange inside; `high` when none below it does"""
     while low < high:
@@ -39,26 +50,36 @@ def shortest(behinds, low, high):
     return high
 
 
-def levels(deadline, count=LEVELS):
-    """rounded down to at most `count` values, 0 among them"""
-    top = max(deadline.values(), default=0)
-    if not top or count < 2:
-        return dict.fromkeys(deadline, 0)
-    steps = sorted({top * i // (count - 1) for i in range(count)})
-    return {w: max(s for s in steps if s <= d) for w, d in deadline.items()}
-
-
-def grouped(deadline, owner, count=LEVELS):
-    """rounded down to at most `count` values for the words of each FPGA (`owner`: {word: FPGA that sends it}): the two values that cost least to join
-    become one, again and again; 0 needs no place of its own"""
-    words = collections.defaultdict(lambda: collections.defaultdict(list))
-    for w, d in deadline.items():
-        words[owner[w]][d].append(w)
+def between(early, late, owner, part, count=LEVELS):
+    """{word: deadline}, at most `count` values for the words of each FPGA (`owner`: {word: FPGA that sends it}), all of them as near as possible to `part` of
+    the way from `early` to `late`. If so few values cannot be between the two for all the words, some are before `early`, never after `late`"""
     out = {}
-    for of in words.values():
-        while len(of) > max(count, 1):
-            values = sorted(of)
-            low, high = min(zip(values, values[1:]), key=lambda x: ((x[1] - x[0]) * len(of[x[1]]), x))
-            of[low] += of.pop(high)
-        out.update((w, d) for d, some in of.items() for w in some)
+    for p in sorted(set(owner[w] for w in late)):
+        words = [w for w in late if owner[w] == p]
+
+        def limits(far):
+            """`far` up to 1: this part of the way before and after; from 1 to 2: anywhere, and down to 0"""
+            down, up = max(0, part - far), min(1, part + far)
+            for w in words:
+                way = late[w] - early[w]
+                yield (early[w] + int(down * way) if far <= 1 else int((2 - far) * early[w])), early[w] + int(up * way)
+        good, bad = 2 if len(points(limits(0))) > count else 0, 0
+        while good - bad > 1 / 1024:
+            half = (good + bad) / 2
+            if len(points(limits(half))) <= count:
+                good = half
+            else:
+                bad = half
+        limited = list(limits(good))
+        some = points(limited)
+        out.update((w, next(x for x in some if x >= low)) for w, (low, _high) in zip(words, limited))
+    return out
+
+
+def points(limits):
+    """the fewest values such that there is one in each (low, high)"""
+    out = []
+    for low, high in sorted(limits, key=lambda x: x[1]):
+        if not out or low > out[-1]:
+            out.append(high)
     return out

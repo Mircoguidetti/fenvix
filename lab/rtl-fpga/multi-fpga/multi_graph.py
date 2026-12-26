@@ -92,6 +92,18 @@ class Behind:
         out[[i for i, _w in self.arriving]] = 0
         return behind, int(out.max(initial=0))
 
+    def before(self, deadline):
+        """{(register, word) that leaves: cycles from the start of the Vcycle to its delivery, at least}, with these deadlines for the words that arrive"""
+        begin, out = np.zeros(self.n, dtype=np.int32), np.zeros(self.n, dtype=np.int32)
+        for i, w in self.arriving:
+            begin[i] = deadline.get(w, 0)
+        order, start = np.argsort(self.to, kind='stable'), np.zeros(self.n + 1, dtype=np.int32)         # the same edges, seen from their end
+        start[1:] = np.cumsum(np.bincount(self.to, minlength=self.n))
+        of = np.repeat(np.arange(self.n, dtype=np.int32), np.diff(self.start))
+        if self.n and tempi.libreria().priorita(self.n, *map(_ptr, (start, *map(np.ascontiguousarray, (of[order], self.cost[order])), begin, out))) < 0:
+            raise lane.GraphError('the graph has a loop')
+        return {w: int(out[i] + self.end[i]) + self.X for i, w in self.leaving}
+
 
 def _i32(v):
     return np.ascontiguousarray(np.fromiter(v, dtype=np.int32))

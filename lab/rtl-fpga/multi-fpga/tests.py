@@ -126,7 +126,7 @@ def situations(p, seen):
 def six_more(p, seed, transport, reactive=False):
     """(cycles, pauses) of 6 Vcycles with this transport, without the start and the end of a run. `reactive`: the inputs of a Vcycle wait for the outputs of the one before"""
     m, zero, counts = machine_of(p, seed, ritardo=(transport, transport)), dict.fromkeys(p.doc['ingressi'], 0), []
-    for n in (6, 12):
+    for n in (12, 18):                                      # the wait of the start goes from one FPGA to the next, one Vcycle each: with 8 of them, 6 are not enough
         before = m.n, sum(g.pause for g in m.fpga)
         m.corsa(n, **{'reattivo': lambda j, _out: zero} if reactive else {'ingressi': lambda j: zero})
         counts.append((m.n - before[0], sum(g.pause for g in m.fpga) - before[1]))
@@ -400,7 +400,7 @@ def table(cycles, compared=lambda key: True, stamp='2026-12-25T22:05:31.8881805Z
     """what github/table.py says of these programs, {(split, seed, kind, torus): cycles}"""
     with tempfile.TemporaryDirectory() as folder:
         for i, ((split, seed, kind, torus), n) in enumerate(cycles.items()):
-            report = json.dumps(dict(cycles=n, computation={0: n - 1}, counts=dict(in_the_lane=0)))
+            report = json.dumps(dict(cycles=n, computation={0: n - 1}, counts=dict(in_the_lane=0), exchange=1919, exchange_tolerated=1919, exchange_bound=2500))
             with open(os.path.join(folder, f'{i:03}.log'), 'w', encoding='utf-8') as f:
                 f.write(f'{stamp}{"ab" * 20}\n{stamp}RESULT {split} {seed} {kind} {torus} {report}\n' + f'{stamp}EQUAL to the interpreter\n' * compared((split, seed, kind, torus)))
         run = subprocess.run([sys.executable, '-B', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'github', 'table.py'), *sorted(os.path.join(folder, x) for x in os.listdir(folder))], capture_output=True, text=True)
@@ -432,15 +432,38 @@ def table_case():
 
 
 KNOWN = {1: ((ring, 64), 1, (8, 4), 5, 32, 3),              # the engine wants 32 cycles to collect and deliver, the computation 29
-         2: ((dense, 229, 64, 4), 8, (2, 2), 20, 58, 0),     # with 7 deadlines there are too many batches (66 cycles), with 3 there are not
-         10: ((dense, 34, 64, 2), 8, (2, 2), 20, 45, 0),     # with one limit for all the FPGAs 50 cycles, 6 of them for the batches
-         12: ((dense, 126, 64, 4), 8, (2, 2), 20, 55, 4),    # 4 cycles more for the batches are better than fewer deadlines (57)
-         13: ((dense, 158, 64, 4), 8, (2, 2), 20, 56, 0),    # with a limit for each FPGA the batches make it longer (61, 6 of them for the batches)
+         2: ((dense, 229, 64, 4), 8, (2, 2), 20, 54, 0),     # with 7 deadlines there are too many batches, with fewer there are not
+         10: ((dense, 34, 64, 2), 8, (2, 2), 20, 43, 0),
+         12: ((dense, 140, 64, 4), 8, (2, 2), 20, 50, 1),    # a cycle more for the batches is better than fewer deadlines (53)
+         13: ((dense, 158, 64, 4), 8, (2, 2), 20, 55, 0),     # two deadlines for each FPGA that sends: with three the batches make it longer (56)
          16: ((dense, 282, 64, 2), 4, (2, 2), 1, 29, 0)}     # the split was made with a schedule of 30
 # more cases of `rules`: circuit, cycles with the lane chosen by both schedulers, cycles with the one of the lane compiler alone
 LANES = {6: (69, 59, 71), 7: (9, 61, 71), 8: (13, 60, 60),   # in the third the native choice alone gives 65
          9: (72, 72, 72)}                                   # here an FPGA is shorter without the lane: with it, 75
 FULL = {3: (9014, 5), 4: (9022, 4), 5: (9021, 3)}           # case of `rules`: circuit, registers of the network
+
+
+def between_case(r, seen):
+    """`deadlines.between` against all the possible values, for the words of two FPGAs"""
+    words, count, part = range(r.randint(1, 8)), r.randint(1, 3), r.choice([0, .15, .5, 1])
+    early = {w: r.randint(0, 9) for w in words}
+    late, owner = {w: early[w] + r.choice([0, r.randint(0, 9)]) for w in words}, {w: r.randrange(2) for w in words}
+    got = deadlines.between(early, late, owner, part, count)
+
+    def allowed(w, far):
+        """how far is it from `part` of the way? Up to 1: that part of the way before and after; up to 2: anywhere, and down to 0"""
+        way = late[w] - early[w]
+        low = early[w] + int(max(0, part - far) * way) if far <= 1 else int((2 - far) * early[w])
+        return range(low, early[w] + int(min(1, part + far) * way) + 1)
+    for p in set(owner.values()):
+        mine = [w for w in words if owner[w] == p]
+        far = next((k for k in range(2049) if all(got[w] in allowed(w, k / 1024) for w in mine)), None)
+        if far is None or len({got[w] for w in mine}) > count:
+            raise Different(f'between: {early} {late} of {owner}, {part}, at most {count} -> {got}')
+        if far > 2 and any(all(set(some) & set(allowed(w, (far - 2) / 1024)) for w in mine) for some in itertools.combinations(range(19), min(count, 19))):
+            raise Different(f'between: {early} {late} of {owner}, {part}, at most {count} -> {got}, and there is something nearer')
+        seen['few values, some words far from their place'] += 0 < far <= 1024
+        seen['too few values, some words before the earliest'] += far > 1024
 
 
 def rules_case(seed):
@@ -457,43 +480,29 @@ def rules_case(seed):
 
         def __call__(self, d):
             return ({w: max([end[w], *(c + wait(d, v) for (x, v), c in to.items() if x == w)]) for w in range(count)}, max([1, *(c + wait(d, v) for v, c in alone.items())]))
+
+        def before(self, d):
+            return {v: X + max([alone.get(v, 0), *(d[w] + c for (w, x), c in to.items() if x == v)]) for v in range(count) if v in alone or any(x == v for _w, x in to)}
     good = lambda d, n: (all(d[w] + end[w] <= n for w in range(count)) and all(d[w] + c + wait(d, v) <= n for (w, v), c in to.items()) and
                          all(c + wait(d, v) <= n for v, c in alone.items()))
-    share = r.choice([1, 1, .5])
 
-    def best(n, top):
-        found = [d for d in itertools.product(range(top + 1), repeat=count) if good(d, n)]
-        return tuple(map(max, zip(*found))) if found else None
-    want = best(cycles, max(0, min(cycles - 1, int(cycles * share))))
-    got, fits = deadlines.latest([Fake()], cycles, share)
+    def best(n, which=max):
+        found = [d for d in itertools.product(range(n), repeat=count) if good(d, n)]
+        return tuple(map(which, zip(*found))) if found else None
+    want = best(cycles)
+    late, fits = deadlines.latest([Fake()], cycles)
     same('do the deadlines fit', fits, want is not None)
     if fits:
-        same('the latest deadlines', tuple(got[w] for w in range(count)), want)
+        same('the latest deadlines', tuple(late[w] for w in range(count)), want)
+        early = deadlines.earliest([Fake()], cycles, late)
+        same('the earliest deadlines', tuple(early[w] for w in range(count)), best(cycles, min))
+        between = deadlines.between(early, late, dict.fromkeys(late, 0), r.random(), count)
+        if not good(between, cycles):
+            raise Different(f'{between} is between {early} and {late}, and the dependencies do not end in {cycles}')
     seen['deadlines that fit' if fits else 'deadlines that do not fit'] += 1
     high = r.randint(1, 9)
-    same('the shortest Vcycle', deadlines.shortest([Fake()], 1, high), next((n for n in range(1, high) if best(n, n - 1)), high))
-    d, n = {w: r.choice([0, r.randint(0, 900)]) for w in range(r.randint(1, 40))}, r.randint(1, 7)
-    new, top = deadlines.levels(d, n), max(d.values())
-    if len(set(new.values()) | {0}) > max(n, 1) or any(not 0 <= new[w] <= d[w] or n > 1 and (d[w] == top) != (new[w] == top) and new[w] == top or n > 1 and d[w] - new[w] > top // (n - 1) + 1 for w in d):
-        raise Different(f'levels: {d} -> {new}, {n} levels')
-    if n > 1 and any(new[w] != top for w in d if d[w] == top):
-        raise Different(f'levels: the latest deadline is lost: {d} -> {new}')
-    caps = [r.randrange(cycles) for _ in range(count)]
-    found = [x for x in itertools.product(*(range(c + 1) for c in caps)) if good(x, cycles)]
-    got, fits = deadlines.latest([Fake()], cycles, caps=dict(enumerate(caps)))
-    same('do the deadlines under a limit for each word fit', fits, bool(found))
-    if fits:
-        same('the latest deadlines under a limit for each word', tuple(got[w] for w in range(count)), tuple(map(max, zip(*found))))
-    owner = {w: r.randrange(2) for w in d}
-    new = deadlines.grouped(d, owner, n)
-    for p in range(2):
-        mine = {w: v for w, v in d.items() if owner[w] == p}
-        values, lost = sorted(set(mine.values())), sum(v - new[w] for w, v in mine.items())
-        if any(new[w] > v or new[w] not in values for w, v in mine.items()) or len({new[w] for w in mine}) > n or len(values) <= n and lost:
-            raise Different(f'grouped: {d} of {owner} -> {new}, {n} values')
-        if len(values) == n + 1:
-            same('the cheapest two values become one', lost, min((b - a) * sum(v == b for v in mine.values()) for a, b in zip(values, values[1:])))
-            seen['two values become one'] += 1
+    same('the shortest Vcycle', deadlines.shortest([Fake()], 1, high), next((n for n in range(1, high) if best(n)), high))
+    between_case(r, seen)
 
     if seed in KNOWN:
         (make, *args), F, torus, X, *want = KNOWN[seed]
@@ -564,14 +573,37 @@ def rules_case(seed):
                 w = part.arrivi[z.scrive]
                 want[w] = max(want[w], walk(z.n))
         same('the work behind the words that arrive', behind, dict(want))
+        first, before = {}, collections.defaultdict(list)
+        for i, some in enumerate(graph.succ):
+            for k, c in some:
+                before[k].append((i, c))
+
+        def start(i):
+            if i not in first:
+                first[i] = max([p.deadline[part.arrivi[graph.nodes[i].scrive]] if graph.arrives(graph.nodes[i]) else 0, *(start(k) + c for k, c in before[i])])
+            return first[i]
+        ready = collections.defaultdict(int)
+        for z in graph.nodes:
+            if graph.leaves(z):
+                w = graph.state_slots[z.dest]
+                ready[w] = max(ready[w], start(z.n) + lane.Graph.duration(graph, z) + o.exchange)
+        same('the work before the words that leave', x.behind.before(p.deadline), dict(ready))
+        seen['words that leave'] += len(ready)
         same('the longest work behind the rest', rest, max((walk(z.n) for z in graph.nodes if not graph.arrives(z)), default=0))
         seen['words that arrive'] += len(want)
     lengths = [t['cycles'] for t in p.report['tried'] if t['cycles']]
     if not p.report['refused']:
-        same('the shortest program tried', p.doc['vcpl'], max(o.L, min(lengths)))
+        alone = p.doc['vcpl'] - p.report['longer_for_the_batches']
+        if not p.delayed or alone < min(lengths):           # with SENDs that wait for a register the schedule is another one, longer
+            same('the shortest program tried', alone, max(o.L, min(lengths)))
         behinds = [x.behind for x in p.placed.values()]
-        if len(lengths) == 1 and any(deadlines.latest(behinds, lengths[0] - 1)[0].values()) and lengths[0] > max(x.computation for x in p.placed.values()) and o.levels > 1:
-            raise Different('some words may arrive after cycle 0, and no deadline was tried')
+        low = max(x.computation for x in p.placed.values())
+        if len(p.report['tried']) == 1 and lengths[0] > low and o.levels:
+            aim = deadlines.shortest(behinds, low, lengths[0])
+            late, owner = deadlines.latest(behinds, aim)[0], {w: at for at, x in p.placed.items() for _i, w in x.behind.leaving}
+            early = deadlines.earliest(behinds, aim, late)
+            if lengths[0] > aim and any(any(deadlines.between(early, late, owner, part, o.levels).values()) for part in o.parts):
+                raise Different('some words may arrive after cycle 0, and no deadline was tried')
         seen['deadlines make the program shorter'] += min(lengths) < lengths[0]
     return seen
 
@@ -864,7 +896,8 @@ NEEDS = {'random': ('a deadline over 0', 'a word that leaves so late that only i
          'files': ('programs that run_chip.py says equal', 'compilations with files', 'folders used again after a change',
                    'programs that change with the partition given', 'programs that change with the state to keep', 'a partition that changes with the cores'),
          'same': ('the same', 'schedules with a first cycle'),
-         'rules': ('deadlines that fit', 'deadlines that do not fit', 'words that arrive', 'deadlines make the program shorter', 'cores with SENDs that wait for a register',
+         'rules': ('deadlines that fit', 'deadlines that do not fit', 'words that arrive', 'words that leave',
+                   'few values, some words far from their place', 'too few values, some words before the earliest', 'deadlines make the program shorter', 'cores with SENDs that wait for a register',
                    'programs of a known length', 'lanes chosen by the native scheduler', 'a full queue makes the Vcycle longer',
                    'the table of the test on lr10'),
          'circuit': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',

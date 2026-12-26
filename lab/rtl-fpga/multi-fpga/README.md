@@ -12,7 +12,7 @@ The output is an `isa` = 4 program, or 5 with the lane. It uses `compilatore-v4/
 |---|---|
 | `lane.py` | the lane compiler seen from here; its schedule with a first cycle for some nodes |
 | `multi_graph.py` | the graph of one FPGA with the words of the others; the work behind each of those words |
-| `deadlines.py` | the latest deadline of every word |
+| `deadlines.py` | the deadline of every word: the earliest that its sender can respect, the latest that its readers can wait for, and one between the two |
 | `emit_multi.py` | one document for all the FPGAs, with the batches |
 | `verify_multi.py` | the check of the finished program, written apart: it follows the name of every value through the batches too |
 | `placement.py` | one FPGA split between its cores and the lane |

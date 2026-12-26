@@ -1,5 +1,5 @@
 #!/bin/bash
-# lr10 from its Verilog to a program for 8 FPGAs, on a free standard machine: 5 stages, exchange 1,919, every FPGA with the same seed.
+# lr10 from its Verilog to a program for 8 FPGAs, on a free standard machine: 5 stages, every FPGA with the same seed.
 # The chip has no license: every machine downloads it and builds it; only numbers and fingerprints come out.
 # Usage: bash lr10.sh SPLIT SEED lane|none      SPLIT: ops-1 (the one of the compiler), words-1, ops-2 ...        lane: 306 cores; none: 324, then 330
 set -euo pipefail
@@ -14,12 +14,12 @@ LIMIT=14 bash "$LAB/lr10-program/convert.sh" BigRocket10x10CoreMeshConfig "$W/10
 echo "219896a3 expected"; sha256sum "$W/10x10/chip.fnx" | grep -q ^219896a3 || { echo "another chip"; exit 1; }
 date -u; $PY "$HERE/split.py" "${split%-*}" "${split#*-}" "$W/10x10/chip.fnx" "$W/split.json"; sha256sum "$W/split.json"
 [ "$kind" = lane ] && toruses=18x17 extra=--lane jobs=3 || { toruses="18x18 22x15" extra= jobs=2; }
-for torus in $toruses; do
-  date -u; out=$W/$torus
-  $PY "$M/compile_multi.py" "$W/10x10/chip.fnx" --fpgas 8 --torus $torus --memories-every 4 --seeds "$seed" --exchange 1919 --transport 2032 --L 5 $extra \
+for torus in $toruses; do for X in 1919 2700; do             # the exchange expected, and one longer than what the circuit can make with a transport of 2,032 (exchange_bound)
+  date -u; out=$W/$torus-$X
+  $PY "$M/compile_multi.py" "$W/10x10/chip.fnx" --fpgas 8 --torus $torus --memories-every 4 --seeds "$seed" --exchange $X --transport 2032 --levels 3 --L 5 $extra \
     --partition "$W/split.json" --work "$W/work" --processes $jobs --out "$out" > "$out.log" 2>&1 || { tail -20 "$out.log" | cut -c1-1500; exit 1; }
   grep -v '^{' "$out.log" | cut -c1-400
   echo "RESULT $split $seed $kind $torus $(python3 -c "import json,sys; r=json.load(open(sys.argv[1])); print(json.dumps(r))" "$out.report.json")"
   date -u; $PY "$M/run_chip.py" "$W/10x10/chip.fnx" "$out" --cycles 30 --seed "$seed" --every 10
-done
+done; done
 date -u

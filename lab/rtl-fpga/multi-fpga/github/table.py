@@ -19,8 +19,8 @@ RESULT = re.compile(r'(?:^|\s)RESULT (\S+) (\d+) (lane|none) (\S+) (\{.*\})\s*$'
 
 
 def results(logs):
-    """-> {(split, seed, kind): {torus: report}}"""
-    out = collections.defaultdict(dict)
+    """-> {exchange: {(split, seed, kind): {torus: report}}}"""
+    out = collections.defaultdict(lambda: collections.defaultdict(dict))
     for name in logs:
         waiting = compiler = None
         with open(name, encoding='utf-8', errors='replace') as f:
@@ -35,11 +35,12 @@ def results(logs):
                     if waiting:
                         sys.exit(f'{name}: {waiting} was not compared with the chip')
                     split, seed, kind, torus = found.groups()[:4]
-                    waiting, report = (split, int(seed), kind, torus), dict(json.loads(found[5]), compiler=compiler)
+                    report = dict(json.loads(found[5]), compiler=compiler)
+                    waiting, done = (split, int(seed), kind, torus), out[report['exchange']]
                 elif 'EQUAL to the interpreter' in line and waiting:
-                    if torus in out[waiting[:3]]:
+                    if waiting[3] in done[waiting[:3]]:
                         sys.exit(f'{name}: {waiting} is there twice')
-                    out[waiting[:3]][torus], waiting = report, None
+                    done[waiting[:3]][waiting[3]], waiting = report, None
         if waiting:
             print(f'{name}: {waiting} was not compared with the chip, left out')
     return out
@@ -62,12 +63,18 @@ def rule(what, before, after, seeds, limit, in_all):
 
 
 def main():
-    of = results(sys.argv[1:])
-    if not of:
+    out = results(sys.argv[1:])
+    if not any(out.values()):
         sys.exit('no result in these logs')
+    for exchange, of in sorted(out.items()):
+        print(f'--- exchange {exchange}')
+        tell(of)
+
+
+def tell(of):
     for key, by_torus in sorted(of.items()):
         for torus, r in sorted(by_torus.items()):
-            print(*key, torus, r['cycles'], 'cycles,', max(r['computation'].values()), 'of computation,', r['counts']['in_the_lane'], 'in the lane,', 'compiler', r['compiler'],
+            print(*key, torus, r['cycles'], 'cycles,', max(r['computation'].values()), 'of computation,', r['counts']['in_the_lane'], 'in the lane, exchange', r['exchange_tolerated'], 'tolerated and at most', r['exchange_bound'], 'in the circuit; compiler', r['compiler'],
                   *(f'{f * 1000 / (r["cycles"] * VERILATOR):.2f}x at {f} MHz' for f in CLOCKS))
     splits = sorted({s for s, _n, _k in of})
     for s in splits:
