@@ -26,7 +26,7 @@ File nuovi in `lab/rtl-fpga/lane-circuit/rtl/`.
 - **Percorso dei dati** da `corsia.v`, con: le maschere dei campi già pronte nel registro della testa (oggi si calcolano nel ciclo della lettura: è logica in meno sul percorso lento); la lettura dell'host; `SEND` e `XSEND` separati. A motore fermo le maschere delle 8 teste sono spente: se no l'indirizzo dell'host si mescola con quello della prima istruzione, che è già in testa.
 - **Le 8 lunghezze di programma vanno a 0 con il reset.** Con lunghezza 0 la corsia non fa niente.
 - **Errori,** negli stessi bit di oggi: programma vuoto o più lungo del periodo (4), coda degli `XSEND` piena (5) o letta vuota (6), due `SEND` sulla stessa porta della corsia o due `XSEND` nello stesso ciclo (3).
-- **`XSEND`:** al più uno per ciclo fra gli 8 posti (K12). Va in una coda come quella di un core. Entra alla fine del ciclo s + Lf, che non è mai dopo s + L − 1: la raccolta non cambia, vede un core in più, il numero NX · NY.
+- **`XSEND`:** al più uno per ciclo fra gli 8 posti (K12). Va in una coda come quella di un core. Entra alla fine del ciclo s + Lf, che non è mai dopo s + L − 1: per la raccolta è un core in più, il numero NX · NY.
 
 ### 3.2 `fnx5_crossing.sv`: i due incroci
 | Verso | Tempo del contratto | Registri |
@@ -42,9 +42,13 @@ File nuovi in `lab/rtl-fpga/lane-circuit/rtl/`.
 - `fnx4_core.sv`: il registro d'arrivo di un `SEND` diventa di 11 bit; un `SEND` verso NX · NY esce su un filo suo e non entra nella rete.
 - `fnx4_macchina.sv`: la corsia, i due incroci, la raccolta con un core in più, l'arrivo del core che unisce rete e corsia (uno scontro accende l'errore 3 di oggi), il registro 21 con Lf, Sc e Pc, gli indirizzi dell'host per il core NX · NY.
 - `fnx4_passo.sv` **non cambia**: la macchina gli dà come `HMAX` la pausa minima di `CORSIA-v4.md` §6, che non è mai più corta di hmax. Lo scolo si allunga da solo. Altri strumenti cercano righe esatte di quel file. La pausa è la stessa su tutte le FPGA costruite con la corsia, anche se il programma di una non la usa: il contratto dà un minimo, i valori non cambiano, e a 5 stadi su lr10 è uguale a quella di oggi (33 cicli).
-- Per la CL: `fnx4_per_cl.sv`, `fnx4_cl.sv` (attraverso `fai_ponte.py`), `fnx_cl_f2.sv`, `fnx4_sizes.vh`, `sorgenti.txt`.
+- Per la CL: `fnx4_per_cl.sv`, `fnx4_cl.sv` (attraverso `fai_ponte.py`), `fnx_cl_f2.sv`, `fnx4_sizes.vh`, `sorgenti.txt`; gli elenchi di file della sintesi li riscrive `aws/fai_aws.py`.
 - La macchina rifiuta di costruirsi con Sc < 4, `HR` = 0 o più di 2.047 core quando c'è la corsia.
 - **La risposta dell'host resta al ciclo di oggi** (il ponte conta 7 cicli e basta): la corsia usa i registri di andata e ritorno che per i core sono di viaggio. Quindi `LANE` = 1 vuole `HR` = 1.
+
+**Un cambio che c'è anche con `LANE` = 0, apposta:** in `fnx4_raccolta.sv` i contatori `ta`, `rel` e `kw` stanno a zero quando i passi della raccolta sono zero. È la correzione che `../core-v4/PROGETTO-core-v4.md` §5 chiedeva "con il prossimo cambio del core". Con almeno un passo non cambia niente.
+
+**Cambiati anche** il banco e il modello (`core-v4/banco/`, `core-v4/modello/motore4.cpp`), `core-v4/prove4.py` (la prova di quella correzione) e `cl-v4-exchange/bench/core_alone.py`.
 
 ### 3.4 Caricatore
 `loader5.py` estende `Limiti`: le scritture della corsia (§8 del contratto), il registro 21, il limite prudente dello scambio con la pausa minima nuova. `carica4.py` non cambia.
@@ -79,15 +83,15 @@ Il modello C++ del banco si confronta prima con l'interprete Python su programmi
 ## 6. Rischi
 | Rischio | Che cosa si fa |
 | --- | --- |
-| gli incroci costano troppe LUT (circa 40.000, STIMATO) | scelta con codice e azzeramento nel registro, invece di una somma di tutti; poi incroci su misura: solo i core che mandano davvero |
+| gli incroci costano troppe LUT (circa 40.000 prima di scriverli; 55.000 contate dopo con Yosys, STIMATO) | scelta con codice e azzeramento nel registro, invece di una somma di tutti; poi incroci su misura: solo i core che mandano davvero |
 | fili lunghi fra corsia e core lontani: Yosys non li vede | Sc più grande, già permesso dal contratto; quanto costa in cicli su lr10 si misura gratis |
 | il lavoro sulle istruzioni più ricche tocca gli stessi file | l'ho detto al coordinatore: modello e compilatore liberi, `fnx4_core.sv` e `fnx4_alu.sv` dopo |
-
 | le Block RAM: 306 core sono esattamente al 90% (1.479 su 1.479,6, STIMATO) | la corsia non ne usa nessuna: solo URAM e LUT |
 | chi porta il core verso 250 MHz lavora sugli stessi file, su una copia (`clock-250/`) | innesta dopo di me; gli dico quando ho finito |
 
 ## 6b. Revisione
 Un revisore esterno sul piano (`gstack/01b`): 0 critici, 1 alto, 6 medi, 6 bassi. Tempi del §3 rifatti da lui dal Verilog: giusti. Tutto corretto qui.
+Un secondo revisore esterno sul circuito (`gstack/02b`): 0 critici, 0 alti, 1 medio, 3 bassi, tutti nelle prove o nei documenti. Corretti; ogni guasto nuovo è visto.
 
 ## 7. Ordine
 1. Circuito e modello del banco. 2. Yosys subito, **prima** delle prove lunghe: se il clock non passa ci si ferma lì. 3. T0-T6, poi T7. 4. Revisore esterno nuovo dopo il circuito e dopo i risultati.

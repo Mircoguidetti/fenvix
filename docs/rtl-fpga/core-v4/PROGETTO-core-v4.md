@@ -205,7 +205,7 @@ V = 2; il compilatore v4; il DMA fra FPGA e la shell; la sintesi; il runtime del
 
 **Un difetto piccolo da correggere con il prossimo cambio del core** (trovato il 23/12 da un revisore; c'era già il 22/12): dopo una corsa con zero passi di raccolta, se l'host carica un altro programma senza fare il reset, la raccolta
 può partire appena si scrive `n_passi`, a motore fermo e con le tabelle vecchie, e mandare righe che nessuno ha chiesto (`fnx4_raccolta.sv`, `rel`). Per ora: un reset prima di ogni caricamento. Correzione: `rel` e `ta` a zero quando
-`n_passi` è zero, con una prova. Non cambia la sintesi di prova.
+`n_passi` è zero, con una prova. Non cambia la sintesi di prova. **Fatta il 26/12** con il circuito della corsia (`../lane-circuit/PIANO.md` §3.3), con la prova in `prove4.py`: il reset prima di ogni caricamento non serve più per questo.
 
 ## 6. Stima
 

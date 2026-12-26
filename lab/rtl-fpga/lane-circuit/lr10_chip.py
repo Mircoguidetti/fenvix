@@ -10,6 +10,7 @@ of the chip itself, which knows nothing of the program. NAME is what compile_mul
 It prints the cycles of a Vcycle counted by the circuit, pauses included, with that transport between the FPGAs."""
 import argparse
 import collections
+import concurrent.futures
 import json
 import os
 import resource
@@ -36,15 +37,21 @@ def say(text):
 
 
 class Machine(rtl5.Machine):
-    """the zeros of the local memories do not go through the host port, which writes one word per cycle; everything else does"""
+    """the zeros of the local memories do not go through the host port, which writes one word per cycle; everything else does, four FPGAs at a time"""
 
     def carica(self):
         words, self.p.W = self.p.W, 0
         try:
             self._bene(self.so.b4_memorie_a_zero(self.b))
-            super().carica()                                    # it ends with the comparison of the whole state with the model
+            with concurrent.futures.ThreadPoolExecutor(4) as pool:      # each FPGA is a circuit of its own; the bench is one, but a write touches only its FPGA
+                list(pool.map(self._load, range(self.p.F)))
+            self._bene(self.so.b4_confronta(self.b, 0))         # the whole state against the model
         finally:
             self.p.W = words
+
+    def _load(self, f):
+        self.car.controlla_misure(lambda a: self.leggi_host(f, a))
+        self.scrivi_host(f, self.car.scritture(f, self.corsa_n))
 
     def scrivi_host(self, f, pairs):
         super().scrivi_host(f, pairs)
