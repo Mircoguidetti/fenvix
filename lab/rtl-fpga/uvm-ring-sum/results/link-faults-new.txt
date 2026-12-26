@@ -1,0 +1,95 @@
+flip at 4, t0/c_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 3305 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 4, t0/d_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 3305 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 4, t5/d_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 3305 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 4, u_mem/e_sum/sum, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: the records read up to cycle 3305 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 4, u_mmio/e_sum/sum, sums off, 60000 cycles | SEEN | u_logic/u_mmio/event: the records read up to cycle 3305 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 12, t0/c_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 7704 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 12, t0/d_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 7704 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 12, t5/d_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 7704 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 12, u_mem/e_sum/sum, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: the records read up to cycle 7704 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 12, u_mmio/e_sum/sum, sums off, 60000 cycles | SEEN | u_logic/u_mmio/event: the records read up to cycle 7704 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 25, t0/c_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 14165 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 25, t0/d_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 14165 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 25, t5/d_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 14165 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 25, u_mem/e_sum/sum, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: the records read up to cycle 14165 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 25, u_mmio/e_sum/sum, sums off, 60000 cycles | SEEN | u_logic/u_mmio/event: the records read up to cycle 14165 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 40, t0/c_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 23002 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 40, t0/d_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 23002 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 40, t5/d_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 23002 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 40, u_mem/e_sum/sum, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: the records read up to cycle 23002 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 40, u_mmio/e_sum/sum, sums off, 60000 cycles | SEEN | u_logic/u_mmio/event: the records read up to cycle 23002 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 60, t0/c_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 33860 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 60, t0/d_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 33860 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 60, t5/d_sum/sum, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 33860 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 60, u_mem/e_sum/sum, sums off, 60000 cycles | SEEN | u_logic/u_mem/event: the records read up to cycle 33860 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+flip at 60, u_mmio/e_sum/sum, sums off, 60000 cycles | SEEN | u_logic/u_mmio/event: the records read up to cycle 33860 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lapraw at 4, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 1228 between the stops at 4327 and 5363, after one of cycle 4208 | exit 5, engine 4, FAULT struck 1
+lapraw at 4, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 105 between the stops at 2201 and 3305, after one of cycle 2460 | exit 5, engine 4, FAULT struck 1
+lapraw at 4, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: a record of cycle 1395 between the stops at 3305 and 4327, after one of cycle 3832 | exit 5, engine 4, FAULT struck 1
+lapraw at 4, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 174 between the stops at 2201 and 3305, after one of cycle 2402 | exit 5, engine 4, FAULT struck 1
+lapraw at 12, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 2265 between the stops at 5363 and 6387, after one of cycle 5311 | exit 5, engine 4, FAULT struck 1
+lapraw at 12, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 2610 between the stops at 5363 and 6387, after one of cycle 5276 | exit 5, engine 4, FAULT struck 1
+lapraw at 12, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: a record of cycle 3083 between the stops at 5363 and 6387, after one of cycle 5341 | exit 5, engine 4, FAULT struck 1
+lapraw at 12, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 3151 between the stops at 5363 and 6387, after one of cycle 5306 | exit 5, engine 4, FAULT struck 1
+lapraw at 25, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 10002 between the stops at 13121 and 14165, after one of cycle 13082 | exit 5, engine 4, FAULT struck 1
+lapraw at 25, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 10280 between the stops at 13121 and 14165, after one of cycle 13047 | exit 5, engine 4, FAULT struck 1
+lapraw at 25, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: a record of cycle 11024 between the stops at 13121 and 14165, after one of cycle 13090 | exit 5, engine 4, FAULT struck 1
+lapraw at 25, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 10850 between the stops at 13121 and 14165, after one of cycle 13055 | exit 5, engine 4, FAULT struck 1
+lapraw at 40, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 17769 between the stops at 20698 and 21821, after one of cycle 20605 | exit 5, engine 4, FAULT struck 1
+lapraw at 40, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 17656 between the stops at 20698 and 21821, after one of cycle 20570 | exit 5, engine 4, FAULT struck 1
+lapraw at 40, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: a record of cycle 18052 between the stops at 20698 and 21821, after one of cycle 20635 | exit 5, engine 4, FAULT struck 1
+lapraw at 40, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 18282 between the stops at 20698 and 21821, after one of cycle 20510 | exit 5, engine 4, FAULT struck 1
+lapraw at 60, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: a record of cycle 28131 between the stops at 31550 and 32738, after one of cycle 31492 | exit 5, engine 4, FAULT struck 1
+lapraw at 60, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: a record of cycle 28749 between the stops at 31550 and 32738, after one of cycle 31457 | exit 5, engine 4, FAULT struck 1
+lapraw at 60, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: a record of cycle 29282 between the stops at 31550 and 32738, after one of cycle 31498 | exit 5, engine 4, FAULT struck 1
+lapraw at 60, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: a record of cycle 29247 between the stops at 31550 and 32738, after one of cycle 31463 | exit 5, engine 4, FAULT struck 1
+lap at 4, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 5363 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 4, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 3305 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 4, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: the records read up to cycle 4327 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 4, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 3305 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 12, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 6387 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 12, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 6387 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 12, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: the records read up to cycle 6387 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 12, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 6387 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 25, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 14165 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 25, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 14165 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 25, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: the records read up to cycle 14165 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 25, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 14165 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 40, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 21821 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 40, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 21821 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 40, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: the records read up to cycle 21821 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 40, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 21821 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 60, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 32738 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 60, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 32738 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 60, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: the records read up to cycle 32738 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+lap at 60, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 32738 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+packet at 4, c_head, sums off, 60000 cycles | SEEN | u_logic/t1/C: the records read up to cycle 2201 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+packet at 4, d_head, sums off, 60000 cycles | SEEN | u_logic/t1/D: the records read up to cycle 2201 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+packet at 12, c_head, sums off, 60000 cycles | SEEN | u_logic/t1/C: the records read up to cycle 6387 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+packet at 12, d_head, sums off, 60000 cycles | SEEN | u_logic/t1/D: the records read up to cycle 6387 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+packet at 25, c_head, sums off, 60000 cycles | SEEN | u_logic/t1/C: the records read up to cycle 14165 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+packet at 25, d_head, sums off, 60000 cycles | SEEN | u_logic/t1/D: the records read up to cycle 14165 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+packet at 40, c_head, sums off, 60000 cycles | SEEN | u_logic/t1/C: the records read up to cycle 21821 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+packet at 40, d_head, sums off, 60000 cycles | SEEN | u_logic/t1/D: the records read up to cycle 21821 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+packet at 60, c_head, sums off, 60000 cycles | SEEN | u_logic/t1/C: the records read up to cycle 32738 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+packet at 60, d_head, sums off, 60000 cycles | SEEN | u_logic/t1/D: the records read up to cycle 32738 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 4, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 2201 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 4, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 2201 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 4, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: the records read up to cycle 2201 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 4, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 2201 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 12, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 6387 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 12, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 56784 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 12, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: the records read up to cycle 6387 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 12, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 46676 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 25, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 14165 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 25, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 56784 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 25, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: the records read up to cycle 14165 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 25, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 46676 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 40, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 21821 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 40, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 56784 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 40, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: the records read up to cycle 21821 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 40, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 46676 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 60, t0/c_head, sums off, 60000 cycles | SEEN | u_logic/t0/C: the records read up to cycle 32738 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 60, t0/d_head, sums off, 60000 cycles | SEEN | u_logic/t0/D: the records read up to cycle 56784 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 60, t5/c_head, sums off, 60000 cycles | SEEN | u_logic/t5/C: the records read up to cycle 32738 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
+words at 60, t5/d_head, sums off, 60000 cycles | SEEN | u_logic/t5/D: the records read up to cycle 46676 do not have the sum of the ring | exit 5, engine 4, FAULT struck 1
