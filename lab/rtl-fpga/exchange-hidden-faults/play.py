@@ -27,6 +27,8 @@ class Play:
         self.table = []                                                # what the program computes, as far as it has been asked for
         self.source = prog.values()
         self.quick_start()
+        self.stray = 0                                                 # inputs of the old run, with other values, that the host has already sent when the run ends (it does not know when)
+        self.strayed = {}
         self.keep_credits, self.late, self.answer_late = set(), set(), 0
         self.kept = {p: [] for p in self.who}
         self.checked = 0
@@ -141,7 +143,7 @@ class Play:
         self.checked += len(words)
         waiting = sum(x == want['at_from'] for x in self.kept[p]) + sum(x == want['at_from'] for x in self.party[p].owed)
         if waiting >= self.p.Q:
-            self.wrong(f'lot {i} for {p}, Vcycle {k}: {waiting + 1} copies without a credit, {self.p.Q} allowed')
+            raise Seen('stops', f'lot {i} for {p}, Vcycle {k}: {waiting + 1} copies without a credit, {self.p.Q} allowed: who receives them lights error 7')
         self.give(p, want['at_from'])
 
     def loop(self):
@@ -170,6 +172,13 @@ class Play:
                 if not self.party[o['frm']].send(o['at_to'], self.run_of(k), (self.j0 + k) & U32, self.p.lot_words(i, k, *self.at(k))):
                     break
                 self.next[i] += 1
+                self.flying[i] += 1
+                moved += 1
+        for i in self.theirs if self.stray else ():
+            o, n = self.p.lots[i], self.strayed.get((i, self.end), 0)
+            if o['type'] == 'ingresso' and self.next[i] == self.end and n < self.stray and self.flying[i] < self.p.Q:
+                self.party[HOST].send(o['at_to'], self.runs[-1][1], (self.j0 + self.end + n) & U32, self.p.lot_words(i, self.end + n, None, 0) ^ 0x2AAA)
+                self.strayed[i, self.end] = n + 1
                 self.flying[i] += 1
                 moved += 1
         for p in self.who:

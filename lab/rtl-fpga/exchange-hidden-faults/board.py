@@ -167,6 +167,10 @@ class Board:
         for name, v in k.items():
             self.v.b_bus(self.b, ('aw_shut', 'w_shut', 'answer', 'reads', 'ready').index(name), v)
 
+    def lie(self, what, bit=-1):
+        """SLVERR on good data: 'polls', 'lines', 'lines at 4 KB' or None"""
+        self.v.b_lie(self.b, (None, 'polls', 'lines', 'lines at 4 KB').index(what), bit)
+
     def crc(self, s, data):
         return self.v.b_crc(s, bytes(data), len(data))
 

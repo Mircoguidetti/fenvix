@@ -11,7 +11,7 @@ import board as B
 import family
 import shape
 from board import HOST, REG
-from party import MASK
+from party import MASK, Broken
 from play import U32, Play, Seen
 
 DRILLS = {}
@@ -63,6 +63,8 @@ def run(name, **k):
         DRILLS[name](t)
     except Seen as e:
         return e, t
+    except Broken as e:
+        return Seen('stops', str(e)), t
     except B.BoardFailure as e:
         return Seen('stops', f'the board: {e}'), t
     return None, t
@@ -169,6 +171,8 @@ def bad_program(pl, run, what):
         code[0], vcpl = [ISA.codifica(TAB, 'NOP', n=1)] * 40, 30
     elif what == 'long':                                               # the period ends inside a NOP
         code[0], vcpl = [set_(1), ISA.codifica(TAB, 'NOP', n=39), set_(2)], 30
+    elif what == 'nothing':
+        vcpl = 30
     elif what == 'full':
         code[0] = [ISA.codifica(TAB, 'XSEND', slot=0, a=0, u=0)] * (pl.car.lim['XF'] + 1)
     elif what == 'dry':
@@ -819,3 +823,344 @@ def one_ring_full_and_credits_for_the_others(t):
     pl.party[first].cap = None
     pl.play()
     pl.finish()
+
+
+# ====================================================================== one run right after the other
+def hammer(pl, run, vcycles, gap):
+    """the next run is asked for before the machine has stopped, again and again: the first start that is not refused is the one in the first cycles in which it can be. (On the board the
+    host cannot choose the cycle: a start is one posted write.) The refused ones light error 0. N is the same, so it is not written"""
+    pl.known = (1, 0)
+    pl.plan(run, vcycles)
+    begin = pl.b.cycle
+    while machine(pl.b, B.M_RUN) != run & 0xFFFF:
+        pl.b.posts([(REG(B.M_START), run & 0xFFFF)] * (24 // gap), gap)   # shorter than a run: a start after its end would be one run more
+        keep, pl.gap = pl.gap, 1
+        pl.loop()
+        pl.gap = keep
+        expect(pl.b.cycle - begin < 200_000, 'stops', f'the machine never takes the start of run {run}: {pl.waiting()}')
+
+
+def many_starts(t, prog, starts, vcycles, stray=0, **k):
+    pl = t.play(prog, **k)
+    pl.stray = 0 if t.cut else stray
+    pl.load(t.run)
+    pl.start(t.run, vcycles)
+    for i in range(starts):
+        if t.cut and not stray:                                        # the ingredient is the start at once
+            pl.play()
+            wait_stop(pl)
+            pl.b.wait(200)
+        hammer(pl, t.next_run(), vcycles, t.r.choice([1, 2, 3, 5]))
+    pl.stray = 0
+    pl.play()
+    pl.finish()
+
+
+@drill(['core, consegna: ferma a metà dei passi', 'core, scolo: non aspetta la consegna'], 'an input lot that takes more steps than the drain of the machine (DP + L + the longest way + 4)',
+       'the host sends nothing after the end')
+def timing_start_while_an_old_input_goes_in(t):
+    """a run that ends with a stop word: the host has already sent inputs for Vcycles that will not be. The next run has others for the same Vcycles"""
+    many_starts(t, Prog(F=2, words=360, inputs=360, outs=4, Q=3), 60, 2, stray=2, times=(20, 200, 0, 1, 0, 8, 0))
+
+
+@drill(['core, consegna: prende la corsa vecchia', 'core, consegna: decide coi confronti di prima (stato, corsa)'], 'any shape', 'the host sends nothing after the end')
+def timing_old_inputs_at_the_start(t):
+    many_starts(t, Prog(F=2, words=4, inputs=4, outs=2, Q=4), 500, 1, stray=3, times=(20, 200, 0, 1, 0, 8, 0))
+
+
+@drill(['core, scolo: non aspetta la raccolta', 'core, raccolta: vuota con un passo in viaggio'], 'outputs of so many words that the collection stays behind the cores for more than the drain',
+       'the host waits for the end before it starts again')
+def timing_start_with_lots_to_collect(t):
+    many_starts(t, Prog(F=2, state=False, words=1056, inputs=4, outs=1056), 12, 1)
+
+
+@drill('core, scolo: non aspetta la pipeline', 'any shape', 'the FPGA has something to send')
+def run_after_run_of_who_only_listens(t):
+    pl = t.play(Prog(F=2, state=False, only_in=() if t.cut else (0, 1)))
+    pl.round(t.run, 5)
+    for _ in range(3):
+        pl.round(t.next_run(), 5, load=False)
+
+
+@drill('core, copie in viaggio perse all\'avvio', 'any shape', 'the credits come back before the next run')
+def next_run_with_copies_still_out(t):
+    pl = t.play(Prog())
+    pl.keep_credits = set() if t.cut else {HOST}
+    pl.load(t.run)
+    pl.start(t.run, 2)
+    pl.play(until=lambda: all(n == 2 for n in pl.arrived.values()))
+    calm(pl)
+    wait_stop(pl)
+    pl.start(t.next_run(), 2)
+    calm(pl)
+    pl.release()
+    pl.play()
+    pl.finish()
+
+
+@drill('core, copie: attivo un ciclo dopo', 'any shape', 'the host writes 200 cycles after the stop')
+def timing_write_when_it_stops(t):
+    """one write in a core, at every moment around the stop: either it is refused, with error 0, or it is done. Never lost in silence"""
+    pl = t.play(Prog())
+    b = pl.b
+    bad_program(pl, t.run, 'nothing')
+    b.wait(300)
+    wait_stop(pl)
+    done = refused = 0
+    for d in range(40, 130):
+        a, v = C4.a_core(t.r.randrange(shape.CONF['NX'] * shape.CONF['NY']), C4.SP_REG, 700 + d), d + 1
+        b.put(REG(B.M_ERR), 1)
+        b.put(REG(B.M_START), t.next_run())
+        b.wait(d + 300 if t.cut else d)
+        b.put(a, v)
+        b.wait(300)
+        e, got = machine(b, B.M_ERR), b.get(a) == v
+        done, refused = done + got, refused + (not got)
+        expect(got != bool(e & 1), 'silent' if not e else 'mute', f'a write in a core {d} cycles after the start of a run: done {got}, error 0 {bool(e & 1)}')
+    expect(t.cut or (done and refused), 'mute', f'{done} writes done and {refused} refused: the stop was not in the middle')
+
+
+# ====================================================================== short periods, coincidences, programs that wait for nothing
+@drill(['core, consegna: decide coi confronti di prima (j)', 'core, consegna: decide coi confronti di prima (j, ingressi)'], 'any shape', 'the inputs come one at a time')
+def short_vcycles(t):
+    """thousands of short Vcycles with inputs sent up to Q Vcycles before: sooner or later one comes in just when the Vcycle changes"""
+    pl = t.play(Prog(F=2, state=False, words=2, inputs=2, outs=1, Q=4), gap=7, times=(5, 60, 0, 1, 0, 8, 0))
+    if t.cut:
+        pl.max_ahead = lambda: min(pl.arrived[i] for i in pl.mine)
+    pl.round(t.run, 2500)
+
+
+@drill('core, raccolta: fine del periodo e ultimo passo insieme', 'a program whose collection stays behind the cores by at least L cycles', 'the period is 100 cycles longer')
+def end_of_the_period_at_every_distance(t):
+    for slack in range(12):
+        pl = t.play(Prog(F=2, state=False, words=504, inputs=2, outs=504, slack=slack + (100 if t.cut else 0)), times=QUIET)
+        pl.round(t.run, 5)
+
+
+@drill('core, agenda: due periodi avanti', 'Q = 4', 'the inputs are not still')
+def program_that_waits_for_nothing(t):
+    a_run(t, Prog(F=2, state=False, still=True, Q=4), 40, still=not t.cut)
+
+
+@drill('ours, 16 bits of the position in the ring', 'any shape', 'fewer than 65,536 lines', F=2, long=True)
+def more_than_65536_lines(t):
+    a_run(t, Prog(**WIDE), 100 if t.cut else 460, times=QUIET, a=11)
+
+
+# ====================================================================== floods
+@drill('exchange, queue towards the delivery that overflows', '64 output lots, Q = 4', 'the credits come back as they are due', F=2)
+def all_the_credits_at_once(t):
+    """64 lots with 4 copies out: 256 credits, all legitimate, in 32 messages of 8 behind one bell only"""
+    pl = t.play(Prog(F=2, state=False, inputs=0, words=8, outs=8, outputs=64, Q=4))
+    host = pl.party[HOST]
+    pl.load(t.run)
+    pl.keep_credits = set() if t.cut else {HOST}
+    pl.start(t.run, 12)
+    if not t.cut:
+        for _ in range(2):
+            pl.play(until=lambda: len(pl.kept[HOST]) == 256)
+            calm(pl)
+            kept, pl.kept[HOST] = pl.kept[HOST], []
+            for z in range(0, 256, 8):
+                lines = host.message(0, 0, 0, None, kept[z:z + 8])
+                host.write(lines)
+                host.tail = host.tail + 1 & MASK
+            host.ring()
+            pl.play(until=lambda: len(pl.kept[HOST]) >= 1)
+    pl.release()
+    pl.play()
+    pl.finish()
+
+
+@drill('exchange, the reader does not go round the participants', '3 FPGAs', 'nobody floods')
+def one_that_floods_the_others(t):
+    """the first of the fakes keeps its ring full of messages (without credits): the others must be read all the same"""
+    pl = t.play(Prog(), gap=10, times=QUIET)
+    x = pl.party[pl.who[0]]
+
+    def flood():
+        x.look()
+        room = max(0, x.room - 8)                                      # it leaves room for its own lots
+        if room:
+            for _ in range(room):
+                x.write(x.message(0, 0, 0, None))
+                x.tail = x.tail + 1 & MASK
+            x.ring()
+    pl.load(t.run)
+    if not t.cut:
+        flood()
+        pl.b.wait(500)
+        pl.before_loop = flood
+    pl.start(t.run, 6)
+    pl.play(patience=30000)
+    pl.finish()
+
+
+@drill('exchange, more than 8 polls', 'any shape', 'the cadence of the start (48)')
+def bells_looked_at_without_a_pause(t):
+    pl = t.play(Prog(), times=(500, 700, 0, 1, 0, 8, 0))
+    if not t.cut:
+        pl.b.set_reg(B.CADENCE, 1 | 64 << 16)
+    pl.b.wait(3000)
+    pl.round(t.run, 20)
+
+
+# ====================================================================== nothing to send, turned off
+@drill('exchange, `idle` with credits still to send', 'any shape', 'the credits do not wait')
+def idle_with_credits_waiting(t):
+    """who only listens: its credits have no message to travel on, and wait for as long as register 7 says"""
+    pl = t.play(Prog(F=2, state=False, only_in=(0, 1)))
+    pl.b.set_reg(B.CADENCE, 48 | (64 if t.cut else 65535) << 16)
+    pl.load(t.run)
+    pl.start(t.run, 2)
+    loops(pl, 8000)
+    s, out = pl.b.reg(B.STATUS), sum(pl.flying.values())
+    expect(bool(out) != t.cut, 'mute', f'register 7 says to wait, and {out} credits have not come back')
+    expect(not (out and s & B.IDLE), 'mute', f'{out} credits have not left, and the status says that there is nothing to send: {s:#x}')
+    pl.b.set_reg(B.CADENCE, 48 | 64 << 16)
+    pl.play()
+    pl.finish()
+
+
+@drill('exchange, message without a bell right after', 'any shape', 'the host waits for the repetition too')
+def idle_and_then_off(t):
+    """when the status says that there is nothing left to send the host turns off: everything must have been announced"""
+    for _ in range(6):
+        pl = t.play(Prog(), times=(50, 300, 200, 1, 0, 8, 0))            # what one FPGA writes is seen in the order in which it left
+        b = pl.b
+        pl.load(t.run)
+        pl.start(t.run, 3)
+        pl.play(until=lambda: all(n == 3 for n in pl.next.values()) and machine(b, B.M_STATE) == 0)
+        b.wait(300)                                                    # the last credits get to the exchange
+        for _ in range(4000):
+            if b.reg(B.STATUS) & B.IDLE:
+                break
+            b.wait(1)
+        else:
+            raise Seen('mute', 'the machine has stopped and the exchange always has something to send')
+        if t.cut:
+            b.wait(6000)
+        b.off()
+        b.wait(3000)
+        for _ in range(4):
+            pl.loop()
+        expect(pl.over(), 'mute', f'the status said that there was nothing left to send, and it was turned off: {pl.waiting()} never came')
+
+
+@drill('exchange, turned off with messages in the queue: header of another one', 'any shape', 'there is no traffic', F=2)
+def timing_off_in_the_middle_of_the_traffic(t):
+    """at any moment: the messages already announced must be good (contract: the addresses already given get their data, the right ones)"""
+    pl = t.play(Prog(F=2, state=False, inputs=0, words=8, outs=8, outputs=32, Q=2), times=(20, 60, 0, 1, 0, 4, 0))
+    b = pl.b
+    for _ in range(60):
+        pl.load(t.run)
+        pl.start(t.run, 2)
+        b.wait(6000 if t.cut else 60 + t.r.randrange(500))
+        b.off()
+        b.wait(1000)
+        for p, x in pl.party.items():
+            x.read()
+            expect(x.head == x.seen, 'stops', f'turned off, and one of the messages already announced to {p} is not good: it reads it again for ever')
+        b.reset_cores()
+        b.on()
+        for x in pl.party.values():
+            x.start()
+
+
+@drill('exchange, `stopped` with writes halfway', 'any shape', 'it is turned off when nothing leaves')
+def timing_stopped_and_then_not(t):
+    """the first repeated bell leaves 512 cycles after turning on. Off just then: `stopped`, once said, must stay"""
+    pl = t.play(Prog(), times=(50, 100, 0, 1, 0, 8, 0))
+    b = pl.b
+    b.off()
+    b.set_reg(B.CADENCE, 0xFFFF | 64 << 16)
+    for d in range(300, 340) if t.cut else range(440, 540):
+        for late in range(3):
+            b.on()
+            b.wait(d)
+            b.set_reg(B.COMMAND, 0)
+            b.wait(late)
+            first, second = b.reg(B.STATUS), b.reg(B.STATUS)
+            expect(not (first & B.STOPPED and not second & B.STOPPED), 'mute', f'off {d} cycles after on: the status says `stopped` ({first}), and then it does not ({second}): a write was leaving')
+            b.off()
+
+
+@drill('exchange, credits taken while off', 'fewer than 41 lots leave from one FPGA', 'the exchange is on')
+def credit_for_itself_while_off(t):
+    """a line of the table of the arrivals that says that an input comes from this same FPGA: the only credit that does not go through the bus. The exchange is off when it is due: the
+    machine must keep it until it is on again. Lot 40 does not exist: its count goes from 0 to -1"""
+    pl = t.play(Prog())
+    b, n = pl.b, pl.p.lots[inputs_of(pl)[0]]['at_to']
+    pl.load(t.run)
+    b.put(C4.a_macchina(C4.Z_ARRIVI, 2 * n + 1), pl.real | 40 << 8)
+    pl.party[HOST].send(n, t.run, pl.j0, pl.p.lot_words(inputs_of(pl)[0], 0, None, 0))
+    b.wait(3000)
+    if not t.cut:
+        b.off()
+    pl.start(t.run, 1)
+    b.wait(2000)
+    if not t.cut:
+        b.on()
+    b.wait(1000)
+    out = b.get(C4.a_macchina(C4.Z_PARTENZE, 2 * 40))
+    expect(out == 7, 'mute', f'a credit given while the exchange was off is lost: the count of lot 40 is {out} instead of 7')
+
+
+# ====================================================================== what only the shell can do
+def bus_error_believed(what, sees):
+    def one(t):
+        pl = t.play(Prog(), times=(5, 105, 0, 1, 0, 8, 0))
+        x, i = pl.party[HOST], inputs_of(pl)[0]
+        pl.load(t.run)
+        if what == 'line':                                             # the header at the end of 4 KB, the line after it: two reads
+            for _ in range(63):
+                x.send(0, 0, 0, None)
+            pl.b.wait(4000)
+        if not t.cut:
+            pl.b.lie({'poll': 'polls', 'header': 'lines', 'line': 'lines at 4 KB'}[what])
+        pl.b.wait(1000)
+        before = pl.b.reg(B.RECEIVED)
+        x.send(*((0, 0, 0, None) if what != 'line' else (pl.p.lots[i]['at_to'], t.run, pl.j0, pl.p.lot_words(i, 0, None, 0))))
+        pl.b.wait(3000)
+        got, e = pl.b.reg(B.RECEIVED) - before, pl.b.reg(B.ERRORS)
+        expect(t.cut or e == 4, 'mute', f'SLVERR on the reads: errors {e:#x} instead of 0x4')
+        expect(got == t.cut, 'mute', f'a {what} that came with SLVERR has been believed: {got} messages taken')
+    one.__name__ = f'bus_{what}_with_an_error'
+    drill(sees, 'any shape', 'the bus gives no error')(one)
+
+
+bus_error_believed('poll', 'exchange, a poll with SLVERR believed')
+bus_error_believed('header', 'exchange, a header with SLVERR believed')
+bus_error_believed('line', 'exchange, a line with SLVERR believed')
+
+
+@drill('exchange, `idle` with a bell still to ring', 'any shape', 'the shell takes the addresses')
+def bus_idle_with_a_bell_that_cannot_leave(t):
+    """the shell stops taking addresses. If the status says that there is nothing left, everything has been given to the bus: turned off, and with the shell awake again, it must get there"""
+    for n in range(1, 9):
+        pl = t.play(Prog(F=2, state=False, only_in=(0, 1), Q=4), times=(5, 60, 0, 1, 0, 8, 0))
+        b = pl.b
+        pl.load(t.run)
+        pl.start(t.run, n)
+        b.wait(1000)
+        b.bus(aw_shut=int(not t.cut))
+        for _ in range(2 * n):
+            pl.loop()
+            b.wait(400)
+        if machine(b, B.M_DONE) == n and b.reg(B.STATUS) & B.IDLE:
+            back = pl.next[pl.theirs[0]] - pl.flying[pl.theirs[0]]
+            b.set_reg(B.COMMAND, 0)
+            b.bus(aw_shut=0)
+            b.wait(2000)
+            pl.party[HOST].read()
+            back += len(pl.party[HOST].got)
+            expect(back == n, 'mute', f'nothing left to send, said the status, but the bus was still: turned off, {n - back} credits out of {n} never came')
+
+
+@drill('exchange, WLAST out of place', 'any shape', 'nothing is sent')
+def bursts_that_the_shell_refuses(t):
+    """a burst whose last beat is not where the length says: the AWS shell answers SLVERR (AXI4 Error Handling)"""
+    pl = t.play(Prog(words=100, outs=100))
+    if t.cut:
+        return
+    pl.round(t.run, 4)

@@ -74,11 +74,11 @@ void b_bus(void *b, int what, int v) {
   auto &m = ((RealCores *)b)->mem;
   if (what == 0) m.aw_shut = v; else if (what == 1) m.w_shut = v; else if (what == 2) m.t.lw0 = m.t.lw1 = (uint32_t)v; else if (what == 3) m.t.reads = (size_t)v; else if (what == 4) m.t.ready = (uint32_t)v;
 }
-// SLVERR with data that are right but for one bit: 0 nobody, 1 the polls, 2 the reads of lines; bit: which bit of the line, -1 none
+// SLVERR with data that are right but for one bit: 0 nobody, 1 the polls, 2 the reads of lines, 3 those of them that start at a boundary of 4 KB; bit: which bit of the line, -1 none
 void b_lie(void *b, int what, int bit) {
   auto &m = ((RealCores *)b)->mem;
   if (!what) { m.breaks = nullptr; return; }
-  m.breaks = [what](int, int id, uint64_t) { return what == 1 ? id >= 24 : id < 24; };
+  m.breaks = [what](int, int id, uint64_t a) { return what == 1 ? id >= 24 : id < 24 && (what == 2 || a % 4096 == 0); };
   m.lie = [bit](uint8_t *d) { if (bit >= 0) d[bit / 8] ^= (uint8_t)(1 << bit % 8); };
 }
 int b_referee(void *b, char *text, int size) { auto &m = ((RealCores *)b)->mem; snprintf(text, (size_t)size, "%s", m.first_error.c_str()); return m.errors; }
