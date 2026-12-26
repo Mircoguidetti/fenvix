@@ -36,7 +36,7 @@ def main(root, repos):
         for path in sorted(top.rglob('*.py')):
             try:
                 text = path.read_text()
-                if 'cocotb' not in text:
+                if 'myhdl' in text.lower():  # the old MyHDL benches of corundum
                     continue
                 tree = ast.parse(text)
             except (SyntaxError, UnicodeDecodeError) as e:
