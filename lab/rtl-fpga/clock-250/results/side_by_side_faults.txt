@@ -1,0 +1,62 @@
+ok    collection, fault, a place more than there are in the queue: 20 cores, DT 2: WRONG at 199: the values taken from the queues
+ok    collection, fault, only four places used: 20 cores, DT 2: WRONG at 659: the values taken from the queues
+ok    collection, fault, the last step is not known: 20 cores, DT 2: WRONG at 225: the values taken from the queues
+ok    collection, fault, the table does not start again after the last step: 20 cores, DT 2: WRONG at 229: the values taken from the queues
+ok    collection, fault, the read step goes one place too far: 20 cores, DT 2: WRONG at 203: the values taken from the queues
+ok    collection, fault, the queue does not move on: 20 cores, DT 2: WRONG at 173: the values taken from the queues
+ok    collection, fault, the steps on the way are not thrown away at the start: 20 cores, DT 2: WRONG at 163: the values taken from the queues
+ok    collection, fault, the queue is not emptied at the start: 20 cores, DT 2: WRONG at 217: a row: lot 7 row 0 k 4294967294, the new one lot 7 row 0 k 0
+ok    collection, fault, the step behind is never the one looked at: 20 cores, DT 2: WRONG at 165: the values taken from the queues
+ok    collection, fault, the cycle that lands now does not count: 20 cores, DT 2: WRONG at 163: the values taken from the queues
+ok    collection, fault, the end of the period counts for the step after: 20 cores, DT 2: WRONG at 225: the values taken from the queues
+ok    collection, fault, periods landed and not collected do not count: 20 cores, DT 2: WRONG at 751: the values taken from the queues
+ok    collection, fault, the period collected now is not taken away: 20 cores, DT 2: WRONG at 225: the values taken from the queues
+ok    collection, fault, a mute program moves the count of the periods: 20 cores, DT 2: WRONG at 1833: vuota
+ok    collection, fault, every group takes the value: 20 cores, DT 2: WRONG at 163: the values taken from the queues
+ok    collection, fault, a lane that only looks takes the value too: 20 cores, DT 2: WRONG at 163: the values taken from the queues
+ok    collection, fault, the groups are not reset: 20 cores, DT 2: WRONG at 37721: something moves after the reset
+ok    collection, fault, the queues are taken during the reset: 20 cores, DT 2: WRONG at 1699: something moves after the reset
+ok    collection, fault, the core of the step before: 20 cores, DT 2: WRONG at 239: a row: lot 0 row 0 k 4294967294, the new one lot 0 row 0 k 4294967294
+ok    collection, fault, the group of the step after: 20 cores, DT 2: WRONG at 217: a row: lot 7 row 0 k 4294967294, the new one lot 7 row 0 k 4294967294
+ok    collection, fault, a value of every group: 20 cores, DT 2: WRONG at 217: a row: lot 7 row 0 k 4294967294, the new one lot 7 row 0 k 4294967294
+ok    collection, fault, a core that is not there gives the value of another one: 20 cores, DT 2: WRONG at 705: a row: lot 0 row 2 k 4294967294, the new one lot 0 row 2 k 4294967294
+ok    collection, fault, two lanes on the same word are put together: 20 cores, DT 2: WRONG at 239: a row: lot 0 row 0 k 4294967294, the new one lot 0 row 0 k 4294967294
+ok    collection, fault, of two lanes on the same word the first one stays: 20 cores, DT 2: WRONG at 239: a row: lot 0 row 0 k 4294967294, the new one lot 0 row 0 k 4294967294
+ok    collection, fault, an empty lane writes: 20 cores, DT 2: WRONG at 239: a row: lot 0 row 0 k 4294967294, the new one lot 0 row 0 k 4294967294
+ok    collection, fault, every word of the row is written: 20 cores, DT 2: WRONG at 217: a row: lot 7 row 0 k 4294967294, the new one lot 7 row 0 k 4294967294
+ok    collection, fault, the copy that the step in front is changing is not seen: 20 cores, DT 2: WRONG at 33933: a row: lot 0 row 0 k 1219920466, the new one lot 0 row 0 k 1219920466
+ok    collection, fault, the first row that the step in front is changing is not seen: 20 cores, DT 2: WRONG at 10945: a row: lot 14 row 1 k 967095641, the new one lot 14 row 1 k 967095641
+ok    collection, fault, the change of another lot is taken: 20 cores, DT 2: WRONG at 693: a row: lot 14 row 1 k 4294967294, the new one lot 14 row 1 k 4294967294
+ok    collection, fault, a copy more than there are: 20 cores, DT 2: WRONG at 755: a row: lot 21 row 0 k 4294967295, the new one lot 21 row 0 k 4294967295
+ok    collection, fault, the first copy does not start from the base: 20 cores, DT 2: WRONG at 3249: a row: lot 49 row 0 k 4294967294, the new one lot 49 row 0 k 4294967294
+ok    collection, fault, a lot of the queue is lost: 20 cores, DT 2: WRONG at 697: a row: lot 7 row 0 k 4294967294, the new one lot 28 row 0 k 4294967294
+ok    collection, fault, the second register changes while the row waits: 20 cores, DT 2: WRONG at 2327: a row: lot 0 row 1 k 2752466030, the new one lot 21 row 0 k 2752466030
+ok    collection, fault, the last row is found one later: 20 cores, DT 2: WRONG at 695: a row: lot 14 row 2 k 4294967294, the new one lot 14 row 2 k 4294967294
+ok    collection, fault, a lot of one row is not seen: 20 cores, DT 2: WRONG at 217: a row: lot 7 row 0 k 4294967294, the new one lot 7 row 0 k 4294967294
+ok    collection, fault, the rows do not go on in the memory: 20 cores, DT 2: WRONG at 693: a row: lot 14 row 1 k 4294967294, the new one lot 14 row 1 k 4294967294
+ok    collection, fault, the lots waiting are not thrown away by the reset: 20 cores, DT 2: WRONG at 23: something moves after the reset
+ok    delivery, fault, a place more than there are: 20 cores, DT 2: WRONG at 265: the word of the stop
+ok    delivery, fault, the place does not go on: 20 cores, DT 2: WRONG at 147: the word of the stop
+ok    delivery, fault, the first row does not go on: 20 cores, DT 2: WRONG at 147: the word of the stop
+ok    delivery, fault, the first place does not start from the base: 20 cores, DT 2: WRONG at 265: the word of the stop
+ok    delivery, fault, a lot that arrives is not seen: 20 cores, DT 2: WRONG at 135: events 0a54c14, the new one 0a54c16
+ok    delivery, fault, a lot that left is still seen: 20 cores, DT 2: WRONG at 700: lot 1: 8 copies, 9 credits of the new one
+ok    delivery, fault, the lots are not forgotten by the reset: 20 cores, DT 2: WRONG at 79: a credit for nobody
+ok    delivery, fault, the turn starts always from the first lot: 20 cores, DT 2: WRONG at 147: which cassettes are written
+ok    delivery, fault, the lot just served comes first again: 20 cores, DT 2: WRONG at 147: which cassettes are written
+ok    delivery, fault, two lanes for the same core are put together: 20 cores, DT 2: WRONG at 177: core 15: 9399 in 100, the new one dffd in 336
+ok    delivery, fault, of two lanes for the same core the first one stays: 20 cores, DT 2: WRONG at 177: core 15: 9399 in 100, the new one 5d64 in 236
+ok    delivery, fault, an empty lane counts as double: 20 cores, DT 2: WRONG at 947: which cassettes are written
+ok    delivery, fault, the words of the first register are not reset: 20 cores, DT 2: WRONG at 26137: something is written after the reset
+ok    delivery, fault, the words of the second register are not reset: 20 cores, DT 2: WRONG at 31579: something is written after the reset
+ok    delivery, fault, the words of the groups are not reset: 20 cores, DT 2: WRONG at 31577: something is written after the reset
+ok    delivery, fault, the words of the cores are not reset: 20 cores, DT 2: WRONG at 19371: something is written after the reset
+ok    delivery, fault, every group writes the word: 20 cores, DT 2: WRONG at 167: which cassettes are written
+ok    delivery, fault, the word goes to the neighbour too: 20 cores, DT 2: WRONG at 167: which cassettes are written
+ok    delivery, fault, a credit is given twice: 20 cores, DT 2: WRONG at 10792: lot 0: 13 copies, 5346 credits of the new one
+ok    delivery, fault, the credit chosen changes while it waits: 20 cores, DT 2: WRONG at 12960: lot 0: 10 copies, 66 credits of the new one
+ok    delivery, fault, the count of the credits goes down while it waits: 20 cores, DT 2: WRONG at 22906: lot 0: 13 copies, 11 credits of the new one
+ok    delivery, fault, the credits are not forgotten by the reset: 20 cores, DT 2: WRONG at 81: a credit for nobody
+ok    delivery, fault, the credit chosen is not forgotten by the reset: 20 cores, DT 2: WRONG at 29705: something is written after the reset
+ok    delivery, fault, the copy is the other one: 20 cores, DT 2: WRONG at 167: core 2: 56c1 in 8f9, the new one 56c1 in 8f8
+ALL AS IT SHOULD BE

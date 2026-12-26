@@ -1,0 +1,57 @@
+ok    collection SAME N 4 DT 1 seed 1: 20705 cycles compared, 3697 rows, 1488 lots, 440 lots one behind the other, 133 periods without a pause, 1231 waits for a copy, 14 resets, 0 wrong
+ok    collection SAME N 4 DT 1 seed 2: 21264 cycles compared, 4242 rows, 1712 lots, 526 lots one behind the other, 163 periods without a pause, 843 waits for a copy, 13 resets, 0 wrong
+ok    collection SAME N 4 DT 1 seed 3: 18858 cycles compared, 3226 rows, 1422 lots, 324 lots one behind the other, 111 periods without a pause, 706 waits for a copy, 18 resets, 0 wrong
+ok    collection SAME N 4 DT 1 seed 4: 15950 cycles compared, 4440 rows, 1888 lots, 661 lots one behind the other, 453 periods without a pause, 1518 waits for a copy, 12 resets, 0 wrong
+ok    collection SAME N 20 DT 2 seed 1: 17678 cycles compared, 3669 rows, 1543 lots, 478 lots one behind the other, 217 periods without a pause, 653 waits for a copy, 15 resets, 0 wrong
+ok    collection SAME N 20 DT 2 seed 2: 15154 cycles compared, 3255 rows, 1396 lots, 472 lots one behind the other, 232 periods without a pause, 554 waits for a copy, 11 resets, 0 wrong
+ok    collection SAME N 20 DT 2 seed 3: 15005 cycles compared, 2287 rows, 1006 lots, 237 lots one behind the other, 179 periods without a pause, 900 waits for a copy, 13 resets, 0 wrong
+ok    collection SAME N 20 DT 2 seed 4: 17143 cycles compared, 4369 rows, 1946 lots, 591 lots one behind the other, 340 periods without a pause, 697 waits for a copy, 11 resets, 0 wrong
+ok    collection SAME N 64 DT 2 seed 1: 17678 cycles compared, 3669 rows, 1543 lots, 478 lots one behind the other, 217 periods without a pause, 653 waits for a copy, 15 resets, 0 wrong
+ok    collection SAME N 64 DT 2 seed 2: 15154 cycles compared, 3255 rows, 1396 lots, 472 lots one behind the other, 232 periods without a pause, 554 waits for a copy, 11 resets, 0 wrong
+ok    collection SAME N 64 DT 2 seed 3: 15005 cycles compared, 2287 rows, 1006 lots, 237 lots one behind the other, 179 periods without a pause, 900 waits for a copy, 13 resets, 0 wrong
+ok    collection SAME N 64 DT 2 seed 4: 17143 cycles compared, 4369 rows, 1946 lots, 591 lots one behind the other, 340 periods without a pause, 697 waits for a copy, 11 resets, 0 wrong
+ok    collection SAME N 324 DT 2 seed 1: 17678 cycles compared, 3669 rows, 1543 lots, 478 lots one behind the other, 217 periods without a pause, 653 waits for a copy, 15 resets, 0 wrong
+ok    collection SAME N 324 DT 2 seed 2: 15154 cycles compared, 3255 rows, 1396 lots, 472 lots one behind the other, 232 periods without a pause, 554 waits for a copy, 11 resets, 0 wrong
+ok    collection SAME N 324 DT 2 seed 3: 15005 cycles compared, 2287 rows, 1006 lots, 237 lots one behind the other, 179 periods without a pause, 900 waits for a copy, 13 resets, 0 wrong
+ok    collection SAME N 324 DT 2 seed 4: 17143 cycles compared, 4369 rows, 1946 lots, 591 lots one behind the other, 340 periods without a pause, 697 waits for a copy, 11 resets, 0 wrong
+ok    collection SAME N 6 DT 3 seed 1: 20208 cycles compared, 4496 rows, 1905 lots, 656 lots one behind the other, 303 periods without a pause, 788 waits for a copy, 11 resets, 0 wrong
+ok    collection SAME N 6 DT 3 seed 2: 16741 cycles compared, 3186 rows, 1463 lots, 425 lots one behind the other, 262 periods without a pause, 748 waits for a copy, 11 resets, 0 wrong
+ok    collection SAME N 6 DT 3 seed 3: 16697 cycles compared, 3419 rows, 1485 lots, 590 lots one behind the other, 252 periods without a pause, 1217 waits for a copy, 10 resets, 0 wrong
+ok    collection SAME N 6 DT 3 seed 4: 13821 cycles compared, 2829 rows, 1301 lots, 390 lots one behind the other, 225 periods without a pause, 877 waits for a copy, 14 resets, 0 wrong
+ok    collection SAME N 1 DT 2 seed 1: 17678 cycles compared, 3669 rows, 1543 lots, 478 lots one behind the other, 217 periods without a pause, 653 waits for a copy, 15 resets, 0 wrong
+ok    collection SAME N 1 DT 2 seed 2: 15154 cycles compared, 3255 rows, 1396 lots, 472 lots one behind the other, 232 periods without a pause, 554 waits for a copy, 11 resets, 0 wrong
+ok    collection SAME N 1 DT 2 seed 3: 15005 cycles compared, 2287 rows, 1006 lots, 237 lots one behind the other, 179 periods without a pause, 900 waits for a copy, 13 resets, 0 wrong
+ok    collection SAME N 1 DT 2 seed 4: 17143 cycles compared, 4369 rows, 1946 lots, 591 lots one behind the other, 340 periods without a pause, 697 waits for a copy, 11 resets, 0 wrong
+ok    collection SAME N 33 DT 3 seed 1: 20208 cycles compared, 4496 rows, 1905 lots, 656 lots one behind the other, 303 periods without a pause, 788 waits for a copy, 11 resets, 0 wrong
+ok    collection SAME N 33 DT 3 seed 2: 16741 cycles compared, 3186 rows, 1463 lots, 425 lots one behind the other, 262 periods without a pause, 748 waits for a copy, 11 resets, 0 wrong
+ok    collection SAME N 33 DT 3 seed 3: 16697 cycles compared, 3419 rows, 1485 lots, 590 lots one behind the other, 252 periods without a pause, 1217 waits for a copy, 10 resets, 0 wrong
+ok    collection SAME N 33 DT 3 seed 4: 13821 cycles compared, 2829 rows, 1301 lots, 390 lots one behind the other, 225 periods without a pause, 877 waits for a copy, 14 resets, 0 wrong
+ok    delivery SAME N 4 DT 1 seed 1: 22853 cycles compared, 10977 words written, 1063 lots entered, 250 words of the stop, 5544 credits, 5194 cycles in which the credits are not together, 12 resets, 0 wrong
+ok    delivery SAME N 4 DT 1 seed 2: 23268 cycles compared, 11375 words written, 992 lots entered, 156 words of the stop, 5362 credits, 5003 cycles in which the credits are not together, 6 resets, 0 wrong
+ok    delivery SAME N 4 DT 1 seed 3: 28308 cycles compared, 13889 words written, 1406 lots entered, 247 words of the stop, 6788 credits, 6090 cycles in which the credits are not together, 17 resets, 0 wrong
+ok    delivery SAME N 4 DT 1 seed 4: 25600 cycles compared, 12429 words written, 1134 lots entered, 186 words of the stop, 5240 credits, 4925 cycles in which the credits are not together, 15 resets, 0 wrong
+ok    delivery SAME N 20 DT 2 seed 1: 22812 cycles compared, 17309 words written, 990 lots entered, 260 words of the stop, 4962 credits, 4601 cycles in which the credits are not together, 12 resets, 0 wrong
+ok    delivery SAME N 20 DT 2 seed 2: 23774 cycles compared, 19189 words written, 1073 lots entered, 339 words of the stop, 5067 credits, 4460 cycles in which the credits are not together, 13 resets, 0 wrong
+ok    delivery SAME N 20 DT 2 seed 3: 23575 cycles compared, 19519 words written, 1201 lots entered, 235 words of the stop, 5155 credits, 4643 cycles in which the credits are not together, 12 resets, 0 wrong
+ok    delivery SAME N 20 DT 2 seed 4: 25831 cycles compared, 17053 words written, 964 lots entered, 164 words of the stop, 4378 credits, 4013 cycles in which the credits are not together, 10 resets, 0 wrong
+ok    delivery SAME N 64 DT 2 seed 1: 22812 cycles compared, 19253 words written, 990 lots entered, 260 words of the stop, 4962 credits, 4601 cycles in which the credits are not together, 12 resets, 0 wrong
+ok    delivery SAME N 64 DT 2 seed 2: 23774 cycles compared, 21293 words written, 1073 lots entered, 339 words of the stop, 5067 credits, 4460 cycles in which the credits are not together, 13 resets, 0 wrong
+ok    delivery SAME N 64 DT 2 seed 3: 23575 cycles compared, 21699 words written, 1201 lots entered, 235 words of the stop, 5155 credits, 4643 cycles in which the credits are not together, 12 resets, 0 wrong
+ok    delivery SAME N 64 DT 2 seed 4: 25831 cycles compared, 18894 words written, 964 lots entered, 164 words of the stop, 4378 credits, 4013 cycles in which the credits are not together, 10 resets, 0 wrong
+ok    delivery SAME N 324 DT 2 seed 1: 22812 cycles compared, 19891 words written, 990 lots entered, 260 words of the stop, 4962 credits, 4601 cycles in which the credits are not together, 12 resets, 0 wrong
+ok    delivery SAME N 324 DT 2 seed 2: 23774 cycles compared, 21990 words written, 1073 lots entered, 339 words of the stop, 5067 credits, 4460 cycles in which the credits are not together, 13 resets, 0 wrong
+ok    delivery SAME N 324 DT 2 seed 3: 23575 cycles compared, 22395 words written, 1201 lots entered, 235 words of the stop, 5155 credits, 4643 cycles in which the credits are not together, 12 resets, 0 wrong
+ok    delivery SAME N 324 DT 2 seed 4: 25831 cycles compared, 19685 words written, 964 lots entered, 164 words of the stop, 4378 credits, 4013 cycles in which the credits are not together, 10 resets, 0 wrong
+ok    delivery SAME N 6 DT 3 seed 1: 26270 cycles compared, 14816 words written, 1103 lots entered, 299 words of the stop, 5974 credits, 5518 cycles in which the credits are not together, 20 resets, 0 wrong
+ok    delivery SAME N 6 DT 3 seed 2: 21229 cycles compared, 13802 words written, 940 lots entered, 236 words of the stop, 4445 credits, 4155 cycles in which the credits are not together, 13 resets, 0 wrong
+ok    delivery SAME N 6 DT 3 seed 3: 26450 cycles compared, 14118 words written, 1167 lots entered, 300 words of the stop, 5971 credits, 5456 cycles in which the credits are not together, 12 resets, 0 wrong
+ok    delivery SAME N 6 DT 3 seed 4: 23417 cycles compared, 12209 words written, 921 lots entered, 163 words of the stop, 4398 credits, 4285 cycles in which the credits are not together, 12 resets, 0 wrong
+ok    delivery SAME N 1 DT 2 seed 1: 22812 cycles compared, 2945 words written, 990 lots entered, 260 words of the stop, 4962 credits, 4601 cycles in which the credits are not together, 12 resets, 0 wrong
+ok    delivery SAME N 1 DT 2 seed 2: 23774 cycles compared, 3260 words written, 1073 lots entered, 339 words of the stop, 5067 credits, 4460 cycles in which the credits are not together, 13 resets, 0 wrong
+ok    delivery SAME N 1 DT 2 seed 3: 23575 cycles compared, 3359 words written, 1201 lots entered, 235 words of the stop, 5155 credits, 4643 cycles in which the credits are not together, 12 resets, 0 wrong
+ok    delivery SAME N 1 DT 2 seed 4: 25831 cycles compared, 2929 words written, 964 lots entered, 164 words of the stop, 4378 credits, 4013 cycles in which the credits are not together, 10 resets, 0 wrong
+ok    delivery SAME N 33 DT 3 seed 1: 26270 cycles compared, 21790 words written, 1103 lots entered, 299 words of the stop, 5974 credits, 5518 cycles in which the credits are not together, 20 resets, 0 wrong
+ok    delivery SAME N 33 DT 3 seed 2: 21229 cycles compared, 19977 words written, 940 lots entered, 236 words of the stop, 4445 credits, 4155 cycles in which the credits are not together, 13 resets, 0 wrong
+ok    delivery SAME N 33 DT 3 seed 3: 26450 cycles compared, 21040 words written, 1167 lots entered, 300 words of the stop, 5971 credits, 5456 cycles in which the credits are not together, 12 resets, 0 wrong
+ok    delivery SAME N 33 DT 3 seed 4: 23417 cycles compared, 17530 words written, 921 lots entered, 163 words of the stop, 4398 credits, 4285 cycles in which the credits are not together, 12 resets, 0 wrong
+ALL AS IT SHOULD BE
