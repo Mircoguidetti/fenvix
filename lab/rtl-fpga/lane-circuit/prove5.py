@@ -204,12 +204,14 @@ def case_host(seed, conf):
     assert m.leggi_host(0, C4.a_macchina(0, 18) | base << 20) == m.leggi_host(0, C4.a_macchina(0, 18))
     for off in (65536, 65537, 131072):                          # places that are not there
         assert m.leggi_host(0, at(2, off)) == 0, off
-    for off in (4096, 8192, 65536, 262143):
-        assert m.leggi_host(0, at(0, off)) == 0, off
     assert m.leggi_host(0, at(3, 40)) == 0 and m.leggi_host(0, at(1, 0)) == 0
     for x in range(0, 4096, 5):                                 # value and carry of every bank, deposited by the host
         m._scrivi_reg(0, base, x, r.getrandbits(17))
     m.confronta_n1()
+    for x in range(4096):                                       # every register set, so that none answers 0 for a place that is not there
+        m._scrivi_reg(0, base, x, 0x1FFFF)
+    for off in (4096, 4096 + 0xFFF, 8192 + 77, 65536, 262143):
+        assert m.leggi_host(0, at(0, off)) == 0, off
     m.scrivi_host(0, [(at(2, loader5.a_program(3, 4095, 0)), 0x0123456789ABCDEF), (at(2, loader5.a_program(3, 4095, 1)), 0xA5)])
     assert (m.leggi_host(0, at(2, loader5.a_program(3, 4095, 0))), m.leggi_host(0, at(2, loader5.a_program(3, 4095, 1)))) == (0x0123456789ABCDEF, 0xA5)
     return done(m)

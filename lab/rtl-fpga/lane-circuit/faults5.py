@@ -37,7 +37,7 @@ FAULTS = {
     'program of 11 bits': (N, "im[attivo ? pc[AB-1:0] :", "im[attivo ? AB'(pc[AB-2:0]) :"),
     'host writes the program of the slot after': (N, "h_off[15:13] == 3'(s) && h_off[17:16] == 0", "h_off[15:13] == 3'(s + 1) && h_off[17:16] == 0"),
     'half 1 with 7 bits': (N, "{h_wd[7:0], low}", "{1'b0, h_wd[6:0], low}"),
-    'half 0 written by half 1 too': (N, "h_sp == 2'd2 && !h_off[0]) low", "h_sp == 2'd2) low"),
+    'half 0 of a word kept as half 1': (N, "h_sp == 2'd2 && !h_off[0]) low", "h_sp == 2'd2 && h_off[0]) low"),
     # ------------------------------------------------ which banks are read
     'fields: ADDC without c': (N, "5'd3, 5'd5, 5'd20: fields = 4'b0111;", "5'd3, 5'd5, 5'd20: fields = 4'b0011;"),
     'fields: LUT without d': (N, "5'd30: fields = 4'b1111;", "5'd30: fields = 4'b0111;"),
@@ -148,6 +148,7 @@ FAULTS = {
 # Changes with no effect, each for a reason: they are not faults.
 #   `s_v <= attivo ? ps[K] : 0` without `attivo`: the engine stops only when every SEND has left (the drain is longer than Lf + Sc);
 #   the queue of the XSENDs emptied by `rst` in the place of `prep_inizio`: a run ends when every word has been collected, so the next one finds it empty anyway;
+#   half 0 of a word written by its half 1 too: the host writes half 0 before every half 1 (head of fnx5_lane.sv), so what the half 1 leaves is never read;
 #   `op1 != LLD && op1 != LST`: the loader refuses those two in the lane (CORSIA-v4.md §4)
 C0, C1, C2, C3, C4 = P.CONF
 # the proofs, the fastest and those that see most first
