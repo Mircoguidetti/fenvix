@@ -22,6 +22,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <list>
 #include <map>
 #include <set>
 #include <sstream>
@@ -67,6 +68,8 @@ struct Guscio {
     int (*refresh)() = nullptr;
     void (*stop)(const char *) = nullptr;
     svScope scope = nullptr;
+    std::vector<std::pair<int, std::pair<int, const uint16_t *>>> resets;       // (k, (entry, value)), see FnxgReset
+    int (*covered)(int) = nullptr;
     std::map<int, std::vector<uint16_t>> written;       // registers written by the bench since the last Vcycle
     std::vector<uint16_t> before, now;                  // the whole state before the last Vcycle; after it
     bool have_before = false, have_now = false;
@@ -222,9 +225,147 @@ template <class F> auto in_scope(Guscio *g, F f) {
     return x;
 }
 
+// What the changes of the inputs and the edges of the clocks of one wrapper say to each other, in any order (see body() in
+// multi_clock.py). Each change, tick (an edge that the engine runs) and step (an instant with edges) has a number, which the wrapper
+// gives back with a `<=`: until it is back, the event is open and the blocks of the chip on that edge may not have run yet
+struct Moves {
+    struct Input { char kind; long edges; std::string name; int changes = 0; bool moved = false; };    // moved: changed after the last tick
+    struct Clock { std::string name; long half, next; int level = 0; };
+    std::vector<Input> inputs;
+    std::vector<Clock> clocks;
+    struct Given { bool open = false; int number = 0; };        // open: the chip took the values of the reset, and no tick has read it active yet
+    std::vector<Given> given;           // for each reset
+    std::string calendar, why;
+    int ticks = 0, steps = 0;
+    long now = -1, edges = -1;          // the base tick of the last step, and its edges: bit 2 * clock, + 1 if it falls
+
+    int stop(const std::string &text) { why = text; return -1; }
+    int race(const Input &x) {
+        return stop("the input " + x.name + " changes with `=` at the same instant as an edge of a clock: the blocks of the chip would "
+                    "read some the old and some the new value. Change it with `<=`, or at another moment (a C++ bench: in an eval of its own before the "
+                    "edge). The same message comes for a clock made with `<=`");
+    }
+};
+std::list<Moves> g_moves;
+int following(int n) { return n == 0x7fffffff ? 1 : n + 1; }
+
 }  // namespace
 
 extern "C" {
+
+// inputs: a letter (i: input; r: asynchronous reset; R: one that counts at time 0 too), the edges that read it (bits as in Moves::edges,
+// -1: all), `:` and the name; clocks: NAME=PERIOD@PHASE
+void *fnxg_moves(const char *inputs, const char *clocks) {
+    g_moves.emplace_back();
+    Moves &m = g_moves.back();
+    std::istringstream a(inputs), b(clocks);
+    for (std::string x; a >> x;) m.inputs.push_back({x[0], atol(x.c_str() + 1), x.substr(x.find(':') + 1)});
+    for (std::string x; b >> x;) {
+        size_t e = x.rfind('='), p = x.rfind('@');
+        m.clocks.push_back({x.substr(0, e), atol(x.c_str() + e + 1) / 2, atol(x.c_str() + p + 1)});
+    }
+    m.calendar = clocks;
+    return &m;
+}
+
+const char *fnxg_moves_why(void *m) { return ((Moves *)m)->why.c_str(); }
+
+// input k changed; same: 1 if to the value of the last tick, + 2 at time 0 (there a bench gives its first values, in `initial` blocks
+// that all end before an edge runs: the first tick saw this value if it is the same); ticks: the number that came back -> the number of the change
+int fnxg_moves_change(void *mm, int k, int same, int ticks) {
+    Moves &m = *(Moves *)mm;
+    Moves::Input &x = m.inputs[k];
+    bool first = same == 3 && m.ticks == 1 && x.kind != 'R';
+    if (m.ticks != ticks && (x.edges & m.edges) && !first) return m.race(x);
+    if ((same & 1) && m.ticks && x.moved && x.kind != 'i')
+        return m.stop("the asynchronous reset " + x.name + " changes twice between two active edges of the clocks: the engine does not see a "
+                      "pulse that no edge sees");
+    x.moved = true;
+    return x.changes = following(x.changes);
+}
+
+// before a tick: did input k change in this instant with `=`? changes: the number that came back; later: not at the first tick if it is at
+// time 0, where a bench gives its first values
+int fnxg_moves_open(void *mm, int k, int changes, int later) {
+    Moves &m = *(Moves *)mm;
+    Moves::Input &x = m.inputs[k];
+    if (x.changes != changes && (x.edges & m.edges) && (later || x.kind == 'R')) return m.race(x);
+    x.moved = false;
+    return 0;
+}
+
+// does an edge of this instant read input k?
+int fnxg_moves_reads(void *mm, int k) {
+    Moves &m = *(Moves *)mm;
+    return (m.inputs[k].edges & m.edges) != 0;
+}
+
+// the edge of reset k (input i) gave its values to the registers; sampled: the last tick read it active; ticks: the number that came back
+// -> the number of this edge. Its race with a tick is also in fnxg_moves_change, but at time 0 Verilator does not run an `always @(edge x)`
+// for what an `initial` changed, and it does run an `always @(posedge x)`
+int fnxg_moves_reset(void *mm, int k, int i, int sampled, int ticks) {
+    Moves &m = *(Moves *)mm;
+    if (m.given.size() <= (size_t)k) m.given.resize(k + 1);
+    Moves::Given &g = m.given[k];
+    if (m.ticks != ticks && m.inputs[i].kind == 'R') return m.race(m.inputs[i]);
+    if (!sampled || m.ticks == ticks) g.open = true;        // else a tick of this same instant read it active
+    return g.number = following(g.number);
+}
+
+// before a tick: did reset k give its values in this same instant (number: the one that came back), or is it gone without a tick that read
+// it, whatever the bench did in between (`#0`, one instant, no time at all)? Up to here the ports are the ones of the chip. Before the
+// first tick the wrapper has its own rules for the second question
+int fnxg_moves_gone(void *mm, int k, int i, int active, int number) {
+    Moves &m = *(Moves *)mm;
+    if (m.given.size() <= (size_t)k) return 0;
+    Moves::Given &g = m.given[k];
+    if (g.number != number && m.inputs[i].kind == 'R') return m.race(m.inputs[i]);
+    bool open = g.open;
+    g.open = false;
+    if (!open || active || !m.ticks) return 0;
+    return m.stop("an asynchronous reset was given and taken away with no active edge of the clocks in between: the engine does not see a pulse "
+                  "that no edge sees");
+}
+
+int fnxg_moves_tick(void *mm) {
+    Moves &m = *(Moves *)mm;
+    return m.ticks = following(m.ticks);
+}
+
+// clock k goes to v; steps: the number that came back -> the number of the step
+int fnxg_moves_edge(void *mm, int k, int v, int steps) {
+    Moves &m = *(Moves *)mm;
+    Moves::Clock &c = m.clocks[k];
+    if (m.steps == steps) {
+        if (c.next <= m.now)
+            return m.stop("an edge of " + c.name + " after the `<=` of the other edges of the same instant (a clock made with `<=`): the chip would "
+                          "read registers already updated");
+        for (const Moves::Clock &x : m.clocks)
+            if (x.next < c.next) return m.stop("the edges of the clocks are not in the order of --clock (" + m.calendar + "): " + c.name + " before " + x.name);
+        m.now = c.next;
+        m.edges = 0;
+        for (size_t j = 0; j < m.clocks.size() && m.clocks.size() < 32; j++)
+            if (m.clocks[j].next == m.now) m.edges |= 1L << (2 * j + m.clocks[j].level);
+        if (m.clocks.size() >= 32) m.edges = -1;
+        m.steps = following(m.steps);
+    } else if (c.next != m.now) {
+        return m.stop("two edges at the same instant that --clock puts at two moments, or two edges of one clock (" + c.name + "; " + m.calendar + ")");
+    }
+    if (v == c.level) return m.stop(c.name + " does not go from 0 to 1 at its first edge: every clock must start at 0");
+    c.level = v;
+    c.next += c.half;
+    return m.steps;
+}
+
+// after the `<=` of a step: did every clock come?
+int fnxg_moves_missing(void *mm, int steps) {
+    Moves &m = *(Moves *)mm;
+    for (const Moves::Clock &c : m.clocks)
+        if (m.steps == steps && c.next <= m.now)
+            return m.stop("an edge of " + c.name + " that --clock (" + m.calendar + ") puts at the same instant as another one did not come, or came "
+                          "after the `<=` (a clock made with `<=`)");
+    return 0;
+}
 
 void fnxg_hdl_linked() { g_hdl_linked = true; }
 
@@ -252,6 +393,37 @@ int fnxg_names(void *gg, const char *path, const FnxgName *names, int n, int (*m
         }
     }
     g_open.push_back(g);
+    return 0;
+}
+
+int fnxg_resets(void *gg, const FnxgReset *r, int (*covered)(int)) {
+    Guscio *g = (Guscio *)gg;
+    g->covered = covered;
+    for (; r->k >= 0; r++) {
+        int entry = fnxn_trova_esatto(g->n, r->engine), type = 0, w = 0, words, depth;
+        const char *nn = nullptr;
+        if (entry >= 0) fnxn_descrivi(g->n, entry, &type, &w, &words, &depth, &nn);
+        if (entry < 0 || type != FNXN_REG || w != r->width) {
+            g->errore = std::string("register ") + r->engine + " with an asynchronous reset: not the same in the .fnxm file";
+            return 1;
+        }
+        g->resets.push_back({r->k, {entry, r->value}});
+    }
+    return 0;
+}
+
+int fnxg_reset(void *gg, int k) {
+    Guscio *g = (Guscio *)gg;
+    for (auto &r : g->resets) {
+        if (r.first != k) continue;
+        if (fnxn_scrivi(g->n, g->m, r.second.first, r.second.second)) { g->errore = fnxn_errore(g->n); return 1; }
+        // the picture of the state is of the last step: like a write of the bench, this one is kept until the next
+        int type, w, words, depth;
+        const char *nn;
+        fnxn_descrivi(g->n, r.second.first, &type, &w, &words, &depth, &nn);
+        g->written[r.second.first].assign(r.second.second, r.second.second + words);
+    }
+    g->have_now = false;
     return 0;
 }
 
@@ -349,6 +521,10 @@ int fnxg_hdl(int what, const char *path, svLogicVecVal *value, int limit, const 
     if (moment)
         return done(no(p + ": written at an edge of the clock, before the registers are updated: the chip would mix old and "
                            "new values there. Write it after the update or at another moment, for example one time unit after the falling edge"));
+    for (auto &r : g->resets)
+        if (r.second.first == x.entry && in_scope(g, [&] { return g->covered(r.first); }))
+            return done(no(p + ": written while its asynchronous reset is active: the next step of the engine would put the reset value over it. "
+                               "Write it after the reset"));
     for (long i = 0; i < width; i++) {
         uint32_t bit = 1u << (i % 32);
         if (value[i / 32].bval & bit) return done(no(p + ": X or Z in the value, the engine has only 0 and 1"));

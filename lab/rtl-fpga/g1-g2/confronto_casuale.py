@@ -123,6 +123,10 @@ def _prefisso(sims, ingr, rst, seme):
             sim.fronte()
 
 
+# a line of VPI's state: a register, or a memory with its range and its words
+LINE = re.compile(r'R (.+) ([0-9a-fA-F]+)|M (.+) (-?\d+) (-?\d+)((?: -?\d+:[0-9a-fA-F]+)*)')
+
+
 class ModelloVerilator(V.ModelloVerilator):
     """The phase 1 model, that also reads the state of a chip with escaped names: VPI gives `TOP.b1.\\cnt_reg[0] .Q`,
     with a space, and phase 1 splits the line at the spaces (found on the netlists of round 34: ValueError, genera.py
@@ -130,28 +134,54 @@ class ModelloVerilator(V.ModelloVerilator):
     become the same, a register of the FNX-IR could be compared with another one of the chip: only the outputs are compared
     then (_una_corsa)."""
 
+    CHECK = 50      # at every one of these readings all the lines are read again, and must give the same
+    readings = 0
+
     def stato_grezzo(self):
-        rows = []
-        for x in self.lib.vl_stato().decode().split('\n'):
-            m = re.fullmatch(r'R (.+) ([0-9a-fA-F]+)|M (.+) (-?\d+) (-?\d+)((?: -?\d+:[0-9a-fA-F]+)*)', x)
+        """At each cycle VPI gives every signal and memory word of the chip as text (16 MB on a chip with 6 cores): only the
+        lines that changed since the reading before are read again (lab/rtl-fpga/uvm-bench-wrapper/genera_fast.py)."""
+        lines = self.lib.vl_stato().decode().split('\n')
+        if not self.readings:
+            state = self._all(lines)
+        else:
+            if len(lines) != len(self.before):
+                raise V.ErroreVerilator('state of the chip in Verilator: the number of signals changed during the run')
+            state = tuple(dict(x) for x in self.state)
+            self._read([(k, x) for k, (x, y) in enumerate(zip(lines, self.before)) if x != y], *state)
+            if self.readings % self.CHECK == 0 and state != self._all(lines):
+                raise V.ErroreVerilator('state of the chip in Verilator: the lines that changed do not give the whole state')
+        self.readings += 1
+        self.before, self.state = lines, state
+        self.cifre = state[2]       # as in phase 1: the hexadecimal digits of each name
+        return dict(state[0]), dict(state[1])
+
+    def _all(self, lines):
+        names = [n for _k, n, _m in self._rows(enumerate(lines))]
+        if len(set(names)) != len(names):
+            two = next(n for n in names if names.count(n) > 1)
+            raise Differenza(f'copertura dei nomi: two registers of the chip have the name {two}')
+        state = {}, {}, {}
+        self._read(enumerate(lines), *state)
+        return state
+
+    @staticmethod
+    def _rows(lines):
+        for k, x in lines:
+            m = LINE.fullmatch(x)
             if m:
-                rows.append((m.group(1) or m.group(3), m))
+                yield k, re.sub(r'\\(\S+) ', r'\1', m.group(1) or m.group(3)), m
             elif x:
                 raise V.ErroreVerilator(f'state of the chip in Verilator: line not understood: {x[:200]}')
-        plain = [re.sub(r'\\(\S+) ', r'\1', n) for n, _m in rows]
-        if len(set(plain)) != len(plain):
-            two = next(n for n in plain if plain.count(n) > 1)
-            raise Differenza(f'copertura dei nomi: two registers of the chip have the name {two}')
-        regs, mems, self.cifre = {}, {}, {}     # as in phase 1: values, and the hexadecimal digits of each name
-        for n, (_n, m) in zip(plain, rows):
+
+    def _read(self, lines, regs, mems, digits):
+        for _k, n, m in self._rows(lines):
             if m.group(1):
                 regs[n] = int(m.group(2), 16)
-                self.cifre[n] = {len(m.group(2))}
+                digits[n] = {len(m.group(2))}
             else:
                 words = [y.split(':') for y in m.group(6).split()]
                 mems[n] = (int(m.group(4)), int(m.group(5)), {int(k): int(v, 16) for k, v in words})
-                self.cifre[n] = {len(v) for _k, v in words}
-        return regs, mems
+                digits[n] = {len(v) for _k, v in words}
 
 
 def _una_corsa(so0, so1, cartella, nome, top, f, ingr, usc, banco, cicli, rst=()):
