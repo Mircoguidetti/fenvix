@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The core of today and the proposal of core_split.py beside each other: random programs, pauses, network, mailbox, and the host while stopped; every output compared at every cycle.
-   core_beside.py [--stages 5 6 14] [--seeds 8] [--programs 1500] [--processes 4]
+"""The core of today and the proposal of core_split.py beside each other: random programs, pauses, network, mailbox, the double zone of the registers, runs broken off in the middle, the core without memory, and the host while stopped; every output compared at every cycle.
+   core_beside.py [--stages 5 6 14] [--no-memory 5] [--seeds 8] [--programs 1500] [--processes 4]
 Then its own faults, at 5 stages: each must be seen. The last one is a program that breaks the contract (LLD of a word with a write in flight): there the two may differ, and the bench sees it."""
 import argparse
 import concurrent.futures
@@ -27,7 +27,7 @@ FAULTS = {
 }
 
 
-def build(folder, stages, fault=None):
+def build(folder, stages, fault=None, memory=1):
     with open(os.path.join(LAB, 'core-v4', 'rtl', 'fnx4_core.sv'), encoding='utf-8') as f:
         old = f.read()
     new = core_split.split(old)
@@ -36,7 +36,7 @@ def build(folder, stages, fault=None):
         new = new.replace(*FAULTS[fault])
     ports = [(d, w, n) for d, w, names in re.findall(r'^  (input|output)\s+logic\s*(\[[^\]]*\])?\s*([\w, ]+?),?\s*(?://.*)?$', old[old.index(') (\n'):old.index('  localparam')], re.M) for n in names.replace(' ', '').split(',')]
     top = 'module top (\n' + ',\n'.join(f'  input logic {w} {n}' if d == 'input' else f'  output logic {w} a_{n},\n  output logic {w} b_{n}' for d, w, n in ports) + ');\n' + ''.join(
-        f'  core_{m} #(.L({stages}), .W(16384), .CP(256), .XF(512), .P(4096)) u_{m} (' + ', '.join(f'.{n}({n})' if d == 'input' else f'.{n}({side}_{n})' for d, _w, n in ports) + ');\n'
+        f'  core_{m} #(.L({stages}), .MEM({memory}), .W(16384), .CP(256), .XF(512), .P(4096)) u_{m} (' + ', '.join(f'.{n}({n})' if d == 'input' else f'.{n}({side}_{n})' for d, _w, n in ports) + ');\n'
         for m, side in (('old', 'a'), ('new', 'b'))) + 'endmodule\n'
     head = re.search(r'module fnx4_core #\((.*?)\) \(\n', old, re.S)[1]
     known = dict(re.findall(r'(\w+)\s*=\s*([^,\n)]+)', head), L=stages, W=16384, CP=256, XF=512, P=4096)
@@ -72,6 +72,7 @@ def one(job):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--stages', type=int, nargs='+', default=[5, 6, 14])
+    a.add_argument('--no-memory', type=int, nargs='*', default=[5], help='stages for the core without memory')
     a.add_argument('--seeds', type=int, default=8)
     a.add_argument('--programs', type=int, default=1500)
     a.add_argument('--processes', type=int, default=4)
@@ -79,18 +80,19 @@ def main():
     good = True
     with tempfile.TemporaryDirectory() as d, concurrent.futures.ThreadPoolExecutor(a.processes) as pool:
         exes = {}
-        for n in a.stages:
-            os.makedirs(os.path.join(d, str(n)))
-            exes[n] = pool.submit(build, os.path.join(d, str(n)), n)
-        for n in a.stages:
-            for diff, said in pool.map(lambda s: play(exes[n].result(), s, a.programs), range(1, a.seeds + 1)):
+        forms = [(n, 1) for n in a.stages] + [(n, 0) for n in a.no_memory]
+        for n, m in forms:
+            os.makedirs(os.path.join(d, f'{n}_{m}'))
+            exes[n, m] = pool.submit(build, os.path.join(d, f'{n}_{m}'), n, None, m)
+        for f in forms:
+            for diff, said in pool.map(lambda s: play(exes[f].result(), s, a.programs), range(1, a.seeds + 1)):
                 good &= diff == 0
-                print('ok   ' if diff == 0 else 'WRONG', f'{n} stages, {said}', flush=True)
+                print('ok   ' if diff == 0 else 'WRONG', f'{f[0]} stages, {"" if f[1] else "no memory, "}{said}', flush=True)
         for f, seen in zip(FAULTS, pool.map(one, [(f, 3, 200) for f in FAULTS])):
             good &= seen
             print('ok   ' if seen else 'WRONG', f'fault, {f}: {"seen" if seen else "not seen"}', flush=True)
-        if 5 in exes:
-            diff, said = play(exes[5].result(), 1, 300, strict=0)
+        if (5, 1) in exes:
+            diff, said = play(exes[5, 1].result(), 1, 300, strict=0)
             good &= diff > 0
             print('ok   ' if diff else 'WRONG', 'programs that break the contract:', said)
     print('ALL AS IT SHOULD BE' if good else 'NOT PASSED')

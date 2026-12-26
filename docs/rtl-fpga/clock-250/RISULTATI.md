@@ -91,12 +91,11 @@ A 5 stadi, dopo la scelta del valore ci sono due cicli che aspettano e basta (a 
 
 | Che cosa | Esito |
 | --- | --- |
-| Prova corta del core, a 5 stadi | 308 casi, 0 errori (MISURATO) |
 | Prova intera del core e del circuito | core: 2.025 casi, 0 errori. Circuito con lo scambio e con due clock (core a 200 MHz): tutti i gruppi lanciati passati (corsa 9, MISURATO) |
-| Confronto fianco a fianco con il core di oggi, a 5, 6 e 14 stadi, programmi a caso (`tests/core_beside.py`) | 0 differenze in 333 milioni di cicli; 8 guasti su 8 visti (corsa 9, MISURATO) |
+| Confronto fianco a fianco con il core di oggi, a 5, 6 e 14 stadi e a 5 senza memoria, programmi a caso (`tests/core_beside.py`) | 0 differenze in 424 milioni di cicli, con corse interrotte a metà, zona doppia dei registri e core senza memoria (`results/core_beside.txt`, MISURATO qui); 8 guasti su 8 visti. La corsa 9, senza questi tre casi: 333 milioni, 0 differenze |
 | Percorso più lungo del core, STIMATO con Yosys nel circuito da 4 core, con il filo da 0,2 / 0,3 / 0,4 ns | da 5,02 / 5,82 / 6,62 a 3,78 / 4,48 / 5,18 ns |
-| Percorso più lungo di tutto il circuito, stesso modo | da 5,02 / 5,82 / 6,93 a 4,53 / 5,73 / 6,93 ns. È `lv` in `fnx4_passo.sv`, che con il filo da 0,4 era già il più lungo. Anche quel file è della corsia |
-| Spazio | circa 13 LUT e 155 registri in più per core |
+| Percorso più lungo di tutto il circuito, stesso modo | da 5,02 / 5,82 / 6,93 a 4,57 / 5,77 / 6,97 ns. È `lv` in `fnx4_passo.sv`, che con il filo da 0,4 era già il più lungo. Anche quel file è della corsia |
+| Spazio | circa 30 LUT e 155 registri in più per core (STIMATO) |
 
 **Non è una promessa di 250 MHz.** Restano da accorciare il percorso del nodo qui sopra e i fili fra la macchina e i core, fra 234,5 e 242,5 MHz: porta dell'host, reset, inizio del Vcycle. Sono nella tabella del piano (§3), quasi tutti in file della corsia. E il clock vero lo dice solo Vivado.
 
