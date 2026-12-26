@@ -1,3 +1,3 @@
-# What small-cl-faults.yml runs: see parts.py. First a few parts, to know how long they take
-stuck 24: 0
-circuit_faults 102: 0 40 80
+# What small-cl-faults.yml runs: see parts.py. 26/12/2026: everything, once
+stuck 24
+circuit_faults 102

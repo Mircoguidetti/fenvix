@@ -10,6 +10,7 @@ F2X_TESTS: another folder instead of ../../f2-exchange-prep/tests. SHAPED_FAULT=
 With circuit_faults, --processes says how many faults at the same time, each with a program on every processor: 1, if there is nothing else to do."""
 import concurrent.futures
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -63,49 +64,65 @@ class _Subprocess(types.ModuleType):
 
 
 def side_by_side(circuit_faults):
-    """child() of circuit_faults.py with as many programs at the same time as there are processors: here a fault that no program sees takes hours. The answer is the same: the programs in their
-    order, up to the first one that sees the fault (all of them with `every`). Those after it are stopped, or do not start"""
+    """child() of circuit_faults.py with as many programs at the same time as there are processors, the short ones first: here a fault that no program sees takes hours. As soon as one program
+    sees the fault the others are stopped (not with `every`): the verdict is the same, and who sees it may be another program. The line of the fault says `stopped` for them"""
+    programs, unfinished = circuit_faults.PROGRAMS, {}
+    order = sorted(range(len(programs)), key=lambda i: (programs[i][2] == 8 or programs[i][0] == 'l-index', programs[i][0][:2] != 'l-', i))
+
     def child(what, name, env, build, every):
         env = dict(os.environ, **env, F2X_SILENT='1', F2X_BUILD=os.path.join(build, 'f2x'), FNXS_BUILD=os.path.join(build, 'fnxs'))
-        lock, running, first = threading.Lock(), {}, [len(circuit_faults.PROGRAMS)]
-
-        def one(i):
-            with lock:
-                if i > first[0]:
-                    return None
-                p = running[i] = subprocess.Popen([sys.executable, os.path.abspath(__file__), 'circuit_faults', '--' + what, name, str(i)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-                                                  env=env, start_new_session=True)
-            timer = threading.Timer(3 * 3600, stop, [p])
-            timer.start()
-            said, errors = p.communicate()
-            timer.cancel()
-            with lock:
-                del running[i]
-                if i > first[0]:                                               # stopped, or not needed any more
-                    return None
-                line = next((x.split('|', 3) for x in said.splitlines() if x.startswith('R|')), None)
-                why = wrong_shape(said) if p.returncode == 0 else ''
-                if why or not line and p.returncode >= 0:
-                    raise SystemExit(f'{name}, {what} {circuit_faults.PROGRAMS[i]}: {why or f"exit code {p.returncode}"} {said[-500:]} {errors[-3000:]}')
-                if not line and p.returncode in (-9, -15):
-                    raise SystemExit(f'{name}, {what} {circuit_faults.PROGRAMS[i]}: stopped from outside, or after 3 hours')
-                out = (int(line[1]), int(line[2]), line[3]) if line else (int(what != 'replayed'), 1, 'the simulation ends')
-                if out[0] and not every:
-                    first[0] = i
-                    for k, q in running.items():
-                        if k > i:
-                            stop(q)
-                return out
+        lock, running, out, over = threading.Lock(), set(), {}, []
 
         def stop(p):
             try:
                 os.killpg(p.pid, 9)                                            # with the compiler that it may have started
             except ProcessLookupError:
                 pass
+
+        def one(i):
+            with lock:
+                if over:
+                    return
+                p = subprocess.Popen([sys.executable, os.path.abspath(__file__), 'circuit_faults', '--' + what, name, str(i)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                     env=env, start_new_session=True)
+                running.add(p)
+            timer = threading.Timer(3 * 3600, stop, [p])
+            timer.start()
+            said, errors = p.communicate()
+            timer.cancel()
+            with lock:
+                running.discard(p)
+                if over:                                                       # stopped, or not needed any more
+                    return
+                line = next((x.split('|', 3) for x in said.splitlines() if x.startswith('R|')), None)
+                why = wrong_shape(said) if p.returncode == 0 else ''
+                if not why and not line and p.returncode >= 0:
+                    why = f'exit code {p.returncode}'
+                if not why and not line and p.returncode in (-9, -15):
+                    why = 'stopped from outside, or after 3 hours'
+                if not why:
+                    out[i] = (int(line[1]), int(line[2]), line[3]) if line else (int(what != 'replayed'), 1, 'the simulation ends')
+                if why or out[i][0] and not every:
+                    over.append(why)
+                    for q in running:
+                        stop(q)
+                if why:
+                    raise SystemExit(f'{name}, {what} {programs[i]}: {why} {said[-500:]} {errors[-3000:]}')
         with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
-            out = list(pool.map(one, range(len(circuit_faults.PROGRAMS))))
-        return out[:first[0] + 1]
-    circuit_faults.child = child
+            for x in [pool.submit(one, i) for i in order]:
+                x.result()
+        assert over or len(out) == len(programs)
+        unfinished.setdefault(name, set()).update(set(range(len(programs))) - set(out))
+        return [out.get(i, (0, 0, '')) for i in range(len(programs))]
+    plain_one = circuit_faults.one
+
+    def one(name, every=False):
+        word, line = plain_one(name, every)
+        for i in unfinished.pop(name, ()):
+            who = '{} {} {}: '.format(*programs[i])
+            line = re.sub('(?<=[|;] )' + re.escape(who) + '(not seen|harmless)', who + 'stopped', line)
+        return word, line
+    circuit_faults.child, circuit_faults.one = child, one
 
 
 def load():
