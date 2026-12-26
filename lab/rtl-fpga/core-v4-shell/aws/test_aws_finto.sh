@@ -251,8 +251,8 @@ for v in 0 2 15 05 5.0 -5 50 '5 ' '5;' cinque '$(id)'; do taglia "FNX_STADI=$v: 
 for v in 3 9 10 14; do taglia "taglia: 4 x 2 core" FNX_STADI=$v FNX_CORSIA=0; controlla "$O" "cassetta in lut; $v stadi; senza corsia;" "stadi $v"; done
 for v in 2 01 si '1 ' '1;' true '$(id)'; do taglia "FNX_CORSIA=$v: ci vuole 0 o 1" "FNX_CORSIA=$v"; done
 for v in 3 4; do taglia "$v stadi: con la corsia ce ne vogliono almeno 5" FNX_STADI=$v; done; taglia "64 x 32 core: con la corsia al massimo 2047" FNX_CORE_X=64 FNX_CORE_Y=32
-taglia "taglia: 4 x 2 core, 2 con la memoria di 32768 parole; 20 URAM, circa 134 Block RAM (8 %) e 79240 LUT (8 %)"; controlla "$O" "5 stadi; con la corsia;" corsia
-taglia "taglia: 4 x 2 core, 2 con la memoria di 32768 parole; 12 URAM, circa 134 Block RAM (8 %) e 51800 LUT (5 %)" FNX_CORSIA=0
+taglia "taglia: 4 x 2 core, 2 con la memoria di 32768 parole; 20 URAM, circa 134 Block RAM (8 %) e 80040 LUT (8 %)"; controlla "$O" "5 stadi; con la corsia;" corsia
+taglia "taglia: 4 x 2 core, 2 con la memoria di 32768 parole; 12 URAM, circa 134 Block RAM (8 %) e 52600 LUT (5 %)" FNX_CORSIA=0
 taglia "servono 808 URAM" FNX_CORSIA=1 FNX_CORE_X=14 FNX_CORE_Y=23 "FNX_MASCHERA=2048'h7$(printf 'f%.0s' $(seq 59))"
 for v in si true 2 01 ' 1' '$(id)'; do taglia "FNX_MMCM_CASCADE=$v: ci vuole 1" "FNX_MMCM_CASCADE=$v"; done
 for v in 0 20 0200 200.0 187.55 200MHz 2e2 -200 '$(id)' 'off'; do taglia "FNX_MHZ=$v: ci vuole un numero" "FNX_MHZ=$v"; done
@@ -265,11 +265,12 @@ taglia "taglia: 14 x 23 core, 239 con la memoria di 32768 parole; 800 URAM" FNX_
 # lo spazio segue la forma dei core: l'ultima taglia che passa e la prima che non passa, con ognuna
 F="FNX_CORSIA=0 FNX_PAROLE=1024 FNX_MASCHERA=2048'h4"
 taglia "servono circa 1645.5 Block RAM, e per noi il chip ne ha 1644: con la cassetta in bram al massimo 342 core" $F FNX_CORE_X=7 FNX_CORE_Y=49 FNX_CASSETTA=bram; taglia "servono circa 1902 Block RAM" $F FNX_CORE_X=20 FNX_CORE_Y=20 FNX_CASSETTA=bram
-taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM, circa 1641 Block RAM (100 %) e 872320 LUT (84 %); coda degli invii 512, cassetta in bram" $F FNX_CORE_X=18 FNX_CORE_Y=19 FNX_CODA=512 FNX_CASSETTA=bram
+taglia "taglia: 18 x 19 core, 1 con la memoria di 1024 parole; 343 URAM, circa 1641 Block RAM (100 %) e 833280 LUT (81 %); coda degli invii 512, cassetta in bram" $F FNX_CORE_X=18 FNX_CORE_Y=19 FNX_CODA=512 FNX_CASSETTA=bram
 taglia "servono circa 1646 Block RAM, e per noi il chip ne ha 1644: con la cassetta in lut al massimo 385 core" $F FNX_CORE_X=2 FNX_CORE_Y=193
-taglia "taglia: 5 x 77 core, 1 con la memoria di 1024 parole; 386 URAM, circa 1642 Block RAM (100 %) e 1032000 LUT (100 %); coda degli invii 256, cassetta in lut" $F FNX_CORE_X=5 FNX_CORE_Y=77
-taglia "servono circa 1040120 LUT, e per noi il chip ne ha 1034432" $F FNX_CORE_X=7 FNX_CORE_Y=53 FNX_CODA=512
-taglia "taglia: 16 x 23 core, 1 con la memoria di 1024 parole; 369 URAM, circa 1574 Block RAM (96 %) e 1031960 LUT (100 %); coda degli invii 512, cassetta in lut" $F FNX_CORE_X=16 FNX_CORE_Y=23 FNX_CODA=512
+taglia "taglia: 5 x 77 core, 1 con la memoria di 1024 parole; 386 URAM, circa 1642 Block RAM (100 %) e 976250 LUT (94 %); coda degli invii 256, cassetta in lut" $F FNX_CORE_X=5 FNX_CORE_Y=77
+# le LUT finiscono prima delle Block RAM solo con la corsia
+taglia "servono circa 1036040 LUT, e per noi il chip ne ha 1034432" $F FNX_CORSIA=1 FNX_CORE_X=6 FNX_CORE_Y=59 FNX_CODA=512
+taglia "taglia: 16 x 22 core, 1 con la memoria di 1024 parole; 361 URAM, circa 1510 Block RAM (92 %) e 1030520 LUT (100 %); coda degli invii 512, cassetta in lut" $F FNX_CORSIA=1 FNX_CORE_X=16 FNX_CORE_Y=22 FNX_CODA=512
 taglia "taglia: 4 x 2 core, 8 con la memoria di 32768 parole; 32 URAM" "FNX_MASCHERA=2048'hff"
 # caso 16d: la frequenza che il generatore non sa fare: si ferma dopo aver scaricato make_clock.py e prima di chiamare AWS
 for v in 169.9 250.1 300 211.3; do pulisci; printf 'FNX|INIZIO|x\n' > $T/console; O=$(corri env FNX_MHZ=$v bash $QUI/lancia.sh 2>&1); rc=$?

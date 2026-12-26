@@ -23,7 +23,7 @@ Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-2
 | Circuito a 5 stadi, con lo scambio | tutte passate, guasti compresi (corse 1, 2, 4, 5 e 6); 34 circuiti a caso su cui il compilatore rinuncia (oggi 29) |
 | Circuito a 5 stadi, con due clock | tutte passate, con i core a 200 MHz; 260 guasti su 260 trovati, con i file di oggi e con quelli nuovi (altri 7 non cambiano niente, e infatti non si vedono) |
 | Forma da 324 core (18 × 18) e da 306 (18 × 17) | i comandi li stampa `python3 clock-250/forms.py`: **pronte** tutte e due, 324 senza corsia e 306 con la corsia. Pronte per misurare il clock: il programma dell'host rifiuta ancora i programmi con la corsia |
-| Spazio (STIMATO) | @SPAZIO@ |
+| Spazio (STIMATO) | con le memorie di lr10, cassetta nelle LUT e coda da 256. 324 core: Block RAM 85,0%, LUT 78,8%, URAM 60,8%. 306 core con la corsia: 80,7%, 82,4%, 58,2%. Il circuito nuovo usa circa 180 LUT in meno per core di quello di prima, e i comandi di sintesi, che ne contavano troppe, sono corretti (`cl-v4-merge/results/`) |
 | `small-cl` (il circuito piccolo, a 14 stadi) | la modifica è applicata: anche i suoi comandi chiedono gli stadi e li contano nel circuito finito. Le sue 34 prove passano, sulla versione del 26/12 delle 13:57 UTC |
 
 Le prove a 5 stadi girano in una copia fatta da `clock-250/stages_copy.py`: lì un core con più di 6 stadi non si costruisce, quindi una prova rimasta a 14 si ferma invece di passare. Fanno eccezione i circuiti vecchi tenuti fermi per confronto (`frozen/`).

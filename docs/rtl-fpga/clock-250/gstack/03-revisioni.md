@@ -18,6 +18,8 @@ I revisori sono altre istanze di Claude: ricevono solo i file e la domanda. Code
 | 7 | gstack, tutto quello che è cambiato dopo il giro 1 | 0 | 0 | 1 minore | | pulito |
 | 7 | esterno, confronto con i tre casi in più, numeri del documento | 0 | 0 | 0 | 0 | pulito |
 | 8 | esterno, `graft.py` con i segnali e la sua prova | 0 | 0 | 1 | 1 | pulito |
+| 9 | gstack, innesto, core diviso nel file vero, `FNX_CORSIA` | 0 | 0 | 3 minori | | pulito |
+| 9 | esterno, lo stesso | 0 | 0 | 2 | 1 | pulito |
 
 - **Critico del giro 1:** con la parte A sul ramo comune e `small-cl` non aggiornato, una sua sintesi si pagava e il file finale veniva rifiutato. Risolto: `small-cl` è cambiato insieme, con il sì di Mirco.
 - **Alti del giro 2:** un gruppo di prove a 5 stadi non partiva per un conteggio, e il documento lo dava per passato; l'elenco delle prove dopo l'innesto era incompleto. Corretti.
@@ -27,3 +29,5 @@ I revisori sono altre istanze di Claude: ricevono solo i file e la domanda. Code
 - **Medio del giro 8:** la prova con due segnali non vedeva la mancanza della protezione dal secondo. **Cambio di metodo:** `graft.py` ora annota il segnale e si ferma solo fra un passo e l'altro, quindi niente può restare a metà, nemmeno il ritorno; la prova manda segnali a raffica fino alla fine.
 - **Nei quattro circuiti nuovi e nel core diviso nessun giro ha trovato un errore.** Tutti i rilievi provati sono stati corretti.
 - **Cambio di metodo:** dopo il giro 2 i difetti dell'innesto si cercano con una prova automatica (`tests/graft_stops.py`); quelli del core diviso con il confronto a ogni ciclo (`tests/core_beside.py`), partito dal banco scritto dal revisore del giro 5.
+- **Giro 9, i 4 difetti, tutti nei programmi di prova.** 1) La lista delle impronte di `cl-v4-exchange` era quella di prima della divisione: 21 righe della corsa 11 si fermavano subito. Aggiornata. 2) A 5 stadi 4 guasti sugli indirizzi fuori dalla memoria non si vedevano più: il confronto con il core vecchio non guarda più la parola letta a ogni ciclo. **Cambio di metodo:** invece di allargare il confronto c'è una prova apposta, `beyond` in `core_alone.py`, che chiede quelle parole dalla porta dell'host. Li vede tutti e quattro, a 5 stadi e con ogni numero di stadi. 3) `stima_yosys.py` non partiva più: chiamava una funzione cambiata. 4) La sua ricerca dei fili che arrivano a tutti i core non conosceva i registri nuovi. Corretta: nel circuito nuovo l'elenco è uguale a quello di prima, e i 5 fili larghi messi apposta sono trovati. Il basso: `RISULTATI.md` era quello di prima dell'innesto.
+- **Trovato dalla corsa 11, non dai revisori:** `lancia.sh` contava circa il 5% di LUT in più di quelle che il circuito nuovo usa. Numeri rifatti in tutte le forme.
