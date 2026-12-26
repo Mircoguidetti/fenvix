@@ -2,10 +2,10 @@
 
 Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-26-12.md`. Costo: 0 €. Nessuna sintesi è partita.
 
-**In breve.** I comandi della sintesi ora chiedono il numero di stadi e lo controllano nel circuito finito. Il core e il circuito a 5 stadi passano le prove. I quattro pezzi lenti fuori dal core sono stati accorciati, fanno quello che fanno quelli di oggi (le tre differenze volute sono al punto 2), e sono pronti da innestare dopo la corsia. **Questo lavoro da solo non porta a 250 MHz:** nella sintesi vera del 24/12 il core si fermava a 229,9 MHz, e il core è della corsia. La proposta per il core è in fondo.
+**In breve.** I comandi della sintesi ora chiedono il numero di stadi e lo controllano nel circuito finito. Il core e il circuito a 5 stadi passano le prove. I quattro pezzi lenti fuori dal core sono stati accorciati, fanno quello che fanno quelli di oggi (le tre differenze volute sono al punto 2), e sono pronti da innestare dopo la corsia. **Questo lavoro da solo non porta a 250 MHz:** nella sintesi vera del 24/12 il core si fermava a 229,9 MHz, e il core è della corsia. Con la proposta del punto 5 il tetto a 5 stadi è circa 235 MHz; per 250 servono un sesto stadio e i fili fra macchina e core più corti.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **MISURATO:** tutte le prove del punto 1 e 2, qui o su GitHub Actions (corse 51923476535, 51936082563 e 51949730532).
+- **MISURATO:** le prove dei punti 1 e 2. La tabella del punto 6 dice, riga per riga, quale corsa su GitHub la sostiene e che cosa è stato corretto dopo: nessuna delle prime tre corse è passata tutta al primo colpo.
 - **STIMATO con Yosys:** i nanosecondi e lo spazio del punto 3. Dicono quale percorso è più lungo e di quanto cambia, non il clock.
 - **LETTO:** la sintesi vera del 24/12 (64 core, 14 stadi): `lab/rtl-fpga/clock-250/results/synthesis-24-12.txt`.
 - **NON verificabile gratis:** il clock vero. Serve una sintesi con Vivado, che si paga.
@@ -20,8 +20,8 @@ Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-2
 | Rapporto della sintesi | conta gli stadi di ogni core e li confronta con quelli chiesti; se sono diversi è un errore |
 | Prove finte dei comandi e del rapporto | tutte passate; 40 guasti su 40 trovati nel rapporto, 17 controlli su 17 sul circuito |
 | Core a 5 stadi, prova intera | 2.022 casi, 0 errori; 515 non sono partiti, perché il programma a caso non sta nel calendario di quella macchina (con gli stadi di oggi sono 509) |
-| Core a 5 stadi, guasti | 179 su 179 trovati |
-| Circuito a 5 stadi, con lo scambio | tutte passate, guasti compresi; 34 circuiti a caso su cui il compilatore rinuncia (oggi 29) |
+| Core a 5 stadi, guasti | 179 su 179 trovati, con i file nuovi della parte B. Con quelli di oggi 177 nella corsa; gli altri 2 si vedono con un seme diverso, aggiunto dopo |
+| Circuito a 5 stadi, con lo scambio | tutte passate, guasti compresi (corse 1, 2 e 4); 34 circuiti a caso su cui il compilatore rinuncia (oggi 29) |
 | Circuito a 5 stadi, con due clock | @@CLOCK@@ |
 | Forma da 324 core (18 × 18) e da 306 (18 × 17) | i comandi li stampa `python3 clock-250/forms.py`, che oggi scrive **non pronte**: a tutte e due manca il nodo nuovo (punto 3), a quella da 306 anche la corsia |
 | Spazio (STIMATO) | 324 core: BRAM 85,0%, LUT 83,4%, URAM 60,8%. 306 core: 80,7%, 79,0%, 57,2% |
@@ -63,8 +63,8 @@ Percorso più lungo, in ns, con un filo da 0,2 / 0,3 / 0,4 ns per salto (STIMATO
 La riga della porta dell'host è misurata con tutti e quattro i pezzi nuovi. Con la sola porta nuova è 2,43 / 3,23 / 4,03, il 66%.
 
 - **Il nodo di oggi, con 18 colonne, è più lento del core: senza quello nuovo la sintesi a 324 o 306 core non va fatta.**
-- **Fili:** oggi un registro di raccolta e consegna arriva a tutti i core (324 su 324, nella raccolta). Nei file nuovi arriva al più a 16. I registri copiati hanno `keep`, che nelle guide di AMD per la sintesi vale come `DONT_TOUCH`; il passo che potrebbe riunirli dopo (`opt_design -merge_equivalent_drivers`) non è fra quelli che partono da soli ([UG904](https://docs.amd.com/r/2024.2-English/ug904-vivado-implementation/Available-Logic-Optimizations)). Dopo la sintesi vera conviene comunque contare le copie `g_gruppo`. È la cosa che conta di più per il percorso lento della consegna del 24/12 (232,9 MHz), che era quasi tutto filo.
-- **Spazio a 324 core:** circa 36.000 LUT in meno, il 2,8% del chip. Il nodo ne toglie 104 per core (33.700), la raccolta 3.800; la consegna ne aggiunge circa 500 (calcolati da 64 e 128 core), la porta dell'host meno di 1.000.
+- **Fili:** oggi un registro di raccolta e consegna arriva a tutti i core (324 su 324, nella raccolta). Nei file nuovi arriva al più a 16. I registri copiati hanno `keep`, che durante la sintesi impedisce di unirli ma non vale più nei passi dopo ([UG901](https://docs.amd.com/r/2024.2-English/ug901-vivado-synthesis/KEEP)); il passo che potrebbe riunirli lì (`opt_design -merge_equivalent_drivers`) non è fra quelli che partono da soli ([UG904](https://docs.amd.com/r/2024.2-English/ug904-vivado-implementation/Available-Logic-Optimizations)). Dopo la sintesi vera conviene comunque contare le copie `g_gruppo`. È la cosa che conta di più per il percorso lento della consegna del 24/12 (232,9 MHz), che era quasi tutto filo.
+- **Spazio a 324 core:** circa 36.000 LUT in meno: il 2,8% del chip intero (1.303.680), o il 3,5% della parte usabile (1.034.432), che è la base delle percentuali del punto 1. Il nodo ne toglie 104 per core (33.700), la raccolta 3.800; la consegna ne aggiunge circa 500 (calcolati da 64 e 128 core), la porta dell'host meno di 1.000.
 - La consegna a 324 core non si può misurare: Yosys finisce la memoria. A 64 e 128 core i ns sono gli stessi.
 
 **Attenzione quando si leggono questi numeri.** Nel circuito intero Yosys accorcia solo il percorso più lungo, quello del core, e lascia allungare gli altri: lì gli stessi pezzi sembrano più lenti che da soli. Oggi e nuovo si confrontano solo se misurati nello stesso modo, come qui sopra.
@@ -72,17 +72,29 @@ La riga della porta dell'host è misurata con tutti e quattro i pezzi nuovi. Con
 ## 4. Per fare l'innesto, dopo la corsia
 1. Prendere la punta di `claude/agenti` con la corsia dentro e lanciare `python3 clock-250/make_bridge.py --check`: dice se il ponte è cambiato.
 2. `python3 clock-250/graft.py CARTELLA_DEL_REPOSITORY`. Se una riga non si trova più, si ferma e dice quale. Poi `python3 clock-250/tests/fault_texts.py CARTELLA_DEL_REPOSITORY`: controlla che ogni guasto trovi ancora la sua riga.
-3. Rilanciare le prove di `clock-250/github/run.txt`.
+3. Rilanciare **tutte** le prove di `clock-250/github/after-graft.txt` (60, su GitHub): corsia e pezzi nuovi insieme, agli stadi di oggi e a 5. Quelle di `run.txt` dopo l'innesto non valgono più, perché confrontano i file nuovi con quelli vecchi.
 4. Rifare con i programmi di `f2-exchange-prep/tests` gli elenchi dei registri che le prove non muovono (`not_moved.txt`, `not_shown.txt`, `not_seen.txt`): contengono nomi di registri di raccolta e consegna, che cambiano.
 
 Fusione di prova con il ramo della corsia: tre conflitti piccoli, già descritti al suo thread.
 
 ## 5. Proposta per il core, dopo la corsia
-Dopo questo lavoro il percorso più lento resta quello del core: lettura dei registri e calcolo nello stesso ciclo (0,349 ns di troppo il 24/12). A 5 stadi, il terzo e il quarto sono solo attesa. Quindi si può **dividere la lettura dal calcolo senza aggiungere stadi**.
+Dopo questo lavoro il percorso più lento resta nel core. Dentro il core i percorsi sotto i 250 MHz sono due (LETTO nella sintesi del 24/12):
 
-Da provare prima: la memoria del core potrebbe vedere una scrittura un ciclo dopo, e allora il compilatore dovrebbe saperlo. Non l'ho verificato, perché quei file sono in lavorazione nel thread della corsia.
+| Percorso del core | Oggi | Si può accorciare con 5 stadi? |
+| --- | --- | --- |
+| lettura dei registri e calcolo, nello stesso ciclo | 229,9 MHz | sì: si divide in due cicli |
+| uscita della memoria e scelta del valore, nello stesso ciclo | 235,4 MHz | non insieme al primo |
+
+A 5 stadi c'è **un solo ciclo di attesa**, l'ultimo: nel terzo si sceglie già fra memoria, cassetta e calcolo. La divisione fra lettura e calcolo lo usa. Quindi, sui dati veri che abbiamo, **a 5 stadi il core arriverebbe a circa 235 MHz, non a 250**. Per dividere anche il secondo serve un ciclo in più, cioè **6 stadi** (i comandi accettano già da 3 a 14).
+
+Ci sono poi i fili fra la macchina e i core, fra 234,5 e 242,5 MHz: porta dell'host, reset, inizio del Vcycle. Sono nella tabella del piano (§3), quasi tutti in file della corsia. **Per 250 MHz vanno accorciati anche quelli.**
+
+Da provare prima: la memoria del core potrebbe vedere una scrittura un ciclo dopo, e allora il compilatore dovrebbe saperlo. Quanto costa il sesto stadio in cicli per programma si misura con il compilatore. **Non ho verificato** né l'uno né l'altro: quei file sono in lavorazione nel thread della corsia. Anche i 235 MHz sono un tetto letto da quella sintesi, non una misura del core cambiato.
 
 Riserva, se la sintesi dirà che i fili della consegna sono ancora troppo lunghi: un registro in più fra consegna e core (`DT` = 3), che cambia anche la compilazione.
 
-## 6. Revisioni
+## 6. Da dove viene ogni riga
+@@RUNS@@
+
+## 7. Revisioni
 @@REVIEW@@

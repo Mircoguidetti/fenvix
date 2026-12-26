@@ -1,0 +1,137 @@
+# github/collect.py: the lines of github/run.txt as they ended on GitHub. A failure is explained in docs/rtl-fpga/clock-250/RISULTATI.md, point 6.
+
+== run 51923476535, commit e54989ed3: 18 success, 8 failure
+success  five cl-v4-clock python3 run_tests.py --mhz 200 --part 0/2 cores rest
+           ALL PASSED, part 0/2: cores rest, 901 s
+success  five cl-v4-clock python3 run_tests.py --mhz 200 --part 1/2 cores rest
+           ALL PASSED, part 1/2: cores rest, 549 s
+failure  five cl-v4-exchange python3 run_faults.py --part 0/6
+           34 faults as they should be of 35, part 0/6, 1874 s
+failure  five cl-v4-exchange python3 run_faults.py --part 1/6
+           34 faults as they should be of 35, part 1/6, 1257 s
+failure  five cl-v4-exchange python3 run_faults.py --part 2/6
+           34 faults as they should be of 35, part 2/6, 1383 s
+failure  five cl-v4-exchange python3 run_faults.py --part 3/6
+           33 faults as they should be of 34, part 3/6, 1322 s
+success  five cl-v4-exchange python3 run_faults.py --part 4/6
+           34 faults as they should be of 34, part 4/6, 1517 s
+success  five cl-v4-exchange python3 run_faults.py --part 5/6
+           34 faults as they should be of 34, part 5/6, 969 s
+success  five cl-v4-exchange python3 run_tests.py --part 0/2 cores
+           ALL PASSED, part 0/2: cores, 61 s
+success  five cl-v4-exchange python3 run_tests.py --part 0/2 rest
+           ALL PASSED, part 0/2: rest, 214 s
+success  five cl-v4-exchange python3 run_tests.py --part 1/2 cores
+           ALL PASSED, part 1/2: cores, 83 s
+success  five cl-v4-exchange python3 run_tests.py --part 1/2 rest
+           ALL PASSED, part 1/2: rest, 422 s
+failure  five cl-v4-exchange python3 run_tests.py lint bridge reset port form places mailbox whole model
+           WRONG mailbox: mailbox in RAM64M8: WRONG at cycle 5239, 422 meetings before
+           NOT PASSED, part 0/1: lint bridge reset port form places mailbox whole model, 980 s
+success  five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 0/5
+           36 faults caught of 36, part 0/5 of 179, 658 s; wrong: []
+failure  five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 1/5
+           WRONG consegna: ferma a metà dei passi:    (263 s)
+           35 faults caught of 36, part 1/5 of 179, 470 s; wrong: ['consegna: ferma a metà dei passi']
+failure  five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 2/5
+           WRONG consegna: ferma non guarda i registri verso i core:    (280 s)
+           35 faults caught of 36, part 2/5 of 179, 504 s; wrong: ['consegna: ferma non guarda i registri verso i core']
+success  five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 3/5
+           36 faults caught of 36, part 3/5 of 179, 592 s; wrong: []
+success  five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 4/5
+           35 faults caught of 35, part 4/5 of 179, 670 s; wrong: []
+success  five core-v4 python3 prove4.py
+           rifiuti: casi 5, programmi 5, cicli 24134, effetti 8400, pause 0, cicli_pausa 0, lotti 84, letture_n1 4, vcycle 12, scambio_max 0, pausa_max 0
+           2022 casi, 0 errori, 716 s
+failure  real cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
+           WRONG wires: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           WRONG wires --faults: /fenvix/lab/rtl-fpga/cl-v4-clock/bench/crossings.py", line 341, in main
+           WRONG connections: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^;   File "/usr/lib/python3.12/subprocess.py", line 548, in run;     with Popen(*popenargs, **kwargs) as process:;          ^^^^^^^^^^^^^^
+           WRONG constraints: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           NOT PASSED, part 0/1: lint wires connections constraints bridge start same reset headers, 481 s
+success  real cl-v4-exchange python3 run_faults.py --part 0/2 wires sizes large top reset ocl machine wide
+           85 faults as they should be of 85, part 0/2, 1916 s
+success  real cl-v4-exchange python3 run_faults.py --part 1/2 wires sizes large top reset ocl machine wide
+           84 faults as they should be of 84, part 1/2, 1296 s
+success  real cl-v4-exchange python3 run_tests.py --part 0/2 cores
+           ALL PASSED, part 0/2: cores, 79 s
+success  real cl-v4-exchange python3 run_tests.py --part 1/2 cores
+           ALL PASSED, part 1/2: cores, 76 s
+success  real cl-v4-exchange python3 run_tests.py rest lint bridge reset port form
+           ok    the host port of the machine: 150269 letture, 10979 avvii, comandi dopo l'avvio: 5373 rifiutati e 899 presi, 5836 reset
+           ALL PASSED, part 0/1: rest lint bridge reset port form, 1277 s
+success  real cl-v4-merge python3 fault_in_real_file.py top sizes
+           every test sees the fault in the real file, alone, 39 s
+
+== run 51936082563, commit bdc785bd1: 30 success, 2 failure
+success  new cl-v4-exchange python3 run_tests.py --part 0/2 cores
+           ALL PASSED, part 0/2: cores, 71 s
+success  new cl-v4-exchange python3 run_tests.py --part 1/2 cores
+           ALL PASSED, part 1/2: cores, 66 s
+success  new cl-v4-exchange python3 run_tests.py rest lint bridge reset port form
+           ok    the host port of the machine: 150269 letture, 10979 avvii, comandi dopo l'avvio: 5373 rifiutati e 899 presi, 5836 reset
+           ALL PASSED, part 0/1: rest lint bridge reset port form, 852 s
+success  new core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 0/5
+           36 faults caught of 36, part 0/5 of 179, 490 s; wrong: []
+success  new core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 1/5
+           36 faults caught of 36, part 1/5 of 179, 833 s; wrong: []
+success  new core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 2/5
+           36 faults caught of 36, part 2/5 of 179, 521 s; wrong: []
+success  new core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 3/5
+           36 faults caught of 36, part 3/5 of 179, 718 s; wrong: []
+success  new core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 4/5
+           35 faults caught of 35, part 4/5 of 179, 766 s; wrong: []
+success  new core-v4 python3 prove4.py
+           rifiuti: casi 5, programmi 5, cicli 24141, effetti 8400, pause 0, cicli_pausa 0, lotti 84, letture_n1 4, vcycle 12, scambio_max 0, pausa_max 0
+           2022 casi, 0 errori, 359 s
+success  new core-v4-shell python3 prove_ponte.py
+           prove a caso: 28 programmi x 3 Vcycle uguali al modello (traccia, stato, XDMA), tempo massimo di una transazione dal suo invio 1138 cicli (limite 2.000), 249 s
+success  new core-v4-shell python3 prove_ponte.py --guasti --parte 0/3
+           bene   27 s  senza guasti: nessun errore
+           20 guasti, 0 righe non a posto, 221 s
+success  new core-v4-shell python3 prove_ponte.py --guasti --parte 1/3
+           bene   27 s  senza guasti: nessun errore
+           19 guasti, 0 righe non a posto, 215 s
+failure  new core-v4-shell python3 prove_ponte.py --guasti --parte 2/3
+           bene   32 s  senza guasti: nessun errore
+           19 guasti, 1 righe non a posto, 252 s
+success  new5 cl-v4-clock python3 run_tests.py --mhz 200 --part 0/2 cores rest
+           ALL PASSED, part 0/2: cores rest, 766 s
+success  new5 cl-v4-clock python3 run_tests.py --mhz 200 --part 1/2 cores rest
+           ALL PASSED, part 1/2: cores rest, 1013 s
+failure  new5 cl-v4-exchange python3 run_faults.py --part 0/6
+           32 faults as they should be of 35, part 0/6, 1278 s
+success  new5 cl-v4-exchange python3 run_faults.py --part 1/6
+           35 faults as they should be of 35, part 1/6, 1399 s
+success  new5 cl-v4-exchange python3 run_faults.py --part 2/6
+           35 faults as they should be of 35, part 2/6, 2412 s
+success  new5 cl-v4-exchange python3 run_faults.py --part 3/6
+           34 faults as they should be of 34, part 3/6, 1723 s
+success  new5 cl-v4-exchange python3 run_faults.py --part 4/6
+           34 faults as they should be of 34, part 4/6, 2338 s
+success  new5 cl-v4-exchange python3 run_faults.py --part 5/6
+           34 faults as they should be of 34, part 5/6, 1130 s
+success  new5 cl-v4-exchange python3 run_tests.py --part 0/2 cores
+           ALL PASSED, part 0/2: cores, 90 s
+success  new5 cl-v4-exchange python3 run_tests.py --part 0/2 rest
+           ALL PASSED, part 0/2: rest, 471 s
+success  new5 cl-v4-exchange python3 run_tests.py --part 1/2 cores
+           ALL PASSED, part 1/2: cores, 84 s
+success  new5 cl-v4-exchange python3 run_tests.py --part 1/2 rest
+           ALL PASSED, part 1/2: rest, 247 s
+success  new5 cl-v4-exchange python3 run_tests.py lint bridge reset port form places mailbox whole
+           ok    the host port of the machine: 150269 letture, 10979 avvii, comandi dopo l'avvio: 5381 rifiutati e 891 presi, 5836 reset
+           ALL PASSED, part 0/1: lint bridge reset port form places mailbox whole, 514 s
+success  new5 core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 0/5
+           36 faults caught of 36, part 0/5 of 179, 564 s; wrong: []
+success  new5 core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 1/5
+           36 faults caught of 36, part 1/5 of 179, 684 s; wrong: []
+success  new5 core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 2/5
+           36 faults caught of 36, part 2/5 of 179, 641 s; wrong: []
+success  new5 core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 3/5
+           36 faults caught of 36, part 3/5 of 179, 610 s; wrong: []
+success  new5 core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 4/5
+           35 faults caught of 35, part 4/5 of 179, 763 s; wrong: []
+success  new5 core-v4 python3 prove4.py
+           rifiuti: casi 5, programmi 5, cicli 24134, effetti 8400, pause 0, cicli_pausa 0, lotti 84, letture_n1 4, vcycle 12, scambio_max 0, pausa_max 0
+           2025 casi, 0 errori, 359 s
