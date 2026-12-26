@@ -28,7 +28,7 @@ Parole: **corsia** è un core in più per ogni FPGA, con istruzioni che danno il
 | 6 | lr10 con la corsia, 8 FPGA, caricato dal C sul modello | **10.000 cicli dal reset** (378 di reset, 9.622 liberi): uscite uguali a ogni ciclo a `fast_multi.py`; alla fine uguali 172.243 registri (1.894 vivono in una corsia) e 9.773 memorie. Un bit cambiato apposta in una corsia è visto (prova da 450 cicli) |
 | 7 | guasti nel codice nuovo | **64 su 64 visti**, almeno uno per ogni regola e per ogni scrittura nuova. In più 173 cambi riga per riga nel nucleo: 171 visti, 2 non cambiano niente (`known-faults.txt`). Guasti vecchi di `host-v4`: **133 su 133 visti**. Uno, al primo giro, non lo era: la lettura in più all'apertura sposta le pause a caso del modello e la sua prova non cadeva più nel punto giusto. Cambiate le sequenze di quella prova, non il codice |
 | 8 | memoria (ASan e UBSan) | 0 errori su nucleo, parole (800 programmi rotti), 120 sequenze del modello e 4 della CL |
-| 9 | prove degli altri lavori, prima e dopo | uguali: `host.py` 34 + 24 + 42 casi, `stops.py` 156 fermate, `outside.py` 50 passi, `faults.py` di big-memories 35 guasti; `host_faults.py` IN CORSO sul commit finito; `owners_faults.py` 255 guasti prima e 428 dopo (le righe nuove sono di più), 0 sfuggiti: visti o già noti, tranne 3 che non finiscono e 1 che non si compila, gli stessi prima e dopo. `opening.py --scan` si ferma come prima su 13 file di altri lavori, nessuno nostro |
+| 9 | prove degli altri lavori, prima e dopo | uguali: `host.py` 34 + 24 + 42 casi, `stops.py` 156 fermate, `outside.py` 50 passi, `faults.py` di big-memories 35 guasti; `host_faults.py` 162 guasti prima e 211 dopo, 0 sfuggiti (2 non finiscono, gli stessi); `owners_faults.py` 255 guasti prima e 428 dopo (le righe nuove sono di più), 0 sfuggiti: visti o già noti, tranne 3 che non finiscono e 1 che non si compila, gli stessi prima e dopo. `opening.py --scan` si ferma come prima su 13 file di altri lavori, nessuno nostro |
 | 10 | gstack e revisore esterno | §4 |
 
 ## 2. Che cosa deve sapere chi usa questo programma
@@ -43,6 +43,7 @@ Parole: **corsia** è un core in più per ogni FPGA, con istruzioni che danno il
 - Con numeri enormi nel documento (VCPL sopra 2^40) il C dice "sbagliato" e Python "non adatto". Rifiutano tutti e due e nessuno scrive. Era così anche prima.
 - Un campo `copie` scritto male il C lo rifiuta e Python a volte no. Era così anche prima.
 - Nove tipi di guasto le prove di `host-lane` non li vedono, quasi sempre perché due controlli guardano la stessa cosa. Sono elencati in fondo a `faults.py` con il motivo. Sette li vede la prova del nucleo (`run_tests.py lane`), due nessuno.
+- Un guasto vecchio di `host-v4` (`pause`) lo vede solo 1 sequenza su 3.000. Se cambia ancora il numero di letture all'apertura, la sua prova può non vederlo più: `faults.py` lo dice, e si cercano altre sequenze.
 - Quando su `claude/agenti` arriva il circuito a orologio più veloce, il ponte della CL cambia: vanno rifatti `map.py` e un gruppo di `cl.py`.
 
 ## 4. Le revisioni
@@ -54,3 +55,4 @@ Ogni giro ha due revisori: la skill gstack completa e un revisore esterno nuovo,
 | Piano, giro 2 | 03 | non rifatta | 0/0/1/2 **pulito** |
 | Codice, giro 1 | 04 | 0/0/0/2 **pulito** | 0/0/0/2 **pulito** |
 | Codice e risultati, giro 2 | 05 | 0/0/1/3 **pulito** | 0/0/1/4 **pulito** |
+| Correzioni, giro 3 | 06 | 0/0/0/1 **pulito** | 0/0/0/0 **pulito** |
