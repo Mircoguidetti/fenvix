@@ -6,7 +6,7 @@ instructions: one instruction of the program, chosen by the seed, computes somet
 bits: one bit of one word of state, chosen by the seed, flips after a cycle, not in the reset (`run_v4 --fault`).
 Each run goes to its end, or to 2,000 cycles more than the right one. It is compared with the right run: the outputs (what the comparison with Verilator sees), the marks of the registers at every cycle
 (what the comparison between the two programs sees), those of the memories, the state at the end.
-Rules: every bit is in the marks at its cycle; whoever changes the outputs or the final state changes the marks. Exit code 1 if not.
+Rules: every bit is in the marks at its cycle; whoever changes the outputs or the final state changes the marks, of the registers or of the memories. Exit code 1 if not.
 """
 import argparse
 import concurrent.futures as cf
@@ -54,7 +54,7 @@ def one(job):
     for n in ('.run', '.txt', '.marks', '.state'):
         if os.path.exists(o + n):
             os.remove(o + n)
-    wrong = (what == 'bit' and seen['registers'] != cycle_of(extra)) or (seen['registers'] is None and (seen['outputs'] is not None or seen['state']) and not stopped)
+    wrong = (what == 'bit' and seen['registers'] != cycle_of(extra)) or (seen['registers'] is None and seen['memories'] is None and (seen['outputs'] is not None or seen['state']) and not stopped)
     return what, seed, said, seen, bool(wrong)
 
 

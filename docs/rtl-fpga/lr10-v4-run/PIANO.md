@@ -33,6 +33,7 @@ Nessuno di questi file cambia. Si scrive solo in `lab/rtl-fpga/lr10-v4-run/`, `d
 ## 5. Quanto dura e dove gira
 - Prima si misura la velocità su `words-1`, la divisione buona di oggi: 200 cicli con `fast_multi.py`, poi con `run_v4`. Il motore di prima faceva 128,6 cicli al secondo su lr10 (MISURATO, `lr10-all-cores/results/lr10-model.txt`): sotto 35 al secondo la corsa non sta in un lavoro di GitHub e si fa nel container.
 - **I programmi di P3**, fissati adesso: la divisione scelta dal lavoro 3, scambio 1.919, 306 core con la corsia e 324 senza, il seme con meno cicli. Prima di partire si scrivono le impronte dei file del programma; P3, P3b, P4 e P5 devono avere le stesse.
+- **Misurato il 26/12 su `words-1`, container con 4 CPU:** `run_v4` 51 cicli al secondo con 3 thread, quindi circa 2 ore e 40 per una corsa; `fast_multi.py` 8,0. Nei modelli con i ritardi un ciclo di lr10 costa da 2 a 3 minuti e 7,4 GB: 30 cicli per caso vogliono una macchina per ogni punto.
 - GitHub, al massimo 3 macchine finché il lavoro 3 ne usa 9 (accordo fra i due thread). Ogni macchina si scarica il chip, che non ha licenza, e lo ricompila: escono solo numeri e impronte. Lo stato salvato non si pubblica: P3b, P4 e P5 girano dove c'è il programma, e per avere lo stato rifanno con `run_v4` il tratto fino alla finestra, controllando che l'impronta dei registri sia quella di P3 a quel ciclo.
 - **La corsa P3 parte solo con la divisione scelta dal lavoro 3.** Prima si fa una corsa di prova con `words-1`.
 
@@ -47,3 +48,4 @@ gstack (`plan-eng-review` sul piano, `review` su codice e risultati) e ogni volt
 | Giro | gstack | Revisore esterno | Dopo |
 | --- | --- | --- | --- |
 | 1, piano | 0 / 3 / 6 / 2, non pulito (`gstack/01`) | 0 / 0 / 5 / 2, pulito (`gstack/01b`) | corretti tutti: regola delle pause, numeri minimi, numero dei guasti, limite sui registri, misura con `fast_multi`, stati, programma fissato |
+| 1, codice | 1 / 1 / 5 / 4, non pulito (`gstack/02`) | 0 / 1 / 1 / 3, non pulito (`gstack/02b`) | corretti tutti: `run_lr10.sh` rifiuta una corsa senza la fine del test e i file di un altro programma, confronta dopo ogni pezzo e ha un limite di tempo; provato con `test_run_lr10.sh`. Le finestre su lr10 hanno il loro script. `run_v4` rifiuta una scrittura fuori da ogni memoria |

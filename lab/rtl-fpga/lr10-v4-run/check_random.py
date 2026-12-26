@@ -4,8 +4,8 @@
 
 Every circuit is compiled twice for the same FPGAs, without the lane and with it, by `multi-fpga/compile_multi.py`. Both programs run in the engine, and after
 every cycle outputs, registers and memories are compared with the interpreter of the chip (`compare` of `multi-fpga/tests.py`); then from random registers with
-`fast_multi.py`. After every cycle the marks of the two programs are the same, and a flipped bit changes them. Where there is a memory, an address outside of it and a read of a word
-whose write is on its way have to stop the engine. Exit code 1 if anything is different, or if one of NEEDS never happened.
+`fast_multi.py`. After every cycle the marks of the two programs are the same, and a flipped bit changes them. Where there is a memory, an address outside of it, a write to a word of
+no memory and a read of a word whose write is on its way have to stop the engine. Exit code 1 if anything is different, or if one of NEEDS happened too few times.
 """
 import argparse
 import collections
@@ -28,7 +28,8 @@ import export  # noqa: E402
 from tests import C, circuits, fast_multi, same  # noqa: E402
 
 BUILT = os.environ.get('RUN_V4_LIBRARY', '/tmp/run_v4-library.so')
-NEEDS = ('8 FPGAs, without the lane', '8 FPGAs, with the lane', 'instructions in the lane', 'an address outside the memory', 'a read of a word on its way', 'the same marks with and without the lane')
+STOPS = ('an address outside the memory', 'a write to a word of no memory', 'a read of a word on its way')
+NEEDS = {'8 FPGAs, without the lane': 20, '8 FPGAs, with the lane': 20, 'instructions in the lane': 1, 'the same marks with and without the lane': 200, **dict.fromkeys(STOPS, 1)}  # in 300 circuits
 
 
 def build():
@@ -114,9 +115,9 @@ def machine(p):
 
 
 def stops(p, r, seen):
-    """the two things that the engine refuses, each put in a program on purpose"""
+    """the things that the engine refuses, each put in a program on purpose"""
     N = fast_multi.NUMBER
-    for what in ('an address outside the memory', 'a read of a word on its way'):
+    for what in STOPS:
         m = machine(p)
         W, L = p.doc['W'], p.doc['L']
         rows = [(f, i) for f, q in enumerate(m.programs) for i in np.flatnonzero(q[:, 1] == N['LST'])]
@@ -130,6 +131,15 @@ def stops(p, r, seen):
             m.V[int(q[i, 2])] = 1
             q = q[(q[:, 6] != q[i, 2]) | (q[:, 1] == N['LST'])]     # and nobody writes the register of the address any more
             m.programs[f], want = q, f'FPGA {f} core .*: outside the memory, {W}$'
+        elif what.startswith('a write'):
+            core = {v: n for n, v in m.memory_at.items()}[int(q[i, 7]) // W * W]
+            taken = {k for x in p.doc['memorie'].values() if (x['fpga'], x['core']) == core for k in range(x['base'], x['base'] + x['parole_per_voce'] * x['profondita'])}
+            free = [k for k in range(1, W) if k not in taken]
+            if not free:
+                continue
+            place, word = q[i, 4], r.choice(free)                   # the condition of the write is the address too: it is always 1
+            q[i, 2], q[i, 7], m.V[int(place)] = place, q[i, 7] // W * W + word - 1, 1
+            m.programs[f], want = q[(q[:, 6] != place) | (q[:, 1] == N['LST'])], f'FPGA {f} core .*: writes a word of no memory, {word}$'
         else:
             first = export.STRIDE * 0 + min((m.at(*at, 0) for at in m.memory_at if m.at(*at, 0) <= q[i, 2]), key=lambda b: q[i, 2] - b)
             size = fast_multi.NORMAL
@@ -236,8 +246,8 @@ def main():
                 print(f'circuit {seed}: {error}', flush=True)
     for n, k in sorted(seen.items()):
         print(f'{k:8d}  {n}')
-    missing = [n for n in NEEDS if not seen[n]]
-    print(f'{x.count} circuits, {wrong} wrong' + (f'; never happened: {missing}' if missing else ''))
+    missing = [n for n, k in NEEDS.items() if seen[n] < min(k, max(1, k * x.count // 300))]      # a trial with a few circuits asks for less
+    print(f'{x.count} circuits, {wrong} wrong' + (f'; too few times: {missing}' if missing else ''))
     return 1 if wrong or missing else 0
 
 

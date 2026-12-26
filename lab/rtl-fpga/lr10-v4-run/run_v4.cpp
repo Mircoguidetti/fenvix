@@ -12,7 +12,7 @@
 //   --save / --resume   the whole machine
 //   --fault   after that cycle, and before its mark, flips one bit of one word of state (its number in the order of the names), in every copy
 // Every 100 cycles and at the end, every copy of a register and every mailbox has to hold the value of its master.
-// Always refused: an address outside the memory, a read of a word with a write on its way.
+// Always refused: an address outside the memory, a write to a word that belongs to no memory of the chip, a read of a word with a write on its way.
 // Built with -DLIBRARY it is a library for check_random.py, for any chip.
 #include <algorithm>
 #include <atomic>
@@ -81,7 +81,7 @@ struct Machine {
     std::vector<std::string> input_names, output_names;
     std::vector<int64_t> input_width, output_width;
     std::vector<std::vector<Store>> stores;                     // per core
-    std::vector<uint8_t> register_changed, word_changed;
+    std::vector<uint8_t> register_changed, word_changed, owned;    // owned: words of M that belong to a memory of the chip
     std::vector<uint16_t> before;                               // of `words`
     std::vector<std::string> error;
     // the threads
@@ -133,7 +133,8 @@ struct Machine {
         input_width = numbers(); output_width = numbers();
         if (at != file.size() || input_width.size() != input_names.size() || output_width.size() != output_names.size()) throw Trouble{"the program has another form"};
         code.resize((size_t)F); runs.resize((size_t)F); error.resize((size_t)F); stores.resize(cores);
-        register_changed.assign((size_t)registers, 0); word_changed.assign(M.size(), 0);
+        register_changed.assign((size_t)registers, 0); word_changed.assign(M.size(), 0); owned.assign(M.size(), 0);
+        for (auto &x : memories) std::fill_n(owned.begin() + (long)x.first, x.n, 1);
         for (auto &x : moved) x.assign((size_t)registers, 0);
         for (auto &x : words) before.push_back(V[x.place]);
         for (int f = 0; f < F; f++) arrange(f, rows.data() + starts.at((size_t)f), rows.data() + starts.at((size_t)f + 1));
@@ -244,9 +245,9 @@ struct Machine {
         std::vector<Write> late;
         std::vector<uint32_t> used;                             // cores with stores
         const Instruction *x = code[(size_t)f].data();
-        auto refuse = [&](const Run &r, uint32_t address, bool busy) {
-            error[(size_t)f] = "FPGA " + std::to_string(f) + " core " + std::to_string(x->core) + " cycle " + std::to_string(r.cycle) +
-                               (busy ? ": reads a word with a write on its way, " : ": outside the memory, ") + std::to_string(address);
+        auto refuse = [&](const Run &r, uint32_t address, const char *what) {
+            error[(size_t)f] = "FPGA " + std::to_string(f) + " core " + std::to_string(x->core) + " cycle " + std::to_string(r.cycle) + ": " + what + ", " +
+                               std::to_string(address);
         };
 #define EACH(...) for (const Instruction *end = x + r.count; x < end; x++) { \
             uint16_t *V = V0 + (size_t)x->core * STRIDE; uint8_t *C = C0 + (size_t)x->core * STRIDE; (void)V; (void)C; __VA_ARGS__ } break;
@@ -282,17 +283,18 @@ struct Machine {
                 const uint32_t address = (uint32_t)x->imm + V[x->a];
                 bool busy = false;
                 for (auto &s : stores[x->core]) busy |= s.address == address && r.cycle < s.until;
-                if (address >= size || busy) { refuse(r, address, busy); return; }
+                if (address >= size || busy) { refuse(r, address, busy ? "reads a word with a write on its way" : "outside the memory"); return; }
                 V[x->dst] = M[(size_t)(memory_of[x->core] * W) + address]; C[x->dst] = 0;
             })
             case LST: EACH({
                 const uint32_t address = (uint32_t)x->imm + V[x->a];
-                if (address >= size) { refuse(r, address, false); return; }
+                if (address >= size) { refuse(r, address, "outside the memory"); return; }
                 auto &q = stores[x->core];
                 if (q.empty()) used.push_back(x->core);
                 q.push_back({address, r.cycle + stages});
                 if (V[x->c] & 1) {
                     const size_t j = (size_t)(memory_of[x->core] * W) + address;
+                    if (!owned[j]) { refuse(r, address, "writes a word of no memory"); return; }
                     if (M[j] != V[x->b]) { M[j] = V[x->b]; word_changed[j] = 1; }
                 }
             })
@@ -429,6 +431,7 @@ int main(int argc, char **argv) {
             get(s, m.V); get(s, m.C); get(s, m.M); get(s, m.K); get(s, m.register_changed); get(s, m.word_changed);
             if (!s || s.peek() != EOF) throw Trouble{"the saved machine has the wrong length"};
             cycle = old.cycle; done_at = old.done_at;
+            if (cycle >= limit || (done_at >= 0 && cycle > done_at + after)) throw Trouble{"the saved machine is already at the end: there is no cycle to run"};
             for (size_t i = 0; i < m.words.size(); i++) m.before[i] = m.V[m.words[i].place];
         }
         FILE *trace = nullptr, *marks = nullptr;
