@@ -21,7 +21,7 @@ def end(target, late, trouble):
 for name, trouble in (("plan", False), ("trouble", True)):
     for target in ("F2", "P2"):
         base = end(target, {}, trouble)
-        for work in ("Q2", "R1", "C1", "A3", "GC", "BJ", "U3", "D1", "LC"):
+        for work in ("LC", "KA", "KB", "L1", "HL", "HM", "PL", "Q2", "R1", "C1", "GC", "XS", "D1"):
             half = 0
             while half < 200 and end(target, {work: (half + 1) / 2}, trouble) <= base + 1e-9:
                 half += 1
