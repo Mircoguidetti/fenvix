@@ -2,7 +2,7 @@
 """T3 of docs/rtl-fpga/lane-circuit/PIANO.md §5: programs of the real compiler (`multi-fpga/compile_multi.py`, with the lane and the deadlines of the exchange),
 on 1 to 8 FPGAs, in the machine with the lane.
 
-    compiled5.py [--count 200] [--from 0] [--processes 4]                 rc 1 if a case fails, or if one of the situations of NEEDS never happened
+    compiled5.py [--count 200] [--from 0] [--processes 4] [--no-needs]                 rc 1 if a case fails, or if one of the situations of NEEDS never happened
 
 Each program runs twice in Verilator, compared with the C++ model at every cycle: with a steady transport, where nothing may wait after the first Vcycle and the
 exchange has to last no more than the program was told; and with a slow and uneven one, against the interpreter of the circuit it comes from (outputs of every
@@ -102,6 +102,7 @@ def main():
     a.add_argument('--count', type=int, default=200)
     a.add_argument('--from', type=int, default=0, dest='first')
     a.add_argument('--processes', type=int, default=4)
+    a.add_argument('--no-needs', action='store_true', help='a part of the cases: do not ask that every situation happens')
     a = a.parse_args()
     t0, seen, wrong = time.time(), collections.Counter(), 0
     with multiprocessing.get_context('fork').Pool(a.processes, maxtasksperchild=20) as pool:
@@ -114,7 +115,7 @@ def main():
                 print(f'WRONG seed {seed}: {error}', flush=True)
     for k in sorted(seen):
         print(f'{seen[k]:8d}  {k}')
-    missing = [n for n in NEEDS if not seen[n]]
+    missing = [n for n in NEEDS if not seen[n] and not a.no_needs]
     print(f'{a.count} cases, {wrong} wrong{f", never happened: {missing}" if missing else ""}; {time.time() - t0:.0f} s')
     sys.exit(bool(wrong or missing))
 

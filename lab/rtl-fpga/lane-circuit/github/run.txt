@@ -1,0 +1,19 @@
+# One command for each machine, from lab/rtl-fpga. A change of this file starts .github/workflows/lane-circuit.yml
+# run 1: everything, on the circuit of the first review
+lane-circuit/prove5.py --part 1/4
+lane-circuit/prove5.py --part 2/4
+lane-circuit/prove5.py --part 3/4
+lane-circuit/prove5.py --part 4/4
+lane-circuit/compiled5.py --count 40 --from 0 --no-needs
+lane-circuit/compiled5.py --count 40 --from 40 --no-needs
+lane-circuit/compiled5.py --count 40 --from 80 --no-needs
+lane-circuit/compiled5.py --count 40 --from 120 --no-needs
+lane-circuit/compiled5.py --count 40 --from 160 --no-needs
+lane-circuit/faults5.py --part 1/6
+lane-circuit/faults5.py --part 2/6
+lane-circuit/faults5.py --part 3/6
+lane-circuit/faults5.py --part 4/6
+lane-circuit/faults5.py --part 5/6
+lane-circuit/faults5.py --part 6/6
+core-v4/prove4.py
+core-v4/guasti4.py

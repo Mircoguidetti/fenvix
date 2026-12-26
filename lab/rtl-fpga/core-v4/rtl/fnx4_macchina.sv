@@ -240,7 +240,8 @@ module fnx4_macchina #(
       always_ff @(posedge clk) begin
         k_attivo <= attivo_d; k_prep_inizio <= prep_inizio_d; k_prep_fine <= prep_fine_d; k_av <= av_d; k_fine <= fine_d;
         k_j0 <= j[0]; k_rnd <= rnd;
-        e_core[n] <= {e_secca, e_piena, e_vuota, e_arr || (LANE != 0 && k_attivo && (lane_two[n] || (lane_v[n] && arr_v[n]))), e_y, e_x};
+        e_core[n] <= {e_secca, e_piena, e_vuota, e_arr, e_y, e_x};
+        if (LANE != 0 && k_attivo && (lane_two[n] || (lane_v[n] && arr_v[n]))) e_core[n][2] <= 1'b1;
       end
       assign c_av[n] = k_av;
       assign c_fine[n] = k_fine;
@@ -296,12 +297,12 @@ module fnx4_macchina #(
   generate
     if (LANE != 0) begin : g_lane
       // its copies of the signals, like those of a core
-      (* keep = "true" *) logic k_attivo, k_prep_inizio, k_prep_fine, k_av, k_fine;
+      (* keep = "true" *) logic l_attivo, l_prep_inizio, l_prep_fine, l_av, l_fine;
       (* keep = "true" *) logic d_lane, r_req, r_we;
       (* keep = "true" *) logic [19:0] r_addr;
       (* keep = "true" *) logic [63:0] r_wd;
       always_ff @(posedge clk) begin
-        k_attivo <= attivo_d; k_prep_inizio <= prep_inizio_d; k_prep_fine <= prep_fine_d; k_av <= av_d; k_fine <= fine_d;
+        l_attivo <= attivo_d; l_prep_inizio <= prep_inizio_d; l_prep_fine <= prep_fine_d; l_av <= av_d; l_fine <= fine_d;
         d_lane <= h_req && !rst && !h_addr[31] && h_addr[30:20] == 11'(N);
         r_req <= d_lane; r_we <= d_we; r_addr <= d_addr[19:0]; r_wd <= d_wd;
       end
@@ -312,11 +313,11 @@ module fnx4_macchina #(
       logic [5:0]  e_first;
       always_ff @(posedge clk) begin
         // only while the engine runs: after the reset the crossings, which have none, may still have something on the way
-        e_first <= k_attivo ? {e_secca, e_piena, e_vuota, e_xsend || e_port, 2'b0} : '0;
+        e_first <= l_attivo ? {e_secca, e_piena, e_vuota, e_xsend || e_port, 2'b0} : '0;
         e_lane <= e_first;
       end
       fnx5_lane #(.NX(NX), .LF(LF), .PC(LPC), .XF(XF), .DP(DP)) u_lane (
-        .clk(clk), .rst(rst), .prep_inizio(k_prep_inizio), .prep_fine(k_prep_fine), .attivo(k_attivo), .av(k_av), .fine(k_fine),
+        .clk(clk), .rst(rst), .prep_inizio(l_prep_inizio), .prep_fine(l_prep_fine), .attivo(l_attivo), .av(l_av), .fine(l_fine),
         .drain(stato == 2'd3 || stato == 2'd0),
         .h_v(r_req), .h_we(r_we), .h_sp(r_addr[19:18]), .h_off(r_addr[17:0]), .h_wd(r_wd), .h_rd(lane_h_rd),
         .a_v(a_v), .a_rd(a_rd), .a_val(a_val), .s_v(s_v), .s_x(s_x), .s_y(s_y), .s_rd(s_rd), .s_val(s_val),

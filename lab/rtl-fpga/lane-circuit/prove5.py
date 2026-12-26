@@ -198,7 +198,9 @@ def case_host(seed, conf):
     m.errori_ammessi(False)
     programs()
     m.confronta_n1()
-    for off in (4096, 8192, 65536, 262143):                     # places that are not there
+    for off in (65536, 65537, 131072):                          # places that are not there
+        assert m.leggi_host(0, at(2, off)) == 0, off
+    for off in (4096, 8192, 65536, 262143):
         assert m.leggi_host(0, at(0, off)) == 0, off
     assert m.leggi_host(0, at(3, 40)) == 0 and m.leggi_host(0, at(1, 0)) == 0
     for x in range(0, 4096, 5):                                 # value and carry of every bank, deposited by the host
@@ -367,9 +369,9 @@ def _build(conf):
     rtl5.rtl4.libreria(conf['NX'], conf['NY'], conf['L'], 64, conf['DP'], lim)
 
 
-def run(which=None, fraction=1.0, processes=4, first_error=False, order=None):
+def run(which=None, fraction=1.0, processes=4, first_error=False, order=None, part=(1, 1)):
     P = proofs(fraction)
-    work = [(n, *x) for n in (order or P) for x in P[n] if not which or n in which]
+    work = [(n, *x) for n in (order or P) for x in P[n] if not which or n in which][part[0] - 1::part[1]]
     counts, errors = {n: collections.Counter() for n, *_ in work}, []
     with multiprocessing.get_context('fork').Pool(processes) as pool:
         pool.map(_build, [c for c in (WIDE, *CONF[::-1]) if any(c in x[2] for x in work)], chunksize=1)
@@ -391,10 +393,11 @@ def main():
     a.add_argument('proofs', nargs='*')
     a.add_argument('--quick', action='store_true', help='a tenth of the cases')
     a.add_argument('--processes', type=int, default=4)
+    a.add_argument('--part', default='1/1', help='I/N: the I-th of N parts of the cases')
     a.add_argument('--json')
     a = a.parse_args()
     t0 = time.time()
-    counts, errors = run(a.proofs, .1 if a.quick else 1.0, a.processes)
+    counts, errors = run(a.proofs, .1 if a.quick else 1.0, a.processes, part=tuple(map(int, a.part.split('/'))))
     for n, c in counts.items():
         print(f'{n}: ' + ', '.join(f'{k} {v}' for k, v in c.items()))
     seen = collections.Counter()
