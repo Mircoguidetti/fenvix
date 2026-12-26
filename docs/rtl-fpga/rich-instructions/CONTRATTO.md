@@ -23,7 +23,7 @@ Un'istruzione può avere un **passo**: una sola delle sue sorgenti, prima di ess
 - **Un MUX** guarda un bit qualsiasi di c, da 0 a 15, e non solo il bit 0. Può avere insieme il bit e il passo su a o b.
 - **Una LUT con il passo non ha la sorgente d**: i suoi bit servono al passo. La sua funzione non deve guardare d; se la guarda, il programma è rifiutato.
 - **Il riporto non passa dal passo.** ADDC, SUBB, GETC non hanno il passo. Non lo hanno nemmeno ADD, SUB, MUL, MULH, SHL, SRA, FSHR, SLICE, SLTU, SLTS, SET, SEND, XSEND, XRCV, LLD, LST. Il risultato di un'istruzione con il passo ha riporto 0, come oggi.
-- **I tempi non cambiano:** L e Lf sono quelli di prima (5 e 4 su lr10). Ma con i passi **L e Lf sono almeno 4**, non 3: l'ALU lavora due cicli dopo la partenza. Compilatore e modello rifiutano meno di 4.
+- **I tempi non cambiano:** L e Lf sono quelli di prima (5 e 4 su lr10). Ma con i passi **L e Lf sono almeno 4**, non 3: l'ALU lavora due cicli dopo la partenza. Compilatore e modello rifiutano meno di 4. La macchina intera è provata da L = 5 in su.
 
 ## 2. Le parole
 Sono sempre di 72 bit, core e corsia. `rot = (lo − pos) mod 16`. Un'istruzione senza passo e senza bit ha la parola di oggi, con gli zeri in alto.

@@ -2,10 +2,10 @@
 
 **Cosa vendiamo e a chi** (`../PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di chip. Qui non ci sono numeri di mercato. Spesa: 0 €, nessuna macchina GitHub.
 
-**Esito: @@ESITO@@**
+**Esito: funzionano. Il compilatore scrive lr10 intero con le istruzioni nuove in 1.856 cicli, contro i 2.064 di oggi, e il programma dà gli stessi valori del chip.** Le sei prove del piano passano. Il circuito vero non c'è ancora.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato:** @@VERIFICATO@@
+- **Verificato:** i bit delle istruzioni sono gli stessi nel modello e nei circuiti di `circuit.write_machine`, core e corsia, in Verilator (300 casi); i programmi del compilatore danno i valori del chip, su 901 programmi piccoli e su lr10 intero (30 cicli); un passo sbagliato, messo apposta nel compilatore o nel programma finito, è fermato, tranne quando dà comunque lo stesso valore (3 casi).
 - **NON verificato:** il clock vero e lo spazio vero (li dà solo la sintesi); il circuito dentro la shell e il caricatore dell'host in C, che non esistono ancora. La prova contro i circuiti è su macchine piccole, da 1 a 27 core: lr10 intero gira nel modello, non in Verilator.
 
 ## 1. Che cosa c'è
@@ -27,16 +27,25 @@ Tutto in `lab/rtl-fpga/rich-instructions/`, senza toccare nessun file dell'altro
 | 1 | Parole: ogni istruzione con ogni forma del passo va e torna; tutto il resto è rifiutato | 16.560 parole scritte e rilette uguali (8.640 core, 7.920 corsia); 153.360 istruzioni fuori misura e 536.585 parole sbagliate rifiutate; le parole di oggi non cambiano |
 | 2 | Modello contro circuito in Verilator, core e corsia, dalla porta a 64 bit | **284 programmi, 0 differenze**; altri 16 lasciati fuori perché il passo messo a caso li rende non validi per il contratto (`results/circuits.txt`) |
 | 3 | Chip piccoli a caso, 1-8 FPGA, con e senza corsia | 1.000 casi, **901 programmi, 0 sbagliati**; gli altri 99 il compilatore li rifiuta perché troppo piccoli o senza posto, come fa oggi |
-| 4 | Guasti messi apposta | 200 casi: nei programmi finiti, nel compilatore, nei due interpreti, **tutti visti**. Nei circuiti: 17 su 17 (`results/circuit-faults.txt`) |
+| 4 | Guasti messi apposta | 200 casi. Nei programmi finiti e nel compilatore: **tutti visti**, tranne 3 che davano lo stesso valore. Nei due interpreti: **ogni tipo di guasto è visto**, ma non in ogni programma (sotto). Nei circuiti: 17 su 17 (`results/circuit-faults.txt`) |
 | 5 | lr10 intero | §3 |
 | 6 | Istruzioni nuove spente | 200 casi: 179 programmi identici a quelli di oggi, 21 rifiutati da tutti e due |
 | in più | File: scritti, riletti, rovinati | 18 casi: 17 programmi riletti uguali; 238 documenti rovinati e 17 file con un bit sbagliato, tutti rifiutati; una coda troppo piena rifiutata, anche con le memorie già piene |
 
 - **Un guasto che non era un guasto.** Il primo giro nei circuiti ne ha lasciato uno non visto. Toglieva un controllo che nella corsia non serve: il bit scelto lo guarda solo un MUX. Al suo posto adesso c'è un guasto vero, il MUX che guarda sempre il bit 0, ed è visto.
+- **I guasti nei due interpreti.** Si vedono solo se il programma usa quella parte e se il valore sbagliato arriva a un'uscita: quello di riferimento ne ha visti 890 su 1.140, quello veloce 341 su 405. Due nascosti su tre (205 su 314) sono sul bit del MUX, che molti programmi piccoli non hanno. Qui la prova chiede che ogni tipo di guasto sia visto, e lo è. Chi garantisce il singolo programma è il controllo dei nomi, non l'interprete.
+- **I 1.000 chip sono girati in quattro parti da 250.** In due parti non è mai capitata una LUT della corsia con il passo su a, e quelle due da sole escono con "mai successo"; nelle altre due c'è.
 - **I valori a caso da soli non bastano.** Nelle prove 4, 28 fusioni sbagliate su 190 passano il confronto sui valori a caso, e le ferma il controllo dei nomi.
 
 ## 3. lr10 intero
-@@LR10@@
+lr10 è il chip da 100 core, su 8 FPGA da 306 core con la corsia, seme 3, scambio previsto di 1.919 cicli. Il file della prova è `lab/rtl-fpga/rich-instructions/results/lr10-model.txt`.
+
+- **Il compilatore dà 1.856 cicli, gli stessi della misura** (`RISULTATI.md`), con gli stessi numeri FPGA per FPGA. Con le istruzioni di oggi sono 2.064.
+- **Il programma dà gli stessi valori del chip:** 30 cicli da stati a caso, 172.243 registri (82.127 cambiati), 9.773 memorie (3.846 cambiate), 43 uscite (26 cambiate), a ogni ciclo. Nessuna differenza.
+- **Prima di girare, il file passa da tutti i controlli del contratto.** La coda degli XSEND arriva al più a 12 posti, su 256.
+- **Il confronto sa dire di no:** @@NO@@
+- **Tempi:** 67 minuti per compilare, con 2 processi e altre prove in corso; 5 minuti per il confronto.
+- **Che cosa non dice:** lo scambio di 1.919 cicli è quello previsto, non quello garantito (il conto prudente del caricatore è 2.651), come nella prova del guadagno.
 
 ## 4. Che cosa manca prima di usarle
 1. **Il circuito**, dopo che quello della corsia è su `claude/agenti`: il passo nel core e nella corsia, l'ALU nello stadio vuoto, la coda da 256, la porta dell'host per i bit alti. `circuit.write_machine` è la bozza provata qui. Va messo insieme alla divisione del core di `../clock-250/`, che usa gli stessi stadi.

@@ -35,6 +35,11 @@ for limits in (modello_v5.CARICA.LIMITI, paths.LOADER4.LIMITI):
 CheckFailed, CompileError = compile_lane.CheckFailed, compile_lane.CompileError
 
 
+def _long_enough(doc):
+    if doc['L'] < SHORTEST or doc.get('Lf', SHORTEST) < SHORTEST:
+        raise CheckFailed(f'L {doc["L"]}, Lf {doc.get("Lf")}: a machine with steps has at least {SHORTEST} stages')
+
+
 def _luts_with_a_step(doc, words, data):
     """(what, table, entry) of every LUT with a step, from the bits of the words"""
     for k in doc['core']:
@@ -52,6 +57,7 @@ def _luts_with_a_step(doc, words, data):
 def load(doc, words, data):
     """-> (the program as the reference machine reads it, the loader of the built core; with first contents in the memories, which it does not have yet: of the
     same program without them)"""
+    _long_enough(doc)
     if doc['isa'] > 100:
         loader = compile_lane.load(dict({k: x for k, x in doc.items() if k not in ('immagini', 'loadable', 'derivati')}, isa=doc['isa'] - 100), words, data)[1]
         try:
@@ -72,11 +78,6 @@ def machine(p, seed=0, **how):
 
 
 # -------------------------------------------------------------------------------------------------------------------------------------------- files
-def _long_enough(doc):
-    if doc['L'] < SHORTEST or doc.get('Lf', SHORTEST) < SHORTEST:
-        raise CheckFailed(f'L {doc["L"]}, Lf {doc.get("Lf")}: a machine with steps has at least {SHORTEST} stages')
-
-
 def contents(doc, words, data):
     """{end of the name: bytes}, the document last"""
     _long_enough(doc)

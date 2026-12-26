@@ -1,5 +1,7 @@
 # Istruzioni più ricche, prova del guadagno: consegna a metà (26/12/2026)
 
+**Foglio superato, tenuto per la storia:** il lavoro è stato ripreso e finito. Gli esiti sono in `RISULTATI.md` (la prova), `SPAZIO.md` e `MODELLO-E-COMPILATORE.md`.
+
 **Fermato all'inizio per passare il lavoro all'altro account. Nessun numero ancora: non c'è nessuna misura su lr10 e nessuna stima di Yosys.**
 Incarico e regola (8% / 4%): `../lavori-lanciabili/CONTROLLO-26-12.md` §1, §3, §7. Spesa: 0 €.
 

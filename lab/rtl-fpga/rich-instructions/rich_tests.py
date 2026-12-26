@@ -370,6 +370,12 @@ def files_case(seed):
             _doc, *got = m.M.read_files(os.path.join(d, 'again'))
             need(steps(*got) == 0 if today else got == [words, data], 'compiled again', today, steps(*got))
             seen['--today, then without it' if not today and steps(words, data) else 'other compilations'] += 1
+        try:
+            m.M.load(dict(doc, L=3), words, data)
+        except m.M.CheckFailed as e:
+            need('stages' in str(e), e)
+        else:
+            raise Failed('three stages are loaded')
         limits = m.T.V5.CARICA.LIMITI, m.T.lane.LOADER4.LIMITI
         need([x['XF'] for x in limits] == [256, 256], 'places of the queue', limits)
         if max(loader.picco.values(), default=0) > 2:

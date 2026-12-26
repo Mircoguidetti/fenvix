@@ -48,6 +48,8 @@ Il conto lo fa `table.py`; `table_again.sh` lo rifà per una strada sua e dà gl
 - **Tabella delle LUT:** le 32 voci bastano solo se il compilatore rimette in ordine le sorgenti (`rich.normal`). Senza, su lr10 ne servono 38 (`lut_table.py`, `results/lut-table.txt`).
 
 ## 5. Che cosa propongo (*deciso da Claude, da rivedere*)
+**Stato la sera del 26/12:** Mirco ha detto sì al lavoro intero, circuito dopo. Il punto 3 è fatto (`SPAZIO.md`: ci stanno), modello e compilatore anche (`MODELLO-E-COMPILATORE.md`).
+
 1. **Fare il lavoro intero.** Modello e compilatore in copie dentro `rich-instructions/`; il circuito dopo che quello della corsia è su `claude/agenti`: tocca `fnx4_core.sv` e `fnx4_alu.sv`, gli stessi file. Il foglio stima 8-12 giorni per modello e compilatore; contratto e circuito non sono mai stati stimati.
 2. **Dirlo a chi ha i file della corsia:** l'istruzione nuova ci sta senza perdere clock solo se l'ALU della corsia passa nello stadio che oggi è vuoto (7,40 ns dov'è adesso, 4,48 spostata).
 3. **Prima di tutto contare lo spazio** di 306 core con la corsia e il passo nuovo (`SPAZIO.md`): se non ci sta, il guadagno non si può usare.

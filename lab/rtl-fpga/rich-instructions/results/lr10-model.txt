@@ -1,0 +1,26 @@
+# rich_compile.py CHIP --partition split.json --torus 18x17 --lane --seeds 3 --L 5 --exchange 1919 --transport 2032 --levels 3 --memories-every 4 --processes 2 (commit 35154ea2)
+start Sat Dec 26 15:43:07 UTC 2026
+front end: words between the FPGAs 2790; 855 s
+FPGA 0: seed 3, 1772 cycles without the exchange, 8902 instructions in the lane; 1800 s
+FPGA 1: seed 3, 1817 cycles without the exchange, 8349 instructions in the lane; 1800 s
+FPGA 2: seed 3, 1752 cycles without the exchange, 8452 instructions in the lane; 2308 s
+FPGA 3: seed 3, 1768 cycles without the exchange, 7635 instructions in the lane; 2338 s
+FPGA 4: seed 3, 1646 cycles without the exchange, 7813 instructions in the lane; 2862 s
+FPGA 5: seed 3, 1805 cycles without the exchange, 8620 instructions in the lane; 3025 s
+FPGA 6: seed 3, 1815 cycles without the exchange, 7563 instructions in the lane; 3340 s
+FPGA 7: seed 3, 1766 cycles without the exchange, 8847 instructions in the lane; 3510 s
+3 levels, deadlines: [(None, 2480), (0.25, 1930), (0.15, 1931), (0.35, 1856), (0.5, 1919), (0.75, 2234)]
+{"isa": 5, "fpgas": 8, "cycles": 1856, "longer_for_the_batches": 0, "exchange": 1919, "exchange_tolerated": 1919, "exchange_bound": 2651, "guaranteed": false, "cycles_reactive": 4805, "queue_copies": 3, "credit": {"held": 4498, "room": 5568}, "warnings": [], "batches": 146, "deadlines": [612, 617, 623, 630, 650, 653, 729, 748, 753, 755, 770, 776, 794, 795, 819, 825, 941, 942, 951, 1177, 1178, 1184, 1187, 1196, 1202, 1226, 1227, 1257, 1259, 1274, 1278, 1286, 1290, 1298, 1306, 1307, 1308, 1311, 1314, 1315, 1318, 1319, 1320, 1321, 1323, 1328, 1331, 1332, 1334, 1343, 1344, 1373], "seeds": {"0": 3, "1": 3, "2": 3, "3": 3, "4": 3, "5": 3, "6": 3, "7": 3}, "refused": [], "counts": {"instructions": 3565246, "in_the_lane": 91470, "names": 4028347, "carries": 28145}, "words_between_fpgas": 2790, "early_reads": 0, "dead_state_removed": 12634, "torus": [18, 17], "memories_every": 4, "latencies": {"L": 5, "Lf": 4, "Sc": 4}, "stop_word": false, "seconds": 4018.6}
+end 0 Sat Dec 26 16:50:14 UTC 2026
+
+# rich_model.py CHIP NAME --cycles 30 --held held.json
+start Sat Dec 26 17:00:20 UTC 2026
+  112 s
+program: 1856 cycles, 8 FPGAs, 3565246 instructions, isa 5
+  61 s
+chip: 2456120 operazioni, 184875 registri, 9775 memorie
+  66 s
+EQUAL to the interpreter at every cycle: {'cicli': 30, 'registri': 172243, 'registri_cambiati': 82127, 'memorie': 9773, 'memorie_cambiate': 3846, 'uscite': 43, 'uscite_cambiate': 26}
+end 0 Sat Dec 26 17:05:00 UTC 2026
+
+# places wanted in the fullest XSEND queue: 12
