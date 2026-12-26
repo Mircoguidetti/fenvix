@@ -22,7 +22,8 @@ DOCS = {'LAVORI-24-12.md': ('lr10-program', 'verilator-lr10', 'uvm-reference-ben
         'CONTROLLO-25-12-k1-sintesi.md': ('fewer-bram',),
         'CONTROLLO-25-12-orologio.md': ('small-cl', 'f2-short-run'),
         'CONTROLLO-25-12-prossimi-lavori.md': ('uvm-registers', 'uvm-attach', 'uvm-bench-wrapper'),
-        'CONTROLLO-25-12-sera.md': ('multi-clock-wrapper', 'uvm-ring-sum')}
+        'CONTROLLO-25-12-sera.md': ('multi-clock-wrapper', 'uvm-ring-sum'),
+        'CONTROLLO-26-12-sera-uvm.md': ('uvm-lr10', 'uvm-light-stops', 'uvm-memory-write')}
 # files of the public Parendi repository, not of this one
 EXTERNAL = {'TestHarness.sv', 'SimMMIOToHostSnooper.sv', 'mt-mm_32.hex',
             'lab/rtl-fpga/g4/prova_g4.sh', 'loader.py', 'runs.py', 'src/aws.c', 'fnx_v4_map.h',          # on the branches of the UVM and host jobs, not here yet
@@ -31,6 +32,7 @@ EXTERNAL = {'TestHarness.sv', 'SimMMIOToHostSnooper.sv', 'mt-mm_32.hex',
             'docs/rtl-fpga/extra-exchange-formal/RISULTATI.md',             # on the branch claude/extra-exchange-formal
             'chip_sync.sv',                                                 # made by g4/fnx_da_firrtl.py, never saved
             'lr10-all-cores.yml', 'lab/rtl-fpga/cl-v4-exchange/rtl/', '.github/workflows/small-cl.yml',     # planned in old sheets, then made with another name or in another folder
+            'run_v4.cpp', 'lr10-v4-run/PIANO.md',                           # on the branch claude/project-thread-jg0mhu
             'svdpi.h'}   # svdpi.h: header of the SystemVerilog standard, shipped with Verilator
 RULES = ('claude/agenti', 'CLAUDE.md', 'installa.sh', 'Niente spese', 'niente cancellazioni', 'mai `--force`',
          'nessun messaggio agli altri thread', 'gstack e revisore esterno')
