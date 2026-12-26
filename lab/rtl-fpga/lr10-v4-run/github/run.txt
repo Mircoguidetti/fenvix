@@ -1,3 +1,8 @@
-# run 2: the 6-core chip and the random circuits again with the final code (job.sh says what each line does)
-six host
-random
+# run 3: lr10, with the partition chosen by more-splits (words-1) and the shortest programs for 306 cores with the lane and 324 without (job.sh says what each line does)
+whole words-1 4 lane 3
+whole words-1 2 none 3
+windows words-1 4 lane 3 30000
+windows words-1 2 none 3 30000
+windows words-1 4 lane 3 60000
+windows words-1 2 none 3 60000
+first words-1 4 lane 3

@@ -7,14 +7,17 @@
 #   random                              the random circuits
 set -euo pipefail
 A=$(cd "$(dirname "$0")/.." && pwd); mkdir -p "$W"
-bash "$A/../installa.sh" > "$W/tools.log" 2>&1 || { tail -20 "$W/tools.log"; exit 1; }
+for again in 60 180 0; do                                             # a download may fail; what is there already is not made again
+  bash "$A/../installa.sh" > "$W/tools.log" 2>&1 && break
+  tail -20 "$W/tools.log"; [ $again != 0 ] || exit 1; sleep $again
+done
 bash "$A/setup.sh"; source "$A/env.sh"; d=$W/3x3
 case "$1" in
   whole)
-    bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" 3; date -u; MINUTES=$((335 - SECONDS / 60)) bash "$A/run_lr10.sh" "$4" 4; date -u;;
+    bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" $([ "$4" = lane ] && echo 3 || echo 2); date -u; MINUTES=$((335 - SECONDS / 60)) bash "$A/run_lr10.sh" "$4" 4; date -u;;
   windows) [ "$6" -le 60000 ] || { echo "too far for 6 hours: $6"; exit 1; }
-    bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" 3; date -u; bash "$A/windows_lr10.sh" "$4" "$6"; date -u;;
-  first) bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" 3; date -u; bash "$A/first_lr10.sh" "$4"; date -u;;
+    bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" $([ "$4" = lane ] && echo 3 || echo 2); date -u; bash "$A/windows_lr10.sh" "$4" "$6"; date -u;;
+  first) bash "$A/build_lr10.sh" "$2" "$3" "$4" "$5" $([ "$4" = lane ] && echo 3 || echo 2); date -u; bash "$A/first_lr10.sh" "$4"; date -u;;
   random) $PY "$A/check_random.py" --count 1000 --from 2000;;
   six)
     bash "$A/build_3x3.sh"; bash "$A/check_3x3.sh"; date -u

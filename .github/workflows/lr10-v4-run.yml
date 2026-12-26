@@ -1,4 +1,4 @@
-# lr10 from reset to the end with the programs for 8 FPGAs, without the lane and with it (docs/rtl-fpga/lr10-v4-run/PIANO.md): free standard machines, at most 3 together.
+# lr10 from reset to the end with the programs for 8 FPGAs, without the lane and with it (docs/rtl-fpga/lr10-v4-run/PIANO.md): free standard machines, at most 7 together.
 # Starts only when lab/rtl-fpga/lr10-v4-run/github/run.txt changes. The chip Verilog has no license: every machine downloads it, only numbers and fingerprints come out.
 name: lr10-v4-run
 on:
@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 7
       matrix:
         job: ${{ fromJSON(needs.list.outputs.jobs) }}
     env:
