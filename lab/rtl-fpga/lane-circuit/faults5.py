@@ -120,8 +120,8 @@ FAULTS = {
     'lane to cores: the message one cycle before': (X, "<= r_e[c_i];", "<= r_d[c_i];"),
     'lane to cores: a register less': (X, "q[k][s] <= q[k-1][s];", "q[k][s] <= q[5][s];"),
     # ------------------------------------------------ the core and the machine
-    'core: a message for the lane goes into the torus': (C, "t1 = s1_lane ? 3'd7 : 3'd4;", "t1 = 3'd4;"),
-    'core: port': (C, "{8'b0, s1_rd[10:8]}", "{8'b0, s1_rd[9:8], 1'b0}"),
+    'core: a message for the lane goes into the torus': (C, "t1 = s2_lane ? 3'd7 : 3'd4;", "t1 = 3'd4;"),
+    'core: port': (C, "{8'b0, s2_rd[10:8]}", "{8'b0, s2_rd[9:8], 1'b0}"),
     'core: the lane is another number': (C, "testa[36:26] == 11'(LANE)", "testa[36:26] == 11'(LANE - 1)"),
     'machine: shortest pause of the torus': (M, "localparam int HPAUSE = LANE == 0 ? HMAX :", "localparam int HPAUSE = LANE != 0 ? HMAX :"),
     'machine: a message of the lane does not write': (M, "LANE != 0 ? (arr_v[n] || lane_v[n]) : arr_v[n]", "arr_v[n]"),

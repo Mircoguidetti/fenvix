@@ -4,6 +4,8 @@
 //   ciclo t      emissione: l'istruzione è in `testa`; a, b, c, d vanno alle 4 porte di lettura del banco;
 //   ciclo t+1    registri, ALU; LLD e XRCV chiedono la loro parola (letta alla fine di t+1);
 //   ciclo t+2    stadio 2: qui entrano la parola della memoria e quella della cassetta;
+//                da 5 stadi in su (`SPLIT`, 26/12/2026) lo stesso lavoro è diviso in più cicli: t+1 si leggono solo i registri; t+2 ALU, indirizzo e memoria;
+//                t+3 la parola della memoria va in un registro suo; t+4 la scelta. La cassetta si legge sempre in t+1. Fuori dal core non cambia nessun ciclo;
 //   ciclo t+L-1  ultimo stadio: scritture alla fine del ciclo, visibili da t+L; un SEND entra in rete al ciclo t+L;
 //                un XSEND mette il valore nella coda verso la raccolta.
 //
@@ -75,6 +77,11 @@ module fnx4_core #(
   localparam int PB = $clog2(P);
   localparam int CB = $clog2(2 * CP);
   localparam int XB = $clog2(XF);
+  // With 5 stages or more the two that only waited do a part of the work (docs/rtl-fpga/clock-250/PIANO-2.md). The memory is read one cycle later than with 3 or 4: a word with a
+  // write in flight may not be read (ISA-v4 §2), so a program cannot tell
+  localparam bit SPLIT = L >= 5;
+  localparam int F = SPLIT ? 3 : 2;        // first stage of the chain st_*: the result of the ALU
+  localparam int M = SPLIT ? 4 : 2;        // the stage where the word of the memory comes in
 
   // ---------------------------------------------------------------- codici (isa-v4.csv)
   localparam logic [4:0] NOP = 0, SET = 1, ADDC = 3, SUBB = 5, GETC = 6, SHL = 12, SHR = 13, SRA = 14, SLICE = 16,
@@ -186,7 +193,6 @@ module fnx4_core #(
   logic [4:0]  s1_op;
   logic [10:0] s1_rd, s1_core;
   logic        s1_to_lane;
-  wire         s1_lane = LANE != 0 && s1_to_lane;                       // the message is for the lane
   logic [15:0] s1_imm;
   logic [3:0]  s1_k, s1_k2;
   logic [4:0]  s1_lo, s1_w, s1_f;
@@ -206,12 +212,34 @@ module fnx4_core #(
     s1_core <= testa[36:26];
     s1_to_lane <= testa[36:26] == 11'(LANE);
   end
+  // the instruction that is calculated, with its four values: registers of stage 2 with SPLIT, the ones of stage 1 without
+  logic        s2_v, s2_to_lane;
+  logic [4:0]  s2_op, s2_lo, s2_w, s2_f;
+  logic [10:0] s2_rd, s2_core;
+  logic [15:0] s2_imm;
+  logic [3:0]  s2_k, s2_k2;
+  logic [14:0] s2_base;
+  logic [16:0] v0, v1, v2, v3;
+  wire         s2_lane = LANE != 0 && s2_to_lane;                       // the message is for the lane
+  generate
+    if (SPLIT) begin : g_split
+      always_ff @(posedge clk) begin
+        s2_v <= s1_v; s2_to_lane <= s1_to_lane; s2_op <= s1_op; s2_lo <= s1_lo; s2_w <= s1_w; s2_f <= s1_f; s2_rd <= s1_rd; s2_core <= s1_core;
+        s2_imm <= s1_imm; s2_k <= s1_k; s2_k2 <= s1_k2; s2_base <= s1_base;
+        v0 <= rd0; v1 <= rd1; v2 <= rd2; v3 <= rd3;
+      end
+    end else begin : g_whole
+      assign {s2_v, s2_to_lane, s2_op, s2_lo, s2_w, s2_f, s2_rd, s2_core} = {s1_v, s1_to_lane, s1_op, s1_lo, s1_w, s1_f, s1_rd, s1_core};
+      assign {s2_imm, s2_k, s2_k2, s2_base} = {s1_imm, s1_k, s1_k2, s1_base};
+      assign {v0, v1, v2, v3} = {rd0, rd1, rd2, rd3};
+    end
+  endgenerate
   wire h_scrive = h_v && h_we && !attivo;  // scritture dell'host, solo a motore fermo
   logic [15:0] tab_rd;                     // tabella delle funzioni, per l'host
   logic [16:0] alu;
   fnx4_alu u_alu (.clk(clk), .tab_we(h_scrive && h_sp == 2'd3 && h_off[17:5] == 0), .tab_a(h_off[4:0]), .tab_wd(h_wd[15:0]), .tab_rd(tab_rd),
-    .s1_op(s1_op), .s1_imm(s1_imm), .s1_k(s1_k), .s1_k2(s1_k2), .s1_lo(s1_lo), .s1_w(s1_w), .s1_f(s1_f),
-    .rd0(rd0), .rd1(rd1), .rd2(rd2), .rd3(rd3), .ris(alu));
+    .s1_op(s2_op), .s1_imm(s2_imm), .s1_k(s2_k), .s1_k2(s2_k2), .s1_lo(s2_lo), .s1_w(s2_w), .s1_f(s2_f),
+    .rd0(v0), .rd1(v1), .rd2(v2), .rd3(v3), .ris(alu));
 
   // memoria locale e cassetta: indirizzi allo stadio 1, parola allo stadio 2
   // local memory: rows of 4 words, the shape of a URAM. Word a is quarter a[1:0] of row a / 4; a write changes one quarter
@@ -219,24 +247,24 @@ module fnx4_core #(
   localparam int RB = (RIGHE > 1) ? $clog2(RIGHE) : 1;
   (* ram_style = "ultra" *) logic [63:0] mem [0:RIGHE-1] /*verilator public_flat_rw*/;
   (* ram_style = CAS_STYLE *) logic [15:0] cas [0:2*CP-1] /*verilator public_flat_rw*/;
-  wire  [15:0] ind = {1'b0, s1_base} + rd0[15:0];            // base + V[a] (< W in un programma valido)
+  wire  [15:0] ind = {1'b0, s2_base} + v0[15:0];            // base + V[a] (< W in un programma valido)
   logic [15:0] mem_q, cas_q;
 
-  // ---------------------------------------------------------------- stadi 2 .. L-1
+  // ---------------------------------------------------------------- stadi F .. L-1
   // tipo: 0 niente, 1 registro, 2 LLD, 3 LST con predicato 1, 4 SEND, 5 XSEND, 6 XRCV, 7 SEND to the lane
-  logic [2:0]  st_t   [2:L-1];
-  logic [15:0] st_chi [2:L-1];             // registro, indirizzo o core di arrivo
-  logic [7:0]  st_rd  [2:L-1];             // SEND: registro di arrivo meno 1.792
-  logic [16:0] st_val [2:L-1];
+  logic [2:0]  st_t   [F:L-1];
+  logic [15:0] st_chi [F:L-1];             // registro, indirizzo o core di arrivo
+  logic [7:0]  st_rd  [F:L-1];             // SEND: registro di arrivo meno 1.792
+  logic [16:0] st_val [F:L-1];
   logic [2:0]  t1;
   logic [15:0] chi1;
   always_comb begin
-    t1 = 3'd0; chi1 = {5'b0, s1_rd};
-    if (s1_v) begin
-      unique case (s1_op)
+    t1 = 3'd0; chi1 = {5'b0, s2_rd};
+    if (s2_v) begin
+      unique case (s2_op)
         LLD:   t1 = 3'd2;
-        LST:   begin t1 = rd2[0] ? 3'd3 : 3'd0; chi1 = ind; end
-        SEND:  begin t1 = s1_lane ? 3'd7 : 3'd4; chi1 = {5'b0, s1_lane ? {8'b0, s1_rd[10:8]} : s1_core}; end
+        LST:   begin t1 = v2[0] ? 3'd3 : 3'd0; chi1 = ind; end
+        SEND:  begin t1 = s2_lane ? 3'd7 : 3'd4; chi1 = {5'b0, s2_lane ? {8'b0, s2_rd[10:8]} : s2_core}; end
         XSEND: t1 = 3'd5;
         XRCV:  t1 = 3'd6;
         default: t1 = 3'd1;
@@ -244,26 +272,33 @@ module fnx4_core #(
     end
   end
   always_ff @(posedge clk) begin
-    st_t[2] <= t1;
-    st_chi[2] <= chi1;
-    st_rd[2] <= s1_rd[7:0];
-    st_val[2] <= (s1_op == LST) ? {1'b0, rd1[15:0]} : alu;
+    st_t[F] <= t1;
+    st_chi[F] <= chi1;
+    st_rd[F] <= s2_rd[7:0];
+    st_val[F] <= (s2_op == LST) ? {1'b0, v1[15:0]} : alu;
   end
-  wire [16:0] val2 = (st_t[2] == 3'd2) ? {1'b0, mem_q} : (st_t[2] == 3'd6) ? {1'b0, cas_q} : st_val[2];
-  wire [2:0]  tip2 = (st_t[2] == 3'd2 || st_t[2] == 3'd6) ? 3'd1 : st_t[2];
+  // the two words that were read: with SPLIT a cycle more, so the memory goes straight into a register and the mailbox comes in with its instruction, one stage before the memory
+  logic [15:0] mem_v, cas_v;
   generate
-    for (genvar i = 3; i <= L - 1; i++) begin : g_st
+    if (SPLIT) begin : g_later  always_ff @(posedge clk) begin mem_v <= mem_q; cas_v <= cas_q; end  end
+    else begin : g_now  assign mem_v = mem_q; assign cas_v = cas_q;  end
+  endgenerate
+  wire [16:0] val_cas = (st_t[F] == 3'd6) ? {1'b0, cas_v} : st_val[F];
+  wire [16:0] val_all = (st_t[M] == 3'd2) ? {1'b0, mem_v} : SPLIT ? st_val[M] : val_cas;
+  wire [2:0]  t_all = (st_t[M] == 3'd2 || st_t[M] == 3'd6) ? 3'd1 : st_t[M];
+  generate
+    for (genvar i = F + 1; i <= L - 1; i++) begin : g_st
       always_ff @(posedge clk) begin
-        st_t[i]   <= (i == 3) ? tip2 : st_t[i-1];
+        st_t[i]   <= (i == M + 1) ? t_all : st_t[i-1];
         st_chi[i] <= st_chi[i-1];
         st_rd[i]  <= st_rd[i-1];
-        st_val[i] <= (i == 3) ? val2 : st_val[i-1];
+        st_val[i] <= (i == M + 1) ? val_all : (i == F + 1) ? val_cas : st_val[i-1];
       end
     end
   endgenerate
   localparam int U = L - 1;                // ultimo stadio, ciclo t+L-1
-  wire [2:0]  tu = (U == 2) ? tip2 : st_t[U];
-  wire [16:0] vu = (U == 2) ? val2 : st_val[U];
+  wire [2:0]  tu = (U == M) ? t_all : st_t[U];
+  wire [16:0] vu = (U == M) ? val_all : st_val[U];
 
   // ---------------------------------------------------------------- scritture
   wire h_reg_w = h_scrive && h_sp == 2'd0;

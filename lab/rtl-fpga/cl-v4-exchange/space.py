@@ -34,7 +34,8 @@ OLD = [BEFORE.get(os.path.basename(f), f) for f in NEW] + [REPO(os.path.join(LAB
 assert len(BEFORE) == 3 and set(BEFORE.values()) < set(OLD)
 E2 = [REPO(os.path.join(HERE, 'frozen', 'e2', 'fnx4_core.sv')) if os.path.basename(f) == 'fnx4_core.sv' else f for f in NEW]      # the core with the queue in a block RAM
 CORE = lambda old, new: ('fnx4_core.sv', old, new)
-NO_STYLE = ('fnx4_macchina.sv', ', .CAS_STYLE(CAS_STYLE)) u_core', ') u_core')      # the cores of before do not have this parameter
+NO_STYLE = (('fnx4_macchina.sv', ', .CAS_STYLE(CAS_STYLE), .LANE(LANE != 0 ? N : 0)) u_core', ') u_core'),      # the cores of before do not have these parameters
+            ('fnx4_macchina.sv', '        .lane_v(tol_v[n]), .lane_port(tol_port[n]),\n', ''))
 FEWER = '-GXF=256 -GCAS_STYLE="distributed"'                        # the form with fewer block RAMs
 PLAIN = lambda name, style='ultra', bits='[63:0]': CORE(f'(* ram_style = "{style}" *) logic {bits} {name} [', f'logic {bits} {name} [')
 # name: (files, module, parameters, change, is it within the limits?)
@@ -55,7 +56,7 @@ WHOLE = {n + t: (files, 'fnx_cl', '-GNX=2 -GNY=2 ' + par, change, True) for n, f
          for t, change in TWINS.items()}
 # paths made long on purpose: the first anywhere in the core, the others only at the queue and only at the mailbox
 SLOW = {
-    'a multiplication after the ALU': (NEW, 'fnx4_core', '', CORE("st_val[2] <= (s1_op == LST) ? {1'b0, rd1[15:0]} : alu;", "st_val[2] <= (s1_op == LST) ? {1'b0, rd1[15:0]} : 17'((32'(alu) * 32'(rd1[15:0])) >> 7);"), True),
+    'a multiplication after the ALU': (NEW, 'fnx4_core', '', CORE("st_val[F] <= (s2_op == LST) ? {1'b0, v1[15:0]} : alu;", "st_val[F] <= (s2_op == LST) ? {1'b0, v1[15:0]} : 17'((32'(alu) * 32'(v1[15:0])) >> 7);"), True),
     'a multiplication after the queue': (NEW, 'fnx4_core', '', CORE('x_testa <= xf[x_rn[XB-1:0]];', "x_testa <= 16'((32'(xf[x_rn[XB-1:0]]) * 32'(vu)) >> 7);"), True),
     'a multiplication after the mailbox': (NEW, 'fnx4_core', FEWER, CORE('cas_q <= cas[k_ra];', "cas_q <= 16'((32'(cas[k_ra]) * 32'(vu)) >> 7);"), True),
 }
@@ -104,7 +105,7 @@ def one(name):
     files, module, par, change, _good = ALL[name]
     d = tempfile.mkdtemp(prefix='space-')
     try:
-        stima.sintetizza(d, files, module, par, change, NO_STYLE if module == 'fnx_cl' and files in (OLD, E2) else None)
+        stima.sintetizza(d, files, module, par, change, *(NO_STYLE if module == 'fnx_cl' and files in (OLD, E2) else ()))
         r = tempi.rete(os.path.join(d, 'b.json'), module)
         text = open(os.path.join(d, 'b.stat')).read()
         wide = stima.larghi(d, r) if module == 'fnx_cl' else None

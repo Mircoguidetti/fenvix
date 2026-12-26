@@ -1,4 +1,4 @@
-// The core of today and the one of core_split.py beside each other, same inputs at every cycle (core_beside.py). The programs keep to the contract: no LLD of a word less than L cycles after an LST to it.
+// The core with 5 stages or more and the one of before beside each other, same inputs at every cycle (core_beside.py). The programs keep to the contract: no LLD of a word less than L cycles after an LST to it.
 // Written by the reviewer of the fifth round (docs/rtl-fpga/clock-250/gstack/03-revisioni.md); the number of stages is LST_STAGES.
 #include "Vtop.h"
 #include "verilated.h"
@@ -7,15 +7,16 @@
 #include <cstdio>
 #include <cstdlib>
 typedef unsigned long long u64;
-Vtop*d; u64 cyc=0,diff=0,cmp=0,nlld=0,nlst=0,nrow=0,nhost=0,npause=0,nper=0,nx=0,nsend=0,nxr=0,nlstw=0,near=0,nstop=0,ndouble=0; std::mt19937 g;
+Vtop*d; u64 cyc=0,diff=0,cmp=0,nlld=0,nlst=0,nrow=0,nhost=0,npause=0,nper=0,nx=0,nsend=0,nxr=0,nlstw=0,near=0,nstop=0,ndouble=0,nlane=0; std::mt19937 g;
 unsigned R(unsigned n){return g()%n;}
 bool strict=true; int phase=0;
 #define EQ(x) if(d->a_##x!=d->b_##x){ if(diff++<5) printf("DIFF %s cycle %llu phase %d: %llx %llx\n",#x,cyc,phase,(u64)d->a_##x,(u64)d->b_##x);}
 bool hchk=false;
 void tick(){ d->clk=0; d->eval();
- if(cyc>20){ EQ(t_wep) EQ(t_wen) EQ(t_mwe) EQ(t_xwe) EQ(inj_v) EQ(e_vuota) EQ(e_secca) EQ(e_piena) cmp++;
+ if(cyc>20){ EQ(t_wep) EQ(t_wen) EQ(t_mwe) EQ(t_xwe) EQ(inj_v) EQ(e_vuota) EQ(e_secca) EQ(e_piena) EQ(lane_v) cmp++;
   if(d->a_t_wep){EQ(t_wap) EQ(t_wdp)} if(d->a_t_wen){EQ(t_wan) EQ(t_wdn)} if(d->a_t_mwe){EQ(t_mwa) EQ(t_mwd) nlstw++;} if(d->a_t_xwe){EQ(t_xval)nx++;}
   if(d->a_inj_v){EQ(inj_dst) EQ(inj_rd) EQ(inj_val)nsend++;}
+  if(d->a_lane_v){EQ(lane_port) nlane++;}
   EQ(x_testa)
   if(hchk){EQ(h_rd) nhost++;} }
  d->clk=1; d->eval(); cyc++; }
@@ -47,7 +48,7 @@ int main(int c,char**v){ int seed=atoi(v[1]); int runs=atoi(v[2]); strict=atoi(v
         int ad=base+small[a]; bool bad=false; for(auto&q:lst) if(t-q.first<L&&q.second==ad)bad=true; if(bad&&strict){if(!R(20))a=R(8);continue;} bool row=false; for(auto&q:lst) if(t-q.first<L&&(q.second>>2)==(ad>>2))row=true; nrow+=row; for(auto&q:lst) if(t-q.first==L&&q.second==ad)near++; x.addr=ad;break;}
       w=((u64)21<<59)|((u64)rd<<48)|((u64)a<<37)|base; nlld++; }     // the bit 15 (u) stays 0
    else if(op==22){ a=R(8); unsigned base=R(R(2)?64:16300); int ad=base+small[a]; w=((u64)22<<59)|((u64)a<<37)|((u64)b<<26)|((u64)cc<<15)|base; lst.push_back({t,ad}); x.addr=ad; nlst++; }
-   else if(op==23) w=((u64)23<<59)|((u64)R(256)<<48)|((u64)a<<37)|((u64)R(2048)<<26);
+   else if(op==23) w=((u64)23<<59)|((u64)R(2048)<<48)|((u64)a<<37)|((u64)(LANE_NUMBER&&R(3)==0?LANE_NUMBER:R(2048))<<26);   // one in three to the lane
    else if(op==24) w=((u64)24<<59)|((u64)a<<37);
    else if(op==25){ w=((u64)25<<59)|((u64)rd<<48)|((u64)R(256)<<37); nxr++; }
    else if(op==30) w=((u64)15<<60)|((u64)(g()&1)<<59)|((u64)rd<<48)|((u64)a<<37)|((u64)b<<26)|((u64)cc<<15)|((u64)dd<<4)|R(16);
@@ -81,4 +82,4 @@ int main(int c,char**v){ int seed=atoi(v[1]); int runs=atoi(v[2]); strict=atoi(v
   if(run%20==0) for(int i=0;i<=16384;i++){d->h_v=1;d->h_we=0;d->h_sp=1;d->h_off=i&16383;hchk=i>0;tick();} idle();
   if(run%20==0) for(int i=0;i<=2048;i++){d->h_v=1;d->h_we=0;d->h_sp=0;d->h_off=i&2047;hchk=i>0;tick();} idle();
  }
- printf("seed %d strict %d: runs broken off %llu with the double zone %llu cycles %llu periods %llu pauses %llu LLD %llu (same row as a LST in flight %llu, same word exactly L later %llu) LST %llu written %llu SEND %llu XSEND %llu XRCV %llu host reads %llu DIFFERENCES %llu\n",seed,strict,nstop,ndouble,cmp,nper,npause,nlld,nrow,near,nlst,nlstw,nsend,nx,nxr,nhost,diff); return 0;}
+ printf("seed %d strict %d: runs broken off %llu with the double zone %llu cycles %llu periods %llu pauses %llu LLD %llu (same row as a LST in flight %llu, same word exactly L later %llu) LST %llu written %llu SEND %llu to the lane %llu XSEND %llu XRCV %llu host reads %llu DIFFERENCES %llu\n",seed,strict,nstop,ndouble,cmp,nper,npause,nlld,nrow,near,nlst,nlstw,nsend,nlane,nx,nxr,nhost,diff); return 0;}
