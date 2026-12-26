@@ -561,7 +561,10 @@ int fnxg_hdl(int what, const char *path, svLogicVecVal *value, int limit, const 
     if (in_scope(g, g->refresh)) return done(no(p + ": " + g->errore));
     std::stringstream notes(d.note ? d.note : "");
     for (std::string x; std::getline(notes, x);)
-        if (g->noted.insert(x).second) g_why += (g_why.empty() ? p + ": " : "; ") + x;
+        if (g->noted.insert(x).second) {
+            if (x.rfind("whole chip: ", 0)) g_why += (g_why.empty() ? p + ": " : "; ") + x;
+            else fprintf(stderr, "guscio %s: WARNING, first write from outside (%s): %s\n", g->chip.c_str(), p.c_str(), x.c_str());
+        }
     return done(1);
 }
 

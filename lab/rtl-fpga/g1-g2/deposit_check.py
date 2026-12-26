@@ -10,7 +10,8 @@ Writing: a register can be written if
   FPGAs): the value read in advance would stay the old one. This is decided from the FNX-IR, for every register, because
   random inputs do not find it when the memory is empty (reviewers of the plan, CRITICAL);
 - it has no part in the choice of a `case` whose full_case the converter keeps (kept_cases, not_safe). genera.py asks for the
-  fewest of them. If the selector can come by itself to a value without a branch, the first write of any name says it (without_a_branch);
+  fewest of them. If the selector can come by itself to a value without a branch, the first write of any name says it (without_a_branch), on stderr:
+  it is about the chip, not about that name, so it is not a report of the bench (`whole chip: `, guscio_comune.cpp);
 - deposit_check.cpp finds no difference: the chip in Verilator and the engine, run together with random inputs, with random
   values written in that register. It finds what the converter translates in another way for a state that the chip never
   reaches by itself. As every random check, it can miss a rare one.
@@ -389,7 +390,7 @@ def _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warni
         notes += [f'after a write from outside an index of the chip can go out of its vector or array, and there the chip in Verilator can give '
                   f'another value than the engine (accepted with --accetta-rapporto): {x}. Said once' for x in others]
         if open_case:
-            notes.append('the converter keeps a `full_case` of the chip, and its selector can come to a value without a branch: while it has one, the chip in Verilator keeps '
+            notes.append('whole chip: the converter keeps a `full_case` of the chip, and its selector can come to a value without a branch: while it has one, the chip in Verilator keeps '
                          'the old value of what the case gives and the engine follows the last branch, with what is written from outside too (accepted with --accetta-rapporto). Said once')
         return why, None if why else '\n'.join(notes) or None
     got += [(n, e, 0, w, *bits('NAME', k, w), 0, 0, 0, int(_plain(n) in now), *rest(e, k, bad, 'register')) for k, (n, e, w) in enumerate(known)]
