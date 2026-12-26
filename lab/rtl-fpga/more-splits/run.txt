@@ -1,6 +1,6 @@
-# run 6: the sixth partition, with the lane, on the seeds of the choice (docs/rtl-fpga/more-splits/PIANO.md)
+# run 7: words-1 without the lane, three more seeds (rule 6) (docs/rtl-fpga/more-splits/PIANO.md)
 # partition WEIGHT-SEED-EPSILON, first characters of its sha256, seed of the split between the cores, lane or none
 machines 3
-time2-2-0.005 32597aa904587392 1 lane
-time2-2-0.005 32597aa904587392 2 lane
-time2-2-0.005 32597aa904587392 3 lane
+words-1-0.03 bfb3fb4aef28b5b6 4 none
+words-1-0.03 bfb3fb4aef28b5b6 5 none
+words-1-0.03 bfb3fb4aef28b5b6 6 none
