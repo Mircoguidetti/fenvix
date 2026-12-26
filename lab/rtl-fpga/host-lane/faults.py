@@ -11,7 +11,8 @@ import faults  # noqa: E402
 
 CORE = os.path.join('..', '..', 'runtime-host', 'src', 'program.c')
 WORDS = [os.path.join(HERE, 'words.py'), '--processes', '1', '--only']
-faults.TESTS = {'words': [*WORDS, 'good', 'sizes', 'limits', 'machine', '--programs', '16', '--compiled', '4'],
+faults.TESTS = {'old': ['loader.py', '--only', 'edges', 'machine', '--programs', '4', '--processes', '1'],
+                'words': [*WORDS, 'good', 'sizes', 'limits', 'machine', '--programs', '16', '--compiled', '4'],
                 'rules': [*WORDS, 'rules', '--programs', '24', '--compiled', '0'],
                 'broken': [*WORDS, 'broken', '--programs', '24', '--compiled', '0', '--broken', '500'],
                 'runs': [os.path.join(HERE, 'runs5.py'), '--sequences', '40', '--processes', '1', '--one'],
@@ -74,7 +75,7 @@ faults.FAULTS = [
     ('the lengths of an FPGA without the lane', 'words', 'image.c', 'if (!e && v->size.LF) e = write_lane', 'if (!e && v->size.LF && p->lane[f].core.exists) e = write_lane'),
     ('the lengths of an FPGA without the lane, on the CL', 'cl', 'image.c', 'if (!e && v->size.LF) e = write_lane', 'if (!e && v->size.LF && p->lane[f].core.exists) e = write_lane'),
     ('the lengths of a program without the lane, on the CL', 'cl', 'image.c', 'if (!e && v->size.LF) e = write_lane', 'if (!e && v->size.LF && p->fast) e = write_lane'),
-    ('the lane written where there is none', 'words', 'image.c', 'if (!e && v->size.LF) e = write_lane', 'if (!e) e = write_lane'),
+    ('the lane written where there is none', 'old', 'image.c', 'if (!e && v->size.LF) e = write_lane', 'if (!e) e = write_lane'),
     ('the words of a slot: the high halves', 'words', 'image.c', 'q->slot[s].words, 2 * q->slot[s].n)', 'q->slot[s].words, q->slot[s].n)'),
     ('the words of a slot: all in the first', 'words', 'image.c', 'V4_LANE_WORD(s, 0, 0)', 'V4_LANE_WORD(0, 0, 0)'),
     ('the places of the slots', 'words', '../include/fnx_v4_map.h', '((uint32_t)(slot) << 13 |', '((uint32_t)(slot) << 12 |'),

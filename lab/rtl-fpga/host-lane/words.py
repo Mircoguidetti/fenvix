@@ -593,7 +593,12 @@ def main():
     a = a.parse_args()
     t0, tally = time.time(), collections.Counter()
     os.makedirs(Q.programs.BUILD, exist_ok=True)
-    bad = machine(a.first) if not a.only or 'machine' in a.only else []
+    bad = []
+    if not a.only or 'machine' in a.only:
+        try:
+            bad += machine(a.first)
+        except AssertionError as e:                                 # of the machine that takes the words: one written twice, or out of place
+            bad.append(f'machine: {e}')
     with concurrent.futures.ProcessPoolExecutor(a.processes, multiprocessing.get_context('fork')) as pool:
         n = max(1, a.compiled // a.processes)
         some = [y for x in pool.map(compiled, [(n, a.first + i * n) for i in range(a.processes)]) for y in x] if a.compiled else []
