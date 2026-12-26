@@ -1,0 +1,57 @@
+# lab/rtl-fpga/small-cl: what the replays do not see, on the one shape of the small circuit. held: every bit of every register held at 0. circuit: 305 faults put in the
+# real circuit, one at a time. They are the tests of f2-exchange-prep, started by tests/shaped.py. Free standard runners, at most 4 together, no artifacts, no secrets: the
+# result is in the printed lines. It starts only when tests/run_on_github.txt changes: a line of it says what to run.
+name: small-cl-faults
+on:
+  push:
+    branches: [claude/project-thread-idjol7]
+    paths: [lab/rtl-fpga/small-cl/tests/run_on_github.txt]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: small-cl-faults
+jobs:
+  parts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      parts: ${{ steps.read.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: lab/rtl-fpga/small-cl/tests
+      - id: read
+        run: python3 lab/rtl-fpga/small-cl/tests/parts.py | tee -a "$GITHUB_OUTPUT"
+  run:
+    needs: parts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4                        # those that this work may use
+      matrix:
+        part: ${{ fromJSON(needs.parts.outputs.parts) }}
+    name: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/strumenti
+            !~/strumenti/src-verilator
+            !~/strumenti/flex-2.6.4
+          key: strumenti-${{ runner.os }}-${{ hashFiles('lab/rtl-fpga/installa.sh') }}
+      - name: the tools, and the AWS SDK at the commit the project uses
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q autoconf bison
+          DEST="$HOME/strumenti" bash lab/rtl-fpga/installa.sh > "$RUNNER_TEMP/tools.log" 2>&1 || tail -5 "$RUNNER_TEMP/tools.log"
+          . "$HOME/strumenti/ambiente.sh"; verilator --version | grep -F 5.054
+          git clone -q --filter=blob:none --no-checkout https://github.com/aws/aws-fpga.git "$RUNNER_TEMP/aws-fpga"
+          git -C "$RUNNER_TEMP/aws-fpga" sparse-checkout set sdk/userspace
+          git -C "$RUNNER_TEMP/aws-fpga" checkout -q c0671419010779e0ebcc136987ba2c8fd167b063
+      - name: ${{ matrix.part }}
+        run: |
+          . "$HOME/strumenti/ambiente.sh"; nproc
+          cd lab/rtl-fpga/small-cl; export AWS_FPGA="$RUNNER_TEMP/aws-fpga"
+          python3 tests/shaped.py ${{ matrix.part }}

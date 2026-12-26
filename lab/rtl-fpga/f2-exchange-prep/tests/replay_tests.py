@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The jobs of the group `replay` of run_tests.py; each one is a program of its own.
    replay_tests.py far                             the position in the rings goes over 16 bits: 200 rounds
+   replay_tests.py stuck                           the tool that holds the bits at 0 (stuck.py --check)
    replay_tests.py sizes                           the programs of circuit_faults.py reach the sizes of the big circuits and of the contract
    replay_tests.py matrix <kind> <seed> <fpgas>       every FPGA in turn is the simulated one, 5 rounds over the turn of the run number
    replay_tests.py long <seed> <fpgas> <rounds>       many rounds in a row, exchange never turned off; prints cycles and memory
@@ -45,6 +46,13 @@ def sizes(folder):
     import circuit_faults
     need(not circuit_faults.sizes(), 'the recorded programs are too small')
     return 'the recorded programs reach the sizes wanted'
+
+
+def stuck(folder):
+    """stuck.py finds the cuts that the reviews had found by hand"""
+    import stuck as tool
+    need(not tool.check(), 'stuck.py --check')
+    return 'the bits held at 0: known cuts, widths, lists'
 
 
 def far(folder):
@@ -210,7 +218,7 @@ def halfway(folder, seed, n):
 if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as d:
         try:
-            print('ok   ', {'matrix': matrix, 'far': far, 'sizes': sizes, 'long': long, 'faults': faults, 'broken': broken, 'halfway': halfway}[sys.argv[1]](d, *sys.argv[2:]))
+            print('ok   ', {'matrix': matrix, 'far': far, 'stuck': stuck, 'sizes': sizes, 'long': long, 'faults': faults, 'broken': broken, 'halfway': halfway}[sys.argv[1]](d, *sys.argv[2:]))
         except rr.Difference as e:
             print('FAIL ', *sys.argv[1:], str(e)[:700])
             sys.exit(1)

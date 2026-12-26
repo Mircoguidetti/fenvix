@@ -1,6 +1,6 @@
 # Prova su chip diversi, prima di vendere (24/12/2026, seconda versione)
 
-**Date rifatte il 25/12, sera.** Valgono se Mirco dice sì al circuito della corsia e se il controllo di gennaio sul 5,5× passa (`TABELLA-DI-MARCIA.md`, in cima). Quelle dei primi 25 chip aspettano solo il traduttore, in un altro account.
+**Date rifatte il 26/12.** Il circuito della corsia è partito con il sì di Mirco. Le date valgono se il controllo di gennaio sul 5,5× passa (`TABELLA-DI-MARCIA.md`, in cima). Quelle dei primi 25 chip aspettano solo il traduttore, in un altro account.
 
 **La condizione di Mirco (24/12):** si vende solo dopo aver fatto girare il prodotto su tanti chip diversi, trovato dove sbaglia, corretto, e rifatto finché gli errori sono quasi zero: "ce ne possono essere 1 o 2".
 **Cambiata lo stesso giorno, con il suo "va bene":** prima solo 25 chip; gli altri dopo il controllo di gennaio sul 5,5×; esame e FPGA solo dopo il 5,5× misurato. Pochi chip piccoli, più medi e grandi, soprattutto nell'esame. Il file ha ancora il nome di prima per non rompere i collegamenti.
@@ -11,8 +11,8 @@
 - **210 chip invece di 400:** 150 per trovare e correggere gli errori, 60 per l'esame. Più 60 di riserva se l'esame va male.
 - **Si parte da 25.** Dicono presto se i chip veri funzionano o se se ne ferma uno su tre.
 - **Si vende solo se** nell'esame, su 60 chip mai visti (48 medi e 12 grandi, nessuno piccolo), ci sono **zero risultati sbagliati** e **al massimo 1 chip che si ferma**. Quello si corregge prima di vendere.
-- **Le date:** prodotto pronto il 18 marzo se l'esame passa al primo colpo, il 3 maggio con intoppi e se passa al secondo (STIMATO). Quanto è probabile che passi oggi non lo sa nessuno.
-- **Costo:** gratis fino a fine febbraio. Poi le FPGA: circa 246 €, 369 € con un secondo esame, tetto 591 € (STIMATO).
+- **Le date:** prodotto pronto il 9 marzo se l'esame passa al primo colpo, il 20 aprile con intoppi e se passa al secondo (STIMATO). Quanto è probabile che passi oggi non lo sa nessuno.
+- **Costo:** gratis fino a metà febbraio. Poi le FPGA: circa 246 €, 369 € con un secondo esame, tetto 591 € (STIMATO).
 - **Il punto debole:** i chip grandi pubblici sono pochi. Al 25/12 ne contiamo 29 e per due esami ne servono 28: bastano di poco, e solo se girano tutti in Verilator e stanno nelle FPGA. Altri se ne dovrebbero trovare su GitHub (proposta sotto).
 
 ## Aggiornamento del 24/12: passo C0 (MISURATO)
@@ -104,14 +104,14 @@ L'esame vale solo con **60 chip con un esito vero** (uguale, sbagliato o fermo),
 | --- | --- | --- |
 | **C0.** Regole, taglia di tutti i grandi, i primi 25 pronti in Verilator, programma che li lancia | **fatto il 25/12** | – |
 | **C1. I primi 25** dal traduttore al modello, con le correzioni | **06/01, 14/01** (gli esiti della prima corsa qualche giorno prima) | traduttore pulito (30/12, 04/01), in un altro account |
-| **Controllo di gennaio sul 5,5×** (tappa 4: sintesi alla taglia di lr10) | 16/01, 29/01 | se dice no **ci si ferma qui** e si lavora solo su quello |
-| **CL.** Lista degli altri 245, più 120 di scorta | 19/01, 02/02 | controllo di gennaio passato e C1 finito |
-| **CP, CQ.** Preparare gli altri 125 di lavoro, poi i 120 di esame e riserva (solo Verilator) | 31/01, 20/02 | CL |
-| **C2.** Chip 26-100, anche dal compilatore e dal modello del motore | 01/02, 27/02 | memorie riempite da file (03/01, o 10/01) e memorie più grandi di 64 KiB (26/12, o 27/12), tutte e due nei file veri |
-| **CG. Chip 101-150 e cancello:** l'esame si apre solo se questi 50, **alla prima corsa**, danno 0 sbagliati e al massimo 1 fermo. Se no altri 50 nuovi, dalla scorta | 06/02, 18/03 | C2 |
-| **CU, CV.** Prima la lista dei banchi UVM, poi 10 di lavoro, poi 15 messi via per esame e riserva | 30/01, 04/03 | controllo di gennaio passato |
-| **C4.** I 150 sulla FPGA vera. I loro 10 banchi UVM ci girano subito dopo, durante la tappa 7 | 28/02, 08/04 | **5,5× misurato e rivisto** (25/02, 31/03) e sì ai soldi |
-| **C5. Esame** | **11/03, 25/04** | C4, CG, CV e la tappa 7 |
+| **Controllo di gennaio sul 5,5×** (tappa 4: sintesi alla taglia di lr10) | 07/01, 16/01 | se dice no **ci si ferma qui** e si lavora solo su quello |
+| **CL.** Lista degli altri 245, più 120 di scorta | 10/01, 20/01 | controllo di gennaio passato e C1 finito |
+| **CP, CQ.** Preparare gli altri 125 di lavoro, poi i 120 di esame e riserva (solo Verilator) | 21/01, 07/02 | CL |
+| **C2.** Chip 26-100, anche dal compilatore e dal modello del motore | 22/01, 14/02 | memorie riempite da file (03/01, o 10/01) nei file veri; le memorie più grandi di 64 KiB ci sono dal 25/12 |
+| **CG. Chip 101-150 e cancello:** l'esame si apre solo se questi 50, **alla prima corsa**, danno 0 sbagliati e al massimo 1 fermo. Se no altri 50 nuovi, dalla scorta | 27/01, 05/03 | C2 |
+| **CU, CV.** Prima la lista dei banchi UVM, poi 10 di lavoro, poi 15 messi via per esame e riserva | 21/01, 19/02 | controllo di gennaio passato |
+| **C4.** I 150 sulla FPGA vera. I loro 10 banchi UVM ci girano subito dopo, durante la tappa 7 | 18/02, 26/03 | **5,5× misurato e rivisto** (15/02, 18/03), programma host che carica le memorie da file e quelle grandi, e sì ai soldi |
+| **C5. Esame** | **02/03, 12/04** | C4, CG, CV e la tappa 7 |
 
 I 4 grandi che restano nel lavoro vanno tutti nel cancello CG. Sono pochi: **il cancello dice molto sui medi e poco sui grandi.**
 Fino a CV tutto è gratis, sul modello.
@@ -140,15 +140,15 @@ Fino a CV tutto è gratis, sul modello.
 **L'esame è difficile, apposta:** contando solo i fermi, se il prodotto ferma ancora 1 chip su 100 passa 88 volte su 100, con 2 su 100 passa 66 volte, con 5 su 100 solo 19. Il cancello CG con 2 su 100 passa 74 volte: un'ondata in più è normale e nel caso liscio c'è lo spazio.
 
 ## Date e 4 mesi
-| | Prima versione | 24/12 | Adesso (25/12, sera) |
+| | Prima versione | 24/12 | Adesso (26/12) |
 | --- | --- | --- | --- |
 | Primi 25 chip | 02/01, con intoppi 11/01 | 06/01, con intoppi 14/01 | 06/01, con intoppi 14/01, correzioni comprese |
-| Numero del 5,5× | 10/02, con intoppi 18/03 | 11/02, con intoppi 12/03 | 23/02, con intoppi 29/03 |
-| Esame | 27/02, con intoppi 14/04 | 28/02, con intoppi 08/04 | 11/03, con intoppi 25/04 |
-| Prodotto pronto | 06/03, con intoppi 21/04 | 07/03, con intoppi 15/04 | **18/03, con intoppi 03/05**; il 03/05 vale solo se ci sono i grandi per il secondo esame |
+| Numero del 5,5× | 10/02, con intoppi 18/03 | 11/02, con intoppi 12/03 | 13/02, con intoppi 16/03 |
+| Esame | 27/02, con intoppi 14/04 | 28/02, con intoppi 08/04 | 02/03, con intoppi 12/04 |
+| Prodotto pronto | 06/03, con intoppi 21/04 | 07/03, con intoppi 15/04 | **09/03, con intoppi 20/04**; il 20/04 vale solo se ci sono i grandi per il secondo esame |
 
-- Aspettare il controllo di gennaio non sposta il lancio, perché l'esame aspettava comunque il 5,5× e la prova UVM. Il cancello finisce il 06/02 e C4 parte il 25/02: 19 giorni liberi.
-- Con intoppi si passano i 4 mesi (16 aprile) di 17 giorni. La regola di Mirco dice che non ci si ferma prima, non che si lancia entro quel giorno (`PIANO-v4.md` §8). **Non si salta l'esame per stare nella data.**
+- Aspettare il controllo di gennaio non sposta il lancio, perché l'esame aspettava comunque il 5,5× e la prova UVM. Il cancello finisce il 27/01 e C4 parte il 15/02: 19 giorni liberi.
+- Con intoppi si passano i 4 mesi (16 aprile) di 4 giorni. La regola di Mirco dice che non ci si ferma prima, non che si lancia entro quel giorno (`PIANO-v4.md` §8). **Non si salta l'esame per stare nella data.**
 - Il conto suppone 18 chip fermi alla prima corsa nel caso liscio (12 giorni di correzioni) e 40 con intoppi (26 giorni), senza contare le due ondate in più, che hanno i loro 14 giorni. Se le correzioni chiedono tanti giri come nel traduttore, ci vuole di più.
 
 ## Che cosa è partito
@@ -161,5 +161,5 @@ Scrive solo in una cartella nuova, `lab/rtl-fpga/chip-campaign/`. Legge la lista
 
 ## Cosa serve da Mirco
 1. Fatto: sì a preparare i primi 25 chip (24/12). Il passo C1 è gratis e non chiede un altro sì.
-2. Riaprire le memorie riempite da file, dentro il lavoro fermato il 22/12: **sì di Mirco, 24/12**. C2 parte quando queste e le memorie oltre 64 KiB sono nei file veri. In copia sono fatte dal 25/12.
+2. Riaprire le memorie riempite da file, dentro il lavoro fermato il 22/12: **sì di Mirco, 24/12**. Le memorie oltre 64 KiB sono nei file veri dal 25/12, di queste manca la terza parte (traduttore). Prima dei chip sulla FPGA (C4) anche il programma host deve saperle caricare: oggi rifiuta tutte e due. È un lavoro nuovo a 0 €, circa 3 giorni (stima di Claude), che può tardare 45 giorni.
 3. Solo dopo il 5,5× misurato, un sì ai 246 € delle FPGA (tetto 591 €).

@@ -129,7 +129,21 @@ def library(conf, W, lim, broken=None):
     source = [os.path.join(r4.RTL, 'fnx4.vlt'), *r4.FUORI, *(os.path.join(r4.RTL, n) for n in r4.NOSTRI),
               *(os.path.join(real_cores.RTL, n) for n in ('fnxs_exchange.sv', 'fnxs_send.sv', 'fnxs_receive.sv')),
               *(os.path.join(cores.RTL, n) for n in cores.OURS), *(os.path.join(SHELL_TESTS, n) for n in ('bench_top.sv', 'cores_top.sv'))]
-    if broken:
+    held = broken == 'held'                                                       # every register with a bit that can be held at 0 (stuck.py)
+    if held:
+        again = 'held', repr(sorted(par.items()))                                 # stuck.py asks for it at every question, and the text of the circuit is the same: 0.7 s each
+        if again in _LIB:
+            return _LIB[again]
+        FUNCTIONS.update({'r_hold': (None, [I, I]), 'r_wide': (I, [I]), 'r_one': (I, [I, I]), 'r_tell': (None, [I])})
+        import stuck
+        new, _ids, _free = stuck.instrumented(source)
+        for i, x in enumerate(source):
+            if os.path.basename(x) in new:
+                source[i] = os.path.join(BUILD, 'held', os.path.basename(x))
+                patches.write(source[i], new[os.path.basename(x)])
+        source.insert(1, os.path.join(BUILD, 'held', 'f2x_stuck.sv'))
+        patches.write(source[1], stuck.PACKAGE)
+    elif broken:
         path, *change = BROKEN[broken]
         i = next(i for i, x in enumerate(source) if os.path.basename(x) == os.path.basename(path))
         text = patches.patched(source[i], list(zip(change[::2], change[1::2])))
@@ -154,7 +168,7 @@ def library(conf, W, lim, broken=None):
         obj = os.path.join(model, 'obj')
         if not os.path.exists(os.path.join(obj, 'done')):
             shutil.rmtree(obj, ignore_errors=True)
-            r4._esegui(['verilator', '--cc', '--build', '-j', '2', '--Mdir', obj, '--top-module', 'cores_top', '-Wno-fatal', '--x-assign', 'unique', '--x-initial', 'unique', *(['--coverage-toggle', '--coverage-underscore', '--coverage-max-width', '4096'] if moved else []),
+            r4._esegui(['verilator', '--cc', '--build', '-j', '2', '--Mdir', obj, '--top-module', 'cores_top', '-Wno-fatal', *(['-Wno-ENUMVALUE'] if held else []), '--x-assign', 'unique', '--x-initial', 'unique', *(['--coverage-toggle', '--coverage-underscore', '--coverage-max-width', '4096'] if moved else []),
                         *(f'-G{k}={v}' if k != 'SENZA_MEM' else f"-G{k}=2048'h{v:x}" for k, v in par.items()), f'-I{real_cores.RTL}', '-CFLAGS', '-fPIC -O2', *source])
             open(os.path.join(obj, 'done'), 'w').close()
         if not os.path.exists(lib):
@@ -163,11 +177,13 @@ def library(conf, W, lim, broken=None):
             for c in c_files:
                 objects.append(os.path.join(folder, os.path.basename(c)[:-1] + 'o'))
                 r4._esegui(['gcc', '-std=c11', '-O2', '-msse4.2', '-fPIC', '-Wall', '-Wextra', '-Werror', '-I', cores.SDK, '-include', os.path.join(SHELL_TESTS, 'cores_redirect.h'), '-c', c, '-o', objects[-1]])
-            r4._esegui(['g++', '-std=c++17', '-O2', '-msse4.2', '-shared', '-fPIC', *(['-DF2X_MOVED'] if moved else []), '-I', obj, '-I', inc, '-I', os.path.join(inc, 'vltstd'), '-I', SHELL_TESTS, '-I', HOST, '-I', bench,
+            r4._esegui(['g++', '-std=c++17', '-O2', '-msse4.2', '-shared', '-fPIC', *(['-DF2X_MOVED'] if moved else []), *(['-DF2X_STUCK'] if held else []), '-I', obj, '-I', inc, '-I', os.path.join(inc, 'vltstd'), '-I', SHELL_TESTS, '-I', HOST, '-I', bench,
                         '-I', cores.SDK, os.path.join(ROOT, 'bench', 'replay_bench.cpp'), *objects, os.path.join(obj, 'Vcores_top__ALL.a'), os.path.join(obj, 'libverilated.a'),
                         '-Wl,-Bsymbolic', '-pthread', '-latomic', '-o', lib + '.tmp'])
             os.replace(lib + '.tmp', lib)
     _LIB[key] = real_cores.motore4.tipi(ctypes.CDLL(lib), FUNCTIONS)
+    if held:
+        _LIB[again] = _LIB[key]
     return _LIB[key]
 
 
@@ -188,14 +204,14 @@ class Recorded:
         m = self.m = real_cores.machine(doc, code, c, seed if bus is None else bus)               # bus: other times of the bus
         self.car, self.n = m.car, m.p.F
         index = lambda x: -1 if x == 'host' else x                             # noqa: E731
-        self.sizes = dict(fpgas=m.p.F, vcycles=0, period=m.p.vcpl, lines=max((len(x['voci']) + 31) // 32 for x in m.p.lotti), copies=m.p.Q,
+        self.sizes = dict(fpgas=m.p.F, vcycles=0, period=m.p.vcpl, lines=max((len(x['voci']) + 31) // 32 for x in m.p.lotti), copies=m.p.Q, lots=len(m.p.lotti), words=max((len(x) % 4096 for x in code.values()), default=0),        # 4,096 words, the most, leave bits 0-11 of the length at 0
                           received=max(sum(index(x['a']) == f for x in m.p.lotti) for f in range(m.p.F)), sent=max(sum(index(x['da']) == f for x in m.p.lotti) for f in range(m.p.F)))
         self.mask = 0xFFFF if kind == 'stop' else r.choice([0, 0, 0xFFFF]) if m.p.ferma else 0
         m.v.v_longer(2 * m.p.vcpl * vcycles if m.p.vcpl > 20000 else 0)         # core-v4 stops waiting after 40,000 cycles for each Vcycle
         m.corsa(vcycles, ingressi=prove4.ingressi(m, seed), maschera=self.mask)
         m.svuota()
         self.asked, self.done = vcycles, m.fatti
-        self.sizes.update(vcycles=m.fatti, stopped_after=m.fatti if m.fatti < vcycles else 0, delivery=max(map(len, m.car.consegna.values()), default=0), collection=max(map(len, m.car.raccolta.values()), default=0),
+        self.sizes.update(vcycles=m.fatti, stopped_after=m.fatti if m.fatti < vcycles else 0, by_number=m.fatti if m.fatti == vcycles else 0, delivery=max(map(len, m.car.consegna.values()), default=0), collection=max(map(len, m.car.raccolta.values()), default=0),
                           lines_in=max(sum(x.righe * m.p.Q for x in m.car.arrivi[f]) for f in range(m.p.F)), lines_out=max(sum(x.righe * m.p.Q for x in m.car.partenze[f]) for f in range(m.p.F)))
         self.busy = [f for f in range(self.n) if m.car.arrivi[f] or m.car.partenze[f]]          # the others have nothing to exchange: they cannot be the real one
         self.path = os.path.join(folder, f'{kind}-{seed}-{n}.fnxr')

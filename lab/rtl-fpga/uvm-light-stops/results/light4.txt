@@ -1,0 +1,32 @@
+== ratio between the machines 1.768
+
+1 agents, 5 pairs | UVM here, us per cycle: old 0.534, new 0.471; new / old, pair by pair: median 0.868 [0.866 0.914], gain 13.2%
+  middle: engine 5.5x, reader of uvm-ring-sum 4.452-5.197, needs 4.895x, room 1.296 us | lighter 4.490-5.250, needs 4.856x, room 1.390 us
+  worst: engine 5.5x, reader of uvm-ring-sum 4.432-5.169, needs 4.917x, room 1.244 us | lighter 4.458-5.206, needs 4.889x, room 1.310 us
+
+8 agents, 5 pairs | UVM here, us per cycle: old 0.845, new 0.688; new / old, pair by pair: median 0.817 [0.795 0.832], gain 18.3%
+  middle: engine 5.5x, reader of uvm-ring-sum 4.268-5.520, needs 5.107x, room 0.810 us | lighter 4.346-5.642, needs 5.013x, room 1.022 us
+  worst: engine 5.5x, reader of uvm-ring-sum 4.234-5.469, needs 5.151x, room 0.713 us | lighter 4.310-5.588, needs 5.056x, room 0.924 us
+
+22 agents, 5 pairs | UVM here, us per cycle: old 1.232, new 0.975; new / old, pair by pair: median 0.790 [0.787 0.805], gain 21.0%
+  middle: engine 5.5x, reader of uvm-ring-sum 4.041-5.848, needs 5.432x, room 0.132 us | lighter 4.161-6.109, needs 5.251x, room 0.503 us
+  worst: engine 5.5x, reader of uvm-ring-sum 4.017-5.517, needs 5.472x, room 0.054 us | lighter 4.131-5.752, needs 5.294x, room 0.413 us
+
+light4.sh: SAME: 12 cases in light4.py and in light4.sh
+
+== ratio between the machines 1.92
+
+1 agents, 5 pairs | UVM here, us per cycle: old 0.534, new 0.471; new / old, pair by pair: median 0.868 [0.866 0.914], gain 13.2%
+  middle: engine 5.5x, reader of uvm-ring-sum 4.428-5.164, needs 4.921x, room 1.235 us | lighter 4.469-5.220, needs 4.878x, room 1.337 us
+  worst: engine 5.5x, reader of uvm-ring-sum 4.406-5.134, needs 4.944x, room 1.178 us | lighter 4.434-5.173, needs 4.914x, room 1.250 us
+
+8 agents, 5 pairs | UVM here, us per cycle: old 0.845, new 0.688; new / old, pair by pair: median 0.817 [0.795 0.832], gain 18.3%
+  middle: engine 5.5x, reader of uvm-ring-sum 4.232-5.464, needs 5.152x, room 0.710 us | lighter 4.315-5.594, needs 5.049x, room 0.940 us
+  worst: engine 5.5x, reader of uvm-ring-sum 4.196-5.410, needs 5.201x, room 0.605 us | lighter 4.277-5.536, needs 5.096x, room 0.834 us
+
+22 agents, 5 pairs | UVM here, us per cycle: old 1.232, new 0.975; new / old, pair by pair: median 0.790 [0.787 0.805], gain 21.0%
+  middle: engine 5.5x, reader of uvm-ring-sum 3.994-5.748, needs 5.510x, room -0.019 us | lighter 4.121-6.023, needs 5.308x, room 0.383 us
+  worst: engine 5.5x, reader of uvm-ring-sum 3.969-5.419, needs 5.554x, room -0.104 us | lighter 4.090-5.666, needs 5.356x, room 0.286 us
+
+light4.sh: SAME: 12 cases in light4.py and in light4.sh
+

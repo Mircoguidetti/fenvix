@@ -1,213 +1,345 @@
 # Written by moved.py: the bits of the circuit that no replay moves (up and down, in one core at least). A fault that acts only through them is not seen.
-# file signal: bits    ([*]: the same for every place of an array)
-exchange_ocl_tap.sv c_wd: 30
-exchange_ocl_tap.sv m_araddr: 9 25-26
+# file signal: bits    (counted after the reset; a register written once in a run counts as not moved even if it takes different values from program to program; arrays above 4,096 bits are not counted)
+exchange_ocl_tap.sv ahead: 0-1
+exchange_ocl_tap.sv c_wd: 3 7 10 12-16 25-31
+exchange_ocl_tap.sv m_araddr: 0-1 5-31
 exchange_ocl_tap.sv m_arready: all
-exchange_ocl_tap.sv m_awaddr: 9 19
+exchange_ocl_tap.sv m_arvalid: all
+exchange_ocl_tap.sv m_awaddr: 0-1 9-31
 exchange_ocl_tap.sv m_awready: all
+exchange_ocl_tap.sv m_awvalid: all
+exchange_ocl_tap.sv m_bready: all
 exchange_ocl_tap.sv m_bresp: 0-1
 exchange_ocl_tap.sv m_bvalid: all
 exchange_ocl_tap.sv m_rdata: 0-31
+exchange_ocl_tap.sv m_rready: all
 exchange_ocl_tap.sv m_rresp: 0-1
 exchange_ocl_tap.sv m_rvalid: all
-exchange_ocl_tap.sv m_wdata: 30
+exchange_ocl_tap.sv m_wdata: 3 7 10 12-16 25-31
 exchange_ocl_tap.sv m_wready: all
 exchange_ocl_tap.sv m_wstrb: 0-3
+exchange_ocl_tap.sv m_wvalid: all
 exchange_ocl_tap.sv own_r: all
 exchange_ocl_tap.sv own_w: all
-exchange_ocl_tap.sv s_araddr: 9
-exchange_ocl_tap.sv s_awaddr: 9
+exchange_ocl_tap.sv rst: all
+exchange_ocl_tap.sv s_araddr: 0-1 5-31
+exchange_ocl_tap.sv s_awaddr: 0-1 9-31
 exchange_ocl_tap.sv s_bready: all
+exchange_ocl_tap.sv s_bresp: 0-1
+exchange_ocl_tap.sv s_rdata: 3 5 7-10 13 15-16 20-21 23-24 27-29 31
 exchange_ocl_tap.sv s_rready: all
+exchange_ocl_tap.sv s_rresp: 0-1
+exchange_ocl_tap.sv s_wdata: 3 7 10 12-16 25-31
 exchange_ocl_tap.sv s_wstrb: 0-3
-exchange_shell.sv c_wd: 30
+exchange_shell.sv c_wd: 3 7 10 12-16 25-31
+exchange_shell.sv cl_ocl_bresp: 0-1
+exchange_shell.sv cl_ocl_rdata: 3 5 7-10 13 15-16 20-21 23-24 27-29 31
+exchange_shell.sv cl_ocl_rresp: 0-1
+exchange_shell.sv cl_sh_pcim_araddr: 0-5 21-63
+exchange_shell.sv cl_sh_pcim_arburst: 0-1
 exchange_shell.sv cl_sh_pcim_arcache: 0-3
+exchange_shell.sv cl_sh_pcim_arid: 5-15
+exchange_shell.sv cl_sh_pcim_arlen: 6-7
 exchange_shell.sv cl_sh_pcim_arlock: all
 exchange_shell.sv cl_sh_pcim_arprot: 0-2
 exchange_shell.sv cl_sh_pcim_arqos: 0-3
+exchange_shell.sv cl_sh_pcim_arsize: 0-2
 exchange_shell.sv cl_sh_pcim_aruser: 0-54
+exchange_shell.sv cl_sh_pcim_awaddr: 0-2 25-63
+exchange_shell.sv cl_sh_pcim_awburst: 0-1
 exchange_shell.sv cl_sh_pcim_awcache: 0-3
+exchange_shell.sv cl_sh_pcim_awid: 0-15
+exchange_shell.sv cl_sh_pcim_awlen: 6-7
 exchange_shell.sv cl_sh_pcim_awlock: all
 exchange_shell.sv cl_sh_pcim_awprot: 0-2
 exchange_shell.sv cl_sh_pcim_awqos: 0-3
+exchange_shell.sv cl_sh_pcim_awsize: 0-2
 exchange_shell.sv cl_sh_pcim_awuser: 0-54
 exchange_shell.sv cl_sh_pcim_bready: all
 exchange_shell.sv cl_sh_pcim_rready: all
 exchange_shell.sv cl_sh_pcim_wid: 0-15
 exchange_shell.sv cl_sh_pcim_wuser: 0-63
-exchange_shell.sv m_araddr: 38
+exchange_shell.sv cr_lotto: 9-15
+exchange_shell.sv m_araddr: 0-5 21-63
 exchange_shell.sv m_arburst: 0-1
 exchange_shell.sv m_arid: 5-15
+exchange_shell.sv m_arlen: 6-7
 exchange_shell.sv m_arsize: 0-2
-exchange_shell.sv m_awaddr: 33 38
+exchange_shell.sv m_awaddr: 0-2 25-63
 exchange_shell.sv m_awburst: 0-1
 exchange_shell.sv m_awid: 0-15
+exchange_shell.sv m_awlen: 6-7
 exchange_shell.sv m_awsize: 0-2
+exchange_shell.sv m_bid: 0-15
 exchange_shell.sv m_bready: all
+exchange_shell.sv m_bresp: 0-1
+exchange_shell.sv m_rid: 5-15
 exchange_shell.sv m_rready: all
-exchange_shell.sv m_wstrb: 0-7
-exchange_shell.sv ocl_araddr: 9 25-26
+exchange_shell.sv m_rresp: 0-1
+exchange_shell.sv ocl_araddr: 0-1 5-31
 exchange_shell.sv ocl_arready: all
-exchange_shell.sv ocl_awaddr: 9 19
+exchange_shell.sv ocl_arvalid: all
+exchange_shell.sv ocl_awaddr: 0-1 9-31
 exchange_shell.sv ocl_awready: all
+exchange_shell.sv ocl_awvalid: all
+exchange_shell.sv ocl_bready: all
 exchange_shell.sv ocl_bresp: 0-1
 exchange_shell.sv ocl_bvalid: all
-exchange_shell.sv ocl_cl_araddr: 9
-exchange_shell.sv ocl_cl_awaddr: 9
+exchange_shell.sv ocl_cl_araddr: 0-1 5-31
+exchange_shell.sv ocl_cl_awaddr: 0-1 9-31
 exchange_shell.sv ocl_cl_bready: all
 exchange_shell.sv ocl_cl_rready: all
+exchange_shell.sv ocl_cl_wdata: 3 7 10 12-16 25-31
 exchange_shell.sv ocl_cl_wstrb: 0-3
 exchange_shell.sv ocl_rdata: 0-31
+exchange_shell.sv ocl_rready: all
 exchange_shell.sv ocl_rresp: 0-1
 exchange_shell.sv ocl_rvalid: all
-exchange_shell.sv ocl_wdata: 30
+exchange_shell.sv ocl_wdata: 3 7 10 12-16 25-31
 exchange_shell.sv ocl_wready: all
 exchange_shell.sv ocl_wstrb: 0-3
+exchange_shell.sv ocl_wvalid: all
+exchange_shell.sv rst: all
 exchange_shell.sv rst_n: all
+exchange_shell.sv rx_k: 9-31
+exchange_shell.sv rx_lotto: 6-15
 exchange_shell.sv rx_pronto: all
 exchange_shell.sv sh_cl_pcim_bid: 0-15
 exchange_shell.sv sh_cl_pcim_bresp: 0-1
-fnx4_consegna.sv ca[1][10]: 9 11
-fnx4_consegna.sv ca[1][11]: 9-10
-fnx4_consegna.sv ca[1][4]: 9
-fnx4_consegna.sv ca[1][6]: 9 11
-fnx4_consegna.sv ca[1][7]: 9
-fnx4_consegna.sv ca[1][8]: 10
-fnx4_consegna.sv ca[1][9]: 9 11
-fnx4_consegna.sv ca[2][11]: 9-10
-fnx4_consegna.sv ca[2][6]: 11
-fnx4_consegna.sv ca[2][7]: 9
-fnx4_consegna.sv cw_a[11]: 9-10
-fnx4_consegna.sv cw_a[6]: 11
-fnx4_consegna.sv cw_a[7]: 9
-fnx4_consegna.sv d_capo[0]: 0
-fnx4_consegna.sv d_capo[10]: 0 2 8-10 15
-fnx4_consegna.sv d_capo[11]: 0 2 9 11 15
-fnx4_consegna.sv d_capo[12]: 0 2 8-9 11 15
-fnx4_consegna.sv d_capo[13]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[14]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[15]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[16]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[17]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[18]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[19]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[1]: 0 8-9
-fnx4_consegna.sv d_capo[20]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[21]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[22]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[23]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[24]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[25]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[26]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[27]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[28]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[29]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[2]: 0 9
-fnx4_consegna.sv d_capo[30]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[31]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[32]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[33]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[34]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[35]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[36]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[37]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[38]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[39]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[3]: 0 9
-fnx4_consegna.sv d_capo[40]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[41]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[42]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[43]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[44]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[45]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[46]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[47]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[48]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[49]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[4]: 0 2 8-9
-fnx4_consegna.sv d_capo[50]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[51]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[52]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[53]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[54]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[55]: 0 2 4 8-11 13-15 17-18 22
-fnx4_consegna.sv d_capo[56]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[57]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[58]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[59]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[5]: 0 2 8-9 15
-fnx4_consegna.sv d_capo[60]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[61]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[62]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[63]: 0 2 4 8-15 17-18 22
-fnx4_consegna.sv d_capo[6]: 0 2 4 9 13 15
-fnx4_consegna.sv d_capo[7]: 0 2 4 9 11 15
-fnx4_consegna.sv d_capo[8]: 0 2 8-10 15
-fnx4_consegna.sv d_capo[9]: 0 2 9 15
-fnx4_consegna.sv d_forma[0]: 18
-fnx4_consegna.sv d_forma[10]: 6 18 26 28-31 35-36 49 51
-fnx4_consegna.sv d_forma[11]: 6 18 26 29-31 35-36 49 51
-fnx4_consegna.sv d_forma[12]: 6 18 26 28-31 35-36 44 49 51
-fnx4_consegna.sv d_forma[13]: 6 8 10 12 15 17-18 20 22-23 26 28-31 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[14]: 5-6 8 10 12 15 17-18 20 22-23 26 28-31 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[15]: 4-6 8 10 12 15 17-18 20 22-23 26 28-31 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[16]: 6 8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[17]: 6 8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[18]: 6 8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[19]: 4 6 8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[1]: 18
-fnx4_consegna.sv d_forma[20]: 6 8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[21]: 6 8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[22]: 5-6 8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[23]: 4-6 8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[24]: 6-8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[25]: 6-8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[26]: 6-8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[27]: 4 6-8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[28]: 6-8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[29]: 6-8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[2]: 18
-fnx4_consegna.sv d_forma[30]: 5-8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[31]: 4-8 10 12 15 17-18 20 22-23 26 28-32 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[32]: 6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[33]: 6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[34]: 6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[35]: 4 6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[36]: 6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[37]: 6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[38]: 5-6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[39]: 4-6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[3]: 18
-fnx4_consegna.sv d_forma[40]: 6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[41]: 6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[42]: 6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[43]: 4 6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[44]: 6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[45]: 6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[46]: 5-6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[47]: 4-6 8 10 12 15 17-18 20 22-23 26 28-31 33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[48]: 6 8 10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[49]: 6 8 10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[4]: 18 28-29 35
-fnx4_consegna.sv d_forma[50]: 6 8 10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[51]: 4 6 8 10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[52]: 6 8 10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[53]: 6 8 10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[54]: 5-6 8 10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[55]: 4-6 8 10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[56]: 6-8 10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[57]: 4 6-10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[58]: 5-10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[59]: 4-10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[5]: 6 18 26 29-30 35-36 49 51
-fnx4_consegna.sv d_forma[60]: 6-10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[61]: 4 6-10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[62]: 5-10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[63]: 4-10 12 15 17-18 20 22-23 26 28-33 35-36 40 42 44 49 51-53 56-59
-fnx4_consegna.sv d_forma[6]: 6 18 26 28-30 35-36 49 51
-fnx4_consegna.sv d_forma[7]: 6 18 26 29-31 35-36 49 51
-fnx4_consegna.sv d_forma[8]: 6 18 26 29-31 35-36 49 51
-fnx4_consegna.sv d_forma[9]: 6 18 26 29-31 35-36 49 51
+exchange_shell.sv sh_cl_pcim_rid: 5-15
+exchange_shell.sv sh_cl_pcim_rresp: 0-1
+exchange_shell.sv tx_k: 9-31
+exchange_shell.sv tx_lotto: 10-15
+exchange_skid.sv rst: all
+fnx4_consegna.sv ca[1][0]: 9-11
+fnx4_consegna.sv ca[1][10]: 9-11
+fnx4_consegna.sv ca[1][11]: 9-11
+fnx4_consegna.sv ca[1][1]: 9-11
+fnx4_consegna.sv ca[1][2]: 9-11
+fnx4_consegna.sv ca[1][3]: 9-11
+fnx4_consegna.sv ca[1][4]: 9-11
+fnx4_consegna.sv ca[1][5]: 9-11
+fnx4_consegna.sv ca[1][6]: 9-11
+fnx4_consegna.sv ca[1][7]: 9-11
+fnx4_consegna.sv ca[1][8]: 9-11
+fnx4_consegna.sv ca[1][9]: 9-11
+fnx4_consegna.sv ca[2][0]: 9-11
+fnx4_consegna.sv ca[2][10]: 9-11
+fnx4_consegna.sv ca[2][11]: 9-11
+fnx4_consegna.sv ca[2][1]: 9-11
+fnx4_consegna.sv ca[2][2]: 9-11
+fnx4_consegna.sv ca[2][3]: 9-11
+fnx4_consegna.sv ca[2][4]: 9-11
+fnx4_consegna.sv ca[2][5]: 9-11
+fnx4_consegna.sv ca[2][6]: 9-11
+fnx4_consegna.sv ca[2][7]: 9-11
+fnx4_consegna.sv ca[2][8]: 9-11
+fnx4_consegna.sv ca[2][9]: 9-11
+fnx4_consegna.sv cr_lotto: 9-15
+fnx4_consegna.sv cw_a[0]: 9-11
+fnx4_consegna.sv cw_a[10]: 9-11
+fnx4_consegna.sv cw_a[11]: 9-11
+fnx4_consegna.sv cw_a[1]: 9-11
+fnx4_consegna.sv cw_a[2]: 9-11
+fnx4_consegna.sv cw_a[3]: 9-11
+fnx4_consegna.sv cw_a[4]: 9-11
+fnx4_consegna.sv cw_a[5]: 9-11
+fnx4_consegna.sv cw_a[6]: 9-11
+fnx4_consegna.sv cw_a[7]: 9-11
+fnx4_consegna.sv cw_a[8]: 9-11
+fnx4_consegna.sv cw_a[9]: 9-11
+fnx4_consegna.sv d_capo[0]: 14-23
+fnx4_consegna.sv d_capo[10]: 3 7 13-23
+fnx4_consegna.sv d_capo[11]: 3 5-7 13-23
+fnx4_consegna.sv d_capo[12]: 0 3 5-7 14-23
+fnx4_consegna.sv d_capo[13]: 0 3 5-7 10 13-23
+fnx4_consegna.sv d_capo[14]: 0 3 5-7 10 12-23
+fnx4_consegna.sv d_capo[15]: 0 3 5-7 10 13-23
+fnx4_consegna.sv d_capo[16]: 7 10-11 14-23
+fnx4_consegna.sv d_capo[17]: 3 5-7 13-23
+fnx4_consegna.sv d_capo[18]: 3 5-7 13-23
+fnx4_consegna.sv d_capo[19]: 3 5-7 13-23
+fnx4_consegna.sv d_capo[1]: 3 13-23
+fnx4_consegna.sv d_capo[20]: 3 5-7 9 14-23
+fnx4_consegna.sv d_capo[21]: 3 5-7 10 14-23
+fnx4_consegna.sv d_capo[22]: 3 5-7 10 13-23
+fnx4_consegna.sv d_capo[23]: 3 5-7 10 13-23
+fnx4_consegna.sv d_capo[24]: 0 2-3 5-6 9-10 14 16-23
+fnx4_consegna.sv d_capo[25]: 3-7 13-23
+fnx4_consegna.sv d_capo[26]: 3-7 13-23
+fnx4_consegna.sv d_capo[27]: 3-7 13-23
+fnx4_consegna.sv d_capo[28]: 3-7 14-23
+fnx4_consegna.sv d_capo[29]: 3-7 10-11 14-23
+fnx4_consegna.sv d_capo[2]: 6 13-23
+fnx4_consegna.sv d_capo[30]: 3-7 10 13-23
+fnx4_consegna.sv d_capo[31]: 3-7 10 13-23
+fnx4_consegna.sv d_capo[32]: 1-2 5 7 10-11 14-15 17-23
+fnx4_consegna.sv d_capo[33]: 1-7 12 14-23
+fnx4_consegna.sv d_capo[34]: 1-7 14-23
+fnx4_consegna.sv d_capo[35]: 1-7 14-23
+fnx4_consegna.sv d_capo[36]: 1-7 14-23
+fnx4_consegna.sv d_capo[37]: 1-7 10-11 14-23
+fnx4_consegna.sv d_capo[38]: 1-7 10 12-23
+fnx4_consegna.sv d_capo[39]: 1-7 10 13-23
+fnx4_consegna.sv d_capo[3]: 6 14-23
+fnx4_consegna.sv d_capo[40]: 0 2 6-7 15-23
+fnx4_consegna.sv d_capo[41]: 2-7 9-10 12 14-23
+fnx4_consegna.sv d_capo[42]: 2-7 10 14-23
+fnx4_consegna.sv d_capo[43]: 2-7 14-23
+fnx4_consegna.sv d_capo[44]: 2-7 14-23
+fnx4_consegna.sv d_capo[45]: 2-7 9 11 14-23
+fnx4_consegna.sv d_capo[46]: 2-7 12-23
+fnx4_consegna.sv d_capo[47]: 2-7 10 13-23
+fnx4_consegna.sv d_capo[48]: 2-4 10-11 13-15 17-23
+fnx4_consegna.sv d_capo[49]: 2-7 10-11 14-23
+fnx4_consegna.sv d_capo[4]: 14-23
+fnx4_consegna.sv d_capo[50]: 2-7 10 14-23
+fnx4_consegna.sv d_capo[51]: 2-7 14-23
+fnx4_consegna.sv d_capo[52]: 2-7 14-23
+fnx4_consegna.sv d_capo[53]: 2-7 14-23
+fnx4_consegna.sv d_capo[54]: 2-7 13-23
+fnx4_consegna.sv d_capo[55]: 2-7 10 13-23
+fnx4_consegna.sv d_capo[56]: 0 2-3 5 7 10 13-14 16-23
+fnx4_consegna.sv d_capo[57]: 0-23
+fnx4_consegna.sv d_capo[58]: 0-23
+fnx4_consegna.sv d_capo[59]: 0-23
+fnx4_consegna.sv d_capo[5]: 3 5-7 12 14-23
+fnx4_consegna.sv d_capo[60]: 0-23
+fnx4_consegna.sv d_capo[61]: 0-23
+fnx4_consegna.sv d_capo[62]: 0-23
+fnx4_consegna.sv d_capo[63]: 0-23
+fnx4_consegna.sv d_capo[6]: 12 14-23
+fnx4_consegna.sv d_capo[7]: 14-23
+fnx4_consegna.sv d_capo[8]: 15-23
+fnx4_consegna.sv d_capo[9]: 3 13-23
+fnx4_consegna.sv d_forma[0]: 2-19 21 24-43 47-48 54-59
+fnx4_consegna.sv d_forma[10]: 2 8-27 33-35 37-43 45-59
+fnx4_consegna.sv d_forma[11]: 0-1 9-27 31-35 37-43 45-59
+fnx4_consegna.sv d_forma[12]: 0-3 6 8-28 30-59
+fnx4_consegna.sv d_forma[13]: 0-2 6 8-59
+fnx4_consegna.sv d_forma[14]: 0-3 5-6 8-59
+fnx4_consegna.sv d_forma[15]: 0-2 4-6 8-59
+fnx4_consegna.sv d_forma[16]: 1-6 9-59
+fnx4_consegna.sv d_forma[17]: 0-2 5-6 9-59
+fnx4_consegna.sv d_forma[18]: 0-3 5-6 9-59
+fnx4_consegna.sv d_forma[19]: 0-2 4-6 9-59
+fnx4_consegna.sv d_forma[1]: 5-7 9-27 31-34 36-43 46-59
+fnx4_consegna.sv d_forma[20]: 0-4 9-59
+fnx4_consegna.sv d_forma[21]: 0-2 9-59
+fnx4_consegna.sv d_forma[22]: 0-3 5 9-59
+fnx4_consegna.sv d_forma[23]: 0-2 4-5 9-59
+fnx4_consegna.sv d_forma[24]: 0-5 7 9-59
+fnx4_consegna.sv d_forma[25]: 0-2 5 7 9-59
+fnx4_consegna.sv d_forma[26]: 0-3 5 7 9-59
+fnx4_consegna.sv d_forma[27]: 0-2 4-5 7 9-59
+fnx4_consegna.sv d_forma[28]: 0-4 6-7 9-59
+fnx4_consegna.sv d_forma[29]: 0-2 6-7 9-59
+fnx4_consegna.sv d_forma[2]: 1-2 6-27 31-34 36-43 46-59
+fnx4_consegna.sv d_forma[30]: 0-3 5-7 9-59
+fnx4_consegna.sv d_forma[31]: 0-2 4-7 9-59
+fnx4_consegna.sv d_forma[32]: 1-8 10-59
+fnx4_consegna.sv d_forma[33]: 0-2 5-8 10-59
+fnx4_consegna.sv d_forma[34]: 0-3 5-8 10-59
+fnx4_consegna.sv d_forma[35]: 0-2 4-8 10-59
+fnx4_consegna.sv d_forma[36]: 0-4 7-8 10-59
+fnx4_consegna.sv d_forma[37]: 0-2 7-8 10-59
+fnx4_consegna.sv d_forma[38]: 0-3 5 7-8 10-59
+fnx4_consegna.sv d_forma[39]: 0-2 4-5 7-8 10-59
+fnx4_consegna.sv d_forma[3]: 0 7-27 31-34 36-43 46-59
+fnx4_consegna.sv d_forma[40]: 0-5 8 10-59
+fnx4_consegna.sv d_forma[41]: 0-2 5 8 10-59
+fnx4_consegna.sv d_forma[42]: 0-3 5 8 10-59
+fnx4_consegna.sv d_forma[43]: 0-2 4-5 8 10-59
+fnx4_consegna.sv d_forma[44]: 0-4 6 8 10-59
+fnx4_consegna.sv d_forma[45]: 0-2 6 8 10-59
+fnx4_consegna.sv d_forma[46]: 0-3 5-6 8 10-59
+fnx4_consegna.sv d_forma[47]: 0-2 4-6 8 10-59
+fnx4_consegna.sv d_forma[48]: 1-6 8 10-59
+fnx4_consegna.sv d_forma[49]: 0-2 5-6 8 10-59
+fnx4_consegna.sv d_forma[4]: 2-3 7-27 32-35 37-43 47-59
+fnx4_consegna.sv d_forma[50]: 0-3 5-6 8 10-59
+fnx4_consegna.sv d_forma[51]: 0-2 4-6 8 10-59
+fnx4_consegna.sv d_forma[52]: 0-4 8 10-59
+fnx4_consegna.sv d_forma[53]: 0-2 8 10-59
+fnx4_consegna.sv d_forma[54]: 0-3 5 8 10-59
+fnx4_consegna.sv d_forma[55]: 0-2 4-5 8 10-59
+fnx4_consegna.sv d_forma[56]: 0-5 7-8 10-59
+fnx4_consegna.sv d_forma[57]: 0-59
+fnx4_consegna.sv d_forma[58]: 0-59
+fnx4_consegna.sv d_forma[59]: 0-59
+fnx4_consegna.sv d_forma[5]: 0-1 7-27 32-34 37-43 46-59
+fnx4_consegna.sv d_forma[60]: 0-59
+fnx4_consegna.sv d_forma[61]: 0-59
+fnx4_consegna.sv d_forma[62]: 0-59
+fnx4_consegna.sv d_forma[63]: 0-59
+fnx4_consegna.sv d_forma[6]: 1-2 7-27 32-34 37-43 46-59
+fnx4_consegna.sv d_forma[7]: 1 7-27 32-43 46-59
+fnx4_consegna.sv d_forma[8]: 1-4 8-27 33-34 36-43 46-59
+fnx4_consegna.sv d_forma[9]: 0 8-27 29 33-34 36-43 46-59
+fnx4_consegna.sv deve[0]: 1-2
+fnx4_consegna.sv deve[10]: 1-2
+fnx4_consegna.sv deve[11]: 1-2
+fnx4_consegna.sv deve[12]: 1-2
+fnx4_consegna.sv deve[13]: 1-2
+fnx4_consegna.sv deve[14]: 1-2
+fnx4_consegna.sv deve[15]: 1-2
+fnx4_consegna.sv deve[16]: 1-2
+fnx4_consegna.sv deve[17]: 1-2
+fnx4_consegna.sv deve[18]: 1-2
+fnx4_consegna.sv deve[19]: 1-2
+fnx4_consegna.sv deve[1]: 1-2
+fnx4_consegna.sv deve[20]: 1-2
+fnx4_consegna.sv deve[21]: 1-2
+fnx4_consegna.sv deve[22]: 1-2
+fnx4_consegna.sv deve[23]: 1-2
+fnx4_consegna.sv deve[24]: 1-2
+fnx4_consegna.sv deve[25]: 1-2
+fnx4_consegna.sv deve[26]: 1-2
+fnx4_consegna.sv deve[27]: 1-2
+fnx4_consegna.sv deve[28]: 1-2
+fnx4_consegna.sv deve[29]: 1-2
+fnx4_consegna.sv deve[2]: 1-2
+fnx4_consegna.sv deve[30]: 1-2
+fnx4_consegna.sv deve[31]: 1-2
+fnx4_consegna.sv deve[32]: 1-2
+fnx4_consegna.sv deve[33]: 1-2
+fnx4_consegna.sv deve[34]: 1-2
+fnx4_consegna.sv deve[35]: 1-2
+fnx4_consegna.sv deve[36]: 1-2
+fnx4_consegna.sv deve[37]: 1-2
+fnx4_consegna.sv deve[38]: 1-2
+fnx4_consegna.sv deve[39]: 1-2
+fnx4_consegna.sv deve[3]: 1-2
+fnx4_consegna.sv deve[40]: 1-2
+fnx4_consegna.sv deve[41]: 1-2
+fnx4_consegna.sv deve[42]: 1-2
+fnx4_consegna.sv deve[43]: 1-2
+fnx4_consegna.sv deve[44]: 1-2
+fnx4_consegna.sv deve[45]: 1-2
+fnx4_consegna.sv deve[46]: 1-2
+fnx4_consegna.sv deve[47]: 1-2
+fnx4_consegna.sv deve[48]: 1-2
+fnx4_consegna.sv deve[49]: 1-2
+fnx4_consegna.sv deve[4]: 1-2
+fnx4_consegna.sv deve[50]: 1-2
+fnx4_consegna.sv deve[51]: 1-2
+fnx4_consegna.sv deve[52]: 1-2
+fnx4_consegna.sv deve[53]: 1-2
+fnx4_consegna.sv deve[54]: 1-2
+fnx4_consegna.sv deve[55]: 1-2
+fnx4_consegna.sv deve[56]: 1-2
+fnx4_consegna.sv deve[57]: 1-2
+fnx4_consegna.sv deve[58]: 1-2
+fnx4_consegna.sv deve[59]: 1-2
+fnx4_consegna.sv deve[5]: 1-2
+fnx4_consegna.sv deve[60]: 1-2
+fnx4_consegna.sv deve[61]: 1-2
+fnx4_consegna.sv deve[62]: 1-2
+fnx4_consegna.sv deve[63]: 1-2
+fnx4_consegna.sv deve[6]: 1-2
+fnx4_consegna.sv deve[7]: 1-2
+fnx4_consegna.sv deve[8]: 1-2
+fnx4_consegna.sv deve[9]: 1-2
 fnx4_consegna.sv e_arrivo: all
 fnx4_consegna.sv g_deve[0].su: 1-2
 fnx4_consegna.sv g_deve[10].su: 1-2
@@ -273,120 +405,246 @@ fnx4_consegna.sv g_deve[6].su: 1-2
 fnx4_consegna.sv g_deve[7].su: 1-2
 fnx4_consegna.sv g_deve[8].su: 1-2
 fnx4_consegna.sv g_deve[9].su: 1-2
-fnx4_consegna.sv r_base[10]: 6 8
-fnx4_consegna.sv r_base[11]: 6 8
-fnx4_consegna.sv r_base[12]: 4 6 8
-fnx4_consegna.sv r_base[13]: 2 4 6-9
+fnx4_consegna.sv i_k: 9-31
+fnx4_consegna.sv j_ap: 9-31
+fnx4_consegna.sv q_max: 0-2
+fnx4_consegna.sv quanti[10]: 2
+fnx4_consegna.sv quanti[11]: 2
+fnx4_consegna.sv quanti[12]: 2
+fnx4_consegna.sv quanti[13]: 2
+fnx4_consegna.sv quanti[14]: 2
+fnx4_consegna.sv quanti[15]: 2
+fnx4_consegna.sv quanti[16]: 2
+fnx4_consegna.sv quanti[17]: 2
+fnx4_consegna.sv quanti[18]: 2
+fnx4_consegna.sv quanti[19]: 2
+fnx4_consegna.sv quanti[20]: 2
+fnx4_consegna.sv quanti[21]: 2
+fnx4_consegna.sv quanti[22]: 2
+fnx4_consegna.sv quanti[23]: 2
+fnx4_consegna.sv quanti[24]: 2
+fnx4_consegna.sv quanti[25]: 2
+fnx4_consegna.sv quanti[26]: 2
+fnx4_consegna.sv quanti[27]: 2
+fnx4_consegna.sv quanti[28]: 2
+fnx4_consegna.sv quanti[29]: 2
+fnx4_consegna.sv quanti[30]: 2
+fnx4_consegna.sv quanti[31]: 2
+fnx4_consegna.sv quanti[32]: 2
+fnx4_consegna.sv quanti[33]: 2
+fnx4_consegna.sv quanti[34]: 2
+fnx4_consegna.sv quanti[35]: 2
+fnx4_consegna.sv quanti[36]: 2
+fnx4_consegna.sv quanti[37]: 2
+fnx4_consegna.sv quanti[38]: 2
+fnx4_consegna.sv quanti[39]: 2
+fnx4_consegna.sv quanti[3]: 2
+fnx4_consegna.sv quanti[40]: 2
+fnx4_consegna.sv quanti[41]: 2
+fnx4_consegna.sv quanti[42]: 2
+fnx4_consegna.sv quanti[43]: 2
+fnx4_consegna.sv quanti[44]: 2
+fnx4_consegna.sv quanti[45]: 2
+fnx4_consegna.sv quanti[46]: 2
+fnx4_consegna.sv quanti[47]: 2
+fnx4_consegna.sv quanti[48]: 2
+fnx4_consegna.sv quanti[49]: 2
+fnx4_consegna.sv quanti[50]: 2
+fnx4_consegna.sv quanti[51]: 2
+fnx4_consegna.sv quanti[52]: 2
+fnx4_consegna.sv quanti[53]: 2
+fnx4_consegna.sv quanti[54]: 2
+fnx4_consegna.sv quanti[55]: 2
+fnx4_consegna.sv quanti[56]: 2
+fnx4_consegna.sv quanti[57]: 2
+fnx4_consegna.sv quanti[58]: 2
+fnx4_consegna.sv quanti[59]: 2
+fnx4_consegna.sv quanti[5]: 2
+fnx4_consegna.sv quanti[60]: 2
+fnx4_consegna.sv quanti[61]: 2
+fnx4_consegna.sv quanti[62]: 2
+fnx4_consegna.sv quanti[63]: 2
+fnx4_consegna.sv quanti[9]: 2
+fnx4_consegna.sv r_base[10]: 6-9
+fnx4_consegna.sv r_base[11]: 7-9
+fnx4_consegna.sv r_base[12]: 6-9
+fnx4_consegna.sv r_base[13]: 4 6-9
 fnx4_consegna.sv r_base[14]: 2-4 6-9
 fnx4_consegna.sv r_base[15]: 2-4 6-9
-fnx4_consegna.sv r_base[16]: 2 6-9
-fnx4_consegna.sv r_base[17]: 2 6-9
-fnx4_consegna.sv r_base[18]: 2 6-9
-fnx4_consegna.sv r_base[19]: 2 6-9
-fnx4_consegna.sv r_base[20]: 2 6-9
-fnx4_consegna.sv r_base[21]: 2 6-9
-fnx4_consegna.sv r_base[22]: 2-3 6-9
-fnx4_consegna.sv r_base[23]: 2-3 6-9
-fnx4_consegna.sv r_base[24]: 2 5-9
-fnx4_consegna.sv r_base[25]: 2 5-9
-fnx4_consegna.sv r_base[26]: 2 5-9
-fnx4_consegna.sv r_base[27]: 2 5-9
-fnx4_consegna.sv r_base[28]: 2 4-9
-fnx4_consegna.sv r_base[29]: 2 4-9
-fnx4_consegna.sv r_base[30]: 2-9
-fnx4_consegna.sv r_base[31]: 2-9
-fnx4_consegna.sv r_base[32]: 2 6-9
-fnx4_consegna.sv r_base[33]: 2 6-9
-fnx4_consegna.sv r_base[34]: 2 6-9
-fnx4_consegna.sv r_base[35]: 2 6-9
-fnx4_consegna.sv r_base[36]: 2 6-9
-fnx4_consegna.sv r_base[37]: 2 6-9
-fnx4_consegna.sv r_base[38]: 2-3 6-9
-fnx4_consegna.sv r_base[39]: 2-3 6-9
-fnx4_consegna.sv r_base[40]: 2 6-9
-fnx4_consegna.sv r_base[41]: 2 6-9
-fnx4_consegna.sv r_base[42]: 2 6-9
-fnx4_consegna.sv r_base[43]: 2 6-9
-fnx4_consegna.sv r_base[44]: 2 4 6-9
-fnx4_consegna.sv r_base[45]: 2 4 6-9
-fnx4_consegna.sv r_base[46]: 2-4 6-9
-fnx4_consegna.sv r_base[47]: 2-4 6-9
-fnx4_consegna.sv r_base[48]: 2 6-9
-fnx4_consegna.sv r_base[49]: 2 6-9
-fnx4_consegna.sv r_base[4]: 6
-fnx4_consegna.sv r_base[50]: 2 6-9
-fnx4_consegna.sv r_base[51]: 2 6-9
-fnx4_consegna.sv r_base[52]: 2 6-9
-fnx4_consegna.sv r_base[53]: 2 6-9
-fnx4_consegna.sv r_base[54]: 2-3 6-9
-fnx4_consegna.sv r_base[55]: 2-3 6-9
-fnx4_consegna.sv r_base[56]: 2 5-9
-fnx4_consegna.sv r_base[57]: 2 5-9
-fnx4_consegna.sv r_base[58]: 2-3 5-9
-fnx4_consegna.sv r_base[59]: 2-3 5-9
-fnx4_consegna.sv r_base[5]: 6 8
-fnx4_consegna.sv r_base[60]: 2 4-9
-fnx4_consegna.sv r_base[61]: 2 4-9
+fnx4_consegna.sv r_base[16]: 2-4 7-9
+fnx4_consegna.sv r_base[17]: 3-4 7-9
+fnx4_consegna.sv r_base[18]: 2-4 7-9
+fnx4_consegna.sv r_base[19]: 2-4 7-9
+fnx4_consegna.sv r_base[1]: 4-5 8-9
+fnx4_consegna.sv r_base[20]: 2 4 7-9
+fnx4_consegna.sv r_base[21]: 4 7-9
+fnx4_consegna.sv r_base[22]: 2-4 7-9
+fnx4_consegna.sv r_base[23]: 2-4 7-9
+fnx4_consegna.sv r_base[24]: 2-3 5 7-9
+fnx4_consegna.sv r_base[25]: 3 5 7-9
+fnx4_consegna.sv r_base[26]: 2-3 5 7-9
+fnx4_consegna.sv r_base[27]: 2-3 5 7-9
+fnx4_consegna.sv r_base[28]: 2 4-5 7-9
+fnx4_consegna.sv r_base[29]: 4-5 7-9
+fnx4_consegna.sv r_base[2]: 4-9
+fnx4_consegna.sv r_base[30]: 2-5 7-9
+fnx4_consegna.sv r_base[31]: 2-5 7-9
+fnx4_consegna.sv r_base[32]: 2-5 8-9
+fnx4_consegna.sv r_base[33]: 3-5 8-9
+fnx4_consegna.sv r_base[34]: 2-5 8-9
+fnx4_consegna.sv r_base[35]: 2-5 8-9
+fnx4_consegna.sv r_base[36]: 2 4-5 8-9
+fnx4_consegna.sv r_base[37]: 4-5 8-9
+fnx4_consegna.sv r_base[38]: 2-5 8-9
+fnx4_consegna.sv r_base[39]: 2-5 8-9
+fnx4_consegna.sv r_base[3]: 4-9
+fnx4_consegna.sv r_base[40]: 2-3 8-9
+fnx4_consegna.sv r_base[41]: 3 8-9
+fnx4_consegna.sv r_base[42]: 2-3 8-9
+fnx4_consegna.sv r_base[43]: 2-3 8-9
+fnx4_consegna.sv r_base[44]: 2 4 8-9
+fnx4_consegna.sv r_base[45]: 4 8-9
+fnx4_consegna.sv r_base[46]: 2-4 8-9
+fnx4_consegna.sv r_base[47]: 2-4 8-9
+fnx4_consegna.sv r_base[48]: 2-4 6 8-9
+fnx4_consegna.sv r_base[49]: 3-4 6 8-9
+fnx4_consegna.sv r_base[4]: 5-9
+fnx4_consegna.sv r_base[50]: 2-4 6 8-9
+fnx4_consegna.sv r_base[51]: 2-4 6 8-9
+fnx4_consegna.sv r_base[52]: 2 4 6 8-9
+fnx4_consegna.sv r_base[53]: 4 6 8-9
+fnx4_consegna.sv r_base[54]: 2-4 6 8-9
+fnx4_consegna.sv r_base[55]: 2-4 6 8-9
+fnx4_consegna.sv r_base[56]: 2-3 5-6 8-9
+fnx4_consegna.sv r_base[57]: 2-9
+fnx4_consegna.sv r_base[58]: 2-9
+fnx4_consegna.sv r_base[59]: 2-9
+fnx4_consegna.sv r_base[5]: 6-9
+fnx4_consegna.sv r_base[60]: 2-9
+fnx4_consegna.sv r_base[61]: 2-9
 fnx4_consegna.sv r_base[62]: 2-9
 fnx4_consegna.sv r_base[63]: 2-9
-fnx4_consegna.sv r_base[6]: 6 8
-fnx4_consegna.sv r_base[7]: 6 8
-fnx4_consegna.sv r_base[8]: 6 8
-fnx4_consegna.sv r_base[9]: 6 8
-fnx4_consegna.sv restano: 13
-fnx4_consegna.sv w_base[12]: 4
-fnx4_consegna.sv w_base[13]: 4 7 9
-fnx4_consegna.sv w_base[14]: 3-4 7 9
-fnx4_consegna.sv w_base[15]: 2-4 7 9
-fnx4_consegna.sv w_base[16]: 7 9
-fnx4_consegna.sv w_base[17]: 7 9
-fnx4_consegna.sv w_base[18]: 7
-fnx4_consegna.sv w_base[19]: 2 7 9
-fnx4_consegna.sv w_base[20]: 7 9
-fnx4_consegna.sv w_base[21]: 7 9
-fnx4_consegna.sv w_base[23]: 2-3 7 9
-fnx4_consegna.sv w_base[24]: 5 7 9
-fnx4_consegna.sv w_base[25]: 5 7 9
-fnx4_consegna.sv w_base[26]: 5 7 9
-fnx4_consegna.sv w_base[27]: 2 5 7 9
-fnx4_consegna.sv w_base[28]: 4-5 7 9
-fnx4_consegna.sv w_base[29]: 4-5 7 9
-fnx4_consegna.sv w_base[30]: 3-5 7 9
-fnx4_consegna.sv w_base[31]: 2-5 7 9
-fnx4_consegna.sv w_base[32]: 7 9
-fnx4_consegna.sv w_base[33]: 7 9
-fnx4_consegna.sv w_base[34]: 7 9
-fnx4_consegna.sv w_base[35]: 2 7 9
-fnx4_consegna.sv w_base[36]: 7 9
-fnx4_consegna.sv w_base[37]: 7 9
-fnx4_consegna.sv w_base[38]: 3 7 9
-fnx4_consegna.sv w_base[39]: 2-3 7 9
-fnx4_consegna.sv w_base[40]: 7 9
-fnx4_consegna.sv w_base[41]: 7 9
-fnx4_consegna.sv w_base[42]: 7 9
-fnx4_consegna.sv w_base[43]: 2 7 9
-fnx4_consegna.sv w_base[44]: 4 7 9
-fnx4_consegna.sv w_base[45]: 4 7 9
-fnx4_consegna.sv w_base[46]: 4 7 9
-fnx4_consegna.sv w_base[47]: 2-4 9
-fnx4_consegna.sv w_base[48]: 6-7 9
-fnx4_consegna.sv w_base[49]: 6-7 9
-fnx4_consegna.sv w_base[50]: 6-7 9
-fnx4_consegna.sv w_base[51]: 2 6-7 9
-fnx4_consegna.sv w_base[52]: 6-7 9
-fnx4_consegna.sv w_base[53]: 6-7 9
-fnx4_consegna.sv w_base[54]: 3 6-7 9
-fnx4_consegna.sv w_base[55]: 2-3 6-7 9
-fnx4_consegna.sv w_base[56]: 5-7 9
-fnx4_consegna.sv w_base[57]: 2 5-7 9
-fnx4_consegna.sv w_base[58]: 3 5-7 9
-fnx4_consegna.sv w_base[59]: 2-3 5-7 9
-fnx4_consegna.sv w_base[60]: 4-7 9
-fnx4_consegna.sv w_base[61]: 2 4-7 9
-fnx4_consegna.sv w_base[62]: 3-7 9
-fnx4_consegna.sv w_base[63]: 2-7 9
+fnx4_consegna.sv r_base[6]: 5-9
+fnx4_consegna.sv r_base[7]: 5-9
+fnx4_consegna.sv r_base[8]: 2 6-9
+fnx4_consegna.sv r_base[9]: 6-9
+fnx4_consegna.sv restano: 12-15
+fnx4_consegna.sv rx_k: 9-31
+fnx4_consegna.sv rx_lotto: 6-15
+fnx4_consegna.sv s_passi: 4 10-15
+fnx4_consegna.sv sf: 10-17 21 24-27 38-43 48 54-59
+fnx4_consegna.sv w_base[10]: 6-9
+fnx4_consegna.sv w_base[11]: 6-9
+fnx4_consegna.sv w_base[12]: 6-9
+fnx4_consegna.sv w_base[13]: 2 4-9
+fnx4_consegna.sv w_base[14]: 3-9
+fnx4_consegna.sv w_base[15]: 2-9
+fnx4_consegna.sv w_base[16]: 2-4 6-9
+fnx4_consegna.sv w_base[17]: 2-4 6-9
+fnx4_consegna.sv w_base[18]: 4 6-9
+fnx4_consegna.sv w_base[19]: 2 4 6-9
+fnx4_consegna.sv w_base[1]: 4-6 8-9
+fnx4_consegna.sv w_base[20]: 2 4 6-9
+fnx4_consegna.sv w_base[21]: 2 4 6-9
+fnx4_consegna.sv w_base[22]: 3-4 6-9
+fnx4_consegna.sv w_base[23]: 2-4 6-9
+fnx4_consegna.sv w_base[24]: 2-3 5-9
+fnx4_consegna.sv w_base[25]: 2-3 5-9
+fnx4_consegna.sv w_base[26]: 5-9
+fnx4_consegna.sv w_base[27]: 2 5-9
+fnx4_consegna.sv w_base[28]: 2 4-9
+fnx4_consegna.sv w_base[29]: 2 4-9
+fnx4_consegna.sv w_base[2]: 4-9
+fnx4_consegna.sv w_base[30]: 3-9
+fnx4_consegna.sv w_base[31]: 2-9
+fnx4_consegna.sv w_base[32]: 2-5 8-9
+fnx4_consegna.sv w_base[33]: 2-5 8-9
+fnx4_consegna.sv w_base[34]: 4-5 8-9
+fnx4_consegna.sv w_base[35]: 2 4-5 8-9
+fnx4_consegna.sv w_base[36]: 2 4-5 8-9
+fnx4_consegna.sv w_base[37]: 2 4-5 8-9
+fnx4_consegna.sv w_base[38]: 3-5 8-9
+fnx4_consegna.sv w_base[39]: 2-5 8-9
+fnx4_consegna.sv w_base[3]: 4-9
+fnx4_consegna.sv w_base[40]: 2-3 5 8-9
+fnx4_consegna.sv w_base[41]: 2-3 5 8-9
+fnx4_consegna.sv w_base[42]: 5 8-9
+fnx4_consegna.sv w_base[43]: 2 5 8-9
+fnx4_consegna.sv w_base[44]: 2 4-5 8-9
+fnx4_consegna.sv w_base[45]: 2 4-5 8-9
+fnx4_consegna.sv w_base[46]: 3-5 8-9
+fnx4_consegna.sv w_base[47]: 2-5 8-9
+fnx4_consegna.sv w_base[48]: 2-4 6 8-9
+fnx4_consegna.sv w_base[49]: 2-4 6 8-9
+fnx4_consegna.sv w_base[4]: 5-9
+fnx4_consegna.sv w_base[50]: 4 6 8-9
+fnx4_consegna.sv w_base[51]: 2 4 6 8-9
+fnx4_consegna.sv w_base[52]: 2 4 6 8-9
+fnx4_consegna.sv w_base[53]: 2 4 6 8-9
+fnx4_consegna.sv w_base[54]: 3-4 6 8-9
+fnx4_consegna.sv w_base[55]: 2-4 6 8-9
+fnx4_consegna.sv w_base[56]: 2-3 5-6 8-9
+fnx4_consegna.sv w_base[57]: 2-9
+fnx4_consegna.sv w_base[58]: 2-9
+fnx4_consegna.sv w_base[59]: 2-9
+fnx4_consegna.sv w_base[5]: 6-9
+fnx4_consegna.sv w_base[60]: 2-9
+fnx4_consegna.sv w_base[61]: 2-9
+fnx4_consegna.sv w_base[62]: 2-9
+fnx4_consegna.sv w_base[63]: 2-9
+fnx4_consegna.sv w_base[6]: 5-9
+fnx4_consegna.sv w_base[7]: 5-9
+fnx4_consegna.sv w_base[8]: 2 6-9
+fnx4_consegna.sv w_base[9]: 6-9
+fnx4_core.sv chi1: 15
+fnx4_core.sv cw_a: 9-11
 fnx4_core.sv e_piena: all
 fnx4_core.sv e_secca: all
+fnx4_core.sv e_vuota: all
+fnx4_core.sv h_off: 15-17
+fnx4_core.sv m_wa: 15
+fnx4_core.sv mem[0]: 0-63
+fnx4_core.sv mem[10]: 0-63
+fnx4_core.sv mem[11]: 0-47 50-63
+fnx4_core.sv mem[12]: 0-63
+fnx4_core.sv mem[13]: 0-63
+fnx4_core.sv mem[14]: 0-63
+fnx4_core.sv mem[15]: 0-63
+fnx4_core.sv mem[1]: 0-63
+fnx4_core.sv mem[2]: 0-63
+fnx4_core.sv mem[3]: 0-15 17-30 32-63
+fnx4_core.sv mem[4]: 0-15 17-50 52-63
+fnx4_core.sv mem[5]: 0 16-63
+fnx4_core.sv mem[6]: 0-31 40-42 45 47-63
+fnx4_core.sv mem[7]: 0-31 48-63
+fnx4_core.sv mem[8]: 1-7 13 15-63
+fnx4_core.sv mem[9]: 0-15 17-31 33-63
+fnx4_core.sv pc: 12
+fnx4_core.sv q_ctl: 16-63
+fnx4_core.sv rd_doppi: 0 2 4 11
+fnx4_core.sv rnd: 0-8
+fnx4_core.sv st_chi[10]: 9-15
+fnx4_core.sv st_chi[11]: 9-15
+fnx4_core.sv st_chi[12]: 9-15
+fnx4_core.sv st_chi[13]: 9-15
+fnx4_core.sv st_chi[2]: 15
+fnx4_core.sv st_chi[3]: 15
+fnx4_core.sv st_chi[4]: 9-15
+fnx4_core.sv st_chi[5]: 9-15
+fnx4_core.sv st_chi[6]: 9-15
+fnx4_core.sv st_chi[7]: 9-15
+fnx4_core.sv st_chi[8]: 9-15
+fnx4_core.sv st_chi[9]: 9-15
+fnx4_core.sv st_t[10]: 1
+fnx4_core.sv st_t[11]: 1
+fnx4_core.sv st_t[12]: 1
+fnx4_core.sv st_t[13]: 1
+fnx4_core.sv st_t[4]: 1
+fnx4_core.sv st_t[5]: 1
+fnx4_core.sv st_t[6]: 1
+fnx4_core.sv st_t[7]: 1
+fnx4_core.sv st_t[8]: 1
+fnx4_core.sv st_t[9]: 1
 fnx4_macchina.sv arr_rd[10]: 0 4 7
 fnx4_macchina.sv arr_rd[11]: 6
 fnx4_macchina.sv arr_rd[6]: 0 4 7
@@ -396,498 +654,1015 @@ fnx4_macchina.sv arr_rd[9]: 1 3-6
 fnx4_macchina.sv arr_v: 4 6-11
 fnx4_macchina.sv arr_val[10]: 0 4-5 7 14
 fnx4_macchina.sv arr_val[11]: 0 3
-fnx4_macchina.sv arr_val[6]: 0 4 7
+fnx4_macchina.sv arr_val[6]: 0 4-5 7 14
 fnx4_macchina.sv arr_val[7]: 0 3
 fnx4_macchina.sv arr_val[8]: 3 8 12-13
 fnx4_macchina.sv arr_val[9]: 2-3 7 11-13 15
-fnx4_macchina.sv c_rd[10]: 17 19 61
-fnx4_macchina.sv c_rd[11]: 17 57
-fnx4_macchina.sv c_rd[4]: 57
-fnx4_macchina.sv c_rd[6]: 17 58
-fnx4_macchina.sv c_rd[7]: 58
-fnx4_macchina.sv c_rd[8]: 17 36
-fnx4_macchina.sv cw_a[11]: 9-10
-fnx4_macchina.sv cw_a[6]: 11
-fnx4_macchina.sv cw_a[7]: 9
+fnx4_macchina.sv c_rd[10]: 17-19 36 47 61
+fnx4_macchina.sv c_rd[11]: 17 20 57
+fnx4_macchina.sv c_rd[4]: 19 58
+fnx4_macchina.sv c_rd[5]: 36 47 58
+fnx4_macchina.sv c_rd[6]: 17-18 20 36 46 58
+fnx4_macchina.sv c_rd[7]: 58 61
+fnx4_macchina.sv c_rd[8]: 16-17 19-20 36 46-47 57-58
+fnx4_macchina.sv c_rd[9]: 17-18 46 58
+fnx4_macchina.sv cmd_vietato: all
+fnx4_macchina.sv cr_lotto: 9-15
+fnx4_macchina.sv cw_a[0]: 9-11
+fnx4_macchina.sv cw_a[10]: 9-11
+fnx4_macchina.sv cw_a[11]: 9-11
+fnx4_macchina.sv cw_a[1]: 9-11
+fnx4_macchina.sv cw_a[2]: 9-11
+fnx4_macchina.sv cw_a[3]: 9-11
+fnx4_macchina.sv cw_a[4]: 9-11
+fnx4_macchina.sv cw_a[5]: 9-11
+fnx4_macchina.sv cw_a[6]: 9-11
+fnx4_macchina.sv cw_a[7]: 9-11
+fnx4_macchina.sv cw_a[8]: 9-11
+fnx4_macchina.sv cw_a[9]: 9-11
+fnx4_macchina.sv d_addr: 15-17 24-27
 fnx4_macchina.sv e_arrivo: all
-fnx4_macchina.sv e_core[10]: 0-1 4-5
-fnx4_macchina.sv e_core[4]: 4
-fnx4_macchina.sv e_core[6]: 5
-fnx4_macchina.sv e_core[7]: 0 5
-fnx4_macchina.sv e_core[8]: 5
-fnx4_macchina.sv e_core[9]: 1 4-5
+fnx4_macchina.sv e_core[0]: 0-5
+fnx4_macchina.sv e_core[10]: 0-5
+fnx4_macchina.sv e_core[11]: 0-5
+fnx4_macchina.sv e_core[1]: 0-5
+fnx4_macchina.sv e_core[2]: 0-5
+fnx4_macchina.sv e_core[3]: 0-5
+fnx4_macchina.sv e_core[4]: 0-5
+fnx4_macchina.sv e_core[5]: 0-5
+fnx4_macchina.sv e_core[6]: 0-5
+fnx4_macchina.sv e_core[7]: 0-5
+fnx4_macchina.sv e_core[8]: 0-5
+fnx4_macchina.sv e_core[9]: 0-5
+fnx4_macchina.sv e_riga[0]: 0-5
+fnx4_macchina.sv e_riga[1]: 0-5
+fnx4_macchina.sv e_riga[2]: 0-5
+fnx4_macchina.sv e_tutti: 0-5
+fnx4_macchina.sv err: 0-7
+fnx4_macchina.sv fatti: 12-31
+fnx4_macchina.sv fermi: all
 fnx4_macchina.sv g_core[0].e_arr: all
 fnx4_macchina.sv g_core[0].e_piena: all
 fnx4_macchina.sv g_core[0].e_secca: all
+fnx4_macchina.sv g_core[0].e_vuota: all
+fnx4_macchina.sv g_core[0].e_x: all
+fnx4_macchina.sv g_core[0].e_y: all
+fnx4_macchina.sv g_core[0].g_porta.r_addr: 15-17
+fnx4_macchina.sv g_core[0].k_addr: 15-17
+fnx4_macchina.sv g_core[0].k_rnd: 0-8
 fnx4_macchina.sv g_core[10].e_arr: all
 fnx4_macchina.sv g_core[10].e_piena: all
 fnx4_macchina.sv g_core[10].e_secca: all
 fnx4_macchina.sv g_core[10].e_vuota: all
 fnx4_macchina.sv g_core[10].e_x: all
 fnx4_macchina.sv g_core[10].e_y: all
-fnx4_macchina.sv g_core[10].g_porta.r_rd: 17 19 61
+fnx4_macchina.sv g_core[10].g_porta.r_addr: 14-17
+fnx4_macchina.sv g_core[10].g_porta.r_rd: 17-19 36 47 61
+fnx4_macchina.sv g_core[10].k_addr: 14-17
 fnx4_macchina.sv g_core[10].k_rd: 17-19 36 47 61
-fnx4_macchina.sv g_core[10].k_rnd: 2-3 6
+fnx4_macchina.sv g_core[10].k_rnd: 0-8
 fnx4_macchina.sv g_core[11].e_arr: all
 fnx4_macchina.sv g_core[11].e_piena: all
 fnx4_macchina.sv g_core[11].e_secca: all
+fnx4_macchina.sv g_core[11].e_vuota: all
 fnx4_macchina.sv g_core[11].e_x: all
 fnx4_macchina.sv g_core[11].e_y: all
-fnx4_macchina.sv g_core[11].g_porta.r_rd: 17 57
-fnx4_macchina.sv g_core[11].k_rnd: 2-3 6
+fnx4_macchina.sv g_core[11].g_porta.r_addr: 14-17
+fnx4_macchina.sv g_core[11].g_porta.r_rd: 17 20 57
+fnx4_macchina.sv g_core[11].k_addr: 14-17
+fnx4_macchina.sv g_core[11].k_rd: 17 20 57
+fnx4_macchina.sv g_core[11].k_rnd: 0-8
 fnx4_macchina.sv g_core[1].e_arr: all
 fnx4_macchina.sv g_core[1].e_piena: all
 fnx4_macchina.sv g_core[1].e_secca: all
+fnx4_macchina.sv g_core[1].e_vuota: all
+fnx4_macchina.sv g_core[1].e_x: all
+fnx4_macchina.sv g_core[1].e_y: all
+fnx4_macchina.sv g_core[1].g_porta.r_addr: 15-17
+fnx4_macchina.sv g_core[1].k_addr: 15-17
+fnx4_macchina.sv g_core[1].k_rnd: 0-8
 fnx4_macchina.sv g_core[2].e_arr: all
 fnx4_macchina.sv g_core[2].e_piena: all
 fnx4_macchina.sv g_core[2].e_secca: all
+fnx4_macchina.sv g_core[2].e_vuota: all
 fnx4_macchina.sv g_core[2].e_x: all
+fnx4_macchina.sv g_core[2].e_y: all
+fnx4_macchina.sv g_core[2].g_porta.r_addr: 15-17
+fnx4_macchina.sv g_core[2].k_addr: 15-17
+fnx4_macchina.sv g_core[2].k_rnd: 0-8
 fnx4_macchina.sv g_core[3].e_arr: all
 fnx4_macchina.sv g_core[3].e_piena: all
 fnx4_macchina.sv g_core[3].e_secca: all
+fnx4_macchina.sv g_core[3].e_vuota: all
+fnx4_macchina.sv g_core[3].e_x: all
+fnx4_macchina.sv g_core[3].e_y: all
+fnx4_macchina.sv g_core[3].g_porta.r_addr: 15-17
+fnx4_macchina.sv g_core[3].k_addr: 15-17
+fnx4_macchina.sv g_core[3].k_rnd: 0-8
 fnx4_macchina.sv g_core[4].e_arr: all
 fnx4_macchina.sv g_core[4].e_piena: all
 fnx4_macchina.sv g_core[4].e_secca: all
+fnx4_macchina.sv g_core[4].e_vuota: all
 fnx4_macchina.sv g_core[4].e_x: all
 fnx4_macchina.sv g_core[4].e_y: all
-fnx4_macchina.sv g_core[4].g_porta.r_rd: 57
-fnx4_macchina.sv g_core[4].k_rd: 46
+fnx4_macchina.sv g_core[4].g_porta.r_addr: 14-17
+fnx4_macchina.sv g_core[4].g_porta.r_rd: 19 58
+fnx4_macchina.sv g_core[4].k_addr: 14-17
+fnx4_macchina.sv g_core[4].k_rd: 19 58
+fnx4_macchina.sv g_core[4].k_rnd: 0-8
 fnx4_macchina.sv g_core[5].e_arr: all
 fnx4_macchina.sv g_core[5].e_piena: all
 fnx4_macchina.sv g_core[5].e_secca: all
+fnx4_macchina.sv g_core[5].e_vuota: all
+fnx4_macchina.sv g_core[5].e_x: all
 fnx4_macchina.sv g_core[5].e_y: all
-fnx4_macchina.sv g_core[5].k_rd: 36 47
+fnx4_macchina.sv g_core[5].g_porta.r_addr: 14-17
+fnx4_macchina.sv g_core[5].g_porta.r_rd: 36 47 58
+fnx4_macchina.sv g_core[5].k_addr: 14-17
+fnx4_macchina.sv g_core[5].k_rd: 36 47 58
+fnx4_macchina.sv g_core[5].k_rnd: 0-8
 fnx4_macchina.sv g_core[6].e_arr: all
 fnx4_macchina.sv g_core[6].e_piena: all
 fnx4_macchina.sv g_core[6].e_secca: all
+fnx4_macchina.sv g_core[6].e_vuota: all
 fnx4_macchina.sv g_core[6].e_x: all
 fnx4_macchina.sv g_core[6].e_y: all
-fnx4_macchina.sv g_core[6].g_porta.r_rd: 17 58
+fnx4_macchina.sv g_core[6].g_porta.r_addr: 14-17
+fnx4_macchina.sv g_core[6].g_porta.r_rd: 17-18 20 36 46 58
+fnx4_macchina.sv g_core[6].k_addr: 14-17
 fnx4_macchina.sv g_core[6].k_rd: 17-18 20 36 46 58
-fnx4_macchina.sv g_core[6].k_rnd: 2-3 6
+fnx4_macchina.sv g_core[6].k_rnd: 0-8
 fnx4_macchina.sv g_core[7].e_arr: all
 fnx4_macchina.sv g_core[7].e_piena: all
 fnx4_macchina.sv g_core[7].e_secca: all
 fnx4_macchina.sv g_core[7].e_vuota: all
 fnx4_macchina.sv g_core[7].e_x: all
 fnx4_macchina.sv g_core[7].e_y: all
-fnx4_macchina.sv g_core[7].g_porta.r_rd: 58
+fnx4_macchina.sv g_core[7].g_porta.r_addr: 14-17
+fnx4_macchina.sv g_core[7].g_porta.r_rd: 58 61
+fnx4_macchina.sv g_core[7].k_addr: 14-17
 fnx4_macchina.sv g_core[7].k_rd: 58 61
-fnx4_macchina.sv g_core[7].k_rnd: 2-3 6
+fnx4_macchina.sv g_core[7].k_rnd: 0-8
 fnx4_macchina.sv g_core[8].e_arr: all
 fnx4_macchina.sv g_core[8].e_piena: all
 fnx4_macchina.sv g_core[8].e_secca: all
+fnx4_macchina.sv g_core[8].e_vuota: all
 fnx4_macchina.sv g_core[8].e_x: all
 fnx4_macchina.sv g_core[8].e_y: all
-fnx4_macchina.sv g_core[8].g_porta.r_rd: 17 36
-fnx4_macchina.sv g_core[8].k_rd: 17 19-20 36 46-47 57-58
-fnx4_macchina.sv g_core[8].k_rnd: 2-3 6
+fnx4_macchina.sv g_core[8].g_porta.r_addr: 14-17
+fnx4_macchina.sv g_core[8].g_porta.r_rd: 16-17 19-20 36 46-47 57-58
+fnx4_macchina.sv g_core[8].k_addr: 14-17
+fnx4_macchina.sv g_core[8].k_rd: 16-17 19-20 36 46-47 57-58
+fnx4_macchina.sv g_core[8].k_rnd: 0-8
 fnx4_macchina.sv g_core[9].e_arr: all
 fnx4_macchina.sv g_core[9].e_piena: all
 fnx4_macchina.sv g_core[9].e_secca: all
+fnx4_macchina.sv g_core[9].e_vuota: all
 fnx4_macchina.sv g_core[9].e_x: all
 fnx4_macchina.sv g_core[9].e_y: all
+fnx4_macchina.sv g_core[9].g_porta.r_addr: 14-17
+fnx4_macchina.sv g_core[9].g_porta.r_rd: 17-18 46 58
+fnx4_macchina.sv g_core[9].k_addr: 14-17
 fnx4_macchina.sv g_core[9].k_rd: 17-18 46 58
-fnx4_macchina.sv g_core[9].k_rnd: 2-3 6
-fnx4_macchina.sv inj_v: 7 9-10
+fnx4_macchina.sv g_core[9].k_rnd: 0-8
+fnx4_macchina.sv g_porta.r_addr: 15-17 24-27
+fnx4_macchina.sv g_risposta.a_reg: 16-63
+fnx4_macchina.sv g_risposta.b_reg: 16-63
+fnx4_macchina.sv g_risposta.b_riga[2]: 17
+fnx4_macchina.sv h_addr: 15-17 24-27
+fnx4_macchina.sv ha_fermata: all
+fnx4_macchina.sv inj_dst[10]: 9-10
+fnx4_macchina.sv inj_dst[11]: 9-10
+fnx4_macchina.sv inj_dst[4]: 10
+fnx4_macchina.sv inj_dst[5]: 10
+fnx4_macchina.sv inj_dst[6]: 9-10
+fnx4_macchina.sv inj_dst[7]: 9-10
+fnx4_macchina.sv inj_dst[8]: 9-10
+fnx4_macchina.sv inj_dst[9]: 9-10
+fnx4_macchina.sv inj_v: 4-11
+fnx4_macchina.sv j: 9-31
+fnx4_macchina.sv j_ap: 9-31
+fnx4_macchina.sv m_addr: 15-17 24-27
+fnx4_macchina.sv maschera: 0-15
+fnx4_macchina.sv n_agenda: 0-8
+fnx4_macchina.sv n_passi: 0-12
+fnx4_macchina.sv n_stato: 0-6
+fnx4_macchina.sv n_vcycle: 0-31
+fnx4_macchina.sv o_errore: all
+fnx4_macchina.sv o_j: 9-31
+fnx4_macchina.sv ox_dst[10]: 8
+fnx4_macchina.sv ox_dst[11]: 8
 fnx4_macchina.sv ox_dst[6]: 10
 fnx4_macchina.sv ox_dst[7]: 10
 fnx4_macchina.sv ox_dst[8]: 8
 fnx4_macchina.sv ox_dst[9]: 8
 fnx4_macchina.sv ox_rd[6]: 6
 fnx4_macchina.sv ox_rd[7]: 6
-fnx4_macchina.sv ox_v: 8 10-11
-fnx4_macchina.sv oy_dst[10]: 0-1
+fnx4_macchina.sv ox_v: 4-11
+fnx4_macchina.sv oy_dst[10]: 0-1 10
 fnx4_macchina.sv oy_dst[11]: 7 9
 fnx4_macchina.sv oy_dst[6]: 0-1 10
 fnx4_macchina.sv oy_dst[7]: 7 9
 fnx4_macchina.sv oy_dst[8]: 0 2 5-7
 fnx4_macchina.sv oy_dst[9]: 3-4
-fnx4_macchina.sv oy_rd[10]: 0 4
+fnx4_macchina.sv oy_rd[10]: 0 4 7
 fnx4_macchina.sv oy_rd[11]: 6
 fnx4_macchina.sv oy_rd[6]: 0 4 7
 fnx4_macchina.sv oy_rd[7]: 6
 fnx4_macchina.sv oy_rd[8]: 3 5
 fnx4_macchina.sv oy_rd[9]: 1 3-6
-fnx4_macchina.sv oy_v: 5 8-10
-fnx4_macchina.sv oy_val[10]: 0 4
+fnx4_macchina.sv oy_v: 4-11
+fnx4_macchina.sv oy_val[10]: 0 4-5 7 14
 fnx4_macchina.sv oy_val[11]: 0 3
 fnx4_macchina.sv oy_val[6]: 0 4-5 7 14
 fnx4_macchina.sv oy_val[7]: 0 3
 fnx4_macchina.sv oy_val[8]: 3 8 12-13
 fnx4_macchina.sv oy_val[9]: 2-3 7 11-13 15
+fnx4_macchina.sv parola: 1
+fnx4_macchina.sv q_max: 0-2
+fnx4_macchina.sv q_reg: 18-23 25-27 29 31-38 40 42-43 45-47 50-56 59-63
+fnx4_macchina.sv rnd: 0-8
+fnx4_macchina.sv rx_k: 9-31
+fnx4_macchina.sv rx_lotto: 6-15
 fnx4_macchina.sv t_mwe: 4-11
 fnx4_macchina.sv t_wen: 4 6-11
+fnx4_macchina.sv tx_k: 9-31
+fnx4_macchina.sv tx_lotto: 10-15
+fnx4_macchina.sv vcpl: 0-15
+fnx4_passo.sv agenda_c: all
+fnx4_passo.sv f_ferma: 0
+fnx4_passo.sv f_w[0]: 1 4 8-9 11-12
+fnx4_passo.sv f_w[1]: 1
+fnx4_passo.sv fatti: 12-31
+fnx4_passo.sv fermi: all
+fnx4_passo.sv ha_fermata: all
 fnx4_passo.sv ia: 7
 fnx4_passo.sv ia_n: 7
-fnx4_passo.sv n_stato_s: 7-9
-fnx4_raccolta.sv d_capo[10]: 1-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[11]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[12]: 1-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[13]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[14]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[15]: 1-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[16]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[17]: 1-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[18]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[19]: 1-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[1]: 3
-fnx4_raccolta.sv d_capo[20]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[21]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[22]: 1-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[23]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[24]: 1-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[25]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[26]: 1-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[27]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[28]: 0-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[29]: 1-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[2]: 0 2
-fnx4_raccolta.sv d_capo[30]: 0-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[31]: 1-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[32]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[33]: 1-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[34]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[35]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[36]: 1-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[37]: 0-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[38]: 1-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[39]: 0-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[3]: 1-2 15 18 21
-fnx4_raccolta.sv d_capo[40]: 1-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[41]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[42]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[43]: 1-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[44]: 0-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[45]: 1-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[46]: 0-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[47]: 1-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[48]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[49]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[4]: 1-2 8-9 15 18 21
-fnx4_raccolta.sv d_capo[50]: 1-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[51]: 0-3 8-9 12 15-16 18-23
-fnx4_raccolta.sv d_capo[52]: 1-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[53]: 0-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[54]: 1-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[55]: 0-3 8-10 12 15-16 18-23
-fnx4_raccolta.sv d_capo[56]: 0-3 8-9 11-13 15-16 18-23
-fnx4_raccolta.sv d_capo[57]: 0-3 8-9 11-13 15-16 18-23
-fnx4_raccolta.sv d_capo[58]: 0-3 8-9 11-13 15-16 18-23
-fnx4_raccolta.sv d_capo[59]: 0-3 8-9 11-13 15-16 18-23
-fnx4_raccolta.sv d_capo[5]: 1-2 9 12 15 18 21
-fnx4_raccolta.sv d_capo[60]: 0-3 8-13 15-16 18-23
-fnx4_raccolta.sv d_capo[61]: 0-3 8-13 15-16 18-23
-fnx4_raccolta.sv d_capo[62]: 0-3 8-13 15-16 18-23
-fnx4_raccolta.sv d_capo[63]: 0-3 8-13 15-16 18-23
-fnx4_raccolta.sv d_capo[6]: 1 9 15 18 21
-fnx4_raccolta.sv d_capo[7]: 0-1 15 18 21
-fnx4_raccolta.sv d_capo[8]: 1 3 15 18 21
-fnx4_raccolta.sv d_capo[9]: 2-3 8-9 15 18 21
-fnx4_raccolta.sv d_forma[10]: 0-2 4-5 8-9 11 13-14 19 21
-fnx4_raccolta.sv d_forma[11]: 0-2 4-5 8-9 11 13-14 19 21
-fnx4_raccolta.sv d_forma[12]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[13]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[14]: 0-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[15]: 0-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[16]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[17]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[18]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[19]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[1]: 1
-fnx4_raccolta.sv d_forma[20]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[21]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[22]: 0-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[23]: 0-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[24]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[25]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[26]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[27]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[28]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[29]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[2]: 1
-fnx4_raccolta.sv d_forma[30]: 0-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[31]: 0-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[32]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[33]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[34]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[35]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[36]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[37]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[38]: 0-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[39]: 0-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[3]: 0
-fnx4_raccolta.sv d_forma[40]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[41]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[42]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[43]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[44]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[45]: 0-2 4-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[46]: 0-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[47]: 0-5 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[48]: 0-2 4-6 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[49]: 0-2 4-6 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[4]: 0 2 5
-fnx4_raccolta.sv d_forma[50]: 0-2 4-6 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[51]: 0-2 4-6 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[52]: 0-2 4-6 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[53]: 0-2 4-6 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[54]: 0-6 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[55]: 0-6 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[56]: 0-2 4-6 8-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[57]: 0-2 4-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[58]: 0-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[59]: 0-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[5]: 0-2 5
-fnx4_raccolta.sv d_forma[60]: 0-2 4-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[61]: 0-2 4-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[62]: 0-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[63]: 0-9 11 13-14 16 19 21
-fnx4_raccolta.sv d_forma[6]: 0-1 4-5
-fnx4_raccolta.sv d_forma[7]: 0 2 4-5
-fnx4_raccolta.sv d_forma[8]: 0-2 5 8 11
-fnx4_raccolta.sv d_forma[9]: 0-2 5 8 11
-fnx4_raccolta.sv inizio[10]: 4-5 7 9
-fnx4_raccolta.sv inizio[11]: 5 9
-fnx4_raccolta.sv inizio[12]: 3-5 7 9
-fnx4_raccolta.sv inizio[13]: 3-5 7 9
-fnx4_raccolta.sv inizio[14]: 4 7 9
-fnx4_raccolta.sv inizio[15]: 2-5 7 9
-fnx4_raccolta.sv inizio[16]: 3-5 7 9
-fnx4_raccolta.sv inizio[17]: 3-5 7 9
-fnx4_raccolta.sv inizio[18]: 3-5 7 9
-fnx4_raccolta.sv inizio[19]: 2-5 7 9
-fnx4_raccolta.sv inizio[20]: 3-5 7 9
-fnx4_raccolta.sv inizio[21]: 3-5 7 9
-fnx4_raccolta.sv inizio[22]: 3-5 7 9
-fnx4_raccolta.sv inizio[23]: 2-5 7 9
-fnx4_raccolta.sv inizio[24]: 3-5 7 9
-fnx4_raccolta.sv inizio[25]: 5 7
-fnx4_raccolta.sv inizio[26]: 3-5 7 9
-fnx4_raccolta.sv inizio[27]: 2-5 7 9
-fnx4_raccolta.sv inizio[28]: 3-5 7 9
-fnx4_raccolta.sv inizio[29]: 3-5 7 9
-fnx4_raccolta.sv inizio[30]: 3-5 7 9
-fnx4_raccolta.sv inizio[31]: 2-5 7 9
-fnx4_raccolta.sv inizio[32]: 3-5 7 9
-fnx4_raccolta.sv inizio[33]: 3-5 7 9
-fnx4_raccolta.sv inizio[34]: 3-5 7 9
-fnx4_raccolta.sv inizio[35]: 2-5 7 9
-fnx4_raccolta.sv inizio[36]: 3-4 9
-fnx4_raccolta.sv inizio[37]: 3-5 7 9
-fnx4_raccolta.sv inizio[38]: 3-5 7 9
-fnx4_raccolta.sv inizio[39]: 2-5 7 9
-fnx4_raccolta.sv inizio[40]: 3-4 9
-fnx4_raccolta.sv inizio[41]: 3-5 7 9
-fnx4_raccolta.sv inizio[42]: 3-5 7 9
-fnx4_raccolta.sv inizio[43]: 2-5 7 9
-fnx4_raccolta.sv inizio[44]: 3-5 7 9
-fnx4_raccolta.sv inizio[45]: 3-5 7 9
-fnx4_raccolta.sv inizio[46]: 3-5 7 9
-fnx4_raccolta.sv inizio[47]: 2-5 7 9
-fnx4_raccolta.sv inizio[48]: 3-7 9
-fnx4_raccolta.sv inizio[49]: 3-7 9
-fnx4_raccolta.sv inizio[4]: 5
-fnx4_raccolta.sv inizio[50]: 3-7 9
-fnx4_raccolta.sv inizio[51]: 2-7 9
-fnx4_raccolta.sv inizio[52]: 3-7 9
-fnx4_raccolta.sv inizio[53]: 3-7 9
-fnx4_raccolta.sv inizio[54]: 3-7 9
-fnx4_raccolta.sv inizio[55]: 2-7 9
-fnx4_raccolta.sv inizio[56]: 3-7 9
-fnx4_raccolta.sv inizio[57]: 2-7 9
-fnx4_raccolta.sv inizio[58]: 3-7 9
-fnx4_raccolta.sv inizio[59]: 2-7 9
-fnx4_raccolta.sv inizio[5]: 5
-fnx4_raccolta.sv inizio[60]: 3-7 9
-fnx4_raccolta.sv inizio[61]: 2-7 9
-fnx4_raccolta.sv inizio[62]: 3-7 9
-fnx4_raccolta.sv inizio[63]: 2-7 9
-fnx4_raccolta.sv inizio[6]: 4-5
-fnx4_raccolta.sv inizio[7]: 4-5
-fnx4_raccolta.sv inizio[8]: 4-5
-fnx4_raccolta.sv inizio[9]: 4-5
+fnx4_passo.sv j: 9-31
+fnx4_passo.sv j_ap: 9-31
+fnx4_passo.sv maschera: 0-15
+fnx4_passo.sv n_agenda: 0-8
+fnx4_passo.sv n_corsa: 9-31
+fnx4_passo.sv n_stato: 0-6
+fnx4_passo.sv n_stato_s: 0-9
+fnx4_passo.sv n_vcycle: 0-31
+fnx4_passo.sv p_cnt: 3-15
+fnx4_passo.sv parola: 1
+fnx4_passo.sv pcnt: 3-15
+fnx4_passo.sv pronti[0]: 2
+fnx4_passo.sv pronti[10]: 2
+fnx4_passo.sv pronti[11]: 2
+fnx4_passo.sv pronti[12]: 2
+fnx4_passo.sv pronti[13]: 2
+fnx4_passo.sv pronti[14]: 2
+fnx4_passo.sv pronti[15]: 2
+fnx4_passo.sv pronti[16]: 2
+fnx4_passo.sv pronti[17]: 2
+fnx4_passo.sv pronti[18]: 2
+fnx4_passo.sv pronti[19]: 2
+fnx4_passo.sv pronti[1]: 2
+fnx4_passo.sv pronti[20]: 2
+fnx4_passo.sv pronti[21]: 2
+fnx4_passo.sv pronti[22]: 2
+fnx4_passo.sv pronti[23]: 2
+fnx4_passo.sv pronti[24]: 2
+fnx4_passo.sv pronti[25]: 2
+fnx4_passo.sv pronti[26]: 2
+fnx4_passo.sv pronti[27]: 2
+fnx4_passo.sv pronti[28]: 2
+fnx4_passo.sv pronti[29]: 2
+fnx4_passo.sv pronti[2]: 2
+fnx4_passo.sv pronti[30]: 2
+fnx4_passo.sv pronti[31]: 2
+fnx4_passo.sv pronti[32]: 2
+fnx4_passo.sv pronti[33]: 2
+fnx4_passo.sv pronti[34]: 2
+fnx4_passo.sv pronti[35]: 2
+fnx4_passo.sv pronti[36]: 2
+fnx4_passo.sv pronti[37]: 2
+fnx4_passo.sv pronti[38]: 2
+fnx4_passo.sv pronti[39]: 2
+fnx4_passo.sv pronti[3]: 2
+fnx4_passo.sv pronti[40]: 2
+fnx4_passo.sv pronti[41]: 2
+fnx4_passo.sv pronti[42]: 2
+fnx4_passo.sv pronti[43]: 2
+fnx4_passo.sv pronti[44]: 2
+fnx4_passo.sv pronti[45]: 2
+fnx4_passo.sv pronti[46]: 2
+fnx4_passo.sv pronti[47]: 2
+fnx4_passo.sv pronti[48]: 2
+fnx4_passo.sv pronti[49]: 2
+fnx4_passo.sv pronti[4]: 2
+fnx4_passo.sv pronti[50]: 2
+fnx4_passo.sv pronti[51]: 2
+fnx4_passo.sv pronti[52]: 2
+fnx4_passo.sv pronti[53]: 2
+fnx4_passo.sv pronti[54]: 2
+fnx4_passo.sv pronti[55]: 2
+fnx4_passo.sv pronti[56]: 2
+fnx4_passo.sv pronti[57]: 2
+fnx4_passo.sv pronti[58]: 2
+fnx4_passo.sv pronti[59]: 2
+fnx4_passo.sv pronti[5]: 2
+fnx4_passo.sv pronti[60]: 1-2
+fnx4_passo.sv pronti[61]: 2
+fnx4_passo.sv pronti[62]: 1-2
+fnx4_passo.sv pronti[63]: 1-2
+fnx4_passo.sv pronti[6]: 2
+fnx4_passo.sv pronti[7]: 2
+fnx4_passo.sv pronti[8]: 2
+fnx4_passo.sv pronti[9]: 2
+fnx4_passo.sv q_max: 0-2
+fnx4_passo.sv s_cnt: 5-15
+fnx4_passo.sv vcpl: 0-15
+fnx4_raccolta.sv a_cp[2]: 0
+fnx4_raccolta.sv a_cp[4]: 0
+fnx4_raccolta.sv a_cp[6]: 0
+fnx4_raccolta.sv a_cv: 0
+fnx4_raccolta.sv a_k: 9-31
+fnx4_raccolta.sv b_k: 9-31
+fnx4_raccolta.sv d_capo[0]: 17-23
+fnx4_raccolta.sv d_capo[10]: 17-23
+fnx4_raccolta.sv d_capo[11]: 17-23
+fnx4_raccolta.sv d_capo[12]: 17-23
+fnx4_raccolta.sv d_capo[13]: 17-23
+fnx4_raccolta.sv d_capo[14]: 9 17-23
+fnx4_raccolta.sv d_capo[15]: 9 17-23
+fnx4_raccolta.sv d_capo[16]: 10 17-23
+fnx4_raccolta.sv d_capo[17]: 10 17-23
+fnx4_raccolta.sv d_capo[18]: 9-10 12 17-23
+fnx4_raccolta.sv d_capo[19]: 9-10 12 17-23
+fnx4_raccolta.sv d_capo[1]: 17-23
+fnx4_raccolta.sv d_capo[20]: 8 12 17-23
+fnx4_raccolta.sv d_capo[21]: 17-23
+fnx4_raccolta.sv d_capo[22]: 17-23
+fnx4_raccolta.sv d_capo[23]: 12 17-23
+fnx4_raccolta.sv d_capo[24]: 17-23
+fnx4_raccolta.sv d_capo[25]: 17-23
+fnx4_raccolta.sv d_capo[26]: 17-23
+fnx4_raccolta.sv d_capo[27]: 10 17-23
+fnx4_raccolta.sv d_capo[28]: 9-10 17-23
+fnx4_raccolta.sv d_capo[29]: 8-10 17-23
+fnx4_raccolta.sv d_capo[2]: 17-23
+fnx4_raccolta.sv d_capo[30]: 10 17-23
+fnx4_raccolta.sv d_capo[31]: 10 17-23
+fnx4_raccolta.sv d_capo[32]: 9 12 17-23
+fnx4_raccolta.sv d_capo[33]: 9 12 17-23
+fnx4_raccolta.sv d_capo[34]: 8 17-23
+fnx4_raccolta.sv d_capo[35]: 9 17-23
+fnx4_raccolta.sv d_capo[36]: 10 17-23
+fnx4_raccolta.sv d_capo[37]: 9-10 17-23
+fnx4_raccolta.sv d_capo[38]: 10 17-23
+fnx4_raccolta.sv d_capo[39]: 10 12 17-23
+fnx4_raccolta.sv d_capo[3]: 17-23
+fnx4_raccolta.sv d_capo[40]: 9 12 17-23
+fnx4_raccolta.sv d_capo[41]: 9 12 17-23
+fnx4_raccolta.sv d_capo[42]: 9 17-23
+fnx4_raccolta.sv d_capo[43]: 8-9 17-23
+fnx4_raccolta.sv d_capo[44]: 10 12 17-23
+fnx4_raccolta.sv d_capo[45]: 10 12 17-23
+fnx4_raccolta.sv d_capo[46]: 9-10 12 17-23
+fnx4_raccolta.sv d_capo[47]: 9-10 12 17-23
+fnx4_raccolta.sv d_capo[48]: 8 12 17-23
+fnx4_raccolta.sv d_capo[49]: 10 12 17-23
+fnx4_raccolta.sv d_capo[4]: 12 17-23
+fnx4_raccolta.sv d_capo[50]: 12 17-23
+fnx4_raccolta.sv d_capo[51]: 12 17-23
+fnx4_raccolta.sv d_capo[52]: 12 17-23
+fnx4_raccolta.sv d_capo[53]: 12 17-23
+fnx4_raccolta.sv d_capo[54]: 12 17-23
+fnx4_raccolta.sv d_capo[55]: 12 17-23
+fnx4_raccolta.sv d_capo[56]: 9 17-23
+fnx4_raccolta.sv d_capo[57]: 8-11 17-23
+fnx4_raccolta.sv d_capo[58]: 8-11 17-23
+fnx4_raccolta.sv d_capo[59]: 8-11 17-23
+fnx4_raccolta.sv d_capo[5]: 12 17-23
+fnx4_raccolta.sv d_capo[60]: 8-11 17-23
+fnx4_raccolta.sv d_capo[61]: 8-11 17-23
+fnx4_raccolta.sv d_capo[62]: 8-11 17-23
+fnx4_raccolta.sv d_capo[63]: 8-11 17-23
+fnx4_raccolta.sv d_capo[6]: 17-23
+fnx4_raccolta.sv d_capo[7]: 17-23
+fnx4_raccolta.sv d_capo[8]: 17-23
+fnx4_raccolta.sv d_capo[9]: 17-23
+fnx4_raccolta.sv d_forma[0]: 0-15 17-18 20 22-23
+fnx4_raccolta.sv d_forma[10]: 0 2 6-15 17-18 20-23
+fnx4_raccolta.sv d_forma[11]: 6-15 17-18 20-23
+fnx4_raccolta.sv d_forma[12]: 0-2 6-23
+fnx4_raccolta.sv d_forma[13]: 6-23
+fnx4_raccolta.sv d_forma[14]: 0-1 3 6-23
+fnx4_raccolta.sv d_forma[15]: 2-3 6-23
+fnx4_raccolta.sv d_forma[16]: 0-4 6-23
+fnx4_raccolta.sv d_forma[17]: 0 3-4 6-23
+fnx4_raccolta.sv d_forma[18]: 0-2 4 6-23
+fnx4_raccolta.sv d_forma[19]: 0 2 4 6-23
+fnx4_raccolta.sv d_forma[1]: 3 5-15 18 20-23
+fnx4_raccolta.sv d_forma[20]: 0-2 6-23
+fnx4_raccolta.sv d_forma[21]: 0 6-23
+fnx4_raccolta.sv d_forma[22]: 0-3 6-23
+fnx4_raccolta.sv d_forma[23]: 0 2-3 6-23
+fnx4_raccolta.sv d_forma[24]: 0-23
+fnx4_raccolta.sv d_forma[25]: 0 3-23
+fnx4_raccolta.sv d_forma[26]: 0-2 4-23
+fnx4_raccolta.sv d_forma[27]: 0 2 4-23
+fnx4_raccolta.sv d_forma[28]: 0-2 4-23
+fnx4_raccolta.sv d_forma[29]: 0 4-23
+fnx4_raccolta.sv d_forma[2]: 0 6-15 17-18 20 22-23
+fnx4_raccolta.sv d_forma[30]: 0-23
+fnx4_raccolta.sv d_forma[31]: 0 2-23
+fnx4_raccolta.sv d_forma[32]: 0-5 7-23
+fnx4_raccolta.sv d_forma[33]: 0 3-5 7-23
+fnx4_raccolta.sv d_forma[34]: 0-2 4-5 7-23
+fnx4_raccolta.sv d_forma[35]: 0 2 4-5 7-23
+fnx4_raccolta.sv d_forma[36]: 0-2 5 7-23
+fnx4_raccolta.sv d_forma[37]: 0 5 7-23
+fnx4_raccolta.sv d_forma[38]: 0-3 5 7-23
+fnx4_raccolta.sv d_forma[39]: 0 2-3 5 7-23
+fnx4_raccolta.sv d_forma[3]: 6-7 9-15 17-18 20 22-23
+fnx4_raccolta.sv d_forma[40]: 0-4 7-23
+fnx4_raccolta.sv d_forma[41]: 0 3-4 7-23
+fnx4_raccolta.sv d_forma[42]: 0-2 4 7-23
+fnx4_raccolta.sv d_forma[43]: 0 2 4 7-23
+fnx4_raccolta.sv d_forma[44]: 0-2 4 7-23
+fnx4_raccolta.sv d_forma[45]: 0 4 7-23
+fnx4_raccolta.sv d_forma[46]: 0-4 7-23
+fnx4_raccolta.sv d_forma[47]: 0 2-4 7-23
+fnx4_raccolta.sv d_forma[48]: 0-4 6-23
+fnx4_raccolta.sv d_forma[49]: 0 3-4 6-23
+fnx4_raccolta.sv d_forma[4]: 0-1 5-7 9-15 17-18 20 22-23
+fnx4_raccolta.sv d_forma[50]: 0-2 4 6-23
+fnx4_raccolta.sv d_forma[51]: 0 2 4 6-23
+fnx4_raccolta.sv d_forma[52]: 0-2 6-23
+fnx4_raccolta.sv d_forma[53]: 0 6-23
+fnx4_raccolta.sv d_forma[54]: 0-3 6-23
+fnx4_raccolta.sv d_forma[55]: 0 2-3 6-23
+fnx4_raccolta.sv d_forma[56]: 0-23
+fnx4_raccolta.sv d_forma[57]: 0 3-23
+fnx4_raccolta.sv d_forma[58]: 0-2 4-23
+fnx4_raccolta.sv d_forma[59]: 0 2 4-23
+fnx4_raccolta.sv d_forma[5]: 5-15 17-18 20-23
+fnx4_raccolta.sv d_forma[60]: 0-2 4-23
+fnx4_raccolta.sv d_forma[61]: 0 4-23
+fnx4_raccolta.sv d_forma[62]: 0-23
+fnx4_raccolta.sv d_forma[63]: 0 2-23
+fnx4_raccolta.sv d_forma[6]: 0 6-15 17-18 20-23
+fnx4_raccolta.sv d_forma[7]: 2 6-15 17-18 20-23
+fnx4_raccolta.sv d_forma[8]: 0-2 6-15 17-18 20-23
+fnx4_raccolta.sv d_forma[9]: 6-15 17-18 20-23
+fnx4_raccolta.sv inizio[10]: 6 8-9
+fnx4_raccolta.sv inizio[11]: 6 8-9
+fnx4_raccolta.sv inizio[12]: 4 6-9
+fnx4_raccolta.sv inizio[13]: 4 6-9
+fnx4_raccolta.sv inizio[14]: 3-4 6-9
+fnx4_raccolta.sv inizio[15]: 2-4 6-9
+fnx4_raccolta.sv inizio[16]: 2-3 5-9
+fnx4_raccolta.sv inizio[17]: 3-9
+fnx4_raccolta.sv inizio[18]: 4-9
+fnx4_raccolta.sv inizio[19]: 2 4-9
+fnx4_raccolta.sv inizio[1]: 5-9
+fnx4_raccolta.sv inizio[20]: 2-3 5-9
+fnx4_raccolta.sv inizio[21]: 3 5-9
+fnx4_raccolta.sv inizio[22]: 3 5-9
+fnx4_raccolta.sv inizio[23]: 2-3 5-9
+fnx4_raccolta.sv inizio[24]: 2-3 5-9
+fnx4_raccolta.sv inizio[25]: 3 5 7-9
+fnx4_raccolta.sv inizio[26]: 5-9
+fnx4_raccolta.sv inizio[27]: 2 5-9
+fnx4_raccolta.sv inizio[28]: 2-9
+fnx4_raccolta.sv inizio[29]: 3-9
+fnx4_raccolta.sv inizio[2]: 7-9
+fnx4_raccolta.sv inizio[30]: 3-9
+fnx4_raccolta.sv inizio[31]: 2-9
+fnx4_raccolta.sv inizio[32]: 2-5 8-9
+fnx4_raccolta.sv inizio[33]: 3-5 8-9
+fnx4_raccolta.sv inizio[34]: 4-5 8-9
+fnx4_raccolta.sv inizio[35]: 2 4-5 8-9
+fnx4_raccolta.sv inizio[36]: 2-3 5 8-9
+fnx4_raccolta.sv inizio[37]: 3 5 8-9
+fnx4_raccolta.sv inizio[38]: 3 5 8-9
+fnx4_raccolta.sv inizio[39]: 2-3 5 8-9
+fnx4_raccolta.sv inizio[3]: 7-9
+fnx4_raccolta.sv inizio[40]: 2-3 8-9
+fnx4_raccolta.sv inizio[41]: 3 8-9
+fnx4_raccolta.sv inizio[42]: 8-9
+fnx4_raccolta.sv inizio[43]: 2 8-9
+fnx4_raccolta.sv inizio[44]: 2-4 8-9
+fnx4_raccolta.sv inizio[45]: 3-4 8-9
+fnx4_raccolta.sv inizio[46]: 3-4 8-9
+fnx4_raccolta.sv inizio[47]: 2-4 8-9
+fnx4_raccolta.sv inizio[48]: 2-6 8-9
+fnx4_raccolta.sv inizio[49]: 3-6 8-9
+fnx4_raccolta.sv inizio[4]: 7-9
+fnx4_raccolta.sv inizio[50]: 4-6 8-9
+fnx4_raccolta.sv inizio[51]: 2 4-6 8-9
+fnx4_raccolta.sv inizio[52]: 2-3 5-6 8-9
+fnx4_raccolta.sv inizio[53]: 3 5-6 8-9
+fnx4_raccolta.sv inizio[54]: 3 5-6 8-9
+fnx4_raccolta.sv inizio[55]: 2-3 5-6 8-9
+fnx4_raccolta.sv inizio[56]: 2-3 5-6 8-9
+fnx4_raccolta.sv inizio[57]: 3 5-6 8-9
+fnx4_raccolta.sv inizio[58]: 5-6 8-9
+fnx4_raccolta.sv inizio[59]: 2 5-6 8-9
+fnx4_raccolta.sv inizio[5]: 5-9
+fnx4_raccolta.sv inizio[60]: 2-6 8-9
+fnx4_raccolta.sv inizio[61]: 3-6 8-9
+fnx4_raccolta.sv inizio[62]: 3-6 8-9
+fnx4_raccolta.sv inizio[63]: 2-6 8-9
+fnx4_raccolta.sv inizio[6]: 6-9
+fnx4_raccolta.sv inizio[7]: 6-9
+fnx4_raccolta.sv inizio[8]: 2 6 8-9
+fnx4_raccolta.sv inizio[9]: 6 8-9
+fnx4_raccolta.sv j: 9-31
+fnx4_raccolta.sv kw: 9-31
+fnx4_raccolta.sv n_passi: 0-12
+fnx4_raccolta.sv p.corsie: 0 5-11 19 23-29 37 41-43 59-61 73-74 92
+fnx4_raccolta.sv p.k: 9-31
+fnx4_raccolta.sv passo[1].corsie: 0 5-11 19 23-29 37 41-43 59-61 73-74 92
+fnx4_raccolta.sv passo[1].k: 9-31
+fnx4_raccolta.sv passo[2].corsie: 0 5-11 19 23-29 37 41-43 59-61 73-74 92
+fnx4_raccolta.sv passo[2].k: 9-31
+fnx4_raccolta.sv passo[3].corsie: 0 5-11 19 23-29 37 41-43 59-61 73-74 92
+fnx4_raccolta.sv passo[3].k: 9-31
+fnx4_raccolta.sv passo[4].corsie: 0 5-11 19 23-29 37 41-43 59-61 73-74 92
+fnx4_raccolta.sv passo[4].k: 9-31
+fnx4_raccolta.sv pu: 30-31 62 94
+fnx4_raccolta.sv pw: 30-31 62 94
+fnx4_raccolta.sv q_max: 0-2
+fnx4_raccolta.sv tx_k: 9-31
+fnx4_raccolta.sv tx_lotto: 10-15
 fnx_nodo.sv e_arr: all
+fnx_nodo.sv e_x: all
+fnx_nodo.sv e_y: all
+fnx_nodo.sv xx: all
+fnxs_exchange.sv active: 0-8
+fnxs_exchange.sv active_r: 0-8
 fnxs_exchange.sv bell[0]: 0-63
-fnxs_exchange.sv bell[1]: 0 20-21 30 38 56
-fnxs_exchange.sv bell[2]: 18 20 22 38 58
-fnxs_exchange.sv bell[3]: 4 6 15 20-22 25 35-36 38 48
-fnxs_exchange.sv bell[4]: 9 11 13 18 20 23 32 38 56-57
-fnxs_exchange.sv bell[5]: 7 9 20-21 23 38 42 44 62
-fnxs_exchange.sv bell[6]: 6 11 20 22-23 27 29 34 38 42 45 53-54 57 62
-fnxs_exchange.sv bell[7]: 2 4 9 14 20-23 32 38 43 52
-fnxs_exchange.sv bell[8]: 20 24 38 52
-fnxs_exchange.sv c_wd: 30
-fnxs_exchange.sv cadence: 4-5
-fnxs_exchange.sv credit_wait: 6
-fnxs_exchange.sv events_e: 0
-fnxs_exchange.sv m_araddr: 38
+fnxs_exchange.sv bell[1]: 0-20 23-63
+fnxs_exchange.sv bell[2]: 0-20 22-63
+fnxs_exchange.sv bell[3]: 0-20 24-63
+fnxs_exchange.sv bell[4]: 0-20 22-63
+fnxs_exchange.sv bell[5]: 0-20 23-63
+fnxs_exchange.sv bell[6]: 0-20 22-63
+fnxs_exchange.sv bell[7]: 0-63
+fnxs_exchange.sv bell[8]: 0-63
+fnxs_exchange.sv c_wd: 3 7 10 12-16 25-31
+fnxs_exchange.sv cadence: 0-15
+fnxs_exchange.sv counters[0]: 14-31
+fnxs_exchange.sv counters[1]: 15-31
+fnxs_exchange.sv counters[2]: 13-31
+fnxs_exchange.sv counters[3]: 15-31
+fnxs_exchange.sv counters[4]: 15-31
+fnxs_exchange.sv counters[5]: 17-31
+fnxs_exchange.sv counters[6]: 11-31
+fnxs_exchange.sv counters[7]: 0-31
+fnxs_exchange.sv cr_lotto: 9-15
+fnxs_exchange.sv credit_wait: 0-15
+fnxs_exchange.sv errors: 0-6
+fnxs_exchange.sv events_e: 0-6
+fnxs_exchange.sv events_n: 7
+fnxs_exchange.sv head_from[0]: 16-23
+fnxs_exchange.sv head_from[1]: 15-23
+fnxs_exchange.sv head_from[2]: 13-23
+fnxs_exchange.sv head_from[3]: 13-23
+fnxs_exchange.sv head_from[4]: 13-23
+fnxs_exchange.sv head_from[5]: 13-23
+fnxs_exchange.sv head_from[6]: 13-23
+fnxs_exchange.sv head_from[7]: 13-23
+fnxs_exchange.sv head_from[8]: 17-23
+fnxs_exchange.sv head_to[0]: 15-23
+fnxs_exchange.sv head_to[1]: 15-23
+fnxs_exchange.sv head_to[2]: 12-23
+fnxs_exchange.sv head_to[3]: 12-23
+fnxs_exchange.sv head_to[4]: 12-23
+fnxs_exchange.sv head_to[5]: 12-23
+fnxs_exchange.sv head_to[6]: 12-23
+fnxs_exchange.sv head_to[7]: 12-23
+fnxs_exchange.sv head_to[8]: 15-23
+fnxs_exchange.sv l_room: all
+fnxs_exchange.sv m_araddr: 0-5 21-63
 fnxs_exchange.sv m_arburst: 0-1
 fnxs_exchange.sv m_arid: 5-15
+fnxs_exchange.sv m_arlen: 6-7
 fnxs_exchange.sv m_arsize: 0-2
-fnxs_exchange.sv m_awaddr: 33 38
+fnxs_exchange.sv m_awaddr: 0-2 25-63
 fnxs_exchange.sv m_awburst: 0-1
 fnxs_exchange.sv m_awid: 0-15
+fnxs_exchange.sv m_awlen: 6-7
 fnxs_exchange.sv m_awsize: 0-2
+fnxs_exchange.sv m_bid: 0-15
 fnxs_exchange.sv m_bready: all
+fnxs_exchange.sv m_bresp: 0-1
+fnxs_exchange.sv m_rid: 5-15
 fnxs_exchange.sv m_rready: all
-fnxs_exchange.sv m_wstrb: 0-7
-fnxs_exchange.sv my_bell: 20 38 60
-fnxs_exchange.sv ring_a: 0-1 3
+fnxs_exchange.sv m_rresp: 0-1
+fnxs_exchange.sv me: 0-2
+fnxs_exchange.sv my_bell: 0-63
+fnxs_exchange.sv o_k: 9-31
+fnxs_exchange.sv o_lot: 6-15
+fnxs_exchange.sv on: all
+fnxs_exchange.sv quiet_m: all
+fnxs_exchange.sv quiet_r: all
+fnxs_exchange.sv rc_lot: 6-15
+fnxs_exchange.sv refused: all
+fnxs_exchange.sv ring_a: 0-3
 fnxs_exchange.sv ring_read[0]: 0-63
-fnxs_exchange.sv ring_read[1]: 17 38
-fnxs_exchange.sv ring_read[2]: 13 18 38
-fnxs_exchange.sv ring_read[3]: 6 10 16-18 25 38 51
-fnxs_exchange.sv ring_read[4]: 4 19-20 24 29 34-35 38 51 55
-fnxs_exchange.sv ring_read[5]: 6 13 16-17 19 38 52 60-61
-fnxs_exchange.sv ring_read[6]: 2 12 18-19 22 27 30 37-39 47 49 53 62
-fnxs_exchange.sv ring_read[7]: 6 17-19 34-35 38 40 43
-fnxs_exchange.sv ring_read[8]: 38
-fnxs_exchange.sv ring_write[0]: 0-63
-fnxs_exchange.sv ring_write[1]: 4 21 36 38 54
-fnxs_exchange.sv ring_write[2]: 22 38
-fnxs_exchange.sv ring_write[3]: 9 14 21-22 28-29 38 40 45 47 54
-fnxs_exchange.sv ring_write[4]: 9 16 23-24 36 38 47 51 54
-fnxs_exchange.sv ring_write[5]: 3 7 9-10 17 21 23 25 34 38 45 51
-fnxs_exchange.sv ring_write[6]: 5 15 19 22-23 31 34 38 55
-fnxs_exchange.sv ring_write[7]: 7-8 20-23 38 43-44 46 51
-fnxs_exchange.sv ring_write[8]: 24 38 60
+fnxs_exchange.sv ring_read[1]: 0-63
+fnxs_exchange.sv ring_read[2]: 0-63
+fnxs_exchange.sv ring_read[3]: 0-63
+fnxs_exchange.sv ring_read[4]: 0-63
+fnxs_exchange.sv ring_read[5]: 0-63
+fnxs_exchange.sv ring_read[6]: 0-63
+fnxs_exchange.sv ring_read[7]: 0-63
+fnxs_exchange.sv ring_read[8]: 0-16 20-63
+fnxs_exchange.sv ring_write[0]: 0-16 20-63
+fnxs_exchange.sv ring_write[1]: 0-16 20 23-63
+fnxs_exchange.sv ring_write[2]: 0-16 20 22-63
+fnxs_exchange.sv ring_write[3]: 0-16 20 24-63
+fnxs_exchange.sv ring_write[4]: 0-16 20 22-63
+fnxs_exchange.sv ring_write[5]: 0-16 20 23-63
+fnxs_exchange.sv ring_write[6]: 0-16 20 22-63
+fnxs_exchange.sv ring_write[7]: 0-16 20-63
+fnxs_exchange.sv ring_write[8]: 0-16 20-63
+fnxs_exchange.sv rst: all
 fnxs_exchange.sv rx_free: all
+fnxs_exchange.sv rx_k: 9-31
+fnxs_exchange.sv rx_lotto: 6-15
 fnxs_exchange.sv rx_pronto: all
+fnxs_exchange.sv self_k: 9-31
+fnxs_exchange.sv self_lot: 10-15
+fnxs_exchange.sv session: 0-15
+fnxs_exchange.sv stopped: all
+fnxs_exchange.sv tail_to[0]: 15-23
+fnxs_exchange.sv tail_to[1]: 15-23
+fnxs_exchange.sv tail_to[2]: 12-23
+fnxs_exchange.sv tail_to[3]: 12-23
+fnxs_exchange.sv tail_to[4]: 12-23
+fnxs_exchange.sv tail_to[5]: 12-23
+fnxs_exchange.sv tail_to[6]: 12-23
+fnxs_exchange.sv tail_to[7]: 12-23
+fnxs_exchange.sv tail_to[8]: 15-23
+fnxs_exchange.sv tx_k: 9-31
+fnxs_exchange.sv tx_lotto: 10-15
 fnxs_exchange.sv unused: all
-fnxs_receive.sv c_base: 38
-fnxs_receive.sv cadence: 4-5
+fnxs_receive.sv active: 0-8
+fnxs_receive.sv c_base: 0-16 20-63
+fnxs_receive.sv c_pos: 18-23
+fnxs_receive.sv c_rest: 11-15
+fnxs_receive.sv cadence: 0-15
+fnxs_receive.sv cf[0]: 7 9
+fnxs_receive.sv cf[10]: 7 9
+fnxs_receive.sv cf[11]: 7 9
+fnxs_receive.sv cf[12]: 7 9
+fnxs_receive.sv cf[13]: 7 9
+fnxs_receive.sv cf[14]: 7 9
+fnxs_receive.sv cf[15]: 7 9
+fnxs_receive.sv cf[1]: 7 9
+fnxs_receive.sv cf[2]: 7 9
+fnxs_receive.sv cf[3]: 7 9
+fnxs_receive.sv cf[4]: 7 9
+fnxs_receive.sv cf[5]: 7 9
+fnxs_receive.sv cf[6]: 7 9
+fnxs_receive.sv cf[7]: 7 9
+fnxs_receive.sv cf[8]: 7 9
+fnxs_receive.sv cf[9]: 7 9
 fnxs_receive.sv cf_room: all
-fnxs_receive.sv cr_l[3]: 13
-fnxs_receive.sv cr_l[5]: 9
-fnxs_receive.sv cr_l[8]: 7
-fnxs_receive.sv g_c[0]: 63
-fnxs_receive.sv g_c[1]: 41
-fnxs_receive.sv g_c[2]: 16 41-42 49
-fnxs_receive.sv g_c[3]: 60
-fnxs_receive.sv g_c[4]: 13 40
-fnxs_receive.sv g_c[5]: 36 46
-fnxs_receive.sv g_c[6]: 55 58 61
-fnxs_receive.sv g_c[7]: 49
-fnxs_receive.sv g_ol[2]: 7
-fnxs_receive.sv g_ol[4]: 16
-fnxs_receive.sv g_val: 0
-fnxs_receive.sv m_araddr: 38
-fnxs_receive.sv my_bell: 20 38 60
+fnxs_receive.sv clear: all
+fnxs_receive.sv cr_l[0]: 6-15
+fnxs_receive.sv cr_l[10]: 6-15
+fnxs_receive.sv cr_l[11]: 6-15
+fnxs_receive.sv cr_l[12]: 6-15
+fnxs_receive.sv cr_l[13]: 6-15
+fnxs_receive.sv cr_l[14]: 6-15
+fnxs_receive.sv cr_l[15]: 6-15
+fnxs_receive.sv cr_l[1]: 6-15
+fnxs_receive.sv cr_l[2]: 6-15
+fnxs_receive.sv cr_l[3]: 6-15
+fnxs_receive.sv cr_l[4]: 6-15
+fnxs_receive.sv cr_l[5]: 6-15
+fnxs_receive.sv cr_l[6]: 6-15
+fnxs_receive.sv cr_l[7]: 6-15
+fnxs_receive.sv cr_l[8]: 6-15
+fnxs_receive.sv cr_l[9]: 6-15
+fnxs_receive.sv cred_lotto: 6-15
+fnxs_receive.sv d_rest: 9
+fnxs_receive.sv e_bell: all
+fnxs_receive.sv e_rresp: all
+fnxs_receive.sv e_stuck: all
+fnxs_receive.sv ep_now: 8
+fnxs_receive.sv ep_req: 8
+fnxs_receive.sv falls: 8
+fnxs_receive.sv g_c[0]: 18-23 40-47 49-63
+fnxs_receive.sv g_c[1]: 16-23 40-47 49-63
+fnxs_receive.sv g_c[2]: 14-23 39-47 49-63
+fnxs_receive.sv g_c[3]: 14-23 39-47 49-63
+fnxs_receive.sv g_c[4]: 14-23 39-47 49-63
+fnxs_receive.sv g_c[5]: 14-23 39-47 49-63
+fnxs_receive.sv g_c[6]: 14-23 39-47 49-63
+fnxs_receive.sv g_c[7]: 14-23 39-47 49-63
+fnxs_receive.sv g_ol[0]: 10-23
+fnxs_receive.sv g_ol[1]: 9-23
+fnxs_receive.sv g_ol[2]: 8-23
+fnxs_receive.sv g_ol[3]: 9-23
+fnxs_receive.sv g_ol[4]: 8-23
+fnxs_receive.sv g_ol[5]: 9-23
+fnxs_receive.sv g_ol[6]: 9-23
+fnxs_receive.sv g_ol[7]: 8-23
+fnxs_receive.sv h_k: 9-31
+fnxs_receive.sv h_lot: 6-15
+fnxs_receive.sv head_from[0]: 16-23
+fnxs_receive.sv head_from[1]: 15-23
+fnxs_receive.sv head_from[2]: 13-23
+fnxs_receive.sv head_from[3]: 13-23
+fnxs_receive.sv head_from[4]: 13-23
+fnxs_receive.sv head_from[5]: 13-23
+fnxs_receive.sv head_from[6]: 13-23
+fnxs_receive.sv head_from[7]: 13-23
+fnxs_receive.sv head_from[8]: 17-23
+fnxs_receive.sv head_to[0]: 15-23
+fnxs_receive.sv head_to[1]: 15-23
+fnxs_receive.sv head_to[2]: 12-23
+fnxs_receive.sv head_to[3]: 12-23
+fnxs_receive.sv head_to[4]: 12-23
+fnxs_receive.sv head_to[5]: 12-23
+fnxs_receive.sv head_to[6]: 12-23
+fnxs_receive.sv head_to[7]: 12-23
+fnxs_receive.sv head_to[8]: 15-23
+fnxs_receive.sv how_long[0]: 1
+fnxs_receive.sv how_long[1]: 1
+fnxs_receive.sv how_long[2]: 0-1
+fnxs_receive.sv how_long[3]: 0-1
+fnxs_receive.sv how_long[4]: 1
+fnxs_receive.sv how_long[5]: 1
+fnxs_receive.sv how_long[6]: 0-1
+fnxs_receive.sv how_long[7]: 0-1
+fnxs_receive.sv how_long[8]: 0-1
+fnxs_receive.sv m_araddr: 0-5 21-63
+fnxs_receive.sv m_arlen: 6-7
+fnxs_receive.sv m_rresp: 0-1
+fnxs_receive.sv me: 0-2
+fnxs_receive.sv my_bell: 0-63
+fnxs_receive.sv o_k: 9-31
+fnxs_receive.sv o_lot: 6-15
+fnxs_receive.sv on: all
+fnxs_receive.sv pend: 9
+fnxs_receive.sv poll_count: 6-15
+fnxs_receive.sv q_i: 6
+fnxs_receive.sv qf[0]: 10-15
+fnxs_receive.sv qf[10]: 10-15
+fnxs_receive.sv qf[11]: 10-15
+fnxs_receive.sv qf[12]: 10-15
+fnxs_receive.sv qf[13]: 10-15
+fnxs_receive.sv qf[14]: 10-15
+fnxs_receive.sv qf[15]: 10-15
+fnxs_receive.sv qf[16]: 10-15
+fnxs_receive.sv qf[17]: 11-15
+fnxs_receive.sv qf[18]: 10-15
+fnxs_receive.sv qf[19]: 10-15
+fnxs_receive.sv qf[1]: 11-15
+fnxs_receive.sv qf[20]: 10-15
+fnxs_receive.sv qf[21]: 10-15
+fnxs_receive.sv qf[22]: 10-15
+fnxs_receive.sv qf[23]: 10-15
+fnxs_receive.sv qf[24]: 10-15
+fnxs_receive.sv qf[25]: 11-15
+fnxs_receive.sv qf[26]: 10-15
+fnxs_receive.sv qf[27]: 10-15
+fnxs_receive.sv qf[28]: 10-15
+fnxs_receive.sv qf[29]: 10-15
+fnxs_receive.sv qf[2]: 10-15
+fnxs_receive.sv qf[30]: 10-15
+fnxs_receive.sv qf[31]: 10-15
+fnxs_receive.sv qf[3]: 10-15
+fnxs_receive.sv qf[4]: 10-15
+fnxs_receive.sv qf[5]: 10-15
+fnxs_receive.sv qf[6]: 10-15
+fnxs_receive.sv qf[7]: 10-15
+fnxs_receive.sv qf[8]: 10-15
+fnxs_receive.sv qf[9]: 11-15
+fnxs_receive.sv quiet: all
+fnxs_receive.sv r1_err: all
+fnxs_receive.sv r2_err: all
+fnxs_receive.sv r3_err: all
+fnxs_receive.sv req[0]: 16-23
+fnxs_receive.sv req[1]: 15-23
+fnxs_receive.sv req[2]: 13-23
+fnxs_receive.sv req[3]: 13-23
+fnxs_receive.sv req[4]: 13-23
+fnxs_receive.sv req[5]: 13-23
+fnxs_receive.sv req[6]: 13-23
+fnxs_receive.sv req[7]: 13-23
+fnxs_receive.sv req[8]: 17-23
+fnxs_receive.sv rereading: 8
 fnxs_receive.sv ring[0]: 0-63
-fnxs_receive.sv ring[1]: 17 38
-fnxs_receive.sv ring[2]: 13 18 38
-fnxs_receive.sv ring[3]: 6 10 16-18 25 38 51
-fnxs_receive.sv ring[4]: 4 19-20 24 29 34-35 38 51 55
-fnxs_receive.sv ring[5]: 6 13 16-17 19 38 52 60-61
-fnxs_receive.sv ring[6]: 2 12 18-19 22 27 30 37-39 47 49 53 62
-fnxs_receive.sv ring[7]: 6 17-19 34-35 38 40 43
-fnxs_receive.sv ring[8]: 38
-fnxs_receive.sv ring_a: 0-1 3
-fnxs_receive.sv ring_size: 4 11-12 16-23
-fnxs_receive.sv t_pos[10]: 19
-fnxs_receive.sv t_pos[11]: 16 20
-fnxs_receive.sv t_pos[12]: 20-22
-fnxs_receive.sv t_pos[14]: 21
-fnxs_receive.sv t_pos[15]: 16-18 21
-fnxs_receive.sv t_pos[16]: 14-15 17
-fnxs_receive.sv t_pos[17]: 13 16-17 20
-fnxs_receive.sv t_pos[18]: 12
-fnxs_receive.sv t_pos[19]: 16
-fnxs_receive.sv t_pos[21]: 16 23
-fnxs_receive.sv t_pos[22]: 15 17-18
-fnxs_receive.sv t_pos[23]: 18 21
-fnxs_receive.sv t_pos[6]: 19
-fnxs_receive.sv t_pos[7]: 18 22
-fnxs_receive.sv t_pos[8]: 15-16
-fnxs_receive.sv t_pos[9]: 17 22
+fnxs_receive.sv ring[1]: 0-63
+fnxs_receive.sv ring[2]: 0-63
+fnxs_receive.sv ring[3]: 0-63
+fnxs_receive.sv ring[4]: 0-63
+fnxs_receive.sv ring[5]: 0-63
+fnxs_receive.sv ring[6]: 0-63
+fnxs_receive.sv ring[7]: 0-63
+fnxs_receive.sv ring[8]: 0-16 20-63
+fnxs_receive.sv ring_a: 0-3
+fnxs_receive.sv ring_size: 0-23
+fnxs_receive.sv rst: all
+fnxs_receive.sv session: 0-15
+fnxs_receive.sv sf[0]: 18-23 50-55 82-87 114-119 146-151 178-183 210-215 242-247 274-279 306-311 338-343 370-375 402-407 434-439 466-471 498-503
+fnxs_receive.sv sf[1]: 18-23 50-55 82-87 114-119 146-151 178-183 210-215 242-247 274-279 306-311 338-343 370-375 402-407 434-439 466-471 498-503
+fnxs_receive.sv sf[2]: 18-23 50-55 82-87 114-119 146-151 178-183 210-215 242-247 274-279 306-311 338-343 370-375 402-407 434-439 466-471 498-503
+fnxs_receive.sv sf[3]: 18-23 50-55 82-87 114-119 146-151 178-183 210-215 242-247 274-279 306-311 338-343 370-375 402-407 434-439 466-471 498-503
+fnxs_receive.sv sf[4]: 18-23 50-55 82-87 114-119 146-151 178-183 210-215 242-247 274-279 306-311 338-343 370-375 402-407 434-439 466-471 498-503
+fnxs_receive.sv sf[5]: 18-23 50-55 82-87 114-119 146-151 178-183 210-215 242-247 274-279 306-311 338-343 370-375 402-407 434-439 466-471 498-503
+fnxs_receive.sv sf[6]: 18-23 50-55 82-87 114-119 146-151 178-183 210-215 242-247 274-279 306-311 338-343 370-375 402-407 434-439 466-471 498-503
+fnxs_receive.sv sf[7]: 18-23 50-55 82-87 114-119 146-151 178-183 210-215 242-247 274-279 306-311 338-343 370-375 402-407 434-439 466-471 498-503
+fnxs_receive.sv spoiled: all
+fnxs_receive.sv t_arrived[14]: 6
+fnxs_receive.sv t_arrived[15]: 6
+fnxs_receive.sv t_arrived[16]: 5-6
+fnxs_receive.sv t_arrived[17]: 6
+fnxs_receive.sv t_arrived[18]: 6
+fnxs_receive.sv t_arrived[19]: 6
+fnxs_receive.sv t_arrived[20]: 6
+fnxs_receive.sv t_arrived[21]: 6
+fnxs_receive.sv t_arrived[22]: 5-6
+fnxs_receive.sv t_arrived[23]: 5-6
+fnxs_receive.sv t_done[14]: 6
+fnxs_receive.sv t_done[15]: 6
+fnxs_receive.sv t_done[16]: 5-6
+fnxs_receive.sv t_done[17]: 6
+fnxs_receive.sv t_done[18]: 6
+fnxs_receive.sv t_done[19]: 6
+fnxs_receive.sv t_done[20]: 6
+fnxs_receive.sv t_done[21]: 6
+fnxs_receive.sv t_done[22]: 5-6
+fnxs_receive.sv t_done[23]: 5-6
+fnxs_receive.sv t_pos[0]: 18-23
+fnxs_receive.sv t_pos[10]: 17-23
+fnxs_receive.sv t_pos[11]: 17-23
+fnxs_receive.sv t_pos[12]: 17-23
+fnxs_receive.sv t_pos[13]: 17-23
+fnxs_receive.sv t_pos[14]: 17-23
+fnxs_receive.sv t_pos[15]: 14-23
+fnxs_receive.sv t_pos[16]: 14-23
+fnxs_receive.sv t_pos[17]: 14-23
+fnxs_receive.sv t_pos[18]: 14-23
+fnxs_receive.sv t_pos[19]: 14-23
+fnxs_receive.sv t_pos[1]: 18-23
+fnxs_receive.sv t_pos[20]: 14-23
+fnxs_receive.sv t_pos[21]: 14-23
+fnxs_receive.sv t_pos[22]: 14-23
+fnxs_receive.sv t_pos[23]: 14-23
+fnxs_receive.sv t_pos[2]: 18-23
+fnxs_receive.sv t_pos[3]: 18-23
+fnxs_receive.sv t_pos[4]: 17-23
+fnxs_receive.sv t_pos[5]: 17-23
+fnxs_receive.sv t_pos[6]: 17-23
+fnxs_receive.sv t_pos[7]: 17-23
+fnxs_receive.sv t_pos[8]: 17-23
+fnxs_receive.sv t_pos[9]: 17-23
+fnxs_receive.sv tail[0]: 16-23
+fnxs_receive.sv tail[1]: 15-23
+fnxs_receive.sv tail[2]: 13-23
+fnxs_receive.sv tail[3]: 13-23
+fnxs_receive.sv tail[4]: 13-23
+fnxs_receive.sv tail[5]: 13-23
+fnxs_receive.sv tail[6]: 13-23
+fnxs_receive.sv tail[7]: 13-23
+fnxs_receive.sv tail[8]: 17-23
+fnxs_receive.sv tail_to[0]: 15-23
+fnxs_receive.sv tail_to[1]: 15-23
+fnxs_receive.sv tail_to[2]: 12-23
+fnxs_receive.sv tail_to[3]: 12-23
+fnxs_receive.sv tail_to[4]: 12-23
+fnxs_receive.sv tail_to[5]: 12-23
+fnxs_receive.sv tail_to[6]: 12-23
+fnxs_receive.sv tail_to[7]: 12-23
+fnxs_receive.sv tail_to[8]: 15-23
+fnxs_send.sv active: 0-8
 fnxs_send.sv bell[0]: 0-63
-fnxs_send.sv bell[1]: 0 20-21 30 38 56
-fnxs_send.sv bell[2]: 18 20 22 38 58
-fnxs_send.sv bell[3]: 4 6 15 20-22 25 35-36 38 48
-fnxs_send.sv bell[4]: 9 11 13 18 20 23 32 38 56-57
-fnxs_send.sv bell[5]: 7 9 20-21 23 38 42 44 62
-fnxs_send.sv bell[6]: 6 11 20 22-23 27 29 34 38 42 45 53-54 57 62
-fnxs_send.sv bell[7]: 2 4 9 14 20-23 32 38 43 52
-fnxs_send.sv bell[8]: 20 24 38 52
-fnxs_send.sv credit_wait: 6
-fnxs_send.sv e_base: 17 37-38 63
-fnxs_send.sv g_cr[0].m[0]: 0-15
-fnxs_send.sv g_cr[0].m[10]: 3-6 8-10 12-14
+fnxs_send.sv bell[1]: 0-20 23-63
+fnxs_send.sv bell[2]: 0-20 22-63
+fnxs_send.sv bell[3]: 0-20 24-63
+fnxs_send.sv bell[4]: 0-20 22-63
+fnxs_send.sv bell[5]: 0-20 23-63
+fnxs_send.sv bell[6]: 0-20 22-63
+fnxs_send.sv bell[7]: 0-63
+fnxs_send.sv bell[8]: 0-63
+fnxs_send.sv clear: all
+fnxs_send.sv cr_age[0]: 8-15
+fnxs_send.sv cr_age[1]: 8-15
+fnxs_send.sv cr_age[2]: 8-15
+fnxs_send.sv cr_age[3]: 8-15
+fnxs_send.sv cr_age[4]: 7-15
+fnxs_send.sv cr_age[5]: 8-15
+fnxs_send.sv cr_age[6]: 8-15
+fnxs_send.sv cr_age[7]: 8-15
+fnxs_send.sv cr_age[8]: 8-15
+fnxs_send.sv cr_all: 9-15 25-31 41-47 57-63 73-79 89-95 105-111 121-127 137-143 153-159 169-175 185-191 201-207 217-223 233-239 249-255
+fnxs_send.sv cr_lotto: 9-15
+fnxs_send.sv cr_n[0]: 4
+fnxs_send.sv cr_n[1]: 4
+fnxs_send.sv cr_n[2]: 4
+fnxs_send.sv cr_n[3]: 4
+fnxs_send.sv cr_n[4]: 4
+fnxs_send.sv cr_n[5]: 4
+fnxs_send.sv cr_n[6]: 4
+fnxs_send.sv cr_n[7]: 4
+fnxs_send.sv cr_n[8]: 4
+fnxs_send.sv credit_wait: 0-15
+fnxs_send.sv discard: all
+fnxs_send.sv e_base: 0-16 25-63
+fnxs_send.sv e_bresp: all
+fnxs_send.sv e_lot: all
+fnxs_send.sv e_off: all
+fnxs_send.sv e_pos: 16-23
+fnxs_send.sv ff[0]: 16-23
+fnxs_send.sv ff[1]: 16-23
+fnxs_send.sv ff[2]: 16-23
+fnxs_send.sv ff[3]: 16-23
+fnxs_send.sv ff[4]: 16-23
+fnxs_send.sv ff[5]: 16-23
+fnxs_send.sv ff[6]: 16-23
+fnxs_send.sv ff[7]: 16-23
+fnxs_send.sv g_cr[0].m[0]: 6-15
+fnxs_send.sv g_cr[0].m[10]: 0-15
 fnxs_send.sv g_cr[0].m[11]: 0-15
 fnxs_send.sv g_cr[0].m[12]: 0-15
 fnxs_send.sv g_cr[0].m[13]: 0-15
 fnxs_send.sv g_cr[0].m[14]: 0-15
-fnxs_send.sv g_cr[0].m[15]: 2-5 8-10 12-13 15
-fnxs_send.sv g_cr[0].m[3]: 6
-fnxs_send.sv g_cr[0].m[4]: 6
-fnxs_send.sv g_cr[0].m[5]: 6
-fnxs_send.sv g_cr[0].m[6]: 6
-fnxs_send.sv g_cr[0].m[7]: 6
+fnxs_send.sv g_cr[0].m[15]: 0-15
+fnxs_send.sv g_cr[0].m[1]: 6-15
+fnxs_send.sv g_cr[0].m[2]: 6-15
+fnxs_send.sv g_cr[0].m[3]: 6-15
+fnxs_send.sv g_cr[0].m[4]: 6-15
+fnxs_send.sv g_cr[0].m[5]: 6-15
+fnxs_send.sv g_cr[0].m[6]: 6-15
+fnxs_send.sv g_cr[0].m[7]: 6-15
+fnxs_send.sv g_cr[0].m[8]: 9-15
 fnxs_send.sv g_cr[0].m[9]: 0-15
-fnxs_send.sv g_cr[10].m[0]: 0-15
+fnxs_send.sv g_cr[10].m[0]: 6-15
 fnxs_send.sv g_cr[10].m[10]: 0-15
 fnxs_send.sv g_cr[10].m[11]: 0-15
 fnxs_send.sv g_cr[10].m[12]: 0-15
 fnxs_send.sv g_cr[10].m[13]: 0-15
 fnxs_send.sv g_cr[10].m[14]: 0-15
 fnxs_send.sv g_cr[10].m[15]: 0-15
-fnxs_send.sv g_cr[10].m[1]: 6 10-11 14-15
-fnxs_send.sv g_cr[10].m[2]: 0-3 5-6 10-11 14-15
-fnxs_send.sv g_cr[10].m[3]: 0-2 4-6 10-11 14-15
-fnxs_send.sv g_cr[10].m[4]: 0-2 4-6 10-11 14-15
-fnxs_send.sv g_cr[10].m[5]: 0-6 10-11 14-15
-fnxs_send.sv g_cr[10].m[6]: 0-6 10-11 14-15
-fnxs_send.sv g_cr[10].m[7]: 0-1 5-6 10-11 14-15
-fnxs_send.sv g_cr[10].m[8]: 5-6 10-11 14-15
+fnxs_send.sv g_cr[10].m[1]: 6-15
+fnxs_send.sv g_cr[10].m[2]: 0-1 3 5-15
+fnxs_send.sv g_cr[10].m[3]: 1 4-15
+fnxs_send.sv g_cr[10].m[4]: 1 6-15
+fnxs_send.sv g_cr[10].m[5]: 0-1 6-15
+fnxs_send.sv g_cr[10].m[6]: 0-1 4 6-15
+fnxs_send.sv g_cr[10].m[7]: 4-15
+fnxs_send.sv g_cr[10].m[8]: 5-15
 fnxs_send.sv g_cr[10].m[9]: 0-15
-fnxs_send.sv g_cr[11].m[0]: 0-15
+fnxs_send.sv g_cr[11].m[0]: 6-15
 fnxs_send.sv g_cr[11].m[10]: 0-15
 fnxs_send.sv g_cr[11].m[11]: 0-15
 fnxs_send.sv g_cr[11].m[12]: 0-15
 fnxs_send.sv g_cr[11].m[13]: 0-15
 fnxs_send.sv g_cr[11].m[14]: 0-15
-fnxs_send.sv g_cr[11].m[15]: 0 3-7 9-12 14-15
-fnxs_send.sv g_cr[11].m[1]: 7 11 13-15
-fnxs_send.sv g_cr[11].m[2]: 0-5 7 11 13-15
-fnxs_send.sv g_cr[11].m[3]: 0-5 7 11 13-15
-fnxs_send.sv g_cr[11].m[4]: 0-5 7 11 13-15
-fnxs_send.sv g_cr[11].m[5]: 0-1 3 5 7 11 13-15
-fnxs_send.sv g_cr[11].m[6]: 0-1 3 5 7 11 13-15
-fnxs_send.sv g_cr[11].m[7]: 0-1 3 5 7 11 13-15
-fnxs_send.sv g_cr[11].m[8]: 5 7 11 13-15
+fnxs_send.sv g_cr[11].m[15]: 0-15
+fnxs_send.sv g_cr[11].m[1]: 6-15
+fnxs_send.sv g_cr[11].m[2]: 6-15
+fnxs_send.sv g_cr[11].m[3]: 6-15
+fnxs_send.sv g_cr[11].m[4]: 0 6-15
+fnxs_send.sv g_cr[11].m[5]: 4-15
+fnxs_send.sv g_cr[11].m[6]: 3-15
+fnxs_send.sv g_cr[11].m[7]: 0 3-15
+fnxs_send.sv g_cr[11].m[8]: 5-15
 fnxs_send.sv g_cr[11].m[9]: 0-15
-fnxs_send.sv g_cr[12].m[0]: 0-15
+fnxs_send.sv g_cr[12].m[0]: 6-15
 fnxs_send.sv g_cr[12].m[10]: 0-15
 fnxs_send.sv g_cr[12].m[11]: 0-15
 fnxs_send.sv g_cr[12].m[12]: 0-15
 fnxs_send.sv g_cr[12].m[13]: 0-15
 fnxs_send.sv g_cr[12].m[14]: 0-15
 fnxs_send.sv g_cr[12].m[15]: 0-15
-fnxs_send.sv g_cr[12].m[1]: 7 9-10 14-15
-fnxs_send.sv g_cr[12].m[2]: 0-5 7 9-10 14-15
-fnxs_send.sv g_cr[12].m[3]: 0-1 3 5 7 9-10 14-15
-fnxs_send.sv g_cr[12].m[4]: 0-1 3 5 7 9-10 14-15
-fnxs_send.sv g_cr[12].m[5]: 0-1 3 5 7 9-10 14-15
-fnxs_send.sv g_cr[12].m[6]: 0-1 3 5 7 9-10 14-15
-fnxs_send.sv g_cr[12].m[7]: 0-1 3-5 7 9-10 14-15
-fnxs_send.sv g_cr[12].m[8]: 5 7 9-10 14-15
+fnxs_send.sv g_cr[12].m[1]: 6-15
+fnxs_send.sv g_cr[12].m[2]: 1 6-15
+fnxs_send.sv g_cr[12].m[3]: 4-15
+fnxs_send.sv g_cr[12].m[4]: 2 5-15
+fnxs_send.sv g_cr[12].m[5]: 3 5-15
+fnxs_send.sv g_cr[12].m[6]: 3 5-15
+fnxs_send.sv g_cr[12].m[7]: 3-15
+fnxs_send.sv g_cr[12].m[8]: 5-15
 fnxs_send.sv g_cr[12].m[9]: 0-15
-fnxs_send.sv g_cr[13].m[0]: 0-15
+fnxs_send.sv g_cr[13].m[0]: 6-15
 fnxs_send.sv g_cr[13].m[10]: 0-15
 fnxs_send.sv g_cr[13].m[11]: 0-15
 fnxs_send.sv g_cr[13].m[12]: 0-15
 fnxs_send.sv g_cr[13].m[13]: 0-15
 fnxs_send.sv g_cr[13].m[14]: 0-15
 fnxs_send.sv g_cr[13].m[15]: 0-15
-fnxs_send.sv g_cr[13].m[1]: 6 8 10-11 13 15
-fnxs_send.sv g_cr[13].m[2]: 0-2 4-6 8 10-11 13 15
-fnxs_send.sv g_cr[13].m[3]: 0-6 8 10-11 13 15
-fnxs_send.sv g_cr[13].m[4]: 0-6 8 10-11 13 15
-fnxs_send.sv g_cr[13].m[5]: 0 2 4-6 8 10-11 13 15
-fnxs_send.sv g_cr[13].m[6]: 0 2 4-6 8 10-11 13 15
+fnxs_send.sv g_cr[13].m[1]: 6-15
+fnxs_send.sv g_cr[13].m[2]: 1 4-15
+fnxs_send.sv g_cr[13].m[3]: 4-15
+fnxs_send.sv g_cr[13].m[4]: 1 4-15
+fnxs_send.sv g_cr[13].m[5]: 3-15
+fnxs_send.sv g_cr[13].m[6]: 3-15
 fnxs_send.sv g_cr[13].m[7]: 0-15
-fnxs_send.sv g_cr[13].m[8]: 6 8 11 13
+fnxs_send.sv g_cr[13].m[8]: 5-15
 fnxs_send.sv g_cr[13].m[9]: 0-15
 fnxs_send.sv g_cr[14].m[0]: 0-15
 fnxs_send.sv g_cr[14].m[10]: 0-15
@@ -913,7 +1688,7 @@ fnxs_send.sv g_cr[15].m[13]: 0-15
 fnxs_send.sv g_cr[15].m[14]: 0-15
 fnxs_send.sv g_cr[15].m[15]: 0-15
 fnxs_send.sv g_cr[15].m[1]: 0-15
-fnxs_send.sv g_cr[15].m[2]: 0-11 13-15
+fnxs_send.sv g_cr[15].m[2]: 0-15
 fnxs_send.sv g_cr[15].m[3]: 0-15
 fnxs_send.sv g_cr[15].m[4]: 0-15
 fnxs_send.sv g_cr[15].m[5]: 0-15
@@ -921,159 +1696,258 @@ fnxs_send.sv g_cr[15].m[6]: 0-15
 fnxs_send.sv g_cr[15].m[7]: 0-15
 fnxs_send.sv g_cr[15].m[8]: 0-15
 fnxs_send.sv g_cr[15].m[9]: 0-15
-fnxs_send.sv g_cr[1].m[0]: 0-15
+fnxs_send.sv g_cr[1].m[0]: 6-15
 fnxs_send.sv g_cr[1].m[10]: 0-15
 fnxs_send.sv g_cr[1].m[11]: 0-15
-fnxs_send.sv g_cr[1].m[12]: 0 3-8 10 13-15
+fnxs_send.sv g_cr[1].m[12]: 0-15
 fnxs_send.sv g_cr[1].m[13]: 0-15
 fnxs_send.sv g_cr[1].m[14]: 0-15
 fnxs_send.sv g_cr[1].m[15]: 0-15
-fnxs_send.sv g_cr[1].m[2]: 13
-fnxs_send.sv g_cr[1].m[3]: 12
-fnxs_send.sv g_cr[1].m[4]: 12-13
-fnxs_send.sv g_cr[1].m[5]: 12
-fnxs_send.sv g_cr[1].m[6]: 12-13
-fnxs_send.sv g_cr[1].m[7]: 12
+fnxs_send.sv g_cr[1].m[1]: 6-15
+fnxs_send.sv g_cr[1].m[2]: 6-15
+fnxs_send.sv g_cr[1].m[3]: 6-15
+fnxs_send.sv g_cr[1].m[4]: 6-15
+fnxs_send.sv g_cr[1].m[5]: 6-15
+fnxs_send.sv g_cr[1].m[6]: 6-15
+fnxs_send.sv g_cr[1].m[7]: 6-15
+fnxs_send.sv g_cr[1].m[8]: 9-15
 fnxs_send.sv g_cr[1].m[9]: 0-15
-fnxs_send.sv g_cr[2].m[0]: 0-15
+fnxs_send.sv g_cr[2].m[0]: 6-15
 fnxs_send.sv g_cr[2].m[10]: 0-15
 fnxs_send.sv g_cr[2].m[11]: 0-15
-fnxs_send.sv g_cr[2].m[12]: 0-1 3-5 7-10 12-13 15
+fnxs_send.sv g_cr[2].m[12]: 0-15
 fnxs_send.sv g_cr[2].m[13]: 0-15
 fnxs_send.sv g_cr[2].m[14]: 0-15
 fnxs_send.sv g_cr[2].m[15]: 0-15
-fnxs_send.sv g_cr[2].m[1]: 8
-fnxs_send.sv g_cr[2].m[2]: 8 10 15
-fnxs_send.sv g_cr[2].m[3]: 6 8 10 15
-fnxs_send.sv g_cr[2].m[4]: 6 8 10 15
-fnxs_send.sv g_cr[2].m[5]: 8 10 15
-fnxs_send.sv g_cr[2].m[6]: 8 10 15
-fnxs_send.sv g_cr[2].m[7]: 8 10 15
+fnxs_send.sv g_cr[2].m[1]: 6-15
+fnxs_send.sv g_cr[2].m[2]: 6-15
+fnxs_send.sv g_cr[2].m[3]: 6-15
+fnxs_send.sv g_cr[2].m[4]: 6-15
+fnxs_send.sv g_cr[2].m[5]: 6-15
+fnxs_send.sv g_cr[2].m[6]: 6-15
+fnxs_send.sv g_cr[2].m[7]: 6-15
+fnxs_send.sv g_cr[2].m[8]: 7-15
 fnxs_send.sv g_cr[2].m[9]: 0-15
-fnxs_send.sv g_cr[3].m[0]: 0-15
+fnxs_send.sv g_cr[3].m[0]: 6-15
 fnxs_send.sv g_cr[3].m[10]: 0-15
 fnxs_send.sv g_cr[3].m[11]: 0-15
 fnxs_send.sv g_cr[3].m[12]: 0-15
 fnxs_send.sv g_cr[3].m[13]: 0-15
 fnxs_send.sv g_cr[3].m[14]: 0-15
 fnxs_send.sv g_cr[3].m[15]: 0-15
-fnxs_send.sv g_cr[3].m[2]: 7 9 11 13
-fnxs_send.sv g_cr[3].m[3]: 7-9 11 13
-fnxs_send.sv g_cr[3].m[4]: 7-9 11 13
-fnxs_send.sv g_cr[3].m[5]: 7 9 11 13
-fnxs_send.sv g_cr[3].m[6]: 7 9 11 13
-fnxs_send.sv g_cr[3].m[7]: 7 9 11 13
+fnxs_send.sv g_cr[3].m[1]: 6-15
+fnxs_send.sv g_cr[3].m[2]: 6-15
+fnxs_send.sv g_cr[3].m[3]: 6-15
+fnxs_send.sv g_cr[3].m[4]: 6-15
+fnxs_send.sv g_cr[3].m[5]: 6-15
+fnxs_send.sv g_cr[3].m[6]: 6-15
+fnxs_send.sv g_cr[3].m[7]: 6-15
+fnxs_send.sv g_cr[3].m[8]: 7-15
 fnxs_send.sv g_cr[3].m[9]: 0-15
-fnxs_send.sv g_cr[4].m[0]: 0-15
+fnxs_send.sv g_cr[4].m[0]: 6-15
 fnxs_send.sv g_cr[4].m[10]: 0-15
 fnxs_send.sv g_cr[4].m[11]: 0-15
 fnxs_send.sv g_cr[4].m[12]: 0-15
 fnxs_send.sv g_cr[4].m[13]: 0-15
 fnxs_send.sv g_cr[4].m[14]: 0-15
 fnxs_send.sv g_cr[4].m[15]: 0-15
-fnxs_send.sv g_cr[4].m[1]: 7 12 14
-fnxs_send.sv g_cr[4].m[2]: 7 11-12 14
-fnxs_send.sv g_cr[4].m[3]: 7 11-12 14
-fnxs_send.sv g_cr[4].m[4]: 7 11-12 14
-fnxs_send.sv g_cr[4].m[5]: 7 11-12 14
-fnxs_send.sv g_cr[4].m[6]: 7 11-12 14
-fnxs_send.sv g_cr[4].m[7]: 7 11-12 14
-fnxs_send.sv g_cr[4].m[8]: 11-12
+fnxs_send.sv g_cr[4].m[1]: 6-15
+fnxs_send.sv g_cr[4].m[2]: 6-15
+fnxs_send.sv g_cr[4].m[3]: 6-15
+fnxs_send.sv g_cr[4].m[4]: 6-15
+fnxs_send.sv g_cr[4].m[5]: 6-15
+fnxs_send.sv g_cr[4].m[6]: 6-15
+fnxs_send.sv g_cr[4].m[7]: 6-15
+fnxs_send.sv g_cr[4].m[8]: 7-15
 fnxs_send.sv g_cr[4].m[9]: 0-15
-fnxs_send.sv g_cr[5].m[0]: 0-15
+fnxs_send.sv g_cr[5].m[0]: 6-15
 fnxs_send.sv g_cr[5].m[10]: 0-15
 fnxs_send.sv g_cr[5].m[11]: 0-15
 fnxs_send.sv g_cr[5].m[12]: 0-15
 fnxs_send.sv g_cr[5].m[13]: 0-15
 fnxs_send.sv g_cr[5].m[14]: 0-15
 fnxs_send.sv g_cr[5].m[15]: 0-15
-fnxs_send.sv g_cr[5].m[1]: 8-9 11-13 15
-fnxs_send.sv g_cr[5].m[2]: 2 5 8-9 11-13 15
-fnxs_send.sv g_cr[5].m[3]: 2 5 8-9 11-13 15
-fnxs_send.sv g_cr[5].m[4]: 2 5 8-9 11-13 15
-fnxs_send.sv g_cr[5].m[5]: 2 5 8-9 11-13 15
-fnxs_send.sv g_cr[5].m[6]: 2 5 8-9 11-13 15
-fnxs_send.sv g_cr[5].m[7]: 2 8-9 11-13 15
-fnxs_send.sv g_cr[5].m[8]: 11
+fnxs_send.sv g_cr[5].m[1]: 6-15
+fnxs_send.sv g_cr[5].m[2]: 6-15
+fnxs_send.sv g_cr[5].m[3]: 6-15
+fnxs_send.sv g_cr[5].m[4]: 6-15
+fnxs_send.sv g_cr[5].m[5]: 6-15
+fnxs_send.sv g_cr[5].m[6]: 6-15
+fnxs_send.sv g_cr[5].m[7]: 6-15
+fnxs_send.sv g_cr[5].m[8]: 6-15
 fnxs_send.sv g_cr[5].m[9]: 0-15
-fnxs_send.sv g_cr[6].m[0]: 0-15
+fnxs_send.sv g_cr[6].m[0]: 6-15
 fnxs_send.sv g_cr[6].m[10]: 0-15
 fnxs_send.sv g_cr[6].m[11]: 0-15
 fnxs_send.sv g_cr[6].m[12]: 0-15
 fnxs_send.sv g_cr[6].m[13]: 0-15
 fnxs_send.sv g_cr[6].m[14]: 0-15
 fnxs_send.sv g_cr[6].m[15]: 0-15
-fnxs_send.sv g_cr[6].m[1]: 6 8 12-13 15
-fnxs_send.sv g_cr[6].m[2]: 5-6 8 12-13 15
-fnxs_send.sv g_cr[6].m[3]: 5-6 8 12-13 15
-fnxs_send.sv g_cr[6].m[4]: 5-6 8 12-13 15
-fnxs_send.sv g_cr[6].m[5]: 6 8 12-13 15
-fnxs_send.sv g_cr[6].m[6]: 6 8 12-13 15
-fnxs_send.sv g_cr[6].m[7]: 6 8 12-13 15
-fnxs_send.sv g_cr[6].m[8]: 8 12
+fnxs_send.sv g_cr[6].m[1]: 6-15
+fnxs_send.sv g_cr[6].m[2]: 6-15
+fnxs_send.sv g_cr[6].m[3]: 5-15
+fnxs_send.sv g_cr[6].m[4]: 6-15
+fnxs_send.sv g_cr[6].m[5]: 6-15
+fnxs_send.sv g_cr[6].m[6]: 6-15
+fnxs_send.sv g_cr[6].m[7]: 6-15
+fnxs_send.sv g_cr[6].m[8]: 6-15
 fnxs_send.sv g_cr[6].m[9]: 0-15
-fnxs_send.sv g_cr[7].m[0]: 0-15
+fnxs_send.sv g_cr[7].m[0]: 6-15
 fnxs_send.sv g_cr[7].m[10]: 0-15
 fnxs_send.sv g_cr[7].m[11]: 0-15
-fnxs_send.sv g_cr[7].m[12]: 0 2-8 10-15
+fnxs_send.sv g_cr[7].m[12]: 0-15
 fnxs_send.sv g_cr[7].m[13]: 0-15
 fnxs_send.sv g_cr[7].m[14]: 0-15
 fnxs_send.sv g_cr[7].m[15]: 0-15
-fnxs_send.sv g_cr[7].m[1]: 7 10-11 14
-fnxs_send.sv g_cr[7].m[2]: 0 2 4-5 7 10-11 14
-fnxs_send.sv g_cr[7].m[3]: 2 7 10-11 14
-fnxs_send.sv g_cr[7].m[4]: 2 7 10-11 14
-fnxs_send.sv g_cr[7].m[5]: 0 7 10-11 14
-fnxs_send.sv g_cr[7].m[6]: 0 7 10-11 14
-fnxs_send.sv g_cr[7].m[7]: 7 10-11 14
-fnxs_send.sv g_cr[7].m[8]: 7 11
+fnxs_send.sv g_cr[7].m[1]: 6-15
+fnxs_send.sv g_cr[7].m[2]: 6-15
+fnxs_send.sv g_cr[7].m[3]: 6-15
+fnxs_send.sv g_cr[7].m[4]: 6-15
+fnxs_send.sv g_cr[7].m[5]: 6-15
+fnxs_send.sv g_cr[7].m[6]: 6-15
+fnxs_send.sv g_cr[7].m[7]: 6-15
+fnxs_send.sv g_cr[7].m[8]: 6-15
 fnxs_send.sv g_cr[7].m[9]: 0-15
-fnxs_send.sv g_cr[8].m[0]: 0-15
+fnxs_send.sv g_cr[8].m[0]: 6-15
 fnxs_send.sv g_cr[8].m[10]: 0-15
 fnxs_send.sv g_cr[8].m[11]: 0-15
 fnxs_send.sv g_cr[8].m[12]: 0-15
 fnxs_send.sv g_cr[8].m[13]: 0-15
 fnxs_send.sv g_cr[8].m[14]: 0-15
 fnxs_send.sv g_cr[8].m[15]: 0-15
-fnxs_send.sv g_cr[8].m[1]: 8-9 11-14
-fnxs_send.sv g_cr[8].m[2]: 1-2 4-5 8-9 11-14
-fnxs_send.sv g_cr[8].m[3]: 0-2 4-5 8-9 11-14
-fnxs_send.sv g_cr[8].m[4]: 0-2 4-5 8-9 11-14
-fnxs_send.sv g_cr[8].m[5]: 1-5 8-9 11-14
-fnxs_send.sv g_cr[8].m[6]: 1-5 8-9 11-14
-fnxs_send.sv g_cr[8].m[7]: 0-2 4-5 8-9 11-14
-fnxs_send.sv g_cr[8].m[8]: 8-9 12-13
+fnxs_send.sv g_cr[8].m[1]: 6-15
+fnxs_send.sv g_cr[8].m[2]: 3-15
+fnxs_send.sv g_cr[8].m[3]: 3-15
+fnxs_send.sv g_cr[8].m[4]: 3 5-15
+fnxs_send.sv g_cr[8].m[5]: 3-15
+fnxs_send.sv g_cr[8].m[6]: 3-15
+fnxs_send.sv g_cr[8].m[7]: 1 3-15
+fnxs_send.sv g_cr[8].m[8]: 6-15
 fnxs_send.sv g_cr[8].m[9]: 0-15
-fnxs_send.sv g_cr[9].m[0]: 0-15
+fnxs_send.sv g_cr[9].m[0]: 6-15
 fnxs_send.sv g_cr[9].m[10]: 0-15
 fnxs_send.sv g_cr[9].m[11]: 0-15
 fnxs_send.sv g_cr[9].m[12]: 0-15
 fnxs_send.sv g_cr[9].m[13]: 0-15
 fnxs_send.sv g_cr[9].m[14]: 0-15
 fnxs_send.sv g_cr[9].m[15]: 0-15
-fnxs_send.sv g_cr[9].m[1]: 8 11 13
-fnxs_send.sv g_cr[9].m[2]: 0-2 8 11 13
-fnxs_send.sv g_cr[9].m[3]: 0-3 8 11 13
-fnxs_send.sv g_cr[9].m[4]: 0-3 8 11 13
-fnxs_send.sv g_cr[9].m[5]: 0 2 4 8 11 13
-fnxs_send.sv g_cr[9].m[6]: 0 2 4 8 11 13
-fnxs_send.sv g_cr[9].m[7]: 0 2-4 8 11 13
-fnxs_send.sv g_cr[9].m[8]: 8 11 13
+fnxs_send.sv g_cr[9].m[1]: 6-15
+fnxs_send.sv g_cr[9].m[2]: 1 3 5-15
+fnxs_send.sv g_cr[9].m[3]: 1 3 5-15
+fnxs_send.sv g_cr[9].m[4]: 5-15
+fnxs_send.sv g_cr[9].m[5]: 0 4-15
+fnxs_send.sv g_cr[9].m[6]: 5-15
+fnxs_send.sv g_cr[9].m[7]: 6-15
+fnxs_send.sv g_cr[9].m[8]: 5-15
 fnxs_send.sv g_cr[9].m[9]: 0-15
-fnxs_send.sv hf[0]: 2 14
-fnxs_send.sv hf[1]: 1-2 6 12
-fnxs_send.sv hf[2]: 6 14
-fnxs_send.sv m_awaddr: 33 38
-fnxs_send.sv m_wstrb: 0-7
-fnxs_send.sv ring[0]: 0-63
-fnxs_send.sv ring[1]: 4 21 36 38 54
-fnxs_send.sv ring[2]: 22 38
-fnxs_send.sv ring[3]: 9 14 21-22 28-29 38 40 45 47 54
-fnxs_send.sv ring[4]: 9 16 23-24 36 38 47 51 54
-fnxs_send.sv ring[5]: 3 7 9-10 17 21 23 25 34 38 45 51
-fnxs_send.sv ring[6]: 5 15 19 22-23 31 34 38 55
-fnxs_send.sv ring[7]: 7-8 20-23 38 43-44 46 51
-fnxs_send.sv ring[8]: 24 38 60
-fnxs_send.sv ring_a: 0-1 3
-fnxs_send.sv t_used: 23
-fnxs_send.sv z1_h: 1-2 6 11-12 14
+fnxs_send.sv head_behind: 0-7
+fnxs_send.sv head_from[0]: 16-23
+fnxs_send.sv head_from[1]: 15-23
+fnxs_send.sv head_from[2]: 13-23
+fnxs_send.sv head_from[3]: 13-23
+fnxs_send.sv head_from[4]: 13-23
+fnxs_send.sv head_from[5]: 13-23
+fnxs_send.sv head_from[6]: 13-23
+fnxs_send.sv head_from[7]: 13-23
+fnxs_send.sv head_from[8]: 17-23
+fnxs_send.sv head_to[0]: 15-23
+fnxs_send.sv head_to[1]: 15-23
+fnxs_send.sv head_to[2]: 12-23
+fnxs_send.sv head_to[3]: 12-23
+fnxs_send.sv head_to[4]: 12-23
+fnxs_send.sv head_to[5]: 12-23
+fnxs_send.sv head_to[6]: 12-23
+fnxs_send.sv head_to[7]: 12-23
+fnxs_send.sv head_to[8]: 15-23
+fnxs_send.sv head_told[0]: 16-23
+fnxs_send.sv head_told[1]: 15-23
+fnxs_send.sv head_told[2]: 13-23
+fnxs_send.sv head_told[3]: 13-23
+fnxs_send.sv head_told[4]: 13-23
+fnxs_send.sv head_told[5]: 13-23
+fnxs_send.sv head_told[6]: 13-23
+fnxs_send.sv head_told[7]: 13-23
+fnxs_send.sv head_told[8]: 17-23
+fnxs_send.sv hf[0]: 0-31 49-55 59-63
+fnxs_send.sv hf[1]: 0-31 49-55 59-63
+fnxs_send.sv hf[2]: 0-31 49-55 59-63
+fnxs_send.sv hf[3]: 0-31 49-55 59-63
+fnxs_send.sv i_k: 9-31
+fnxs_send.sv i_known: all
+fnxs_send.sv i_lot: 10-15
+fnxs_send.sv l_k: 9-31
+fnxs_send.sv l_lot: 10-15
+fnxs_send.sv lots: 6
+fnxs_send.sv m_awaddr: 0-2 25-63
+fnxs_send.sv m_awlen: 6-7
+fnxs_send.sv m_bresp: 0-1
+fnxs_send.sv me: 0-2
+fnxs_send.sv mf[0]: 13 15-16 34-41
+fnxs_send.sv mf[1]: 13 15-16 34-41
+fnxs_send.sv mf[2]: 13 15-16 34-41
+fnxs_send.sv mf[3]: 13 15-16 34-41
+fnxs_send.sv n_full: all
+fnxs_send.sv no_room: all
+fnxs_send.sv on: all
+fnxs_send.sv quiet: all
+fnxs_send.sv ring[0]: 0-16 20-63
+fnxs_send.sv ring[1]: 0-16 20 23-63
+fnxs_send.sv ring[2]: 0-16 20 22-63
+fnxs_send.sv ring[3]: 0-16 20 24-63
+fnxs_send.sv ring[4]: 0-16 20 22-63
+fnxs_send.sv ring[5]: 0-16 20 23-63
+fnxs_send.sv ring[6]: 0-16 20 22-63
+fnxs_send.sv ring[7]: 0-16 20-63
+fnxs_send.sv ring[8]: 0-16 20-63
+fnxs_send.sv ring_a: 0-3
+fnxs_send.sv rst: all
+fnxs_send.sv self_k: 9-31
+fnxs_send.sv self_lot: 10-15
+fnxs_send.sv session: 0-15
+fnxs_send.sv t_full: all
+fnxs_send.sv t_lines: 4 6-7
+fnxs_send.sv t_used: 9-23
+fnxs_send.sv tail[0]: 15-23
+fnxs_send.sv tail[1]: 15-23
+fnxs_send.sv tail[2]: 12-23
+fnxs_send.sv tail[3]: 12-23
+fnxs_send.sv tail[4]: 12-23
+fnxs_send.sv tail[5]: 12-23
+fnxs_send.sv tail[6]: 12-23
+fnxs_send.sv tail[7]: 12-23
+fnxs_send.sv tail[8]: 15-23
+fnxs_send.sv tail_to[0]: 15-23
+fnxs_send.sv tail_to[1]: 15-23
+fnxs_send.sv tail_to[2]: 12-23
+fnxs_send.sv tail_to[3]: 12-23
+fnxs_send.sv tail_to[4]: 12-23
+fnxs_send.sv tail_to[5]: 12-23
+fnxs_send.sv tail_to[6]: 12-23
+fnxs_send.sv tail_to[7]: 12-23
+fnxs_send.sv tail_to[8]: 15-23
+fnxs_send.sv tail_told[0]: 15-23
+fnxs_send.sv tail_told[1]: 15-23
+fnxs_send.sv tail_told[2]: 12-23
+fnxs_send.sv tail_told[3]: 12-23
+fnxs_send.sv tail_told[4]: 12-23
+fnxs_send.sv tail_told[5]: 12-23
+fnxs_send.sv tail_told[6]: 12-23
+fnxs_send.sv tail_told[7]: 12-23
+fnxs_send.sv tail_told[8]: 15-23
+fnxs_send.sv tx_k: 9-31
+fnxs_send.sv tx_lotto: 10-15
+fnxs_send.sv used_lines: 8-9
+fnxs_send.sv y1_l: 26-31
+fnxs_send.sv y2_l: 26-31
+fnxs_send.sv y3_l: 26-31
+fnxs_send.sv z1_h: 0-31 47 49-63
+fnxs_send.sv z1_m: 13 15-16 34-41
+fnxs_send.sv z2_h: 0-31 47 49-63
+fnxs_send.sv z2_m: 13 15-16 34-41
+fnxs_send.sv z2_p: 3 11 19 27 35 43 51 59 67 75 83 91 99 107 115 123 131 139 147 155 163 171 179 187 195 203 211 219 227 235 243 251
+fnxs_send.sv z3_h: 0-31 47 49-63
+fnxs_send.sv z3_m: 13 15-16 34-41
+fnxs_send.sv z_n: 2
+rf_diviso_rete256_lutram.v n1: 16
+rf_diviso_rete256_lutram.v n2: 16
+rf_diviso_rete256_lutram.v n3: 16

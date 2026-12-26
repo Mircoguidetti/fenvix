@@ -9,7 +9,6 @@ Uso: python3 guasti4.py [--processi 4] [--solo TESTO]
 import argparse
 import multiprocessing
 import multiprocessing.connection
-import multiprocessing.pool
 import os
 import shutil
 import sys
@@ -275,41 +274,51 @@ def _figlio(nome, tubo):
     tubo.close()
 
 
-def a_parte(nome):
-    """`uno` in un processo suo: se il circuito rotto lo fa morire ($fatal, memoria), si vede e le altre prove vanno avanti."""
-    ctx = multiprocessing.get_context('fork')
-    di_qua, di_la = ctx.Pipe(duplex=False)
-    p = ctx.Process(target=_figlio, args=(nome, di_la))
-    p.start()
-    di_la.close()
-    try:
-        multiprocessing.connection.wait([di_qua, p.sentinel])
-        r = di_qua.recv() if di_qua.poll(1) else (nome, None, 'IL PROCESSO È MORTO: il guasto va scritto in un altro modo', 0)
-    except EOFError:
-        r = nome, None, 'IL PROCESSO È MORTO: il guasto va scritto in un altro modo', 0
-    p.join()
-    return r
+def tutti(nomi, quanti):
+    """`uno` per ogni nome, ognuno in un processo suo e `quanti` insieme: se il circuito rotto fa morire il suo (`$fatal`, memoria), si vede e gli altri vanno
+    avanti. I processi li apre questo, che non ha altri thread: aperti dai thread di un ThreadPool, ogni tanto uno restava fermo per ore."""
+    ctx, attesa, vivi = multiprocessing.get_context('fork'), list(nomi), []
+    while attesa or vivi:
+        while attesa and len(vivi) < quanti:
+            nome = attesa.pop(0)
+            di_qua, di_la = ctx.Pipe(duplex=False)
+            p = ctx.Process(target=_figlio, args=(nome, di_la))
+            p.start()
+            di_la.close()
+            vivi.append((nome, p, di_qua))
+        pronti = multiprocessing.connection.wait([x for _n, p, tubo in vivi for x in (tubo, p.sentinel)])
+        for x in [x for x in vivi if x[2] in pronti or x[1].sentinel in pronti]:
+            nome, p, tubo = x
+            try:
+                r = tubo.recv() if tubo.poll(1) else (nome, None, 'IL PROCESSO È MORTO: il guasto va scritto in un altro modo', 0)
+            except EOFError:
+                r = nome, None, 'IL PROCESSO È MORTO: il guasto va scritto in un altro modo', 0
+            p.join()
+            tubo.close()
+            vivi.remove(x)
+            yield r
 
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser()
     a.add_argument('--processi', type=int, default=4)
     a.add_argument('--solo', default='')
+    a.add_argument('--parte', default='0/1', help='k/n: solo un guasto ogni n, per più macchine insieme')
     a = a.parse_args()
-    nomi = [n for n in GUASTI if a.solo in n]
+    k, parti = (int(x) for x in a.parte.split('/'))
+    nomi = [n for n in GUASTI if a.solo in n][k::parti]
     for n in nomi:
         sorgente(n)
     t0, sfuggiti = time.time(), []
-    with multiprocessing.pool.ThreadPool(a.processi) as pool:
-        for n, chi, msg, t in pool.imap_unordered(a_parte, [None] + nomi):
-            if n is None:
-                if chi or msg:
-                    raise SystemExit(f'senza guasti le prove non passano: {chi}: {msg}')
-                print(f'senza guasti: {len(PROVE)} prove passano', flush=True)
-            elif chi:
-                print(f'preso {n}: {chi}: {msg}  ({t:.0f} s)', flush=True)
-            else:
-                sfuggiti.append(n)
-                print(f'NON PRESO {n} ({t:.0f} s) {msg}', flush=True)
+    for n, chi, msg, t in tutti([None] + nomi, a.processi):
+        if n is None:
+            if chi or msg:
+                raise SystemExit(f'senza guasti le prove non passano: {chi}: {msg}')
+            print(f'senza guasti: {len(PROVE)} prove passano', flush=True)
+        elif chi:
+            print(f'preso {n}: {chi}: {msg}  ({t:.0f} s)', flush=True)
+        else:
+            sfuggiti.append(n)
+            print(f'NON PRESO {n} ({t:.0f} s) {msg}', flush=True)
     print(f'{len(nomi) - len(sfuggiti)} guasti presi su {len(nomi)}, {time.time() - t0:.0f} s; non presi: {sfuggiti}')
     sys.exit(bool(sfuggiti))

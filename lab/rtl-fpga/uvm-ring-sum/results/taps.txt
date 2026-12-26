@@ -1,0 +1,3 @@
+taps_test of uvm-attach with the logic and the reader of this folder:
+SAME: 1000 trials, 321331 packets, 52 kinds of error lit of 52, 3085 questions
+BREAK: 1000 trials, 322377 packets, 52 kinds of error lit of 52, 3088 questions, noticed 418

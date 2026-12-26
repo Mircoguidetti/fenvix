@@ -2,7 +2,7 @@
 
 15/12/2026 · scritto da Claude su ordine di Mirco. Sostituisce `PIANO-v3.md` (che resta nel repo, non cancellato).
 
-> **Avviso del 25/12/2026: Verilator misurato da noi su lr10 fa 19,96 kHz, non 9,27** (`verilator-lr10/RISULTATI-MISURA.md`). Le "volte Verilator" su lr10 scritte in questo piano e nei documenti di prima si dividono per 2,15. I clock che servono salgono di più, perché lo scambio fra le FPGA dura gli stessi microsecondi: vanno rifatti. I conti con un banco (UVM, cocotb) non si dividono e basta: vanno rifatti. Dove il testo parte da "motore al 3×" o "al 5,5×" come ipotesi, l'ipotesi resta. Oggi la stima del motore è 3,5 volte a 250 MHz. L'obiettivo di 5,5× e la regola dei 4 mesi non cambiano. La strada nuova arriva sulla carta a 5,6 a 250 MHz e 5,2 a 229,9 (`lavori-lanciabili/RISULTATO-MENO-STADI-25-12.md`); le date nuove sono in `tabella-di-marcia/TABELLA-DI-MARCIA.md`.
+> **Avviso del 25/12/2026: Verilator misurato da noi su lr10 fa 19,96 kHz, non 9,27** (`verilator-lr10/RISULTATI-MISURA.md`). Le "volte Verilator" su lr10 scritte in questo piano e nei documenti di prima si dividono per 2,15. I clock che servono salgono di più, perché lo scambio fra le FPGA dura gli stessi microsecondi: vanno rifatti. I conti con un banco (UVM, cocotb) non si dividono e basta: vanno rifatti. Dove il testo parte da "motore al 3×" o "al 5,5×" come ipotesi, l'ipotesi resta. Il 25/12 la stima del motore era 3,5 volte a 250 MHz; dal 26/12, con il compilatore nuovo, è 6,1 con la corsia e 5,6 senza (a 229,9 MHz 5,6 e 5,2: `multi-fpga/RISULTATI.md`). L'obiettivo di 5,5× e la regola dei 4 mesi non cambiano. Le date nuove sono in `tabella-di-marcia/TABELLA-DI-MARCIA.md`.
 
 ## 1. Le risposte, prima di tutto
 
