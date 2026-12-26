@@ -1,0 +1,30 @@
+== check-wl3
+program: 2069 cycles, 8 FPGAs, 4107086 instructions, isa 5
+  184 s
+chip: 2456120 operazioni, 184875 registri, 9775 memorie
+  237 s
+EQUAL to the interpreter at every cycle: {'cicli': 100, 'registri': 172243, 'registri_cambiati': 107433, 'memorie': 9773, 'memorie_cambiate': 7079, 'uscite': 43, 'uscite_cambiate': 30}
+== check-wl3p
+program: 2152 cycles, 8 FPGAs, 4107086 instructions, isa 5
+  185 s
+chip: 2456120 operazioni, 184875 registri, 9775 memorie
+  231 s
+EQUAL to the interpreter at every cycle: {'cicli': 100, 'registri': 172243, 'registri_cambiati': 107433, 'memorie': 9773, 'memorie_cambiate': 7079, 'uscite': 43, 'uscite_cambiate': 30}
+== check-wl3x
+program: 2079 cycles, 8 FPGAs, 4107086 instructions, isa 5
+  182 s
+chip: 2456120 operazioni, 184875 registri, 9775 memorie
+  238 s
+EQUAL to the interpreter at every cycle: {'cicli': 100, 'registri': 172243, 'registri_cambiati': 107433, 'memorie': 9773, 'memorie_cambiate': 7079, 'uscite': 43, 'uscite_cambiate': 30}
+== check-wn
+program: 2228 cycles, 8 FPGAs, 4053577 instructions, isa 4
+  177 s
+chip: 2456120 operazioni, 184875 registri, 9775 memorie
+  228 s
+EQUAL to the interpreter at every cycle: {'cicli': 100, 'registri': 172243, 'registri_cambiati': 107433, 'memorie': 9773, 'memorie_cambiate': 7079, 'uscite': 43, 'uscite_cambiate': 30}
+== check-wnp
+program: 2243 cycles, 8 FPGAs, 4053577 instructions, isa 4
+  176 s
+chip: 2456120 operazioni, 184875 registri, 9775 memorie
+  222 s
+EQUAL to the interpreter at every cycle: {'cicli': 100, 'registri': 172243, 'registri_cambiati': 107433, 'memorie': 9773, 'memorie_cambiate': 7079, 'uscite': 43, 'uscite_cambiate': 30}
