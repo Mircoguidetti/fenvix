@@ -55,7 +55,7 @@ Il rifiuto dice il motivo:
   **Le memorie grandi si contano in posti, non in parole:** oltre mezzo core (16.384 parole su 32.768) ce ne sta una per core, oltre un terzo due, oltre un quarto tre. Quando **tutti** i posti di tutti i core con memoria sono occupati, il posto si trova molto meno spesso, con le parole al 67-88 %.
   Con banchi di queste memorie, 8 FPGA e 24 core con memoria per FPGA manca 28 volte su 300 (una per core), 40 su 100 (due), 22 su 40 (tre); con 81 core con memoria (toro 18 × 18) 58 su 100 (una per core). **Con un core con memoria libero per FPGA** manca 0 volte su 440, e 4 su 100 con 81 core; con due liberi mai.
   Si rimedia con più core con memoria (toro più grande o `--memorie-ogni` più piccolo) o con `--divisione`;
-- "più di 32.768" parole in una memoria sola: non si compila. Una memoria sta tutta in un core, e nessuna opzione rimedia;
+- una memoria di più di 32.768 parole si divide da sola in pezzi da un core l'uno (contratto `ISA.md` §6, "Memorie divise fra più core"). Se i pezzi non trovano posto valgono i rimedi scritti qui sopra;
 - "none found in two searches of 100000 steps and one core by core: there may be one": tante memorie in core quasi pieni, e la ricerca si è fermata prima di averle provate tutte. Stesso rimedio;
 - "programmi oltre" (più di 4.096 istruzioni in un core) e "registri" (più di 1.792 nella pipeline o 256 nella rete): **il compilatore non ha trovato una divisione che ci sta, ma può esistere.** Provarle tutte non si può.
   Conta quanto è pieno il core più pieno, non la media: con `--memorie-ogni 4` le istruzioni di tutte le memorie stanno in un core su quattro. Esempio: 400 memorie piccole in un solo core con memoria si rifiutano, con le istruzioni al 25 % dei programmi dei 4 core.

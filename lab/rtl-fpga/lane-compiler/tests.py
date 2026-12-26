@@ -346,7 +346,10 @@ def test_no_seed_fits_says_why_for_each():
     with changed(search.Search, first_choice=lambda self, base: set()):
         raises(C.CompileError, 'registers: core 0 needs', C.compile_chip, many, 1, 1, 1, (1,), lane=False, options=only_schedule)
     memory = chip(lambda f: f.uscita('o', f.op('memr', 16, [f.memoria('m', 16, 40000, 'm'), f.ingresso('i', 16)])))
-    raises(C.CompileError, '32.768', C.compile_chip, memory, 1, 1)
+    raises(C.CompileError, '40000 parole) non stanno in 1 core', C.compile_chip, memory, 1, 1)
+    for lane, model in (True, V5), (False, paths.MODEL4):                # with a second core it is cut in two
+        p = C.compile_chip(memory, 2, 1, keep_dead_state=True, lane=lane)
+        assert 'pezzi' in p.doc['memorie']['m'] and type(p.machine) is model.Programma, (lane, p.doc['isa'])
 
 
 def test_a_seed_without_a_placement():

@@ -24,6 +24,7 @@ import morti
 import program_images
 import registri4
 import search
+import split_memories
 import verify_program
 from calendario import ErroreCalendario
 from dividi import ErroreDividi
@@ -61,7 +62,7 @@ def front_end(f, F=1, keep_dead_state=False):
         except morti.ErroreMorti:
             raise CompileError('no output depends on a register or a memory: use --keep-dead-state') from None
     try:
-        return fronte.prepara(f, 1).fpga[0].W, removed
+        return fronte.prepara(f, 1, split=True).fpga[0].W, removed
     except (ErroreLegalizza, fronte.ErroreFronte) as e:
         raise CompileError(str(e)) from None
 
@@ -110,14 +111,19 @@ def check(doc, words, data, W, every):
     return p, counts
 
 
-def with_images(p, f, images):
-    """puts the first contents of the memories in a program already checked, and reads it back. One FPGA: no read is moved ahead"""
-    p.doc = program_images.attach(p.doc, images, [])
+def whole_memories(p, f, images, removed):
+    """puts together the pieces of the memories bigger than a core and the first contents of the memories, in a program already checked piece by piece, and
+    reads it back. One FPGA: no read is moved ahead"""
     try:
+        cut = {n: x for n, x in split_memories.big(f).items() if n not in removed}
+        if cut:
+            p.doc = dict(p.doc, memorie=split_memories.join(p.doc['memorie'], cut))
+            p.machine = modello_v5.Programma(p.doc, p.words, p.data) if p.doc['isa'] == 5 else paths.MODEL4.Programma(p.doc, p.words)
+        p.doc = program_images.attach(p.doc, images, [])
         program_images.check(p.doc, f, images, {})
         if 'immagini' in p.doc:
             p.machine = modello_v5.Programma(p.doc, p.words, p.data, images=True) if p.doc['isa'] == 105 else paths.MODEL4.Programma(p.doc, p.words, images=True)
-    except (program_images.ImagesError, paths.MODEL4.ErroreV4, modello_v5.ErroreV4, modello_v5.Errore) as e:
+    except (split_memories.SplitError, program_images.ImagesError, paths.MODEL4.ErroreV4, modello_v5.ErroreV4, modello_v5.Errore) as e:
         raise CheckFailed(f'first contents of the memories: {e}') from None
 
 
@@ -190,7 +196,7 @@ def compile_chip(f, NX, NY, every=1, seeds=(1,), lane=True, keep_dead_state=Fals
         raise CompileError('no seed fits: ' + '; '.join(f'seed {r["seed"]}: {r["refused"]}' for r in rows))
     vcpl, seed, p, found, others, enough, refused = min(made, key=lambda x: x[:2])
     p.removed = removed
-    with_images(p, f, images)
+    whole_memories(p, f, images, removed)
     if len(found) == 1:                                      # the same seed the other way, to say what the lane gives
         found = shortest_that_fit(others, every, depth, enough, refused) | found
     cycles = {kind: q.doc['vcpl'] for kind, q in found.items()}

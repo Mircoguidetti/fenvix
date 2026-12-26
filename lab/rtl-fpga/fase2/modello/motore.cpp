@@ -64,9 +64,19 @@ struct Ingresso {
 
 struct Memoria {
     std::string nome;
-    int core, w, prof, ppv, base;
+    int w, prof, ppv;
+    // dove sta: un pezzo solo con le voci intere una dopo l'altra, oppure (memoria divisa, ISA.md §6) una parola per voce in ogni pezzo: banchi di
+    // `banco` voci, e in ogni banco un pezzo per ognuna delle ppv parole
+    bool divisa = false;
+    int banco = 0;
+    std::vector<std::pair<int, int>> pezzi;             // (indice del core, base)
+    size_t dove(int W, long voce, int parola) const {   // posto in M della parola di una voce
+        if (!divisa) return (size_t)pezzi[0].first * W + pezzi[0].second + voce * ppv + parola;
+        auto &x = pezzi[voce / banco * ppv + parola];
+        return (size_t)x.first * W + x.second + voce % banco;
+    }
     bool immagine = false;
-    std::vector<std::pair<long, uint16_t>> contenuto;   // (indirizzo nel core, valore) delle parole che non partono da 0
+    std::vector<std::pair<size_t, uint16_t>> contenuto;   // (posto in M, valore) delle parole che non partono da 0
 };
 
 struct Scambio {
@@ -237,9 +247,21 @@ Programma leggi(const std::string &testo, bool images = false) {
     long nm = r.n();
     for (long i = 0; i < nm; i++) {
         Memoria m; m.nome = da_hex(r.s());
-        m.core = r.n(); m.w = r.n(); m.prof = r.n(); m.ppv = r.n(); m.base = r.n();
-        limite(m.core >= 0 && m.core < nc && m.ppv >= 1 && m.ppv <= 4096 && m.w > 16 * (m.ppv - 1) &&
-               m.w <= 16 * m.ppv && m.prof >= 1 && m.base >= 0 && (long)m.base + (long)m.prof * m.ppv <= p.W, "memoria");
+        long core = r.n();                      // -1: divisa, e dopo le misure ci sono i pezzi
+        m.divisa = core == -1;
+        m.w = r.n(); m.prof = r.n(); m.ppv = r.n();
+        limite(m.ppv >= 1 && m.ppv <= 4096 && m.w > 16 * (m.ppv - 1) && m.w <= 16 * m.ppv && m.prof >= 1, "memoria");
+        long np = 1;
+        if (m.divisa) {
+            m.banco = r.n(); np = r.n();
+            limite(m.banco >= 1 && np > 1 && np == ((long)m.prof + m.banco - 1) / m.banco * m.ppv, "pezzi di una memoria");
+        }
+        for (long q = 0; q < np; q++) {
+            if (m.divisa) core = r.n();
+            long base = r.n(), voci = m.divisa ? std::min((long)m.banco, m.prof - q / m.ppv * m.banco) : (long)m.prof * m.ppv;
+            limite(core >= 0 && core < nc && base >= 0 && base + voci <= p.W, "memoria");
+            m.pezzi.push_back({(int)core, (int)base});
+        }
         p.memorie.push_back(m);
     }
     r.parola("SCAMBI");
@@ -269,7 +291,7 @@ Programma leggi(const std::string &testo, bool images = false) {
                     long x = r.n();
                     int alti = m.w - 16 * k;
                     limite(x >= 0 && x <= 0xFFFF && (alti >= 16 || x >> alti == 0), "valore di un'immagine");
-                    if (x) m.contenuto.push_back({m.base + e * m.ppv + k, (uint16_t)x});
+                    if (x) m.contenuto.push_back({m.dove(p.W, e, k), (uint16_t)x});
                 }
             }
         }
@@ -316,7 +338,7 @@ struct Macchina {
         for (size_t c = 0; c < n; c++)
             for (auto &iv : p.init[c]) V[c * p.R + iv.first] = (uint16_t)iv.second;
         for (auto &mm : p.memorie)
-            for (auto &x : mm.contenuto) m(mm.core, (int)x.first) = x.second;
+            for (auto &x : mm.contenuto) M[x.first] = x.second;
     }
     uint16_t &v(int core, int r) { return V[(size_t)core * p.R + r]; }
     uint8_t &c(int core, int r) { return C[(size_t)core * p.R + r]; }
@@ -602,7 +624,7 @@ struct Macchina {
     }
     void voce(const Memoria &mm, int j) {
         int alti = mm.w - 16 * (mm.ppv - 1);
-        uint16_t x = m(mm.core, mm.base + j * mm.ppv + mm.ppv - 1);
+        uint16_t x = M[mm.dove(p.W, j, mm.ppv - 1)];
         if (alti < 16 && (x >> alti))
             throw Errore{mm.nome + "[" + std::to_string(j) + "]: bit accesi sopra la larghezza " + std::to_string(mm.w)};
     }
@@ -630,7 +652,11 @@ struct Macchina {
             i = foto.size();
         }
         for (auto &mm : p.memorie) {
-            memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base], sizeof(uint16_t) * mm.prof * mm.ppv);
+            if (mm.divisa)
+                for (long e = 0; e < mm.prof; e++)
+                    for (int k = 0; k < mm.ppv; k++) out[i + e * mm.ppv + k] = M[mm.dove(p.W, e, k)];
+            else
+                memcpy(out + i, &M[mm.dove(p.W, 0, 0)], sizeof(uint16_t) * mm.prof * mm.ppv);
             i += (size_t)mm.prof * mm.ppv;
         }
     }

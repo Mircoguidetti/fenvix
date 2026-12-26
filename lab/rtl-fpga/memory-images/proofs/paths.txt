@@ -100,6 +100,7 @@ lane-compiler/reference.py aside never: measures of the schedule; the word is th
 corsia-calendario/tabella.py aside never: it reads tables of results; the word is the name of a column
 lr10-program/compile.sh aside never: it calls compila4.py and export_program.py
 lr10-program/export_program.py aside never: through the closed doors `Programma.da_file` and `esporta.testo`
+lr10-program/faults.py aside never: it changes one instruction of a program as text, the images and the version stay in the file; who runs it afterwards is in this list or a closed door
 lr10-program/check_memory.py aside never: it looks up where a memory is in a saved state, and runs nothing
 lr10-program/compare_state.py aside never: it looks up where the names are in a saved state, and runs nothing; the circuit comes from the closed door
 o8-memorie/modello.py aside never: it breaks a program on purpose, then runs it through the closed door `Programma.da_file`

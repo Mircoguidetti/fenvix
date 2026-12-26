@@ -19,9 +19,10 @@ import sys
 import tempfile
 
 FINE = {('isa-v4/guasti_v4.py', 'prima + q'),                                  # what it puts, not what it looks for
-        ('runtime-host/tests/known-faults.txt', 'for (uint32_t i = 0; i < rt->nmem; i++)')}      # the line of state.c, and not the ones of program.c
+        ('runtime-host/tests/known-faults.txt', 'for (uint32_t i = 0; i < rt->nmem; i++)'),      # the line of state.c, and not the ones of program.c
+        ('compilatore-v4/coverage_check.py', 'the same'), ('f2-exchange-prep/tests/circuit_faults.py', 'the same')}      # words of a sentence
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROGRAMS = (r'guasti|faults|mutants|prove|coverage_check|known|choices', r'unfinished/|memory-images/')       # who breaks files, and who does it on copies or trees of its own
+PROGRAMS = (r'guasti|faults|mutants|prove|coverage_check|known|choices', r'unfinished/|memory-images/|big-memories/')       # who breaks files, and who does it on copies or trees of its own (fault_lists)
 
 
 def git(tree, *a):
@@ -40,7 +41,7 @@ def strings(path):
 
 
 def texts(tree):
-    changed = [x for x in git(tree, 'diff', '--name-only', '--diff-filter=M', 'HEAD', '--', 'lab').split() if not x.endswith(('.md', '.txt'))]
+    changed = [x for x in git(tree, 'diff', '--name-only', '--diff-filter=M', 'HEAD', '--', 'lab').split() if not x.endswith(('.md', '.txt')) and '/big-memories/' not in x]
     pairs = {}
     for x in changed:
         with open(os.path.join(tree, x), encoding='utf-8') as h:
@@ -79,7 +80,9 @@ def fault_lists(tree):
         of_images, name = 'lab/rtl-fpga/memory-images', 'lab/rtl-fpga/memory-images/proofs/faults.py'
         root = tree if os.path.isfile(os.path.join(tree, name)) else os.path.join(HERE, '..', '..', '..', '..')      # build_tree.py leaves it out
         shutil.copytree(os.path.join(root, of_images), os.path.join(folder, of_images), ignore=shutil.ignore_patterns('__pycache__'))
-        subprocess.run(['git', 'apply', os.path.join(HERE, '..', 'ported', 'memory-images-faults.patch')], cwd=folder, check=True)
+        patch = os.path.join(HERE, '..', 'ported', 'memory-images-faults.patch')
+        if subprocess.run(['git', 'apply', '-R', '--check', patch], cwd=folder, capture_output=True).returncode:       # not there yet: before the graft
+            subprocess.run(['git', 'apply', patch], cwd=folder, check=True)
         faults = runpy.run_path(os.path.join(folder, name))['FAULTS']
     looked, bad = 0, 0
     mine = runpy.run_path(os.path.join(HERE, 'faults.py'))['FAULTS']

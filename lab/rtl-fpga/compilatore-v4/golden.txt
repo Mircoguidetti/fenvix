@@ -29,7 +29,7 @@ edge constant only, observed | 00cde39a50d44249/bed974b7be766ae8/20f0aa96b52cf65
 edge observed name missing | refused/627f58341b8b9672/refused/f2b15a79e3a8a9f1
 edge wide idle memories that fit | c608d238024e0b0a/53e040ce252bfbe2/76de952dde0d6fc5/88b44ea53db83269
 edge wide idle memories that do not | refused/29aa844f12d5df6e/refused/aa1f2f7ac14e0503
-edge wide memory too big | refused/8f1dcb6f53ccbd54/refused/737bdac1424bd27b
+edge wide memory too big | 21f1f35ebd2c1128/ad90aaf73efbd22b/89115f85766c102e/73022d6f7df70097
 edge unlinked urgent work | 293caac5c3b61322/cb170930dffa8fbf/59983c3737be85d3/6b56088d95b2eb80
 edge unlinked urgent work, two cores | fde82c761c241077/e0aab93bc64ec279/0fcd7326ec899ca5/0f83f1f8793f6408
 edge one instruction, L 1 | cbfd1fbf653fd293/96fcaa0504a99030/a10b819527a44a1a/5837a9f2ed2c3b21

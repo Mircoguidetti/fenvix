@@ -50,7 +50,7 @@ def grep(pattern):
 
 def main():
     calls = grep(r'(fronte|compila_fpga|CF|FR)\.prepara\(')
-    asking = {f for f, _n, _t in grep(r'\bsplit=True\b') if f != 'compilatore-v4/fronte.py'}      # its line is the one of the documentation
+    asking = {f for f, _n, _t in grep(r'\bsplit=True\b') if f != 'compilatore-v4/fronte.py' and not f.startswith('big-memories/')}      # a line of documentation, and this file
     if asking != ASK or len(calls) < 15:
         ERRORS.append(f'who asks for the cut: {sorted(asking ^ ASK)}, {len(calls)} calls')
     for f in ASK:

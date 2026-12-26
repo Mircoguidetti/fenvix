@@ -4,6 +4,7 @@ At the entry `f.take_images()` takes the contents off the circuit, so the passes
 the document of the program, whose version becomes the one with images. `check` looks at the finished document again, from the circuit, without anything
 that `attach` and `anticipa` have worked out. A circuit without images gives the document of before, untouched."""
 import images as IMAGES
+import split_memories
 from ops import OPS, maschera
 
 
@@ -11,8 +12,16 @@ class ImagesError(Exception):
     pass
 
 
+def _whole(doc, images):
+    """a memory cut in pieces that nobody has put back together is not one that the compiler has taken away: its image would be lost"""
+    loose = [n for n in images if split_memories.loose(doc['memorie'], n)]
+    if loose:
+        raise ImagesError(f'memories with an image still in pieces, `split_memories.join` is missing: {loose[:3]}')
+
+
 def attach(doc, images, derived):
     """images: {memory: Image} of the source circuit; a memory that the compiler has taken away takes its image with it. derived: `derivati`"""
+    _whole(doc, images)
     images = {n: x for n, x in images.items() if n in doc['memorie']}
     if not images:
         return doc
@@ -22,6 +31,7 @@ def attach(doc, images, derived):
 
 def check(doc, f, images, reads):
     """f, images: the circuit that `anticipa` has received, without contents, and the contents; reads: {read moved ahead: name of its register}"""
+    _whole(doc, images)
     alive = {n: x for n, x in images.items() if n in doc['memorie']}
     if not alive:
         if doc['isa'] >= 100 or 'immagini' in doc:

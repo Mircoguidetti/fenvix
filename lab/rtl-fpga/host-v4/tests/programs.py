@@ -165,6 +165,19 @@ def with_images(doc, r):
     return dict(doc, isa=104, derivati=[], immagini=images)
 
 
+def in_pieces(doc, r):
+    """the same program with one of its memories cut in pieces (ISA §6, `pezzi`), one after the other in the words that it had. None: all of one word"""
+    some = [n for n, x in sorted(doc['memorie'].items()) if x['parole_per_voce'] * x['profondita'] > 1]
+    if not some:
+        return None
+    n = r.choice(some)
+    x = doc['memorie'][n]
+    bank = 1 << max(0, (x['profondita'] - 1).bit_length() - 1)
+    sizes = [min(bank, x['profondita'] - first) for first in range(0, x['profondita'], bank) for _word in range(x['parole_per_voce'])]
+    pieces = [dict(fpga=x['fpga'], core=x['core'], base=x['base'] + sum(sizes[:i])) for i in range(len(sizes))]
+    return dict(doc, memorie=dict(doc['memorie'], **{n: dict(w=x['w'], parole_per_voce=x['parole_per_voce'], profondita=x['profondita'], banco=bank, pezzi=pieces)}))
+
+
 def storm(r):
     """many XSENDs one after the other, slots in several batches, words that go to several places: for the tables (from an idea of a reviewer)"""
     import prove_v4

@@ -51,6 +51,7 @@ import processi as PR  # noqa: E402
 import program_images  # noqa: E402
 import registri as RG  # noqa: E402
 import registri4  # noqa: E402
+import split_memories as SM  # noqa: E402
 import tempi  # noqa: E402
 
 TAB = ISA.leggi_tabella()
@@ -497,6 +498,59 @@ def first_contents(_s=0):
     refused(lambda: fronte.prepara(f, 1), 'front without `images`', fnx.ErroreFnx, 'immagin')
     want(early and alone and empty, f'nothing to look at: {early} early reads, {alone} FPGAs with contents, {empty} empty')
     return conta
+
+
+def big_memories(_s=0):
+    """memories bigger than a core (ISA §6, `pezzi`), here with banks of 2 entries: one memory in the program, in pieces in the cores, in memory and on disk; and who does not ask
+    for the cut stops."""
+    count, f, real = collections.Counter(), chip_with_images(), (SM.BANK, SM.WORDS)
+
+    def want(ok, what):
+        count['good' if ok else 'SBAGLIATO'] += 1
+        if not ok:
+            count[what] += 1
+    SM.BANK, SM.WORDS = 2, 4
+    try:
+        for s in range(8):
+            F, g, watch = 1 + s % 2, f if s < 6 else f.take_images()[0], ('unused',) if s % 3 == 0 else ()
+            kw = dict(osserva=watch, divisione=(lambda g, s=s: DF.dividi_fpga(g, 2, a_caso=random.Random(s))) if F > 1 else None)
+            o = C.Opzioni(2, 2, 1, (1,))
+            doc, prog, info = C.compila(g, F, o, **kw)
+            want(sorted(n for n, x in doc['memorie'].items() if 'pezzi' in x) == ['plain', 'rom'] and all(len(doc['memorie'][n]['pezzi']) == 6 for n in ('rom', 'plain')), f'{s}: pieces')
+            want(sorted(doc.get('immagini', ())) == (['book', 'rom', *watch] if s < 6 else []), f'{s}: contents {sorted(doc.get("immagini", ()))}')
+            want(esegui_programma(g, modello_rif.Programma(doc, prog, TAB, images=True), 12, s, python=True, tolti=info['tolti']) is None, f'{s}: not the interpreter')
+            r = info['fronte']
+            for q, h in zip(r.fpga, r.pezzi):
+                want(q is None or sorted(q.images) == sorted(h.take_images()[1]), f'{s}: contents in a piece')
+            with tempfile.TemporaryDirectory() as d:
+                on_disk = C.compila_su_disco(None, os.path.join(d, 'x'), F, o, processi=1 + s // 2 % 2, detto=lambda *_: None, f=g, **kw)
+                want(on_disk[:2] == (doc, prog), f'{s}: on disk another program')
+    finally:
+        SM.BANK, SM.WORDS = real
+    try:
+        fronte.prepara(chip_memorie(1, 40000), 1)
+        want(False, 'front without `split`')
+    except fronte.legalizza.ErroreLegalizza as e:
+        want('40000' in str(e), f'front without `split`: {e}')
+    for w, depth in (16, 32768), (16, 32769), (17, 16384), (17, 16385), (33, 100000), (1, 65536):         # as many words as the pieces that `split` makes, and as big
+        g = fnx.Fnx()
+        g.nome, g.clock = 'one', 'clk'
+        g.memoria('m', w, depth, 'm')
+        x = {'larghezza': w, 'profondita': depth}
+        want(sorted(fronte.words_of(x)) == sorted(y['profondita'] * fronte.legalizza.parole(y['larghezza']) for y in SM.split(g).mems.values()), f'words of {depth} x {w}')
+    f = chip_memorie(1, 4)                                    # on disk the front is in a process of its own, and the error says which: a memory that is too big does not stop it any more
+    x = f.registro('divided', 16, 7)
+    f.prossimo(x, f.op('divu', 16, [x, x]))
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            C.compila_su_disco(None, os.path.join(d, 'x'), 1, C.Opzioni(2, 1, 1, (1,)), tieni_stato=True, processi=1, detto=lambda *_: None, f=f)
+        want(False, 'a division')
+    except PR.ErroreProcesso as e:
+        want('errore nel processo di divisione fra le FPGA:' in str(e) and 'non supportati' in str(e), f'the process of the front: {str(e)[:200]}')
+    f = many_memories([40000, 40000], [])                     # one for each FPGA, in two cores: counted whole they would fit nowhere
+    doc, prog, _i = C.compila(f, 2, C.Opzioni(2, 1, 1, (1,)), tieni_stato=True, divisione=None)
+    want(esegui(f, doc, prog, 20, 1) is None and all('pezzi' in x for x in doc['memorie'].values()), 'two big memories')
+    return count
 
 
 def circuito_grande(r, memorie=0):
@@ -1634,12 +1688,17 @@ def split_memories(_s=0):
         count['SBAGLIATO'] += 1
     except C.ErroreCompila4 as x:
         count['no split: refused, and it says so' if 'non stanno' in str(x) and any('no partition found' in y for y in said) else 'SBAGLIATO'] += 1
-    said = []                                                 # a memory too big for a core: another partition cannot help
-    try:
-        C.compila(many_memories([40000, 100], []), 2, O(2, 1, 1, (1,)), detto=said.append)
-        count['SBAGLIATO'] += 1
-    except fronte.legalizza.ErroreLegalizza as x:
-        count['too big for a core: refused at once' if '40000' in str(x) and not any('partition' in y for y in said) else 'SBAGLIATO'] += 1
+    real = DF.dividi_fpga
+    for home in 0, 1:                                         # no core with memory, the only memory in the first FPGA or in the last: another partition cannot help
+        said, DF.dividi_fpga = [], lambda g, F, home=home, **_kw: real(g, F, a_caso=random.Random(home))
+        try:
+            C.compila(many_memories([200], []), 2, O(2, 1, 4, (1,)), detto=said.append)
+            count['SBAGLIATO'] += 1
+        except C.ErroreCompila4 as x:
+            refused = 'nessun core con memoria' in str(x) and str(x).startswith(f'FPGA {home}:')
+            count['no core for a memory: refused at once' if refused and not any('partition' in y for y in said) else 'SBAGLIATO'] += 1
+        finally:
+            DF.dividi_fpga = real
     f = many_memories([16000] * 4, [])                        # a split given by hand is not changed: the refusal says for which FPGA
     try:
         C.compila(f, 4, O(4, 2, 8, (1,)), divisione=lambda g: DF.dividi_fpga(g, 4, a_caso=random.Random(1)))
@@ -2241,10 +2300,10 @@ def opzioni(_s=0):
             h.write(constant_only().testo())
         e, _r, _t = corri('--F', 1, '--toro', '2x1')
         guarda(e and e.startswith('NON COMPILATO') and '--osserva' in e, f'only a constant output: {e}')
-        with open(chip, 'w', encoding='utf-8') as h:                                       # si ferma già la legalizzazione della fase 2
+        with open(chip, 'w', encoding='utf-8') as h:                                       # due banchi, e un solo core con memoria
             h.write(chip_memorie(1, 40000).testo())
         e, _r, _t = corri('--F', 1, '--toro', '2x1', '--memorie-ogni', 2)
-        guarda(e and e.startswith('NON COMPILATO') and 'memoria m0: 40000 × 1 parole, più di 32.768' in e, f'memoria troppo grande: {e}')
+        guarda(e and e.startswith('NON COMPILATO') and 'non stanno in 1 core da 32768 parole' in e, f'memoria troppo grande: {e}')
     return conta
 
 
@@ -3061,6 +3120,9 @@ def main():
         c = first_contents()
         print('P2, first contents of the memories:', dict(+c))
         male += ['first contents'] * bool(c['SBAGLIATO'])
+        c = big_memories()
+        print('P2, memories bigger than a core:', dict(+c))
+        male += ['big memories'] * bool(c['SBAGLIATO'])
         c = killed_process()
         print('P2, killed process:', dict(+c))
         male += ['killed process'] * bool(c['SBAGLIATO'])
