@@ -66,13 +66,13 @@ def make_rich(part, name):
     if not F.same(part.W, W2, SEEDS_OF_VALUES):
         raise rich.Wrong(f'FPGA {part.p}: the fused program does not compute the same')
     part.W = W2
-    return (name, WF._write(name, part)), dict(n, **{f'functions of FPGA {part.p}': rich.functions(W2)})
+    return (name, WF._write(name, part)), dict(n)
 
 
 def cores_only(part, o, placed, name, plain):
     """the FPGA of `make_rich`, already placed, with the instructions of today in the lane -> ((name, hash), Placed)"""
     today, before = WF.read_part(plain), compila4.senza_non_lette(part)
-    old = compila4.senza_non_lette(today)                   # the same input words as `before`: `same` gives them random values in order
+    old = rich.normal(compila4.senza_non_lette(today))                   # the same input words as `before`: `same` gives them random values in order
     W3, div, fast = rich.plain_lane(old, before, placed.div, placed.fast)
     if not F.same(old, W3, SEEDS_OF_VALUES) or any(rich.rich(W3.istr[k]) for k in fast):
         raise rich.Wrong(f'FPGA {part.p}: the lane of today, wrong program')

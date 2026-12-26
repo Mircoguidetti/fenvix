@@ -32,7 +32,7 @@ lr10 (impronta 219896a3) -> divisione words-1 -> fronte (com'è) -> [fuse] -> Ka
 - **Codifica:** nessuna, ma si controlla che ci starebbe:
   - core: 67 bit, su 72 di una riga di URAM;
   - corsia (`../corsia-v4/corsia-v4.csv`, registri da 12 bit): MUX con passo e bit scelto 18 bit in più, liberi 18; LUT con passo 14 in più, liberi 13. Il bit che manca si recupera scrivendo insieme inizio, larghezza e posizione (1.496 combinazioni valide, 11 bit invece di 12);
-  - tabella delle LUT, 32 voci per FPGA: una LUT con il passo usa i bit della sua quarta sorgente, quindi la foglia che non conta deve stare lì, e può servire un'altra voce. `rich.functions` le conta. **Se sono più di 32**, le LUT con le voci di troppo restano come oggi, e si misura quello.
+  - tabella delle LUT, 32 voci per FPGA: una LUT con il passo usa i bit della sua quarta sorgente, quindi la foglia che non conta deve stare lì. `rich.normal` riscrive così tutte le LUT prima di fondere, e le 32 voci bastano sempre; se no il programma si ferma.
 
 ## 4. Prove dello strumento
 | Prova | Che cosa deve succedere |
@@ -56,3 +56,4 @@ Codifica, circuito vero, compilatore completo, confronto ciclo per ciclo con il 
 | Giro | Chi | Critici / alti / medi / bassi |
 | --- | --- | --- |
 | 1 | revisore esterno nuovo | 1 / 1 / 2 / 2. Corretti tutti: "oggi" era più severo del foglio e mancava la forma migliore del circuito; il clock si contava per circuito e non sul più lento; `rich-cores` poteva decidere con uno svantaggio non detto; i lotti non erano controllati; 18 bit liberi e non 19; il workflow non c'era |
+| 2 | revisore esterno nuovo, piano corretto e programmi | **pulito**: 0 / 0 / 1 / 1. Corretti: su lr10 la tabella delle LUT chiedeva 38 voci su 32 (ora `rich.normal`); i guasti del calendario provati erano meno di quelli scritti (aggiunti) |

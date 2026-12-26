@@ -1,0 +1,25 @@
+LUTs in normal form: 3600
+a word before its deadline seen: 587
+an end after the Vcycle seen: 461
+conditions taken: 427
+cycles plain: 19836
+cycles rich: 18981
+cycles rich-cores: 7898
+fields taken: 666
+instructions after: 12786
+instructions before: 13942
+late sources seen: 2211
+plain compiled: 194
+plain is the compiler of today: 194
+plain: new instructions in the lane: 0
+rich compiled: 194
+rich-cores compiled: 96
+rich-cores: new instructions in the lane: 0
+rich: new instructions in the lane: 521
+skipped: 6
+state written too early seen: 118
+steps joined: 637
+two in a cycle seen: 739
+wrong steps hidden by who reads them: 64
+wrong steps seen: 777
+all passed

@@ -1,12 +1,14 @@
 """Richer instructions on the program of one FPGA: `road/fuse.py`, used from outside, and what it does not have.
 
-    fused(W) -> (W2, numbers)                     every instruction may take one source through a field step (see fuse.py)
+    normal(W) -> W1                               the LUTs with the sources in the order that a field step wants
+    fused(W) -> (W2, numbers)                     the same program, where every instruction may take one source through a field step (see fuse.py)
     plain_lane(W, W2, div, fast) -> (W3, div3, fast3)      the same, when the lane has only the instructions of today
     check_schedule(graph, result) -> number of values followed; raises when an instruction reads a value that is not there yet
 
 This is a measure: there is no encoding, no program file and no circuit for these instructions.
 """
 import collections
+import functools
 import os
 import sys
 
@@ -26,7 +28,11 @@ class Wrong(Exception):
 
 
 def fused(W):
-    return F.fuse(W)
+    out, numbers = F.fuse(normal(W))
+    for d in out.istr:                                      # the bits of the step are in the place of source d
+        if d['nome'] == 'LUT' and 'fld' in d and (d['fld'][0] == 'd' or not d_is_free(out.tabella[d['f']])):
+            raise Wrong('a LUT with a field step and no place for it')
+    return out, numbers
 
 
 def rich(d):
@@ -38,21 +44,36 @@ def stores(W):
     return [k for k, d in enumerate(W.istr) if d['rd'] is None]
 
 
-def functions(W):
-    """how many of the 32 entries of the table of functions W needs. A LUT with a field step has the bits of its source d taken by the step (circuit.py), so
-    the leaf that does not count has to be d: its function may be another entry. The order of the other three is free: the one that needs no new entry"""
-    have = {W.tabella[d['f']] for d in W.istr if d['nome'] == 'LUT' and 'fld' not in d}
-    want = {W.tabella[d['f']] for d in W.istr if d['nome'] == 'LUT' and 'fld' in d}
-    wants = []
-    for t in want:
-        free = [i for i in range(4) if all((t >> x & 1) == (t >> (x ^ 1 << i) & 1) for x in range(16))]
-        if not free:
-            raise Wrong('a LUT with a field step and four leaves that count')
-        wants.append({lut.permuta(t, p) for p in lut.ORDINI if any(p[i] == 3 for i in free)})
-    for forms in sorted(wants, key=len):
-        if not forms & have:
-            have.add(min(forms))
-    return len(have)
+def normal(W):
+    """the same program, where every LUT that has a source that does not count has it in d: there a field step can take its bits (circuit.py). LUTs that were
+    one function up to the order of their sources still are, so the table of 32 entries is enough if it was"""
+    out, entry = F.copy.copy(W), {}
+    if not hasattr(W, 'tabella'):
+        return out
+    out.istr, table = [], []
+    for d in W.istr:
+        if d['nome'] == 'LUT':
+            t, p = min((lut.permuta(W.tabella[d['f']], p), p) for p in orders(W.tabella[d['f']]))
+            if t not in entry:
+                entry[t] = len(table)
+                table.append(t)
+            d = dict(d, f=entry[t], **{F.REGS[p[i]]: d[c] for i, c in enumerate(F.REGS)})
+        out.istr.append(d)
+    if len(table) > lut.VOCI:
+        raise Wrong(f'{len(table)} functions, more than {lut.VOCI}')
+    out.tabella = table + [0] * (lut.VOCI - len(table))
+    return out
+
+
+@functools.cache
+def orders(t):
+    """the orders of the sources of the function t that can be used: with one that does not count in d, if there is one"""
+    free = [i for i in range(4) if all((t >> x & 1) == (t >> (x ^ 1 << i) & 1) for x in range(16))]
+    return [p for p in lut.ORDINI if not free or any(p[i] == 3 for i in free)]
+
+
+def d_is_free(t):
+    return all((t >> x & 1) == (t >> (x + 8) & 1) for x in range(8))
 
 
 def names(W):
@@ -63,7 +84,7 @@ def names(W):
 
 
 def plain_lane(W, W2, div, fast):
-    """W: before `fuse`; W2: after; div: W2 in the cores; fast: instructions of W2 in the lane. The rich ones among them go back to what they were, and the
+    """W: before `fuse`, from `normal`; W2: after; div: W2 in the cores; fast: instructions of W2 in the lane. The rich ones among them go back to what they were, and the
     steps that they need come back in the lane with them"""
     old, new = names(W), names(W2)
     where = {k: n for n, k in new.items()}

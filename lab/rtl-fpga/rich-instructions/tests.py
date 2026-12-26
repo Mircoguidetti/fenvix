@@ -4,8 +4,9 @@
 
 plain    the cycles of `measure.py` for the instructions of today are those of the compiler `../multi-fpga`
 rich     every finished schedule of the new instructions passes `check_schedule` and the loader, every fused program computes the same values
-faults   a schedule with one instruction moved before one of its sources, or one arrival late, is refused; a fused program with one step wrong does not compute the same
-table    `functions` counts the entries of the table of functions as a slow search does
+faults   a schedule with an instruction before one of its sources, two in the same cycle, a word of state written too early, a word of another FPGA read before its
+         deadline or an end after the Vcycle is refused; a fused program with one step wrong does not compute the same
+table    `normal` keeps the values of every LUT, and leaves d to a source that does not count
 """
 import argparse
 import collections
@@ -85,7 +86,7 @@ def case(seed):
             seen[f'{x}: new instructions in the lane'] += v['rich_in_lane']
     if with_lane and got['rich-cores']:
         assert got['rich-cores']['rich_in_lane'] == 0
-    seen.update({k: v for k, v in (got['rich'] or {}).get('fuse', {}).items() if 'functions' not in k})
+    seen.update((got['rich'] or {}).get('fuse', {}))
     seen['plain is the compiler of today'] += ours is not None
     seen.update(faults(seed, f, n, NX, NY, every, L, X, k, with_lane))
     return seen
@@ -136,6 +137,29 @@ def faults(seed, f, n, NX, NY, every, L, X, k, with_lane):
                 y.t = t
                 seen['late sources seen' if refused(rich.check_schedule, graph, result) else 'LATE SOURCES NOT SEEN'] += 1
                 y.t = old
+        state = {z.x: z for z in graph.nodes if z.tipo == 'scrivi'}
+        for z in graph.nodes:
+            for x in z.legge if z.tipo == 'op' and z.k is not None else ():
+                w = state.get(x)
+                if w is not None and w.core == z.core != graph.lane and w.t + graph.pipe(w.core) > z.t >= graph.pipe(w.core):
+                    old, w.t = w.t, z.t - graph.pipe(w.core)          # the new value is there when the old one is read
+                    seen['state written too early seen' if refused(rich.check_schedule, graph, result) else 'EARLY STATE NOT SEEN'] += 1
+                    w.t = old
+                    break
+            else:
+                continue
+            break
+        same_core = [z for z in graph.nodes if z.core != graph.lane]
+        pairs = [(a, b) for a, b in zip(same_core, same_core[1:]) if a.core == b.core]
+        for y, z in r.sample(pairs, min(2, len(pairs))):
+            old, z.t = z.t, y.t
+            seen['two in a cycle seen' if refused(rich.check_schedule, graph, result) else 'TWO IN A CYCLE NOT SEEN'] += 1
+            z.t = old
+        arrivals = [z for z in graph.nodes if graph.arrives(z)]
+        for z in arrivals[:2]:
+            graph.deadline = {part.arrivi[z.scrive]: z.t + 1}
+            seen['a word before its deadline seen' if refused(rich.check_schedule, graph, result) else 'DEADLINE NOT SEEN'] += 1
+            graph.deadline = {}
         if graph.nodes:
             z = r.choice(graph.nodes)
             old, z.t = z.t, result.vcpl + 1
@@ -145,24 +169,28 @@ def faults(seed, f, n, NX, NY, every, L, X, k, with_lane):
     return seen
 
 
-def slow_functions(W):
-    """the fewest entries, trying every form of every function"""
-    have = {W.tabella[d['f']] for d in W.istr if d['nome'] == 'LUT' and 'fld' not in d}
-    forms = []
-    for t in sorted({W.tabella[d['f']] for d in W.istr if d['nome'] == 'LUT' and 'fld' in d}):
-        some = {lut.permuta(t, p) for p in lut.ORDINI}
-        forms.append(sorted(u for u in some if all((u >> x & 1) == (u >> (x + 8) & 1) for x in range(8))))
-    return min(len(have | set(x)) for x in itertools.product(*forms))
+def lut_values(W, d, sources):
+    t, out = W.tabella[d['f']], 0
+    for i in range(16):
+        out |= (t >> sum((sources[d[c]] >> i & 1) << j for j, c in enumerate(F.REGS)) & 1) << i
+    return out
 
 
 def table_case(seed):
+    """`normal` on LUTs with any function: the same values, no more functions than before, and a source that does not count is d"""
     r, W = random.Random(f'table {seed}'), types.SimpleNamespace()
     few = lambda: (lambda t: t | t << 8)(r.getrandbits(8))
-    W.tabella = [r.choice([few(), few(), lut.permuta(few(), r.choice(lut.ORDINI)), r.getrandbits(16)]) for _ in range(r.randint(1, 5))]
-    three = [i for i, t in enumerate(W.tabella) if any(all((t >> x & 1) == (t >> (x ^ 1 << i) & 1) for x in range(16)) for i in range(4))]
-    W.istr = [dict(nome='LUT', f=i, **({'fld': 1} if i in three and r.random() < .6 else {})) for i in r.choices(range(len(W.tabella)), k=6)]
-    assert rich.functions(W) == slow_functions(W), (seed, W.tabella, W.istr)
-    return dict(tables=1)
+    W.tabella = [r.choice([few(), few() & 0x3333 | few() & 0xCCCC, r.getrandbits(16)]) for _ in range(r.randint(1, 5))]
+    W.tabella += [lut.permuta(t, r.choice(lut.ORDINI)) for t in W.tabella]
+    W.istr = [dict(nome='LUT', f=i, **{c: r.randrange(5) for c in F.REGS}) for i in r.choices(range(len(W.tabella)), k=12)]
+    W1, sources = rich.normal(W), [r.getrandbits(16) for _ in range(5)]
+    assert len(W1.tabella) == 32 and len({d['f'] for d in W1.istr}) <= len({d['f'] for d in W.istr})
+    for old, new in zip(W.istr, W1.istr, strict=True):
+        assert lut_values(W, old, sources) == lut_values(W1, new, sources), (seed, old, new)
+        t = W.tabella[old['f']]
+        free = any(all((t >> x & 1) == (t >> (x ^ 1 << i) & 1) for x in range(16)) for i in range(4))
+        assert rich.d_is_free(W1.tabella[new['f']]) == free, (seed, old, new)
+    return {'LUTs in normal form': 12}
 
 
 def main():
@@ -178,7 +206,7 @@ def main():
             total.update(c)
     for k in sorted(total):
         print(f'{k}: {total[k]}')
-    needed = ('plain is the compiler of today', 'rich compiled', 'rich-cores compiled', 'late sources seen', 'wrong steps seen', 'an end after the Vcycle seen', 'rich: new instructions in the lane')
+    needed = ('plain is the compiler of today', 'rich compiled', 'rich-cores compiled', 'late sources seen', 'wrong steps seen', 'an end after the Vcycle seen', 'state written too early seen', 'two in a cycle seen', 'a word before its deadline seen', 'rich: new instructions in the lane')
     bad = [k for k in total if k.isupper()] + [k for k in needed if not total[k]]
     print('not passed: ' + ', '.join(bad) if bad else 'all passed')
     return bool(bad)
