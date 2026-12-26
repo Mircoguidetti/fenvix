@@ -16,7 +16,7 @@ VERILATOR = 1000 / 19.96                    # us for one cycle of the chip: 19.9
 CLOCKS = 250.0, 229.9                       # MHz: the aim, the highest seen
 BENCHES = 0.0, 1.29, 2.29, 17.1, 36.0, 56.9  # us for one cycle of the chip: see RISULTATI.md
 EVERY = 1, 2, 5, 10, 20, 100, 1020              # cycles of the chip between two answers of the computer
-BEST = {'lane': 2064, 'no-lane': 2228}      # the best programs saved so far
+BEST = {'lane': 2064, 'no-lane': 2228}      # the programs chosen in docs/rtl-fpga/multi-fpga/RISULTATI.md
 
 
 def speed(cycles, clock, bench=0.0):

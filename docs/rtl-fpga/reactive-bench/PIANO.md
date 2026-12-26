@@ -70,10 +70,13 @@ Tre lettori (gstack `review`, il suo secondo lettore, un revisore esterno) hanno
 
 ### Dopo il secondo giro di revisione (26/12/2026)
 Pulito, con rilievi medi e bassi, corretti così:
-- **Un quarto elenco, `list_uvm_components.py`:** i componenti UVM che scrivono i segnali senza derivare da una classe `driver`. Dodici classi: otto piloti (sette dipendono) e quattro scartate. Restano 205 piloti.
-- **`reads_back`:** cinque tolti, perché il valore letto non arriva al test; tre aggiunti. Si segna anche con A = 0 (8 piloti), senza contarli fra i dipendenti.
+- **Un quarto elenco, `list_uvm_components.py`:** i componenti UVM che scrivono i segnali senza derivare da una classe `driver`. Dodici classi: otto piloti, che dipendono tutti, e quattro scartate.
+- **`reads_back`:** cinque tolti, perché il valore letto non arriva al test; quattro aggiunti. Si segna anche con A = 0 (9 piloti), senza contarli fra i dipendenti.
 - **Le righe di prova** sono il punto da cui parte il voto, non la prova intera: sei cambiate perché non dicevano niente.
-- **La velocità con la risposta nella FPGA** usa anch'essa il valore di mezzo dei programmi, con corsia e senza; i programmi migliori sono a parte. Aggiunto lo scambio più basso stimato, 1.636 cicli.
+- **La velocità con la risposta nella FPGA** usa anch'essa il valore di mezzo dei programmi, con corsia e senza; i programmi scelti in `../multi-fpga/` sono a parte. Aggiunto lo scambio più basso stimato, 1.636 cicli.
+
+- **Che cosa vuol dire "fuori dai test"**, uguale per tutti: le cartelle `tests/`, `test/`, `seq_lib/`, i file `test_*.py` e `*_test.py`, le classi `TB`, `BaseTest`, `Test*`. Per questo `ClkenDriver` di VeeR esce: restano 204 piloti. Una sola eccezione: `test/sim/cocotb.py` di coreblocks, che è la sua libreria di banco.
+- **Numeri del foglio:** `check_sheet.py` li rifà dai dati, al posto di un altro giro di lettura.
 
 ## 5. Il conto della velocità
 - **Cicli:** `cycles` e `cycles_reactive` presi dalle 60 righe vere di `lab/rtl-fpga/multi-fpga/github/results/run2-86c3a8fd2.txt`. `cycles_reactive` è STIMATO dal compilatore: ultima uscita + stadi + 2 scambi + 1 − primo ingresso, più un passo di pausa non pieno. Mediana ed estremi, separati per lo scambio previsto (1.919, i numeri principali) e lento (2.700).

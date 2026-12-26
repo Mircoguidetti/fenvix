@@ -89,6 +89,7 @@ cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/iccm/testbench.py;BaseTe
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/lib_ahb_to_axi4/testbench.py;BaseTest;in a test or in a sequence
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/lib_axi4_to_ahb/testbench.py;BaseTest;in a test or in a sequence
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/lsu_tl/testbench.py;BaseTest;in a test or in a sequence
+cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/pic/test_clken.py;ClkenDriver;in a test or in a sequence
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/pic/testbench.py;BaseTest;in a test or in a sequence
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/pmp/testbench.py;BaseTest;in a test or in a sequence
 cocotb;chipsalliance__Cores-VeeR-EL2;verification/block/pmp_random/testbench.py;BaseTest;in a test or in a sequence

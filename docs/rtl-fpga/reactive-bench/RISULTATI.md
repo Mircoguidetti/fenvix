@@ -3,44 +3,44 @@
 26/12/2026. Lavoro 5 di `../lavori-lanciabili/CONTROLLO-26-12.md` §4. Solo studio: nessuna modifica al motore, zero spese. Regole scritte prima, con le correzioni datate: `PIANO.md`. Dati e programmi: `lab/rtl-fpga/reactive-bench/`.
 
 ## In breve
-1. **Sì, sono tanti.** Nei banchi pubblici letti, circa 6 piloti su 10 dipendono dalle uscite del ciclo prima: 130 su 205 (63%). UVM 60 su 89, cocotb 70 su 116.
-2. **I pacchetti bastano per una parte che va dal 55% al 79% di quei 130.** Sui fili la risposta è una regola fissa o una tabella per 103 su 130 (79%): può stare nella FPGA, accanto al chip. Per 31 di questi il test riceve anche un valore letto dal chip: se lo usa per scegliere l'operazione dopo, lì il chip si ferma, e il conto scende a 72 (55%).
+1. **Sì, sono tanti.** Nei banchi pubblici letti, circa 6 piloti su 10 dipendono dalle uscite del ciclo prima: 131 su 204 (64%). UVM 61 su 89, cocotb 70 su 115.
+2. **I pacchetti bastano per una parte che va dal 55% al 79% di quei 131.** Sui fili la risposta è una regola fissa o una tabella per 104 su 131 (79%): può stare nella FPGA, accanto al chip. Per 32 di questi il test riceve anche un valore letto dal chip: se lo usa per scegliere l'operazione dopo, lì il chip si ferma, e il conto scende a 72 (55%).
 3. **La risposta nella FPGA porta da 1,4-1,8 volte Verilator a 4,4-5,2.** Le 1,4-1,8 volte sono con la risposta nel computer a ogni ciclo, contando il tempo del banco (2,4 senza contarlo). Le 4,4-5,2 diventano 3,9-4,6 se la logica in più rallenta il motore del 15%. Tutto STIMATO, a 250 MHz.
 4. **Le altre strade non bastano.** Leggere senza campanello porta da 2,4 a 2,6-2,7. Con la stima più bassa dello scambio si arriva a 3,1. E con un banco UVM da 17,1 µs per ciclo il tetto è 3,9 volte anche con un motore che non ci mette niente: finché risponde quel banco a ogni ciclo, 4× non si raggiunge.
 5. **Quanti clienti hanno un banco così non si sa,** e questi banchi pubblici non lo dimostrano.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **CONTATO:** 205 piloti in 16 repository pubblici, letti uno per uno, con la riga di codice da cui parte ogni voto. Un programma controlla che ogni riga esista e che nessuna classe trovata sia rimasta senza voto o senza motivo (1.215 classi: 205 piloti, 1.010 scartate). Una classe che nessuno dei quattro elenchi trova non si vede: come cercano è scritto in cima a ognuno. Un diciassettesimo repository, cocotb, non ha piloti suoi da contare.
+- **CONTATO:** 204 piloti in 16 repository pubblici, letti uno per uno, con la riga di codice da cui parte ogni voto. Un programma controlla che ogni riga esista e che nessuna classe trovata sia rimasta senza voto o senza motivo (1.215 classi: 204 piloti, 1.011 scartate). Una classe che nessuno dei quattro elenchi trova non si vede: come cercano è scritto in cima a ognuno. Un diciassettesimo repository, cocotb, non ha piloti suoi da contare.
 - **MISURATO in altri lavori, qui solo riletto:** Verilator su lr10, 19,96 kHz; i cicli dei programmi senza banco, contati con uno scambio supposto; una lettura del campanello, 288 cicli; il tempo dei banchi, ma **su altri chip e altre macchine** (§3).
-- **STIMATO:** lo scambio di 1.919 cicli, da cui dipende tutto (la stima va da 1.636 a 1.919, `../speed-ideas/IDEE.md`); i cicli con il banco che risponde (li calcola il compilatore); il clock, 250 MHz è l'obiettivo e 229,9 il più alto visto, ma con 64 core e un'attesa di 14 stadi, non con i 306-324 core di questi programmi; i 533 cicli del campanello su otto FPGA; il tempo dei banchi portato su lr10. Quindi **ogni "volte Verilator" di questo foglio è una stima.**
+- **STIMATO:** lo scambio di 1.919 cicli, da cui dipende tutto (la stima va da 1.636 a 1.919, `../speed-ideas/IDEE.md`); i cicli con il banco che risponde (li calcola il compilatore); il clock, 250 MHz è l'obiettivo e 229,9 il più alto visto, ma con 64 core e un'attesa di 14 stadi, non con i 306-330 core di questi programmi; i 533 cicli del campanello su otto FPGA; il tempo dei banchi portato su lr10. Quindi **ogni "volte Verilator" di questo foglio è una stima.**
 - **Mai provato:** un banco che risponde a ogni ciclo sulla FPGA vera, o con lr10. Nel modello del motore ha girato solo con chip piccoli (`lab/rtl-fpga/cocotb-k0/`).
 - **La corsia non ha ancora un circuito** (`../multi-fpga/RISULTATI.md`): i numeri "con corsia" valgono quando ci sarà.
-- **NON verificato:** che la risposta di quei 103 piloti, messa davvero nella FPGA, funzioni. Lo abbiamo provato, nel modello, solo per gli agenti di `../uvm-attach/`. Gli altri vanno riscritti come circuito.
+- **NON verificato:** che la risposta di quei 104 piloti, messa davvero nella FPGA, funzioni. Lo abbiamo provato, nel modello, solo per gli agenti di `../uvm-attach/`. Gli altri vanno riscritti come circuito.
 - **I voti sono letture, non misure.** Quanto sbagliano è in §2. La colonna "il test riceve un valore" è stata riletta alla cieca una volta sola: 3 differenze su 24.
-- **Il campione non è il mercato:** i banchi li ho scelti io, e tre repository (Tenstorrent, VeeR EL2, OpenTitan) hanno 109 piloti su 205.
+- **Il campione non è il mercato:** i banchi li ho scelti io, e tre repository (Tenstorrent, VeeR EL2, OpenTitan) hanno 108 piloti su 204.
 
 ## 1. Quanti dipendono dal ciclo prima
 | | Piloti | Dipendono | Solo il passo (aspettano un ready o un ack) | Anche il contenuto (un indirizzo, un comando) |
 | --- | --- | --- | --- | --- |
-| UVM | 89 | **60 (67%)** | 32 | 28 |
-| cocotb | 116 | **70 (60%)** | 38 | 32 |
-| Insieme | 205 | **130 (63%)** | 70 | 60 |
+| UVM | 89 | **61 (69%)** | 33 | 28 |
+| cocotb | 115 | **70 (61%)** | 38 | 32 |
+| Insieme | 204 | **131 (64%)** | 71 | 60 |
 
 - **Tutti e 16 i repository ne hanno almeno uno.**
-- **26 dei 130 rispondono nello stesso ciclo** (un ready che dipende dal valid di adesso, un clock fatto dal chip). Dal computer il motore non li può servire in un viaggio solo: non sono nel conto di §3. Nella FPGA diventano logica come quella del chip.
-- **A parte:** 508 funzioni cocotb scrivono i segnali da sole, senza un pilota (163 sono in cocotb stesso). Non le ho votate. Anche i piloti scritti nelle cartelle dei test sono fuori, per regola.
+- **26 dei 131 rispondono nello stesso ciclo** (un ready che dipende dal valid di adesso, un clock fatto dal chip). Dal computer il motore non li può servire in un viaggio solo: non sono nel conto di §3. Nella FPGA diventano logica come quella del chip.
+- **A parte:** 508 funzioni cocotb scrivono i segnali da sole, senza un pilota (163 sono in cocotb stesso). Non le ho votate. Anche i piloti scritti in un file di test sono fuori (la regola precisa è in `PIANO.md`).
 
 ## 2. I pacchetti bastano?
 | | UVM | cocotb | Insieme |
 | --- | --- | --- | --- |
-| **Sì:** regola fissa, i valori si sanno prima | 32 | 37 | **69** |
+| **Sì:** regola fissa, i valori si sanno prima | 33 | 37 | **70** |
 | **Sì, con una memoria** accanto al chip | 18 | 16 | **34** |
 | **Il chip si ferma** a ogni operazione: decide il software | 8 | 13 | **21** |
 | **No:** decide a ogni ciclo, o entra nel chip con un `force` | 2 | 4 | **6** |
 
-- **I 31 da guardare con il cliente** sono dentro i 69 "sì". Il pilota da solo non dice se il test usa quel valore: è la differenza fra 79% e 55%. Altri 8 piloti non guardano il chip sui fili, quindi non sono fra i 130, ma riportano al test un valore letto: anche lì il test può fermarsi.
+- **I 32 da guardare con il cliente** sono dentro i 70 "sì". Il pilota da solo non dice se il test usa quel valore: è la differenza fra 79% e 55%. Almeno altri 9 piloti non guardano il chip sui fili, quindi non sono fra i 131, ma riportano al test un valore letto: anche lì il test può fermarsi.
 - **Chi si ferma:** soprattutto i modelli PCIe, I3C, SDIO, UCIe e i debug via JTAG.
-- **I 6 "no":** due di OpenTitan che spiano e cambiano segnali dentro la ROM; quattro di Tenstorrent, due che forzano dentro il chip e due che muovono i fili a mano. Altri tre piloti usano un `force` ma non guardano il chip, quindi non sono fra i 130.
+- **I 6 "no":** due di OpenTitan che spiano e cambiano segnali dentro la ROM; quattro di Tenstorrent, due che forzano dentro il chip e due che muovono i fili a mano. Altri tre piloti usano un `force` ma non guardano il chip, quindi non sono fra i 131.
 
 **Quanto sbagliano i voti.** Tre riletture alla cieca, 24 piloti ogni volta, sempre diversi. Dopo ognuna ho corretto; ogni riga dice lo scarto prima delle correzioni.
 
@@ -50,7 +50,7 @@
 | Seconda | 2 su 24 | 4 | 7 su 24 |
 | Terza, con le regole finali | **1 su 24** | **2** | 4 su 24 |
 
-Il limite scritto nel piano era 10%. La terza lo rispetta su quanto il pilota guarda (2 su 24, 8%), non sul voto preciso dei pacchetti (4 su 24, 17%). Per questo si scrive "circa 6 su 10", e per i pacchetti un intervallo. Prima della terza, i revisori avevano trovato cinque piloti contati per errore, tutti di librerie cocotb: gli sbagli vanno nei due versi. Dopo la terza sono entrati otto piloti UVM che il primo elenco non trovava, sette dei quali rispondono al chip: non sono stati riletti alla cieca.
+Il limite scritto nel piano era 10%. La terza lo rispetta su quanto il pilota guarda (2 su 24, 8%), non sul voto preciso dei pacchetti (4 su 24, 17%). Per questo si scrive "circa 6 su 10", e per i pacchetti un intervallo. Prima della terza, i revisori avevano trovato cinque piloti contati per errore, tutti di librerie cocotb: gli sbagli vanno nei due versi. Dopo la terza sono entrati otto piloti UVM che il primo elenco non trovava, e tutti rispondono al chip: non sono stati riletti alla cieca.
 
 ## 3. La velocità con questi banchi
 lr10 su 8 FPGA, i 30 programmi con lo scambio previsto; sempre il valore di mezzo. Volte Verilator, tutte STIMATE.
@@ -66,7 +66,7 @@ lr10 su 8 FPGA, i 30 programmi con lo scambio previsto; sempre il valore di mezz
 | **Nella FPGA**, 12 programmi senza corsia (2.400 cicli) | pacchetti, 1,29-2,29 µs | **4,4-4,7×** | 4,1-4,4× |
 | | lo stesso, motore più lento del 15% | 3,9-4,2× | 3,7-3,9× |
 
-- **Con i programmi migliori,** quelli che si userebbero davvero (2.064 cicli con corsia, 2.228 senza), sono 5,0-5,4× e 4,7-5,0×; 4,4-4,8× e 4,2-4,5× con il 15%.
+- **Con i programmi scelti in `../multi-fpga/RISULTATI.md`,** i più corti dei primi 3 semi (2.064 cicli con corsia, 2.228 senza), sono 5,0-5,4× e 4,7-5,0×; 4,4-4,8× e 4,2-4,5× con il 15%.
 - **Da dove viene il tempo dei banchi.** 17,1 e 56,9 µs sono MISURATI sul 5×5 con 22 agenti (`../uvm-packets/RISULTATI.md` §4), 36 su PicoRV32 (`lab/rtl-fpga/cocotb-k0/RISULTATI.md`), 1,29 sul 5×5 con i pacchetti (`../uvm-attach/RISULTATI.md` §5). 2,29 è 1,29 riportato alla macchina delle altre misure: è un conto. Le macchine sono diverse, e su lr10 sono tutte stime.
 - **Il tempo del banco conta da tutte e due le parti,** anche in Verilator. Con lo scambio lento (2.700 cicli) il 2,4× diventa 1,9×.
 - **Il 15%** è la vecchia stima di `../uvm-packets/` per la logica dei pacchetti. Non è misurato.
@@ -100,7 +100,7 @@ Anche nel caso migliore lr10 dovrebbe perdere altri 890 cicli circa, fra uscite 
 - **Da chiedere al primo cliente:** "Quali vostri piloti guardano il chip, e in quali il test sceglie l'operazione dopo da un valore letto?" È la risposta che questo studio non può dare.
 
 ## 6. Revisione
-Rapporti in `gstack/`. Ogni rilievo provato è stato corretto, dal piano al secondo giro. Pulito vuol dire zero critici e zero alti.
+Rapporti in `gstack/`. Ogni rilievo provato è stato corretto. Pulito vuol dire zero critici e zero alti.
 
 | Giro | Chi | Critici | Alti | Medi | Bassi |
 | --- | --- | --- | --- | --- | --- |
@@ -110,3 +110,6 @@ Rapporti in `gstack/`. Ogni rilievo provato è stato corretto, dal piano al seco
 | 1 | revisore esterno | 0 | 1 | 5 | 5 |
 | 2, **pulito** | gstack `review`, con dentro la lettura cross-cutting | 0 | 0 | 1 | 4 |
 | 2, **pulito** | revisore esterno nuovo | 0 | 0 | 6 | 2 |
+| 3, solo le correzioni, **pulito** | revisore esterno nuovo | 0 | 0 | 1 | 4 |
+
+Gli ultimi giri hanno trovato solo dettagli. Invece di un altro giro uguale, un programma (`check_sheet.py`) rifà dai dati i numeri di questo foglio e si ferma se uno non torna.
