@@ -129,7 +129,7 @@ def main():
         early = ER.text(g, p, info)
         e = Engine(lib, p, fnxm)
         check(early == '' and refused(e, 'c', 1, 1, 'filled from a file')[0], f'{n} FPGA, a memory filled from a file: refused')
-        check(*(written(e, 'a', 3, 5) if n == 1 else refused(e, 'a', 3, 5, 'reads done one cycle before')))
+        check(*(written(e, 'a', 3, 5) if n == 1 else refused(e, 'a', 3, 5, 'filled from a file and reads done one cycle before')))
     print(f'{wrong} wrong')
     sys.exit(bool(wrong))
 
