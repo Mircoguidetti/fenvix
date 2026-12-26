@@ -34,8 +34,12 @@ void fnxm_stato(void *m, uint16_t *out);
 }
 
 typedef std::vector<uint32_t> Bits;
-struct Port { std::string name; int w, entry; bool reset; };
-struct Reg { std::string vpi, engine; int w, entry, words; long offset; bool bad = false; };
+struct Port { std::string name; int w, entry; bool reset; int active; };       // active: the value of a reset, -1 if not known
+// a chip with more clocks or asynchronous resets (multi_clock.py): the clock port `place` of the library, its period and phase (0, 0:
+// no register uses it), and which of its edges are a step of the engine
+struct Clock { int place; long period, phase; bool rise, fall; };
+struct Reg { std::string vpi, engine; int w, entry, words; long offset; bool bad = false; int reset; };       // reset: the input that
+                                        // is its active-high asynchronous reset, or -1
 struct Mem { std::string vpi, engine; int w, depth, reversed, entry, words; long offset; };
 
 struct Chip {       // one library of fase1/banco/vlib.cpp
@@ -87,6 +91,9 @@ struct Chip {       // one library of fase1/banco/vlib.cpp
 struct Rig {
     std::string text;
     std::vector<Port> in, out;
+    std::vector<Clock> clocks;
+    std::vector<uint32_t> last;         // the first word of each input in the last cycle
+    long now = -1;
     std::vector<Reg> regs;
     std::vector<Mem> mems;
     std::unique_ptr<Chip> chip[2];
@@ -99,7 +106,10 @@ struct Rig {
         for (auto &c : chip) {
             if (!first) c->close();
             c->create(c->ones);
-            c->clock(0);
+            uint32_t zero = 0;
+            for (auto &k : clocks) c->put(k.place, &zero);
+            if (clocks.empty()) c->clock(0); else c->eval();
+            now = -1;
             c->regs.clear(); c->mems.clear();
             for (auto &r : regs) {
                 vpiHandle h = c->by_name((PLI_BYTE8 *)r.vpi.c_str(), nullptr);
@@ -147,23 +157,39 @@ struct Rig {
         }
         return "";
     }
+    static int level(const Clock &k, long t) { return k.period && t >= k.phase && (t - k.phase) % k.period < k.period / 2; }
+    bool active(long t) {
+        for (auto &k : clocks) {
+            int a = level(k, t - 1), b = level(k, t);
+            if ((k.rise && !a && b) || (k.fall && a && !b)) return true;
+        }
+        return false;
+    }
+    void levels(Chip &c, long t) {      // all the edges of an instant in one eval
+        for (auto &k : clocks) { uint32_t x = (uint32_t)level(k, t); c.put(k.place, &x); }
+        c.eval();
+    }
     std::string cycle(const std::map<int, uint32_t> &reset) {
+        if (!clocks.empty())
+            for (now++; !active(now); now++)
+                for (auto &c : chip) levels(*c, now);
+        last.resize(in.size());
         for (size_t k = 0; k < in.size(); k++) {
             auto r = reset.find((int)k);
             Bits x = r != reset.end() ? Bits{r->second} : random(in[k].w);
+            last[k] = x[0];
             for (auto &c : chip) c->put((int)k + 1, x.data());
             if (in[k].entry >= 0 && fnxn_scrivi(names, engine, in[k].entry, words(x, (in[k].w + 15) / 16).data())) return fnxn_errore(names);
         }
         std::vector<Bits> o[2];
         for (int j = 0; j < 2; j++) {
-            chip[j]->clock(0);
+            if (clocks.empty()) chip[j]->clock(0); else chip[j]->eval();
             for (size_t k = 0; k < out.size(); k++) {
                 Bits x((size_t)(out[k].w + 31) / 32 + 1);
                 chip[j]->get((int)k, x.data());
                 o[j].push_back(x);
             }
-            chip[j]->clock(1);
-            chip[j]->clock(0);
+            if (clocks.empty()) { chip[j]->clock(1); chip[j]->clock(0); } else levels(*chip[j], now);
         }
         if (fnxm_vcycle(engine)) return std::string("the engine stops: ") + fnxm_errore(engine);
         cycles++;
@@ -222,9 +248,10 @@ int main(int argc, char **argv) {
         else if (x[0] == "FNXM") fnxm = x[1];
         else if (x[0] == "SEED") g.rnd.seed(std::stoull(x[1]));
         else if (x[0] == "ROUNDS") { rounds = std::stol(x[1]); writes = std::stoi(x[2]); plain = std::stol(x[3]); }
-        else if (x[0] == "IN") g.in.push_back({x[1], std::stoi(x[2]), -1, x[3] == "1"});
-        else if (x[0] == "OUT") g.out.push_back({x[1], std::stoi(x[2]), -1, false});
-        else if (x[0] == "REG") g.regs.push_back({x[1], x[2], std::stoi(x[3]), -1, 0, 0, x[4] == "1"});
+        else if (x[0] == "IN") g.in.push_back({x[1], std::stoi(x[2]), -1, x[3] == "1", x.size() > 4 ? std::stoi(x[4]) : -1});
+        else if (x[0] == "OUT") g.out.push_back({x[1], std::stoi(x[2]), -1, false, -1});
+        else if (x[0] == "CLOCK") g.clocks.push_back({std::stoi(x[1]), std::stol(x[2]), std::stol(x[3]), x[4] == "1", x[5] == "1"});
+        else if (x[0] == "REG") g.regs.push_back({x[1], x[2], std::stoi(x[3]), -1, 0, 0, x[4] == "1", x.size() > 5 ? std::stoi(x[5]) : -1});
         else if (x[0] == "MEM") g.mems.push_back({x[1], x[2], std::stoi(x[3]), std::stoi(x[4]), std::stoi(x[5]), -1, 0, 0});
         else { printf("STOP line not understood: %s\n", line.c_str()); return 1; }
     }
@@ -267,6 +294,7 @@ int main(int argc, char **argv) {
     std::vector<int> resets;
     for (size_t k = 0; k < g.in.size(); k++) if (g.in[k].reset) resets.push_back((int)k);
     // the resets go to both values, then away from the active one: `way` has the active value of each
+    auto active = [&](size_t j, uint64_t way) { int a = g.in[(size_t)resets[j]].active; return a >= 0 ? (uint32_t)a : (uint32_t)(way >> j & 1); };
     auto begin = [&](uint64_t way) {
         std::string d;
         for (int v : {0, 0, 0, 1, 1, 1}) {
@@ -276,14 +304,14 @@ int main(int argc, char **argv) {
         }
         for (int k = 0; k < 3; k++) {
             std::map<int, uint32_t> r;
-            for (size_t j = 0; j < resets.size(); j++) r[resets[j]] = way >> j & 1;
+            for (size_t j = 0; j < resets.size(); j++) r[resets[j]] = active(j, way);
             d = g.cycle(r);
         }
         return d;
     };
     auto step = [&](uint64_t way) {
         std::map<int, uint32_t> r;
-        for (size_t j = 0; j < resets.size(); j++) r[resets[j]] = (uint32_t)((way >> j & 1) ^ (g.rnd() % 50 != 0));
+        for (size_t j = 0; j < resets.size(); j++) r[resets[j]] = active(j, way) ^ (uint32_t)(g.rnd() % 50 != 0);
         return g.cycle(r);
     };
     uint64_t ways = resets.empty() ? 1 : resets.size() < 3 ? 1ull << resets.size() : 8;
@@ -306,6 +334,9 @@ int main(int argc, char **argv) {
             std::string d;
             Bits x;
             for (int k = 0; k < writes && d.empty(); k++) {
+                // the wrapper refuses a write with the active-high reset active: here it waits for its end
+                while (r.reset >= 0 && g.last[(size_t)r.reset] && d.empty()) d = step(way);
+                if (!d.empty()) break;
                 Bits old = g.chip[0]->read(g.chip[0]->regs[q], r.w);
                 x = g.random(r.w);
                 switch (g.rnd() % 8) {

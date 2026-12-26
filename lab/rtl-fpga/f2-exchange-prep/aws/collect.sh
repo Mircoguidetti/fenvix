@@ -44,7 +44,8 @@ results() {                                                                   # 
       room "$dir/results.tar.gz" "$to" || continue
       must s3api get-object --bucket "$BUCKET" --key "$dir/results.tar.gz" "$to/results.tar.gz"; file=results.tar.gz
       gzip -t "$to/$file" || { echo "== risultati $run: ROVINATI nello scaricarli, non li segno: rilancia"; BAD=1; continue; }
-      echo "== risultati $run: ci sono TUTTI, ma la macchina si è fermata prima di scrivere l'esito"
+      echo "== risultati $run: c'è l'archivio finale, ma la macchina si è fermata prima di scrivere l'esito"
+      ! tar -tzf "$to/$file" out/left-out.txt > /dev/null 2>&1 || echo "   ATTENZIONE: alcuni file troppo grandi NON sono stati salvati: i nomi sono in out/left-out.txt"
     elif grep -qxF "$dir/partial.tar.gz" <<<"$all"; then
       room "$dir/partial.tar.gz" "$to" || continue
       must s3api get-object --bucket "$BUCKET" --key "$dir/partial.tar.gz" "$to/partial.tar.gz"; file=partial.tar.gz

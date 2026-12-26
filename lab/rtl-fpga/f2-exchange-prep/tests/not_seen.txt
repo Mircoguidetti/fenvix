@@ -1,0 +1,261 @@
+# Written by stuck.py: 6693 of the 20191 bits of the registers of the circuit can stay at 0, in all their copies together, and every replay is right. What acts only through them is not
+# tested by the replays. What the list does not say (bits at 1, two faults together, one copy alone, comparisons that ignore some bits, wires) is at the top of stuck.py.
+exchange_ocl_tap.sv ahead: 0-1
+exchange_ocl_tap.sv c_addr: 2-3
+exchange_ocl_tap.sv m_araddr: 0-1 5-8 10-31
+exchange_ocl_tap.sv m_arvalid: never written
+exchange_ocl_tap.sv m_awaddr: 0-2 4-5 10-31
+exchange_ocl_tap.sv m_awvalid: never written
+exchange_ocl_tap.sv m_wdata: 3-7 10 12-16 25-31
+exchange_ocl_tap.sv m_wvalid: never written
+exchange_ocl_tap.sv s_bresp: never written
+exchange_ocl_tap.sv s_rdata: 2-3 5 7-10 13 15-16 20-21 23-24 27-29 31
+exchange_ocl_tap.sv s_rresp: never written
+exchange_skid.sv ar.m_data: 0-4 11-18 34-76 82-92
+exchange_skid.sv ar.spare: 0-4 11-76 82-92
+exchange_skid.sv aw.m_data: 0-4 11-18 38-50 52-92
+exchange_skid.sv aw.spare: 0-4 11-18 38-50 52-92
+exchange_skid.sv b.m_data: 0-17
+exchange_skid.sv b.spare: 0-17
+exchange_skid.sv b.spare_v: never written
+exchange_skid.sv r.m_data: 0-2 520-530
+exchange_skid.sv r.spare: 0-530
+exchange_skid.sv r.spare_v: never written
+exchange_skid.sv w.m_data: 0
+exchange_skid.sv w.spare: 0
+fnx4_consegna.sv ca[][]: 9-11
+fnx4_consegna.sv cf[]: 1 3-15
+fnx4_consegna.sv chiuso[]: 0
+fnx4_consegna.sv cl: 0-5
+fnx4_consegna.sv cosa[]: 9-31
+fnx4_consegna.sv cr_lotto: 9-15
+fnx4_consegna.sv d_capo[]: 17-23
+fnx4_consegna.sv d_forma[]: 10-17 26-27 38-43 54 56-59
+fnx4_consegna.sv deve[]: 1-2
+fnx4_consegna.sv e1: not held
+fnx4_consegna.sv e2: 8
+fnx4_consegna.sv e2_core[]: 4-10
+fnx4_consegna.sv e2_posto[]: 8-10
+fnx4_consegna.sv e3: 8
+fnx4_consegna.sv e3_core[]: 4-10
+fnx4_consegna.sv e3_posto[]: 8-10
+fnx4_consegna.sv e4[]: 8
+fnx4_consegna.sv i_k: 9-31
+fnx4_consegna.sv j_su_q: 0
+fnx4_consegna.sv passata: 0
+fnx4_consegna.sv r_base[]: 9
+fnx4_consegna.sv restano: 12-15
+fnx4_consegna.sv sc: 9-31
+fnx4_consegna.sv w_base[]: 9
+fnx4_core.sv coda[]: 69
+fnx4_core.sv finito: 0
+fnx4_core.sv im_ultimo: 0
+fnx4_core.sv inj_dst: 3-10
+fnx4_core.sv mem_oltre: 0
+fnx4_core.sv mem_riga: 17-18 33-47 56
+fnx4_core.sv pc: 12
+fnx4_core.sv q_ctl: 0-63
+fnx4_core.sv rd_doppi: 0 2 4 11
+fnx4_core.sv resto: 12-14
+fnx4_core.sv s1_base: 6-14
+fnx4_core.sv s1_core: 3-10
+fnx4_core.sv s1_lo: 4
+fnx4_core.sv s1_w: 4
+fnx4_core.sv st_chi[]: 15
+fnx4_macchina.sv a_reg: 11-63
+fnx4_macchina.sv b_reg: 11-63
+fnx4_macchina.sv b_riga[]: 17-63
+fnx4_macchina.sv d_addr: 15-17 20-27
+fnx4_macchina.sv e_core[]: 0-5
+fnx4_macchina.sv e_riga[][]: 0
+fnx4_macchina.sv err: 0-7
+fnx4_macchina.sv fermi: 0
+fnx4_macchina.sv h_rd: 17-63
+fnx4_macchina.sv k_j0: 0
+fnx4_macchina.sv k_rnd: 0 8
+fnx4_macchina.sv maschera: 1 3-15
+fnx4_macchina.sv n_agenda: 5 8
+fnx4_macchina.sv n_passi: 12
+fnx4_macchina.sv n_stato: 6
+fnx4_macchina.sv n_vcycle: 7 9-31
+fnx4_macchina.sv q_core: never written
+fnx4_macchina.sv q_reg: 11-63
+fnx4_macchina.sv r_addr: 14-27
+fnx4_macchina.sv r_addr (2): 15-17
+fnx4_macchina.sv r_rd: 17-63
+fnx4_macchina.sv r_rst: 0-1
+fnx4_macchina.sv rnd: 0 8
+fnx4_macchina.sv vcpl: 0-1
+fnx4_passo.sv ag[]: 0 8 10-11 13-15
+fnx4_passo.sv attesi: 9
+fnx4_passo.sv attivo: 0
+fnx4_passo.sv f_w[]: 0-15
+fnx4_passo.sv fatti: 11-31
+fnx4_passo.sv ia: 7
+fnx4_passo.sv j: 9-31
+fnx4_passo.sv j_ap: 9-31
+fnx4_passo.sv n_corsa: 9-31
+fnx4_passo.sv p_cnt: 0-15
+fnx4_passo.sv parola: 0-15
+fnx4_passo.sv pcnt: 2-15
+fnx4_passo.sv pronti[]: 2
+fnx4_passo.sv s_cnt: 0-15
+fnx4_passo.sv viaggio[]: 2
+fnx4_passo.sv voce: 0 8 10-11 13-15
+fnx4_raccolta.sv a_k: 9-31
+fnx4_raccolta.sv b_k: 9-31
+fnx4_raccolta.sv copia[]: 0-1
+fnx4_raccolta.sv d_capo[]: 18-23
+fnx4_raccolta.sv d_forma[]: 0 9-15
+fnx4_raccolta.sv fl[]: 25-47
+fnx4_raccolta.sv inizio[]: 9
+fnx4_raccolta.sv kw: 9-31
+fnx4_raccolta.sv passo[1]: not held
+fnx4_raccolta.sv passo[]: 5-12 23-30 37 41-49 59-66 73-74 77-85 92 95-102 109 113-121 131-138 153-175
+fnx4_raccolta.sv passo[].v: 0
+fnx4_raccolta.sv pw[]: 42 61
+fnx4_raccolta.sv ta: 11-15
+fnx4_raccolta.sv testa[1]: not held
+fnx4_raccolta.sv testa[d]: not held
+fnx4_raccolta.sv tr[]: 42 61
+fnx4_raccolta.sv tx_k: 9-31
+fnx4_raccolta.sv tx_lotto: 10-15
+fnx_nodo.sv ox_dst: 3-10
+fnx_nodo.sv oy_dst: 0 3-10
+fnxs_exchange.sv bell[][31:0]: 0-19 25-31
+fnxs_exchange.sv bell[][63:32]: 0-5 7-31
+fnxs_exchange.sv c_rd: 2-3 5 7-10 13 15-16 20-21 23-24 27-29 31
+fnxs_exchange.sv cadence: 0-15
+fnxs_exchange.sv counters[]: 0-31
+fnxs_exchange.sv cred_lotto: 6-15
+fnxs_exchange.sv credit_wait: 0-15
+fnxs_exchange.sv errors: 0-6
+fnxs_exchange.sv idle: 0
+fnxs_exchange.sv lf[]: 1-511 513-520 522-552 555-568
+fnxs_exchange.sv my_bell[31:0]: 0-19 21-31
+fnxs_exchange.sv my_bell[63:32]: 0-31
+fnxs_exchange.sv ring_a: 2
+fnxs_exchange.sv ring_read[][31:0]: 0-16 20-31
+fnxs_exchange.sv ring_read[][63:32]: 0-31
+fnxs_exchange.sv ring_write[][31:0]: 0-16 20 25-31
+fnxs_exchange.sv ring_write[][63:32]: 0-5 7-31
+fnxs_exchange.sv session: 1-15
+fnxs_exchange.sv {rx_corsa,rx_lotto,rx_k,rx_riga,rx_ultima,rx_d}: 530-552 559-568
+fnxs_receive.sv c_base: 0-16 20-63
+fnxs_receive.sv c_pos: 16-23
+fnxs_receive.sv c_rest: 10-15
+fnxs_receive.sv cf[]: 7 9
+fnxs_receive.sv cr_l: 6-15 22-31 38-47 54-63 70-79 86-95 102-111 118-127 134-143 150-159 166-175 182-191 198-207 214-223 230-239 246-255
+fnxs_receive.sv d_rest: 9
+fnxs_receive.sv e_bell: never written
+fnxs_receive.sv e_rresp: 0
+fnxs_receive.sv e_stuck: never written
+fnxs_receive.sv falls[]: 0
+fnxs_receive.sv free_t: 2
+fnxs_receive.sv g_c: 16-34 38-47 49-63 78-98 102-111 113-127 140-175 177-191 204-239 241-255 268-303 305-319 332-367 369-383 396-431 433-447 460-482 485-495 497-511
+fnxs_receive.sv g_dc[]: 6 8-22
+fnxs_receive.sv g_dl[]: 0-22
+fnxs_receive.sv g_oc[]: 0-23
+fnxs_receive.sv g_ol[]: 9-23
+fnxs_receive.sv h_k: 9-31
+fnxs_receive.sv h_lot: 6-15
+fnxs_receive.sv head_from[]: 16-23
+fnxs_receive.sv head_to[]: 0-10 14-23
+fnxs_receive.sv how_long[]: never written
+fnxs_receive.sv k_q: 64
+fnxs_receive.sv k_rest: 10-15
+fnxs_receive.sv line_turn: 0
+fnxs_receive.sv m_araddr: 0-5 21-63
+fnxs_receive.sv m_arlen: 6-7
+fnxs_receive.sv m_n: 1-4
+fnxs_receive.sv n_line: 0
+fnxs_receive.sv n_message: 0
+fnxs_receive.sv n_reread: 0
+fnxs_receive.sv o_k: 9-31
+fnxs_receive.sv o_lot: 6-15
+fnxs_receive.sv outstanding: 0-5
+fnxs_receive.sv pend: 9
+fnxs_receive.sv poll_busy[]: 0
+fnxs_receive.sv poll_count: 6-15
+fnxs_receive.sv poll_n: 3
+fnxs_receive.sv q_i: 6
+fnxs_receive.sv q_rest: 0-15
+fnxs_receive.sv qf[]: 10-15
+fnxs_receive.sv r1_err: 0
+fnxs_receive.sv r2_err: 0
+fnxs_receive.sv r3_err: 0
+fnxs_receive.sv req[]: 16-23
+fnxs_receive.sv rereading[]: 0
+fnxs_receive.sv rr_read: 0-3
+fnxs_receive.sv sf[]: 16-34 38-47 49-63 78-98 102-111 113-127 140-175 177-191 204-239 241-255 268-303 305-319 332-367 369-383 396-431 433-447 460-482 485-495 497-511
+fnxs_receive.sv spoiled: 0
+fnxs_receive.sv summary_m[]: 64
+fnxs_receive.sv t_arrived[]: 6
+fnxs_receive.sv t_pos[]: 16-23
+fnxs_receive.sv tail[]: 14-23
+fnxs_receive.sv timer: 0-17
+fnxs_receive.sv {q_p,q_ep,q_t,q_len,q_rest}: 10-15
+fnxs_send.sv again[]: 0
+fnxs_send.sv c0_l: 9-15
+fnxs_send.sv cr_age[]: 7-15
+fnxs_send.sv cr_n[]: 4
+fnxs_send.sv discard: 0
+fnxs_send.sv e_base: 0-16 25-37 39-63
+fnxs_send.sv e_bresp: 0
+fnxs_send.sv e_lot: 0
+fnxs_send.sv e_off: 0
+fnxs_send.sv e_pos: 0-5 13-23
+fnxs_send.sv e_rest: 8
+fnxs_send.sv ff[]: 14-34 40-47
+fnxs_send.sv g_first: 0
+fnxs_send.sv g_rest: 6
+fnxs_send.sv head_behind[]: 0
+fnxs_send.sv head_told[]: 0-8 13-23
+fnxs_send.sv hf[]: 0 3-5 7-10 13 15 17-31 46-55 59-63 74-79 105-127 140-159 192-255 265-271 281-287 295-303 311-319 327-335 343-351 358-367 374-383 390-399 406-415 422-431 438-447 454-463 470-511
+fnxs_send.sv i_k: 9-31
+fnxs_send.sv i_lot: 10-15
+fnxs_send.sv idle: 0
+fnxs_send.sv l_k: 4-31
+fnxs_send.sv l_lot: 4-15
+fnxs_send.sv lf[]: 58-80 107-112
+fnxs_send.sv m[]: 9-15
+fnxs_send.sv m_awaddr: 0-5 25-37 39-63
+fnxs_send.sv m_awlen: 6-7
+fnxs_send.sv m_wlast: 0
+fnxs_send.sv mf[]: 13 15-16 32-41 46
+fnxs_send.sv n_bell: 0
+fnxs_send.sv n_credits_only: 0
+fnxs_send.sv n_full: 0
+fnxs_send.sv n_line: 0
+fnxs_send.sv n_message: 0
+fnxs_send.sv no_room: 0
+fnxs_send.sv outstanding: 5
+fnxs_send.sv repeat_timer: 0-8
+fnxs_send.sv rr_again: 0-3
+fnxs_send.sv rr_bell: 0-3
+fnxs_send.sv rr_credits: 0-3
+fnxs_send.sv s_h: 15 17-31 46-47 49-55 59-63 78-79 105-111 113-127 140-159 192-255 265-271 281-287 295-303 311-319 327-335 343-351 358-367 374-383 390-399 406-415 422-431 438-447 461-463 470-495 497-511
+fnxs_send.sv s_last: 0
+fnxs_send.sv search: 0
+fnxs_send.sv t_l: 58-80 107-112
+fnxs_send.sv t_lines: 4 6-7
+fnxs_send.sv t_used: 0-23
+fnxs_send.sv tail[]: 14-23
+fnxs_send.sv tail_told[]: 14-23
+fnxs_send.sv to_ring: 0-8
+fnxs_send.sv to_ring[]: 0
+fnxs_send.sv turn: 0
+fnxs_send.sv y1_l: 26-48 75-80
+fnxs_send.sv y2_l: 26-48 75-80
+fnxs_send.sv y3_l: 26-48 75-80
+fnxs_send.sv z1_h: 0 3-5 7-10 13 15 17-31 46-55 59-63 74-79 105-127 140-255 265-271 281-287 295-303 311-319 327-335 343-351 358-367 374-383 390-399 406-415 422-431 438-447 454-463 470-511
+fnxs_send.sv z1_m: 13 15-16 32-41 46
+fnxs_send.sv z2_h: 0 3-5 7-10 13 15 17-31 46-55 59-63 74-79 105-127 140-255 265-271 281-287 295-303 311-319 327-335 343-351 358-367 374-383 390-399 406-415 422-431 438-447 454-463 470-511
+fnxs_send.sv z2_m: 13 15-16 32-41 46
+fnxs_send.sv z2_p: 3 11 19 27 35 43 51 59 67 75 83 91 99 107 115 123 131 139 147 155 163 171 179 187 195 203 211 219 227 235 243 251
+fnxs_send.sv z3_h: 0 3-5 7-10 13 15 17-31 46-55 59-63 74-79 105-127 140-255 265-271 281-287 295-303 311-319 327-335 343-351 358-367 374-383 390-399 406-415 422-431 438-447 454-463 470-511
+fnxs_send.sv z3_m: 13 15-16 32-41 46
+fnxs_send.sv {e_credits_only,e_p,e_pos,e_rest,e_w}: 13 15-16 32-41 46
+fnxs_send.sv {g_bell,g_first,g_rest,g_w,g_c}: 14-34 40-47
+rf_diviso_rete256_lutram.v m[] (2): 16
+rf_diviso_rete256_lutram.v rd (2): 16

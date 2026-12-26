@@ -1,0 +1,12 @@
+multi-fpga/ at 507759ff, chip of 6 cores with the packets and the sums, 26/12/2026
+BigRocket3x3CoreMeshConfig: files with asynchronous reset made synchronous: 2
+tiles 6, 435 bits each; output without the added lines = input: yes
+tiles 6: 9729 operations, 932 registers, 58 memories
+PkTop: 190050 operazioni, 14539 registri, 833 memorie, 14 ingressi, 7 uscite
+converted in 64 s
+none: compiled in 73 s: {'cycles': 2759, 'cycles_reactive': 5511, 'early_reads': 127, 'exchange_tolerated': 1919}
+127 early reads of memories are registers that the chip does not have: this comparison cannot be made
+program: exit code 1
+lane: compiled in 190 s: {'cycles': 2685, 'cycles_reactive': 6061, 'early_reads': 127, 'exchange_tolerated': 1919}
+127 early reads of memories are registers that the chip does not have: this comparison cannot be made
+program: exit code 1
