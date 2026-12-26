@@ -10,7 +10,7 @@
 //             its name and not by its place: two programs of the same chip have the same marks. One wrong word always changes the mark
 //   --state   registers, outputs and memories after the last cycle, 16-bit words in the order of the program document
 //   --save / --resume   the whole machine
-//   --fault   before that cycle flips one bit of one word of state (its number in the order of the names), in every copy
+//   --fault   after that cycle, and before its mark, flips one bit of one word of state (its number in the order of the names), in every copy
 // Every 100 cycles and at the end, every copy of a register and every mailbox has to hold the value of its master.
 // Always refused: an address outside the memory, a read of a word with a write on its way.
 // Built with -DLIBRARY it is a library for check_random.py, for any chip.
@@ -443,8 +443,8 @@ int main(int argc, char **argv) {
         std::vector<uint64_t> out(m.output_names.size());
         while (cycle < limit && (done_at < 0 || cycle <= done_at + after)) {
             const uint64_t in[] = {stimulus.reset(cycle), stimulus.load(cycle), stimulus.address(cycle), stimulus.data(cycle)};
-            if (cycle == fault_cycle) m.flip(fault_word, (uint16_t)(1u << fault_bit));
             m.vcycle(in, out.data());
+            if (cycle == fault_cycle) m.flip(fault_word, (uint16_t)(1u << fault_bit));
             if (trace) {
                 fprintf(trace, "%ld %d", cycle, (int)stimulus.reset(cycle));
                 for (size_t i = 0; i < out.size(); i++) fprintf(trace, " %0*llx", (int)(m.output_width[i] + 3) / 4, (unsigned long long)out[i]);

@@ -3,7 +3,7 @@
     python faults.py none|lane [--instructions 25] [--bits 10] [--processes 4]     after check_3x3.sh, which leaves the right run in W/3x3/short.KIND.*
 
 instructions: one instruction of the program, chosen by the seed, computes something else (`export.py --fault`), in the whole run.
-bits: one bit of one word of state, chosen by the seed, flips before a cycle after the reset (`run_v4 --fault`).
+bits: one bit of one word of state, chosen by the seed, flips after a cycle, not in the reset (`run_v4 --fault`).
 Each run goes to its end, or to 2,000 cycles more than the right one. It is compared with the right run: the outputs (what the comparison with Verilator sees), the marks of the registers at every cycle
 (what the comparison between the two programs sees), those of the memories, the state at the end.
 Rules: every bit is in the marks at its cycle; whoever changes the outputs or the final state changes the marks. Exit code 1 if not.
@@ -38,8 +38,8 @@ def one(job):
         said = x.stdout.splitlines()[0]
     else:
         r = random.Random(f'bit {seed}')
-        cycle, word, bit = r.randrange(cycles // 10, cycles * 9 // 10), r.randrange(words), 0
-        extra, said = ['--fault', f'{cycle}:{word}:{bit}'], f'fault: word of state {word}, bit {bit}, before cycle {cycle}'
+        cycle, word, bit = r.randrange(cycles // 10, cycles * 9 // 10), r.randrange(words), 0        # bit 0: every word has it
+        extra, said = ['--fault', f'{cycle}:{word}:{bit}'], f'fault: word of state {word}, bit {bit}, after cycle {cycle}'
     x = subprocess.run([os.path.join(W, 'run_v4'), program, os.path.join(d, 'short.hex'), '--cycles', str(cycles + 2000), '--threads', '1', '--trace', o + '.txt', '--marks', o + '.marks',
                         '--state', o + '.state', *extra], capture_output=True, text=True)
     right = os.path.join(d, 'short.' + kind)
@@ -55,7 +55,7 @@ def one(job):
         if os.path.exists(o + n):
             os.remove(o + n)
     wrong = (what == 'bit' and seen['registers'] != cycle_of(extra)) or (seen['registers'] is None and (seen['outputs'] is not None or seen['state']) and not stopped)
-    return what, seed, said, seen, wrong
+    return what, seed, said, seen, bool(wrong)
 
 
 def cycle_of(extra):

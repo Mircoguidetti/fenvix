@@ -1,0 +1,6 @@
+# run 1: the proofs on the 6-core chip (job.sh says what each line does)
+six delays
+six host
+six faults none
+six faults lane
+random

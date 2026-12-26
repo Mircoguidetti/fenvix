@@ -77,7 +77,8 @@ def pack(m):
         at_rank[n] = total
         total += len(m.places[n][0])
     words = [(place(v), i, at_rank[n] + j) for i, (n, p) in enumerate(m.places.items()) for j, v in enumerate(p[0])]
-    copies = [(place(v), place(w)) for p in m.places.values() for x in p[1:] for v, w in zip(x, p[0], strict=True)]
+    copies = sorted({(v, w) for p in m.places.values() for x in p[1:] for v, w in zip(x, p[0], strict=True) if v != w})      # some words of a copy are where the master has them
+    copies = [(place(v), place(w)) for v, w in copies]
     mailboxes = [(q, place(m.places[n][0][j])) for n, x in m._cassettes().items() for j, q in x]
     mems, first = [], {}
     for n in sorted(doc['memorie']):
