@@ -28,6 +28,7 @@ RTL = os.path.join(QUI, '..')
 sys.path[:0] = [os.path.join(RTL, 'fase1', 'banco'), os.path.join(RTL, 'fase2', 'compilatore'), QUI]
 import anticipa  # noqa: E402
 import confronto_casuale as CC  # noqa: E402
+import multi_clock as MC  # noqa: E402
 import verilator as V  # noqa: E402
 
 
@@ -242,10 +243,13 @@ def _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warni
     outputs = [(n, f.larghezza(v)) for n, v in f.uscite]
     try:
         # --no-assert: with random inputs and registers an assertion of the chip fails, and it would stop the program
-        sos = [V.compila(['--no-assert', chip], top, os.path.join(d, f'v{x}'), inputs, outputs, f.clock, x_assign=x, x_initial=i)
+        multi = getattr(f, 'multi', None)
+        clocks = {n: multi.clocks.get(n, (2, 0)) for n in multi.ports} if multi else None
+        sos = [MC.B2.compila2(['--no-assert', chip], top, os.path.join(d, f'v{x}'), inputs, outputs, clocks, x_assign=x, x_initial=i) if multi else
+               V.compila(['--no-assert', chip], top, os.path.join(d, f'v{x}'), inputs, outputs, f.clock, x_assign=x, x_initial=i)
                for x, i in (('0', '0'), ('1', 'unique'))]
         # another copy only to read the names: each library that is loaded has its own state
-        model = V.ModelloVerilator(sos[0], top, inputs, outputs, f.clock)
+        model = MC.B2.ModelloVerilator2(sos[0], top, inputs, outputs, clocks) if multi else V.ModelloVerilator(sos[0], top, inputs, outputs, f.clock)
         rows = [x for x in model.lib.vl_stato().decode().split('\n') if x]
         # the list of VPI has not the variables of a generate block and of an array of instances, but VPI finds them by name
         hidden = {}
@@ -304,8 +308,19 @@ def _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warni
     (wide, others), now = indexes(f, warnings), blocking(tree, paths)
     resets = set(CC.ingressi_reset(inputs))
     spec = [('SO', *sos), ('FNXM', fnxm), ('SEED', seed), ('ROUNDS', rounds, writes, 300)]
-    spec += [('IN', n, w, int(n in resets)) for n, w in inputs] + [('OUT', n, w) for n, w in outputs]
-    spec += [('REG', pre + n, e, w, int(e in never)) for n, e, w in known]
+    if multi:       # every clock port with its calendar (0: the chip does not use it) and the edges that are ticks
+        places = {n: k for k, n in enumerate([multi.ports[0], *(n for n, _w in inputs), *multi.ports[1:]])}
+        spec += [('CLOCK', places[n], *multi.clocks.get(n, (0, 0)), int(n in multi.used), int(n + '~' in multi.used)) for n in multi.ports]
+    known_way = {}
+    for x in multi.resets if multi else ():
+        known_way.setdefault(x.port, set()).add(int(not x.low))
+    resets |= set(known_way)
+    ways = {n: min(x) for n, x in known_way.items() if len(x) == 1}      # the active value, where there is one
+    # with its active-high reset active, the engine's next step covers a write: the wrapper stops, and it is not tried here
+    high = {f.regs[q]['nome']: x.port for x in multi.resets if not x.low for q, _v in x.registers} if multi else {}
+    at = {n: k for k, (n, _w) in enumerate(inputs)}
+    spec += [('IN', n, w, int(n in resets), *([ways[n]] if n in ways else [])) for n, w in inputs] + [('OUT', n, w) for n, w in outputs]
+    spec += [('REG', pre + n, e, w, int(e in never), *([at[high[e]]] if e in high else [])) for n, e, w in known]
     spec += [('MEM', pre + n, e, w, abs(a - b) + 1, x) for n, e, w, a, b, x in words]
     with open(os.path.join(d, 'spec'), 'w') as fh:
         fh.write('\n'.join('\t'.join(map(str, x)) for x in spec) + '\n')
