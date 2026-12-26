@@ -17,10 +17,10 @@ Le stesse divisioni con tolleranza 1% stanno fra 2.007 e 2.012. Fra le sei le di
 **Attesa:** 2.010-2.030 cicli con la corsia, cioè circa il 2-3% in meno. La soglia è il 2%: può passare o no.
 
 ## Cambio delle candidate (26/12, 10:25 UTC), dopo i primi risultati di due divisioni
-**Che cosa ho visto** (5 lavori su 6 di `time-1-0.005` e `time-2-0.005`): 2.133-2.146 cicli, **peggio** di `words-1` (2.065). Sette FPGA su otto vanno come previsto, intorno ai 1.980 cicli. Una sola ne fa 2.080-2.100: quella con pochi processori e quasi tutta la rete del chip.
+**Che cosa ho visto** (5 lavori su 6 di `time-1-0.005` e `time-2-0.005`): 2.107-2.146 cicli, **peggio** di `words-1` (2.065). Sette FPGA su otto vanno come previsto, intorno ai 1.980 cicli. Una sola ne fa 2.059-2.099: quella con pochi processori e quasi tutta la rete del chip.
 **Perché la stima ha sbagliato lì:** aveva visto una sola FPGA fatta così, e molto più scarica. In più contava le memorie dei processori fuori dai processori (`in_tile`, corretto).
 **Che cosa cambia:**
-- la stima è rifatta su 48 FPGA e vale solo per quelle con almeno 300.000 istruzioni nei processori: errore 13,9 cicli, 14,8 su una divisione mai vista (`results/choice-2.txt`). Delle altre non dice niente, e una divisione che ne ha una non si prova più;
+- la stima è rifatta su 48 FPGA e vale solo per quelle con almeno 300.000 istruzioni nei processori: errore 13,9 cicli, 14,8 su una divisione mai vista (`results/choice-2.txt`, com'era al commit `fd102cff`: il file è stato rifatto dopo con altre misure, e i numeri si spostano di 1-2 cicli). Delle altre non dice niente, e una divisione che ne ha una non si prova più;
 - con un ottavo dei processori e un ottavo del resto su ogni FPGA la stima è 1.989 cicli. Per questo c'è un peso nuovo, `even`: KaHyPar divide prima i processori e poi, tenendoli fermi, il resto;
 - `time-3-0.005` è stata fermata prima di un risultato, `time-5-0.005` e `time-6-0.005` non partono: hanno tutte una FPGA così.
 
