@@ -1,5 +1,5 @@
 /* The static checks of an ISA v4 program with V = 1 (docs/rtl-fpga/isa-v4/ISA-v4.md §2, §4, §5, §8): the same as `Programma` in
- * isa-v4/modello_v4.py, except those the core of the host program has already done on the names (runtime-host/src/program.c).
+ * isa-v4/modello_v4.py and, with the lane, in corsia-v4/modello_v5.py (docs/rtl-fpga/corsia-v4/CORSIA-v4.md §9), except those the core of the host program has already done on the names (runtime-host/src/program.c).
  * In addition the master, the copies and the mailboxes of a register must start equal. */
 #include <stdio.h>
 #include <stdlib.h>
@@ -47,8 +47,6 @@ static int pair(struct check *v, uint32_t i, const char *what, uint32_t na, uint
   TRY(number32(v, k, what, 0, (int64_t)na - 1, a));
   return number32(v, N(k).next, what, 0, (int64_t)nb - 1, b);
 }
-static struct core *core_of(const struct program *p, uint32_t f, uint32_t c) { return &p->core[f * p->cores + c]; }
-
 /* zones of registers with two copies, one for each parity of the cycle (§2.3) */
 int v4_double(const struct program *p, const struct core *c, uint32_t r) { return r >= p->net ? r < p->net + p->Rnd : r < c->rd; }
 
@@ -86,7 +84,8 @@ static int parameters(struct check *v) {
   FIELD("isa", 4, 104, &isa);
   /* the core of the host program would write them after the load: refused until the random sequences of `tests/runs.py` have them too */
   if (isa == 104) return v4_fail(v->v, FNXRT_EUNSUITABLE, "isa 104: memories with first contents (images), not handled here");
-  MUST(isa == 4, "isa %lld: 4 is needed", (long long)isa);
+  MUST(isa == 4 || isa == 5, "isa %lld: 4 is needed, or 5", (long long)isa);
+  p->fast = isa == 5;
   FIELD("voli", 1, 1, &flights);
   FIELD32("F", 1, 8, &p->F);
   FIELD32("NX", 1, 2048, &p->NX);
@@ -108,31 +107,22 @@ static int parameters(struct check *v) {
   MUST(power_of_two(p->Rn), "Rn = %u is not a power of two", p->Rn);
   MUST(!(p->Rnd & 1) && (!p->Rnd || !(p->net & 1)), "Rnd = %u: the double zone of the network is made of pairs", p->Rnd);
   MUST(!P || P > 0, "P = %lld", (long long)P);
+  if (!p->fast) return 0;
+  /* CORSIA-v4 §9, K1 and K13 */
+  MUST(v->v->lane, "the words of the lane are missing");
+  MUST(p->cores < V4_REGISTERS, "NX x NY = %u: with the lane at most %u cores", p->cores, V4_REGISTERS - 1);
+  FIELD("Lf", 2, p->L - 1, &p->Lf);
+  FIELD("Sc", 1, 255, &p->Sc);
+  FIELD("Pc", 0, 4096, &p->Pc);
+  MUST(!p->Rnd, "Rnd = %u: with the lane there are no double zones", p->Rnd);
+  for (uint32_t i = 0; i < D->n; i++) MUST(N(i).type != J_REAL && N(i).type != J_TRUE && N(i).type != J_FALSE, "with the lane every number of the document is an integer");
   return 0;
 }
 
-static int read_core(struct check *v, uint32_t k, const uint64_t *instructions, size_t n) {
-  struct program *p = v->p;
-  struct pool *pool = &v->v->pool;
-  uint32_t f, c, a, b, start, i, z = 0;
-  struct core *x;
-  char what[40];
-  TRY(number32(v, fnx_json_find(D, k, "fpga"), "core, fpga", 0, (int64_t)p->F - 1, &f));
-  TRY(number32(v, fnx_json_find(D, k, "core"), "core, core", 0, (int64_t)p->cores - 1, &c));
-  snprintf(what, sizeof what, "core [%u, %u]", f, c);
-  x = core_of(p, f, c);
-  MUST(!x->exists, "%s appears twice", what);
-  x->exists = 1;
-  TRY(number32(v, fnx_json_find(D, k, "Rd"), what, 0, p->net, &x->rd));
-  MUST(!(x->rd & 1), "%s: Rd = %u is odd", what, x->rd);
-  TRY(number32(v, fnx_json_find(D, k, "inizio"), what, 0, (int64_t)n, &start));
-  TRY(number32(v, fnx_json_find(D, k, "lunghezza"), what, 0, (int64_t)n - start, &x->nwords));
-  x->words = instructions + start;
-  if (!(x->what = v4_new(v->v, pool, p->R, 1)) || !(x->init = v4_new(v->v, pool, p->R, 2)) || !(x->mail = v4_new(v->v, pool, p->Cp, 2)) ||
-      !(x->read = v4_new(v->v, pool, p->Cp, sizeof *x->read)) || !(x->filled = v4_new(v->v, pool, p->Cp, 1))) return FNXRT_EMEMORY;
-  for (i = 0; i < p->Cp; i++) x->read[i] = NEVER;
-
-  i = fnx_json_find(D, k, "tabella");
+/* the table of LUT and the starting values, of a core or of a lane with n registers */
+static int read_table(struct check *v, uint32_t k, struct core *x, uint32_t n, const char *what) {
+  uint32_t a, b, z = 0, i = fnx_json_find(D, k, "tabella");
+  if (!(x->what = v4_new(v->v, &v->v->pool, n, 1)) || !(x->init = v4_new(v->v, &v->v->pool, n, 2))) return FNXRT_EMEMORY;
   TRY(list(v, i, what));
   MUST(N(i).n == 32, "%s: the table of LUT has %u entries instead of 32", what, N(i).n);
   for (i = fnx_json_child(D, i); i; i = N(i).next) {
@@ -142,11 +132,57 @@ static int read_core(struct check *v, uint32_t k, const uint64_t *instructions, 
   i = fnx_json_find(D, k, "init");
   TRY(list(v, i, what));
   for (i = fnx_json_child(D, i); i; i = N(i).next) {
-    TRY(pair(v, i, what, p->R, 0x10000, &a, &b));
+    TRY(pair(v, i, what, n, 0x10000, &a, &b));
     MUST(!(x->what[a] & P_CONSTANT), "%s: register %u has two starting values", what, a);
     x->what[a] |= P_CONSTANT;                   /* until a name says it is state */
     x->init[a] = (uint16_t)b;
   }
+  return 0;
+}
+
+/* the core of the host program has already looked at the list of the lanes and at where their programs are */
+static int read_lane(struct check *v, uint32_t k) {
+  struct program *p = v->p;
+  uint32_t f, start, s = 0;
+  struct fast_lane *x;
+  char what[40];
+  TRY(number32(v, fnx_json_find(D, k, "fpga"), "lane, fpga", 0, (int64_t)p->F - 1, &f));
+  snprintf(what, sizeof what, "lane of FPGA %u", f);
+  x = &p->lane[f];
+  x->core.exists = 1;
+  TRY(read_table(v, k, &x->core, V4_LANE_REGISTERS, what));
+  for (uint32_t i = fnx_json_child(D, fnx_json_find(D, k, "posti")); i; i = N(i).next, s++) {
+    MUST(s < V4_LANE_SLOTS, "%s: more than %u slots", what, V4_LANE_SLOTS);
+    TRY(pair(v, i, what, UINT32_MAX, UINT32_MAX, &start, &x->slot[s].n));
+    MUST((size_t)start + x->slot[s].n <= v->v->nlane, "%s: a program past the end of the file", what);
+    MUST(x->slot[s].n <= p->Pc, "%s, slot %u: %u words, more than Pc", what, s, x->slot[s].n);
+    x->slot[s].words = v->v->lane + 2 * (size_t)start;
+  }
+  return 0;
+}
+
+static int read_core(struct check *v, uint32_t k, const uint64_t *instructions, size_t n) {
+  struct program *p = v->p;
+  struct pool *pool = &v->v->pool;
+  uint32_t f, c, a, b, start, i;
+  struct core *x;
+  char what[40];
+  TRY(number32(v, fnx_json_find(D, k, "fpga"), "core, fpga", 0, (int64_t)p->F - 1, &f));
+  TRY(number32(v, fnx_json_find(D, k, "core"), "core, core", 0, (int64_t)p->cores - 1, &c));
+  snprintf(what, sizeof what, "core [%u, %u]", f, c);
+  x = v4_core(p, f, c);
+  MUST(!x->exists, "%s appears twice", what);
+  x->exists = 1;
+  TRY(number32(v, fnx_json_find(D, k, "Rd"), what, 0, p->net, &x->rd));
+  MUST(!(x->rd & 1), "%s: Rd = %u is odd", what, x->rd);
+  MUST(!p->fast || !x->rd, "%s: Rd = %u: with the lane there are no double zones", what, x->rd);
+  TRY(number32(v, fnx_json_find(D, k, "inizio"), what, 0, (int64_t)n, &start));
+  TRY(number32(v, fnx_json_find(D, k, "lunghezza"), what, 0, (int64_t)n - start, &x->nwords));
+  x->words = instructions + start;
+  if (!(x->mail = v4_new(v->v, pool, p->Cp, 2)) ||
+      !(x->read = v4_new(v->v, pool, p->Cp, sizeof *x->read)) || !(x->filled = v4_new(v->v, pool, p->Cp, 1))) return FNXRT_EMEMORY;
+  for (i = 0; i < p->Cp; i++) x->read[i] = NEVER;
+  TRY(read_table(v, k, x, p->R, what));
   if (!(i = fnx_json_find(D, k, "cassetta"))) return 0;
   TRY(list(v, i, what));
   for (i = fnx_json_child(D, i); i; i = N(i).next) {
@@ -161,9 +197,9 @@ static int one_place(struct check *v, uint32_t i, const char *name, uint32_t wha
   uint32_t k = fnx_json_child(D, i), f, n;
   MUST(N(i).type == J_LIST && N(i).n == 3, "%.100s: a place is [FPGA, core, register]", name);
   TRY(number32(v, k, "a place", 0, (int64_t)v->p->F - 1, &f));
-  TRY(number32(v, k = N(k).next, "a place", 0, (int64_t)v->p->cores - 1, &n));
-  TRY(number32(v, N(k).next, "a place", 0, (int64_t)v->p->R - 1, r));
-  *c = core_of(v->p, f, n);
+  TRY(number32(v, k = N(k).next, "a place", 0, (int64_t)v->p->cores - !v->p->fast, &n));
+  TRY(number32(v, N(k).next, "a place", 0, (int64_t)v4_registers(v->p, n) - 1, r));
+  *c = v4_core(v->p, f, n);
   MUST((*c)->exists, "%.100s: core [%u, %u] does not exist", name, f, n);
   MUST(!(*r & 1) || !v4_double(v->p, *c, *r), "%.100s: register %u of core [%u, %u] is the odd half of a double place", name, *r, f, n);
   (*c)->what[*r] |= (uint8_t)what;
@@ -189,12 +225,12 @@ static int map(struct check *v) {
   i = 0;
   for (uint32_t k = fnx_json_child(D, fnx_json_find(D, 0, "uscite")); k; k = N(k).next, i++)
     TRY(places(v, fnx_json_find(D, k, "parole"), &p->out.x[i], P_OUTPUT));
-  for (uint32_t n = 0; n < p->F * p->cores; n++) {
-    struct core *c = &p->core[n];
-    if (!c->exists) continue;
-    for (uint32_t r = 0; r < p->R; r++) {
+  for (uint32_t n = 0; n < p->F * (p->cores + 1); n++) {
+    const uint32_t at = n % (p->cores + 1);
+    struct core *c = v4_core(p, n / (p->cores + 1), at);
+    for (uint32_t r = 0; c->exists && r < v4_registers(p, at); r++) {
       if (c->what[r] & P_STATE) c->what[r] &= (uint8_t)~P_CONSTANT;
-      MUST(!(c->what[r] & P_CONSTANT) || !v4_double(p, c, r), "core [%u, %u]: constant %u in a double zone (§2.5)", n / p->cores, n % p->cores, r);
+      MUST(!(c->what[r] & P_CONSTANT) || !v4_double(p, c, r), "core [%u, %u]: constant %u in a double zone (§2.5)", n / (p->cores + 1), at, r);
     }
   }
   return 0;
@@ -238,23 +274,42 @@ static int route(struct check *v, uint32_t f, uint32_t a, uint32_t b, int64_t t,
   return 0;
 }
 
-static int one_instruction(struct check *v, uint32_t f, uint32_t c, int64_t t, const struct instr *i) {
+/* a SEND that crosses between a core and the lane: not on the network, and then it arrives where the network does, or at one of the eight ports of the
+ * lane (CORSIA-v4 §5). *h: as in route() */
+static int cross(struct check *v, uint32_t f, uint32_t b, uint32_t rd, int64_t t, int64_t *h) {
+  const struct program *p = v->p;
+  const int64_t at = t + p->Sc;
+  int fresh;
+  *h = p->Sc + 1;
+  TRY(put(v, &v->net, (uint64_t)(at % p->vcpl) << 17 | (b == p->cores ? 1u << 16 | rd / V4_LANE_BANK << 2 : b << 2) | f << 13 | 3, &fresh));
+  MUST(fresh, "FPGA %u: two messages arrive together at core %u, cycle %lld of the period (CORSIA §9, K8)", f, b, (long long)(at % p->vcpl));
+  return 0;
+}
+
+/* `slot`: of the lane, which is core number `cores` */
+static int one_instruction(struct check *v, uint32_t f, uint32_t c, uint32_t slot, int64_t t, const struct instr *i) {
   struct program *p = v->p;
-  struct core *me = core_of(p, f, c), *to = me;
+  struct core *me = v4_core(p, f, c), *to = me;
+  const int fast = c == p->cores;
+  const int64_t out = t + (fast ? p->Lf : p->L);
   const char *bad = NULL;
   int64_t h = 0;
   uint32_t rd = i->v[F_RD], base;
 #define WHERE "core [%u, %u], cycle %lld: "
 #define NEED(cond, text) MUST(cond, WHERE "%s", f, c, (long long)t, text)
-  for (uint32_t k = F_RD; k <= F_D; k++) if (i->present >> k & 1 && i->v[k] >= p->R) bad = "a register that is not there";
+  for (uint32_t k = F_A; k <= F_D; k++) if (i->present >> k & 1 && i->v[k] >= v4_registers(p, c)) bad = "a register that is not there";
   NEED(!bad, bad);
   NEED(!i->v[F_U], "u = 1 with one Vcycle in flight");
   if (i->op == OP_SEND) {
-    NEED(i->v[F_CORE] < p->cores && (to = core_of(p, f, i->v[F_CORE]))->exists, "SEND to a core that does not exist");
-    NEED(rd >= p->net, "SEND outside the part of the network");
-    TRY(route(v, f, c, i->v[F_CORE], t + p->L, &h));
-  } else if (i->present >> F_RD & 1) NEED(rd < p->net, "an instruction writes in the part of the network");
-  NEED(t + p->L + h <= p->vcpl, "its effect comes after the end of the period (§2.2)");
+    const uint32_t b = i->v[F_CORE];
+    NEED(b < p->cores + !!p->fast && (to = v4_core(p, f, b))->exists, "SEND to a core that does not exist");
+    if (b == p->cores) NEED(!fast && rd < V4_LANE_PORTS * V4_LANE_BANK, "SEND to the lane from itself, or outside the part of the arrivals (K7)");
+    else NEED(rd >= p->net && rd < p->R, "SEND outside the part of the network");
+    if (fast || b == p->cores) TRY(cross(v, f, b, rd, out, &h));
+    else TRY(route(v, f, c, b, out, &h));
+  } else if (fast) NEED(!(i->present >> F_RD & 1) || rd / V4_LANE_BANK == V4_LANE_PORTS + slot, "it writes outside the bank of its slot (K4)");
+  else if (i->present >> F_RD & 1) NEED(rd < p->net, "an instruction writes in the part of the network");
+  NEED((fast && i->op == OP_NOP) || out + h <= p->vcpl, "its effect comes after the end of the period (§2.2)");
   if (i->present >> F_RD & 1) {
     int two = v4_double(p, to, rd);
     NEED(!(to->what[rd] & P_CONSTANT), "it writes a constant (§2.5)");
@@ -281,7 +336,7 @@ static int one_instruction(struct check *v, uint32_t f, uint32_t c, int64_t t, c
 
 static int instructions_of(struct check *v, uint32_t f, uint32_t c) {
   struct program *p = v->p;
-  struct core *me = core_of(p, f, c);
+  struct core *me = v4_core(p, f, c);
   int64_t t = 0;
   MUST(me->nwords <= p->P, "core [%u, %u]: %u instructions, more than P", f, c, me->nwords);
   if (!(me->x = v4_new(v->v, &v->v->pool, me->nwords, sizeof *me->x))) return FNXRT_EMEMORY;
@@ -289,10 +344,38 @@ static int instructions_of(struct check *v, uint32_t f, uint32_t c) {
     struct instr i;
     const char *bad = v4_decode(me->words[n], &i);
     MUST(!bad, WHERE "%s: %016llx", f, c, (long long)t, bad, (unsigned long long)me->words[n]);
-    TRY(one_instruction(v, f, c, t, &i));
+    TRY(one_instruction(v, f, c, 0, t, &i));
     t += i.op == OP_NOP ? i.v[F_N] : 1;
   }
   MUST(t <= p->vcpl, "core [%u, %u]: a program of %lld cycles in a period of %lld", f, c, (long long)t, (long long)p->vcpl);
+  return 0;
+}
+
+static int by_time(const void *a, const void *b) {
+  const struct xsend *x = a, *y = b;
+  return x->t < y->t ? -1 : x->t > y->t;
+}
+static int instructions_of_lane(struct check *v, uint32_t f) {
+  struct program *p = v->p;
+  struct fast_lane *l = &p->lane[f];
+  const uint32_t c = p->cores;
+  size_t all = 0;
+  for (uint32_t s = 0; s < V4_LANE_SLOTS; s++) all += l->slot[s].n;
+  if (!(l->core.x = v4_new(v->v, &v->v->pool, all, sizeof *l->core.x))) return FNXRT_EMEMORY;
+  for (uint32_t s = 0; s < V4_LANE_SLOTS; s++) {
+    int64_t t = 0;
+    for (uint32_t n = 0; n < l->slot[s].n; n++) {
+      const uint64_t *w = l->slot[s].words + 2 * n;
+      struct instr i;
+      const char *bad = v4_decode_lane(w, &i);
+      MUST(!bad, WHERE "slot %u, %s: %02llx%016llx", f, c, (long long)t, s, bad, (unsigned long long)w[1], (unsigned long long)w[0]);
+      TRY(one_instruction(v, f, c, s, t, &i));
+      t += i.op == OP_NOP ? i.v[F_N] : 1;
+    }
+    MUST(t <= p->vcpl, "lane of FPGA %u, slot %u: a program of %lld cycles in a period of %lld", f, s, (long long)t, (long long)p->vcpl);
+  }
+  if (l->core.nx) qsort(l->core.x, l->core.nx, sizeof *l->core.x, by_time);             /* they were in order only inside each slot */
+  for (uint32_t k = 1; k < l->core.nx; k++) MUST(l->core.x[k - 1].t < l->core.x[k].t, "lane of FPGA %u: two XSENDs at cycle %lld (K12)", f, (long long)l->core.x[k].t);
   return 0;
 }
 
@@ -300,12 +383,13 @@ static int instructions_of(struct check *v, uint32_t f, uint32_t c) {
 static int written(struct check *v) {
   struct program *p = v->p;
   uint32_t i = 0;
-  for (uint32_t n = 0; n < p->F * p->cores; n++) {
-    const struct core *c = &p->core[n];
-    for (uint32_t r = 0; c->exists && r < p->R; r++) {
+  for (uint32_t n = 0; n < p->F * (p->cores + 1); n++) {
+    const uint32_t at = n % (p->cores + 1);
+    const struct core *c = v4_core(p, n / (p->cores + 1), at);
+    for (uint32_t r = 0; c->exists && r < v4_registers(p, at); r++) {
       uint32_t w = c->what[r];
       if (w & (P_STATE | P_OUTPUT))
-        MUST(w & P_WRITTEN || (!v4_double(p, c, r) && w & (P_STATE | P_CONSTANT)), "core [%u, %u]: nobody writes the place %u (§2.4)", n / p->cores, n % p->cores, r);
+        MUST(w & P_WRITTEN || (!v4_double(p, c, r) && w & (P_STATE | P_CONSTANT)), "core [%u, %u]: nobody writes the place %u (§2.4)", n / (p->cores + 1), at, r);
     }
   }
   for (uint32_t k = fnx_json_child(D, fnx_json_find(D, 0, "registri")); k; k = N(k).next, i++) {
@@ -376,7 +460,7 @@ static int one_entry(struct check *v, uint32_t n, struct batch *b, uint32_t i, s
     for (struct mail *m = e->m; mail; mail = N(mail).next, m++) {
       struct core *c;
       TRY(pair(v, mail, "a place in a mailbox", p->cores, p->Cp, &m->core, &m->place));
-      c = core_of(p, b->to, m->core);
+      c = v4_core(p, b->to, m->core);
       MUST(c->exists && !c->filled[m->place], "batch %u: place [%u, %u] %s", n, m->core, m->place, c->exists ? "already filled" : "of a core that does not exist");
       c->filled[m->place] = 1;
       MUST(b->deadline <= c->read[m->place], "batch %u: needed after cycle %lld, when an XRCV reads it (§5.2)", n, (long long)c->read[m->place]);
@@ -489,7 +573,7 @@ static int starting_mail(struct check *v) {
     for (uint32_t e = 0; p->b[n].type == T_STATE && e < p->b[n].n; e++) {
       const struct entry *x = &p->b[n].e[e];
       for (uint32_t m = 0; m < x->nm; m++)
-        MUST(core_of(p, p->b[n].to, x->m[m].core)->mail[x->m[m].place] == value[x->name].x[x->word],
+        MUST(v4_core(p, p->b[n].to, x->m[m].core)->mail[x->m[m].place] == value[x->name].x[x->word],
              "%.100s: a mailbox does not start from the value of the register (§8)", p->reg.x[x->name].s);
     }
   return 0;
@@ -499,17 +583,22 @@ static int all(struct check *v, const uint64_t *instructions, size_t n) {
   struct program *p = v->p;
   uint32_t l = fnx_json_find(D, 0, "core");
   TRY(parameters(v));
-  if (!(p->core = v4_new(v->v, &v->v->pool, (size_t)p->F * p->cores, sizeof *p->core))) return FNXRT_EMEMORY;
+  if (!(p->core = v4_new(v->v, &v->v->pool, (size_t)p->F * p->cores, sizeof *p->core)) || !(p->lane = v4_new(v->v, &v->v->pool, p->F, sizeof *p->lane))) return FNXRT_EMEMORY;
   if (!(v->slot = calloc((size_t)p->F << 16, sizeof *v->slot)) || !(v->used = calloc((size_t)p->F << 16, sizeof *v->used)))
     return v4_fail(v->v, FNXRT_EMEMORY, "host memory exhausted");
   TRY(list(v, l, "core"));
   for (l = fnx_json_child(D, l); l; l = N(l).next) TRY(read_core(v, l, instructions, n));
+  l = p->fast ? fnx_json_find(D, 0, "corsie") : 0;
+  for (l = l ? fnx_json_child(D, l) : 0; l; l = N(l).next) TRY(read_lane(v, l));
   TRY(read_names(v, "registri", &p->reg));
   TRY(read_names(v, "ingressi", &p->in));
   TRY(read_names(v, "uscite", &p->out));
   TRY(map(v));
-  for (uint32_t f = 0; f < p->F; f++)
-    for (uint32_t c = 0; c < p->cores; c++) if (core_of(p, f, c)->exists) TRY(instructions_of(v, f, c));
+  for (uint32_t f = 0; f < p->F; f++) {
+    for (uint32_t c = 0; c < p->cores; c++) if (v4_core(p, f, c)->exists) TRY(instructions_of(v, f, c));
+    if (p->lane[f].core.exists) TRY(instructions_of_lane(v, f));
+    if (p->fast) TRY(v4_in_flight(v->v, f));
+  }
   TRY(written(v));
   TRY(batches(v));
   TRY(starting_mail(v));
@@ -519,7 +608,7 @@ static int all(struct check *v, const uint64_t *instructions, size_t n) {
     if (fnx_json_find(D, l, "pezzi")) return v4_fail(v->v, FNXRT_EUNSUITABLE, "a memory cut in pieces (bigger than a core), not handled here");
     TRY(number32(v, fnx_json_find(D, l, "fpga"), "memorie, fpga", 0, (int64_t)p->F - 1, &f));
     TRY(number32(v, fnx_json_find(D, l, "core"), "memorie, core", 0, (int64_t)p->cores - 1, &c));
-    core_of(p, f, c)->uses_memory = 1;
+    v4_core(p, f, c)->uses_memory = 1;
   }
   return 0;
 }

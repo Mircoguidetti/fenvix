@@ -2,6 +2,7 @@
 
 **Fatto.** Libreria C che legge un programma ISA v4 (V = 1), legge e scrive registri e memorie per nome, ricalcola i registri derivati, fa e rimette
 fotografie (anche su file), divide le corse lunghe e parla con il banco di prova. Codice in `lab/rtl-fpga/runtime-host/`, uso in `README.md`, disegno in `PROGETTO-runtime.md`. Costo 0 €.
+**Dal 26/12 sera** legge anche i programmi con la corsia (`isa` 5): prove e limiti in `../host-lane/RISULTATI.md`. I numeri qui sotto sono di prima.
 Etichette: MISURATO (qui), STIMATO, RIPORTATO (dai revisori).
 
 ## Cosa ha verificato / cosa NON ha verificato

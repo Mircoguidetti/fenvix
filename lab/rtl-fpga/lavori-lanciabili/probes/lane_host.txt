@@ -1,0 +1,2 @@
+files ['p.fnxc.bin', 'p.fnxp.bin', 'p.fnxp.json'] isa 5 FPGAs 2 with a lane on 2
+host program of today: refused, code 2: isa 5: 4 is needed, or 104
