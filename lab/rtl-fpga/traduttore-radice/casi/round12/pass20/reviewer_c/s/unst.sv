@@ -1,0 +1,1 @@
+module t_unst(input clk, input [7:0] a, output logic [7:0] o); typedef struct {logic [3:0] x; logic [3:0] y;} s; s r; always_ff @(posedge clk) begin r.x <= a[3:0]; r.y <= a[7:4]; end assign o = {r.x, r.y}; endmodule

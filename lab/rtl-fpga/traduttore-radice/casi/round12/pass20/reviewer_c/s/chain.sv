@@ -1,0 +1,1 @@
+module t_chain(input clk, input d, output logic [7:0] q); generate for (genvar i=0;i<8;i++) begin : g logic r; if (i==0) always_ff @(posedge clk) r <= d; else always_ff @(posedge clk) r <= g[i-1].r; assign q[i] = r; end endgenerate endmodule

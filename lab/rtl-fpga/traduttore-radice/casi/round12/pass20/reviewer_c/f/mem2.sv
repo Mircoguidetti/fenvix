@@ -1,0 +1,1 @@
+module t_mem2(input clk, input we, input [3:0] a, b, input [31:0] d, input [3:0] be, output logic [31:0] q, r); logic [31:0] m [16]; always_ff @(posedge clk) begin for (int i=0;i<4;i++) if (we && be[i]) m[a][i*8 +: 8] <= d[i*8 +: 8]; q <= m[b]; end assign r = m[a]; endmodule

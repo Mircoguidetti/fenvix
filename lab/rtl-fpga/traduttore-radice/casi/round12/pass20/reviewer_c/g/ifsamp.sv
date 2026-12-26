@@ -1,0 +1,1 @@
+module t_ifsamp(input clk, input [7:0] a, output logic [7:0] o, p); always_ff @(posedge clk) for (int i=0;i<8;i++) begin o[i] <= $sampled(a[i]); if ($sampled(p[i])) p[i] <= a[i]; else p[i] <= 1; end endmodule

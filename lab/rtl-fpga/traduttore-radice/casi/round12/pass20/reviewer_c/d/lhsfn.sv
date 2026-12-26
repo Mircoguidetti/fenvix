@@ -1,0 +1,1 @@
+module t_lhsfn(input clk, input [7:0] a, output logic [7:0] o); logic [7:0] n; function automatic logic [2:0] f(input [2:0] x); return x ^ 3; endfunction always_ff @(posedge clk) begin o[f(a[2:0])] <= a[7]; o[f(a[5:3]) -: 1] <= a[6]; end endmodule

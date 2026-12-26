@@ -1,0 +1,1 @@
+module t_covprop(input clk, input a, input [7:0] d, output logic [7:0] n = 0); always_ff @(posedge clk) if (d == 3) n <= 0; cover property (@(posedge clk) a) begin $display("hi"); n <= n + 1; end endmodule

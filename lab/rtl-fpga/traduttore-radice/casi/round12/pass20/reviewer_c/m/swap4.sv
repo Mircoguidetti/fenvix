@@ -1,0 +1,1 @@
+module t_swap4(input clk, input [7:0] a, input s, output logic [15:0] o); logic [7:0] m [2], n [2]; always_comb begin m = '{a, a ^ 8'h0f}; if (s) m = '{m[1], m[0]}; end assign o = {m[0], m[1]}; endmodule

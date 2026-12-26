@@ -1,0 +1,1 @@
+module t_latchrf(input clk, input [1:0] a, input [7:0] d, input we, output logic [7:0] o); logic [7:0] m [4]; for (genvar i=0;i<4;i++) always_latch if (!clk && we && a==i) m[i] = d; assign o = m[a]; endmodule

@@ -1,28 +1,30 @@
 # one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | past COUNT SEED | variants | other known | other COUNT SEED GENERATOR | standard KIND SEED FILES | typed KIND SEED COUNT | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# twenty-third run (25/12/2026), quick: the corrections of the nineteenth reading, typed_check.py and the kind `place` of standard_check.py for the first time on GitHub. The whole one is corsa_intera.txt
+# twenty-fourth run (26/12/2026), quick: the corrections of the twentieth reading, the kinds `name` and `path` of standard_check.py and two families of scale.py for the first time on GitHub. The whole one is corsa_intera.txt
 plain all
 known
 scale
-past 480 314000000
+past 480 317000000
 variants
 other known
-other 200 314100000 r_forms
-standard all 314200000 2
-standard place 314250000 6
-typed all 316000000 80
-fuzz 4000 314300000 r_empty
-fuzz 2000 314400000 r_whole
-fuzz 1000 314500000 r_forms
-fuzz 1500 314600000 r_const
-fuzz 1000 314700000 w16b
-fuzz 1000 314800000 p_ring
-fuzz 2000 314900000 p_start
-fuzz 1000 315000000 p_same
-fuzz 1000 315100000 p_soc
-fuzz 1000 315200000 p_begin
-fuzz 1000 315300000 init
-fuzz 1000 315400000 p_div
-fuzz 1000 315500000 p_mem
-fuzz 1000 315600000
+other 200 317100000 r_forms
+standard all 317200000 2
+standard place 317250000 6
+standard name 317260000 6
+standard path 317270000 4
+typed all 319000000 80
+fuzz 4000 317300000 r_empty
+fuzz 2000 317400000 r_whole
+fuzz 1000 317500000 r_forms
+fuzz 1500 317600000 r_const
+fuzz 1000 317700000 w16b
+fuzz 1000 317800000 p_ring
+fuzz 2000 317900000 p_start
+fuzz 1000 318000000 p_same
+fuzz 1000 318100000 p_soc
+fuzz 1000 318200000 p_begin
+fuzz 1000 318300000 init
+fuzz 1000 318400000 p_div
+fuzz 1000 318500000 p_mem
+fuzz 1000 318600000
 plain on
-graph 1500 315700000
+graph 1500 318700000

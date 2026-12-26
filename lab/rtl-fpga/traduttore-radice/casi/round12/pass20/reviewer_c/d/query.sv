@@ -1,0 +1,1 @@
+module t_query(input clk, input [7:0] a, output [31:0] o); logic [0:4][7:2] m [3:9][2]; assign o = {4'($size(m)), 4'($size(m,2)), 4'($size(m,3)), 4'($size(m,4)), 4'($left(m,3)), 4'($high(m,4)), 4'($low(m)), 4'($increment(m,4))} ^ a; endmodule

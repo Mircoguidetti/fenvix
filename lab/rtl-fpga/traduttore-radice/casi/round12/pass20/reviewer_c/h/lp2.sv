@@ -1,0 +1,1 @@
+module t_lp2(input clk, input [7:0] a, output [15:0] o, p, q, r); localparam S = 4'sd7 + 4'sd1; localparam T = 4'sb1000 >>> 1; localparam U = {4'hf} + 4'h1; localparam V = 8'd200 * 2'd2; assign o = S; assign p = T; assign q = U ^ a; assign r = V; endmodule

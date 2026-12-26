@@ -1,0 +1,1 @@
+module t_pb(input clk, input rst, input [7:0] a, output logic [7:0] o); logic [7:0] q; always_ff @(posedge clk) q <= a; always_ff @(posedge clk or posedge rst) if (rst) o <= 0; else o <= $past(q); endmodule

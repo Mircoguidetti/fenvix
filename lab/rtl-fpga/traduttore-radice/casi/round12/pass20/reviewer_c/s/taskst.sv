@@ -1,0 +1,1 @@
+module t_taskst(input clk, input [7:0] a, output logic [7:0] o); logic [7:0] c; task tick; input [7:0] x; begin c <= c + x; if (x == 3) c <= 0; end endtask always @(posedge clk) begin tick(a); o <= c; end endmodule

@@ -1,0 +1,1 @@
+module t_lp1(input clk, input [7:0] a, output [15:0] o, p, q, r); localparam X = 8'hff + 8'h01; localparam Y = ~4'h3; localparam Z = -8'd1; localparam W = 4'd15 + 1; assign o = X + a; assign p = Y ^ a; assign q = Z ^ a; assign r = W + a; endmodule

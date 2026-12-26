@@ -1,0 +1,1 @@
+module t_strself(input clk, input [7:0] a, output logic [15:0] o); typedef struct packed {logic [7:0] x, y;} s; s r; always_ff @(posedge clk) begin r = '{x: r.y, y: r.x ^ a}; end assign o = r; endmodule

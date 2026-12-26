@@ -1,0 +1,1 @@
+module t_fullp(input clk, input [3:0] a, output logic [3:0] o); logic [3:0] s = 4'b0001; always_ff @(posedge clk) case (1'b1) s[0]: s <= {s[2:0], s[3]}; s[1] && a[0]: s <= 4; default: s <= {s[2:0], s[3]}; endcase assign o = s; endmodule

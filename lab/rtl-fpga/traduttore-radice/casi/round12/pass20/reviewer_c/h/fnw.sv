@@ -1,0 +1,1 @@
+module t_fnw(input clk, input [7:0] a, b, output [15:0] o, p, q); function [7:0] ad(input [7:0] x, y); ad = x + y; endfunction function automatic signed [7:0] sg(input signed [7:0] x); return x; endfunction assign o = ad(a, b) + 1; assign p = sg(a); assign q = sg(a) + b; endmodule

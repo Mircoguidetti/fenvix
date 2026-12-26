@@ -1,0 +1,1 @@
+module t_lp5(input clk, input [7:0] a, output [31:0] o, p, q); localparam integer N = 8'hff + 8'h01; localparam int M = $clog2(8'd200 + 8'd100); localparam bit [3:0] K = 20; assign o = N; assign p = M; assign q = K + (8'hff + 8'h01); endmodule

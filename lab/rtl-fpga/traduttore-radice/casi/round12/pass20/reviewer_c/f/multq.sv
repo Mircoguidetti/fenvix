@@ -1,0 +1,1 @@
+module t_multq(input clk, input [99:0] a, b, output logic [199:0] o, output logic [99:0] s, output l); always_ff @(posedge clk) begin o <= a * b; s <= $signed(a) >>> b[6:0]; end assign l = $signed(a) < $signed(b); endmodule

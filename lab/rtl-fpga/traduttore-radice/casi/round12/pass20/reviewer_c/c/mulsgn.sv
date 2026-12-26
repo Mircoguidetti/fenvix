@@ -1,0 +1,1 @@
+module t_mulsgn(input clk, input signed [7:0] a, input [7:0] b, output logic signed [15:0] o, p, q); always_ff @(posedge clk) begin o <= a * b; p <= a * $signed({1'b0, b}); q <= a * $signed(b); end endmodule

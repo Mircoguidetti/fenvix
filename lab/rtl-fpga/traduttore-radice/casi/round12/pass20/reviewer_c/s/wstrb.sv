@@ -1,0 +1,1 @@
+module t_wstrb(input clk, input [2:0] a, input [31:0] d, input [3:0] s, output logic [31:0] o); logic [3:0][7:0] m [8]; always_ff @(posedge clk) begin foreach (s[i]) if (s[i]) m[a][i] <= d[8*i +: 8]; o <= m[a]; end endmodule

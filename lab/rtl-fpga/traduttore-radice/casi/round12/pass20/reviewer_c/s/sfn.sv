@@ -1,0 +1,2 @@
+package p; typedef enum logic [1:0] {I, R, W} st; typedef struct packed {st s; logic [5:0] c;} q; function automatic q nx(input q x, input go); q r; r = x; unique case (x.s) I: if (go) r = '{s: R, c: 0}; R: begin r.c++; if (r.c == 7) r.s = W; end W: r.s = I; default: r = '{default: '0}; endcase return r; endfunction endpackage
+module t import p::*; (input clk, rst_n, go, output q o); always_ff @(posedge clk or negedge rst_n) if (!rst_n) o <= '{s: I, c: '0}; else o <= nx(o, go); endmodule

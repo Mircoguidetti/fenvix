@@ -1,0 +1,1 @@
+module t_opas2(input clk, input [7:0] a, output logic [31:0] o); logic [7:0] m[4]; int i; always_comb begin i = 0; foreach (m[j]) m[j] = a; m[i++] += 8'd3; m[i++] <<= 1; m[i] ^= {i[7:0]}; o = {m[0],m[1],m[2],m[3]}; end endmodule

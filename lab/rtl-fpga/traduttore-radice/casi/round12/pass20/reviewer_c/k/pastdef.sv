@@ -1,0 +1,1 @@
+module t_pastdef(input clk, input e, input [7:0] a, output logic [7:0] o, output logic p); default clocking cb @(posedge clk); endclocking always_ff @(posedge clk) o <= $past(a); assign p = $rose(e, @(posedge clk)); endmodule

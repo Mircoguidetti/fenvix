@@ -1920,7 +1920,7 @@ class Netlist:
                     if op == "clock": raise Stop(f"clock {numbers[0]} read as data, in a circuit with more than one clock" if len(self.period) > 1 else f"clock {numbers[0]} read as data, and nothing starts on its edges")
                     if op == "junk": junk.add(i)
                     if op in ("keep", "fresh", "ref", "aref"): raise Stop(f"internal: leaf {op} {numbers} without a place")
-                    if op == "mixed": raise Stop("$sampled, $past or $rose of a wire that changes together with an input or a clock: its value depends on the options of Verilator")
+                    if op == "mixed": raise Stop("$sampled, $past or $rose of an input that also starts a process, or of a wire that changes together with an input or a clock: its value depends on the options of Verilator")
                     if op in ("was", "level", "edge", "past") and i not in extra: extra[i] = self.helper(i); todo.append(extra[i][3])
                     if op == "state":
                         if numbers[0] in self.unset and reader.get(x) != numbers[0]: raise Stop(f"{self.names[numbers[0]]}: read before anything has written it")

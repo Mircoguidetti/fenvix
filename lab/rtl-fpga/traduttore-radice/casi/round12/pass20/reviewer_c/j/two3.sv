@@ -1,0 +1,1 @@
+module t_two3(input clk, input [7:0] a, b, output reg [7:0] o, p); integer i; always @* begin for (i=0;i<8;i=i+1) o[i] = a[7-i]; end always @* begin for (i=0;i<8;i=i+1) p[i] = b[7-i] ^ a[i]; end endmodule

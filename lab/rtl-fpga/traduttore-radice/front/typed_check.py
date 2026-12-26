@@ -1,9 +1,10 @@
 """Random circuits on packed and unpacked types, lists, streams, slices and methods, with the right values worked out here by the rules of IEEE 1800, not by a simulator: is there a remark wherever our netlist gives others?
-Written by an external reader of the nineteenth reading, and kept as it was: only the way to start it has been changed.
+Written by an external reader of the nineteenth reading, and kept as it was: only the way to start it, and which remarks explain a wrong value, have been changed.
 Usage: python3 typed_check.py KIND FIRST LAST: the seeds from FIRST to LAST. KIND: logic, registers, wide (vectors up to 130 bits), or all. Exit 1 if a value is not the right one and nothing says it."""
 import collections,os,random,re,shutil,sys,tempfile
 from concurrent.futures import ProcessPoolExecutor
 F=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,F); sys.setrecursionlimit(20000)
+SAYS=("list of values","own elements","a power (**)","`inside`","default: ","divided by -1","turned round")   # the remarks on the forms that are written here: another one, as that on the resets that are active when high, does not explain a value
 KINDS={"logic":{},"registers":{"SEQ":"1"},"wide":{"WIDE":"1"}}
 ones=lambda w:(1<<w)-1
 # ---------- types: ("v",l,r,signed) ("a",l,r,elem) packed; ("s",[(name,type)],signed,tname); ("u",l,r,elem) unpacked; 
@@ -358,7 +359,7 @@ def one(seed,show=False):
         for k in range(80 if SEQ else 24):
             inp={n:rr.choice([rr.getrandbits(w),rr.getrandbits(w),ones(w),0,1<<w-1]) for n,w in g.ins}; inp=g.fix or inp; (inp.update(rst=int(k<2 or rr.random()<.05)) if SEQ else None); got=(side.step if SEQ else side.outputs)({x:inp[x] for _,x,_ in fnx.ingressi if x in inp}); want=g.run(inp)
             bad=[(n,hex(got[n]),hex(want[n])) for n in want if n in got and got[n]!=want[n]]
-            if bad: return ("noted" if [n for n in notes if "list of values" in n or "own elements" in n or not os.environ.get("PAT")] else "WRONG"),f"{bad[:3]} (ours, standard) in {inp} {[n[:120] for n in notes]}",text
+            if bad: return ("noted" if any(x in n for n in notes for x in SAYS) else "WRONG"),f"{bad[:3]} (ours, standard) in {inp} {[n[:120] for n in notes]}",text
         return "same"+(" noted" if notes else ""),"; ".join(n[:60] for n in notes),text
     except Exception as e: return "BROKEN",f"{type(e).__name__} {e}"[:300],text
     finally: signal.alarm(0); shutil.rmtree(d,ignore_errors=True)

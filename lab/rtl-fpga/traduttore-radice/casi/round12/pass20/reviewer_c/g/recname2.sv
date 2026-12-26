@@ -1,0 +1,1 @@
+module t_recname2(input clk, input [7:0] a, output logic [7:0] o, p); wire [15:0] k = 16'hf731; function automatic [7:0] f(input [7:0] x); logic [15:0] k; k = {x, x}; f = x[0] ? k[8:1] : x[7:1] == 0 ? 8'd1 : f(x >> 1); endfunction always_ff @(posedge clk) if (a[0]) o <= a; else o <= k[12 +: 8]; always_ff @(posedge clk) p <= f(a); endmodule

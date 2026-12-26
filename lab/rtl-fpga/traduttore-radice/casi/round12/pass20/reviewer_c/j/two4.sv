@@ -1,0 +1,1 @@
+module t_two4(input clk, input [7:0] a, output reg [7:0] o, p); integer i; always @(posedge clk) begin for (i=0;i<8;i=i+1) o[i] <= a[7-i]; end always @(posedge clk) begin for (i=0;i<8;i=i+1) if (a[i]) p <= i; end endmodule

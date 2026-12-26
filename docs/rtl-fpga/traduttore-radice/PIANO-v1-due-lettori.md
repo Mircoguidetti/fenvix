@@ -51,7 +51,7 @@ Verificato prima di scrivere il piano (MISURATO il 23/12/2026 su questa macchina
   vanno a sinistra e gli zeri a destra, circt li mette al contrario (`stream_bits.sv`: 0x7A contro 0x7A00). Se lo stesso `{<<{d}}` arriva a una porta
   o all'argomento di una funzione, Verilator non lo sposta: per questo si legge dal suo albero. 25ª: un numero con la virgola messo in un intero va
   **arrotondato**, circt lo tronca (`t = 1.6` dà 1 contro 2; `real_half.sv`: 0x88 contro 0xD1). I parametri interi (`integer D = CLK * 1.0 / BAUD`) erano già giusti.
-  26ª: `unique if (a) … else if (b) …` con `a` e `b` vere **insieme**. Per lo standard è una violazione e il risultato è libero; Verilator avvisa e non
+  26ª: `unique if (a) … else if (b) …` con `a` e `b` vere **insieme**. Per lo standard è una violazione da segnalare, ma si esegue lo stesso il primo ramo vero (12.4.2, letto nel testo della modifica 1345 di Accellera, non nel libro IEEE; corretto alla ventesima lettura: qui c'era scritto "il risultato è libero"); Verilator avvisa e non
   esegue nessun ramo (`V3Assert.cpp`, `visit(AstIf)`), circt esegue il primo (`unique_zero_if.sv`: 0x5E contro 0x0).
 - La prima correzione della 17ª e della 18ª (togliere testo dove c'è l'avviso, tagliare l'indice ai bit del vettore)
   **era sbagliata**: il giro 6 ha trovato casi che oggi passano e con quella correzione no. Il motivo è uno: imitava

@@ -1,0 +1,1 @@
+module t_initfn(input clk, input [3:0] a, output logic [7:0] o); logic [7:0] rom [16]; function automatic [7:0] g(input int i); g = i*i + 7; endfunction initial for (int i=0;i<16;i++) rom[i] = g(i); always_ff @(posedge clk) o <= rom[a]; endmodule

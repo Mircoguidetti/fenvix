@@ -1,0 +1,1 @@
+module t_lspk(input clk, input [15:0] a, output logic [15:0] o); typedef struct packed {logic [3:0] a; union packed {logic [7:0] b; struct packed {logic [3:0] h, l;} n;} u; logic signed [3:0] c;} s; s x; always_ff @(posedge clk) begin x <= a; x.u.n.h <= a[3:0]; o <= {x.u.b, 8'(x.c)}; end endmodule

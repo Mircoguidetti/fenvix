@@ -1,0 +1,1 @@
+module t_sld(input clk, input signed [7:0] a, input [1:0] i, output logic signed [15:0] o, p); logic signed [7:0] m [4]; always_ff @(posedge clk) begin m[i] <= a; o <= m[i][7:0] + 16'sd0; p <= m[i] * m[~i]; end endmodule

@@ -1,0 +1,1 @@
+module t_sm3(input clk, input signed [7:0] a, input [2:0] s, output logic signed [15:0] o); always_comb case (s) 0: o = a; 1: o = a <<< 2; 2: o = -a; 3: o = a / 4; 4: o = a % 4; 5: o = a >>> 9; 6: o = {a, 1'b0}; default: o = $signed(a[3:0]); endcase endmodule

@@ -1,0 +1,1 @@
+module t_assact3(input clk, input a, input [7:0] d, output logic [7:0] n = 0); logic [7:0] q; always_ff @(posedge clk) q <= d; wire [7:0] w = q + 1; assert property (@(posedge clk) a) else n <= w; endmodule

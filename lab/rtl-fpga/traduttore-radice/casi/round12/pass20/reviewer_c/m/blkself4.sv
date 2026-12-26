@@ -1,0 +1,1 @@
+module t_blkself4(input clk, input [7:0] a, output logic [31:0] o); logic [7:0] m [4], n [4]; always_comb begin n = m; n = '{a, n[0], n[1], n[2]}; end always_ff @(posedge clk) m <= n; assign o = {m[3],m[2],m[1],m[0]}; endmodule

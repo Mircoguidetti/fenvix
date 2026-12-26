@@ -1,0 +1,1 @@
+module t_two2(input clk, input [7:0] a, output logic [7:0] o); integer i; reg [7:0] m [0:3]; always @(posedge clk) begin for (i=0;i<4;i=i+1) m[i] <= i==0 ? a : m[i-1]; end always @* begin o = 0; for (i=0;i<4;i=i+1) o = o ^ m[i]; end endmodule

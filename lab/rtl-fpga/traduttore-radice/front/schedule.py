@@ -33,7 +33,7 @@ class Step:
 
 class Schedule:
     def __init__(self, folder):
-        self.names, self.twins, self.writers, self.families, self.placed, self.known = {}, set(), {}, {}, {}, {}   # placed: (name, place in the source) -> steps; name -> steps that write it; name of the source -> names of the C++ that take part in writing it with <=
+        self.names, self.twins, self.writers, self.families, self.placed, self.known, self.here = {}, set(), {}, {}, {}, {}, {}   # here: place in the source -> the names assigned there; placed: (name, place in the source) -> steps; name -> steps that write it; name of the source -> names of the C++ that take part in writing it with <=
         self.cuts, self.steps, self.act, functions, found = set(), [], 0, {}, glob.glob(os.path.join(folder, "Vt_*_sched.tree.json"))
         if len(found) != 1: return
         with open(found[0]) as h: root = json.load(h)
@@ -49,7 +49,7 @@ class Schedule:
         if "nba" in bodies: self.follow(bodies["nba"].get("stmtsp", []), functions)
         for k, s in enumerate(self.steps):
             for x in s.writes: self.writers.setdefault(x, []).append(k)
-            for x in s.assigned: self.placed.setdefault(x, set()).add(k)
+            for x in s.assigned: self.placed.setdefault(x, set()).add(k); self.here.setdefault(x[1], set()).add(x[0])
         for x in self.writers:
             y = re.sub(DELAYED + r"[A-Za-z0-9_]*?__(?=\w)", r"\1", x)
             if x != y: y = re.sub(r"_\d+$", "", y)   # V3SharedTmps.h puts one number after the name, always: the `q_1` of the source is another variable, whose copy is `__Vdly__q_1_7`
@@ -66,7 +66,7 @@ class Schedule:
         """numbers of the steps where a process, that has its statements at these places of the source, writes a variable, or what Verilator has made of it. later: not the variable itself"""
         if name in self.twins: raise Stop(f"{name}: two variables with the same full name, in a circuit where the order of the processes counts")
         key = name, frozenset(places), later   # the processes of a `generate for` are all at the same places
-        if key not in self.known: self.known[key] = {k for x in self.families.get(name, ()) if not later or x != name for y in places for k in self.placed.get((x, y), ()) if x in self.steps[k].writes}
+        if key not in self.known: family = self.families.get(name, ()); self.known[key] = {k for y in places for x in self.here.get(y, ()) if x in family and (not later or x != name) for k in self.placed.get((x, y), ()) if x in self.steps[k].writes}
         return self.known[key]
 
     def of(self, names, places):

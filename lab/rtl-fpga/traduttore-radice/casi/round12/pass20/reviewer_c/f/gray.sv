@@ -1,0 +1,1 @@
+module t_gray(input clk, input rst_n, inc, output logic [3:0] g); logic [3:0] b, bn; assign bn = b + inc; always_ff @(posedge clk, negedge rst_n) if (!rst_n) {b, g} <= '0; else {b, g} <= {bn, bn ^ (bn >> 1)}; endmodule

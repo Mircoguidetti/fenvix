@@ -1,0 +1,1 @@
+module t_nbmix(input clk, input [3:0] a, output logic [7:0] o); logic [7:0] c; always_ff @(posedge clk) begin c = a; c = c + o; if (a[0]) begin o <= c; o[3:0] <= a; end else o[7] <= c[1]; end endmodule

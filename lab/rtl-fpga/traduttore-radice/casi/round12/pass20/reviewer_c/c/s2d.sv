@@ -1,0 +1,1 @@
+module t_s2d(input clk, input [7:0] a, output logic [31:0] o); typedef struct packed { logic v; logic [3:0][6:0] d; } s_t; s_t [1:0] r; always_ff @(posedge clk) begin r[a[0]].d[a[2:1]] <= a[6:0]; r[~a[0]].v <= a[7]; r[1].d[2][3:1] <= a[3:1]; end assign o = r[0] ^ (r[1] << 1); endmodule

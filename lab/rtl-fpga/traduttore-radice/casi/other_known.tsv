@@ -250,3 +250,34 @@ round12/pass9/reviewer_b/v_e3_two.sv:t	start: the order at time 0, or a process 
 round12/pass9/reviewer_c/g_g4.sv:g4	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/reviewer_a/A2b_16_bit.sv:y16	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
 round12/run6/l5.sv:l5	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass20/reviewer_a/p/arr2.sv:t	Icarus: an array [0:3] connected to a port [3:0] goes by number, not from the left
+round12/pass20/reviewer_a/p/arr3.sv:t	Icarus: an array [0:3] connected to a port [3:0] goes by number, not from the left
+round12/pass20/reviewer_a/p/at1.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass20/reviewer_a/p/at2.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass20/reviewer_a/p/fe1.sv:t	Icarus: `foreach` on [3:0] goes from 0 to 3
+round12/pass20/reviewer_a/p/gc2.sv:t	Icarus: the numbers of a `case` in a `generate` are not made as wide as the widest one
+round12/pass20/reviewer_a/p/io10.sv:t	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass20/reviewer_a/p/io11.sv:t	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass20/reviewer_a/p/io13.sv:t	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass20/reviewer_a/p/io15.sv:t	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass20/reviewer_a/p/li3.sv:t	Icarus: the number `'sb11`, without a size, has the sign of its first digit
+round12/pass20/reviewer_a/p/li5.sv:t	Icarus: a number without a size may have more than 32 bits
+round12/pass20/reviewer_a/p/lp14.sv:t	Icarus: a localparam without a type keeps the carry of `4'd15 + 4'd1`
+round12/pass20/reviewer_a/p/pa7.sv:t	Icarus: the sign of an element of a packed array
+round12/pass20/reviewer_a/p/port1.sv:t	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass20/reviewer_a/p/port3.sv:t	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass20/reviewer_a/p/pr5.sv:t	Icarus: a localparam without a type keeps the carry of `4'd15 + 4'd1`
+round12/pass20/reviewer_a/p/st9.sv:t	Icarus: a field of a packed struct inside another one
+round12/pass20/reviewer_a/p/sz1.sv:t	Icarus: $dimensions, $increment and the like of an array with more dimensions
+round12/pass20/reviewer_a/p/wd6.sv:t	Icarus: a division of 128 bits (the one written step by step in the same circuit gives our value, also there)
+round12/pass20/reviewer_b/r1.sv:t_s3	Icarus: the size of an array `q[N + N]`, that is `[0:N + N - 1]`, is worked out with the bits of N only
+round12/pass20/reviewer_b/r1.sv:t_s6	Icarus: the numbers of a `case` in a `generate` are not made as wide as the widest one
+round12/pass20/reviewer_b/r1.sv:t_sa	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass20/reviewer_b/s2.sv:t_u7	order: the same element is written by two pieces of one `{m[i], m[j]} = ...`, and the standard does not say which one is last
+round12/pass20/reviewer_c/f/rstsync.sv:t_rstsync	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass20/reviewer_c/h/lp1.sv:t_lp1	Icarus: a localparam without a type keeps the carry of `4'd15 + 4'd1`
+round12/pass20/reviewer_c/h/lp2.sv:t_lp2	Icarus: a localparam without a type keeps the carry of `4'd15 + 4'd1`
+round12/pass20/reviewer_c/h/lp3.sv:t_lp3	Icarus: a localparam without a type keeps the carry of `4'd15 + 4'd1`
+round12/pass20/reviewer_c/j/fcase.sv:t_fcase	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass20/reviewer_c/m/swap2.sv:t_swap2	order: the same element is written by two pieces of one `{m[i], m[j]} = ...`, and the standard does not say which one is last
+round12/pass20/reviewer_c/q/nar4.sv:t_nar4	Icarus: what is connected to a port is not made as wide as the port before it is worked out

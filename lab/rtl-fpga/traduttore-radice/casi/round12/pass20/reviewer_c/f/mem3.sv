@@ -1,0 +1,1 @@
+module t_mem3(input clk, input we, input [3:0] a, b, input [31:0] d, output logic [31:0] q); logic [31:0] m [0:15]; logic [3:0] br; always_ff @(posedge clk) begin if (we) m[a] = d; br <= b; end assign q = m[br]; endmodule

@@ -1,0 +1,1 @@
+module t #(parameter W = 8)(input clk, input [W-1:0] a, output logic [W-1:0] o); initial begin if (W > 32) $fatal(1, "bad"); if (W == 0) $error("zero"); end if (W < 2) $error("w"); always_ff @(posedge clk) begin o <= a; if (a == 5) $display("five %0d", a); assert (a != 200) else $warning("x"); end endmodule

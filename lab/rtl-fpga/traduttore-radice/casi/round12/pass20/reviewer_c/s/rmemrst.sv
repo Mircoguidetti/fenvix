@@ -1,0 +1,1 @@
+module t_rmemrst(input clk, rst, we, input [3:0] a, input [7:0] d, output logic [7:0] o); logic [7:0] m [16]; always_ff @(posedge clk) if (rst) m <= '{default: '0}; else if (we) m[a] <= d; assign o = m[a]; endmodule

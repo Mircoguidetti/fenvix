@@ -1,0 +1,1 @@
+module t_ltree(input clk, input [15:0] a, output logic o); function automatic logic px(input [15:0] x, input int n); if (n == 1) return x[0]; return px(x, n/2) ^ px(x >> (n/2), n/2); endfunction always_comb o = px(a, 16); endmodule

@@ -1,0 +1,1 @@
+module t_sumcase(input clk, input [7:0] a, output logic [1:0] o); logic [3:0] f [2]; assign f[0] = a[3:0]; assign f[1] = a[7:4]; always_comb case (f.sum()) 0: o = 1; 5'd16: o = 2; 4'd3: o = 3; default: o = 0; endcase endmodule

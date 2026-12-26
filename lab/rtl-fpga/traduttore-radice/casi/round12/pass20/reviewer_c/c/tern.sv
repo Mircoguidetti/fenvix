@@ -1,0 +1,1 @@
+module t_tern(input clk, input signed [7:0] a, input [3:0] b, output logic [15:0] o, output logic signed [15:0] p); always_ff @(posedge clk) begin o <= b[0] ? a : 4'd3; p <= (b[1] ? a : -8'sd3) >>> b[3:2]; end endmodule

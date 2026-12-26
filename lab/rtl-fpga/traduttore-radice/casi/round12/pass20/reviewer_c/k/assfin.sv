@@ -1,0 +1,1 @@
+module t_assfin(input clk, input a, input [7:0] d, output logic [7:0] n = 0); logic [7:0] q; always_comb begin q = d; q = q + 1; assert final (a) else $error("x"); end always_ff @(posedge clk) begin assert (a) else begin n <= n + 1; end end endmodule

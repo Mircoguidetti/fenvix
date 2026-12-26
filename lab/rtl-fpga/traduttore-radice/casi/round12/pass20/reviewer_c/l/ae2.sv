@@ -1,0 +1,1 @@
+module t_ae2(input clk, input a, input [7:0] d, output logic [7:0] n = 0, output logic [7:0] q); always_ff @(posedge clk) q <= d; assert property (@(posedge clk) disable iff (a) q != 3 |=> d == 1) else n <= n + 1; endmodule

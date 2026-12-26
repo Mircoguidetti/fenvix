@@ -1,0 +1,1 @@
+module t_sumcmp(input clk, input [7:0] a, output logic o, p); logic [3:0] f [2]; assign f[0] = a[3:0]; assign f[1] = a[7:4]; assign o = f.sum() == a[3:0]; always_comb if (f.sum() > 4'd9) p = 1; else p = 0; endmodule

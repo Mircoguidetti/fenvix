@@ -1,0 +1,1 @@
+module t_nar7(input clk, input a, output [31:0] o); localparam [7:0] K = 200; localparam logic [15:0] P = K + 8'd100; localparam logic [15:0] Q [2] = '{K * 8'd2, 8'd1}; assign o = {P, Q[0]}; endmodule

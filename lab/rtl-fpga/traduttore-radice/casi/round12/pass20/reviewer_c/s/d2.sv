@@ -1,0 +1,1 @@
+module t_d2(input clk, input [1:0] x, y, input [7:0] d, input we, output logic [7:0] o, output logic [9:0] s); logic [7:0] g [4][4]; always_ff @(posedge clk) begin if (we) g[x][y] <= d; else foreach (g[i,j]) if (i == j) g[i][j] <= 0; o <= g[y][x]; end always_comb begin s = 0; foreach (g[i]) s += g[i][i]; end endmodule

@@ -1,0 +1,1 @@
+module t_assact(input clk, input a, input [7:0] d, output logic [7:0] n = 0, m = 0); logic [7:0] q; always_ff @(posedge clk) q <= d; assert property (@(posedge clk) a) else n <= n + q; assert property (@(posedge clk) a) m <= d; endmodule

@@ -1,0 +1,1 @@
+module t_brk(input clk, input [15:0] a, output logic [3:0] o, output logic f); always_comb begin o = 0; f = 0; for (int i=0;i<8;i++) begin case (a[2*i +: 2]) 2'b11: begin o = i; f = 1; end 2'b10: continue; default: ; endcase if (f) break; end end endmodule

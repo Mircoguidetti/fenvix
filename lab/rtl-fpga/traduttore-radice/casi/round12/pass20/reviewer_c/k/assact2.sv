@@ -1,0 +1,1 @@
+module t_assact2(input clk, input a, input [7:0] d, output logic [7:0] n = 0); logic [7:0] q; always_ff @(posedge clk) q <= d; task bad; n <= q; endtask assert property (@(posedge clk) a) else bad(); endmodule

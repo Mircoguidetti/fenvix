@@ -1,0 +1,1 @@
+module t_gnm(input clk, input [7:0] a, output [7:0] o); genvar i; generate for (i=0;i<8;i=i+1) begin : g if (i % 3 == 0) begin wire x = a[i]; assign o[i] = x; end else if (i == 7) begin : z assign o[i] = g[i-1].h.y; end else begin : h wire y = ~a[i]; assign o[i] = y; end end endgenerate endmodule

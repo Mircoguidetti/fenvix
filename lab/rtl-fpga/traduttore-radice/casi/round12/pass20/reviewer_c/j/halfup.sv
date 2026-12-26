@@ -1,0 +1,1 @@
+module t_halfup(input clk, input [7:0] a, output logic [7:0] o); logic [7:0] x, y; always_comb begin x[3:0] = a[3:0]; x[7:4] = y[3:0]; end always_comb begin y[3:0] = x[3:0] + 1; y[7:4] = x[7:4]; end assign o = y; endmodule

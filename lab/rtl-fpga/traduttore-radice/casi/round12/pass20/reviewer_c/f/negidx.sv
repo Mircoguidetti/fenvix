@@ -1,0 +1,1 @@
+module t_negidx(input clk, input [7:0] a, output logic [7:0] o); logic signed [3:0] k; assign k = a[3:0]; logic [7:0] m [-4:3]; always_ff @(posedge clk) begin m[k] <= a; o <= m[-1] ^ m[k]; end endmodule

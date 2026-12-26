@@ -1,0 +1,1 @@
+module t_enumn(input clk, input [1:0] a, output logic [2:0] o, output logic [1:0] n); typedef enum logic [2:0] {A=1,B=3,C=6} e; e s; initial s = A; always_ff @(posedge clk) begin s <= a[0] ? s.next() : a[1] ? s.prev() : s; end assign o = s; assign n = s.num(); endmodule

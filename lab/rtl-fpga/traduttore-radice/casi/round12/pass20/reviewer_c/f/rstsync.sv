@@ -1,0 +1,1 @@
+module t_rstsync(input clk, input rst_n, input [3:0] d, output logic [3:0] q); logic [1:0] r; always_ff @(posedge clk or negedge rst_n) if (!rst_n) r <= 0; else r <= {r[0], 1'b1}; wire rn = r[1]; always_ff @(posedge clk or negedge rn) if (!rn) q <= 4'h5; else q <= q + d; endmodule

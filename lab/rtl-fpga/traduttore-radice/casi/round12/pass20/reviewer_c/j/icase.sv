@@ -1,0 +1,1 @@
+module t_icase(input clk, input [3:0] a, output reg [1:0] o); always @(posedge clk) (* full_case, parallel_case *) case (1'b1) a[0]: o <= 0; a[1]: o <= 1; a[2]: o <= 2; a[3]: o <= 3; endcase endmodule

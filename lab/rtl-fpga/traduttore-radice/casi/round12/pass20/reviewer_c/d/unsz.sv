@@ -1,0 +1,1 @@
+module t_unsz(input clk, input [7:0] a, input signed [7:0] s, output logic [7:0] o, output [35:0] q); always_comb o = {a == -1, a > -1, s == -1, s > -1, s < 8'h80, a - 8'd1 > 200, a - 1 > 200, s >= 'sh7}; assign q = 'hF_0000_0001 + a; endmodule

@@ -1,0 +1,1 @@
+module t_clkdiv(input clk, input rst_n, input [3:0] a, output logic [3:0] o); logic d; always_ff @(posedge clk or negedge rst_n) if (!rst_n) d <= 0; else d <= ~d; always_ff @(posedge d or negedge rst_n) if (!rst_n) o <= 0; else o <= o + a; endmodule

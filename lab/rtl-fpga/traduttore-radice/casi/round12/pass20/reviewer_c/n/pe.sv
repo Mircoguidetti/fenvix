@@ -1,0 +1,1 @@
+module t_pe(input clk, input rst_n, input vld, output logic [7:0] o); always_ff @(posedge clk or negedge rst_n) if (!rst_n) o <= 0; else o <= o + 1; assert property (@(posedge clk) disable iff (!rst_n) $rose(vld) |=> o != 5); endmodule

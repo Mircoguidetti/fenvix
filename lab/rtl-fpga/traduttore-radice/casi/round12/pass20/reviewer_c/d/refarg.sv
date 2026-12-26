@@ -1,0 +1,1 @@
+module t_refarg(input clk, input [7:0] a, output logic [7:0] o, p); task automatic sw(ref logic [7:0] x, ref logic [7:0] y); logic [7:0] z; z = x; x = y; y = z; endtask always_comb begin o = a; p = ~a + 3; if (a[0]) sw(o, p); end endmodule
