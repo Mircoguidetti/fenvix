@@ -1,0 +1,148 @@
+FNX|INIZIO|2026-12-24T11:16:54Z|m7i.4xlarge|commit=e32130cbcbc7|16 cpu|61 GB
+FNX|file|15 file al commit, impronte giuste|0min
+FNX|vivado_settings|/opt/Xilinx/2025.2/Vivado/settings64.sh
+FNX|kit|ip=6d32be972e6d (quello fissato)|ip_vivado=2025.2|lfs_puntatori=0/1631|shell_dcp=9MB|vivado v2025.2 (64-bit)|python=Python 3.12.15|disco_libero=47G|1min
+FNX|cl|/root/fnx/aws-fpga/hdk/cl/examples/fnx_cl_f2|design: cl_id_defines.vh fnx4_alu.sv fnx4_anello.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl_f2_defines.vh fnx_cl_f2.sv fnx_nodo.sv rf_diviso_rete256_lutram.v |1min
+FNX|build_inizio|1min|massimo 960min
+FNX|build_avanzamento|11min|fnx_cl_f2.fnx.post_link.dcp
+FNX|build_avanzamento|16min|fnx_cl_f2.fnx.post_opt.dcp
+FNX|build_avanzamento|31min|fnx_cl_f2.fnx.post_place.dcp
+FNX|build_avanzamento|41min|fnx_cl_f2.fnx.post_phys_opt.dcp
+FNX|build_avanzamento|56min|fnx_cl_f2.fnx.post_route.VIOLATED.dcp
+FNX|build|codice_0|56min|dcp: post_synth post_link post_opt post_place post_phys_opt post_route.VIOLATED 
+FNX|build_errore|CRITICAL WARNING: [Route 35-39] The design did not meet timing requirements. Please run report_timing_summary for detailed reports.
+FNX|build_errore|CRITICAL WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals. [/root/fnx/aws-fpga/hdk/common/shell_stable/build/constraints/cl_pins.xdc:205]
+FNX|build_errore|CRITICAL WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals. [/root/fnx/aws-fpga/hdk/common/shell_stable/build/constraints/cl_pins.xdc:223]
+FNX|build_errore|CRITICAL WARNING: [Vivado 12-4739] set_false_path:No valid object(s) found for '-from [get_pins -of_objects [get_cells -hierarchical -filter { NAME =~ *ram_reg*}] -filter {REF_PIN_NAME == CLK}]'. [/root/fnx/aws-fpga/hdk/common/shell_stable/build/cons
+FNX|build_errore|CRITICAL WARNING: [Vivado 12-4739] set_clock_groups:No valid object(s) found for '-group [get_clocks -of_objects [get_pins -hierarchical -filter NAME=~*SH_DDR/genblk1.IS_DDR_PRESENT.DDR4_0/inst/u_ddr4_infrastructure/gen_mmcme4.u_mmcme_adv_inst/CLKOUT
+FNX|build_errore|CRITICAL WARNING: [Vivado 12-4739] set_clock_groups:No valid object(s) found for '-group '. [/root/fnx/aws-fpga/hdk/common/shell_stable/build/constraints/cl_ddr_timing_aws.xdc:30]
+FNX|build_errore|CRITICAL WARNING: [Vivado 12-5201] set_clock_groups: cannot set the clock group when only one non-empty group remains. [/root/fnx/aws-fpga/hdk/common/shell_stable/build/constraints/cl_ddr_timing_aws.xdc:30]
+FNX|build_errore|CRITICAL WARNING: [Constraints 18-4866] Site IOB_X0Y207 had a top level port PCIE_RP_PERSTN on sitetype net OUTBUF_O which was overwritten!
+FNX|build_errore|CRITICAL WARNING: [Constraints 18-4866] Site IOB_X0Y207 had a top level port PCIE_RP_PERSTN on sitetype net PULL_PAD which was overwritten!
+FNX|build_errore|CRITICAL WARNING: [Constraints 18-4866] Site IOB_X0Y207 had a top level port PCIE_RP_PERSTN on sitetype net IO which was overwritten!
+FNX|build_errore|CRITICAL WARNING: [Constraints 18-4866] Site IOB_X0Y181 had a top level port PCIE_EP_PERSTN on sitetype net OUTBUF_O which was overwritten!
+FNX|build_errore|CRITICAL WARNING: [Constraints 18-4866] Site IOB_X0Y181 had a top level port PCIE_EP_PERSTN on sitetype net PULL_PAD which was overwritten!
+FNX|build_errore|CRITICAL WARNING: [Constraints 18-4866] Site IOB_X0Y181 had a top level port PCIE_EP_PERSTN on sitetype net IO which was overwritten!
+FNX|build_errore|CRITICAL WARNING: WRAPPER/CL/AWS_CLK_GEN/CLK_GRP_A_EN_I.CLK_MMCM_A_I/inst/CLK_CORE_DRP_I/clk_inst/mmcme4_adv_inst cell not found. Clock recipe for this MMCM not applied.
+FNX|build_errore|CRITICAL WARNING: WRAPPER/CL/AWS_CLK_GEN/CLK_GRP_B_EN_I.CLK_MMCM_B_I/inst/CLK_CORE_DRP_I/clk_inst/mmcme4_adv_inst cell not found. Clock recipe for this MMCM not applied.
+FNX|rapporti|2025.2
+FNX|tempi|post_route.VIOLATED
+FNX|instradamento|# of logical nets : 292842 :
+FNX|instradamento|# of nets not needing routing : 109378 :
+FNX|instradamento|# of internally routed nets : 94533 :
+FNX|instradamento|# of nets with no loads : 14845 :
+FNX|instradamento|# of routable nets : 183464 :
+FNX|instradamento|# of nets with fixed routing : 11618 :
+FNX|instradamento|# of fully routed nets : 183464 :
+FNX|instradamento|# of nets with routing errors : 0 :
+FNX|instradamento|post_route.VIOLATED|collegato tutto=1|con errori=0
+FNX|tempi_tutto|setup|gruppo=clk_main_a0|slack_ns=-0.349
+FNX|tempi_tutto|hold|gruppo=clk_main_a0|slack_ns=0.006
+FNX|percorso|clk_main_a0|slack_ns=-0.349|richiesto_ns=4.000|mhz=229.9|livelli=10|dati_ns=4.294
+FNX|da_a|clk_main_a0|u_m/u_m4/g_core[36].u_core/u_rf/cp1/m_reg_bram_0/CLKBWRCLK -> u_m/u_m4/g_core[36].u_core/st_val_reg[2][13]/D
+FNX|generale|solo_v4|710 arrivi|slack_ns=-0.195|mhz=238.4
+FNX|generale_da_a|solo_v4|u_m/u_m4/u_passo/FSM_sequential_stato_reg[0]/C -> u_m/u_m4/g_core[42].k_prep_inizio_reg/D
+FNX|generale|oggi|14768 arrivi|slack_ns=-0.349|mhz=229.9
+FNX|generale_da_a|oggi|u_m/u_m4/g_core[36].u_core/u_rf/cp1/m_reg_bram_0/CLKBWRCLK -> u_m/u_m4/g_core[36].u_core/st_val_reg[2][13]/D
+FNX|generale|scambio|907 arrivi|slack_ns=-0.293|mhz=232.9
+FNX|generale_da_a|scambio|u_m/u_m4/u_consegna/e3_d_reg[7][9]/C -> u_m/u_m4/u_consegna/cd_reg[1][47][9]/D
+FNX|generale|host|3615 arrivi|slack_ns=-0.339|mhz=230.5
+FNX|generale_da_a|host|p_strb_reg[31]/C -> WRAPPER/RL_SHIM/DMA_PCIS_AXI_REG_SLC/AXI_REGISTER_SLICE/inst/w.w_pipe/m_payload_i_reg[420]/CE
+FNX|generale|prova|nessuno fra gli arrivi peggiori
+FNX|regola|dai 20.000 arrivi peggiori|S=238.4|oggi=229.9|scambio=232.9|host=230.5|conto_pezzi=100.00%|conto_severo=103.70%|errori=0|post_route.VIOLATED: collegato tutto
+FNX|pezzi|alu=4672 anello=1650 banco=28288 cassetta=64 coda=1344 consegna=5304 emissione=12672 errori=442 memoria=512 passo=1209 ponte=12925 porta=3565 raccolta=3508 rete=6731 stadi=10641 stato=215
+FNX|percorso|solo_v4 -> stato|slack_ns=-0.195|richiesto_ns=4.000|mhz=238.4|livelli=1|dati_ns=3.895
+FNX|da_a|solo_v4 -> stato|u_m/u_m4/u_passo/FSM_sequential_stato_reg[0]/C -> u_m/u_m4/g_core[42].k_prep_inizio_reg/D
+FNX|percorso|solo_v4 -> passo|slack_ns=-0.123|richiesto_ns=4.000|mhz=242.5|livelli=0|dati_ns=3.764
+FNX|da_a|solo_v4 -> passo|u_m/u_m4/u_passo/j_reg[0]_replica/C -> u_m/u_m4/g_core[34].k_j0_reg/D
+FNX|percorso|solo_v4 -> emissione|slack_ns=0.006|richiesto_ns=4.000|mhz=250.4|livelli=4|dati_ns=3.335
+FNX|da_a|solo_v4 -> emissione|u_m/u_m4/g_core[2].k_av_reg/C -> u_m/u_m4/g_core[2].u_core/pc_reg[0]/R
+FNX|percorso|solo_v4 -> banco|nessuno
+FNX|percorso|oggi -> banco|slack_ns=-0.128|richiesto_ns=4.000|mhz=242.2|livelli=5|dati_ns=3.765
+FNX|da_a|oggi -> banco|u_m/u_m4/g_core[30].u_nodo/ox_v_reg/C -> u_m/u_m4/g_core[31].u_core/u_rf/cn1/m_reg_64_127_7_13/RAMA/WE
+FNX|percorso|scambio -> banco|nessuno
+FNX|percorso|solo_v4 -> alu|nessuno
+FNX|percorso|oggi -> alu|slack_ns=-0.349|richiesto_ns=4.000|mhz=229.9|livelli=10|dati_ns=4.294
+FNX|da_a|oggi -> alu|u_m/u_m4/g_core[36].u_core/u_rf/cp1/m_reg_bram_0/CLKBWRCLK -> u_m/u_m4/g_core[36].u_core/st_val_reg[2][13]/D
+FNX|percorso|scambio -> alu|nessuno
+FNX|percorso|solo_v4 -> stadi|slack_ns=1.135|richiesto_ns=4.000|mhz=349.0|livelli=1|dati_ns=2.403
+FNX|da_a|solo_v4 -> stadi|u_m/u_m4/g_core[42].u_core/cas_reg_bram_0/CLKARDCLK -> u_m/u_m4/g_core[42].u_core/g_st[12].st_val_reg[12][10]_srl10/D
+FNX|percorso|oggi -> stadi|slack_ns=-0.248|richiesto_ns=4.000|mhz=235.4|livelli=4|dati_ns=3.569
+FNX|da_a|oggi -> stadi|u_m/u_m4/g_core[36].u_core/g_mem.mem_reg_bram_0/CLKBWRCLK -> u_m/u_m4/g_core[36].u_core/g_st[12].st_val_reg[12][6]_srl10/D
+FNX|percorso|scambio -> stadi|nessuno
+FNX|percorso|solo_v4 -> memoria|nessuno
+FNX|percorso|oggi -> memoria|slack_ns=-0.347|richiesto_ns=4.000|mhz=230.0|livelli=5|dati_ns=3.622
+FNX|da_a|oggi -> memoria|u_m/u_m4/g_core[35].u_core/u_rf/cp0/m_reg_bram_0/CLKBWRCLK -> u_m/u_m4/g_core[35].u_core/g_mem.mem_reg_bram_3/ENBWREN
+FNX|percorso|scambio -> memoria|nessuno
+FNX|percorso|solo_v4 -> rete|nessuno
+FNX|percorso|oggi -> rete|slack_ns=0.027|richiesto_ns=4.000|mhz=251.7|livelli=1|dati_ns=3.505
+FNX|da_a|oggi -> rete|u_m/u_m4/g_core[56].u_core/inj_dst_reg[0]/C -> u_m/u_m4/g_core[56].u_nodo/ox_rd_reg[4]/D
+FNX|percorso|scambio -> rete|nessuno
+FNX|percorso|solo_v4 -> errori|slack_ns=0.294|richiesto_ns=4.000|mhz=269.8|livelli=0|dati_ns=3.296
+FNX|da_a|solo_v4 -> errori|u_m/u_m4/u_passo/attivo_reg/C -> u_m/u_m4/g_core[4].e_core_reg[4][1]/R
+FNX|percorso|oggi -> errori|slack_ns=0.049|richiesto_ns=4.000|mhz=253.1|livelli=2|dati_ns=3.462
+FNX|da_a|oggi -> errori|u_m/u_m4/g_core[8].u_core/inj_dst_reg[0]/C -> u_m/u_m4/g_core[8].e_core_reg[8][0]/D
+FNX|percorso|scambio -> errori|slack_ns=1.309|richiesto_ns=4.000|mhz=371.6|livelli=6|dati_ns=2.566
+FNX|da_a|scambio -> errori|u_m/u_m4/u_consegna/i_l_reg[1]_rep/C -> u_m/u_m4/err_reg[7]/D
+FNX|percorso|solo_v4 -> cassetta|slack_ns=0.189|richiesto_ns=4.000|mhz=262.4|livelli=1|dati_ns=2.873
+FNX|da_a|solo_v4 -> cassetta|u_m/u_m4/u_consegna/cd_reg[2][2][0]/C -> u_m/u_m4/g_core[2].u_core/cas_reg_bram_0/DINBDIN[0]
+FNX|percorso|solo_v4 -> coda|slack_ns=0.219|richiesto_ns=4.000|mhz=264.5|livelli=2|dati_ns=3.463
+FNX|da_a|solo_v4 -> coda|u_m/u_m4/u_passo/attivo_reg/C -> u_m/u_m4/g_core[4].u_core/x_w_reg[6]/D
+FNX|percorso|solo_v4 -> raccolta|slack_ns=0.969|richiesto_ns=4.000|mhz=329.9|livelli=0|dati_ns=2.418
+FNX|da_a|solo_v4 -> raccolta|u_m/u_m4/g_core[10].u_core/xf_reg_bram_0/CLKARDCLK -> u_m/u_m4/u_raccolta/testa_reg[2][10][12]/D
+FNX|percorso|scambio -> raccolta|slack_ns=0.023|richiesto_ns=4.000|mhz=251.4|livelli=6|dati_ns=3.919
+FNX|da_a|scambio -> raccolta|u_m/u_m4/u_raccolta/g_tr[0].tr_reg_uram_0/CLK -> u_m/u_m4/u_raccolta/togli_reg[1][58]/D
+FNX|percorso|solo_v4 -> consegna|slack_ns=0.510|richiesto_ns=4.000|mhz=286.5|livelli=6|dati_ns=3.316
+FNX|da_a|solo_v4 -> consegna|u_m/u_m4/u_passo/j_ap_reg[0]/C -> u_m/u_m4/u_consegna/aperto_reg/D
+FNX|percorso|scambio -> consegna|slack_ns=-0.293|richiesto_ns=4.000|mhz=232.9|livelli=1|dati_ns=4.284
+FNX|da_a|scambio -> consegna|u_m/u_m4/u_consegna/e3_d_reg[7][9]/C -> u_m/u_m4/u_consegna/cd_reg[1][47][9]/D
+FNX|percorso|host ponte -> macchina|slack_ns=-0.168|richiesto_ns=4.000|mhz=239.9|livelli=1|dati_ns=3.535
+FNX|da_a|host ponte -> macchina|u_m/m_rst_reg_replica/C -> u_m/u_m4/g_core[51].k_av_reg/D
+FNX|percorso|host macchina -> ponte e porta|slack_ns=-0.242|richiesto_ns=4.000|mhz=235.7|livelli=5|dati_ns=3.701
+FNX|da_a|host macchina -> ponte e porta|u_m/u_m4/g_core[34].u_core/g_mem.mem_reg_bram_0/CLKBWRCLK -> u_m/u_m4/g_core[34].g_porta.r_rd_reg[5]/D
+FNX|percorso|host dentro il ponte|slack_ns=-0.265|richiesto_ns=4.000|mhz=234.5|livelli=0|dati_ns=3.928
+FNX|da_a|host dentro il ponte|u_m/u_m4/g_porta.d_wd_reg[57]/C -> u_m/u_m4/g_core[34].g_porta.r_wd_reg[57]/D
+FNX|percorso|prova anello ->|slack_ns=0.707|richiesto_ns=4.000|mhz=303.7|livelli=3|dati_ns=2.828
+FNX|da_a|prova anello ->|u_m/u_anello/attesa_reg[12]/C -> u_m/u_anello/u_v_reg/D
+FNX|percorso|prova -> anello|slack_ns=1.462|richiesto_ns=4.000|mhz=394.0|livelli=1|dati_ns=2.587
+FNX|da_a|prova -> anello|u_m/u_m4/u_passo/FSM_sequential_stato_reg[0]/C -> u_m/freno_reg[11]/CE
+FNX|controllo|solo_v4|torna
+FNX|controllo|oggi|torna
+FNX|controllo|scambio|torna
+FNX|controllo|host|IL GENERALE NE HA UNO PEGGIORE: vale quello
+FNX|regola|finale|S=238.4|oggi=229.9|scambio=232.9|host=230.5|conto_pezzi=100.00%|conto_severo=103.70%|errori=0|post_route.VIOLATED: collegato tutto
+FNX|rapporti_fine
+FNX|rapporti|codice=0|61min
+FNX|util_synth|| CLB LUTs* | 124901 | 0 | 0 | 1303680 | 9.58 |
+FNX|util_synth|| LUT as Logic | 95731 | 0 | 0 | 1303680 | 7.34 |
+FNX|util_synth|| LUT as Memory | 29170 | 0 | 0 | 600960 | 4.85 |
+FNX|util_synth|| CLB Registers | 55905 | 0 | 0 | 2607360 | 2.14 |
+FNX|util_synth|| Block RAM Tile | 833 | 0 | 0 | 2016 | 41.32 |
+FNX|util_synth|| URAM | 71 | 0 | 0 | 960 | 7.40 |
+FNX|util_synth|| DSPs | 64 | 0 | 0 | 9024 | 0.71 |
+FNX|util_synth|| URAM288 | 71 | BLOCKRAM |
+FNX|util_cl|| CLB LUTs* | 126995 | 0 | 0 | 126995 | 0 | 448 | 1034432 | 12.28 |
+FNX|util_cl|| LUT as Logic | 97825 | 0 | 0 | 97825 | 0 | 448 | 1034432 | 9.46 |
+FNX|util_cl|| LUT as Memory | 29170 | 0 | 0 | 29170 | 0 | 216 | 474024 | 6.15 |
+FNX|util_cl|| CLB Registers | 55839 | 0 | 0 | 55839 | 0 | 896 | 2068864 | 2.70 |
+FNX|util_cl|| Block RAM Tile | 833 | 0 | 0 | 833 | 0 | 0 | 1644 | 50.67 |
+FNX|util_cl|| URAM | 71 | 0 | 0 | 71 | 0 | 0 | 800 | 8.88 |
+FNX|util_cl|| DSPs | 64 | 0 | 0 | 64 | 0 | 0 | 7320 | 0.87 |
+FNX|util_cl|| URAM288 | 71 | BLOCKRAM |
+FNX|util_pezzi|| Instance | Module | PR Attribute | Total PPLOCs | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
+FNX|util_pezzi|| u_fnx | fnx_cl | Reconfigurable | - | 122218 | 94922 | 25154 | 2142 | 55943 | 705 | 256 | 71 | 64 |
+FNX|util_pezzi|| u_m | fnx_macchina | Reconfigurable | - | 121842 | 94552 | 25154 | 2136 | 53763 | 705 | 256 | 71 | 64 |
+FNX|util_pezzi|| u_anello | fnx4_anello | Reconfigurable | - | 483 | 147 | 336 | 0 | 783 | 0 | 0 | 0 | 0 |
+FNX|util_pezzi|| u_m4 | fnx4_macchina | Reconfigurable | - | 121076 | 94138 | 24818 | 2120 | 52747 | 705 | 256 | 71 | 64 |
+FNX|util_pezzi|| g_core[0].u_core | fnx4_core | Reconfigurable | - | 1560 | 1149 | 378 | 33 | 423 | 11 | 3 | 1 | 1 |
+FNX|util_pezzi|| u_alu | fnx4_alu_689 | Reconfigurable | - | 131 | 115 | 16 | 0 | 0 | 0 | 0 | 0 | 1 |
+FNX|util_pezzi|| u_rf | rf_diviso_rete256_lutram_690 | Reconfigurable | - | 825 | 505 | 320 | 0 | 70 | 4 | 0 | 0 | 0 |
+FNX|util_pezzi|| g_core[0].u_nodo | fnx_nodo | Reconfigurable | - | 12 | 12 | 0 | 0 | 69 | 0 | 0 | 0 | 0 |
+FNX|util_pezzi|| u_consegna | fnx4_consegna | Reconfigurable | - | 9218 | 9070 | 140 | 8 | 5099 | 1 | 32 | 4 | 0 |
+FNX|util_pezzi|| u_passo | fnx4_passo | Reconfigurable | - | 1529 | 1407 | 122 | 0 | 888 | 0 | 0 | 0 | 0 |
+FNX|util_pezzi|| u_raccolta | fnx4_raccolta | Reconfigurable | - | 8178 | 7814 | 364 | 0 | 3059 | 0 | 32 | 3 | 0 |
+FNX|slack|fnx_cl_f2.fnx.post_opt_timing.rpt|Slack (VIOLATED) : -0.345ns (required time - arrival time)
+FNX|slack|fnx_cl_f2.fnx.post_phy_opt_timing.rpt|Slack (VIOLATED) : -0.398ns (required time - arrival time)
+FNX|slack|fnx_cl_f2.fnx.post_place_timing.rpt|Slack (VIOLATED) : -0.623ns (required time - arrival time)
+FNX|slack|fnx_cl_f2.fnx.post_route_timing.rpt|Slack (VIOLATED) : -0.349ns (required time - arrival time)
+FNX|FINE|61min|build=codice_0|righe=148|errori=0|impronta=030547e067dc

@@ -56,12 +56,12 @@ for c in "NX $FNX_CORE_X" "NY $FNX_CORE_Y" "W $FNX_PAROLE" "MEM_MASK 2048'h$M"; 
 done
 dice "taglia|$FNX_CORE_X x $FNX_CORE_Y core|$FNX_PAROLE parole|maschera $M"
 case "${FNX_CASSETTA:-}" in lut) STILE='"distributed"';; bram) STILE='"block"';; *) STILE="";; esac
-[[ "${FNX_CODA:-}" =~ ^(256|512)$ && -n "$STILE" ]] || { dice "ERRORE|forma dei core non arrivata: coda ${FNX_CODA:-}, cassetta ${FNX_CASSETTA:-}"; fine file; }
-for c in "XF $FNX_CODA" "CAS_STYLE $STILE"; do
+[[ "${FNX_CODA:-}" =~ ^(256|512)$ && -n "$STILE" ]] && [[ "${FNX_STADI:-}" =~ ^([3-9]|1[0-4])$ ]] || { dice "ERRORE|forma dei core non arrivata: coda ${FNX_CODA:-}, cassetta ${FNX_CASSETTA:-}, stadi ${FNX_STADI:-}"; fine file; }
+for c in "XF $FNX_CODA" "CAS_STYLE $STILE" "L $FNX_STADI"; do
   sed -i "s/^\`define FNX4_${c% *} .*/\`define FNX4_$c/" $D/file/fnx4_sizes.vh
   [ "$(grep -cxF "\`define FNX4_$c" $D/file/fnx4_sizes.vh)" = 1 ] || { dice "ERRORE|forma non scritta: $c"; fine file; }
 done
-dice "forma|coda $FNX_CODA|cassetta $FNX_CASSETTA"
+dice "forma|coda $FNX_CODA|cassetta $FNX_CASSETTA|stadi $FNX_STADI"
 # la frequenza: un programma solo scrive il file che legge il circuito e i vincoli che legge Vivado
 [[ "${FNX_MHZ:-}" =~ ^[1-9][0-9.]*$ ]] || { dice "ERRORE|frequenza dei core non arrivata: ${FNX_MHZ:-}"; fine file; }
 { python3 $D/file/make_clock.py --mhz $FNX_MHZ --out $D/file && python3 $D/file/make_clock.py --check --out $D/file; } > $D/clock.log 2>&1 || { dice "ERRORE|frequenza dei core non scritta: $(tail -1 $D/clock.log)"; fine file; }
@@ -178,7 +178,7 @@ fi
 # 5. rapporti sui DCP che ci sono (anche se la build è stata fermata dal tempo massimo); mai due Vivado insieme
 if ls $K/fnx_cl_f2.fnx.*.dcp >/dev/null 2>&1; then
   mkdir -p $D/rapporti
-  timeout -k 2m ${RAPPORTI_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; cd '$D' && vivado -mode batch -nojournal -log '$D/rapporti.vivado.log' -source '$D/file/rapporti.tcl' -tclargs '$K' fnx_cl_f2 fnx '$D/rapporti' $TAGLIA $FNX_MHZ $FNX_CODA $FNX_CASSETTA" > $D/rapporti.out 2>&1
+  timeout -k 2m ${RAPPORTI_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; cd '$D' && vivado -mode batch -nojournal -log '$D/rapporti.vivado.log' -source '$D/file/rapporti.tcl' -tclargs '$K' fnx_cl_f2 fnx '$D/rapporti' $TAGLIA $FNX_MHZ $FNX_CODA $FNX_CASSETTA $FNX_STADI" > $D/rapporti.out 2>&1
   rc=$?
   grep -a '^FNX|' $D/rapporti.out | cut -c1-300 | tee -a $LOG >> $CON
   dice "rapporti|codice=$rc|$(minuti)min"

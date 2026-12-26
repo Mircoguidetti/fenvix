@@ -233,7 +233,7 @@ EXTRA = {'memoria': 'memoria nelle URAM {} MHz', 'clock': 'chiesti {} MHz', 'aws
 def other_circuit(text):
     """what the reports have counted in the circuit and is not what was asked, '' if nothing"""
     for what, said, line in (('taglia', 'core, memorie o URAM contati nel circuito non sono quelli chiesti', 'taglia_costruita'),
-                             ('forma', 'la cassetta o la coda degli invii dei core non sono fatte come chiesto', 'forma_costruita')):
+                             ('forma', 'gli stadi, la cassetta o la coda degli invii dei core non sono quelli chiesti', 'forma_costruita')):
         if f'il circuito non ha la {what} chiesta' in text:
             return f'{said} (riga FNX|{line}). I clock sono di un altro circuito, e si leggono solo nella riga FNX|regola|finale. Non si rilancia la sintesi: decide Claude con gstack'
     return ''
@@ -471,9 +471,9 @@ def check_runs():
         assert 'ne ha 324.' in from_run(run(asked(18, 18).replace(old, new) + stopped + 'ERROR: [Place 30-487] x'), '1'), (old, new)
     wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|taglia|il circuito non ha la taglia chiesta: core 1: URAM 1+2, attese 1+0\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
     assert 'NON SI DECIDE NIENTE: core' in wrong and 'strada B' not in wrong, wrong
-    wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, 1 core: core 1: coda 256 in lut, cassetta in bram\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
-    assert 'NON SI DECIDE NIENTE: la cassetta' in wrong and 'strada B' not in wrong, wrong
-    for what, said in (('forma', 'la cassetta'), ('taglia', 'core, memorie')):          # also when the circuit is whole: the reason is this, not a failed search
+    wrong = from_run(run(asked(8, 8) + built(64) + 'FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, 1 core: core 1: 14 stadi, coda 256 in lut, cassetta in lut\nFNX|build|tempo_scaduto|1000min|dcp: post_place'), '1')
+    assert 'NON SI DECIDE NIENTE: gli stadi' in wrong and 'strada B' not in wrong, wrong
+    for what, said in (('forma', 'gli stadi'), ('taglia', 'core, memorie')):          # also when the circuit is whole: the reason is this, not a failed search
         wrong = from_run(run(asked(18, 18) + f'FNX|rapporti_errore|{what}|il circuito non ha la {what} chiesta\n' + final + numbers('190.0', routed, errors=1)), '1')
         assert f'NON SI DECIDE NIENTE: {said}' in wrong and 'si sono fermati a metà' not in wrong, wrong
     memory = asked(18, 18) + 'FNX|build|memoria_finita|300min|dcp: post_synth\nFNX|memoria_finita|build|Out of memory: Killed process 9 (vivado)'

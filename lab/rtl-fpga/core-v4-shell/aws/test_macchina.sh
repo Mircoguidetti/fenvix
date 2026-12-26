@@ -7,7 +7,7 @@
 # ls-files, dnf, shutdown, poweroff. I finti scrivono DCP e rapporti finti secondo il caso.
 # Uso: bash test_macchina.sh [caso ...]   (senza argomenti tutti i casi)
 set -uo pipefail
-read -r CX CY PAROLE MASCHERA MHZ CODA CASSETTA <<<"${TAGLIA:-4 2 32768 41}"; MHZ=${MHZ:-187.5}; CODA=${CODA:-256}; CASSETTA=${CASSETTA:-lut}; MASCHERA="2048'h$MASCHERA"
+read -r CX CY PAROLE MASCHERA MHZ CODA CASSETTA STADI <<<"${TAGLIA:-4 2 32768 41}"; MHZ=${MHZ:-187.5}; CODA=${CODA:-256}; CASSETTA=${CASSETTA:-lut}; STADI=${STADI:-5}; MASCHERA="2048'h$MASCHERA"
 QUI=$(cd "$(dirname "$0")" && pwd); RADICE=$(cd "$QUI/../../../.." && pwd)
 COMMIT=c0671419010779e0ebcc136987ba2c8fd167b063
 BASE=${FNX_KIT_BASE:-/tmp/p10/af-p10}
@@ -131,6 +131,7 @@ proc get_cells {args} { set r {}
   for {set k 0} {$k < [misura NX] * [misura NY]} {incr k} {
     lappend r "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core/im_reg_uram_0"
     set c "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core"; lappend r $c/cas_reg_[expr {([misura CAS_STYLE] eq {"block"}) != [file exists $::T/forma_sbagliata] ? {bram} : {lutram}}]_0 $c/xf_reg_lutram_0 "$c/x_w_reg\[[expr {[misura XF] == 256 ? 8 : 9}]\]"
+    set u [expr {[misura L] - 1}]; lappend r [expr {$u == 2 ? "$c/st_val_reg\[2\]\[3\]" : "$c/g_st\[$u\].st_val_reg\[$u\]\[3\]"}]
     for {set j 0} {(($m >> $k) & 1) && $j < $dati} {incr j} { lappend r "WRAPPER/CL/u_fnx/u_m/u_m4/g_core\[$k\].u_core/g_mem.mem_reg_uram_$j" } }
   return [linsert $r 0 WRAPPER/CL/u_exchange/u_x/u_send/st_reg WRAPPER/IO_SHIM/x_reg] }
 proc get_pins {args} { return pin }
@@ -195,7 +196,7 @@ corri() {
   [ "${RAPPORTI:-}" = lento ] && touch $T/rapporti_lento
   local R=${REPO:-$RADICE}
   local SORG=$R; [ "${CURL:-}" = lento ] && { touch $T/curl_lento; SORG=""; echo $R > $T/repo_curl; }
-  HOME=$C/home FNX_CORE_X=$CX FNX_CORE_Y=$CY FNX_PAROLE=$PAROLE FNX_MASCHERA=$MASCHERA FNX_MHZ=$MHZ FNX_CODA=$CODA FNX_CASSETTA=$CASSETTA FNX_SHA=0123456789abcdef FNX_LOCALE=$R FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \
+  HOME=$C/home FNX_CORE_X=$CX FNX_CORE_Y=$CY FNX_PAROLE=$PAROLE FNX_MASCHERA=$MASCHERA FNX_MHZ=$MHZ FNX_CODA=$CODA FNX_CASSETTA=$CASSETTA FNX_STADI=$STADI FNX_SHA=0123456789abcdef FNX_LOCALE=$R FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \
     bash $R/lab/rtl-fpga/core-v4-shell/aws/lancia.sh > $C/lancia.out 2>&1 || { echo "FALLITO ($n): lancia.sh: $(tail -2 $C/lancia.out)"; ok=0; okc=0; return; }
   local UD=$(sed -n 's/^solo user-data: //p' $C/lancia.out)
   [ -n "${REPO:-}" ] && [ "${SHA_SBAGLIATO:-0}" = 1 ] && echo "# cambiato dopo lancia.sh" >> $R/lab/rtl-fpga/core-v4-shell/aws/sulla_macchina.sh
@@ -239,9 +240,10 @@ if vuole passa; then corri passa
   read -r N CON D <<<"$(python3 -c 'import sys; x, y, w = map(int, sys.argv[1:4]); print(x * y, bin(int(sys.argv[4][6:], 16)).count("1"), max(1, w // 16384))' $CX $CY $PAROLE $MASCHERA)"
   ha passa "FNX|taglia|$CX x $CY core|$PAROLE parole|maschera ${MASCHERA#*h}"
   ha passa "FNX|taglia_costruita|chiesti $N core, $CON con la memoria di $PAROLE parole|contati $N core, $CON con la memoria, $((N + CON*D)) URAM"
-  ha passa "FNX|forma|coda $CODA|cassetta $CASSETTA"; f="coda $CODA in lut, cassetta in $CASSETTA"; ha passa "FNX|forma_costruita|chiesta: $f|contati: $N core con $f"
+  ha passa "FNX|forma|coda $CODA|cassetta $CASSETTA|stadi $STADI"; f="$STADI stadi, coda $CODA in lut, cassetta in $CASSETTA"; ha passa "FNX|forma_costruita|chiesta: $f|contati: $N core con $f"
   ha passa "FNX|memoria_vivado|build|picco scritto da Vivado, MB: 41234|libera al minimo durante la build, MB: "; non_ha passa "non letta|"; non_ha passa "memoria_finita"
-  ha passa "FNX|pezzi|alu=1 cassetta=$((N+1)) coda=$((2*N)) memoria=$((CON*D)) passo=1 programma=$N raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|clock=$(LC_ALL=C printf %.1f $MHZ)|S=179.1|oggi=179.1|scambio=179.1|memoria=179.1|host=?|aws=250.0|passaggio=ok|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"
+  ULTIMI=(alu=1 " stadi=$N"); [ $STADI = 3 ] && ULTIMI=(alu=$((N+1)) "")      # the last stage of a core that has 3 is the end of the ALU
+  ha passa "FNX|pezzi|${ULTIMI[0]} cassetta=$((N+1)) coda=$((2*N)) memoria=$((CON*D)) passo=1 programma=$N raccolta=1${ULTIMI[1]}"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|clock=$(LC_ALL=C printf %.1f $MHZ)|S=179.1|oggi=179.1|scambio=179.1|memoria=179.1|host=?|aws=250.0|passaggio=ok|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"
   ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"
   ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"
   [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_exchange; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }
@@ -286,7 +288,7 @@ if vuole memoria; then MODO_BUILD=memoria corri memoria   # il sistema ferma Viv
 if vuole uccisa; then MODO_BUILD=uccisa corri uccisa   # ucciso da altro: non è la memoria
   ha uccisa "FNX|build|codice_1|"; ha uccisa "Vivado exited with status "; non_ha uccisa "memoria_finita"; righe_giuste uccisa; fatto uccisa; fi
 if vuole forma; then FORMA=sbagliata corri forma   # Vivado non segue il consiglio e mette la cassetta altrove
-  ha forma "FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, $((CX*CY)) core: core 0: coda $CODA in lut, cassetta in "; righe_giuste forma; fatto forma; fi
+  ha forma "FNX|rapporti_errore|forma|il circuito non ha la forma chiesta, $((CX*CY)) core: core 0: $STADI stadi, coda $CODA in lut, cassetta in "; righe_giuste forma; fatto forma; fi
 if vuole vincoli; then VINCOLI=sbagliati corri vincoli   # il controllo dei due clock ferma Vivado: si legge perché, e non conta come tentativo
   ha vincoli "FNX|passaggio|FNXK CROSSING WRONG (after the synthesis): the cores have 0 clocks"; ha vincoli "FNX|build|codice_1|"; righe_giuste vincoli; fatto vincoli; fi
 if vuole mmcm; then MODO_BUILD=mmcm corri mmcm   # il generatore del clock che non si piazza non dice niente sul core

@@ -1,0 +1,29 @@
+# One machine for each line (.github/workflows/clock-250.yml): which files, the folder of lab/rtl-fpga, the command. At most 8 together.
+#   real   the files as they are       five   a copy where every core has 5 stages (stages_copy.py)
+# Run 1: part A. The tests of the core and of the circuit at 5 stages, faults included; and on the real files what depends on the top, that now takes the stages from fnx4_sizes.vh.
+five core-v4 python3 prove4.py
+five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 0/5
+five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 1/5
+five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 2/5
+five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 3/5
+five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 4/5
+five cl-v4-exchange python3 run_tests.py --part 0/2 cores
+five cl-v4-exchange python3 run_tests.py --part 1/2 cores
+five cl-v4-exchange python3 run_tests.py --part 0/2 rest
+five cl-v4-exchange python3 run_tests.py --part 1/2 rest
+five cl-v4-exchange python3 run_tests.py lint bridge reset port form places mailbox whole model
+five cl-v4-exchange python3 run_faults.py --part 0/6
+five cl-v4-exchange python3 run_faults.py --part 1/6
+five cl-v4-exchange python3 run_faults.py --part 2/6
+five cl-v4-exchange python3 run_faults.py --part 3/6
+five cl-v4-exchange python3 run_faults.py --part 4/6
+five cl-v4-exchange python3 run_faults.py --part 5/6
+five cl-v4-clock python3 run_tests.py --mhz 200 --part 0/2 cores rest
+five cl-v4-clock python3 run_tests.py --mhz 200 --part 1/2 cores rest
+real cl-v4-exchange python3 run_tests.py --part 0/2 cores
+real cl-v4-exchange python3 run_tests.py --part 1/2 cores
+real cl-v4-exchange python3 run_tests.py rest lint bridge reset port form
+real cl-v4-exchange python3 run_faults.py --part 0/2 wires sizes large top reset ocl machine wide
+real cl-v4-exchange python3 run_faults.py --part 1/2 wires sizes large top reset ocl machine wide
+real cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
+real cl-v4-merge python3 fault_in_real_file.py top sizes

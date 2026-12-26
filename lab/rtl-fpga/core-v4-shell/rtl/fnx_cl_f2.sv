@@ -35,7 +35,7 @@ module fnx_cl_f2
       parameter EN_DDR = 0,
       parameter EN_HBM = 0,
       parameter int NX = `FNX4_NX, parameter int NY = `FNX4_NY,
-      parameter int L = 14,
+      parameter int L = `FNX4_L,
       parameter int W = `FNX4_W,
       parameter logic [2047:0] MEM_MASK = `FNX4_MEM_MASK,
       parameter int DP = 3, parameter int DT = 2,

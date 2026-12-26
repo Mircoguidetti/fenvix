@@ -1,11 +1,11 @@
 """Il circuito che Vivado leggerebbe sulla macchina di AWS, guardato nella rete e non nel testo: la prova di test_macchina.sh (caso `passa`) lascia la
 cartella design/ della CL come la fa sulla_macchina.sh, e qui Yosys la apre. Lo scambio vero ci deve essere, l'anello no, e la macchina deve avere la
-taglia e la forma dei core (coda degli invii e cassetta) chieste a lancia.sh (il clock dei core lo guarda prova_clock.py): a Yosys non si passa nessun parametro, come fa il kit con Vivado. Due taglie, mai quella scritta nel file (TAGLIE).
+taglia e la forma dei core (coda degli invii, cassetta e stadi) chieste a lancia.sh (il clock dei core lo guarda prova_clock.py): a Yosys non si passa nessun parametro, come fa il kit con Vivado. Due taglie, mai quella scritta nel file (TAGLIE).
 Poi lo stesso con un errore messo apposta in una copia della cartella (GUASTI): la prova deve vederli tutti.
 
 Uso: FNX_KIT_BASE=<kit> python3 prova_design.py          (circa 1 minuto)
-     python3 prova_design.py --taglia "19 14 32768 ... 256 lut"            solo quella taglia, senza errori apposta: da fare prima di pagarla (1-2 minuti)
-     python3 prova_design.py --design CARTELLA --taglia "4 2 32768 41 256 lut"          guarda solo quella cartella; core in x, core in y, parole, maschera, posti nella coda, dove sta la cassetta
+     python3 prova_design.py --taglia "19 14 32768 ... 256 lut 5"            solo quella taglia, senza errori apposta: da fare prima di pagarla (1-2 minuti)
+     python3 prova_design.py --design CARTELLA --taglia "4 2 32768 41 256 lut 5"          guarda solo quella cartella; core in x, core in y, parole, maschera, posti nella coda, dove sta la cassetta, stadi
 """
 import argparse
 import json
@@ -22,17 +22,17 @@ sys.path.insert(0, QUI)
 import prova_rapporti  # noqa: E402
 
 RADICE, AWS = prova_rapporti.RADICE, prova_rapporti.AWS
-TAGLIE = ('4 2 32768 41 256 lut', '2 5 8192 121 512 bram')                      # la maschera non è uguale a sé stessa letta al contrario, e un core su quattro o meno ha la memoria
+TAGLIE = ('4 2 32768 41 256 lut 5', '2 5 8192 121 512 bram 3')                      # la maschera non è uguale a sé stessa letta al contrario, e un core su quattro o meno ha la memoria
 INUTILI = 'rf_diviso* fnx4_alu* fnx4_raccolta* fnx4_consegna* fnx4_passo*'      # moduli che qui non si guardano: con 256 core Yosys con loro finisce i suoi 4 GB
 CASSETTA = {'lut': 'distributed', 'bram': 'block'}
 SCAMBIO = ('exchange_shell', 'exchange_ocl_tap', 'exchange_skid', 'fnxs_exchange', 'fnxs_send', 'fnxs_receive')
 
 
 def prepara(taglia):
-    """la cartella design/ che resta dopo il caso `passa` di test_macchina.sh con quella taglia, e la cartella di tutta la prova. Una `taglia` di sei cose ha in fondo la forma e
+    """la cartella design/ che resta dopo il caso `passa` di test_macchina.sh con quella taglia, e la cartella di tutta la prova. Una `taglia` di sette cose ha in fondo la forma e
     non ha la frequenza; una di quattro o cinque (prova_clock.py) ha in fondo la frequenza"""
     v = taglia.split()
-    taglia = ' '.join([*v[:4], '187.5', *v[4:]] if len(v) == 6 else v)
+    taglia = ' '.join([*v[:4], '187.5', *v[4:]] if len(v) == 7 else v)
     r = subprocess.run(['bash', os.path.join(QUI, 'test_macchina.sh'), 'passa'], capture_output=True, text=True, env={**os.environ, 'FNX_TIENI': '1', 'TAGLIA': taglia})
     t = re.search(r'cartella della prova: (/tmp/v4-macchina\.\w+)', r.stdout)
     if r.returncode or not t:
@@ -87,6 +87,16 @@ def memorie(moduli):
     return out
 
 
+def ultimi(moduli):
+    """{core: quanti stadi ha}: Yosys tiene ogni registro `st_*` come una memoria, con dentro gli stadi dal 2 all'ultimo. Se i quattro non sono uguali, 0"""
+    out = {}
+    for m, x in moduli.items():
+        if m.startswith('fnx4_core$'):
+            fine = {y['start_offset'] + y['size'] for n in ('st_t', 'st_chi', 'st_rd', 'st_val') for y in [x['memories'][n]]}
+            out[int(re.search(r'g_core\[(\d+)\]', m)[1])] = fine.pop() if len(fine) == 1 else 0
+    return out
+
+
 def controlla(moduli, taglia):
     """l'elenco di quello che non va"""
     nomi = [m.partition('$')[0] for m in moduli]
@@ -98,7 +108,8 @@ def controlla(moduli, taglia):
     male += [f'memorie dei core nelle URAM: programma {stile("im")}, dati {stile("mem")}'] * (stile('im') | stile('mem') != {'ultra'})
     male += [f'code degli invii non nelle LUT: {stile("xf")}'] * (stile('xf') != {'distributed'})
     # la taglia e la forma, dalla rete
-    nx, ny, parole, maschera, coda, cassetta = taglia.split()
+    nx, ny, parole, maschera, coda, cassetta, stadi = taglia.split()
+    male += [f'stadi dei core {sorted(set(ultimi(moduli).values()))}, chiesti {stadi}'] * (set(ultimi(moduli).values()) != {int(stadi)})
     forma = {n: (y['xf']['size'] if 'xf' in y else 0, testo(y['cas']['attributes'].get('ram_style')) if 'cas' in y else 'non c\'è') for n, y in core.items()}
     male += [f'coda e cassetta {sorted(set(forma.values()))}, chieste {coda} e {CASSETTA[cassetta]}'] * (set(forma.values()) != {(int(coda), CASSETTA[cassetta])})
     lato, quali = lati(moduli), sorted(core)
@@ -160,6 +171,8 @@ GUASTI = {                                                      # nome: (che cos
     'la maschera letta al contrario': (lambda d: (cambia(d, TOP, '.MEM_MASK(MEM_MASK)', '.MEM_MASK(contrario(MEM_MASK))'), cambia(d, TOP, '  fnx_cl #(', CONTRARIO)), 'core con la memoria [1, 7]'),
     'il top non guarda la coda': (lambda d: cambia(d, TOP, 'XF = `FNX4_XF', 'XF = 512'), "coda e cassetta [(512, 'distributed')]"),
     'il top non guarda la cassetta': (lambda d: cambia(d, TOP, 'CAS_STYLE = `FNX4_CAS_STYLE', 'CAS_STYLE = "block"'), "coda e cassetta [(256, 'block')]"),
+    'il top non guarda gli stadi': (lambda d: cambia(d, TOP, 'L = `FNX4_L', 'L = 14'), 'stadi dei core [14]'),
+    'la macchina non passa gli stadi ai core': (lambda d: cambia(d, 'fnx4_macchina.sv', 'fnx4_core #(.L(L), ', 'fnx4_core #('), 'stadi dei core [14]'),
     'il core non guarda la cassetta': (lambda d: cambia(d, 'fnx4_core.sv', '(* ram_style = CAS_STYLE *)', '(* ram_style = "block" *)'), "coda e cassetta [(256, 'block')]"),
     'la macchina non scrive la taglia': (lambda d: mette(d, 'core-v4-shell/rtl/' + TAGLIA), 'core per lato (8, 8)'),
     'lo scambio c\'è ma la porta PCIM resta a zero': (lambda d: cambia(d, 'fnx_cl_f2.sv', ".ocl_rready(x_ocl_rready), .*);", ".ocl_rready(x_ocl_rready), .cl_sh_pcim_awvalid(), .*);\n  assign cl_sh_pcim_awvalid = 1'b0;"), 'PCIM'),
@@ -169,12 +182,12 @@ GUASTI = {                                                      # nome: (che cos
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--design')
-    a.add_argument('--taglia', help='core in x, core in y, parole, maschera, coda (256 o 512), cassetta (lut o bram); per la frequenza dei core c\'è prova_clock.py')
+    a.add_argument('--taglia', help='core in x, core in y, parole, maschera, coda (256 o 512), cassetta (lut o bram), stadi (da 3 a 14); per la frequenza dei core c\'è prova_clock.py')
     a = a.parse_args()
     if a.design and not a.taglia:
         a.error('--design vuole --taglia')
-    if a.taglia and (len(a.taglia.split()) != 6 or a.taglia.split()[5] not in CASSETTA):
-        a.error('--taglia: sei cose, l\'ultima lut o bram')
+    if a.taglia and (len(a.taglia.split()) != 7 or a.taglia.split()[5] not in CASSETTA):
+        a.error('--taglia: sette cose, la sesta lut o bram e l\'ultima gli stadi')
     if a.taglia:
         cartella, tutto = (a.design, None) if a.design else prepara(a.taglia)
         try:

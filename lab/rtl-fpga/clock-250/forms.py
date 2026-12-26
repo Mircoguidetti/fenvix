@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""The two forms of the core with 5 stages that are waiting for a synthesis. It prints them and checks them: no command here calls AWS.
+   forms.py            the lines `export` for lancia.sh, without the commit and the frequency, which are decided with the launch
+   forms.py --check    also the folder that Vivado would read, with the real kit and Yosys (core-v4-shell/aws/prova_design.py): rc 1 if it is not that form. About 3 minutes
+324 cores: without the lane, ready. 306 cores: grid, mask and parameters only. It is the one with the lane, 18 columns and 17 rows like the programs of multi-fpga, and it is closed after the graft of the lane."""
+import os
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LAB = os.path.normpath(os.path.join(HERE, '..'))
+sys.dont_write_bytecode = True
+sys.path[:0] = [os.path.join(LAB, 'compilatore-v4')]
+import memory_mask  # noqa: E402
+
+STAGES, WORDS, EVERY, QUEUE, MAILBOX = 5, 32768, 4, 256, 'lut'
+FORMS = {'324 cores': (18, 18), '306 cores (grid, mask and parameters only)': (18, 17)}
+
+
+def main():
+    ask, bad = [], False
+    for name, (nx, ny) in FORMS.items():
+        mask = memory_mask.mask(nx, ny, EVERY)
+        assert mask.bit_count() == nx * ny // EVERY and mask >> (nx * ny) == 0, name
+        print(f'{name}: {mask.bit_count()} with their memory of {WORDS} words, {nx * ny + mask.bit_count() * WORDS // 16384} URAMs\n'
+              f'  export FNX_CORE_X={nx} FNX_CORE_Y={ny} FNX_PAROLE={WORDS} FNX_MASCHERA="2048\'h{mask:x}" FNX_CODA={QUEUE} FNX_CASSETTA={MAILBOX} FNX_STADI={STAGES}')
+        ask.append(f'{nx} {ny} {WORDS} {mask:x} {QUEUE} {MAILBOX} {STAGES}')
+    if sys.argv[1:] == ['--check']:
+        run = lambda size: subprocess.run([sys.executable, os.path.join(LAB, 'core-v4-shell', 'aws', 'prova_design.py'), '--taglia', size], capture_output=True, text=True)
+        with ThreadPoolExecutor(2) as ex:
+            for size, r in zip(ask, ex.map(run, ask)):
+                bad |= r.returncode != 0
+                print('ok   ' if r.returncode == 0 else 'WRONG', (r.stdout.strip() or r.stderr[-800:]))
+    elif sys.argv[1:]:
+        sys.exit(__doc__)
+    return bad
+
+
+if __name__ == '__main__':
+    sys.exit(main())
