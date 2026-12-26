@@ -6,7 +6,6 @@
 For each fault: a copy of the sources with one text changed (it must be there exactly once), the libraries built from it, the proofs in a row until one fails.
 The first line is the same proofs without any fault. The faults of the rest of the machine are those of `core-v4/guasti4.py`."""
 import argparse
-import multiprocessing.pool
 import os
 import shutil
 import sys
@@ -220,19 +219,18 @@ def main():
     names = [n for n in FAULTS if a.only in n][part - 1::parts]
     for n in names:
         changed(n)
-    G4.uno = one                                                # `a_parte` runs it in a process of its own: a broken circuit may kill it
+    G4.uno = one                                                # `tutti` runs it in a process of its own: a broken circuit may kill it
     t0, away = time.time(), []
-    with multiprocessing.pool.ThreadPool(a.processes) as pool:
-        for n, who, text, t in pool.imap_unordered(G4.a_parte, [None] + names):
-            if n is None:
-                if who or text:
-                    raise SystemExit(f'without faults the proofs do not pass: {who}: {text}')
-                print(f'without faults: {len(PROOFS)} proofs pass ({t:.0f} s)', flush=True)
-            elif who:
-                print(f'seen {n}: {who}: {text}  ({t:.0f} s)', flush=True)
-            else:
-                away.append(n)
-                print(f'NOT SEEN {n} ({t:.0f} s) {text}', flush=True)
+    for n, who, text, t in G4.tutti([None] + names, a.processes):
+        if n is None:
+            if who or text:
+                raise SystemExit(f'without faults the proofs do not pass: {who}: {text}')
+            print(f'without faults: {len(PROOFS)} proofs pass ({t:.0f} s)', flush=True)
+        elif who:
+            print(f'seen {n}: {who}: {text}  ({t:.0f} s)', flush=True)
+        else:
+            away.append(n)
+            print(f'NOT SEEN {n} ({t:.0f} s) {text}', flush=True)
     print(f'{len(names) - len(away)} faults seen of {len(names)}, {time.time() - t0:.0f} s; not seen: {away}')
     sys.exit(bool(away))
 

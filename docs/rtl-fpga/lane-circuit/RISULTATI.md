@@ -53,7 +53,7 @@ Ogni ciclo di ogni FPGA è confrontato con il modello; uscite, registri e memori
 - Due clock (`cl-v4-clock`): tutti i gruppi passano, core a 200 e a 250 MHz. I suoi guasti non sono stati rifatti: controllato solo che si applichino ancora.
 - Scambio fra FPGA (`f2-exchange-prep`, con dentro il lavoro di `4odp16`), sul codice unito: `lint`, `platform`, `peers` e i 72 `replay` passano. Non rifatte: `aws`, `sweep` e le liste lunghe dei guasti (`circuit_faults.py`); dei suoi 305 guasti controllato solo che si applichino ancora.
 - Sintesi piccola (`small-cl`): i comandi prendono i due file nuovi; 34 gruppi di prove dei comandi su 34, 72 programmi su 72 sul circuito, registrazioni identiche.
-- `guasti4.py` su GitHub si è fermato 2 ore sull'ultimo guasto ("host: errore x muto"). Da solo quel guasto è visto in 142 secondi: si era bloccato un processo della prova, il motivo non l'ho trovato. Ora si può dividere in parti (`--parte`).
+- `guasti4.py` su GitHub si è fermato due volte, ogni volta su un guasto diverso: restava appeso un processo della prova. Da soli i due guasti sono visti. La prova ora apre i processi in un altro modo e si può dividere in parti (`--parte`).
 - Alla prima corsa 20 lavori su 51 erano caduti: file di prova rimasti alla versione vecchia (`gstack/03`), non il circuito. Rifatti, passano. 42 `replay` erano caduti perché il disco del container era pieno: rifatti, passano.
 
 ## 3. Posto (STIMATO con Yosys)
