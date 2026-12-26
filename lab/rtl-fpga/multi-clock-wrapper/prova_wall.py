@@ -1,5 +1,5 @@
 """The wrapper adds no warning: with -Wall (where a warning stops the build) Verilator has nothing to say about it that it does not say
-about the chip. And an array in a block with an asynchronous reset stops genera.py. Usage: python3 -I prova_wall.py NEW_FOLDER"""
+about the chip. And genera.py stops with an array in a block with an asynchronous reset, and with clocks whose edges take too long to repeat. Usage: python3 -I prova_wall.py NEW_FOLDER"""
 import concurrent.futures as cf
 import os
 import re
@@ -46,6 +46,9 @@ def main(folder):
     rc, out = K.generate(os.path.join(folder, 'lost'), 'lost_reset', [os.path.join(CHIPS, 'lost_reset.v')], ['clk=2'], ['--senza-confronto'])
     stops = rc and 'the array cfg is written in a block with an asynchronous reset' in out
     rows.append(f'{"ok" if stops else "WRONG"} an array with an asynchronous reset stops')
+    rc, out = K.generate(os.path.join(folder, 'far'), 'due', [os.path.join(K.N5, 'fnxir2', 'chip', 'due.v')], ['clka=10000', 'clkb=7518'], ['--senza-confronto'])
+    stops = rc and 'periods with a simple ratio' in out and 'Traceback' not in out
+    rows.append(f'{"ok" if stops else "WRONG"} two clocks whose edges take too long to repeat stop: {out[-420:].strip()}')
     print('\n'.join(rows))
     return int(any(x.startswith('WRONG') for x in rows))
 

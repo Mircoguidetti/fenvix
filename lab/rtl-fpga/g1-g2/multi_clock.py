@@ -68,7 +68,14 @@ class Multi:
 
     def __init__(self, f2, more_clocks=()):
         self.f2 = f2
-        self.g, self.info = AB.abbassa(f2)
+        try:
+            self.g, self.info = AB.abbassa(f2)
+        except AB.cal.ErroreCalendario as e:
+            c = ' '.join(f'{n}={p}@{f}' for n, (p, f) in f2.clocks.items())
+            raise MultiError(f'--clock {c}: {e}. The edges of all the clocks together have to repeat after at most {64 * AB.cal.MAX_TICK_ATTIVI} steps '
+                             f'and {AB.cal.MAX_TICK_ATTIVI} instants. Give the bench periods with a simple ratio, for example 10000 and 7500 and not '
+                             f'10000 and 7518, and the same ones here, each with @ and how long after the first clock it rises the first time: '
+                             f'10000@1250 and 7500 if they start at 0 and turn every 5000 and 3750')
         self.clocks = dict(f2.clocks)
         self.ports = [*self.clocks, *(c for c in more_clocks if c not in self.clocks)]
         self.used = f2.domini_usati()

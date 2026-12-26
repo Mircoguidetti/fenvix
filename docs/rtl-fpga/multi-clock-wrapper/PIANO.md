@@ -36,6 +36,7 @@ Incarico: `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-25-12-sera.md`, paragrafo 1
 Le 10 del foglio, in `lab/rtl-fpga/multi-clock-wrapper/`: `prova_outputs.py` (1), `prova_uvm_adder.sh` (2), `prova_forms.py` (3), `fuzz_multi.py` (4), accesso per nome (5), `prova_same.py` contro il generatore di prima (6), `prova_reading.py` e `prova_defines.sh` (7), `prova_faults.py` (8), poi P0/P1, `rifai_g12.sh`, `rifai_uvm.sh` (9), revisioni (10). Per la 1 un modulo confronta le uscite di chip e guscio a ogni istante in cui qualcosa cambia, finite tutte le `<=`.
 
 ## Limiti
+- Con più orologi il disegno dei fronti è fisso e si ripete: al massimo 64 × 65.536 passi e 65.536 istanti (`calendario.py` di N5). Periodi come 10000 e 7518 si fermano; un orologio che si ferma per un po' o che parte da 1 ferma il guscio (`gstack/17`).
 - Senza `--clock` niente RA. Fronti dello stesso tick in `eval` diversi da un banco C++: come nel contratto, non visti.
 - `programma.py` si legge e basta: il convertitore v2 passa da lì con un oggetto che ha le stesse tre funzioni di `converti`. Quando le memorie grandi saranno su `claude/agenti` diventa un argomento.
 - Un ingresso cambiato con `=` (anche dopo un `#0`) nell'istante di un fronte ferma il banco solo se un registro o una memoria di quel fronte lo legge. Un reset asincrono lo ferma sempre.
