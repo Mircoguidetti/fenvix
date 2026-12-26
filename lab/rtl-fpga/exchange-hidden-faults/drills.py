@@ -795,7 +795,9 @@ def copies_beyond_q(t):
 
 @drill('exchange, one credit more than 16', '5 input lots for one FPGA, Q = 4', 'the host always gives the ring back', F=2)
 def more_than_16_credits_waiting(t):
-    pl = t.play(Prog(F=2, state=False, words=288, inputs=10, split=5, outs=288, Q=4))
+    """16 lines each message and credits that travel only with them: the ring fills to the last line, and the credits stay inside"""
+    pl = t.play(Prog(F=2, state=False, words=480, inputs=10, split=5, outs=480, Q=4))
+    pl.b.set_reg(B.CADENCE, 48 | 8000 << 16)
     pl.load(t.run)
     pl.start(t.run, 70)
     if not t.cut:
@@ -808,9 +810,11 @@ def more_than_16_credits_waiting(t):
 
 @drill(['exchange, the credits alone leave only when there are no lots', 'exchange, the credits for who has no room stop the others'], '3 FPGAs', 'every ring has room')
 def one_ring_full_and_credits_for_the_others(t):
-    """the first of the fakes does not free its ring. The lots stop (they are in one queue), but the credits of the lots already used must still get to the others"""
-    pl = t.play(Prog(words=288, inputs=2, outs=2))
+    """the first of the fakes does not free its ring. The lots stop (they are in one queue), but the credits of the lots already used must still get to the others.
+    16 lines each message, and credits that travel only with them as long as there are any: the ring fills to the last line, and credits for the first stay inside"""
+    pl = t.play(Prog(words=480, inputs=2, outs=2))
     first = pl.who[0]
+    pl.b.set_reg(B.CADENCE, 48 | 5000 << 16)
     pl.load(t.run)
     if not t.cut:
         pl.party[first].cap = 0
@@ -1006,15 +1010,6 @@ def one_that_floods_the_others(t):
     pl.finish()
 
 
-@drill('exchange, more than 8 polls', 'any shape', 'the cadence of the start (48)')
-def bells_looked_at_without_a_pause(t):
-    pl = t.play(Prog(), times=(1500, 3000, 0, 1, 0, 8, 0))
-    if not t.cut:
-        pl.b.set_reg(B.CADENCE, 1 | 64 << 16)
-    pl.b.wait(3000)
-    pl.round(t.run, 20)
-
-
 # ====================================================================== nothing to send, turned off
 @drill('exchange, `idle` with credits still to send', 'any shape', 'the credits do not wait', F=2)
 def idle_with_credits_waiting(t):
@@ -1178,12 +1173,45 @@ def bursts_that_the_shell_refuses(t):
 
 @drill('exchange, the polls always go before the lines', 'any shape', 'the shell takes 32 reads at once')
 def bus_few_reads_at_once(t):
-    """the shell takes 4 reads at once, fewer than the polls can be, and the host asks for polls without a pause: the reads of lines must have their turn"""
+    """the shell takes 2 reads at once, fewer than the polls can be, and the host asks for polls without a pause: the reads of lines must have their turn"""
     pl = t.play(Prog(), times=(100, 200, 0, 1, 0, 8, 0))
     pl.b.set_reg(B.CADENCE, 1 | 64 << 16)
     pl.b.wait(1000)
-    pl.b.bus(reads=32 if t.cut else 4)
+    pl.b.bus(reads=32 if t.cut else 2)
     pl.round(t.run, 8)
+
+
+@drill('exchange, more than 8 polls', 'any shape', 'the cadence of the start (48)')
+def bus_bells_looked_at_without_a_pause(t):
+    """the bells looked at in every cycle, and a memory that takes 200 cycles: 9 reads would be in flight. The IDs of the polls are 8, and the AWS shell does not support two reads in flight
+    with one ID (AWS_Shell_ERRATA.md). What it does then is not written: this memory answers only one of the two, and `stopped` never comes"""
+    pl = t.play(Prog(), times=(100, 200, 0, 1, 0, 8, 0))
+    if not t.cut:
+        pl.b.set_reg(B.CADENCE, 1 | 64 << 16)
+    pl.round(t.run, 20)
+    pl.b.set_reg(B.COMMAND, 0)
+    pl.b.wait(20000)
+    s, (n, text) = pl.b.reg(B.STATUS), pl.b.referee()
+    expect(s & B.STOPPED and not n, 'stops', f'20,000 cycles after off the status is {s:#x}; the referee of the bus: {text}')
+
+
+@drill('exchange, writes in flight without a limit', '64 output lots, Q = 4', 'the shell confirms the writes within 100 cycles', F=2)
+def bus_confirmations_that_wait(t):
+    """the shell takes every write and confirms them after 2,500 cycles. The counter of the writes in flight has 6 bits: with 64 in flight it says 0, and `stopped` comes too early. Which
+    write is the last one before off is a matter of cycles: it goes by attempts"""
+    for z in range(80):
+        pl = t.play(Prog(F=2, state=False, inputs=0, words=8, outs=8, outputs=64, Q=4), times=(50, 100, 0, 1, 0, 8, 0))
+        b, answer = pl.b, 100 if t.cut else 2500
+        b.bus(answer=answer)
+        pl.load(t.run)
+        pl.start(t.run, 4)
+        b.wait(250 + 2 * z)                                              # a write every 2 or 3 cycles: these are 64 in a row
+        b.set_reg(B.COMMAND, 0)
+        end = b.cycle + answer + 500
+        b.wait(100)
+        if b.reg(B.STATUS) & B.STOPPED:
+            while b.cycle < end:
+                expect(b.reg(B.STATUS) & B.STOPPED, 'mute', f'attempt {z + 1}: the status says `stopped`, and then that writes are in flight')
 
 
 # ====================================================================== things that only change when something happens
