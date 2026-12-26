@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""graft.py does all its work or writes nothing: in a copy of the repository, one thing at a time that does not fit, then the good one, then a second graft on top.   graft_stops.py"""
+"""graft.py does all its work or writes nothing: in a copy of the repository, one thing at a time that does not fit, a signal while it writes, then the good one, then a second graft on top.   graft_stops.py"""
 import hashlib
 import os
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPOILED = {                                                          # what: (file, text, new text)
@@ -64,6 +66,30 @@ def main():
                 f.write(text)
             if name == 'fase3/rtl/fnx_cl.sv':
                 subprocess.run([sys.executable, os.path.join(lab, 'core-v4-shell', 'fai_ponte.py')], check=True, stdout=subprocess.DEVNULL, env=env)
+        path, mark = os.path.join(lab, 'cl-v4-exchange', 'make_rtl.py'), os.path.join(tree, 'waiting')            # the last program waits: by then ten files are written
+        with open(path, encoding='utf-8') as f:
+            text = f.read()
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(text.replace("if __name__ == '__main__':\n", f"if __name__ == '__main__':\n    import time\n    open({mark!r}, 'w').close()\n    time.sleep(60)\n"))
+        before = state(lab)
+        for name in 'SIGHUP', 'SIGINT', 'SIGTERM':
+            for group, times in (0, 1), (0, 2), (1, 1):              # to the program alone, twice, and to it with its children, as a terminal does
+                p = subprocess.Popen([sys.executable, os.path.join(HERE, '..', 'graft.py'), tree], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, env=env, start_new_session=True)
+                while not os.path.exists(mark) and p.poll() is None:
+                    time.sleep(0.05)
+                half = sum(before[f] != h for f, h in state(lab).items())
+                for _ in range(times):
+                    try:
+                        (os.killpg if group else os.kill)(p.pid, getattr(signal, name))
+                    except ProcessLookupError:                       # the first signal was enough to end it: what it left is looked at below
+                        pass
+                said = p.communicate(timeout=60)[1]
+                left = sum(before[f] != h for f, h in state(lab).items())
+                os.remove(mark)
+                say(half == 10 and left == 0 and p.returncode != 0 and 'every file is again as it was' in said, f'{name}{", twice" * (times - 1)}{", with its children" * group}',
+                    f'{half} files already written, {left} left changed, code {p.returncode}')
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(text)
         code, changed, said = graft()
         say(code == 0 and len(changed) == 11, 'nothing spoiled', f'{len(changed)} files written {"" if code == 0 else said[-3:]}')
         code, changed, said = graft()

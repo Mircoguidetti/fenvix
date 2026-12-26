@@ -158,7 +158,14 @@ def graft(lab):
             wrong.append(f'{folder}: {r.stderr.strip().splitlines()[-1]}')
     if wrong:
         raise SystemExit('nothing written.\n' + '\n'.join(wrong))
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))          # `timeout` and the end of a session: as an error, so that the files go back
+    stops = [s for s in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM) if signal.getsignal(s) != signal.SIG_IGN]      # the terminal that closes (not under nohup), Ctrl-C, `timeout`
+
+    def stop(number, _):                                             # as an error, so that the files go back; and a second signal does not stop them half way
+        for s in stops:
+            signal.signal(s, signal.SIG_IGN)
+        sys.exit(128 + number)
+    for s in stops:
+        signal.signal(s, stop)
     before = {}                                                      # whatever happens from here on, all the files or none
     for name in [*(f'{place}/{f}' for f, place in PLACE.items()), *out, 'core-v4-shell/rtl/fnx4_cl.sv', 'cl-v4-exchange/sources.txt']:
         with open(os.path.join(lab, name), 'rb') as f:
@@ -172,6 +179,8 @@ def graft(lab):
         for program in ('core-v4-shell/fai_ponte.py', 'cl-v4-exchange/make_rtl.py'):
             subprocess.run([sys.executable, os.path.join(lab, program)], check=True, stdout=subprocess.DEVNULL)
     except BaseException:
+        for s in stops:
+            signal.signal(s, signal.SIG_IGN)
         for name, data in before.items():
             with open(os.path.join(lab, name), 'wb') as f:
                 f.write(data)
