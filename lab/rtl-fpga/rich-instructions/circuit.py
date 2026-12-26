@@ -168,3 +168,74 @@ def write_lane(folder, field, late):
         head += LATE.replace('@x', 'opnd_f' if field else 'opnd')
     with open(os.path.join(folder, 'corsia.v'), 'w', encoding='utf-8') as f:
         f.write(head + mark + tail)
+
+
+# -------------------------------------------------------------------------------------------------------- the circuits of the machine, for `space.py`
+HOST = (                                                    # the port of the host stays 64 bits wide: bits 71:64 of a word go first, with bit 17 of the address
+    ('input  logic [71:0] h_wd,', 'input  logic [63:0] h_wd,'),
+    ("    if (h_v && h_we && h_sp == 2'd2) im[h_off[PB-1:0]] <= h_wd;", "    if (h_v && h_we && h_sp == 2'd2 && h_off[17]) high <= h_wd[7:0];\n"
+     "    if (h_v && h_we && h_sp == 2'd2 && !h_off[17]) im[h_off[PB-1:0]] <= {high, h_wd};\n    q_high <= h_off[17];"),
+    ('  logic [71:0] im_q;\n', '  logic [71:0] im_q;\n  logic [7:0]  high;\n  logic        q_high;\n'),
+    ("2'd2: h_rd = im_q[63:0];", "2'd2: h_rd = q_high ? {56'b0, im_q[71:64]} : im_q[63:0];"))
+LANE5_HEAD = '''  // ---------------------------------------------------------------- the field step, cycle t+2. Word: 18:15 rot, 14:11 w - 1, 10:7 pos; which source: 6:5, or for a
+  // LUT its code, 25 a, 26 b, 27 c; 4:1 the bit of c that a MUX looks at. A LUT with a step has no source d, and keeps 6:2 for its function
+  logic [1:0]  w0 [S], w1 [S];
+  logic [3:0]  r0 [S], r1 [S], n0 [S], z0 [S], t0 [S], t1 [S];
+  logic [15:0] m1 [S];
+  logic [16:0] opnd_f [NP], opnd_s [NP];
+  logic [4:0]  op1_s [S];
+  logic [11:0] rd1_s [S], a1_s [S], b1_s [S], c1_s [S];
+  logic [15:0] fn1_s [S];
+  logic [S-1:0] v1_s;
+  always_ff @(posedge clk) begin
+    for (int s = 0; s < S; s++) begin
+      w0[s] <= (head[s][71:67] == 5'd25) ? 2'd1 : (head[s][71:67] == 5'd26) ? 2'd2 : (head[s][71:67] == 5'd27) ? 2'd3 : (head[s][71:67] == 5'd30) ? 2'd0 : head[s][6:5];
+      {r0[s], n0[s], z0[s]} <= head[s][18:7]; t0[s] <= head[s][4:1];
+      w1[s] <= w0[s]; r1[s] <= r0[s]; m1[s] <= (16'hFFFF >> (4'd15 - n0[s])) << z0[s]; t1[s] <= (op0[s] == 5'd20) ? t0[s] : 4'd0;
+      op1_s[s] <= op1[s]; rd1_s[s] <= rd1[s]; a1_s[s] <= a1[s]; b1_s[s] <= b1[s]; c1_s[s] <= c1[s]; fn1_s[s] <= fn1[s];
+    end
+    v1_s <= v1;
+    for (int p = 0; p < NP; p++) opnd_s[p] <= opnd_f[p];
+  end
+  always_comb
+    for (int s = 0; s < S; s++) begin : step
+      logic [15:0] fx, ft, cb;
+      for (int e = 0; e < 4; e++) opnd_f[s*4+e] = opnd[s*4+e];
+      fx = (w1[s] == 2'd1) ? opnd[s*4][15:0] : (w1[s] == 2'd2) ? opnd[s*4+1][15:0] : opnd[s*4+2][15:0];
+      ft = 16'({fx, fx} >> r1[s]) & m1[s];
+      cb = opnd[s*4+2][15:0] >> t1[s];
+      if (op1[s] == 5'd20) opnd_f[s*4+2][0] = cb[0];
+      if (w1[s] == 2'd1) opnd_f[s*4] = {1'b0, ft};
+      if (w1[s] == 2'd2) opnd_f[s*4+1] = {1'b0, ft};
+      if (w1[s] == 2'd3) opnd_f[s*4+2] = {1'b0, ft};
+    end
+
+'''
+
+
+def write_machine(folder, rtl, lane):
+    """the core with the field step and the ALU at t + 2, with the host port of today, from the folder `rtl`; and the lane of `lane` (fnx5_lane.sv) with the step and the ALU
+    at t + 3, if there is one"""
+    global RTL
+    old, RTL = RTL, rtl
+    try:
+        write(folder, True, 2)
+    finally:
+        RTL = old
+    name = os.path.join(folder, 'fnx4_core.sv')
+    text = replaced(read(name), HOST)
+    with open(name, 'w', encoding='utf-8') as f:
+        f.write(text)
+    if not lane:
+        return
+    text = replaced(read(lane), (('localparam int K = LF - 2; ', 'localparam int K = LF - 3; '), ("5'd3, 5'd5, 5'd20: fields = 4'b0111;", "5'd3, 5'd5, 5'd20, 5'd25, 5'd26, 5'd27: fields = 4'b0111;"),
+                                  ('op0[s] <= head[s][71:67];', "op0[s] <= (head[s][71:67] inside {5'd25, 5'd26, 5'd27}) ? 5'd30 : head[s][71:67];"), ('LF < 4 ||', 'LF != 4 ||')))
+    start = '  // ---------------------------------------------------------------- ALU, cycle t+2'
+    end = '  // ---------------------------------------------------------------- queue of the XSENDs'
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise SystemExit('the lane has changed')
+    head, rest = text.split(start)
+    alu, tail = rest.split(end)
+    alu = re.sub(r'\b(opnd|op1|rd1|a1|b1|c1|fn1|v1)\b', r'\1_s', alu)
+    with open(os.path.join(folder, 'fnx5_lane.sv'), 'w', encoding='utf-8') as f:
+        f.write(head + LANE5_HEAD + start + alu + end + tail)
