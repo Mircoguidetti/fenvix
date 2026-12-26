@@ -22,7 +22,7 @@ Previsti insieme 56,43 €, massimo 69,18 €, IVA compresa. Gli euro escono ugu
 | Un giro della registrazione più veloce per i 24 bit | 7,83 ms | 8,40 ms |
 | Un giro della più lenta | 94 ms | 96 ms |
 | Minuti per passare 16.777.216 righe | 2 | 1 |
-| Primo passaggio di tutte e 60 le combinazioni | 120 s | 122 s |
+| Primo passaggio di tutte e 72 le combinazioni | 120 s | 122 s |
 | Giri in tutto | 8,2 milioni | 7,3 milioni |
 
 Non è contato il tempo del computer per preparare i messaggi: i giri veri saranno di meno.
@@ -34,7 +34,7 @@ Passa **solo** se `summary.txt` dice tutte queste cose insieme:
 1. `SMALL|long|OK`, e `SMALL|short|OK`, `SMALL|memory|OK` nella preparazione;
 2. `failures|0`, e `images loaded again|0`;
 3. `positions` sopra 16.777.216 (`more than 24 bits`);
-4. le 60 combinazioni di registrazione e posto ci sono tutte in `results.jsonl`, dalle due partenze.
+4. le 72 combinazioni di registrazione e posto ci sono tutte in `results.jsonl`, dalle due partenze.
 
 **Che cosa si saprà:** su una FPGA vera, a 210 MHz, il nostro core e il nostro scambio danno le stesse parole della simulazione, che a sua volta è uguale al modello. **Che cosa non si saprà:** quanto va veloce il motore, il traffico fra due schede vere, 324 core, i programmi interi nella memoria oltre le prime 64 parole.
 

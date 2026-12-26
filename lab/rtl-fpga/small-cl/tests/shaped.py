@@ -138,7 +138,7 @@ def load():
         if name in shape_programs.AGAIN:
             program = (lambda f: lambda c: f(programs, c))(shape_programs.AGAIN[name])
         programs.OURS[name] = (program, vcycles, dict(shape.CONF))
-    plain_init, plain_library = rr.Recorded.__init__, rr.library
+    plain_init, plain_library, plain_machine, plain_write = rr.Recorded.__init__, rr.library, rr.real_cores.machine, rr.patches.write
 
     def init(self, folder, kind, seed, n, vcycles, conf=None, bus=None):
         plain_init(self, folder, kind, seed, n, vcycles, conf=conf or dict(shape.CONF), bus=bus)
@@ -147,10 +147,20 @@ def load():
             raise SystemExit(f'{kind} {seed}: the program is of {p.NX} x {p.NY} cores and {p.L} stages')
         say(self.conf, p.W)
 
+    def machine(doc, code, c, *a, **k):                                        # said as soon as the circuit is built: a broken one can go wrong in every run of `whole`, and Recorded never ends
+        m = plain_machine(doc, code, c, *a, **k)
+        say(c, m.p.W)
+        return m
+
+    def write(path, text):                                                     # the programs of side_by_side share the folder: nobody must read half a file
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        plain_write(f'{path}.{os.getpid()}', text)
+        os.replace(f'{path}.{os.getpid()}', path)
+
     def library(conf, W, lim, broken=None):
         say(dict(conf, DT=lim['DT']), W)
         return plain_library(conf, W, lim, broken)
-    rr.Recorded.__init__, rr.library = init, library
+    rr.Recorded.__init__, rr.library, rr.real_cores.machine, rr.patches.write = init, library, machine, write
     import circuit_faults
     import stuck
     circuit_faults.subprocess = stuck.subprocess = _Subprocess('subprocess')
