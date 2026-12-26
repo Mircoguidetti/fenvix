@@ -25,6 +25,7 @@ def gain(of, split, seeds, kind='lane'):
 
 def main():
     before, now = old.results([BEFORE]), old.results(sys.argv[1:])
+    different = False
     for exchange, of in sorted(now.items()):
         print(f'--- exchange {exchange}' + ('' if exchange == old.EXCHANGE else f': beside, the rules are read at {old.EXCHANGE}'))
         for (split, seed, kind), by_torus in before[exchange].items():
@@ -33,6 +34,7 @@ def main():
                     again = of.get((REFERENCE, seed, kind), {}).get(torus)
                     if again:
                         same = all(again[k] == r[k] for k in ('cycles', 'computation', 'counts', 'exchange_bound', 'deadlines'))
+                        different |= not same
                         print(f'control {REFERENCE} {seed} {kind} {torus}: before {r["cycles"]}, now {again["cycles"]},', 'the same program numbers' if same else 'DIFFERENT')
                     of[REFERENCE, seed, kind].setdefault(torus, r)
         for (split, seed, kind), by_torus in sorted(of.items()):
@@ -40,6 +42,8 @@ def main():
                 loads = list(r['computation'].values())
                 print(split, seed, kind, torus, r['cycles'], 'cycles; computation', *loads, f'mean {statistics.mean(loads):.0f}; words between the FPGAs {r["words_between_fpgas"]}; exchange at most',
                       r['exchange_bound'], *(f'{f * 1000 / (r["cycles"] * old.VERILATOR):.2f}x at {f} MHz' for f in old.CLOCKS), f'compiler {r["compiler"]}')
+        if different:                                                   # rule 2
+            sys.exit('the control is DIFFERENT: the measurements made before cannot be compared, no rule is read')
         gains = {}
         for split in sorted({s for s, _n, _k in of}):
             for kind in 'lane', 'none':

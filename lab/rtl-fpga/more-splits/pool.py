@@ -3,13 +3,18 @@
     python pool.py prepare WEIGHT CHIP.fnx HYPERGRAPH.pkl                          once for each weight: minutes, and gigabytes for a big chip
     python pool.py split HYPERGRAPH.pkl FOLDER SEED:EPSILON ... [--processes 4]    -> FOLDER/WEIGHT-SEED-EPSILON.json (the partition) and .loads.json
 
-WEIGHT is what KaHyPar keeps even between the FPGAs: `ops` (operations, as in the compiler), `words` (16-bit words, `../speed-ideas/weighted_split.py`) or
-`cost` (the instructions that the legalization of the compiler makes for each operation, `../fase2/compilatore/costo.py`).
+WEIGHT is what KaHyPar keeps even between the FPGAs:
+  ops    operations, as in the compiler
+  words  16-bit words, as in `../speed-ideas/weighted_split.py`
+  cost   the instructions that the legalization of the compiler makes for each operation (`../fase2/compilatore/costo.py`)
+  time   the same, but an instruction of a processor of the chip (TILE in the name of its registers) counts 8 and every other one 5: with the lane that is
+         how much longer the FPGA takes (`choose.py`, on the partitions measured before). It is a number of lr10, not of every chip
 The hypergraph of `dividi_fpga.py` does not depend on the seed or on epsilon: `prepare` runs that function until it asks KaHyPar for a hypergraph and keeps
 what it had made; `split` asks KaHyPar with the same options. For `ops` and `words` the file is the one of `../multi-fpga/github/split.py` with the same seed
 and SPLIT_EPSILON (compared in the results). The loads count the copies: an operation counts in every FPGA that needs it.
 """
 import argparse
+import array
 import collections
 import concurrent.futures as cf
 import json
@@ -20,10 +25,19 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
 F, KINDS = 8, ('ops', 'words', 'cost')
+TILE, IN_TILE, OUTSIDE = '/tile_reset_domain_tile/', 8, 5
 
 
 class Ready(Exception):
     """not an error: `dividi_fpga` has made everything that comes before KaHyPar"""
+
+
+def in_tile(sinks, vertices):
+    """for every vertex: are most of its registers and memories inside a processor?"""
+    count = [0] * vertices
+    for t, name, v in sinks:
+        count[v] += 1 if t != 'o' and TILE in name and not name.startswith('anticipa/') else -1
+    return [n > 0 for n in count]
 
 
 def prepare(weight, chip, out):
@@ -37,7 +51,7 @@ def prepare(weight, chip, out):
     import kahypar
     import morti
     sys.path.append(os.path.join(LAB, 'speed-ideas'))
-    os.environ['SPLIT_WEIGHT'] = 'words' if weight == 'cost' else weight
+    os.environ['SPLIT_WEIGHT'] = weight if weight == 'ops' else 'words'
     sys.argv = ['weighted_split.py', LAB, '-']
     import weighted_split
     weighted_split.install()
@@ -47,7 +61,7 @@ def prepare(weight, chip, out):
     order = list(g.nodi)
     made = costo.costi(g)['op']
     each = {'ops': [1.0] * len(order), 'words': weighted_split.words(g, order), 'cost': [float(made.get(i, 0)) for i in order]}
-    if weight == 'cost':
+    if weight in ('cost', 'time'):
         dividi_fpga.WEIGHT = lambda _g, _order: each['cost']
 
     def ready(*arguments):
@@ -64,9 +78,15 @@ def prepare(weight, chip, out):
             to = shared[tuple(pins)]
             for k in range(3):
                 to[k] += sums[k]
-        keep = dict(weight=weight, arguments=arguments, print=x['d'].impronta, sinks=[(*dividi_fpga.chiave(g, t, i), x['vert'][k]) for k, (t, i, _r) in enumerate(x['pozzi'])],
-                    alone=alone, shared=list(shared.items()), nets=x['liste'], ini=dividi_fpga.INI)
-        with open(out, 'wb') as h:
+        nv, n, starts, pins, blocks, nets, vertices = arguments
+        sinks = [(*dividi_fpga.chiave(g, t, i), x['vert'][k]) for k, (t, i, _r) in enumerate(x['pozzi'])]
+        if weight == 'time':
+            vertices = [w * (IN_TILE if inside else OUTSIDE) for w, inside in zip(vertices, in_tile(sinks, nv))]
+        small = nv, n, array.array('l', starts), array.array('l', pins), blocks, array.array('l', nets), array.array('l', vertices)
+        keep = dict(vertices=nv, print=x['d'].impronta, sinks=sinks,
+                    alone=alone, shared=list(shared.items()), nets=x['liste'])
+        with open(out, 'wb') as h:                                      # two pieces: the second one is not in memory while KaHyPar works
+            pickle.dump((weight, dividi_fpga.INI, small), h, protocol=5)
             pickle.dump(keep, h, protocol=5)
         raise Ready
     kahypar.Hypergraph = ready
@@ -80,16 +100,21 @@ def prepare(weight, chip, out):
 def split(job):
     name, folder, seed, epsilon = job
     import kahypar
-    with open(name, 'rb') as h:
-        x = pickle.load(h)
-    h, c = kahypar.Hypergraph(*x['arguments']), kahypar.Context()       # from here to `partition`: the lines of dividi_fpga.py
-    c.loadINIconfiguration(x['ini'])
+    with open(name, 'rb') as f:
+        weight, ini, small = pickle.load(f)
+        second = f.tell()
+    h, c = kahypar.Hypergraph(*(a.tolist() if isinstance(a, array.array) else a for a in small)), kahypar.Context()       # from here to `partition`: the lines of dividi_fpga.py
+    del small
+    c.loadINIconfiguration(ini)
     c.setK(F)
     c.setEpsilon(epsilon)
     c.setSeed(seed)
     c.suppressOutput(True)
     kahypar.partition(h, c)
-    blocks = [h.blockID(v) for v in range(x['arguments'][0])]
+    with open(name, 'rb') as f:
+        f.seek(second)
+        x = pickle.load(f)
+    blocks = [h.blockID(v) for v in range(x['vertices'])]
     loads = [[0.0] * F for _ in KINDS]
     for v, sums in enumerate(x['alone']):
         for k in range(3):
@@ -98,10 +123,10 @@ def split(job):
         for b in {blocks[v] for v in pins}:
             for k in range(3):
                 loads[k][b] += sums[k]
-    out = os.path.join(folder, f'{x["weight"]}-{seed}-{epsilon:g}')
+    out = os.path.join(folder, f'{weight}-{seed}-{epsilon:g}')
     with open(out + '.json', 'w', encoding='utf-8') as w:               # as fronte.salva_divisione
         json.dump({'impronta': x['print'], 'F': F, 'blocco_pozzo': [[t, i, blocks[v]] for t, i, v in x['sinks']]}, w)
-    facts = dict(weight=x['weight'], seed=seed, epsilon=epsilon, km1=sum((len({blocks[v] for v in p}) - 1) * w for p, w in x['nets']), **dict(zip(KINDS, loads)))
+    facts = dict(weight=weight, seed=seed, epsilon=epsilon, km1=sum((len({blocks[v] for v in p}) - 1) * w for p, w in x['nets']), **dict(zip(KINDS, loads)))
     with open(out + '.loads.json', 'w', encoding='utf-8') as w:
         json.dump(facts, w)
     return facts
@@ -111,7 +136,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = a.add_subparsers(dest='what', required=True)
     p = s.add_parser('prepare')
-    p.add_argument('weight', choices=KINDS)
+    p.add_argument('weight', choices=(*KINDS, 'time'))
     p.add_argument('chip')
     p.add_argument('out')
     p = s.add_parser('split')

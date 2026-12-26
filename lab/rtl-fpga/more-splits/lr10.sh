@@ -5,7 +5,7 @@
 # Usage: bash lr10.sh WEIGHT-SEED-EPSILON SHA SEED lane|none         SHA: first characters of the sha256 of the partition; SEED: of the split between the cores
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); LAB=$HERE/..; M=$LAB/multi-fpga; split=$1 sha=$2 seed=$3 kind=$4
-[[ $split =~ ^(ops|words|cost)-[0-9]+-0\.[0-9]+$ && $sha =~ ^[0-9a-f]{8,}$ && $seed =~ ^[0-9]+$ && $kind =~ ^(lane|none)$ ]] || { echo "arguments: $*"; exit 1; }
+[[ $split =~ ^(ops|words|cost|time)-[0-9]+-0\.[0-9]+$ && $sha =~ ^[0-9a-f]{8,}$ && $seed =~ ^[0-9]+$ && $kind =~ ^(lane|none)$ ]] || { echo "arguments: $*"; exit 1; }
 export FNX_STRUMENTI=${FNX_STRUMENTI:?} DEMO=${DEMO:?} W=${W:?}; export FERMO=$W/pinned
 S=$FNX_STRUMENTI; mkdir -p "$W"
 echo "COMPILER $(git -C "$HERE" rev-parse HEAD)"

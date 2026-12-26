@@ -4,16 +4,27 @@
 Incarico: lavoro 3 di `../lavori-lanciabili/CONTROLLO-26-12.md` §1 e §7. Etichette: MISURATO, STIMATO. Le scelte sono "decise da Claude, da rivedere".
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato (dati già sul ramo, `lab/rtl-fpga/multi-fpga/github/results/run2-86c3a8fd2.txt`):** con la corsia il calcolo di ogni FPGA quasi non dipende dal seme (di solito ±1-2%), ma dipende dalla divisione. Fra le istruzioni di una FPGA (`speed-ideas/results/*.rapporto.json`) e i suoi cicli di calcolo la correlazione è 0,94 su 32 FPGA (4 divisioni × 8).
+- **Verificato (dati già sul ramo, `lab/rtl-fpga/multi-fpga/github/results/run2-86c3a8fd2.txt`):** con la corsia il calcolo di ogni FPGA quasi non dipende dal seme (di solito ±1-2%), ma dipende dalla divisione. Fra le istruzioni **compilate** di una FPGA (`speed-ideas/results/*.rapporto.json`) e i suoi cicli di calcolo la correlazione è 0,94 su 32 FPGA (4 divisioni × 8).
 - **NON verificato, lo dice la prova:** che una divisione più pari dia davvero un ciclo più corto.
 
 ## 1. L'idea
-Il ciclo è lungo quanto la FPGA più lenta. Con `words-1` la media delle 8 è 1.987 cicli e la più lenta fa 2.066 (mediana dei 6 semi): fra le due c'è il 4%. Quindi non si provano semi a caso: **si fanno molte divisioni, che costano minuti, si stima il lavoro di ogni FPGA, e si compilano le sei con la FPGA più piena più leggera.**
-- `pool.py`: semi e pesi diversi, e una tolleranza di KaHyPar più stretta (oggi 3%).
-- La stima: `pool.py` dà tre conti per ogni FPGA (operazioni, parole, istruzioni della legalizzazione). Si usa quello che sulle 32 FPGA già compilate segue meglio le istruzioni vere, e solo se mette `words-1` prima delle altre tre. Se nessuno ci riesce, si contano le istruzioni vere con il primo passo del compilatore (circa 7 minuti a divisione).
+Il ciclo è lungo quanto la FPGA più lenta. Con `words-1` la media delle 8 è 1.987 cicli e la più lenta fa 2.066 (mediana dei 6 semi): fra le due c'è il 4%. Quindi non si provano semi a caso: **si fanno molte divisioni, che costano minuti, si stimano i cicli di ogni FPGA, e si compilano le sei con la FPGA più lenta più veloce.**
+- `pool.py`: molti semi, tolleranze di KaHyPar più strette (oggi 3%) e pesi diversi.
+- `choose.py`: la stima, controllata sulle 32 FPGA delle 4 divisioni già compilate.
+
+**Che cosa dicono quelle 32 FPGA** (qui le istruzioni sono quelle **stimate** prima di compilare, da `costo.py`: solo quelle si possono contare in minuti; scritto prima di compilare una sola divisione nuova; cambia la stima del primo testo, che contava solo le istruzioni):
+| Stima dei cicli di una FPGA | Errore | Errore su una divisione mai vista dalla stima |
+| --- | --- | --- |
+| dalle istruzioni compilate, che prima di compilare non si sanno | 43,2 | 44,7 |
+| dalle istruzioni stimate | 63,7 | 72,9 |
+| dalle istruzioni stimate **dentro** e **fuori** dai 96 processori di lr10 | 19,4 | 23,0 |
+
+A parità di numero, un'istruzione stimata dei processori allunga il ciclo 1,6 volte una della rete del chip (3,06 contro 1,92 cicli ogni 1.000). Quindi una divisione pari nelle istruzioni non è pari nei cicli: la prima fatta così (`cost`, seme 6, 1%) ha istruzioni quasi uguali su tutte le FPGA ma una stima di 2.071 cicli, come `words-1` (2.058).
+**Limiti della stima** (revisore esterno, `gstack/02`): sulle 4 divisioni la FPGA più lenta viene stimata da 8 a 18 cicli più veloce di com'è, quindi differenze così piccole fra due candidate non vogliono dire niente. E la media stimata è 1.995 per tutte: contro 2.066 il guadagno massimo è circa il 3,5%.
+Per questo c'è un peso nuovo, `time`: 8 per le istruzioni dei processori, 5 per le altre. **È un numero di lr10**, preso da lr10: per un altro chip va rimisurato.
 
 ## 2. Le regole, scritte prima di compilare
-1. **Le sei:** quelle con il massimo stimato più basso. L'elenco, con la stima, sta in `CANDIDATE.md` e si salva sul ramo prima di lanciare.
+1. **Le sei:** fra tutte quelle fatte, le sei con la FPGA più lenta più veloce secondo `choose.py` (istruzioni dentro e fuori dai processori). L'elenco, con la stima, sta in `CANDIDATE.md` e si salva sul ramo prima di lanciare.
 2. **Controllo:** `words-1` seme 3 con la corsia rifatta con il compilatore di oggi (è cambiato dopo quelle misure) deve ridare 2.064 e 2.234 cicli. Se no, i numeri vecchi non si possono confrontare e `words-1` si rifà.
 3. **Scelta:** con la corsia, 306 core, scambio 1.919, semi 1, 2, 3. La migliore è quella con la mediana più bassa.
 4. **Si cambia** se la migliore batte `words-1` di almeno il 2% sui semi 1, 2, 3, **e** di nuovo di almeno il 2% sui semi 4, 5, 6, mai visti per lei (`words-1`: 2.046 / 2.097 / 2.082, già misurati). Il guadagno è uno solo: la mediana dei tre rapporti seme per seme (cicli di `words-1` diviso cicli della nuova), come in `../multi-fpga/gstack/03`.
