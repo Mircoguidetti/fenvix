@@ -268,12 +268,14 @@ void *fnxg_moves(const char *inputs, const char *clocks) {
 
 const char *fnxg_moves_why(void *m) { return ((Moves *)m)->why.c_str(); }
 
-// input k changed; same: to the value of the last tick; ticks: the number that came back -> the number of the change
+// input k changed; same: 1 if to the value of the last tick, + 2 at time 0 (there a bench gives its first values, in `initial` blocks
+// that all end before an edge runs: the first tick saw this value if it is the same); ticks: the number that came back -> the number of the change
 int fnxg_moves_change(void *mm, int k, int same, int ticks) {
     Moves &m = *(Moves *)mm;
     Moves::Input &x = m.inputs[k];
-    if (m.ticks != ticks && (x.edges & m.edges)) return m.race(x);
-    if (same && m.ticks && x.moved && x.kind != 'i')
+    bool first = same == 3 && m.ticks == 1 && x.kind != 'R';
+    if (m.ticks != ticks && (x.edges & m.edges) && !first) return m.race(x);
+    if ((same & 1) && m.ticks && x.moved && x.kind != 'i' && !first)
         return m.stop("the asynchronous reset " + x.name + " changes twice between two active edges of the clocks: the engine does not see a "
                       "pulse that no edge sees");
     x.moved = true;

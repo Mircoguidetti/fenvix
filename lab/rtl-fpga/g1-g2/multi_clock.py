@@ -398,7 +398,7 @@ def body(m, top, passed, outputs, copies, shown, given, checks, call, backdoor):
     # would lose the `<=` of the first
     # an input that no register reads at the edges of an instant can change there: for each one a bit for each edge that reads it
     readers, bit = m.readers(), {d: 2 * k + v for k, c in enumerate(names) for v, d in enumerate((c, c + '~'))}
-    masks = {n: -1 if n in ports or readers.get(n, ()) is None or not m.calendar or len(bit) > 62 else sum(1 << bit[d] for d in readers.get(n, ()))
+    masks = {n: -1 if n in ports or readers.get(n, ()) is None or len(bit) > 62 else sum(1 << bit[d] for d in readers.get(n, ()))
              for n in watched}
     kinds = ' '.join(('i' if n not in ports else 'r' if all(m.always_reset(x) for x in m.resets if x.port == n) else 'R') + f'{masks[n]}:{n}' for n in watched)
     r = [*(f'  import "DPI-C" function {x};' for x in MOVES),
@@ -410,7 +410,7 @@ def body(m, top, passed, outputs, copies, shown, given, checks, call, backdoor):
         r += [f'  reg [{widths[n] - 1}:0] fnx_s_{n} = 0; int fnx_m_{n} = 0, fnx_n_{n};',
               *([f'  event fnx_e_{n}; always @({n}) -> fnx_e_{n};'] if widths[n] > 1 else []),
               f'  always @({f"fnx_e_{n}" if widths[n] > 1 else f"edge {n}"}) begin',
-              f'    fnx_n_{n} = fnxg_moves_change(fnx_m, {k}, 32\'({n} === fnx_s_{n}), fnx_mt);', f'    if (fnx_n_{n} < 0) {why}',
+              f'    fnx_n_{n} = fnxg_moves_change(fnx_m, {k}, 32\'({{$realtime == 0, {n} === fnx_s_{n}}}), fnx_mt);', f'    if (fnx_n_{n} < 0) {why}',
               f'    fnx_m_{n} <= fnx_n_{n};', '  end']
     for k, x in enumerate(m.resets):
         r += [f'  bit fnx_a_{k} = 0;    // {x.edge} seen before the first tick']

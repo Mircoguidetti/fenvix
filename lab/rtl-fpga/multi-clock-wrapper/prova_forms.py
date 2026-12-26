@@ -37,6 +37,20 @@ MORE = {
     'force': (ONE.format(rst=0, rst_n=1) + D + '  initial begin #203 force dut.q = 8\'h55; #30 $finish; end\n', 'scritta da fuori'),
 }
 
+# the forms on chips/sel.v (gstack/06 and 07): an input that no register reads, and a bench that gives everything in one `initial`
+SEL = """  reg clk, rst_n; reg [7:0] d, pick; wire [7:0] y;
+  sel dut(.clk(clk), .rst_n(rst_n), .d(d), .pick(pick), .y(y));
+  watch w(.clk(clk), .rst_n(rst_n), .d(d), .pick(pick), .y(y));
+  always #5 clk = ~clk;
+"""
+INIT = '  initial begin clk = {clk}; rst_n = 0; d = 8\'h55; pick = 1; #12 rst_n = 1; #2000 $finish; end\n'
+SELS = {
+    'unread_eq': (SEL + INIT.format(clk=0) + '  always @(posedge clk) pick = pick + 1;\n' + D, None),
+    'read_eq': (SEL + INIT.format(clk=0) + '  always @(posedge clk) begin pick = pick + 1; d = d + 1; end\n', '`=`'),
+    'one_initial': (SEL + INIT.format(clk=1) + D, None),
+    'one_initial_0': (SEL + INIT.format(clk=1) + '  initial #0 d = 3;\n', '`=`'),
+}
+
 
 def watch_n5(chip):
     if chip is None:
@@ -55,6 +69,10 @@ def main(folder, only=''):
     ports = [('clk', 1), ('rst', 1), ('rst_n', 1), ('d', 8), ('q', 8), ('p', 8), ('s', 8)]
     for name, (text, word) in MORE.items():
         jobs.append((name, os.path.join(K.HERE, 'chips', 'mix.v'), 'mix', ['clk=2'], '`timescale 1ns/1ns\nmodule tb;\n' + text + 'endmodule\n' +
+                     K.watcher('watch', ports), (1,), word is not None, word or ''))
+    ports = [('clk', 1), ('rst_n', 1), ('d', 8), ('pick', 8), ('y', 8)]
+    for name, (text, word) in SELS.items():
+        jobs.append((name, os.path.join(K.HERE, 'chips', 'sel.v'), 'sel', ['clk=2'], '`timescale 1ns/1ns\nmodule tb;\n' + text + 'endmodule\n' +
                      K.watcher('watch', ports), (1,), word is not None, word or ''))
     if only:
         jobs = [j for j in jobs if j[0] in only.split(',')]

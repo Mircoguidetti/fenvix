@@ -232,6 +232,8 @@ def porte_da_verilog(file_v, top, more_edges=False):
     released = _released(cima[0], chip)
     if released:        # the engine and the FNX-IR have no z: with a pull-up in the bench the chip gives 1, the wrapper 0
         raise ErroreGuscio(f'output {", ".join(released)} can be z (tri-state): the wrapper always drives its outputs')
+    if more_edges:
+        _arrays_with_reset(chip, tipi)
     return porte, uscite_bloccanti(cima[0], moduli, more_edges), controlla_albero(chip, tipi), \
         {**internals(albero, top, tipi, packages, escaped), 'enums': enums, 'effects': effects(chip), 'declared': source_names(source),
          'initial': _initial_registers(cima[0], moduli),
@@ -918,6 +920,33 @@ def _unico(x):
 # riferimenti a una variabile: per nome (VARREF) o per nome gerarchico (VARXREF, `u.q`); il convertitore li conta tutti e
 # due (revisore gstack del giro 8)
 RIF = ('VARREF', 'VARXREF')
+
+
+def _arrays_with_reset(modules, types):
+    """A block with an asynchronous reset that writes an array: circt-verilog 1.165 makes a memory of it and forgets the reset, both the
+    values that it gives and that nothing is written while it is active, without a message (external reviewer of round 2, CRITICAL). The
+    random comparison sees it only if it happens to write the array. The arrays that stay registers are stopped by the converter."""
+    def is_array(t, seen=()):
+        n = types.get(t)
+        if not n or t in seen:
+            return False
+        if n['type'] == 'UNPACKARRAYDTYPE':
+            return True
+        below = [n.get('dtypep'), n.get('refDTypep'), *(x.get('dtypep') for x in _nodi(n.get('membersp'), ('MEMBERDTYPE',)))]
+        return any(is_array(x, (*seen, t)) for x in below if x)
+    variables = {v.get('addr'): v for m in modules for v in _nodi(m.get('stmtsp'), ('VAR',))}
+    for m in modules:
+        for block in _nodi(m.get('stmtsp'), ('ALWAYS',)):
+            edges = {(x.get('edgeType'), tuple(sorted(r.get('varp') for r in _nodi(x, RIF)))) for x in _nodi(block, ('SENITEM',))
+                     if x.get('edgeType') in ('POS', 'NEG', 'BOTH')}
+            if len(edges) < 2:
+                continue
+            for r in _nodi(block, RIF):
+                v = variables.get(r.get('varp'))
+                if r.get('access') in ('WR', 'RW') and (v is None or is_array(v.get('dtypep'))):
+                    raise ErroreGuscio(f'{m.get("name")}: the array {r.get("name")} is written in a block with an asynchronous reset: the converter '
+                                       f'forgets that reset for a memory (circt-verilog 1.165). Write the array in a block of its own with the clock '
+                                       f'only, or with a synchronous reset, or use one register for each element')
 
 
 def uscite_bloccanti(cima, moduli, more_edges=False):
@@ -2145,7 +2174,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     # declares only for the chip (round 37, MEDIUM)
     head = ['/* verilator lint_save */', *[f'/* verilator lint_off {x} */' for x in (
         'DECLFILENAME', 'BLKSEQ', 'PROCASSINIT', 'SIMILARNAME', 'REDEFMACRO', 'UNUSEDPARAM', 'UNUSEDSIGNAL',
-        'CMPCONST', 'UNSIGNED', *(['BLKANDNBLK'] if backdoor or multi else []), *(['MULTIDRIVEN'] if multi else []))]]     # CMPCONST, UNSIGNED: a comparison of cone.py
+        'CMPCONST', 'UNSIGNED', *(['BLKANDNBLK'] if backdoor or multi else []), *(['MULTIDRIVEN', 'SYNCASYNCNET'] if multi else []))]]     # CMPCONST, UNSIGNED: a comparison of cone.py
     # with a constant; BLKANDNBLK: an output changes with `<=` at an edge and with `=` when the bench writes its register
     if direttive is None:
         text = '\n'.join([*head, module]) + '\n'
