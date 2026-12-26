@@ -275,7 +275,7 @@ int fnxg_moves_change(void *mm, int k, int same, int ticks) {
     Moves::Input &x = m.inputs[k];
     bool first = same == 3 && m.ticks == 1 && x.kind != 'R';
     if (m.ticks != ticks && (x.edges & m.edges) && !first) return m.race(x);
-    if ((same & 1) && m.ticks && x.moved && x.kind != 'i' && !first)
+    if ((same & 1) && m.ticks && x.moved && x.kind != 'i')
         return m.stop("the asynchronous reset " + x.name + " changes twice between two active edges of the clocks: the engine does not see a "
                       "pulse that no edge sees");
     x.moved = true;

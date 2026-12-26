@@ -422,7 +422,10 @@ def body(m, top, passed, outputs, copies, shown, given, checks, call, backdoor):
         shown_by.setdefault(q, []).append(lambda v, w=w, n=n: f"{n} <= {w}'h{v:x};")
     r += ['  // The registers that an edge of a reset changes at once, the ones that the wrapper shows'] if m.resets else []
     for k, x in enumerate(m.resets):
+        # Verilator runs the block after the bench's process: if the reset is gone by then, the chip too woke up but took the other branch
         r += [f'  always @({x.edge}) begin',
+              stop('    ', f"{x.port} !== 1'b{0 if x.low else 1}", f'the asynchronous reset {x.port} is given and taken away in the same instant: the chip '
+                   f'sees its edge but not its value. Keep it at least one time unit'),
               f'    if (fnx_edges == 0) fnx_a_{k} = 1;', *(f'    {line(v)}' for q, v in x.registers for line in shown_by.get(q, ()))]
         if backdoor:
             r += [f'    fnx_p_{k} = 1; fnx_f_{k} = 1; fnx_r = fnx_r + 1; fnx_rd <= fnx_r;']

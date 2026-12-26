@@ -32,9 +32,9 @@ FAULTS = {
     'a clock made with <= is not seen':
         (C, ["if (m.steps == steps && c.next <= m.now)", "        if (c.next <= m.now)\n"], ["if (false)", "        if (false)\n"], 'g'),
     'a pulse of a reset is lost':
-        (C, "if (same && m.ticks && x.moved && x.kind != 'i')", "if (false)", 'd,pulse,pulse_low'),
+        (C, "if ((same & 1) && m.ticks && x.moved && x.kind != 'i')", "if (false)", 'd,pulse,pulse_low'),
     'an input changed with = before the tick is not seen':
-        (C, ["if (x.changes != changes && (x.edges & m.edges) && (later || x.kind == 'R'))", "if (m.ticks != ticks && (x.edges & m.edges))"],
+        (C, ["if (x.changes != changes && (x.edges & m.edges) && (later || x.kind == 'R'))", "if (m.ticks != ticks && (x.edges & m.edges) && !first)"],
          ["if (false)", "if (false)"], 'rise_eq,input_eq,h'),
     'the second edge of an instant loses the <= of the first':
         (M, "*(f'      {x}' for x in [*shown, *given])]\n    else:", "]\n    else:", 'e'),
@@ -50,6 +50,10 @@ FAULTS = {
         (M, "sum(1 << bit[d] for d in readers.get(n, ()))", "0", 'h'),
     'an output written by the bench is not seen':
         (M, "fnx_edges_done <= fnx_edges;', *(f'      {x}' for x in checks),", "fnx_edges_done <= fnx_edges;',", 'force'),
+    'a reset given and taken away in the same instant is not seen':
+        (M, "f\"{x.port} !== 1'b{0 if x.low else 1}\"", "'0'", 'no_length,no_length_high'),
+    'a pulse of a reset is lost when time stands still':
+        (C, "if ((same & 1) && m.ticks && x.moved && x.kind != 'i')", "if ((same & 1) && m.ticks && x.moved && x.kind != 'i' && !first)", 'orders sel'),
     'by name, a reset does not reach the engine':
         (M, "f'        if (fnxg_{top}_reset(fnx_g, {k}) != 0)", "f'        if (0)", 'names'),
     'by name, a write under an active reset is accepted':
@@ -79,6 +83,11 @@ def one(folder, name):
         r = subprocess.run([sys.executable, '-I', os.path.join(K.HERE, 'prova_eval.py'), os.path.join(d, 'run'), what.split()[1]], env=env, capture_output=True, text=True)
         rows = [x for x in r.stdout.split('\n') if x.startswith('WRONG')]
         return f'seen: {name}: {rows[0][:200]}' if rows else f'WRONG {name}: not seen; {r.stdout[-300:]}{r.stderr[-300:]}'
+    if what.startswith('orders'):
+        r = subprocess.run([sys.executable, '-I', os.path.join(K.HERE, 'prova_orders.py'), os.path.join(d, 'run'), '300', what.split()[1]], env=env,
+                           capture_output=True, text=True)
+        rows = [x for x in r.stdout.split('\n') if x.startswith('WRONG')]
+        return f'seen: {name}: {rows[0][:300]}' if rows else f'WRONG {name}: not seen; {r.stdout[-300:]}{r.stderr[-300:]}'
     if what == 'names':
         r = subprocess.run([sys.executable, '-I', os.path.join(K.HERE, 'fuzz_multi.py'), os.path.join(d, 'run'), NAMES, '200', 'names'], env=env,
                            capture_output=True, text=True)

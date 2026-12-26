@@ -28,6 +28,9 @@ MORE = {
     'input_after_0': (ONE.format(rst=0, rst_n=1) + '  always @(posedge clk) begin #0 d = d + 3; end\n', '`=`'),
     'pulse': (ONE.format(rst=0, rst_n=1) + D + '  initial begin #201 rst = 1; #1 rst = 0; end\n', 'twice'),
     'pulse_low': (ONE.format(rst=0, rst_n=1) + D + '  initial begin #203 rst_n = 0; #1 rst_n = 1; end\n', 'twice'),
+    # gstack/09: the falling edge of the clock comes in the instant of the reset, so the wait ends at once
+    'no_length': (ONE.format(rst=0, rst_n=0) + D + '  initial begin repeat (2) @(negedge clk); rst_n = 1; #50 rst_n = 0; @(negedge clk) rst_n = 1; end\n', 'same instant'),
+    'no_length_high': (ONE.format(rst=0, rst_n=1) + D + '  initial begin repeat (2) @(negedge clk); #50 rst = 1; @(negedge clk) rst = 0; end\n', 'same instant'),
     'declared_1': (ONE.format(rst=1, rst_n=1) + D + '  initial #42 rst = 0;\n', 'from its declaration'),
     'falls_early': (ONE.format(rst=0, rst_n=1) + D + '  initial begin #2 rst_n = 0; #30 rst_n = 1; end\n', 'falls before'),
     # gstack/03: an input that answers the outputs goes back to the value it had
