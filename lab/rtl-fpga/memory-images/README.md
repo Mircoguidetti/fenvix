@@ -59,7 +59,8 @@ the graft; WORK is the folder of `prove_circuits.py`, `uvm.py`, `lane.py` and `s
    `contratti/CL.md`, in 6). On the grafted tree the whole `github/run.txt` of that folder again, with `python make_rtl.py` before it to take the new files, then
    the same command in the graft itself: never before the tests have passed. Who works on that circuit at that moment goes first.
 5. Before patch 7: `opening.py` must pass. A file that is not in `proofs/paths.txt` is a new path: it needs a line, with its proof. The tree of today needs the lines of `ported/paths.txt` too:
-   `opening.py --more ported/paths.txt`; at the graft of patch 7 they move to `proofs/paths.txt`.
+   `opening.py --more ported/paths.txt`; at the graft of patch 7 they move to `proofs/paths.txt`. New files keep coming: `--scan` alone takes a few seconds, on a
+   tree made with `build_tree.py FOLDER --at COMMIT --front --only 7 --patches ported`.
 
 | Patch | Owner | Proof, and what it must say |
 | --- | --- | --- |

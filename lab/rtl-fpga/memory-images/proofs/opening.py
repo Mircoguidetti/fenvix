@@ -9,7 +9,8 @@ WORK: the folder left by prove_circuits.py on TREE. BASE: the same files before 
    - open: it says so (`images=True`, `take_images`, `memories_with_images`, ...). It needs a line in paths.txt with the proofs that run it.
    - aside: it goes around the doors: a reader or a class of its own, the private fields, a write straight into a memory. It needs a line in
      paths.txt with a proof, or `never:` and the reason why it can never run an image.
-   A file without its line, a line without its file, or a file that has changed class is an error.
+   A file without its line, a line without its file, or a file that has changed class is an error. The search goes by words (OPEN, CLOSED, ASIDE below): it is
+   a help for who writes a new file, not a guarantee. It does not see who only counts the lines of a circuit with words of its own (fase2/analisi, lr10-fnxir).
 2. The proofs named in paths.txt run rom_reg.sv through those files: 68, 51, 34, 17 with the contents of the source, 1, 2, 3, 4 with an image given by
    name, or a stop with the message about images. With 1 and 2 FPGAs, from files and from objects, and on a program compiled by BASE. The tests of the owners
    that are open (`tests_...`, `v4`) run on small circuits and programs of their own.
@@ -29,8 +30,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = r'\.(py|c|cc|cpp|h|hpp|sh)$'
 OPEN = r'images=True|take_images|memories_with_images|load_image|fnxm_carica_images|with_images\(|fnxrt_image|program_images|import images\b|IMMAGINI\b|take_away_images'
 CLOSED = r'''\bleggi_testo\(|\bfnx2?\.Fnx|\bProgramma\(|da_file\(|\.mems\b|\.memorie\b|\bfnxm_carica\b|\bfnxrt_load\b|fnx_da_testo\(|\bcompila\.compila\(|import (fnx2?|modello_rif|modello_v4|modello_v5|compila\w*)\b'''
-ASIDE = (r'(?m)^ *class (Fnx|Programma|Program|Interprete|Macchina)\b', r"""startswith\(["']fnxir|(==|!=|\bin) *\(? *["']fnxir["' ]|["']fnxir [0-9]""", r"""["']isa["']\]? *(!=|==|not in|in |:)|["']isa["'], *[0-9]|\bisa *(!=|==) *[0-9]""", r'\bFNXM [0-9%]|"FNXM"',
-         r'\._mems\b|\b(self|p|prog)\._memorie\b', r'fnxp\.json', r"""\.M\[[^\]]*\](\[[^\n=]*\])? *= |scrivi_mem\w*\(|\bscrivi_m\(|deposita\(|ripristina\(|_deposit\(""")
+# uvm_hdl_deposit is the function of UVM: it reaches the engine only through g1-g2/guscio_comune.cpp, which has its line
+ASIDE = (r'(?m)^ *class (Fnx|Programma|Program|Interprete|Macchina)\b', r"""startswith\(["']fnxir|(==|!=|\bin) *\(? *["']fnxir["' ]|["']fnxir [0-9]""", r"""["']isa["']\]? *(!=|==|not in|in |:)|["']isa["'], *[0-9]|\bisa *(!=|==) *[0-9]""", r"""\bFNXM [0-9%]|["']FNXM["']|["']OPS["' ]""",
+         r'\._mems\b|\b(self|p|prog)\._memorie\b', r'fnxp\.json', r"""\.M\[[^\]]*\](\[[^\n=]*\])? *= |scrivi_mem\w*\(|\bscrivi_m\(|deposita\(|ripristina\(|(?<!uvm_hdl)_deposit\(""")
 
 VALUES = '{0}source {1} 68 51 34 17\n' * 2 + '{0}second {1} 1 2 3 4\n' * 2
 # proof: the command, and what it must say
@@ -47,6 +49,8 @@ PROOFS = {
     'uvm1': (['uvm.py', '{tree}', '{work}', '1'], '"errors": []'),
     'uvm2': (['uvm.py', '{tree}', '{work}', '2'], '"errors": []'),
     'host': (['host.py', '{tree}', '{work}'], '"errors": {}'),
+    'host4': (['-c', "import subprocess, sys; d = '{tree}/lab/rtl-fpga/host-v4'; subprocess.run(['make', '-s', '-C', d, 'build/tests.so'], check=True); "
+               "sys.exit(subprocess.run([sys.executable, d + '/tests/loader.py', '--only', 'images', '--programs', '3']).returncode)"], 'images   refused: '),
     'stops': (['stops.py', '{tree}', '{base}', '{work}'], '"errors": []'),
 }
 
@@ -143,7 +147,8 @@ def main():
     kinds = [k for k, _w in found.values()]
     print(f'{len(found)} paths: {kinds.count("closed")} closed, {kinds.count("open")} open, {kinds.count("aside")} aside; {len(wrong)} wrong', *wrong, sep='\n  ')
     if not a.scan:
-        order = [*([['batches']] if any('batches' in x.split() for _k, x in table(a.more).values()) else []), ['values1', 'values2', 'circuits', 'v4'], ['uvm1', 'uvm2'], ['lane', 'host'], ['tests_compiler', 'tests_v5', 'tests_lane']]          # the proofs of a list write in the same folder
+        named = {n for _k, x in table(a.more).values() for n in x.split()}
+        order = [*([n] for n in ('batches', 'host4') if n in named), ['values1', 'values2', 'circuits', 'v4'], ['uvm1', 'uvm2'], ['lane', 'host'], ['tests_compiler', 'tests_v5', 'tests_lane']]          # the proofs of a list write in the same folder
         with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
             results = [x for xs in pool.map(lambda names: [(n, *run(n, a)) for n in names], order) for x in xs]
         results.append(('stops', *run('stops', a)))                                                # it uses what the others leave
