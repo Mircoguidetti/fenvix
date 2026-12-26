@@ -12,7 +12,7 @@ import faults  # noqa: E402
 CORE = os.path.join('..', '..', 'runtime-host', 'src', 'program.c')
 WORDS = [os.path.join(HERE, 'words.py'), '--processes', '1', '--only']
 faults.TESTS = {'words': [*WORDS, 'good', 'sizes', 'limits', 'machine', '--programs', '16', '--compiled', '4'],
-                'rules': [*WORDS, 'rules', '--programs', '12', '--compiled', '0'],
+                'rules': [*WORDS, 'rules', '--programs', '24', '--compiled', '0'],
                 'broken': [*WORDS, 'broken', '--programs', '24', '--compiled', '0', '--broken', '500'],
                 'runs': [os.path.join(HERE, 'runs5.py'), '--sequences', '40', '--processes', '1', '--one'],
                 'cl': [os.path.join(HERE, 'cl_lane.py'), '--sequences', '1', '--first', '1', '--steps', '2', '--processes', '1', '--one']}
@@ -43,11 +43,10 @@ faults.FAULTS = [
     ('K5 the field does not matter', 'words', 'flight.c', 'r / V4_LANE_BANK) * 8 + k, r}', 'r / V4_LANE_BANK) * 8, r}'),
     ('K6 after the period', 'rules', 'check.c', 'NEED((fast && i->op == OP_NOP) || out + h <= p->vcpl,', 'NEED(fast || out + h <= p->vcpl,'),
     ('K6 the latency of the lane', 'words', 'check.c', 'const int64_t out = t + (fast ? p->Lf : p->L);', 'const int64_t out = t + p->L;'),
-    ('K7 the banks of the ports', 'rules', 'check.c', 'NEED(!fast && rd < V4_LANE_PORTS * V4_LANE_BANK,', 'NEED(!fast,'),
     ('K7 the lane to itself', 'rules', 'check.c', 'NEED(!fast && rd < V4_LANE_PORTS * V4_LANE_BANK,', 'NEED(rd < V4_LANE_PORTS * V4_LANE_BANK,'),
     ('K7 an FPGA without the lane', 'rules', 'check.c', 'NEED(b < p->cores + !!p->fast && (to = v4_core(p, f, b))->exists,', 'NEED(b < p->cores + !!p->fast && ((to = v4_core(p, f, b))->exists || b == p->cores),'),
     ('K8 a port of the lane', 'rules', 'check.c', 'MUST(fresh, "FPGA %u: two messages arrive together', 'MUST(fresh || b == p->cores, "FPGA %u: two messages arrive together'),
-    ('K8 the network and the lane together', 'broken', 'check.c', 'b << 2) | f << 13 | 3, &fresh));\n  MUST', 'b << 2) | f << 13, &fresh));\n  MUST'),
+    ('K8 the network and the lane together', 'rules', 'check.c', 'b << 2) | f << 13 | 3, &fresh));\n  MUST', 'b << 2) | f << 13, &fresh));\n  MUST'),
     ('K8 the eight ports are one', 'words', 'check.c', '1u << 16 | rd / V4_LANE_BANK << 2', '1u << 16'),
     ('K9 a second write on its way', 'rules', 'flight.c', 'MUST((*w)[k - 1].seen <= (*w)[k].t,', 'MUST(1,'),
     ('K9 a read too early', 'rules', 'flight.c', 'MUST(!last || last->seen <= x.t,', 'MUST(1,'),
@@ -58,7 +57,7 @@ faults.FAULTS = [
     ('K10 a carry of the period before', 'broken', 'flight.c', '(last && last->carry)', '(!last || last->carry)'),
     ('K11 a constant', 'rules', 'check.c', 'NEED(!(to->what[rd] & P_CONSTANT),', 'NEED(fast || !(to->what[rd] & P_CONSTANT),'),
     ('K12 two XSENDs in a cycle', 'rules', 'check.c', 'MUST(l->core.x[k - 1].t < l->core.x[k].t,', 'MUST(1,'),
-    ('K12 a slot written twice', 'broken', 'check.c', 'NEED(!*s, "a slot written twice");', 'NEED(fast || !*s, "a slot written twice");'),
+    ('K12 a slot written twice', 'rules', 'check.c', 'NEED(!*s, "a slot written twice");', 'NEED(fast || !*s, "a slot written twice");'),
     ('K13 the fingerprint of the file', 'rules', CORE, 'if (n % 16 || strcmp(s, hex)) return INVALID("the file of the lane', 'if (n % 16) return INVALID("the file of the lane'),
     ('K13 two lanes', 'rules', CORE, 'if (m->lane[f]) return', 'if (0) return'),
     ('K13 a hole between two programs', 'rules', CORE, 'if (i != expected || k > rt->nlane - expected)', 'if (k > rt->nlane - expected)'),
@@ -69,10 +68,7 @@ faults.FAULTS = [
     ('isa 105', 'rules', CORE, 'if (isa == 105) return', 'if (0) return'),
     ('isa 6', 'rules', CORE, 'if (isa != 4 && isa != 5 && isa != 104)', 'if (isa != 4 && isa != 5 && isa != 6 && isa != 104)'),
     # the names
-    ('a register over 2047 in a core', 'broken', CORE, 'here ? LANE_REGISTERS : m->R', 'm->lane ? LANE_REGISTERS : m->R'),
-    ('a name in a lane that is not there', 'broken', CORE, 'if (here ? !m->lane[v[0]] : ', 'if (here ? 0 : '),
     ('registers of the lane up to 2047', 'words', CORE, 'here ? LANE_REGISTERS : m->R', 'm->R'),
-    ('a lane left from another program', 'words', 'backend.c', '  v->lane = NULL;                               /* another program must not find the lane of this one */\n  v->nlane = 0;\n', ''),
     # the writes
     ('the length of a slot', 'words', 'image.c', '= q->slot[s].n;', '= q->slot[s].n + 1;'),
     ('the lengths of an FPGA without the lane', 'words', 'image.c', 'if (!e && v->size.LF) e = write_lane', 'if (!e && v->size.LF && p->lane[f].core.exists) e = write_lane'),
@@ -92,7 +88,10 @@ faults.FAULTS = [
     ('the batches: the lane counted at s + Lf', 'words', 'check.c', 'if (t + p->L > *last) *last = t + p->L;', 'if (t + p->Lf > *last) *last = t + p->Lf;'),
     ('the collection: without the values of the lane', 'words', 'image.c', '  for (uint32_t c = 0; c <= p->cores; c++) {\n    const struct core *q', '  for (uint32_t c = 0; c < p->cores; c++) {\n    const struct core *q'),
 ]# Not in the list, because nobody could see them: each of these is looked at twice, by the core of the host program and by check.c, and the outcome is the same:
-# NX x NY over 2,047; the number of slots; a program past the end of the file.
+# NX x NY over 2,047; the number of slots; a program past the end of the file; a name over register 2,047 of a core, or in a lane that is not there (these two
+# the tests of the core, `run_tests.py lane`, do see).
+# And `v->lane = NULL` at the end of program(): the core gives the lane again before every program of isa 5; it is there for who would forget.
+# And the bank of the ports for a SEND of a core to the lane (K7): in an instruction of a core `rd` has 11 bits, so it cannot say another one.
 
 if __name__ == '__main__':
     sys.exit(faults.main())

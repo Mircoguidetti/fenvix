@@ -77,14 +77,14 @@ def timed(words):
     return K.srotola(listing(words))[0]
 
 
-def untimed(some):
+def untimed(some, code=coded, u=dict(u=0)):
     out, t = [], 0
     for at, n, v in sorted(some, key=lambda x: x[0]):
         if at > t:
-            out.append(('NOP', dict(n=at - t, u=0)))
+            out.append(('NOP', dict(n=at - t, **u)))
         out.append((n, v))
         t = at + 1
-    return coded(out)
+    return code(out)
 
 
 def rules(doc, words, data, r):
@@ -144,6 +144,9 @@ def rules(doc, words, data, r):
         yield other('K13 seven slots', posti=c['posti'][:7])
         yield other('K13 nine slots', posti=[*c['posti'], [sum(c['posti'][7]), 0]])
         yield other('K13 slots in another order', posti=[[1, 1], *c['posti'][1:]])
+        empty = [s for s in range(8) if not c['posti'][s][1]]
+        if empty:                                               # its place in the file says nothing, and must be right all the same
+            yield other('K13 an empty slot in another place', posti=[[a + (s == empty[0]), n] for s, (a, n) in enumerate(c['posti'])])
         yield raw('K13 a bit over the 72', lambda c, s: c['posti'][s].__setitem__(0, c['posti'][s][0] | 1 << 72 + r.randrange(56)))
         yield raw('K2 a code that is not there', lambda c, s: c['posti'][s].__setitem__(0, r.choice([21, 22, 25, 29, 31]) << 67))
         nop = K.codifica(V5.TAB, 'NOP', n=1, u=0)
@@ -241,10 +244,105 @@ def rules(doc, words, data, r):
                 yield fields('a memory in the lane', memorie=dict(m=dict(fpga=f, core=base, base=0, w=16, parole_per_voce=1, profondita=1)))
                 break
         yield fields('a mailbox in the lane', lotti=[dict(z, voci=[dict(y, posti=[[base, 0]]) if 'posti' in y else y for y in z['voci']]) for z in doc['lotti']])
+    if some:
+        yield from rules_of_cores(doc, words, data, some, r)
     without = sorted(set(range(doc['F'])) - {c['fpga'] for c in some})
     if without and doc['registri']:
         n, x = sorted(doc['registri'].items())[0]
         yield fields('a place in a lane that is not there', registri=dict(doc['registri'], **{n: dict(x, padrone=[[without[0], base, 5]])}))
+
+
+def rules_of_cores(doc, words, data, some, r):
+    """the same, for what the cores and the lane do together; each one breaks that rule and, if it can, no other"""
+    base, L, Lf, Sc, NX, NY = doc['NX'] * doc['NY'], doc['L'], doc['Lf'], doc['Sc'], doc['NX'], doc['NY']
+    ISA = Q.MV.ISA
+    named = {tuple(q) for x in doc['registri'].values() for p in (x['padrone'], *x['copie']) for q in p} | {tuple(q) for x in doc['uscite'].values() for q in x['parole']}
+    lanes = {c['fpga']: c for c in some}
+
+    def change(what, f, where=None):
+        """f(FPGA, {core: its instructions}, those of the slots) changes them; False or an exception: this program has no place for it"""
+        some_f = r.choice(sorted(lanes) if where is None else where)
+        cores = {c: K.srotola([ISA.decodifica(V5.TAB4, w) for w in ws])[0] for (g, c), ws in words.items() if g == some_f}
+        slots = [timed(p) for p in lanes[some_f]['posti']] if some_f in lanes else [[] for _ in range(8)]
+        try:
+            if f(some_f, cores, slots) is False:
+                return None
+            new = [dict(c, posti=[untimed(x) for x in slots]) if c['fpga'] == some_f else c for c in some]
+            code = {**words, **{(some_f, c): untimed(x, lambda y: [ISA.codifica(V5.TAB4, n, **v) for n, v in y], {}) for c, x in cores.items()}}
+        except (K.Errore, ISA.ErroreISA, AssertionError, IndexError, ValueError):       # no place for it
+            return None
+        d, b = Q.with_lanes(doc, new)
+        return what, d, code, b
+
+    def free(x, t):
+        return t >= 0 and all(y[0] != t for y in x)
+
+    def unused(f, cores, slots, bank):
+        """a register of the lane that nobody uses"""
+        used = {q for x in slots for _t, _n, v in x for k, q in v.items() if k in ('rd', 'a', 'b', 'c', 'd')} | {v['rd'] for x in cores.values() for _t, n, v in x if n == 'SEND' and v['core'] == base}
+        used |= {a for a, _v in lanes[f]['init']} | {q for g, c, q in named if (g, c) == (f, base)} if f in lanes else set()
+        return r.choice([x for x in range(256 * bank, 256 * bank + 256) if x not in used])
+
+    def network(f, cores, slots, c):
+        """the same for the part of the network of a core"""
+        used = {q for _t, _n, v in cores[c] for k, q in v.items() if k in ('rd', 'a', 'b', 'c', 'd')} | {v['rd'] for x in [*cores.values(), *slots] for _t, n, v in x if n == 'SEND' and v['core'] == c}
+        used |= {a for k in doc['core'] if (k['fpga'], k['core']) == (f, c) for a, _v in k['init']} | {q for g, h, q in named if (g, h) == (f, c)}
+        return r.choice([x for x in range(1792, 2048) if x not in used])
+
+    def nobody(_f, cores, _slots):
+        c = r.choice(sorted(cores))
+        t = r.randrange(doc['vcpl'] - L - Sc - 1)
+        if not free(cores[c], t):
+            return False
+        cores[c].append((t, 'SEND', dict(core=base, rd=r.randrange(2048), a=0, u=0)))
+    without = sorted({f for f, _c in words} - set(lanes))
+    if without:
+        yield change('K7 to a lane that is not there', nobody, without)
+
+    def port(f, cores, slots):
+        x = [(t, v['rd'] // 256) for y in cores.values() for t, n, v in y if n == 'SEND' and v['core'] == base]
+        t, b = r.choice(x)
+        c = r.choice([c for c in sorted(cores) if free(cores[c], t)])
+        cores[c].append((t, 'SEND', dict(core=base, rd=unused(f, cores, slots, b), a=0, u=0)))
+    yield change('K8 two messages at a port of the lane', port)
+
+    def both(f, cores, slots):
+        t, b = r.choice([(t, v['core']) for y in slots for t, n, v in y if n == 'SEND'])
+        c = r.choice(sorted(cores))
+        t += Lf + Sc - L - ((b % NX - c % NX) % NX + (b // NX - c // NX) % NY)      # it arrives with the one of the lane
+        if not free(cores[c], t):
+            return False
+        cores[c].append((t, 'SEND', dict(core=b, rd=network(f, cores, slots, b), a=0, u=0)))
+    yield change('K8 the network and the lane together', both)
+
+    def again(f, cores, slots):
+        q = r.randrange(8)
+        x = unused(f, cores, slots, 8 + q)
+        t = r.choice([t for t in range(doc['vcpl'] - Lf - 1) if free(slots[q], t) and free(slots[q], t + 1)])
+        slots[q] += [(t, 'SET', dict(rd=x, v=1, u=0)), (t + 1, 'SET', dict(rd=x, v=2, u=0))]
+    yield change('K9 written again too early', again)
+
+    def early(f, cores, slots):
+        x = [(t + L + Sc, v['rd']) for y in cores.values() for t, n, v in y if n == 'SEND' and v['core'] == base]
+        t, a = r.choice(x)
+        q = r.choice([q for q in range(8) if free(slots[q], t)])
+        slots[q].append((t, 'ADD', dict(rd=unused(f, cores, slots, 8 + q), a=a, b=a, u=0)))
+    yield change('K9 an arrival read a cycle too early', early)
+
+    def later(_f, _cores, slots):
+        x = [(q, y) for q in range(8) for y in slots[q] if y[1] == 'XSEND']
+        q, (t, n, v) = r.choice(x)
+        slots[q].append((r.choice([u for u in range(t + 1, doc['vcpl'] - Lf) if free(slots[q], u) and all(free([y for y in z if y[1] == 'XSEND'], u) for z in slots)]), n, v))
+
+    def together(_f, _cores, slots):
+        x = [(q, i) for q in range(8) for i, y in enumerate(slots[q]) if y[1] == 'XSEND']
+        (q, i), (p, k) = r.sample(x, 2)
+        t = slots[p][k][0]
+        if q == p or not free(slots[q], t):
+            return False
+        slots[q][i] = (t, *slots[q][i][1:])
+    yield change('K12 a slot written again later', later)
+    yield change('K12 an XSEND moved to the cycle of another', together)
 
 
 def limits(doc, words, data, lim):
@@ -450,6 +548,7 @@ def machine(first):
                     done.append(False)
                     if e.code != lib.EMEMORY:
                         fail(f'request {n} of memory refused: {e.code} {e.text}')
+                        return bad                              # with a library that refuses the program it would never end
                 cases += 1
             if all(done):
                 break
