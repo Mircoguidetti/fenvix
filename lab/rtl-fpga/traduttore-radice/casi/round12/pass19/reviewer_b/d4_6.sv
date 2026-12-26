@@ -1,0 +1,4 @@
+
+interface axi #(parameter W = 8); logic [W-1:0] d; logic v; logic r; modport m(output d, v, input r); modport s(input d, v, output r); endinterface
+module skid #(parameter W = 8)(input clk, input rst, axi.s i, axi.m o); logic [W-1:0] b; logic f; assign i.r = !f; assign o.v = i.v | f; assign o.d = f ? b : i.d; always_ff @(posedge clk) if (rst) f <= 0; else if (i.v && i.r && !o.r) begin f <= 1; b <= i.d; end else if (o.r) f <= 0; endmodule
+module t_axi(input clk, input rst, input [15:0] d, input v, r, output [15:0] y1, output y2, output [15:0] e1, output e2, output rr); axi #(16) a[3](); assign a[0].d = d, a[0].v = v, rr = a[0].r, a[2].r = r, y1 = a[2].d, y2 = a[2].v; for (genvar g = 0; g < 2; g++) begin : s skid #(16) k(.clk, .rst, .i(a[g]), .o(a[g+1])); end assign e1 = y1; assign e2 = y2; endmodule

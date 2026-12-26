@@ -1,0 +1,1 @@
+module s2 #(parameter N = 16)(input clk, input [N-1:0][7:0] a, b, output logic [N-1:0][N-1:0][19:0] c); logic [7:0] ra [N][N], rb [N][N]; always_ff @(posedge clk) for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) begin ra[i][j] <= j == 0 ? a[i] : ra[i][(j+N-1)%N]; rb[i][j] <= i == 0 ? b[j] : rb[(i+N-1)%N][j]; c[i][j] <= c[i][j] + ra[i][j] * rb[i][j]; end endmodule

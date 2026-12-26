@@ -62,7 +62,7 @@ class Sense:
     """one signal that starts processes. now: its node in Moment.resolve form is worked out at every moment; was: its value at the moment before"""
 
     def __init__(self, kind, node, condition, index):
-        self.kind, self.node, self.condition, self.index, self.level = kind, node, condition, index, False
+        self.kind, self.node, self.condition, self.index, self.level = kind, node, condition, index, False; self.risks = []   # risks: as in Runner, of its condition too
         self.nodes = [x for x in (node, condition) if x is not None]   # all that decides if the processes start
 
 
@@ -182,8 +182,8 @@ class Netlist:
         if slow: out.append((f"a latch that closes when more than one clock moves: what it keeps depends on which one comes first: {first(self.names[v] for v in slow)}", slow))
         if close: out.append((f"a latch in the same vector as the signal that closes it: Verilator may put them in one variable, go around twice and keep a passing value: {first(self.names[v] for v in close)}", close))
         if self.looped: out.append((f"a loop of logic that keeps a value: when two of its signals change together, the value that stays depends on which wire is worked out first: {first(self.names[v] for v in self.looped)}", self.looped))
-        late = {v for p in self.initial[self.statics:] for v in self.written(p.node)}; tried = {}; still = {v for v in late if v in self.by_variable and self.fixed(v, tried)}
-        if still: out.append((f"a variable with a value from an `initial` and another one from logic that never changes: Verilator may run the `initial` as the last: {first(self.names[v] for v in still)}", still))
+        late = {v for p in self.initial[self.statics:] for v in self.written(p.node)}; tried = {}; still = {v: x for v in late if v in self.by_variable and (x := self.fixed(v, tried))}
+        if still: out.append((f"a variable with a value from an `initial` and another one from logic that never changes: Verilator may run the `initial` as the last: {first(self.names[v] for v in still)}", {v for v, x in still.items() if x == "sure"}))
         if self.divided:
             at = lambda p: {f"line {x.split(',')[1].split(':')[0]}" for x in self.places(p) if x and "," in x}   # noqa: E731
             out.append((f"a division of 0 by 0, or of the smallest number by -1, that Verilator works out in more than one way: {first(self.divided)}", written(p for p in everybody if at(p) & self.divided)))
@@ -203,6 +203,8 @@ class Netlist:
             what = {"divs": "the smallest number divided by -1, at least one of the two never changing: Verilator may work it out by itself and give it back, with -O0 it is 0", "sel": "bits read past the end of a vector, at a position that never changes: Verilator works them out by itself, with -O0 it reads what lies beyond",
                     "zero": "a division by a 0 that never changes: Verilator may work it out by itself, and then all that is made from it in the same expression is 0, with -O0 only the division is"}[kind]
             out.append((f"{what}: {first({x for x, _ in found})}", set().union(*(vs for _, vs in found)), {"only with -O0"}))
+        mine = [(p, n) for p in self.edge if p.runner and p.runner.samples for m in walk(p.node) if m["type"] == "LOOP" for n in walk(m) if n["type"] == "SAMPLED" and self.written(n, "RD") & self.written(m)]
+        if mine: out.append((f"$sampled of something that has in it a variable that its loop writes (`for (...) q[i] <= $sampled(a[i])`): here it is the value from before the process, a Verilator that unrolls the loop takes the one of each round: {first({place(n) for _, n in mine})}", written(p for p, _ in mine)))
         whole = {place({"loc": x}) for x in self.smallest}
         if whole: out.append((f"a division with a sign, of numbers that change: the smallest number divided by -1 is 0 for Verilator and here, for the standard it is the smallest number again: {first(whole)}", set()))
         tables = {x: models for x in self.smallest if x in at and (models := self.tree.gone(x, True))}
@@ -276,11 +278,12 @@ class Netlist:
         return [(*x, None)[:3] for x in out] + [(x, written(ps), None) for x, ps in sorted(texts.items(), key=lambda x: x[0])]
 
     def fixed(self, v, tried):
-        """some bits of a wire never change, as far as many values of what they are made of can say, and they are not worth what the `initial` has given them"""
+        """some bits of a wire never change, as far as many values of what they are made of can say, and they are not worth what the `initial` has given them: "sure", or "maybe" if that is said only by values
+        tried out on something that this translator does not know how to go back through (a multiplication, a memory): then it explains nothing"""
         g = self.g
         for low, w in {x for p in self.by_variable[v] if p.runner for x in p.runner.writes.get(v, ())}:
             try: x = self.free.resolve(g.make("ref", w, (), (v, low)))
-            except (Stop, Loop): return False   # nobody reads it, or the translation would have stopped
+            except (Stop, Loop): return None   # nobody reads it, or the translation would have stopped
             at = low + w
             for y in g.nodes[x][2] if g.nodes[x][0] == "concat" else (x,):
                 at -= g.width(y)
@@ -299,8 +302,8 @@ class Netlist:
                             r = random.Random(n); bit = r.choice([m for m in range(g.width(y)) if (k ^ began) & same & 1 << m]); known, leaf = {}, g.aimed(y, ~k & 1 << bit, 1 << bit, r).__getitem__
                         x = g.compute(y, known, leaf); k = x if n == 0 else k; same &= ~(x ^ k)
                         if not (k ^ began) & same: break
-                if (k ^ began) & same: return True
-        return False
+                if (k ^ began) & same: hard = k is None or bits > MAX_SURE and any(g.nodes[i][0] in ("mul", "divu", "divs", "modu", "mods", "memr") or g.nodes[i][0] in ("shl", "shru", "shrs") and g.value(g.nodes[i][2][1]) is None for i in known); return "maybe" if hard else "sure"
+        return None
 
     def notes(self): return [x for x, *_ in self.remarks()]
 
@@ -332,20 +335,24 @@ class Netlist:
         left = count(self.tree); lost = {k for k, n in count(plain).items() if n > left[k]}; early = standard.still(self.tree)   # early: what neither of the two trees has any more
         if not lost and not early: return {}
         other = self.plainest(); out = {}
-        for kind, at, where, read in early:
+        there = {}   # {place: the statements that have something of it}
+        for n in (n for a in plain.active for n in a.get("stmtsp", [])) if early else ():
+            for x in {x.get("loc") for x in walk(n)}: there.setdefault(x, []).append(n)
+        for kind, at, around, read in dict.fromkeys(early):   # the copies of a module, or of a `generate`, have the same place
             if not all(self.never_moves(x, kind == "zero" and len(read) == 1) for x in read): continue
-            for vs in [self.carried(n) for a in plain.active for n in a.get("stmtsp", []) if any(x.get("loc") == where for x in walk(n))]: out.setdefault(kind, []).append((at, vs))
+            for n in next((there[x] for x in around if x in there), ()): out.setdefault(kind, []).append((at, self.carried(n)))
         if other is None:   # not known: it may be any of them
             for a in plain.active:
                 for n in a.get("stmtsp", []):
-                    for x in walk(n):
+                    for x in (x for y in (n, *plain.senses(a)) for x in walk(y)):
                         if (x["type"], x.get("loc")) not in lost: continue
                         kinds = ["sel"] if x["type"] == "SEL" else ["divs"] * (x["type"] == "DIVS") + ["zero"]
                         for kind in kinds: out.setdefault(kind, []).append((place(x), self.carried(n)))
             return {k: x for k, x in out.items() if x}
         g, ours = other.g, {n: v for v, n in self.names.items()}; standard.cuts(self.tree); wide = {}   # wide: the bits that are read, before Verilator keeps only those that somebody needs
-        for x in walk(self.tree.wide.root):
-            for y in walk(x["lsbp"][0]) if x["type"] == "SEL" and number(x["lsbp"][0]) is None else (): wide[y["loc"]] = max(wide.get(y["loc"], 0), self.tree.wide.shape(x["dtypep"]).width)   # what is written as the position is the only thing that Verilator leaves in its place
+        chosen = [x for x in walk(self.tree.wide.root) if x["type"] == "SEL" and number(x["lsbp"][0]) is None]; inner = {id(y) for x in chosen for y in standard.chain(x)}   # g[i][j]: the position goes on with j, and what is read is the bit j
+        for x in chosen:
+            for y in walk(x["lsbp"][0]) if id(x) not in inner else (): wide[y["loc"]] = max(wide.get(y["loc"], 0), self.tree.wide.shape(x["dtypep"]).width)   # what is written as the position is the only thing that Verilator leaves in its place
 
         def always(x):
             try: return g.value(x) if g.value(x) is not None else g.value(other.free.resolve(x))
@@ -355,7 +362,7 @@ class Netlist:
             try: other.run(p) if p.end is None and p.runner is None else None
             except (Stop, Loop, RecursionError): pass
         for p in everybody:
-            for n, kind, a, b, size, path in p.runner.risks if p.runner else ():
+            for n, kind, a, b, size, path in (*(p.runner.risks if p.runner else ()), *(x for s in p.senses for x in s.risks)):
                 if (n["type"], n["loc"]) not in lost or always(path) == 0: continue
                 x = always(a)
                 if kind == "sel":
@@ -373,8 +380,8 @@ class Netlist:
         return out
 
     def never_moves(self, name, zero=False):
-        """one of the variables with this name in the source is worth always the same (zero: always 0), or nobody can say"""
-        found = [v for v, x in self.names.items() if x.split(".")[-1] == name and self.shape(v)]
+        """name: (name, place where it is declared). One of these variables is worth always the same (zero: always 0), or nobody can say"""
+        name, at = name; found = [v for v, x in self.names.items() if x.split(".")[-1] == name and self.shape(v) and self.tree.at[self.tree.at[v]["varp"]]["loc"] == at]
         for v in found:
             s = self.shape(v)
             try: x = self.free.resolve(self.g.make("ref", s.width * s.words(), (), (v, 0)))
@@ -656,7 +663,7 @@ class Netlist:
         node = r.expr(s["sensp"][0], nowhere)
         if r.samples: raise Stop(f"{place(s)}: a process that starts on $sampled, $past or $rose")
         if s["edgeType"] != "CHANGED": node = self.g.extract(node, 0, 1)   # an edge of a vector is an edge of its lowest bit
-        return self.senses.setdefault((s["edgeType"], node, condition), Sense(s["edgeType"], node, condition, len(self.senses)))
+        out = self.senses.setdefault((s["edgeType"], node, condition), Sense(s["edgeType"], node, condition, len(self.senses))); out.risks += r.risks; return out
 
     def run(self, p):
         if p.end is not None: return p

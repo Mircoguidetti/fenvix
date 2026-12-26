@@ -1,6 +1,6 @@
 """Is there a remark wherever Verilator does not do what the standard says? Small circuits at random, in the forms where standard.py has to know it by itself; in each of them the same thing is written twice, the second time in a
 way that leaves nothing to be decided (one comparison for each value, a copy of the array, all the elements one by one), so that the right value is known without another simulator, also for what no other simulator reads.
-Usage: python3 standard_check.py KIND FIRST LAST: the seeds from FIRST to LAST. KIND: inside, array, list, sign, repeat, index, call, order, or all. Every circuit where the two are not the same must have the remark. Exit 1 if one has not.
+Usage: python3 standard_check.py KIND FIRST LAST: the seeds from FIRST to LAST. KIND: inside, array, list, sign, repeat, index, call, order, place, or all. Every circuit where the two are not the same must have the remark. Exit 1 if one has not.
 "Not needed": a remark where the two were always the same."""
 import os
 import random
@@ -13,6 +13,7 @@ from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check
 import netlist
+import past_end
 import standard
 import tree
 
@@ -71,7 +72,11 @@ class List:
     ports = {"s": "[15:0]"}
 
     @staticmethod
-    def one(r, n):
+    def one(r, n): d, w, p, q = List.made(r); return f"{d} v; logic [{w - 1}:0] w; assign v = {p}; assign w = {q}; assign g = v != w; assign h = 0;"
+
+    @staticmethod
+    def made(r, fixed=False):
+        """(a type, its bits, a list for it, the same bits in a row). fixed: made of numbers"""
         def kind(deep):
             k = r.random()
             if not deep or k < 0.3: n = r.choice([1, 2, 3, 4]); return "vector", n, n > 1 and r.random() < 0.4
@@ -92,16 +97,16 @@ class List:
 
         def value(t, top=False):
             """(a value for t, as a list or not; the same bits in a row)"""
-            if t[0] == "vector" and not top and (t[1] == 1 or r.random() < 0.6): w = t[1]; m = r.randrange(1, w + 1); e = f"s[{r.randrange(12)} +: {m}]"; return e, f"{{{w - m}'b0, {e}}}" if w > m else e
+            if t[0] == "vector" and not top and (t[1] == 1 or r.random() < 0.6): w = t[1]; m = r.randrange(1, w + 1); e = literal(m, 0, r.getrandbits(m)) if fixed else f"s[{r.randrange(12)} +: {m}]"; return e, f"{{{w - m}'b0, {e}}}" if w > m else e
             inside = [("vector", 1, False)] * t[1] if t[0] == "vector" else [t[3]] * t[1] if t[0] == "array" else t[1]; m = r.random()
             if m < 0.45: all_ = [value(x) for x in inside]; return "'{" + ", ".join(p for p, _ in all_) + "}", "{" + ", ".join(q for _, q in all_) + "}"
-            e, w = r.choice([(f"s[{r.randrange(12)}]", 1), ("2'd1", 2)]); named = {k: value(x) for k, x in enumerate(inside) if m < 0.75 and r.random() < 0.5}
+            e, w = r.choice([("1'd1" if fixed else f"s[{r.randrange(12)}]", 1), ("2'd1", 2)]); named = {k: value(x) for k, x in enumerate(inside) if m < 0.75 and r.random() < 0.5}
             key = lambda k: f"m{k}" if t[0] == "struct" else k if t[2] else len(inside) - 1 - k   # noqa: E731
             items = [f"{key(k)}: {p}" for k, (p, _) in named.items()]; r.shuffle(items)
             return "'{" + ", ".join([*items, f"default: {e}"]) + "}", "{" + ", ".join(named[k][1] if k in named else full(x, e, w) for k, x in enumerate(inside)) + "}"
         t = kind(3)
         while width(t) > 200 or t[0] == "vector" and t[1] == 1: t = kind(3)
-        p, q = value(t, True); return f"{declared(t, 'v')}; logic [{width(t) - 1}:0] w; assign v = {p}; assign w = {q}; assign g = v != w; assign h = 0;"
+        return declared(t, "").strip(), width(t), *value(t, True)
 
 
 class Sign:
@@ -146,7 +151,7 @@ class Repeat:
 
 class Index:
     """a write at a position that may be past the end, or less than 0: only if the number, kept in a variable of its own with the same bits and the same sign, is one of the positions"""
-    says = ("an index with more bits", "past the end")
+    says = ("an index with more bits", "past the end", "not all inside")
     ports = {"x": "signed [3:0]", "p": "signed [2:0]", "u": "[7:0]", "y": "[3:0]", "s": "[31:0]", "c": ""}
 
     @staticmethod
@@ -165,6 +170,10 @@ class Index:
             if k < 0.75: return f"({r.choice('~-')}{a})", w, s
             if k < 0.8: return f"{{{a if a not in ('1',) else 'y'}}}", w if a != "1" else 4, 0
             b, z, d = make(deep - 1); return (f"(c ? {a} : {b})" if k < 0.87 else f"({a} {r.choice('+-+&|^')} {b})"), max(w, z), s and d
+        if r.random() < 0.25:   # numbers
+            low = r.randrange(4); high = low + r.randrange(2, 8); up = r.random() < 0.5; size = f"[{low}:{high}]" if up else f"[{high}:{low}]"; m = r.randrange(2, 5); a = r.randrange(max(0, low - 3), high + 3); b = a + m - 1; first, last = (a, b) if up else (b, a)
+            text = r.choice([f"[{a} +: {m}]", f"[{b} -: {m}]", f"[{first}:{last}]"]); each = " ".join(f"w[{k}] = s[{16 + (b - k if up else k - a)}];" for k in range(a, b + 1) if low <= k <= high)
+            return f"logic {size} v, w; always_comb begin v = s[{high - low}:0]; w = v; v{text} = s[16 +: {m}]; {each} end assign g = v != w; assign h = 0;"
         e, w, s = make(r.choice([0, 1, 1, 2])); kind = r.randrange(3); low, high = r.choice([(0, 7), (0, 7), (0, 15), (0, 4), (2, 6), (0, 3)])
         inside = f"n >= {low} && n <= {high}" if s else f"n >= 32'd{low} && n <= 32'd{high}"; at = f"{high.bit_length()}'($unsigned(n))"; head = f"struct packed {{logic signed [3:0] i; logic [3:0] j;}} f; assign f = u; logic signed [2:0] z [2]; assign z[0] = p; assign z[1] = y[2:0]; wire {'signed ' * s}[{w - 1}:0] n = {e}; "
         if kind == 0: return head + f"logic [{high}:{low}] v, w; always_comb begin v = s[{high}:{low}]; w = v; v[{e}] = c; if ({inside}) w[{at}] = c; end assign g = v != w; assign h = 0;"
@@ -242,17 +251,68 @@ class Order:
                 f"{temps}always @(a or b or c) begin t = a; {first} {text} t1 = t; u1 = u; m1 = m; t = a; {first} {same} {last} g = t != t1 || u != u1 || m != m1; end assign h = 0;")
 
 
-KINDS = {x.__name__.lower(): x for x in (Inside, Array, List, Sign, Repeat, Index, Call, Order)}
+class Place:
+    """the forms that Verilator changes, in all the places where a value may be given: an assignment, a port, an argument, what a function gives back, an element of a list, a parameter, the condition of a `generate`"""
+    says = ("turned round", "a list of values", "default: ", "a power (**)", "`sum()`", "digits x", "less bits than it")
+    ports = {"s": "[15:0]", "c": ""}
+
+    @staticmethod
+    def one(r, n):
+        kind = r.choice(["bits", "list", "power", "sum", "x", "nested", "nested", "narrow", "narrow"]); fixed = kind == "x" or kind != "sum" and r.random() < 0.5; before = ""
+
+        def some(m):
+            """(m bits, as an expression; one by one, from the last)"""
+            if fixed: v = r.getrandbits(m); return literal(m, 0, v), [f"1'b{v >> k & 1}" for k in range(m)]
+            low = r.randrange(16 - m); return f"s[{low} +: {m}]", [f"s[{low + k}]" for k in range(m)]
+        if kind == "bits":
+            m = r.randrange(2, 7); k = r.choice([1, 1, 2, 3]); w = m + r.choice([0, 1, 4]); e, bits = some(m); parts = [bits[x:x + k] for x in range(0, m, k)]; up = r.random() < 0.8
+            size, form = f"[{w - 1}:0]", f"{{{'<<' if up else '>>'}{k if k > 1 else ''}{{{e}}}}}"; right = "{" + ", ".join([*(x for p in (parts if up else parts[::-1]) for x in p[::-1]), *["1'b0"] * (w - m)]) + "}"
+        elif kind == "list":
+            w = r.randrange(2, 5); size = f"[0:{w - 1}]" if r.random() < 0.7 else f"[{w - 1}:0]"; one_ = [some(1)[1][0] for _ in range(w)]; k = r.randrange(w); right = "{" + ", ".join(one_) + "}"; form = f"'{{{', '.join(one_)}}}"
+            if r.random() < 0.3: form = f"'{{{k if size[1] == '0' else w - 1 - k}: {one_[k]}, default: {one_[k - 1]}}}"; right = "{" + ", ".join(one_[k] if x == k else one_[k - 1] for x in range(w)) + "}"
+        elif kind == "power":
+            w = r.choice([8, 12, 16]); size = f"[{w - 1}:0]"; p = literal(3, 1, r.getrandbits(3)) if fixed else "$signed(s[2:0])"; u, _ = some(8); o = r.choice("+-^|"); q = r.choice(["2", "3"]); form, right = f"({u} {o} {p} ** {q})", f"{w}'({w}'({u}) {o} {w}'($unsigned({p})) ** {q})"
+        elif kind == "sum":
+            w = r.choice([1, 2, 4]); m = r.choice([w, w + 1, 8]); size = f"[{m - 1}:0]"; o = r.choice(["sum", "product"]); before = f"logic {f'[{w - 1}:0]' if w > 1 else ''} ar [3]; always_comb for (int k = 0; k < 3; k++) ar[k] = s[k*{w} +: {w}]; wire [{w - 1}:0] re = ar[0] {'+*'[o == 'product']} ar[1] {'+*'[o == 'product']} ar[2]; "; form, right = f"ar.{o}()", "re"
+        elif kind == "nested": size, w, form, right = List.made(r, fixed)
+        elif kind == "narrow":
+            w = r.choice([6, 9, 16]); size = f"{r.choice(['', 'signed '])}[{w - 1}:0]"; sign = r.random() < 0.4; one_ = [literal(4, sign, r.getrandbits(4)) if fixed else f"{'$signed' * sign}(s[{r.randrange(12)} +: 4])" for _ in range(3)]; a, b, c = one_; x, y, z = (f"{w}'({q})" for q in one_)
+            form = r.choice(["({0} + {1})", "({0} - {1})", "({0} * {1} + {2})", "(~{0})", "(-{0})", "({0} << 2)", "(({0} + {1}) >> 1)", "(({0} | {1}) + {2})", "({0} & ~{1})", "{0}"]); form, right = form.format(a, b, c), form.format(x, y, z)
+        else: w = 1; size = "[0:0]"; form, right = f"(4'b1x0{r.randrange(2)} {r.choice(['==', '!='])} 4'b1000)", "1'b0"
+        t = size if kind == "nested" else f"logic {size}"; places = ["assign", "port", "function", "task", "return", "element", "member", "choice", "if"] + ["local", "parameter", "position", "defparam", "inner", "generate"] * (2 if fixed else 0); place = r.choice(places); after = ""
+        if place == "assign": text = f"assign v = {form};"
+        elif place == "port": text = f"k{n} k(.i({form}), .o(v));"; after = f"endmodule module k{n}(input {t} i, output {t} o); assign o = i;"
+        elif place == "function": text = f"function automatic {t} f(input {t} x); return x; endfunction always_comb v = f({form});"
+        elif place == "task": text = f"task automatic f(input {t} x, output {t} y); y = x; endtask always_comb f({form}, v);"
+        elif place == "return": text = f"function automatic {t} f(input x); if (x) return {form}; return {form}; endfunction always_comb v = f(c);"
+        elif place == "element": text = f"typedef {t} e_t; e_t a [2]; assign a = '{{{form}, {form}}}; assign v = c ? a[0] : a[1];"
+        elif place == "member": text = f"typedef struct packed {{{t} f; logic g;}} m_t; m_t a; assign a = '{{f: {form}, g: 1'b0}}; assign v = a.f;"
+        elif place == "choice": text = f"assign v = c ? {form} : {form};"
+        elif place == "if": text = f"{t} a; assign a = {form}; always_comb if (a == {right}) v = {right}; else v = ~{right};" if kind != "x" else f"always_comb if {form} v = 1; else v = 0;"
+        elif place == "local": text = f"localparam {t} P = {form}; assign v = P;"
+        elif place == "inner": text = f"typedef struct packed {{logic g; {t} f;}} m_t; k{n} #('{{1'b0, {form}}}) k(v);"; after = f"endmodule module k{n} #(parameter struct packed {{logic g; {t} f;}} P = 0)(output {t} o); assign o = P.f;"
+        elif place == "generate": text = f"localparam {t} P = {form}; if (P == {right}) assign v = {right}; else assign v = ~{right};" if kind != "x" else f"if {form} assign v = 1; else assign v = 0;"
+        else: text = f"k{n} k(v); defparam k.P = {form};" if place == "defparam" else f"k{n} #({f'.P({form})' if place == 'parameter' else form}) k(v);"; after = f"endmodule module k{n} #(parameter {t} P = 0)(output {t} o); assign o = P;"
+        return f"{before}{t} v; logic [{w - 1}:0] w; {text} assign w = {right}; assign g = v != w; assign h = 0; {after}"
+
+
+KINDS = {x.__name__.lower(): x for x in (Inside, Array, List, Sign, Repeat, Index, Call, Order, Place)}
 
 
 def run(kind, seed):
-    """(kind, seed, circuits where the two are not the same, how many have no remark: their text, remarks not needed)"""
-    k, r, folder = KINDS[kind], random.Random(f"{kind}{seed}"), tempfile.mkdtemp(prefix="standard_"); one = lambda n, d: d if d.startswith("bit") else f"logic {d}"   # noqa: E731
+    """(kind, seed, circuits where the two are not the same, how many have no remark: their text, remarks not needed, circuits that Verilator refuses)"""
+    refused = set(); k, r, folder = KINDS[kind], random.Random(f"{kind}{seed}"), tempfile.mkdtemp(prefix="standard_"); one = lambda n, d: d if d.startswith("bit") else f"logic {d}"   # noqa: E731
     try:
         ports = ", ".join(f"input {one(n, d)} {n}" for n, d in k.ports.items()); lines = [f"module t{n}({ports}, output logic g, output h); {k.one(r, n)} endmodule" for n in range(EACH)]
         top = f"module top({ports}, output [{EACH - 1}:0] g, h); " + " ".join(f"t{n} i{n}({', '.join(k.ports)}, g[{n}], h[{n}]);" for n in range(EACH)) + " endmodule"; name = f"{folder}/t.sv"
-        with open(name, "w") as f: f.write("\n".join([*lines, top]) + "\n")
-        tree.verilator([name], "top", folder); t = tree.load(folder, ([name], "top", ()))
+        while True:
+            with open(name, "w") as f: f.write("\n".join([*lines, top]) + "\n")
+            try: tree.verilator([name], "top", folder); break
+            except tree.NoReference as e:   # without that circuit, or without all of them if it does not say which one
+                bad = int(m[1]) - 1 if (m := re.search(r"/t\.sv:(\d+):", str(e))) else EACH
+                if bad >= EACH: return kind, seed, 0, [], 0, EACH
+                refused.add(bad); lines[bad] = f"module t{bad}({ports}, output logic g, output h); assign g = 0; assign h = 0; endmodule"
+        t = tree.load(folder, ([name], "top", ()))
         noted = {int(x) - 1 for y in standard.against(t, False, EACH) if any(z in y for z in k.says) for x in re.findall(r"line (\d+)", y)}
         _, net = netlist.translate(t, check.periods(netlist.clocks_of(t)[0])[0], lambda: tree.divisions([name], "top"), False, True)
         noted |= {int(x.partition("line ")[2]) - 1 for p in net.edge + net.comb + net.initial if p.runner for y, where in p.runner.against.items() if any(z in y for z in k.says) for x in where if x.startswith("line ")}
@@ -260,17 +320,18 @@ def run(kind, seed):
         g = net.g; by_name = {n.split(".")[-1]: v for v, n in net.names.items() if v in net.outputs}; both = [net.free.resolve(g.make("ref", EACH, (), (by_name[x], 0))) for x in "gh"]; found = 0
         for _ in range(VALUES):
             values, memo = {}, {}; leaf = lambda i, values=values: values.setdefault(i, r.getrandbits(g.width(i))); found |= g.compute(both[0], memo, leaf) ^ g.compute(both[1], memo, leaf)   # noqa: E731
-        bad = {n for n in range(EACH) if found >> n & 1}; return kind, seed, len(bad), [lines[n] for n in sorted(bad - noted)], len(noted - bad)
+        bad = {n for n in range(EACH) if found >> n & 1}; return kind, seed, len(bad), [lines[n] for n in sorted(bad - noted)], len(noted - bad), len(refused)
+    except tree.NoReference: return kind, seed, 0, [], 0, EACH   # with some positions past the end Verilator, with its usual options, takes all the memory that there is: see past_end.py
     finally: shutil.rmtree(folder, ignore_errors=True)
 
 
 def main(kind, first, last):
     todo = [(k, s) for k in (KINDS if kind == "all" else [kind]) for s in range(int(first), int(last) + 1)]; total = {}
-    with ProcessPoolExecutor(4) as pool:
-        for k, seed, bad, missed, more in pool.map(run, *zip(*todo)):
-            n = total.setdefault(k, [0, 0, 0, 0]); n[0] += EACH; n[1] += bad; n[2] += len(missed); n[3] += more
+    with ProcessPoolExecutor(4, initializer=past_end.limited) as pool:
+        for k, seed, bad, missed, more, refused in pool.map(run, *zip(*todo)):
+            n = total.setdefault(k, [0] * 5); n[0] += EACH; n[4] += refused; n[1] += bad; n[2] += len(missed); n[3] += more
             for x in missed: print(f"WITHOUT A REMARK {k} {seed} | {x}")
-    for k, (n, bad, missed, more) in total.items(): print(f"COUNT standard {k} | {n} circuits, {bad} where Verilator does not do what the standard says, without a remark: {missed}; remarks not needed: {more}")
+    for k, (n, bad, missed, more, refused) in total.items(): print(f"COUNT standard {k} | {n} circuits, {bad} where Verilator does not do what the standard says, without a remark: {missed}; remarks not needed: {more}; refused by Verilator: {refused}")
     sys.exit(any(x[2] for x in total.values()))
 
 

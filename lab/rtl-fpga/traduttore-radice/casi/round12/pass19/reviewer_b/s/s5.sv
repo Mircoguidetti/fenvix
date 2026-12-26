@@ -1,0 +1,1 @@
+module s5(input clk, input rst, input [511:0] d, output logic [511:0] q); logic [57:0] s; always_ff @(posedge clk) if (rst) s <= '1; else begin logic [57:0] t; t = s; for (int i = 0; i < 512; i++) begin q[i] <= d[i] ^ t[57] ^ t[38]; t = {t[56:0], d[i] ^ t[57] ^ t[38]}; end s <= t; end endmodule

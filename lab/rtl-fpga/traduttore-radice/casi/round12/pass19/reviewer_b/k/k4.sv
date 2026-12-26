@@ -1,0 +1,1 @@
+module k4 #(parameter N = 24)(input clk, input rst_n, output [N-1:0] q); logic [N-1:0] r; always_ff @(posedge clk or negedge rst_n) if (!rst_n) r[0] <= 0; else r[0] <= ~r[0]; for (genvar i = 1; i < N; i++) begin always_ff @(negedge r[i-1] or negedge rst_n) if (!rst_n) r[i] <= 0; else r[i] <= ~r[i]; end assign q = r; endmodule

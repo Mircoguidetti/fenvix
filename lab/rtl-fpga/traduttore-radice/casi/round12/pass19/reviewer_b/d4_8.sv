@@ -1,0 +1,2 @@
+
+module t_pat(input clk, input [7:0] a, b, output logic [31:0] y1, e1, output logic [15:0] y2, e2); typedef struct packed {logic [3:0] h; logic [3:0] l;} p_t; p_t [0:3] m; p_t [1:0] q; always_comb begin m = '{0: a, 2: '{l: b[3:0], h: a[3:0]}, default: '{default: 1}}; y1 = m; e1 = {a, 8'h11, a[3:0], b[3:0], 8'h11}; q = '{default: '0}; q[1].h = b[7:4]; q[0] = '{b[3:0], a[3:0]}; y2 = q; e2 = {b[7:4], 4'b0, b[3:0], a[3:0]}; end endmodule

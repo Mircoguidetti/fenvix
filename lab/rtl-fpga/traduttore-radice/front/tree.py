@@ -140,7 +140,7 @@ class Shape:
 
 
 class Tree:
-    forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = turns = None   # what is worked out only when it is needed
+    forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = turns = places = None   # what is worked out only when it is needed
 
     def __init__(self, root, last=False):
         """last: the tree after the last pass, where other things are together with the processes, and nobody runs them"""

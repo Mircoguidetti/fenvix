@@ -15,6 +15,8 @@ for p in P:
             s=m[1] or m[2]; fz[s].update(eval(re.search(r'\{.*?\}',l)[0])); have.append('fuzz'+s)
         elif l.startswith('COUNT other simulator'): oth.update(eval(re.search(r'\{.*?\}',l)[0])); have.append('other')
         elif l.startswith('COUNT standard'): n=list(map(int,re.findall(r'\d+',l))); std[l.split()[2]].update(circuits=n[0],bad=n[1],missing=n[2],unneeded=n[3]); have.append('standard')
+        elif l.startswith('COUNT typed'): std[' '.join(l.split()[1:3])].update(eval(re.search(r'\{.*?\}',l)[0])); have.append('typed')
+        elif l.startswith(('COUNT past the end','COUNT scale','COUNT variants')): print('  ',l); have.append(l.split()[1])
         elif re.match(r'COUNT \w+ \{',l) and 'known' not in l: gen[l.split()[1]].update(eval(re.search(r'\{.*?\}',l)[0]))
         elif l.startswith('COUNT {'):
             c=eval(re.search(r'\{.*?\}',l)[0]); n=int(re.search(r'\| (\d+) circuits',l)[1])

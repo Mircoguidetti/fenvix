@@ -9,6 +9,7 @@ import os
 import random
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -46,7 +47,12 @@ def one(job):
         import netlist
         found, resets = netlist.clocks_of(t); clocks = [x.partition("=")[0] for x in clock.split(",") if x] or sorted(found); path = os.path.join(folder, "around.sv")
         with open(path, "w") as h: h.write(around(top, [(n, d, s.width) for n, d, s in ports], clocks, kind, random.Random(f"{files} {top} {kind}"), {n.strip().split(".")[-1] for n in resets}))
-        return check.apart(150, [*paths, path], "fnx_around", None if reset == "" or not clock else [] if reset == "-" else reset.split(","), clock or None, defines)
+        found = check.apart(150, [*paths, path], "fnx_around", None if reset == "" or not clock else [] if reset == "-" else reset.split(","), clock or None, defines)
+        if found[0] in ("different", "unwarned") and "where Verilator writes over its other variables" in found[1] and len(paths) == 1 and not (reset or clock or defines):   # as in known.py: the witness is a copy of its library that does not
+            whole = os.path.join(folder, "whole.sv")
+            with open(paths[0], errors="replace") as h, open(whole, "w") as w, open(path) as x: w.write(h.read() + "\n" + x.read())
+            if not subprocess.run([sys.executable, "-I", os.path.join(HERE, "guarded.py"), f"{whole}:fnx_around"], capture_output=True, timeout=600).returncode: return "written over", *found[1:]
+        return found
     except (tree.Stop, tree.NoReference, RecursionError): return "left out", "", 0
     finally: shutil.rmtree(folder, ignore_errors=True)
 

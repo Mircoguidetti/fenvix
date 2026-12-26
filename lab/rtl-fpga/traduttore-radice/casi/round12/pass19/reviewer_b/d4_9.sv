@@ -1,0 +1,2 @@
+
+module t_loc #(parameter int W = 4, parameter type T = logic signed [W-1:0], parameter T INIT = -1, parameter int TAB [3] = '{5, 6, 7}, parameter logic [1:0][3:0] PK = {4'd9, 4'd3}) (input clk, input [1:0] i, output [7:0] y1, e1, y2, e2, y3, e3); T x; assign x = INIT; assign y1 = x; assign e1 = 8'hff; assign y2 = i < 3 ? TAB[i] : 0; assign e2 = i < 3 ? 5 + i : 0; assign y3 = PK[i[0]]; assign e3 = i[0] ? 9 : 3; endmodule

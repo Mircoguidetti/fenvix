@@ -1,0 +1,2 @@
+module cell9(input clk, input rst, input [7:0] i, output logic [7:0] o); typedef enum logic [1:0] {A, B, C} s_t; s_t s; always_ff @(posedge clk) if (rst) begin s <= A; o <= 0; end else case (s) A: if (i[0]) s <= B; B: begin o <= o + i; if (i[1]) s <= C; end C: begin o <= o ^ i; s <= A; end default: s <= A; endcase endmodule
+module s9(input clk, input rst, input [7:0] i, output [7:0] o); logic [7:0] c [1001]; assign c[0] = i; for (genvar g = 0; g < 1000; g++) cell9 u(clk, rst, c[g], c[g+1]); assign o = c[1000]; endmodule

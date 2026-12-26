@@ -393,7 +393,9 @@ class Graph:
                 at = w
                 for a in args: at -= self.width(a); todo.append((a, goal >> at & ones(self.width(a)), mask >> at & ones(self.width(a))))
             elif op in ("and", "or"):   # some bits need both of the operands, for the others one is enough
-                x = self.value(args[0]); y = self.value(args[1]); one = r.getrandbits(w) if x is y is None else 0 if y is None else ones(w); need = goal if op == "and" else ~goal
+                x = self.value(args[0]); y = self.value(args[1])
+                if x is not None or y is not None: todo.append((args[0 if x is None else 1], goal, mask & (y if x is None else x) if op == "and" else mask & ~(y if x is None else x))); continue   # the others may be anything
+                one = r.getrandbits(w) if x is y is None else 0 if y is None else ones(w); need = goal if op == "and" else ~goal
                 todo += [(args[0], goal, mask & (need | one)), (args[1], goal, mask & (need | ~one))]; r.random() < 0.5 and todo.append(todo.pop(-2))
             elif op == "mux":
                 k = r.choice([k for k in (1, 2) if self.value(args[k]) is None or not (self.value(args[k]) ^ goal) & mask] or [1, 2]); todo += [(args[k], goal, mask), (args[0], int(k == 1), 1)]
@@ -407,7 +409,17 @@ class Graph:
                     if not good: continue
                     found, mask = r.choice(good), ones(n)
                 todo.append((args[k], found & ones(n), mask))
-            elif op in ("shl", "shru") and (x := self.value(args[1])) is not None and x < w: todo.append((args[0], goal >> x if op == "shl" else goal << x & ones(w), mask >> x if op == "shl" else mask << x & ones(w)))
+            elif op in ("shl", "shru", "shrs"):
+                x, n = self.value(args[1]), self.width(args[1])
+                if x is None: x = r.randrange(min(w, (goal & -goal).bit_length() or w) if op == "shl" else w - goal.bit_length() + 1 if goal.bit_length() else w) & ones(n); todo.append((args[1], x, ones(n)))   # by as much as leaves room for the bits that are wanted
+                if x < w: todo.append((args[0], goal >> x if op == "shl" else goal << x & ones(w), mask >> x if op == "shl" else mask << x & ones(w)))
+            elif op in ("mul", "divu", "divs", "modu", "mods"):
+                k = 1 if op == "mul" and self.value(args[0]) is not None else 0; x = self.value(args[1 - k]); more = r.choice((0, r.getrandbits(w)))
+                if x is None: x = r.choice((1, r.getrandbits(w) | 1)) if op == "mul" else goal + 1 + r.getrandbits(3) & ones(w) if op.startswith("mod") else 1 + r.getrandbits(3) & ones(w); todo.append((args[1 - k], x, ones(w)))
+                if not x: continue
+                low = (x & -x).bit_length() - 1
+                found = (goal >> low) * pow(x >> low, -1, 1 << w) if op == "mul" else goal * x + more % x if op.startswith("div") else goal + x * more
+                todo.append((args[k], found & ones(w), ones(w)))
         return leaves
 
     def decided(self, node, budget=20000):

@@ -18,7 +18,7 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == a-caso ]]; then
     python3 -I "$RADICE/casi/a-caso/corri.py" "$modo" "$quanti" "$seme" "$1/$2" 4 || esito=1; continue
   fi
-  # the new translator (front/): "known", "fuzz COUNT SEED [GENERATOR]", "public LIST", "sample PLACES FROM-TO SEED", "regress", "mutants COUNT SEED", "graph COUNT SEED" (COUNT for each part), "other known", "other COUNT SEED GENERATOR" (COUNT for each part), "variants", "standard KIND SEED FILES" (FILES of 100 circuits for each part and kind), "scale", "past COUNT SEED" (COUNT in all, as for fuzz);
+  # the new translator (front/): "known", "fuzz COUNT SEED [GENERATOR]", "public LIST", "sample PLACES FROM-TO SEED", "regress", "mutants COUNT SEED", "graph COUNT SEED" (COUNT for each part), "other known", "other COUNT SEED GENERATOR" (COUNT for each part), "variants", "typed KIND SEED COUNT" (COUNT for each part), "standard KIND SEED FILES" (FILES of 100 circuits for each part and kind), "scale", "past COUNT SEED" (COUNT in all, as for fuzz);
   # "plain off", "plain on" (the usual one) or "plain all": the lines after it are not, or are, also compared with a model that has no public variables (check.PLAIN), and with one made with -O0 too (check.WITHOUT)
   if [[ "$elenco" == plain ]]; then if [[ "$modo" == on ]]; then unset FRONT_PLAIN; elif [[ "$modo" == all ]]; then export FRONT_PLAIN=all; else export FRONT_PLAIN=0; fi; continue; fi
   if [[ "$elenco" == known ]]; then python3 -I "$RADICE/front/known.py" "$1/$2" 4 || esito=1; continue; fi
@@ -30,6 +30,7 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == mutants ]]; then python3 -I "$RADICE/front/mutants.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == variants ]]; then python3 -I "$RADICE/front/variants.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == standard ]]; then python3 -I "$RADICE/front/standard_check.py" "$modo" "$(( quanti + $1 * seme ))" "$(( quanti + $1 * seme + seme - 1 ))" || esito=1; continue; fi
+  if [[ "$elenco" == typed ]]; then python3 -I "$RADICE/front/typed_check.py" "$modo" "$(( quanti + $1 * seme ))" "$(( quanti + $1 * seme + seme - 1 ))" || esito=1; continue; fi
   if [[ "$elenco" == other ]]; then   # "other known" or "other COUNT SEED GENERATOR" (COUNT for each part): against Icarus 12, that is only unpacked, not installed
     export ICARUS="$RACC_LAVORO/icarus"
     [[ -d "$ICARUS/usr" ]] || { (cd "$RACC_LAVORO" && apt-get download iverilog && dpkg-deb -x iverilog_12*.deb "$ICARUS") || { esito=1; continue; }; }

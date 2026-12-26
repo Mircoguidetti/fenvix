@@ -1,0 +1,1 @@
+module n2 #(parameter N = 16)(input clk, input [2:0] a, output logic [N-1:0][N-1:0][3:0] c); always_ff @(posedge clk) for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) c[i][j] <= c[i][j] + a; endmodule

@@ -1,0 +1,7 @@
+module t_cov1(input clk, input a, b, output logic [3:0] y1, e1); initial y1 = 0; cover property (@(posedge clk) a && b) y1 <= y1 + 1; initial e1 = 0; always_ff @(posedge clk) if (a && b) e1 <= e1 + 1; endmodule
+module t_cov2(input clk, input a, b, output logic [3:0] y1, e1); initial y1 = 0; always_ff @(posedge clk) if (a) cover (b) y1 <= y1 + 1; initial e1 = 0; always_ff @(posedge clk) if (a && b) e1 <= e1 + 1; endmodule
+module t_cov3(input clk, input a, b, output logic y1, e1); initial y1 = 0; always_ff @(posedge clk) cover (a & b) begin y1 <= 1; end initial e1 = 0; always_ff @(posedge clk) if (a && b) e1 <= 1; endmodule
+module t_asp(input clk, input a, b, output logic [3:0] y1, e1); initial y1 = 0; assert property (@(posedge clk) a |-> b) y1 <= y1 + 1; initial e1 = 0; always_ff @(posedge clk) if (!a || b) e1 <= e1 + 1; endmodule
+module t_asp2(input clk, input a, b, output logic [3:0] y1, e1); initial y1 = 0; always_ff @(posedge clk) assert (a) y1 <= y1 + 1; else y1 <= y1 + 2; initial e1 = 0; always_ff @(posedge clk) e1 <= e1 + (a ? 1 : 2); endmodule
+module t_asm(input clk, input a, b, output logic [3:0] y1, e1); initial y1 = 0; always_ff @(posedge clk) assume (a) else y1 <= y1 + 2; initial e1 = 0; always_ff @(posedge clk) if (!a) e1 <= e1 + 2; endmodule
+module t_asp3(input clk, input a, b, output logic [3:0] y1, e1); initial y1 = 0; assume property (@(posedge clk) a) else y1 <= y1 + 2; initial e1 = 0; always_ff @(posedge clk) if (!a) e1 <= e1 + 2; endmodule

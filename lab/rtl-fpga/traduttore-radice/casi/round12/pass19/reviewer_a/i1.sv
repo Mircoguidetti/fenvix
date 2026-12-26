@@ -1,0 +1,32 @@
+module put(input [3:0] d, output [3:0] q); assign q = d; endmodule
+module t_k1(input clk, input [2:0] i, input [3:0] a, output bad); logic [7:0] v; task t(output o); o = a[0]; endtask always_comb begin v = 0; t(v[i + 1]); end assign bad = i == 7 && v != 0; endmodule
+module t_k2(input clk, input [2:0] i, input [3:0] a, output bad); logic [7:0] v; logic x; always_comb begin v = 0; {x, v[i + 1]} = {1'b0, a[0]}; end assign bad = i == 7 && v != 0; endmodule
+module t_k3(input clk, input [2:0] i, input [3:0] a, output bad); logic [3:0] v [8]; always_comb begin for (int k = 0; k < 8; k++) v[k] = 0; v[i + 1]++; end assign bad = i == 7 && v[0] != 0; endmodule
+module t_k4(input clk, input [2:0] i, input [3:0] a, output bad); logic [3:0] v [8]; always_comb begin for (int k = 0; k < 8; k++) v[k] = 0; v[i + 1] += a; end assign bad = i == 7 && v[0] != 0; endmodule
+module t_k5(input clk, input [2:0] i, input [3:0] a, output bad); logic [7:0] v; always_comb begin v = 0; {<<{v[i + 1]}} = a[0]; end assign bad = i == 7 && v != 0; endmodule
+module t_k6(input clk, input [2:0] i, input [3:0] a, output bad); logic [7:0] v; function automatic void f(ref logic [7:0] q, input [2:0] j); q[j + 1] = 1; endfunction always_comb begin v = 0; f(v, i); end assign bad = i == 7 && v != 0; endmodule
+module t_k7(input clk, input [2:0] i, input [3:0] a, output bad); logic [7:0] v; function automatic [7:0] f(input [2:0] j); f = 0; f[j + 1] = 1; endfunction assign v = f(i); assign bad = i == 7 && v != 0; endmodule
+module t_k8(input clk, input [2:0] i, input [3:0] a, output bad); logic [7:0] v; always_comb begin v = 0; for (int k = 0; k < 3; k++) v[i + k] = a[k]; end assign bad = i == 7 && v[1:0] != 0; endmodule
+module t_k9(input clk, input [2:0] i, input [3:0] a, output bad); logic [7:0] v; logic [3:0] n; assign n = i + 1; always_comb begin v = 0; v[n] = 1; end assign bad = i == 7 && v != 0; endmodule
+module t_ka(input clk, input [2:0] i, input [3:0] a, output bad); logic [3:0][3:0] v; always_comb begin v = 0; v[i[1:0] + 1][a[1:0] + 1] = 1; end assign bad = (i[1:0] == 3 || a[1:0] == 3) && v != 0; endmodule
+module t_kb(input clk, input [2:0] i, input [3:0] a, output bad); typedef struct packed { logic [3:0] f; logic [3:0] g; } s; s v [4]; always_comb begin for (int k = 0; k < 4; k++) v[k] = 0; v[i].g = 5; end assign bad = i > 3 && (v[0] != 0 || v[1] != 0 || v[2] != 0 || v[3] != 0); endmodule
+module t_kc(input clk, input [2:0] i, input [3:0] a, output bad); logic [7:0] v; always_ff @(posedge clk) begin v <= 0; v[i + 1] <= 1; end logic [2:0] j; always_ff @(posedge clk) j <= i; assign bad = j == 7 && v != 0; endmodule
+module t_kd(input clk, input [2:0] i, input [3:0] a, output bad); logic [7:0] v; always_comb begin v = 0; v[i * 2] = 1; end assign bad = i > 3 && v != 0; endmodule
+module t_ke(input clk, input [2:0] i, input [3:0] a, output bad); logic [7:0] v; always_comb begin v = 0; v[{i, 1'b0} + 1] = 1; end assign bad = i > 3 && v != 0; endmodule
+module t_kf(input clk, input [2:0] i, input [3:0] a, output bad); logic [7:0] v; always_comb begin v = 0; v[a - i] = 1; end wire [31:0] d = a - i; assign bad = d > 7 && v != 0; endmodule
+module t_kg(input clk, input [2:0] i, input [3:0] a, output bad); logic [7:0] v; localparam int P = 1; always_comb begin v = 0; v[a[0] ? i : i + P] = 1; end assign bad = i == 7 && !a[0] && v != 0; endmodule
+module t_kh(input clk, input [2:0] i, input [3:0] a, output bad); logic [4:1] v; always_comb begin v = 0; v[i] = 1; end assign bad = (i == 0 || i > 4) && v != 0; endmodule
+module t_ki(input clk, input [2:0] i, input [3:0] a, output bad); logic [7:0] v; always_comb begin v = 0; v[i -: 3] = 7; end assign bad = i == 0 && v != 1; endmodule
+module t_kj(input clk, input [2:0] i, input [3:0] a, output bad); logic [3:0] v [2][4]; always_comb begin for (int k = 0; k < 8; k++) v[k / 4][k % 4] = 0; v[i[2]][i[1:0] + 1] = 1; end assign bad = i[1:0] == 3 && (v[0][0] != 0 || v[1][0] != 0); endmodule
+module t_z1(input clk, input [2:0] i, input [3:0] a, output bad); localparam logic [3:0] P [2] = '{4'b1??0, 4'b01?1}; logic [1:0] o; always_comb casez (a) P[0]: o = 1; P[1]: o = 2; default: o = 0; endcase assign bad = o != (a[3] && !a[0] ? 1 : a[3:2] == 1 && a[0] ? 2 : 0); endmodule
+module t_z2(input clk, input [2:0] i, input [3:0] a, output bad); localparam logic [3:0] P = 4'b1??0; logic [1:0] o; always_comb casez (a) P: o = 1; default: o = 0; endcase assign bad = o != (a[3] && !a[0]); endmodule
+module t_z3(input clk, input [2:0] i, input [3:0] a, output bad); localparam logic [1:0][3:0] P = {4'b1??0, 4'b01?1}; logic [1:0] o; always_comb casez (a) P[1]: o = 1; P[0]: o = 2; default: o = 0; endcase assign bad = o != (a[3] && !a[0] ? 1 : a[3:2] == 1 && a[0] ? 2 : 0); endmodule
+module t_z4(input clk, input [2:0] i, input [3:0] a, output bad); localparam logic [3:0] P = 4'b1xx0; assign bad = (a ==? P) != (a[3] && !a[0]); endmodule
+module t_z5(input clk, input [2:0] i, input [3:0] a, output bad); localparam logic [3:0] P [2] = '{4'b1xx0, 4'b01x1}; assign bad = (a ==? P[0]) != (a[3] && !a[0]); endmodule
+module t_z6(input clk, input [2:0] i, input [3:0] a, output bad); function automatic m(input [3:0] x, input logic [3:0] p); return x ==? p; endfunction assign bad = m(a, 4'b1xx0) != (a[3] && !a[0]); endmodule
+module t_z7(input clk, input [2:0] i, input [3:0] a, output bad); typedef enum logic [3:0] {A = 4'b1??0, B = 4'b01?1} e; logic [1:0] o; always_comb casez (a) A: o = 1; B: o = 2; default: o = 0; endcase assign bad = o != (a[3] && !a[0] ? 1 : a[3:2] == 1 && a[0] ? 2 : 0); endmodule
+module t_z8(input clk, input [2:0] i, input [3:0] a, output bad); parameter [3:0] P = 4'b1xx0; logic o; always_comb casex (a) P: o = 1; default: o = 0; endcase assign bad = o != (a[3] && !a[0]); endmodule
+module t_z9(input clk, input [2:0] i, input [3:0] a, output bad); wire [3:0] p = 4'b1zz0; logic o; always_comb casez (a) p: o = 1; default: o = 0; endcase assign bad = o != (a[3] && !a[0]); endmodule
+module t_za(input clk, input [2:0] i, input [3:0] a, output bad); logic o; always_comb casez ({a[3:1], 1'bz}) 4'b1010: o = 1; default: o = 0; endcase assign bad = o != (a[3:1] == 5); endmodule
+module t_zb(input clk, input [2:0] i, input [3:0] a, output bad); logic o; always_comb casez (a) {2'b1?, 2'b?0}: o = 1; default: o = 0; endcase assign bad = o != (a[3] && !a[0]); endmodule
+module t_zc(input clk, input [2:0] i, input [3:0] a, output bad); logic o; always_comb case (1'b1) a[0]: o = 0; a[1]: o = 1; default: o = 0; endcase assign bad = o != (a[1:0] == 2); endmodule

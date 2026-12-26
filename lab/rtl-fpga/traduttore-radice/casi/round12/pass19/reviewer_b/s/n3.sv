@@ -1,0 +1,1 @@
+module n3 #(parameter N = 32)(input clk, input [2:0] a, output logic [N-1:0] c, output logic d); logic [N-1:0][N-1:0] g; always_ff @(posedge clk) for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) g[i][j] <= g[j][i] ^ a[0]; assign c = g[3]; assign d = ^g; endmodule

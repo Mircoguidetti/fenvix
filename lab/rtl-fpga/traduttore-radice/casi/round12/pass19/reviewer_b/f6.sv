@@ -1,0 +1,1 @@
+module f6 #(parameter N = 32)(input clk, input en, input [N-1:0] a, input [4:0] s, output logic [N-1:0] c); logic [N-1:0][N-1:0] g; always_ff @(posedge clk) if (en) for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) g[i][j] <= g[i][j] ^ a[j]; assign c = g[s]; endmodule

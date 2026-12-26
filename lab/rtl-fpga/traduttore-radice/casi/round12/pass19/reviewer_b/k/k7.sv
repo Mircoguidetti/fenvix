@@ -1,0 +1,1 @@
+module k7(input clk, input rst, input [31:0] a, b, input st, output logic [31:0] q, r, output logic done); logic [31:0] qq [33]; always_comb begin logic [32:0] rem; rem = 0; for (int i = 31; i >= 0; i--) begin rem = {rem[31:0], a[i]}; if (rem >= b) begin rem -= b; q[i] = 1; end else q[i] = 0; end r = rem; end assign done = st; endmodule

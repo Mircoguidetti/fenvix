@@ -1,3 +1,3 @@
 cd /tmp/cr/b3/gh/$1; grep -H "^COUNT {" [0-9]*.txt | cut -c1-200; grep -h "^CASE" *.txt | grep -E "\| (different|unwarned|no witness|broken|slow|two answers|partial):|\| [a-z ]*\| (different|unwarned|no witness|broken|slow|two answers|partial)" | cut -c1-${2:-260}; grep -h "not as expected" *.txt | grep -v "expected: 0"
 grep -h "^CASE.* instead of " *.txt | cut -c1-${2:-260}   # the known circuits whose outcome is not the expected one
-grep -hE "^(DIFF|WITHOUT A REMARK) " *.txt | cut -c1-${2:-260}   # another simulator (Icarus) gives other values, or a circuit of standard_check.py without the remark
+grep -hE "^(DIFF|WITHOUT A REMARK|WITHOUT A NOTE|SLOW|STOP) " *.txt | cut -c1-${2:-260}   # another simulator (Icarus) gives other values, a circuit of standard_check.py or of past_end.py without the remark, a family of scale.py that is slow

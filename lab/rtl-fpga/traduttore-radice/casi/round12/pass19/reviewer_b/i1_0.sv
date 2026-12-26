@@ -1,0 +1,11 @@
+module t_disp1(input clk, input rst, input [3:0] a, output logic [7:0] y); function automatic logic [7:0] f(input [3:0] x); y = y + x; return y; endfunction always_ff @(posedge clk) if (rst) y = 0; else $display("%0d", f(a)); endmodule
+module t_disp2(input clk, input rst, input [3:0] a, output logic [7:0] y); always_ff @(posedge clk) if (rst) y = 0; else $display("%0d", y++); endmodule
+module t_disp3(input clk, input rst, input [3:0] a, output logic [7:0] y); always_ff @(posedge clk) if (rst) y = 0; else assert (a != 3) else $error("%0d", ++y); endmodule
+module t_disp4(input clk, input rst, input [3:0] a, output logic [7:0] y); function automatic logic [7:0] f(input [3:0] x); y = y + x; return y; endfunction always_ff @(posedge clk) if (rst) y = 0; else void'(f(a)); endmodule
+module t_disp5(input clk, input rst, input [3:0] a, output logic [7:0] y); function automatic void f(input [3:0] x); $display("x"); y = y + x; endfunction always_ff @(posedge clk) if (rst) y = 0; else f(a); endmodule
+module t_disp6(input clk, input rst, input [3:0] a, output logic [7:0] y); always_ff @(posedge clk) if (rst) y = 0; else begin assert (y++ < 200); end endmodule
+module t_disp7(input clk, input rst, input [3:0] a, output logic [7:0] y); always_ff @(posedge clk) if (rst) y = 0; else begin if (a == 3) $warning("n %0d", y--); y += 2; $write("%h", y ^ 3); end endmodule
+module t_disp8(input clk, input rst, input [3:0] a, output logic [7:0] y); always_ff @(posedge clk) if (rst) y = 0; else begin $info("%m"); y = y + $bits(a) + $size(a); end final $display("%0d", y); endmodule
+module t_meta1(input clk, input [7:0] a, output [7:0] y); logic [7:0] t /*verilator split_var*/; assign t[0] = a[0]; for (genvar i = 1; i < 8; i++) assign t[i] = t[i-1] ^ a[i]; assign y = t; endmodule
+module t_meta2(input clk, input [7:0] a, output logic [7:0] y, z); logic [7:0] t /*verilator public_flat_rw*/; (* keep *) logic [7:0] u /*verilator forceable*/; always_ff @(posedge clk) t <= a; always_ff @(posedge clk) u <= t + 1; assign y = t; assign z = u; endmodule
+module t_meta3(input clk, input [7:0] a, output logic [7:0] y, z); logic [7:0] t /* verilator isolate_assignments */; always_comb begin t = a; if (a[0]) begin y = ~a; t[3:0] = a[7:4]; end else y = a; end assign z = t; endmodule

@@ -1,0 +1,1 @@
+module s6 #(parameter N = 256)(input clk, input we, input [7:0] wa, input [31:0] wd, key, output logic hit, output logic [7:0] ix); logic [31:0] t [N]; always_ff @(posedge clk) if (we) t[wa] <= wd; always_comb begin hit = 0; ix = 0; for (int i = 0; i < N; i++) if (t[i] == key) begin hit = 1; ix = i; break; end end endmodule

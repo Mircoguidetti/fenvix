@@ -1,0 +1,9 @@
+module win(input clk, input [7:0] pat, input [3:0] d, output reg [7:0] hit);
+  genvar i;
+  for (i = 0; i < 8; i++) begin : g
+    always_ff @(posedge clk) hit[i] <= (d == pat[i +: 4]);
+  end
+endmodule
+module t(input clk, input [3:0] d, output [7:0] hit);
+  win u(.clk(clk), .pat(8'hA5), .d(d), .hit(hit));
+endmodule

@@ -1,0 +1,6 @@
+module t_r1(input clk, input en, input [3:0] a, output logic [3:0] y1, e1); always_ff @(posedge clk) if (en) y1 <= $past(a, 2); logic [3:0] p, q; always_ff @(posedge clk) begin p <= a; q <= p; if (en) e1 <= q; end endmodule
+module t_r2(input clk, input [3:0] a, output logic [3:0] y1, e1); task automatic k(input int n, input logic x); y1[n] <= $rose(x); endtask always_ff @(posedge clk) begin k(0, a[0]); k(1, a[1]); k(2, a[2]); k(3, a[3]); end logic [3:0] p; always_ff @(posedge clk) begin p <= a; e1 <= 0; end endmodule
+module t_r3(input clk, input [3:0] a, output logic [3:0] y1, e1); integer i; always_ff @(posedge clk) for (i = 0; i < 4; i = i + 1) y1[i] <= $sampled(a[i]); always_ff @(posedge clk) e1 <= a; endmodule
+module t_r4(input clk, input [3:0] a, output logic [3:0] y1, e1); always_ff @(posedge clk) for (int i = 0; i < 4; i++) y1[i] <= $sampled(a[i]); always_ff @(posedge clk) e1 <= a; endmodule
+module t_r5(input clk, input [3:0] a, output logic [3:0] y1, e1); always_ff @(posedge clk) for (int i = 0; i < 4; i++) begin assert property (@(posedge clk) a[i]) y1[i] <= 1; else y1[i] <= 0; end always_ff @(posedge clk) e1 <= a; endmodule
+module t_r6(input clk, input [3:0] a, output logic [3:0] y1, e1); logic [3:0] w; always_ff @(posedge clk) w <= a; for (genvar i = 0; i < 4; i++) always_comb y1[i] = w[i]; assign e1 = w; endmodule

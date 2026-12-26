@@ -151,10 +151,17 @@ round12/pass15/reviewer_c/findings/gb2/g866000115.sv:t	start: the order at time 
 round12/pass15/reviewer_c/findings/m/a6.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass15/reviewer_c/findings/m/a9.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass15/reviewer_c/findings/m/b2.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass16/reviewer_a/findings/h/cc.sv:t_g5	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass16/reviewer_a/findings/h/cc.sv:t_g6	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass16/reviewer_a/findings/h/cc.sv:t_g7	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass16/reviewer_a/findings/h/chg_neg_4.sv:t	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
 round12/pass16/reviewer_a/findings/t/rstdeep_1500.sv:t	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass16/reviewer_b/findings/a/sc.sv:t_kc	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass16/reviewer_b/findings/o/d2.sv:t_r1	x: a division by zero is x for the standard, 0 for Verilator and here
 round12/pass16/reviewer_b/findings/r/r5.sv:cksoc	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass16/reviewer_c/findings/g8.sv:g8	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass17/reviewer_b/b8.sv:c144pksigned	Icarus: the sign of an element of a packed array
+round12/pass17/reviewer_c/n/n5.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass18/own/ga.sv:ga	Icarus: a register inside a `generate` inside another one is never written
 round12/pass18/own/pw.sv:pw	Icarus: a number without a size may have more than 32 bits
 round12/pass18/reviewer_a/a/t_isgn.sv:t_isgn	Icarus: what is connected to a port is not made as wide as the port before it is worked out
@@ -215,6 +222,21 @@ round12/pass18/reviewer_c/s/one.sv:t	start: the order at time 0, or a process th
 round12/pass18/reviewer_c/s/red.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass18/reviewer_c/s/slv.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass18/reviewer_c/s/two.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass19/reviewer_a/g2.sv:t_h1	Icarus: an index past the end of a dimension reads the next row
+round12/pass19/reviewer_a/g2.sv:t_h3	Icarus: an index past the end of a dimension reads the next row
+round12/pass19/reviewer_a/g2.sv:t_h4	Icarus: an index past the end of a dimension reads the next row
+round12/pass19/reviewer_a/n2.sv:t_o1	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass19/reviewer_a/n2.sv:t_o2	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass19/reviewer_b/m2_0.sv:t_l1	Icarus: a localparam without a type keeps the carry of `4'd15 + 4'd1`
+round12/pass19/reviewer_b/m2_0.sv:t_l2	Icarus: a localparam without a type keeps the carry of `4'd15 + 4'd1`
+round12/pass19/reviewer_b/m2_0.sv:t_l4	Icarus: a localparam without a type keeps the carry of `4'd15 + 4'd1`
+round12/pass19/reviewer_c/c/real2.sv:t	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass19/reviewer_c/d/win_loop.sv:t	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass19/reviewer_c/e/w3.sv:t	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass19/reviewer_c/e/w4.sv:t	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass19/reviewer_c/i/fp3.sv:t	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass19/reviewer_c/l/xx_case.sv:t	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass19/reviewer_c/o/a6.sv:t	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
 round12/pass2/reviewer_a/B_macro.sv:B_macro	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass2/reviewer_c/e1.sv:e1	Icarus: `always @*` does not see the elements of an array that another one writes
 round12/pass2/reviewer_c/mac.sv:mac	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not

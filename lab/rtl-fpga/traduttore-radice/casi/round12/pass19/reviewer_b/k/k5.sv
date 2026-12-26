@@ -1,0 +1,1 @@
+module k5(input clk, input rst, input [255:0] d, input v, output logic [31:0] crc); function automatic logic [31:0] nx(logic [31:0] c, logic [255:0] x); for (int i = 255; i >= 0; i--) begin logic fb; fb = c[31] ^ x[i]; c = {c[30:0], 1'b0} ^ (fb ? 32'h04C11DB7 : 0); end return c; endfunction always_ff @(posedge clk) if (rst) crc <= '1; else if (v) crc <= nx(crc, d); endmodule
