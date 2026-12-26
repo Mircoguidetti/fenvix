@@ -1,0 +1,55 @@
+# lr10_chip.py CHIP NAME --runs 1,3   (before --steady was added)
+   126 s   2.5 GB  the program: 8 FPGAs of 18 x 17 cores, 8 lanes, VCPL 2152
+   640 s   4.8 GB  FPGA 3: 1320310 writes through the host port
+   648 s   4.8 GB  FPGA 2: 1335235 writes through the host port
+   669 s   4.8 GB  FPGA 0: 1336059 writes through the host port
+   673 s   4.8 GB  FPGA 1: 1344921 writes through the host port
+  1143 s   4.8 GB  FPGA 4: 1294149 writes through the host port
+  1150 s   4.8 GB  FPGA 5: 1339626 writes through the host port
+  1171 s   4.8 GB  FPGA 7: 1322844 writes through the host port
+  1183 s   4.8 GB  FPGA 6: 1338057 writes through the host port
+  1183 s   4.8 GB  loaded in the circuit, and its state is that of the model
+  1236 s   6.3 GB  FPGA 0: 72644 writes through the host port
+  1260 s   6.3 GB  FPGA 1: 71033 writes through the host port
+  1286 s   6.3 GB  FPGA 2: 74362 writes through the host port
+  1309 s   6.3 GB  FPGA 7: 66966 writes through the host port
+  1331 s   6.3 GB  FPGA 3: 64426 writes through the host port
+  1356 s   6.3 GB  FPGA 6: 70484 writes through the host port
+  1379 s   6.3 GB  FPGA 4: 67659 writes through the host port
+  1403 s   6.3 GB  FPGA 5: 72967 writes through the host port
+  1404 s   6.3 GB  the interpreter of the chip: 2456120 operations; 172243 random registers deposited
+  1405 s   6.3 GB  Vcycles 0-0: the interpreter is done
+  1421 s   6.3 GB  Vcycles 0-0: the circuit is equal to the model at every cycle; 5265 cycles of the board, pauses 2 in 1460 cycles, the longest exchange 2239, batches 142
+  1427 s   6.3 GB  before Vcycle 1: 172243 registers and 9773 memories equal to the chip
+  1432 s   6.3 GB  Vcycles 1-3: the interpreter is done
+  1462 s   6.3 GB  Vcycles 1-3: the circuit is equal to the model at every cycle; 9569 cycles of the board, pauses 9 in 6693 cycles, the longest exchange 2240, batches 426
+  1467 s   6.3 GB  before Vcycle 4: 172243 registers and 9773 memories equal to the chip
+  1474 s   6.3 GB  EQUAL; changed, summed over the runs: {'registers': 79904, 'memories': 3411}; {'cicli': 16870, 'effetti': 16325704, 'pause': 11, 'cicli_pausa': 8153, 'lotti': 568, 'letture_n1': 0, 'vcycle': 4, 'scambio_max': 2240, 'pausa_max': 1427}
+
+# lr10_chip.py CHIP NAME --runs 1 --steady 10
+   126 s   2.5 GB  the program: 8 FPGAs of 18 x 17 cores, 8 lanes, VCPL 2152
+   611 s   4.8 GB  FPGA 2: 1335235 writes through the host port
+   617 s   4.8 GB  FPGA 3: 1320310 writes through the host port
+   627 s   4.8 GB  FPGA 1: 1344921 writes through the host port
+   628 s   4.8 GB  FPGA 0: 1336059 writes through the host port
+  1080 s   4.8 GB  FPGA 4: 1294149 writes through the host port
+  1096 s   4.8 GB  FPGA 5: 1339626 writes through the host port
+  1096 s   4.8 GB  FPGA 7: 1322844 writes through the host port
+  1110 s   4.8 GB  FPGA 6: 1338057 writes through the host port
+  1111 s   4.8 GB  loaded in the circuit, and its state is that of the model
+  1172 s   6.3 GB  FPGA 0: 72644 writes through the host port
+  1202 s   6.3 GB  FPGA 1: 71033 writes through the host port
+  1230 s   6.3 GB  FPGA 2: 74362 writes through the host port
+  1257 s   6.3 GB  FPGA 7: 66966 writes through the host port
+  1281 s   6.3 GB  FPGA 3: 64426 writes through the host port
+  1307 s   6.3 GB  FPGA 6: 70484 writes through the host port
+  1334 s   6.3 GB  FPGA 4: 67659 writes through the host port
+  1361 s   6.3 GB  FPGA 5: 72967 writes through the host port
+  1361 s   6.3 GB  the interpreter of the chip: 2456120 operations; 172243 random registers deposited
+  1379 s   6.3 GB  Vcycles 0-0: the circuit is equal to the model at every cycle; 5265 cycles of the board, pauses 2, longest exchange 2239, batches 142
+  1386 s   6.3 GB  before Vcycle 1: 172243 registers and 9773 memories equal to the chip
+  1427 s   6.3 GB  Vcycles 1-1: the circuit is equal to the model at every cycle; 3838 cycles of the board, pauses 1, longest exchange 2239, batches 141
+  1517 s   6.3 GB  Vcycles 2-11: the circuit is equal to the model at every cycle; 23206 cycles of the board, pauses 1, longest exchange 2240, batches 1410
+  1523 s   6.3 GB  before Vcycle 12: 172243 registers and 9773 memories equal to the chip
+  1523 s   6.3 GB  inputs that do not change: 2152.0 cycles for one more Vcycle, VCPL 2152; pauses 1 in a run of 1 Vcycle, 1 in one of 10
+  1531 s   6.3 GB  EQUAL; changed, summed over the runs: {'registers': 83186, 'memories': 3415}; {'cicli': 36381, 'effetti': 48950933, 'pause': 4, 'cicli_pausa': 1526, 'lotti': 1693, 'letture_n1': 0, 'vcycle': 12, 'scambio_max': 2240, 'pausa_max': 1427}

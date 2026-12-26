@@ -2,12 +2,12 @@
 """T7 of docs/rtl-fpga/lane-circuit/PIANO.md §5: a whole program of `multi-fpga/compile_multi.py`, as big as lr10 on 8 FPGAs, in the circuit: every FPGA with all
 its cores and the lane.
 
-    lr10_chip.py CHIP.fnx NAME [--runs 1,3] [--seed 1] [--transport 2032] [--held held.json] [--places 256]          rc 1 if anything is different
+    lr10_chip.py CHIP.fnx NAME [--runs 1,3] [--steady 10] [--seed 1] [--transport 2032] [--held held.json] [--places 256]          rc 1 if anything is different
 
 The registers of the chip start from random values, the inputs are random at every Vcycle; a value depends only on seed, Vcycle and name. Every FPGA is the circuit
 in Verilator, compared at every cycle with the C++ model; outputs of every Vcycle, registers and memories at the end of every run are compared with the interpreter
 of the chip itself, which knows nothing of the program. NAME is what compile_multi.py wrote (--out); the registers that it removed are in NAME.removed.txt.
-It prints the cycles of a Vcycle counted by the circuit, pauses included, with that transport between the FPGAs."""
+Then the same with inputs that do not change, as lr10 works: nothing may wait after the first Vcycle, so one more Vcycle costs VCPL cycles, no more."""
 import argparse
 import collections
 import concurrent.futures
@@ -80,6 +80,7 @@ def main():
     a.add_argument('chip')
     a.add_argument('name')
     a.add_argument('--runs', default='1,3')
+    a.add_argument('--steady', type=int, default=10, help='Vcycles with inputs that do not change, after those; 0: none')
     a.add_argument('--seed', type=int, default=1)
     a.add_argument('--transport', type=int, default=2032, help='cycles of every batch and credit between two FPGAs')
     a.add_argument('--places', type=int, default=256, help='in the queue of the XSENDs')
@@ -104,28 +105,18 @@ def main():
         ref.R[where[n]] = v
     m.deposit({n: v for n, v in first.items() if n in p.registri})
     say(f'the interpreter of the chip: {len(chip.nodi)} operations; {len(p.registri)} random registers deposited')
-    k, counts = 0, m.conti
-    changed = collections.Counter()
-    for n in map(int, a.runs.split(',')):
-        inputs = {k + i: {x: value(k + i, x, w) for _i, x, w in chip.ingressi} for i in range(n)}
+    changed, k = collections.Counter(), 0
+
+    def chip_runs(inputs):
+        """the interpreter for these Vcycles -> the outputs of each"""
         want = {}
         for j, v in inputs.items():
             ref.imposta(v)
             want[j] = dict(ref.valuta())
             ref.fronte()
-        say(f'Vcycles {k}-{k + n - 1}: the interpreter is done')
-        got = m.corsa(n, lambda j: {x: inputs[j][x] if j in inputs else 0 for x in p.ingressi})
-        for j, u in got.items():
-            out = dict.fromkeys(want[j], 0)
-            for (x, q), v in u.items():
-                out[x] |= v << 16 * q
-            T.same(f'Vcycle {j}: outputs', out, want[j])
-        T.same('Vcycles with their outputs', len(got), n)
-        now = m.conti
-        cycles, pauses = now['cicli'] - counts['cicli'], now['pause'] - counts['pause']
-        say(f'Vcycles {k}-{k + n - 1}: the circuit is equal to the model at every cycle; {cycles} cycles of the board, pauses {pauses} in {now["cicli_pausa"] - counts["cicli_pausa"]} cycles, '
-            f'the longest exchange {now["scambio_max"]}, batches {now["lotti"] - counts["lotti"]}')
-        counts, k = now, k + n
+        return want
+
+    def same_state():
         state, mems = ref.stato(), {d['nome'] for d in chip.mems.values()}
         for x in p.registri:
             T.same(f'before Vcycle {k}: register {x}', m.leggi_registro(x), ref.R[where[x]])
@@ -135,6 +126,40 @@ def main():
                 T.same(f'before Vcycle {k}: memory {x}', list(m.leggi_memoria(x)), list(state[x]))
                 changed['memories'] += any(state[x])
         say(f'before Vcycle {k}: {len(p.registri)} registers and {len(p.memorie)} memories equal to the chip')
+
+    def circuit(n, inputs=None):
+        """n Vcycles -> outputs, cycles of the board, pauses"""
+        before = m.conti
+        got, now = m.corsa(n, inputs), m.conti
+        cycles, pauses = now['cicli'] - before['cicli'], now['pause'] - before['pause']
+        say(f'Vcycles {k}-{k + n - 1}: the circuit is equal to the model at every cycle; {cycles} cycles of the board, pauses {pauses}, longest exchange {now["scambio_max"]}, '
+            f'batches {now["lotti"] - before["lotti"]}')
+        return got, cycles, pauses
+    for n in map(int, a.runs.split(',')):                       # new inputs in every Vcycle, that the host sends in batches as slow as the others
+        inputs = {k + i: {x: value(k + i, x, w) for _i, x, w in chip.ingressi} for i in range(n)}
+        want = chip_runs(inputs)
+        got, _cycles, _pauses = circuit(n, lambda j: {x: inputs[j][x] if j in inputs else 0 for x in p.ingressi})
+        for j, u in got.items():
+            out = dict.fromkeys(want[j], 0)
+            for (x, q), v in u.items():
+                out[x] |= v << 16 * q
+            T.same(f'Vcycle {j}: outputs', out, want[j])
+        T.same('Vcycles with their outputs', len(got), n)
+        k += n
+        same_state()
+    if a.steady:                                                # as lr10 works: its program is in its memory and the inputs do not change
+        still = {x: value(k, x, w) for _i, x, w in chip.ingressi}
+        m.svuota()
+        m.scrivi_ingressi_fermi({x: still[x] for x in p.ingressi})
+        chip_runs({k + i: still for i in range(1 + a.steady)})
+        _got, one, first_pauses = circuit(1)
+        k += 1
+        _got, many, pauses = circuit(a.steady)
+        k += a.steady
+        same_state()
+        say(f'inputs that do not change: {(many - one) / (a.steady - 1):.1f} cycles for one more Vcycle, VCPL {p.vcpl}; pauses {first_pauses} in a run of 1 Vcycle, {pauses} in one of {a.steady}')
+        T.same('pauses after the first Vcycle', pauses - first_pauses, 0)
+        T.same('cycles of one more Vcycle', many - one, p.vcpl * (a.steady - 1))
     m.svuota()
     if not changed['registers'] or not changed['memories']:
         raise T.Different('nothing changes: this proof is worth nothing')
