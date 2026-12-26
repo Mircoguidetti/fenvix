@@ -57,7 +57,9 @@ int b_port(void *b, uint32_t a, int we, uint64_t d, uint64_t *out) {
 }
 // writes that nobody waits for (posted, on the PCIe), one every `gap` cycles
 int b_posts(void *b, long n, const uint32_t *a, const uint64_t *d, int gap) {
-  return attempt((RealCores *)b, [&](RealCores &x) { for (long i = 0; i < n; i++) { request(x, a[i], true, d[i]); for (int k = 1; k < gap; k++) go(x); } return 0; });
+  return attempt((RealCores *)b, [&](RealCores &x) { for (long i = 0; i < n; i++) { request(x, a[i], true, d[i]); for (int k = 1; k < gap; k++) go(x); }
+    for (int i = 0; i < 8; i++) go(x);     // the answers of these writes are not those of the next access
+    return 0; });
 }
 int b_reg(void *b, int reg, int we, uint32_t v, uint32_t *out) {
   return attempt((RealCores *)b, [&](RealCores &x) { *out = ocl_access(*x.x, 0x200 + 4 * (uint32_t)reg, we, v, [&] { go(x); }); return 0; });

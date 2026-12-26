@@ -27,8 +27,6 @@ class Play:
         self.table = []                                                # what the program computes, as far as it has been asked for
         self.source = prog.values()
         self.quick_start()
-        self.stray = 0                                                 # inputs of the old run, with other values, that the host has already sent when the run ends (it does not know when)
-        self.strayed = {}
         self.keep_credits, self.late, self.answer_late = set(), set(), 0
         self.kept = {p: [] for p in self.who}
         self.checked = 0
@@ -174,17 +172,18 @@ class Play:
                 self.next[i] += 1
                 self.flying[i] += 1
                 moved += 1
-        for i in self.theirs if self.stray else ():
-            o, n = self.p.lots[i], self.strayed.get((i, self.end), 0)
-            if o['type'] == 'ingresso' and self.next[i] == self.end and n < self.stray and self.flying[i] < self.p.Q:
-                self.party[HOST].send(o['at_to'], self.runs[-1][1], (self.j0 + self.end + n) & U32, self.p.lot_words(i, self.end + n, None, 0) ^ 0x2AAA)
-                self.strayed[i, self.end] = n + 1
-                self.flying[i] += 1
-                moved += 1
         for p in self.who:
             self.party[p].flush()
         self.b.wait(self.b_gap())
         return moved
+
+    def strays(self, n):
+        """inputs of this run, with other values, for up to n Vcycles after its end: the host does not know when a stop word will come. The machine throws them away and gives the credits back"""
+        for i in self.theirs:
+            o = self.p.lots[i]
+            for z in range(n if o['type'] == 'ingresso' and self.next[i] == self.end else 0):
+                if self.flying[i] < self.p.Q and self.party[HOST].send(o['at_to'], self.runs[-1][1], (self.j0 + self.end + z) & U32, self.p.lot_words(i, self.end + z, None, 0) ^ 0x2AAA):
+                    self.flying[i] += 1
 
     def b_gap(self):
         return self.gap

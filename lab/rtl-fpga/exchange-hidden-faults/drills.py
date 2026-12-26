@@ -48,6 +48,8 @@ class Trial:
     def play(self, prog, a=9, times=None, **k):
         if self.b:
             self.b.close()
+        assert prog.F == DRILLS[self.name].F, f'{self.name}: a program of {prog.F} FPGAs in a drill of {DRILLS[self.name].F}'
+        self.b = None                                                  # a board that does not even open is a mistake of the drill
         self.b = B.Board(shape.CONF, shape.W, shape.LIM, prog.F, self.real, self.r.getrandbits(40), times or B.real_cores.random_times(self.r), a, self.fault)
         return Play(self.b, prog, **k)
 
@@ -66,6 +68,8 @@ def run(name, **k):
     except Broken as e:
         return Seen('stops', str(e)), t
     except B.BoardFailure as e:
+        if t.b is None:
+            raise
         return Seen('stops', f'the board: {e}'), t
     return None, t
 
@@ -825,7 +829,7 @@ def one_ring_full_and_credits_for_the_others(t):
     pl.finish()
 
 
-# ====================================================================== one run right after the other
+# ====================================================================== one run after the other
 def hammer(pl, run, vcycles, gap):
     """the next run is asked for before the machine has stopped, again and again: the first start that is not refused is the one in the first cycles in which it can be. (On the board the
     host cannot choose the cycle: a start is one posted write.) The refused ones light error 0. N is the same, so it is not written"""
@@ -833,16 +837,16 @@ def hammer(pl, run, vcycles, gap):
     pl.plan(run, vcycles)
     begin = pl.b.cycle
     while machine(pl.b, B.M_RUN) != run & 0xFFFF:
-        pl.b.posts([(REG(B.M_START), run & 0xFFFF)] * (24 // gap), gap)   # shorter than a run: a start after its end would be one run more
+        pl.b.posts([(REG(B.M_START), run & 0xFFFF)] * (pl.p.V * vcycles // gap), gap)   # shorter than a run: a start after its end would be one run more
         keep, pl.gap = pl.gap, 1
         pl.loop()
         pl.gap = keep
         expect(pl.b.cycle - begin < 200_000, 'stops', f'the machine never takes the start of run {run}: {pl.waiting()}')
 
 
-def many_starts(t, prog, starts, vcycles, stray=0, **k):
+def many_starts(t, prog, starts, vcycles, stray=0, spread=1, **k):
+    """stray: how many inputs of each run are for Vcycles that will not be; spread: they leave up to so many cycles after the start"""
     pl = t.play(prog, **k)
-    pl.stray = 0 if t.cut else stray
     pl.load(t.run)
     pl.start(t.run, vcycles)
     for i in range(starts):
@@ -850,31 +854,34 @@ def many_starts(t, prog, starts, vcycles, stray=0, **k):
             pl.play()
             wait_stop(pl)
             pl.b.wait(200)
-        hammer(pl, t.next_run(), vcycles, t.r.choice([1, 2, 3, 5]))
-    pl.stray = 0
+        if stray:
+            pl.play(until=lambda: all(pl.next[i] == pl.end for i in inputs_of(pl)))
+            pl.b.wait(t.r.randrange(spread))
+            pl.strays(0 if t.cut else stray)
+        hammer(pl, t.next_run(), vcycles, t.r.choice([1, 1, 2, 3]))
     pl.play()
     pl.finish()
 
 
 @drill(['core, consegna: ferma a metà dei passi', 'core, scolo: non aspetta la consegna'], 'an input lot that takes more steps than the drain of the machine (DP + L + the longest way + 4)',
-       'the host sends nothing after the end')
+       'the host sends nothing after the end', F=2)
 def timing_start_while_an_old_input_goes_in(t):
     """a run that ends with a stop word: the host has already sent inputs for Vcycles that will not be. The next run has others for the same Vcycles"""
-    many_starts(t, Prog(F=2, words=360, inputs=360, outs=4, Q=3), 60, 2, stray=2, times=(20, 200, 0, 1, 0, 8, 0))
+    many_starts(t, Prog(F=2, words=360, inputs=360, outs=4, Q=3), 150, 1, stray=2, spread=300, times=QUIET)
 
 
-@drill(['core, consegna: prende la corsa vecchia', 'core, consegna: decide coi confronti di prima (stato, corsa)'], 'any shape', 'the host sends nothing after the end')
+@drill(['core, consegna: prende la corsa vecchia', 'core, consegna: decide coi confronti di prima (stato, corsa)'], 'any shape', 'the host sends nothing after the end', F=2)
 def timing_old_inputs_at_the_start(t):
-    many_starts(t, Prog(F=2, words=4, inputs=4, outs=2, Q=4), 500, 1, stray=3, times=(20, 200, 0, 1, 0, 8, 0))
+    many_starts(t, Prog(F=2, words=4, inputs=4, outs=2, Q=4), 500, 1, stray=3, spread=150, times=QUIET)
 
 
-@drill(['core, scolo: non aspetta la raccolta', 'core, raccolta: vuota con un passo in viaggio'], 'outputs of so many words that the collection stays behind the cores for more than the drain',
-       'the host waits for the end before it starts again')
+@drill('core, scolo: non aspetta la raccolta', 'outputs of so many words that the collection stays behind the cores for more than the drain',
+       'the host waits for the end before it starts again', F=2)
 def timing_start_with_lots_to_collect(t):
     many_starts(t, Prog(F=2, state=False, words=1056, inputs=4, outs=1056), 12, 1)
 
 
-@drill('core, scolo: non aspetta la pipeline', 'any shape', 'the FPGA has something to send')
+@drill('core, scolo: non aspetta la pipeline', 'any shape', 'the FPGA has something to send', F=2)
 def run_after_run_of_who_only_listens(t):
     pl = t.play(Prog(F=2, state=False, only_in=() if t.cut else (0, 1)))
     pl.round(t.run, 5)
@@ -921,23 +928,26 @@ def timing_write_when_it_stops(t):
 
 
 # ====================================================================== short periods, coincidences, programs that wait for nothing
-@drill(['core, consegna: decide coi confronti di prima (j)', 'core, consegna: decide coi confronti di prima (j, ingressi)'], 'any shape', 'the inputs come one at a time')
-def short_vcycles(t):
-    """thousands of short Vcycles with inputs sent up to Q Vcycles before: sooner or later one comes in just when the Vcycle changes"""
-    pl = t.play(Prog(F=2, state=False, words=2, inputs=2, outs=1, Q=4), gap=7, times=(5, 60, 0, 1, 0, 8, 0))
-    if t.cut:
-        pl.max_ahead = lambda: min(pl.arrived[i] for i in pl.mine)
-    pl.round(t.run, 2500)
+@drill('core, consegna: apre gli ingressi un periodo dopo', 'Q of 2 at least', 'the machine goes on', F=2)
+def inputs_of_the_next_vcycle(t):
+    """the machine is in Vcycle 0 and waits for nothing but the state lots of the others: the input of Vcycle 1 must already go in, and its credit come back"""
+    pl = t.play(Prog(F=2, words=2, inputs=2, outs=1, Q=3, deadline=400), times=QUIET)
+    pl.load(t.run)
+    pl.late = set() if t.cut else {i for i in pl.theirs if pl.p.lots[i]['type'] == 'stato'}
+    pl.start(t.run, 3)
+    loops(pl, 5000)
+    n = pl.flying[inputs_of(pl)[0]]                                    # stopped in Vcycle 1, which wants the state of Vcycle 0: the input of Vcycle 2 is in
+    expect(n == 0, 'times', f'the machine waits in Vcycle {machine(pl.b, B.M_J)}, and {n} inputs of the next Vcycle are still outside')
 
 
-@drill('core, raccolta: fine del periodo e ultimo passo insieme', 'a program whose collection stays behind the cores by at least L cycles', 'the period is 100 cycles longer')
+@drill('core, raccolta: fine del periodo e ultimo passo insieme', 'a program whose collection stays behind the cores by at least L cycles', 'the period is 100 cycles longer', F=2)
 def end_of_the_period_at_every_distance(t):
     for slack in range(12):
         pl = t.play(Prog(F=2, state=False, words=504, inputs=2, outs=504, slack=slack + (100 if t.cut else 0)), times=QUIET)
         pl.round(t.run, 5)
 
 
-@drill('core, agenda: due periodi avanti', 'Q = 4', 'the inputs are not still')
+@drill('core, agenda: due periodi avanti', 'Q = 4', 'the inputs are not still', F=2)
 def program_that_waits_for_nothing(t):
     a_run(t, Prog(F=2, state=False, still=True, Q=4), 40, still=not t.cut)
 
@@ -950,8 +960,8 @@ def more_than_65536_lines(t):
 # ====================================================================== floods
 @drill('exchange, queue towards the delivery that overflows', '64 output lots, Q = 4', 'the credits come back as they are due', F=2)
 def all_the_credits_at_once(t):
-    """64 lots with 4 copies out: 256 credits, all legitimate, in 32 messages of 8 behind one bell only"""
-    pl = t.play(Prog(F=2, state=False, inputs=0, words=8, outs=8, outputs=64, Q=4))
+    """64 lots with 4 copies out: 256 credits, all legitimate, in 52 messages behind one bell only"""
+    pl = t.play(Prog(F=2, state=False, inputs=0, words=8, outs=8, outputs=64, Q=4))                      # 5 credits each: they are read three times faster than they are handed over
     host = pl.party[HOST]
     pl.load(t.run)
     pl.keep_credits = set() if t.cut else {HOST}
@@ -961,8 +971,8 @@ def all_the_credits_at_once(t):
             pl.play(until=lambda: len(pl.kept[HOST]) == 256)
             calm(pl)
             kept, pl.kept[HOST] = pl.kept[HOST], []
-            for z in range(0, 256, 8):
-                lines = host.message(0, 0, 0, None, kept[z:z + 8])
+            for z in range(0, 256, 5):
+                lines = host.message(0, 0, 0, None, kept[z:z + 5])
                 host.write(lines)
                 host.tail = host.tail + 1 & MASK
             host.ring()
@@ -975,7 +985,7 @@ def all_the_credits_at_once(t):
 @drill('exchange, the reader does not go round the participants', '3 FPGAs', 'nobody floods')
 def one_that_floods_the_others(t):
     """the first of the fakes keeps its ring full of messages (without credits): the others must be read all the same"""
-    pl = t.play(Prog(), gap=10, times=QUIET)
+    pl = t.play(Prog(), gap=10, times=QUIET, a=11)
     x = pl.party[pl.who[0]]
 
     def flood():
@@ -998,7 +1008,7 @@ def one_that_floods_the_others(t):
 
 @drill('exchange, more than 8 polls', 'any shape', 'the cadence of the start (48)')
 def bells_looked_at_without_a_pause(t):
-    pl = t.play(Prog(), times=(500, 700, 0, 1, 0, 8, 0))
+    pl = t.play(Prog(), times=(1500, 3000, 0, 1, 0, 8, 0))
     if not t.cut:
         pl.b.set_reg(B.CADENCE, 1 | 64 << 16)
     pl.b.wait(3000)
@@ -1006,7 +1016,7 @@ def bells_looked_at_without_a_pause(t):
 
 
 # ====================================================================== nothing to send, turned off
-@drill('exchange, `idle` with credits still to send', 'any shape', 'the credits do not wait')
+@drill('exchange, `idle` with credits still to send', 'any shape', 'the credits do not wait', F=2)
 def idle_with_credits_waiting(t):
     """who only listens: its credits have no message to travel on, and wait for as long as register 7 says"""
     pl = t.play(Prog(F=2, state=False, only_in=(0, 1)))
@@ -1067,9 +1077,9 @@ def timing_off_in_the_middle_of_the_traffic(t):
             x.start()
 
 
-@drill('exchange, `stopped` with writes halfway', 'any shape', 'it is turned off when nothing leaves')
+@drill((), 'any shape', 'it is turned off when nothing leaves')
 def timing_stopped_and_then_not(t):
-    """the first repeated bell leaves 512 cycles after turning on. Off just then: `stopped`, once said, must stay"""
+    """REFUTES: the reason says that nobody can see it. The first repeated bell leaves 512 cycles after turning on. Off just then: `stopped`, once said, must stay"""
     pl = t.play(Prog(), times=(50, 100, 0, 1, 0, 8, 0))
     b = pl.b
     b.off()
@@ -1134,26 +1144,26 @@ bus_error_believed('header', 'exchange, a header with SLVERR believed')
 bus_error_believed('line', 'exchange, a line with SLVERR believed')
 
 
-@drill('exchange, `idle` with a bell still to ring', 'any shape', 'the shell takes the addresses')
+@drill('exchange, `idle` with a bell still to ring', 'any shape', 'the shell takes the addresses', F=2)
 def bus_idle_with_a_bell_that_cannot_leave(t):
     """the shell stops taking addresses. If the status says that there is nothing left, everything has been given to the bus: turned off, and with the shell awake again, it must get there"""
-    for n in range(1, 9):
+    for z in range(40):
+        n = z % 4 + 1
         pl = t.play(Prog(F=2, state=False, only_in=(0, 1), Q=4), times=(5, 60, 0, 1, 0, 8, 0))
         b = pl.b
+        b.set_reg(B.CADENCE, 48 | 1 << 16)                             # each credit leaves alone
         pl.load(t.run)
         pl.start(t.run, n)
-        b.wait(1000)
+        b.wait(1000 + t.r.randrange(500))
         b.bus(aw_shut=int(not t.cut))
-        for _ in range(2 * n):
-            pl.loop()
-            b.wait(400)
+        pl.loop()
+        b.wait(300)
         if machine(b, B.M_DONE) == n and b.reg(B.STATUS) & B.IDLE:
-            back = pl.next[pl.theirs[0]] - pl.flying[pl.theirs[0]]
             b.set_reg(B.COMMAND, 0)
             b.bus(aw_shut=0)
             b.wait(2000)
             pl.party[HOST].read()
-            back += len(pl.party[HOST].got)
+            back = pl.next[pl.theirs[0]] - pl.flying[pl.theirs[0]] + len(pl.party[HOST].got)
             expect(back == n, 'mute', f'nothing left to send, said the status, but the bus was still: turned off, {n - back} credits out of {n} never came')
 
 
@@ -1164,3 +1174,75 @@ def bursts_that_the_shell_refuses(t):
     if t.cut:
         return
     pl.round(t.run, 4)
+
+
+@drill('exchange, the polls always go before the lines', 'any shape', 'the shell takes 32 reads at once')
+def bus_few_reads_at_once(t):
+    """the shell takes 4 reads at once, fewer than the polls can be, and the host asks for polls without a pause: the reads of lines must have their turn"""
+    pl = t.play(Prog(), times=(100, 200, 0, 1, 0, 8, 0))
+    pl.b.set_reg(B.CADENCE, 1 | 64 << 16)
+    pl.b.wait(1000)
+    pl.b.bus(reads=32 if t.cut else 4)
+    pl.round(t.run, 8)
+
+
+# ====================================================================== things that only change when something happens
+@drill('exchange, bells repeated every 256 cycles and not 512', 'any shape', 'nobody waits')
+def bells_repeated_every_512_cycles(t):
+    pl = t.play(Prog())
+    a, c = pl.b.reg(B.BELLS), pl.b.cycle
+    pl.b.wait(0 if t.cut else 51200)
+    n, c = pl.b.reg(B.BELLS) - a, pl.b.cycle - c
+    expect(abs(n - c / 512) <= 2, 'times', f'{n} bells in {c} cycles without traffic, one every 512 is {c // 512}')
+
+
+@drill('exchange, cadence of register 7 ignored', 'any shape', 'the cadence is 48')
+def bells_looked_at_every_65535_cycles(t):
+    pl = t.play(Prog(), times=QUIET)
+    pl.b.set_reg(B.CADENCE, 65535 | 64 << 16)
+    pl.b.wait(1000)
+    if t.cut:
+        pl.b.off()
+        pl.b.set_reg(B.CADENCE, 48 | 64 << 16)
+        pl.b.on()
+        for x in pl.party.values():
+            x.start()
+    pl.party[HOST].send(0, 0, 0, None)
+    pl.b.wait(3000)
+    n = pl.b.reg(B.RECEIVED)
+    expect(n == t.cut, 'times', f'register 7 says one look every 65,535 cycles, and a message has been taken within 3,000')
+
+
+@drill('exchange, wait of register 7 ignored', 'any shape', 'the wait is 64', F=2)
+def credits_that_wait_65535_cycles(t):
+    pl = t.play(Prog(F=2, state=False, only_in=(0, 1)), times=QUIET)
+    pl.b.set_reg(B.CADENCE, 48 | (64 if t.cut else 65535) << 16)
+    pl.load(t.run)
+    pl.start(t.run, 2)
+    loops(pl, 8000)
+    out = sum(pl.flying.values())
+    expect(out == (0 if t.cut else 2), 'times', f'register 7 says that a credit waits 65,535 cycles for a message, and {2 - out} of 2 are back within 8,000')
+
+
+@drill(['exchange, `head` given back at half a ring and not at a quarter', 'exchange, `head` given back only with the repetition'], 'any shape', 'the host sends less than a quarter of a ring')
+def ring_given_back_at_a_quarter(t):
+    """a quarter of a ring of messages: `head` must come back at once, and not with one of the repeated bells (one every 1,536 cycles for each participant)"""
+    pl = t.play(Prog(), times=(20, 40, 0, 1, 0, 8, 0))
+    x, waits = pl.party[HOST], []
+    for _ in range(41):
+        x.look()
+        base = x.freed
+        for _ in range(x.size // 4 - (1 if t.cut else 0)):
+            x.write(x.message(0, 0, 0, None))
+            x.tail = x.tail + 1 & MASK
+        x.ring()
+        begin = pl.b.cycle
+        while (x.freed - base) & MASK < x.size // 4 and not t.cut:
+            pl.b.wait(20)
+            x.look()
+            expect(pl.b.cycle - begin < 20000, 'stops', 'the ring never comes back')
+        waits.append(pl.b.cycle - begin)
+        pl.b.wait(t.r.randrange(1500))
+        x.read()
+    middle = sorted(waits)[len(waits) // 2]                            # a repeated bell in the middle takes a part, and then the rest waits for the next one
+    expect(middle < 450, 'times', f'`head` given back {middle} cycles after a quarter of the ring, half of the times more than that')
