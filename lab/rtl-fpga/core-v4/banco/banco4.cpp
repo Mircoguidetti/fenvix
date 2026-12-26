@@ -20,6 +20,14 @@
 #include "verilated.h"
 #include "verilated_syms.h"
 
+#ifndef CFG_LANE
+#define CFG_LANE 0
+#define CFG_LF 0
+#define CFG_SC 0
+#endif
+#ifndef CFG_ATTESA
+#define CFG_ATTESA 0                                        // cycles more that the answer of the host port takes: 5 with HR = 1
+#endif
 #ifndef CFG_NX
 #error "CFG_NX, CFG_NY, CFG_L, CFG_W, CFG_CP vengono dalla compilazione (rtl4.py)"
 #endif
@@ -27,8 +35,12 @@
 namespace {
 
 constexpr int NX_ = CFG_NX, NY_ = CFG_NY, NCO = NX_ * NY_, LC = CFG_L, WC = CFG_W, CPC = CFG_CP;
-constexpr int HMAX = NX_ + NY_ - 2, PAUSA_MIN = HMAX > 1 ? HMAX : 1;
-constexpr int GIRO = LC + HMAX + 4;
+constexpr int HMAX = NX_ + NY_ - 2;
+// the lane (CORSIA-v4.md), core NX * NY: built into the circuit or not (CFG_LANE), whether the program has one or not
+constexpr int LFC = CFG_LF, SCC = CFG_SC;
+constexpr int PAUSA_MIN = !CFG_LANE ? std::max(1, HMAX) : std::max(std::max(1, HMAX), std::max(LC + HMAX - LFC - SCC, LFC + SCC - LC));
+constexpr int GIRO = LC + HMAX + 4 + (CFG_LANE ? SCC : 0);
+constexpr int BANCHI = 16;
 constexpr uint32_t MACCHINA = 0x80000000u, A_ARRIVI_CREDITO = MACCHINA | 5u << 28;
 enum Registri { G_AVVIO = 1, G_STATO = 2, G_ERRORI = 3, G_J = 6, G_N = 7, G_MASCHERA = 8, G_CORSA = 9, G_FERMI = 10, G_PAROLA = 11 };
 
@@ -43,6 +55,11 @@ struct Viste {
     const typename std::conditional<(2 * CFG_XF > 256), uint16_t, uint8_t>::type *x_w, *x_r;       // puntatori della coda, un bit più di XF
     int in_coda() const { return (*x_w - *x_r) & (2 * CFG_XF - 1); }
 };
+struct VistaCorsia {                                        // the banks of the lane, its writes and its queue
+    const uint32_t *m[BANCHI][4];
+    const uint16_t *we; const uint8_t *wa; const uint32_t *wd;
+    const uint8_t *x_we; const uint16_t *x_val;
+};
 struct Comando { int f; int64_t quando; bool scrive; uint32_t a; uint64_t d; bool fatto = false; uint64_t letto = 0; };
 
 static bool senza_mem(int c) {                              // CFG_SENZA_MEM: maschera in cifre esadecimali, un bit per core
@@ -53,11 +70,13 @@ static bool senza_mem(int c) {                              // CFG_SENZA_MEM: ma
 
 struct Scheda {                                             // una FPGA vista dal banco
     std::unique_ptr<Vfnx4_macchina> t;
-    std::vector<Viste> viste;
+    std::vector<Viste> viste;                               // with a lane, the last one is its queue
+    VistaCorsia corsia;
+    std::deque<int> risposte;                               // requests of the host without an answer yet: the command, or -1
     const uint8_t *pronto_v = nullptr, *pronto_l = nullptr, *ferm_v = nullptr;
     int fermata = -1;                                       // numero globale del suo lotto di fermata
     // emissione
-    bool partita = false, emesso = false;
+    bool avviata = false, partita = false, emesso = false;  // the start was asked; the engine has been seen running
     int64_t avvio = -1, ultimo_av = 0;
     uint32_t jj = 0;
     int tt = 0;
@@ -67,7 +86,6 @@ struct Scheda {                                             // una FPGA vista da
     std::vector<Riga> tx;                                   // righe del lotto che sta uscendo
     std::deque<std::pair<int64_t, int>> crediti;            // (quando, numero locale) che tornano a questa FPGA
     std::vector<int> arrivi, partenze;                      // numero locale -> globale
-    bool chiede_lettura = false; size_t comando = 0;
     bool rx = false;
     std::map<int, int64_t> resi;                            // per lotto in partenza: crediti tornati
     int64_t scritto[3] = {-1, -1, -1};                      // N, maschera e ingressi fermi come sono nella macchina
@@ -113,7 +131,8 @@ struct Banco {
     Banco(Modello *mm, uint64_t seme) : m(mm), rnd(seme) {
         ctx.randReset(2);                                   // registri e memorie accesi a caso: un reset che manca si vede
         ctx.randSeed((int)(seme % 0x7FFFFFFF) + 1);
-        if (m->NX != NX_ || m->NY != NY_ || m->L != LC || m->W != WC || m->CP != CPC)
+        if (m->NX != NX_ || m->NY != NY_ || m->L != LC || m->W != WC || m->CP != CPC
+            || (m->Lf && (!CFG_LANE || m->Lf != LFC || m->Sc != SCC)))
             throw Errore{"banco: programma con misure diverse dal core costruito"};
         s.resize(m->F);
         size_t nl = m->lotti.size();
@@ -144,6 +163,17 @@ struct Banco {
                 v.x_r = dati<std::remove_cv_t<std::remove_pointer_t<decltype(v.x_r)>>>(f, co, "x_r");
                 x.viste.push_back(v);
             }
+            if (CFG_LANE) {
+                const std::string co = "g_lane.u_lane";
+                Viste v{};
+                v.x_w = dati<std::remove_cv_t<std::remove_pointer_t<decltype(v.x_w)>>>(f, co, "x_w");
+                v.x_r = dati<std::remove_cv_t<std::remove_pointer_t<decltype(v.x_r)>>>(f, co, "x_r");
+                x.viste.push_back(v);
+                for (int b = 0; b < BANCHI; b++) for (int k = 0; k < 4; k++)
+                    x.corsia.m[b][k] = dati<uint32_t>(f, co + ".g_bank[" + std::to_string(b) + "].g_copy[" + std::to_string(k) + "]", "m");
+                x.corsia.we = dati<uint16_t>(f, co, "t_we"); x.corsia.wa = dati<uint8_t>(f, co, "t_wa"); x.corsia.wd = dati<uint32_t>(f, co, "t_wd");
+                x.corsia.x_we = dati<uint8_t>(f, co, "x_we"); x.corsia.x_val = dati<uint16_t>(f, co, "x_val");
+            }
             x.pronto_v = dati<uint8_t>(f, "u_consegna", "pronto_v");
             x.pronto_l = dati<uint8_t>(f, "u_consegna", "pronto_l");
             x.ferm_v = dati<uint8_t>(f, "u_consegna", "ferm_v");
@@ -153,22 +183,39 @@ struct Banco {
     }
 
     // ------------------------------------------------------------------ porta dell'host, a motore fermo
-    void batti(int f) { auto &t = *s[f].t; t.clk = 0; t.eval(); t.clk = 1; t.eval(); }
+    // the answer comes after the edge of the request, or some cycles later when the port has registers (HR = 1): always in order
+    void batti(int f) { auto &t = *s[f].t; t.clk = 0; t.eval(); t.clk = 1; t.eval(); risposta(f); }
+    void risposta(int f) {
+        Scheda &x = s[f];
+        if (!x.t->h_ack) return;
+        if (x.risposte.empty()) { if (x.t->rst) return; throw Errore{"porta dell'host: una risposta che nessuno ha chiesto"}; }
+        if (x.risposte.front() >= 0) comandi[x.risposte.front()].letto = x.t->h_rd;
+        x.risposte.pop_front();
+    }
+    void aspetta(int f, const char *che) {
+        for (int i = 0; !s[f].risposte.empty(); i++) {
+            if (i == CFG_ATTESA) throw Errore{std::string("porta dell'host: manca la risposta a una ") + che};
+            batti(f);
+        }
+    }
     void scrivi(int f, uint32_t a, uint64_t d) {
         auto &t = *s[f].t;
         quiete(t);
         t.h_req = 1; t.h_we = 1; t.h_addr = a; t.h_wd = d;
+        s[f].risposte.push_back(-1);
         batti(f);
         t.h_req = 0; t.h_we = 0;
-        if (!t.h_ack) throw Errore{"porta dell'host: manca la risposta a una scrittura"};
+        if (s[f].risposte.size() > CFG_ATTESA) throw Errore{"porta dell'host: manca la risposta a una scrittura"};
     }
     uint64_t leggi(int f, uint32_t a) {
         auto &t = *s[f].t;
         quiete(t);
+        aspetta(f, "scrittura");
         t.h_req = 1; t.h_we = 0; t.h_addr = a;
+        s[f].risposte.push_back(-1);
         batti(f);
         t.h_req = 0;
-        if (!t.h_ack) throw Errore{"porta dell'host: manca la risposta a una lettura"};
+        aspetta(f, "lettura");
         return t.h_rd;
     }
     static void quiete(Vfnx4_macchina &t) { t.rx_v = 0; t.cred_v = 0; t.tx_pronto = 0; t.cr_pronto = 0; }
@@ -216,14 +263,15 @@ struct Banco {
             for (; x.ip < ist.size() && ist[x.ip].t == x.tt; x.ip++) {
                 const Istruzione &y = ist[x.ip];
                 if (!e.scrive[x.ip]) continue;
-                char tipo = y.op == SEND ? 'n' : y.op == LST ? 'm' : y.op == XSEND ? 'x' : 'p';
-                x.giro[(n + y.lat - 1) % GIRO].push_back({y.dove, tipo, y.op == SEND ? e.chi[x.ip] - RETE : e.chi[x.ip], e.val[x.ip]});
+                char tipo = y.op == XSEND ? y.core == NCO ? 'y' : 'x' : y.dove == NCO ? 'b' : y.op == SEND ? 'n' : y.op == LST ? 'm' : 'p';      // b, y: lane
+                x.giro[(n + y.lat - 1) % GIRO].push_back({y.dove, tipo, tipo == 'n' ? e.chi[x.ip] - RETE : e.chi[x.ip], e.val[x.ip]});
                 if (y.op == XSEND) for (auto &z : m->voci_di[f][y.x]) pieno_da[z.first][x.jj & 7] = n + LC;
             }
             if (++x.tt == m->vcpl) { x.tt = 0; x.jj++; x.ip = 0; }
         }
         auto &g = x.giro[n % GIRO];
         int na = accesi(t.t_wep) + accesi(t.t_wen) + accesi(t.t_mwe) + accesi(t.t_xwe);
+        if (CFG_LANE) na += __builtin_popcount(*x.corsia.we) + *x.corsia.x_we;
         bool bene = na == (int)g.size();
         for (auto &e : g) {
             if (!bene) break;
@@ -231,10 +279,12 @@ struct Banco {
             case 'p': bene = bit(t.t_wep, e.core) && (int)campo(t.t_wap, e.core, 11) == e.chi && campo(t.t_wdp, e.core, 17) == e.val; break;
             case 'n': bene = bit(t.t_wen, e.core) && (int)campo(t.t_wan, e.core, 8) == e.chi && campo(t.t_wdn, e.core, 17) == e.val; break;
             case 'm': bene = bit(t.t_mwe, e.core) && (int)campo(t.t_mwa, e.core, 15) == e.chi && campo(t.t_mwd, e.core, 16) == e.val; break;
+            case 'b': { int b = e.chi >> 8; bene = (*x.corsia.we >> b & 1) && x.corsia.wa[b] == (e.chi & 255) && x.corsia.wd[b] == e.val; break; }
+            case 'y': bene = *x.corsia.x_we && *x.corsia.x_val == e.val; break;
             default: bene = bit(t.t_xwe, e.core) && campo(t.t_xval, e.core, 16) == e.val;
             }
         }
-        if (!bene) throw Errore{qui(f) + "effetti diversi dal modello:" + differenza(t, g)};
+        if (!bene) throw Errore{qui(f) + "effetti diversi dal modello:" + differenza(x, g)};
         c_effetti += na;
         g.clear();
         if (t.o_stato > 1) for (auto &v : x.viste) pieno_max = std::max(pieno_max, v.in_coda());   // nella preparazione i puntatori valgono ancora quelli di prima
@@ -250,7 +300,8 @@ struct Banco {
     std::vector<uint32_t> prossimo;
     int64_t prossimo_pronto(int i) { return pieno_da[i][prossimo[i]++ & 7]; }
 
-    std::string differenza(Vfnx4_macchina &t, const std::vector<Effetto> &g) const {
+    std::string differenza(Scheda &s1, const std::vector<Effetto> &g) const {
+        auto &t = *s1.t;
         std::ostringstream o;
         auto uno = [&](char ti, int c, uint32_t chi, uint32_t v) { o << " [" << ti << " core " << c << " " << chi << " = " << v << "]"; };
         o << " modello";
@@ -261,6 +312,10 @@ struct Banco {
             if (bit(t.t_wen, c)) uno('n', c, campo(t.t_wan, c, 8), campo(t.t_wdn, c, 17));
             if (bit(t.t_mwe, c)) uno('m', c, campo(t.t_mwa, c, 15), campo(t.t_mwd, c, 16));
             if (bit(t.t_xwe, c)) uno('x', c, 0, campo(t.t_xval, c, 16));
+        }
+        if (CFG_LANE) {
+            for (int b = 0; b < BANCHI; b++) if (*s1.corsia.we >> b & 1) uno('b', NCO, (uint32_t)b << 8 | s1.corsia.wa[b], s1.corsia.wd[b]);
+            if (*s1.corsia.x_we) uno('y', NCO, 0, *s1.corsia.x_val);
         }
         return o.str();
     }
@@ -291,13 +346,14 @@ struct Banco {
         t.h_req = 0; t.h_we = 0;
         if (x.avvio >= 0 && n >= x.avvio) {
             t.h_req = 1; t.h_we = 1; t.h_addr = MACCHINA | G_AVVIO; t.h_wd = corsa_n;
-            x.avvio = -1; x.partita = true;
+            x.avvio = -1; x.avviata = true;
+            x.risposte.push_back(-1);
         } else {
             for (size_t i = 0; i < comandi.size(); i++) {
                 Comando &c = comandi[i];
                 if (c.f == f && !c.fatto && n >= c.quando) {
                     t.h_req = 1; t.h_we = c.scrive; t.h_addr = c.a; t.h_wd = c.d;
-                    c.fatto = true; x.chiede_lettura = true; x.comando = i;
+                    c.fatto = true; x.risposte.push_back((int)i);
                     break;
                 }
             }
@@ -408,7 +464,8 @@ struct Banco {
             guarda(f);
             raccogli(f);
             t.clk = 1; t.eval();
-            if (s[f].chiede_lettura) { comandi[s[f].comando].letto = t.h_rd; s[f].chiede_lettura = false; }
+            risposta(f);
+            if (s[f].avviata && t.o_stato) { s[f].partita = true; s[f].avviata = false; }
         }
         n++;
     }
@@ -426,7 +483,8 @@ struct Banco {
             const uint64_t v[3] = {N, maschera, modo == 0};
             const uint32_t reg[3] = {G_N, G_MASCHERA, G_FERMI};
             for (int i = 0; i < 3; i++) if (x.scritto[i] != (int64_t)v[i]) { scrivi(f, MACCHINA | reg[i], v[i]); x.scritto[i] = (int64_t)v[i]; }
-            x.avvio = n + caso(0, sfalsa); x.partita = x.emesso = false;
+            aspetta(f, "scrittura");
+            x.avvio = n + caso(0, sfalsa); x.avviata = x.partita = x.emesso = false;
             x.jj = j0; x.tt = 0; x.ip = 0;
         }
         int64_t fermo_da = 0;
@@ -488,7 +546,7 @@ struct Banco {
             scrivi(f, MACCHINA | G_N, 1000);
             scrivi(f, MACCHINA | G_AVVIO, (uint16_t)(corsa_n + 1));
             for (int64_t i = 0; i < cicli; i++) batti(f);
-            s[f].t->rst = 1; batti(f); batti(f); s[f].t->rst = 0;
+            s[f].t->rst = 1; batti(f); batti(f); s[f].t->rst = 0; s[f].risposte.clear();
             for (auto &x : s[f].scritto) x = -1;
         }
     }
@@ -534,6 +592,14 @@ struct Banco {
                 if (n1) for (int a = 0; a < 2 * CPC; a++)
                     if (leggi(f, a_core(c, 3, 8192 + a)) != v.cas[a]) throw Errore{"porta dell'host: " + dove("cassetta", a)};
             }
+            if (m->Lf) for (int r = 0; r < RC; r++) {               // the lane, all four copies of every bank
+                uint32_t w = (uint32_t)x.C[NCO][r] << 16 | x.V[NCO][r];
+                for (int k = 0; k < 4; k++)
+                    if (s[f].corsia.m[r >> 8][k][r & 255] != w)
+                        throw Errore{"stato diverso, FPGA " + std::to_string(f) + " corsia registro " + std::to_string(r) + " copia " + std::to_string(k) + ": RTL " +
+                                     std::to_string(s[f].corsia.m[r >> 8][k][r & 255]) + ", modello " + std::to_string(w)};
+                if (n1 && leggi(f, a_core(NCO, 0, r)) != w) throw Errore{"porta dell'host: FPGA " + std::to_string(f) + " corsia registro " + std::to_string(r)};
+            }
             // cassetta: contano i posti di S(j), nella copia di j (ISA §6.2)
             for (auto &l : m->lotti)
                 if (l.a == f && l.tipo == STATO)
@@ -575,7 +641,7 @@ void b4_trasporto(void *bb, int rmin, int rmax, int sfalsa, double p_tx, double 
     b->rit_min = rmin; b->rit_max = rmax; b->sfalsa = sfalsa; b->p_tx = p_tx; b->p_cr = p_cr;
 }
 int b4_scritture(void *b, int f, const uint32_t *a, const uint64_t *d, long n) {
-    return prova(b, [&](Banco &x) { for (long i = 0; i < n; i++) x.scrivi(f, a[i], d[i]); });
+    return prova(b, [&](Banco &x) { for (long i = 0; i < n; i++) x.scrivi(f, a[i], d[i]); x.aspetta(f, "scrittura"); });
 }
 int b4_leggi(void *b, int f, uint32_t a, uint64_t *d) { return prova(b, [&](Banco &x) { *d = x.leggi(f, a); }); }
 int b4_corsa(void *b, uint32_t N, uint32_t maschera, int modo, const uint16_t *g, long ng, long pg, uint32_t numero, int64_t limite) {
@@ -599,6 +665,7 @@ int b4_solo_rtl(void *b, uint32_t N, int64_t limite) {
         x.scrivi(0, MACCHINA | G_MASCHERA, 0);
         x.scrivi(0, MACCHINA | G_FERMI, 1);
         x.scrivi(0, MACCHINA | G_AVVIO, 1);
+        x.aspetta(0, "scrittura");
         for (int64_t i = 0; x.s[0].t->o_stato != 0; i++) {
             x.batti(0);
             if (i > limite) throw Errore{"la corsa del solo RTL non finisce"};

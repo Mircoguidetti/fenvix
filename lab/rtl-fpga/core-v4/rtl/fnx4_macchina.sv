@@ -14,6 +14,7 @@
 //       16 Rnd                       17 Q
 //       misure del core costruito (sola lettura):    18 L [7:0], NX [15:8], NY [23:16], W [39:24], CP [55:40]
 //       19 CN [7:0], NLOT [15:8], NAG [31:16], XF [47:32], NRIGHE [63:48]       20 NRAC [15:0], NCON [31:16], P [47:32], DT [55:48], DP [63:56]
+//       21 of the lane: LF [7:0], SC [15:8], LPC [31:16]; 0: there is no lane
 //     1 agenda [n]; 2 raccolta [passo, pezzo da 64 bit]; 3 consegna [passo, pezzo]; 4 arrivi [lotto, parte];
 //     5 partenze [lotto, parte]: solo scrittura, tranne 5 che in lettura dà le copie in viaggio del lotto (il credito).
 // A motore non fermo una scrittura non fa niente e accende il bit 0 degli errori, come una lettura di un core.
@@ -35,6 +36,8 @@ module fnx4_macchina #(
   parameter int CP = 256, parameter int XF = 512, parameter int CN = 8,
   parameter int NLOT = 64, parameter int NAG = 256, parameter int NRAC = 4096, parameter int NCON = 4096,
   parameter int NRIGHE = 1024, parameter int P = 4096,
+  parameter int LANE = 0,                   // 1: the machine has a lane, core number NX x NY (docs/rtl-fpga/corsia-v4/CORSIA-v4.md, lane-circuit/PIANO.md)
+  parameter int LF = 4, parameter int SC = 4, parameter int LPC = 4096,      // of the lane: latency, crossing, words of program of a slot
   parameter CAS_STYLE = "block"             // where the mailboxes are: "block" or "distributed" (LUTs), see fnx4_core.sv
 ) (
   input  logic        clk, rst,
@@ -65,6 +68,13 @@ module fnx4_macchina #(
 );
   localparam int N = NX * NY;
   localparam int LB = $clog2(NLOT);
+  localparam int NQ = N + (LANE != 0 ? 1 : 0);              // queues of XSENDs: the lane is one more core for the collection
+  // the shortest pause: the longest way of the torus and, with a lane, what CORSIA-v4.md §6 asks for
+  function automatic int longest(input int a, input int b);
+    longest = a > b ? a : b;
+  endfunction
+  localparam int HMAX = NX + NY - 2;
+  localparam int HPAUSE = LANE == 0 ? HMAX : longest(longest(1, HMAX), longest(L + HMAX - LF - SC, LF + SC - L));
 
   // ---------------------------------------------------------------- registri e comandi dell'host
   logic [15:0] vcpl, maschera, corsa;
@@ -122,6 +132,7 @@ module fnx4_macchina #(
   assign o_stato = (stato == 2'd0 && attivo) ? 2'd3 : stato;
 
   logic [5:0]   e_core [N], e_riga [NY], e_tutti;    // {secca, piena, vuota, arrivo, y, x}: errori di un core, di una riga di core
+  logic [5:0]   e_lane;                              // the same, of the lane and of the crossing towards it
   logic         e_arrivo;
   logic [1:0]   r_rst;                               // il reset non va nei registri degli errori dei core: si buttano i primi due valori
   always_ff @(posedge clk) begin
@@ -151,6 +162,7 @@ module fnx4_macchina #(
   always_comb begin
     e_tutti = '0;
     for (int y = 0; y < NY; y++) e_tutti |= e_riga[y];
+    if (LANE != 0) e_tutti |= e_lane;
   end
   always_ff @(posedge clk)
     for (int y = 0; y < NY; y++) begin
@@ -163,12 +175,13 @@ module fnx4_macchina #(
   logic [LB-1:0] pronto_l, partito_l;
   logic [15:0] ferm_w;
   logic [2:0]  v_n;
-  logic [15:0] x_testa [N];
-  logic [N-1:0] x_togli, cw_v;
+  logic [15:0] x_testa [NQ];
+  logic [NQ-1:0] x_togli;
+  logic [N-1:0] cw_v;
   logic [11:0] cw_a [N];
   logic [15:0] cw_d [N];
 
-  fnx4_passo #(.L(L), .DP(DP), .HMAX(NX + NY - 2), .NLOT(NLOT), .NAG(NAG)) u_passo (
+  fnx4_passo #(.L(L), .DP(DP), .HMAX(HPAUSE), .NLOT(NLOT), .NAG(NAG)) u_passo (
     .clk(clk), .rst(rst), .avvio(avvio), .vcpl(vcpl), .n_vcycle(n_vcycle), .maschera(maschera), .fermi(fermi),
     .ha_fermata(ha_fermata), .q_max(q_max), .n_agenda(n_agenda), .n_stato(n_stato),
     .j_we(s_reg && m_addr[4:0] == 5'd6), .j_wd(m_wd[31:0]),
@@ -179,7 +192,7 @@ module fnx4_macchina #(
     .attivo_d(attivo_d), .prep_inizio_d(prep_inizio_d), .prep_fine_d(prep_fine_d), .av_d(av_d), .fine_d(fine_d),
     .atterra(atterra), .atterra_fine(atterra_fine), .j(j), .j_ap(j_ap), .j_ap_su(j_ap_su), .fatti(fatti), .t(t), .parola(parola), .v_l(m_addr[LB:1]), .v_n(v_n));
 
-  fnx4_raccolta #(.N(N), .CN(CN), .DT(DT), .NLOT(NLOT), .NRAC(NRAC), .NRIGHE(NRIGHE)) u_raccolta (
+  fnx4_raccolta #(.N(NQ), .CN(CN), .DT(DT), .NLOT(NLOT), .NRAC(NRAC), .NRIGHE(NRIGHE)) u_raccolta (
     .clk(clk), .rst(rst), .prep_inizio(prep_inizio), .j(j), .corsa(corsa), .atterra(atterra), .atterra_fine(atterra_fine),
     .n_passi(n_passi), .q_max(q_max), .x_testa(x_testa), .x_togli(x_togli), .partito_v(partito_v), .partito_l(partito_l),
     .vuota(racc_vuota), .tr_we(scrive && hz == 3'd2), .tr_wa(m_addr[$clog2(NRAC)+1:0]), .tr_wd(m_wd),
@@ -206,6 +219,12 @@ module fnx4_macchina #(
   logic [15:0]   inj_val [N], arr_val [N], ox_val [N], oy_val [N];
   logic [63:0]   c_rd [N];                    // con HR = 1 è un registro, a zero se non si legge quel core
   logic [N-1:0]  c_av, c_fine;
+  // messages between the cores and the lane
+  logic [N-1:0]  tol_v, lane_v, lane_two;
+  logic [2:0]    tol_port [N];
+  logic [7:0]    lane_rd [N];
+  logic [15:0]   lane_val [N];
+  logic [63:0]   lane_h_rd;                   // answer of the lane, 0 when it was not asked, in the same cycle as those of the rows
   assign o_av = c_av[0];
   assign o_fine = c_fine[0];
   generate
@@ -221,7 +240,7 @@ module fnx4_macchina #(
       always_ff @(posedge clk) begin
         k_attivo <= attivo_d; k_prep_inizio <= prep_inizio_d; k_prep_fine <= prep_fine_d; k_av <= av_d; k_fine <= fine_d;
         k_j0 <= j[0]; k_rnd <= rnd;
-        e_core[n] <= {e_secca, e_piena, e_vuota, e_arr, e_y, e_x};
+        e_core[n] <= {e_secca, e_piena, e_vuota, e_arr || (LANE != 0 && k_attivo && (lane_two[n] || (lane_v[n] && arr_v[n]))), e_y, e_x};
       end
       assign c_av[n] = k_av;
       assign c_fine[n] = k_fine;
@@ -245,12 +264,17 @@ module fnx4_macchina #(
         assign {k_req, k_we, k_addr, k_wd} = {d_core[n], d_we, d_addr[19:0], d_wd};
         assign c_rd[n] = k_rd;
       end
-      fnx4_core #(.L(L), .W(W), .MEM(!SENZA_MEM[n]), .P(P), .CP(CP), .XF(XF), .CAS_STYLE(CAS_STYLE)) u_core (
+      // one write port for what arrives: the torus or the lane, never both in the same cycle
+      wire         w_v = LANE != 0 ? (arr_v[n] || lane_v[n]) : arr_v[n];
+      wire  [7:0]  w_rd = (LANE != 0 && lane_v[n]) ? lane_rd[n] : arr_rd[n];
+      wire  [15:0] w_val = (LANE != 0 && lane_v[n]) ? lane_val[n] : arr_val[n];
+      fnx4_core #(.L(L), .W(W), .MEM(!SENZA_MEM[n]), .P(P), .CP(CP), .XF(XF), .CAS_STYLE(CAS_STYLE), .LANE(LANE != 0 ? N : 0)) u_core (
         .clk(clk), .prep_inizio(k_prep_inizio), .prep_fine(k_prep_fine), .attivo(k_attivo), .av(k_av), .fine(k_fine), .j0(k_j0),
         .rnd(k_rnd), .h_v(k_req && !k_attivo), .h_we(k_we), .h_sp(k_addr[19:18]), .h_off(k_addr[17:0]), .h_wd(k_wd),
         .h_rd(k_rd),
         .inj_v(inj_v[n]), .inj_dst(inj_dst[n]), .inj_rd(inj_rd[n]), .inj_val(inj_val[n]),
-        .arr_v(arr_v[n]), .arr_rd(arr_rd[n]), .arr_val(arr_val[n]),
+        .lane_v(tol_v[n]), .lane_port(tol_port[n]),
+        .arr_v(w_v), .arr_rd(w_rd), .arr_val(w_val),
         .x_testa(x_testa[n]), .x_togli(x_togli[n]), .cw_v(cw_v[n]), .cw_a(cw_a[n]), .cw_d(cw_d[n]),
         .t_wep(t_wep[n]), .t_wen(t_wen[n]), .t_mwe(t_mwe[n]), .t_xwe(t_xwe[n]),
         .t_wap(t_wap[n*11 +: 11]), .t_wan(t_wan[n*8 +: 8]), .t_wdp(t_wdp[n*17 +: 17]), .t_wdn(t_wdn[n*17 +: 17]),
@@ -265,6 +289,51 @@ module fnx4_macchina #(
         .oy_v(oy_v[n]), .oy_dst(oy_dst[n]), .oy_rd(oy_rd[n]), .oy_val(oy_val[n]),
         .a_v(arr_v[n]), .a_rd(arr_rd[n]), .a_val(arr_val[n]),
         .e_x(e_x), .e_y(e_y), .e_arr(e_arr));
+    end
+  endgenerate
+
+  // ---------------------------------------------------------------- lane
+  generate
+    if (LANE != 0) begin : g_lane
+      // its copies of the signals, like those of a core
+      (* keep = "true" *) logic k_attivo, k_prep_inizio, k_prep_fine, k_av, k_fine;
+      (* keep = "true" *) logic d_lane, r_req, r_we;
+      (* keep = "true" *) logic [19:0] r_addr;
+      (* keep = "true" *) logic [63:0] r_wd;
+      always_ff @(posedge clk) begin
+        k_attivo <= attivo_d; k_prep_inizio <= prep_inizio_d; k_prep_fine <= prep_fine_d; k_av <= av_d; k_fine <= fine_d;
+        d_lane <= h_req && !rst && !h_addr[31] && h_addr[30:20] == 11'(N);
+        r_req <= d_lane; r_we <= d_we; r_addr <= d_addr[19:0]; r_wd <= d_wd;
+      end
+      logic [7:0]  a_v, s_v;
+      logic [7:0]  a_rd [8], s_x [8], s_y [8], s_rd [8];
+      logic [15:0] a_val [8], s_val [8];
+      logic        e_vuota, e_piena, e_secca, e_xsend, e_port;
+      logic [5:0]  e_first;
+      always_ff @(posedge clk) begin
+        // only while the engine runs: after the reset the crossings, which have none, may still have something on the way
+        e_first <= k_attivo ? {e_secca, e_piena, e_vuota, e_xsend || e_port, 2'b0} : '0;
+        e_lane <= e_first;
+      end
+      fnx5_lane #(.NX(NX), .LF(LF), .PC(LPC), .XF(XF), .DP(DP)) u_lane (
+        .clk(clk), .rst(rst), .prep_inizio(k_prep_inizio), .prep_fine(k_prep_fine), .attivo(k_attivo), .av(k_av), .fine(k_fine),
+        .drain(stato == 2'd3 || stato == 2'd0),
+        .h_v(r_req), .h_we(r_we), .h_sp(r_addr[19:18]), .h_off(r_addr[17:0]), .h_wd(r_wd), .h_rd(lane_h_rd),
+        .a_v(a_v), .a_rd(a_rd), .a_val(a_val), .s_v(s_v), .s_x(s_x), .s_y(s_y), .s_rd(s_rd), .s_val(s_val),
+        .x_testa(x_testa[N]), .x_togli(x_togli[N]), .e_vuota(e_vuota), .e_piena(e_piena), .e_secca(e_secca), .e_two(e_xsend));
+      fnx5_to_lane #(.N(N), .SC(SC)) u_to_lane (
+        .clk(clk), .c_v(tol_v), .c_port(tol_port), .c_rd(inj_rd), .c_val(inj_val), .a_v(a_v), .a_rd(a_rd), .a_val(a_val), .e_two(e_port));
+      fnx5_from_lane #(.NX(NX), .NY(NY), .SC(SC)) u_from_lane (
+        .clk(clk), .s_v(s_v), .s_x(s_x), .s_y(s_y), .s_rd(s_rd), .s_val(s_val),
+        .o_v(lane_v), .o_rd(lane_rd), .o_val(lane_val), .e_two(lane_two));
+      if (HR == 0 || SC < 4 || SC > 255 || LF < 4 || LF >= L || N > 2047) begin : g_sizes
+        $fatal(1, "fnx4_macchina: with a lane HR = 1, SC from 4 to 255, LF from 4 to L - 1, at most 2,047 cores");
+      end
+    end else begin : g_lane
+      assign lane_v = '0; assign lane_two = '0; assign lane_h_rd = '0; assign e_lane = '0;
+      for (genvar n = 0; n < N; n++) begin : g_none
+        assign lane_rd[n] = '0; assign lane_val[n] = '0;
+      end
     end
   endgenerate
 
@@ -298,6 +367,7 @@ module fnx4_macchina #(
       5'd18: q_reg <= {8'b0, 16'(CP), 16'(W), 8'(NY), 8'(NX), 8'(L)};
       5'd19: q_reg <= {16'(NRIGHE), 16'(XF), 16'(NAG), 8'(NLOT), 8'(CN)};
       5'd20: q_reg <= {8'(DP), 8'(DT), 16'(P), 16'(NCON), 16'(NRAC)};
+      5'd21: q_reg <= LANE != 0 ? {32'b0, 16'(LPC), 8'(SC), 8'(LF)} : '0;
       default: ;
     endcase
   end
@@ -317,6 +387,7 @@ module fnx4_macchina #(
     always_comb begin
       somma = b_reg;
       for (int y = 0; y < NY; y++) somma |= b_riga[y];
+      if (LANE != 0) somma |= lane_h_rd;
     end
   end else begin : g_risposta
     logic [10:0] q_core;

@@ -20,7 +20,8 @@ FUORI = [os.path.normpath(os.path.join(RADICE, '..', x)) for x in
          ('n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v', 'fase3/rtl/fnx_nodo.sv')]
 NOSTRI = ['fnx4_alu.sv', 'fnx4_core.sv', 'fnx4_passo.sv', 'fnx4_raccolta.sv', 'fnx4_consegna.sv', 'fnx4_macchina.sv']
 PARAMETRI = {'CP': 'CP', 'CN': 'CN', 'XF': 'XF', 'NLOT': 'NLOT', 'NAG': 'NAG', 'NRAC': 'NRAC', 'NCON': 'NCON', 'NRIGHE': 'NRIGHE',
-             'DT': 'DT', 'SENZA_MEM': 'SENZA_MEM'}
+             'DT': 'DT', 'SENZA_MEM': 'SENZA_MEM', 'HR': 'HR', 'LANE': 'LANE', 'LF': 'LF', 'SC': 'SC', 'LPC': 'LPC'}
+CORSIA = [os.path.normpath(os.path.join(RADICE, '..', 'lane-circuit', 'rtl', x)) for x in ('fnx5_lane.sv', 'fnx5_crossing.sv')]      # only with LANE = 1
 I, U32, U64, P, L64 = ctypes.c_int, ctypes.c_uint32, ctypes.c_uint64, ctypes.c_void_p, ctypes.c_int64
 FUNZIONI = {'b4_nuovo': (P, [P, U64]), 'b4_errore_nuovo': (ctypes.c_char_p, []), 'b4_errore': (ctypes.c_char_p, [P]),
             'b4_libera': (None, [P]), 'b4_trasporto': (None, [P, I, I, I, ctypes.c_double, ctypes.c_double]),
@@ -54,6 +55,10 @@ def libreria(NX, NY, L, W, DP, limiti, rtl=None):
     """la libreria del banco per una configurazione, costruita una volta sola (un lucchetto per cartella)."""
     rtl = rtl or RTL
     sorgenti = [os.path.join(rtl, 'fnx4.vlt'), *FUORI, *(os.path.join(rtl, n) for n in NOSTRI)]
+    if limiti.get('LANE'):
+        for x in CORSIA:                                        # a copy next to the others wins: the planted faults put it there
+            vicino = os.path.join(rtl, os.path.basename(x))
+            sorgenti.append(vicino if os.path.exists(vicino) else x)
     par = dict(NX=NX, NY=NY, L=L, W=W, DP=DP, **{PARAMETRI[k]: v for k, v in limiti.items() if k in PARAMETRI})
     nome = '-'.join(f'{k}{v}' for k, v in par.items())
     chiave = motore4.sha(*sorgenti, os.path.join(QUI, 'banco4.cpp'), motore4.SORGENTE) + '-' + nome
@@ -71,7 +76,8 @@ def libreria(NX, NY, L, W, DP, limiti, rtl=None):
                      '-CFLAGS', '-fPIC -O2', *sorgenti])
             inc = os.path.join(_esegui(['verilator', '--getenv', 'VERILATOR_ROOT']), 'include')
             _esegui(['g++', '-std=c++17', '-O2', '-shared', '-fPIC', *(f'-DCFG_{k}={par[k]}' for k in ('NX', 'NY', 'L', 'W', 'CP', 'XF')),
-                     f'-DCFG_SENZA_MEM="{par["SENZA_MEM"]:x}"',
+                     f'-DCFG_SENZA_MEM="{par["SENZA_MEM"]:x}"', *(['-DCFG_ATTESA=5'] if par.get('HR') else []),
+                     *([f'-DCFG_{k}={par[k]}' for k in ('LANE', 'LF', 'SC')] if par.get('LANE') else []),
                      '-I', obj, '-I', inc, '-I', os.path.join(inc, 'vltstd'), os.path.join(QUI, 'banco4.cpp'),
                      os.path.join(obj, 'Vfnx4_macchina__ALL.a'), os.path.join(obj, 'libverilated.a'), '-Wl,-Bsymbolic',
                      '-pthread', '-latomic', '-o', lib + '.tmp'])

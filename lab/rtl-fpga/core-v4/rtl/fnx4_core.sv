@@ -24,7 +24,8 @@ module fnx4_core #(
   parameter int P = 4096,        // parole di programma
   parameter int CP = 256,        // posti di cassetta (due copie l'uno)
   parameter int XF = 512,        // posti nella coda degli XSEND
-  parameter CAS_STYLE = "block"  // the mailbox: "block" in half a block RAM, "distributed" in the LUTs. Same cycles, same values
+  parameter CAS_STYLE = "block", // the mailbox: "block" in half a block RAM, "distributed" in the LUTs. Same cycles, same values
+  parameter int LANE = 0         // the number of the lane (CORSIA-v4.md), whose messages do not go into the torus; 0: there is no lane
 ) (
   input  logic        clk,
   // dalla macchina
@@ -46,6 +47,8 @@ module fnx4_core #(
   output logic [10:0] inj_dst,
   output logic [7:0]  inj_rd,
   output logic [15:0] inj_val,
+  output logic        lane_v,        // a message for the lane, in the same cycle: register {lane_port, inj_rd}, value inj_val
+  output logic [2:0]  lane_port,
   input  logic        arr_v,
   input  logic [7:0]  arr_rd,
   input  logic [15:0] arr_val,
@@ -182,6 +185,7 @@ module fnx4_core #(
   logic        s1_v, s1_par;
   logic [4:0]  s1_op;
   logic [10:0] s1_rd, s1_core;
+  logic        s1_lane;                  // the message is for the lane
   logic [15:0] s1_imm;
   logic [3:0]  s1_k, s1_k2;
   logic [4:0]  s1_lo, s1_w, s1_f;
@@ -199,6 +203,7 @@ module fnx4_core #(
     s1_f <= {testa[59], testa[3:0]};
     s1_base <= testa[14:0];
     s1_core <= testa[36:26];
+    s1_lane <= LANE != 0 && testa[36:26] == 11'(LANE);
   end
   wire h_scrive = h_v && h_we && !attivo;  // scritture dell'host, solo a motore fermo
   logic [15:0] tab_rd;                     // tabella delle funzioni, per l'host
@@ -217,7 +222,7 @@ module fnx4_core #(
   logic [15:0] mem_q, cas_q;
 
   // ---------------------------------------------------------------- stadi 2 .. L-1
-  // tipo: 0 niente, 1 registro, 2 LLD, 3 LST con predicato 1, 4 SEND, 5 XSEND, 6 XRCV
+  // tipo: 0 niente, 1 registro, 2 LLD, 3 LST con predicato 1, 4 SEND, 5 XSEND, 6 XRCV, 7 SEND to the lane
   logic [2:0]  st_t   [2:L-1];
   logic [15:0] st_chi [2:L-1];             // registro, indirizzo o core di arrivo
   logic [7:0]  st_rd  [2:L-1];             // SEND: registro di arrivo meno 1.792
@@ -230,7 +235,7 @@ module fnx4_core #(
       unique case (s1_op)
         LLD:   t1 = 3'd2;
         LST:   begin t1 = rd2[0] ? 3'd3 : 3'd0; chi1 = ind; end
-        SEND:  begin t1 = 3'd4; chi1 = {5'b0, s1_core}; end
+        SEND:  begin t1 = s1_lane ? 3'd7 : 3'd4; chi1 = s1_lane ? {13'b0, s1_rd[10:8]} : {5'b0, s1_core}; end
         XSEND: t1 = 3'd5;
         XRCV:  t1 = 3'd6;
         default: t1 = 3'd1;
@@ -328,6 +333,8 @@ module fnx4_core #(
     inj_dst <= st_chi[U][10:0];
     inj_rd <= st_rd[U];
     inj_val <= vu[15:0];
+    lane_v <= attivo && tu == 3'd7;
+    lane_port <= st_chi[U][2:0];
   end
 
   // ---------------------------------------------------------------- controllo: scritto e letto dall'host
