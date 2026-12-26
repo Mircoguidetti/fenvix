@@ -86,7 +86,7 @@ def main():
     if len(sys.argv) not in (2, 3):
         raise SystemExit(__doc__)
     each = second_way(sys.argv[2]) if sys.argv[1] == '--counted' else first_way(sys.argv[1])
-    assert len(each) == 60, f'{len(each)} recordings with their real FPGA, not 60'
+    assert len(each) == 72, f'{len(each)} recordings with their real FPGA, not 72'
     for name, (s, n) in sorted(each.items(), key=lambda x: -x[1][1] / x[1][0])[:3]:
         print(f'{name}: {1e3 * s:.2f} ms a round, {n:.0f} lines: {WANTED / n * s / 60:.0f} minutes for the 24 bits of the position')
     slow = max(each, key=lambda x: each[x][0])

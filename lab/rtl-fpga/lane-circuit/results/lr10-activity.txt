@@ -1,0 +1,13 @@
+184875 registers and 9775 memories in the chip, 172243 and 9773 compared
+after Vcycle 0: 35428 registers changed in it, 35428 different from the start, 1315 memories not all zero
+after Vcycle 1: 15805 registers changed in it, 40643 different from the start
+after Vcycle 2: 10790 registers changed in it, 42971 different from the start
+after Vcycle 3: 8201 registers changed in it, 44476 different from the start
+after Vcycle 4: 6113 registers changed in it, 45429 different from the start
+after Vcycle 5: 5822 registers changed in it, 46352 different from the start
+after Vcycle 6: 4744 registers changed in it, 46834 different from the start
+after Vcycle 7: 4642 registers changed in it, 47278 different from the start
+after Vcycle 8: 4298 registers changed in it, 47479 different from the start
+after Vcycle 9: 4064 registers changed in it, 47583 different from the start
+after Vcycle 10: 4043 registers changed in it, 47783 different from the start
+after Vcycle 11: 3469 registers changed in it, 47758 different from the start, 2100 memories not all zero

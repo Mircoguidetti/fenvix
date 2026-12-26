@@ -1,0 +1,65 @@
+# one core alone, and what changes in the two ways of space.txt: CALCULATED from there, no group of cores with these memories has been synthesized
+core, lane 1, mailbox in block RAM, queue of 256, 16,384 words: LUT 2113, BRAM36 4.5, URAM 2, LUTMEM 563
+core, lane 1, mailbox in block RAM, queue of 256, 32,768 words: LUT 2133, BRAM36 4.5, URAM 3, LUTMEM 563
+core, lane 1, mailbox in block RAM, queue of 256, no memory: LUT 2012, BRAM36 4.5, URAM 1, LUTMEM 563
+core, lane 1, mailbox in block RAM, queue of 512, 16,384 words: LUT 2247, BRAM36 4.5, URAM 2, LUTMEM 659
+core, lane 1, mailbox in block RAM, queue of 512, no memory: LUT 2148, BRAM36 4.5, URAM 1, LUTMEM 659
+core, lane 1, mailbox in block RAM, queue of 512, 32,768 words: LUT 2265, BRAM36 4.5, URAM 3, LUTMEM 659
+core, lane 1, mailbox in LUTs, queue of 256, 32,768 words: LUT 2372, BRAM36 4, URAM 3, LUTMEM 755
+core, lane 1, mailbox in LUTs, queue of 256, 16,384 words: LUT 2358, BRAM36 4, URAM 2, LUTMEM 755
+core, lane 1, mailbox in LUTs, queue of 256, no memory: LUT 2269, BRAM36 4, URAM 1, LUTMEM 755
+core, lane 1, mailbox in LUTs, queue of 512, 16,384 words: LUT 2489, BRAM36 4, URAM 2, LUTMEM 851
+core, lane 1, mailbox in LUTs, queue of 512, 32,768 words: LUT 2515, BRAM36 4, URAM 3, LUTMEM 851
+core, lane 1, mailbox in LUTs, queue of 512, no memory: LUT 2418, BRAM36 4, URAM 1, LUTMEM 851
+core, lane 0, mailbox in block RAM, queue of 256, 16,384 words: LUT 2094, BRAM36 4.5, URAM 2, LUTMEM 563
+core, lane 0, mailbox in block RAM, queue of 256, 32,768 words: LUT 2119, BRAM36 4.5, URAM 3, LUTMEM 563
+core, lane 0, mailbox in block RAM, queue of 256, no memory: LUT 2023, BRAM36 4.5, URAM 1, LUTMEM 563
+core, lane 0, mailbox in block RAM, queue of 512, 16,384 words: LUT 2252, BRAM36 4.5, URAM 2, LUTMEM 659
+core, lane 0, mailbox in block RAM, queue of 512, 32,768 words: LUT 2234, BRAM36 4.5, URAM 3, LUTMEM 659
+core, lane 0, mailbox in block RAM, queue of 512, no memory: LUT 2130, BRAM36 4.5, URAM 1, LUTMEM 659
+core, lane 0, mailbox in LUTs, queue of 256, 16,384 words: LUT 2366, BRAM36 4, URAM 2, LUTMEM 755
+core, lane 0, mailbox in LUTs, queue of 256, 32,768 words: LUT 2360, BRAM36 4, URAM 3, LUTMEM 755
+core, lane 0, mailbox in LUTs, queue of 256, no memory: LUT 2294, BRAM36 4, URAM 1, LUTMEM 755
+core, lane 0, mailbox in LUTs, queue of 512, 16,384 words: LUT 2468, BRAM36 4, URAM 2, LUTMEM 851
+core, lane 0, mailbox in LUTs, queue of 512, 32,768 words: LUT 2490, BRAM36 4, URAM 3, LUTMEM 851
+core, lane 0, mailbox in LUTs, queue of 512, no memory: LUT 2422, BRAM36 4, URAM 1, LUTMEM 851
+
+306 cores and the lane, mailbox in block RAM, queue of 256, 32,768 words in 76 cores
+  first way: LUT 874564 = 84.5 %, BRAM36 1479 = 90.0 %, URAM 466 = 58.2 %, LUTMEM 183271 = 38.7 %
+  second way: LUT 876917 = 84.8 %, BRAM36 1479 = 90.0 %, URAM 466 = 58.2 %, LUTMEM 192863 = 40.7 %
+  below 90 % of everything
+
+306 cores and the lane, mailbox in block RAM, queue of 512, 32,768 words in 76 cores
+  first way: LUT 915876 = 88.5 %, BRAM36 1479 = 90.0 %, URAM 466 = 58.2 %, LUTMEM 212647 = 44.9 %
+  second way: LUT 918229 = 88.8 %, BRAM36 1479 = 90.0 %, URAM 466 = 58.2 %, LUTMEM 222239 = 46.9 %
+  below 90 % of everything
+
+306 cores and the lane, mailbox in LUTs, queue of 256, 32,768 words in 76 cores
+  first way: LUT 952006 = 92.0 %, BRAM36 1326 = 80.7 %, URAM 466 = 58.2 %, LUTMEM 242023 = 51.1 %
+  second way: LUT 960268 = 92.8 %, BRAM36 1326 = 80.7 %, URAM 466 = 58.2 %, LUTMEM 251615 = 53.1 %
+  above 90 % of LUT
+
+306 cores and the lane, mailbox in LUTs, queue of 512, 32,768 words in 76 cores
+  first way: LUT 997144 = 96.4 %, BRAM36 1326 = 80.7 %, URAM 466 = 58.2 %, LUTMEM 271399 = 57.3 %
+  second way: LUT 1005406 = 97.2 %, BRAM36 1326 = 80.7 %, URAM 466 = 58.2 %, LUTMEM 280991 = 59.3 %
+  above 90 % of LUT
+
+324 cores, mailbox in block RAM, queue of 256, 32,768 words in 81 cores
+  first way: LUT 838948 = 81.1 %, BRAM36 1560 = 94.9 %, URAM 486 = 60.8 %, LUTMEM 186309 = 39.3 %
+  second way: LUT 834555 = 80.7 %, BRAM36 1560 = 94.9 %, URAM 486 = 60.8 %, LUTMEM 196549 = 41.5 %
+  above 90 % of BRAM36
+
+324 cores, mailbox in block RAM, queue of 512, 32,768 words in 81 cores
+  first way: LUT 874264 = 84.5 %, BRAM36 1560 = 94.9 %, URAM 486 = 60.8 %, LUTMEM 217413 = 45.9 %
+  second way: LUT 869871 = 84.1 %, BRAM36 1560 = 94.9 %, URAM 486 = 60.8 %, LUTMEM 227653 = 48.0 %
+  above 90 % of BRAM36
+
+324 cores, mailbox in LUTs, queue of 256, 32,768 words in 81 cores
+  first way: LUT 924265 = 89.4 %, BRAM36 1398 = 85.0 %, URAM 486 = 60.8 %, LUTMEM 248517 = 52.4 %
+  second way: LUT 913643 = 88.3 %, BRAM36 1398 = 85.0 %, URAM 486 = 60.8 %, LUTMEM 258757 = 54.6 %
+  below 90 % of everything
+
+324 cores, mailbox in LUTs, queue of 512, 32,768 words in 81 cores
+  first way: LUT 965899 = 93.4 %, BRAM36 1398 = 85.0 %, URAM 486 = 60.8 %, LUTMEM 279621 = 59.0 %
+  second way: LUT 955277 = 92.3 %, BRAM36 1398 = 85.0 %, URAM 486 = 60.8 %, LUTMEM 289861 = 61.1 %
+  above 90 % of LUT

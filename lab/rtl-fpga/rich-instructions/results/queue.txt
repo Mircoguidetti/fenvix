@@ -1,0 +1,4 @@
+# made by `space.py REPO --queue` of commit 1418022f; the same cores are in space-lr10.txt
+core, queue of 256: {'LUT': 2113, 'BRAM36': 4.5, 'URAM': 2, 'LUTMEM': 563}
+core, queue of 512: {'LUT': 2247, 'BRAM36': 4.5, 'URAM': 2, 'LUTMEM': 659}
+306 queues of 512: 41004 LUTs more, 4.0 % of those that the shell leaves free

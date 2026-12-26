@@ -1,0 +1,10 @@
+# instructions of lr10 to run, constants apart, as stronger.py counts them, run on two FPGAs at a time
+part0.pkl {'today': 464663, 'joined': 449668, 'stronger': 444055, 'rich': 397361} {'masks inside a LUT': 10313, 'steps taken from further': 1325, 'table full': 6918}
+part1.pkl {'today': 472645, 'joined': 457762, 'stronger': 452439, 'rich': 404341} {'masks inside a LUT': 9987, 'steps taken from further': 1117, 'table full': 7176}
+part2.pkl {'today': 461982, 'joined': 446629, 'stronger': 440910, 'rich': 395359} {'masks inside a LUT': 10451, 'steps taken from further': 1491, 'table full': 6447}
+part3.pkl {'today': 454628, 'joined': 441089, 'stronger': 436148, 'rich': 388525} {'masks inside a LUT': 9351, 'steps taken from further': 812, 'table full': 7630}
+part4.pkl {'today': 426204, 'joined': 412392, 'stronger': 407524, 'rich': 364796} {'masks inside a LUT': 9086, 'steps taken from further': 1127, 'table full': 6107}
+part5.pkl {'today': 467238, 'joined': 451987, 'stronger': 446620, 'rich': 399729} {'masks inside a LUT': 10009, 'steps taken from further': 1236, 'table full': 6680}
+part6.pkl {'today': 467333, 'joined': 453001, 'stronger': 447791, 'rich': 399696} {'masks inside a LUT': 10024, 'steps taken from further': 1047, 'table full': 7325}
+part7.pkl {'today': 452333, 'joined': 437741, 'stronger': 432652, 'rich': 386069} {'masks inside a LUT': 9321, 'steps taken from further': 1082, 'table full': 6236}
+all: today 3667026, joined 3550269 (-3.2 %), stronger 3508139 (-4.3 %), rich 3135876 (-14.5 %)

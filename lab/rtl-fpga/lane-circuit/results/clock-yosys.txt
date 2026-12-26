@@ -1,0 +1,21 @@
+piece                                    LUT  LUTRAM     SRL      FF  BRAM36    URAM     DSP
+core, 5 stages                          1356     544      19     424     4.5       2       1
+corsia.v                               20072    6272     200    2808       0       0       8
+core, 5 stages, sends to the lane       1375     544      19     425     4.5       2       1
+lane                                   19256    6864      72    5447       0       8       8
+cores to lane, 306                     25762       0       0   27476       0       0       0
+lane to cores, 18 x 17                 29171       0       0    9764       0       0       0
+machine 3 x 2                          18504    3664     393    8362   112.5      12       6
+machine 3 x 2 with lane                38704   10432     537   15290   112.5      20      14
+
+longest path, ns, with 0.2 / 0.3 / 0.4 ns of wire at every step; in brackets, times the core with 5 stages
+core, 5 stages                      4.72 / 5.42 / 6.12  (1.000)  6 levels, u_rf.cp0.rd[0] -> st_val[2][0]
+corsia.v                            4.08 / 4.88 / 5.68  (0.928)  7 levels, opnd[1][0] -> pr[1][74]
+core, 5 stages, sends to the lane   4.72 / 5.42 / 6.12  (1.000)  6 levels, u_rf.cp0.rd[0] -> st_val[2][0]
+lane                                3.78 / 4.48 / 5.18  (0.846)  6 levels, opnd[1][204] -> pr[1][0]
+cores to lane, 306                  2.43 / 3.23 / 4.03  (0.658)  7 levels, cl_v[0][8] -> e_4[0]
+lane to cores, 18 x 17              2.13 / 2.83 / 3.53  (0.577)  6 levels, g_row[14].r_x[1][23] -> g_row[14].g_core[3].c_v[0]
+machine 3 x 2 old                   7.81 / 10.51 / 13.21  (2.158)  26 levels, g_core[0].u_core.inj_dst[0] -> g_core[0].u_core.u_rf.cn0.rd[0]
+machine 3 x 2 with lane new         3.78 / 4.48 / 5.53  (0.904)  6 levels, g_lane.u_lane.opnd[1][136] -> g_lane.u_lane.pr[1][17]; 10 levels, g_lane.u_lane.op1[1][11] -> g_lane.u_lane.pr[1][22]
+machine 3 x 2 with lane old         7.81 / 10.51 / 13.21  (2.158)  26 levels, g_core[1].u_core.inj_dst[0] -> g_core[1].u_core.u_rf.cn0.rd[0]
+no new piece is slower than the core
