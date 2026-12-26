@@ -5,7 +5,8 @@ Incarico: `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-25-12-sera.md`, paragrafo 1
 ## Cosa ha verificato / cosa NON ha verificato
 - **Letto:** `genera.py`, `cone.py`, `deposit_check.py`, `confronto_casuale.py`, `programma.py`, `abbassa.py`, `converti2.py` (ingressi e uscite), il guscio di prova di N5 con le sue 25 forme.
 - **Provato dai due revisori della versione 1** (`gstack/01`, `gstack/02`): le regole sulle uscite e sui reset, con una copia in Python su `due.v`, `tre.v` e un chip piccolo, 9.000 corse a caso senza differenze; `initial rst = 1` dà un fronte in Verilator, il valore nella dichiarazione no.
-- **NON verificato:** il guscio vero, che non esiste ancora; le prove sono in fondo.
+- **Aggiornato dopo la prima revisione del codice** (fogli `gstack/04` e `05`): la sezione "Limiti" in fondo.
+- **NON verificato qui:** l'esito delle prove; si legge nel foglio dei risultati.
 
 ## Prima: le due scomodità
 1. Rilettura veloce: il metodo di `genera_fast.py` entra in `confronto_casuale.ModelloVerilator`, con il controllo intero ogni 50 cicli.
@@ -32,8 +33,11 @@ Incarico: `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-25-12-sera.md`, paragrafo 1
 **Fermata tenuta anche se si potrebbe evitare:** `rst_n` a 1, poi a 0 prima del primo fronte, con V diverso dal valore iniziale. Il foglio vuole ferme le 12 forme di N5, e tre sono questa. Il messaggio dice come cambiare il banco. Toglierla è un lavoro piccolo, da decidere.
 
 ## Prove
-Le 10 del foglio, in `lab/rtl-fpga/multi-clock-wrapper/`: `prova_outputs.sh` (1), `prova_uvm_adder.sh` (2), `prova_forms.py` (3), `fuzz_multi.py` (4), accesso per nome (5), `prova_same.sh` contro il generatore di prima (6), `prova_reading.py` e `prova_defines.sh` (7), `prova_faults.py` (8), poi P0/P1, `rifai_g12.sh`, `rifai_uvm.sh` (9), revisioni (10). Per la 1 un modulo confronta le uscite di chip e guscio a ogni istante in cui qualcosa cambia, finite tutte le `<=`.
+Le 10 del foglio, in `lab/rtl-fpga/multi-clock-wrapper/`: `prova_outputs.py` (1), `prova_uvm_adder.sh` (2), `prova_forms.py` (3), `fuzz_multi.py` (4), accesso per nome (5), `prova_same.py` contro il generatore di prima (6), `prova_reading.py` e `prova_defines.sh` (7), `prova_faults.py` (8), poi P0/P1, `rifai_g12.sh`, `rifai_uvm.sh` (9), revisioni (10). Per la 1 un modulo confronta le uscite di chip e guscio a ogni istante in cui qualcosa cambia, finite tutte le `<=`.
 
-## Limiti previsti
+## Limiti
 - Senza `--clock` niente RA. Fronti dello stesso tick in `eval` diversi da un banco C++: come nel contratto, non visti.
 - `programma.py` si legge e basta: il convertitore v2 passa da lì con un oggetto che ha le stesse tre funzioni di `converti`. Quando le memorie grandi saranno su `claude/agenti` diventa un argomento.
+- Un ingresso cambiato con `=` (anche dopo un `#0`) nell'istante di un fronte ferma il banco solo se un registro o una memoria di quel fronte lo legge. Un reset asincrono lo ferma sempre.
+- Un banco C++ deve dare gli ingressi in un `eval` diverso da quello del fronte che li legge: se no si ferma, e il messaggio dice come fare. Al tempo 0 si ferma anche un banco SystemVerilog che cambia orologio e ingresso in due `initial` diversi.
+- Prima che il chip abbia avuto un reset, i valori possono essere diversi da Verilator nei chip con `full_case`: il picorv32 parte con `cpu_state` a 0, che non è nessuno dei suoi rami. Vale anche per il guscio a un orologio di prima (provato con `genera.py` di 1a7bc3d3). `genera.py` non confronta quei cicli e lo scrive nel resoconto.
