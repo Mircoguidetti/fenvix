@@ -62,7 +62,7 @@ Finite le prove qui sopra, nel ramo comune è entrato il lavoro sui registri scr
 | memorie da file: `uvm.py`, arresti e guasti (`--graft 6`) | 1 e 2 FPGA, 0 errori; 125 arresti giusti; 68 errori messi apposta, 68 visti |
 | Rocket piccolo nel guscio UVM (`g4/prova_g4.sh small`), su GitHub, corsa 51860979478 | 21.540 cicli, 0 diversi dal chip; i tre errori messi apposta si vedono |
 | `prova_semi` e `prova_comb_rotto` di `g1-g2`, prima e dopo, stessa corsa | passano tutte e due prima e dopo |
-| `prova_casi` di `g1-g2` | CASI |
+| `prova_casi` di `g1-g2` | 216 casi, 216 come attesi |
 | `same.py` contro `df25dcc4`, un circuito su 24 di quelli di prova | 0 diversi in tutte le strade |
 
 Non rifatte: quelle scritte in cima. Le altre prove della prima tabella non usano `g1-g2`, l'unica cartella in cui i file arrivati cambiano qualcosa che c'era già.
