@@ -23,7 +23,7 @@ Parole usate: **stadi** sono i cicli che un'istruzione impiega nel core (oggi 14
 | `regola.py` | un circuito con altri stadi non decide niente. La tabella a 64 core vale ancora: confronta pezzi dello stesso circuito |
 | `prova_design.py --taglia` | un numero in più: legge il circuito con Yosys e conta gli stadi dei registri di ogni core, prima di pagare |
 | `space_large.py` | lo spazio a 5 stadi e la forma da 306 core (18 colonne × 17 righe, come la compilano tutti i programmi con la corsia di `multi-fpga/`: con la griglia girata il caricatore li rifiuta e le memorie stanno in altri core), con le stesse due strade di conto |
-| `LEGGIMI.md` | i comandi per 324 core, 5 stadi. Quelli per 306 con la sola griglia, maschera e parametri, segnati "non pronti: manca la corsia" |
+| `LEGGIMI.md` | i comandi per 324 core, 5 stadi. Quelli per 306 con la sola griglia, maschera e parametri, segnati "non pronti: manca la corsia" *(fatto in modo diverso: li stampa `clock-250/forms.py`, e `LEGGIMI.md` lo dice. Tutte e due le forme sono segnate non pronte finché manca il nodo nuovo)* |
 
 **File fuori dalle tre cartelle.** `cl-v4-exchange/sources.txt` tiene le impronte dei file del circuito: cambia solo quello, con il suo programma. Va chiesto al coordinatore. Per `small-cl/` la modifica si consegna in `clock-250/for-small-cl/`, senza applicarla.
 
