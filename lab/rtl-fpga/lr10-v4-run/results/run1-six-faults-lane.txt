@@ -1,0 +1,105 @@
+ready in /home/runner/lr10p
+FnxTop: 182294 operazioni, 13715 registri, 780 memorie, 4 ingressi, 43 uscite
+  rapporto di pulizia e annotazioni (S2, S8d, S8l): {'chiamate_vuote_tolte': 0}
+MISURA_ALBERO: uscita 0, 71 s, picco della memoria di tutti i processi insieme 0.66 GB, picco della macchina 2.22 GB (campioni ogni 0,2 s)
+warnings: 313
+e7c2e81f00a232db41c2a305de65c415457b3cf48f69be7f091c1d92ae3721d5  /home/runner/lr10p/3x3/chip.fnx
+front end: words between the FPGAs 3190; 56 s
+FPGA 0: seed 1, 1692 cycles without the exchange, 0 instructions in the lane; 62 s
+FPGA 1: seed 1, 1040 cycles without the exchange, 0 instructions in the lane; 62 s
+FPGA 2: seed 1, 1565 cycles without the exchange, 0 instructions in the lane; 68 s
+FPGA 3: seed 1, 1161 cycles without the exchange, 0 instructions in the lane; 68 s
+FPGA 4: seed 1, 1771 cycles without the exchange, 0 instructions in the lane; 73 s
+FPGA 5: seed 1, 1650 cycles without the exchange, 0 instructions in the lane; 73 s
+FPGA 6: seed 1, 1803 cycles without the exchange, 0 instructions in the lane; 80 s
+FPGA 7: seed 1, 1563 cycles without the exchange, 0 instructions in the lane; 80 s
+3 levels, deadlines: [(None, 3266), (0.25, 2667), (0.15, 2841), (0.35, 2651), (0.5, 2774), (0.75, 2790)]
+{"isa": 4, "fpgas": 8, "cycles": 2651, "longer_for_the_batches": 0, "exchange": 1919, "exchange_tolerated": 1919, "exchange_bound": 3233, "guaranteed": false, "cycles_reactive": 4796, "queue_copies": 3, "credit": {"held": 5312, "room": 7953}, "warnings": ["132 registers hold a read of a memory made one cycle early: a host that writes the registers or the memories of this program while it stands still has to write those too (ISA-v4.md \u00a76.3), and the program does not say how"], "batches": 87, "deadlines": [389, 399, 419, 422, 477, 482, 491, 494, 534, 543, 545, 550, 616, 622, 626, 627, 634, 
+/home/runner/lr10p/3x3/none.run: isa 4, 8 FPGAs, 2651 cycles, 324832 instructions, 13847 registers (132 of them early reads), 780 memories
+front end: words between the FPGAs 3190; 0 s
+FPGA 0: seed 1, 1247 cycles without the exchange, 5344 instructions in the lane; 18 s
+FPGA 1: seed 1, 812 cycles without the exchange, 3228 instructions in the lane; 18 s
+FPGA 2: seed 1, 1085 cycles without the exchange, 4378 instructions in the lane; 26 s
+FPGA 3: seed 1, 1015 cycles without the exchange, 1773 instructions in the lane; 28 s
+FPGA 4: seed 1, 1270 cycles without the exchange, 5443 instructions in the lane; 45 s
+FPGA 5: seed 1, 1150 cycles without the exchange, 4998 instructions in the lane; 47 s
+FPGA 6: seed 1, 1275 cycles without the exchange, 5075 instructions in the lane; 63 s
+FPGA 7: seed 1, 1187 cycles without the exchange, 4819 instructions in the lane; 77 s
+3 levels, deadlines: [(None, 3005), (0.25, 2624), (0.15, 2627), (0.35, 2622), (0.5, 2615), (0.75, 2770)]
+{"isa": 5, "fpgas": 8, "cycles": 2615, "longer_for_the_batches": 0, "exchange": 1919, "exchange_tolerated": 1919, "exchange_bound": 3166, "guaranteed": false, "cycles_reactive": 4500, "queue_copies": 3, "credit": {"held": 5508, "room": 7845}, "warnings": ["132 registers hold a read of a memory made one cycle early: a host that writes the registers or the memories of this program while it stands still has to write those too (ISA-v4.md \u00a76.3), and the program does not say how"], "batches": 94, "deadlines": [740, 742, 766, 768, 814, 865, 877, 878, 884, 894, 908, 914, 967, 983, 1007, 1038, 104
+/home/runner/lr10p/3x3/lane.run: isa 5, 8 FPGAs, 2615 cycles, 350503 instructions, 13847 registers (132 of them early reads), 780 memories
+verilator: exit 0, 17.6 s, peak 617 MiB
+verilator 18 s, C++ 49 s
+BigRocket3x3CoreMeshConfig verilator 17 s, verilator: exit 0, 17.5 s, peak 619 MiB
+BigRocket3x3CoreMeshConfig C++ 51 s
+== BigRocket3x3CoreMeshConfig mt-mm_2
+@                3525: Test passed
+- src/SimMMIOToHostSnooper.sv:46: Verilog $finish
+Finished after 3525 cycles in 0.407 seconds (8.670)
+N4A4 SIZE 8192 max_addr 2895 letture 192 scritture 0 ultimo_ciclo_scrittura 0 impronta_scritture cbf29ce484222325 impronta_64KiB 50f44b1fd67392a8
+run: exit 0, 0.4 s, peak 11 MiB
+/home/runner/lr10p/3x3/short.hex: code 1072 bytes, 6 cores, 2 laps, 32 repetitions, total 60
+@               83334: Test passed
+Finished after 83334 cycles in 9.656 seconds (8.630)
+N4A4 SIZE 8192 max_addr 8159 letture 11952 scritture 5416 ultimo_ciclo_scrittura 82999 impronta_scritture 14c98e94413dfbd0 impronta_64KiB 3176adb0bb1df883
+Verilator, FnxTop: 83479 cycles in 9.8 s; test_done at cycle 83474 (83329 after the reset fell), value 1
+== none
+loaded in 0.1 s: isa 4, 2651 cycles, 8 FPGAs, 288 cores, 13847 registers, 780 memories; 145 words to load; from cycle 0
+test_done at cycle 83474 (83329 after the reset fell)
+83479 cycles in 64.2 s, 1299.5 per second; registers changed 9121 of 13847, memories changed 645 of 780
+EQUAL: 83331 cycles from cycle 144 (reference 4), 40 outputs, 19 of them change; test_done at cycle 83474 (reference 83334), value 1
+EQUAL: 83479 cycles from cycle 0 (reference 0), 43 outputs, 23 of them change; test_done at cycle 83474 (reference 83474), value 1
+EQUAL after 83479 cycles: 13715 registers and 780 memories (5797 not all zero), 43 outputs; removed by the compiler 0; only in the program (reads done one cycle early) 132; only in Verilator 122430; 159 s
+in three pieces: the same trace, marks, state and saved machine
+with one thread: the same 5000 cycles
+== lane
+loaded in 0.1 s: isa 5, 2615 cycles, 8 FPGAs, 296 cores, 13847 registers, 780 memories; 145 words to load; from cycle 0
+test_done at cycle 83474 (83329 after the reset fell)
+83479 cycles in 84.2 s, 991.4 per second; registers changed 9121 of 13847, memories changed 645 of 780
+EQUAL: 83331 cycles from cycle 144 (reference 4), 40 outputs, 19 of them change; test_done at cycle 83474 (reference 83334), value 1
+EQUAL: 83479 cycles from cycle 0 (reference 0), 43 outputs, 23 of them change; test_done at cycle 83474 (reference 83474), value 1
+EQUAL after 83479 cycles: 13715 registers and 780 memories (5797 not all zero), 43 outputs; removed by the compiler 0; only in the program (reads done one cycle early) 132; only in Verilator 122430; 34 s
+in three pieces: the same trace, marks, state and saved machine
+with one thread: the same 5000 cycles
+EQUAL marks of the registers at 83479 cycles, and of the memories every 100, with the lane and without
+3ba50e7005f14caba57237b4cb9d8e0109db47fee717aeffd5351d1e78b6ea88  3x3/short.hex
+47e6bf39f6ac35d51c1fe92b1b9c03680e3c62d29d6cfa2896b63090d95fe82d  3x3/short.none.marks
+847ed4f4766cdb385648d0cd0b633d4e1e5c545a8681c7c4a4fd48369b999c2f  3x3/short.none.txt
+Sat Dec 26 09:49:50 UTC 2026
+lane instruction 0: fault: FPGA 6 cycle 1754: SEQ [469102, 469131, -1, -1, 469063, 0, 0] -> SLTU [469102, 469131, -1, -1, 469063, 0, 0]; first cycle in the outputs None, registers None, memories None; final state equal
+lane instruction 1: fault: FPGA 2 cycle 1024: LUT [223321, 223393, 223338, 223460, 223393, 3371, 0] -> LUT [223321, 223393, 223338, 223460, 223393, 9472, 0]; first cycle in the outputs None, registers None, memories None; final state equal
+lane instruction 2: fault: FPGA 0 cycle 174: AND [41046, 41009, -1, -1, 41009, 0, 0] -> OR [41046, 41009, -1, -1, 41009, 0, 0]; first cycle in the outputs None, registers None, memories None; final state equal
+lane instruction 3: fault: FPGA 3 cycle 1211: MUX [286806, 286730, 286795, -1, 286776, 0, 0] -> MUX [286730, 286806, 286795, -1, 286776, 0, 0]; first cycle in the outputs None, registers None, memories None; final state equal
+lane instruction 4: fault: FPGA 3 cycle 523: MUX [256095, 256061, 256116, -1, 256095, 0, 0] -> MUX [256061, 256095, 256116, -1, 256095, 0, 0]; first cycle in the outputs 83475, registers 83473, memories None; final state different
+lane instruction 5: fault: FPGA 4 cycle 1319: MUX [329513, 327732, 329507, -1, 327746, 0, 0] -> MUX [327732, 329513, 329507, -1, 327746, 0, 0]; first cycle in the outputs None, registers 285, memories None; final state different
+lane instruction 6: fault: FPGA 0 cycle 270: OR [74803, 77432, -1, -1, 77687, 0, 0] -> XOR [74803, 77432, -1, -1, 77687, 0, 0]; first cycle in the outputs None, registers None, memories None; final state equal
+lane instruction 7: fault: FPGA 5 cycle 238: SHL [440370, -1, -1, -1, 440375, 2, 0] -> SHR [440370, -1, -1, -1, 440375, 2, 0]; first cycle in the outputs 26939, registers 24911, memories 25000; final state different
+lane instruction 8: fault: FPGA 3 cycle 653: LUT [288939, 288885, 288883, 288886, 288883, 4320, 0] -> LUT [288939, 288885, 288883, 288886, 288883, 9472, 0]; first cycle in the outputs None, registers None, memories None; final state equal
+lane instruction 9: fault: FPGA 5 cycle 418: AND [450788, 450764, -1, -1, 450764, 0, 0] -> OR [450788, 450764, -1, -1, 450764, 0, 0]; first cycle in the outputs 6644, registers 6577, memories 6600; final state different
+lane instruction 10: fault: FPGA 0 cycle 1092: SHL [51297, -1, -1, -1, 51312, 2, 0] -> SHR [51297, -1, -1, -1, 51312, 2, 0]; first cycle in the outputs None, registers 211, memories None; final state different
+lane instruction 11: fault: FPGA 7 cycle 1062: XOR [622144, 621903, -1, -1, 622414, 0, 0] -> OR [622144, 621903, -1, -1, 622414, 0, 0]; first cycle in the outputs 22814, registers 22524, memories 22600; final state different
+lane instruction 12: fault: FPGA 7 cycle 429: XOR [581881, 583491, -1, -1, 581749, 0, 0] -> OR [581881, 583491, -1, -1, 581749, 0, 0]; first cycle in the outputs None, registers 23395, memories None; final state different
+lane instruction 13: fault: FPGA 4 cycle 455: SHL [360489, -1, -1, -1, 360494, 2, 0] -> SHR [360489, -1, -1, -1, 360494, 2, 0]; first cycle in the outputs 502, registers 300, memories 400; final state different
+lane instruction 14: fault: FPGA 1 cycle 922: OR [98457, 98457, -1, -1, 98367, 0, 0] -> XOR [98457, 98457, -1, -1, 98367, 0, 0]; first cycle in the outputs None, registers 65686, memories None; final state different
+lane instruction 15: fault: FPGA 0 cycle 292: SHR [38747, -1, -1, -1, 36999, 2, 0] -> SHL [38747, -1, -1, -1, 36999, 2, 0]; first cycle in the outputs 24165, registers 24033, memories 24100; final state different
+lane instruction 16: fault: FPGA 5 cycle 778: MUX [397407, 397443, 397442, -1, 397407, 0, 0] -> MUX [397443, 397407, 397442, -1, 397407, 0, 0]; first cycle in the outputs None, registers 1060, memories 1100; final state different
+lane instruction 17: fault: FPGA 6 cycle 504: OR [510017, 510016, -1, -1, 510014, 0, 0] -> XOR [510017, 510016, -1, -1, 510014, 0, 0]; first cycle in the outputs None, registers None, memories None; final state equal
+lane instruction 18: fault: FPGA 2 cycle 189: MUX [194609, 194690, 194597, -1, 194609, 0, 0] -> MUX [194690, 194609, 194597, -1, 194609, 0, 0]; first cycle in the outputs None, registers None, memories None; final state equal
+lane instruction 19: fault: FPGA 4 cycle 1009: MUX [331924, 331862, 331861, -1, 331861, 0, 0] -> MUX [331862, 331924, 331861, -1, 331861, 0, 0]; first cycle in the outputs 32304, registers 24208, memories 24300; final state different
+lane instruction 20: fault: FPGA 1 cycle 1236: OR [96351, 96351, -1, -1, 96283, 0, 0] -> XOR [96351, 96351, -1, -1, 96283, 0, 0]; first cycle in the outputs None, registers 34242, memories None; final state different
+lane instruction 21: fault: FPGA 2 cycle 720: MUX [188580, 188466, 188540, -1, 188580, 0, 0] -> MUX [188466, 188580, 188540, -1, 188580, 0, 0]; first cycle in the outputs 502, registers 288, memories 400; final state different
+lane instruction 22: fault: FPGA 0 cycle 1543: AND [69686, 69636, -1, -1, 69636, 0, 0] -> OR [69686, 69636, -1, -1, 69636, 0, 0]; first cycle in the outputs None, registers None, memories None; final state equal
+lane instruction 23: fault: FPGA 4 cycle 125: MUX [387942, 387115, 387414, -1, 388456, 0, 0] -> MUX [387115, 387942, 387414, -1, 388456, 0, 0]; first cycle in the outputs 1721, registers 1127, memories 1200; final state different
+lane instruction 24: fault: FPGA 6 cycle 1150: SEQ [538832, 538782, -1, -1, 538782, 0, 0] -> SLTU [538832, 538782, -1, -1, 538782, 0, 0]; first cycle in the outputs None, registers None, memories None; final state equal
+lane bit 0: fault: word of state 8333, bit 0, after cycle 10154; first cycle in the outputs None, registers 10154, memories None; final state equal
+lane bit 1: fault: word of state 5638, bit 0, after cycle 35687; first cycle in the outputs None, registers 35687, memories None; final state different
+lane bit 2: fault: word of state 2447, bit 0, after cycle 58737; first cycle in the outputs 60668, registers 58737, memories 59000; final state different
+lane bit 3: fault: word of state 10084, bit 0, after cycle 20306; first cycle in the outputs None, registers 20306, memories 20400; final state equal
+lane bit 4: fault: word of state 16013, bit 0, after cycle 61411; first cycle in the outputs None, registers 61411, memories None; final state equal
+lane bit 5: fault: word of state 7046, bit 0, after cycle 60325; first cycle in the outputs None, registers 60325, memories None; final state different
+lane bit 6: fault: word of state 3207, bit 0, after cycle 68690; first cycle in the outputs None, registers 68690, memories None; final state equal
+lane bit 7: fault: word of state 16410, bit 0, after cycle 48646; first cycle in the outputs 61797, registers 48646, memories 61800; final state different
+lane bit 8: fault: word of state 2107, bit 0, after cycle 18591; first cycle in the outputs 19168, registers 18591, memories 19200; final state different
+lane bit 9: fault: word of state 4097, bit 0, after cycle 12997; first cycle in the outputs None, registers 12997, memories None; final state equal
+lane, 25 faults of one instruction: seen in the outputs 9, in the marks of the registers 15, in the state at the end 15, by nobody 10
+lane, 10 faults of one bit: seen in the outputs 3, in the marks of the registers 10, in the state at the end 5, by nobody 0
