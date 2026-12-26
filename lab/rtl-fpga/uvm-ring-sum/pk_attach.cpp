@@ -60,7 +60,7 @@ struct Attach {
     bool faulty = false, checks = true, sums = true, ring_sums = true;
     std::vector<uint32_t> image;                    // the first writes: the program
     std::vector<uint32_t> status;
-    struct Agent { uint64_t sum[2] = {0, 0}; uint32_t seen[2] = {0, 0}, last[2] = {0, 0}, free_to = 0, last_request = 0; bool lost_places = false; };
+    struct Agent { uint64_t sum[2] = {0, 0}; uint32_t seen[2] = {0, 0}, last[2] = {0, 0}, free_to = 0, last_request = 0, free_from = 0, used = 0; bool lost_places = false, out_of_step = false, mixed = false; };
     std::vector<Agent> agent;
     uint32_t cycle = 0, before = 0;
     bool was_done = false;
@@ -187,13 +187,22 @@ struct Attach {
         last = c;
     }
 
+    // The checks of a bus follow its answers one by one, and once the chip has taken an answer that they did not expect (errors 7 and 8 of the bus, UVM says them) a place can be
+    // free for the host, and written again, before its own answer is recorded. What is read there may be a mixture of two requests, and that is the chip's fault: if the sum of that
+    // stop is not the one of the ring, it is said and that bus is not checked any more. In every other case a sum that is not equal is the link's fault.
+    static bool mixture(const Agent &g, uint32_t place, bool order) { return g.out_of_step && (((place - g.free_from) & (SLOTS - 1)) >= g.used || !order); }
+
     // Third defence: the sum that the logic kept while it wrote the ring. It comes with the pointers, so it belongs to this same stop; it is compared even if nothing is new.
     void same_sums(const std::vector<std::string> &base) {
         for (int a = 0; a < agents; a++) for (int r = 0; r < (a < 2 ? 1 : 2); r++) {
-            if (agent[a].lost_places) continue;
+            Agent &g = agent[a];
+            if (g.lost_places) continue;
             compared++;
-            if (now_of(base[a] + (a < 2 ? "e_sum/sum" : r ? "d_sum/sum" : "c_sum/sum")) != agent[a].sum[r])
-                throw Broken{base[a] + (a < 2 ? "event" : r ? "D" : "C") + ": the records read up to cycle " + std::to_string(cycle) + " do not have the sum of the ring"};
+            if (now_of(base[a] + (a < 2 ? "e_sum/sum" : r ? "d_sum/sum" : "c_sum/sum")) == g.sum[r]) continue;
+            if (g.mixed) {
+                g.lost_places = true;
+                printf("RINGS %s not checked any more from cycle %u: a place used again before its answer, after answers that the chip got wrong\n", base[a].c_str(), cycle);
+            } else throw Broken{base[a] + (a < 2 ? "event" : r ? "D" : "C") + ": the records read up to cycle " + std::to_string(cycle) + " do not have the sum of the ring"};
         }
     }
 
@@ -213,6 +222,7 @@ struct Attach {
             if (a < 2) {
                 // error CAPACITY of a bus: more requests than places, so from now on a new one covers an old one that is still to be read. UVM says it; the link is not at fault
                 if (now_of(b + "err") >> 11 & 1 && !g.lost_places) { g.lost_places = true; printf("RINGS %s not checked any more from cycle %u: no place left for its requests\n", b.c_str(), cycle); }
+                g.out_of_step |= (now_of(b + "err") >> 7 & 3) != 0;
                 const uint32_t n = ((uint32_t)now_of(b + "ep") - g.seen[0]) & (2 * SLOTS - 1);
                 for (uint32_t i = 0; i < n; i++) {
                     Bus x{a, g.seen[0] + i, 0, 0, 0};
@@ -224,6 +234,7 @@ struct Attach {
                 g.seen[0] += n;
                 const uint32_t done_to = ((uint32_t)now_of(b + "dp") - (uint32_t)now_of(b + "d_valid")) & (2 * SLOTS - 1);
                 if ((((uint32_t)now_of(b + "ap") - g.free_to) & (2 * SLOTS - 1)) >= SLOTS - 2 && done_to != g.free_to) table = true;
+                g.free_from = g.free_to; g.mixed = false; g.used = ((uint32_t)now_of(b + "ap") - g.free_to) & (2 * SLOTS - 1);      // the places that were not free since the last stop
                 g.free_to = done_to;
                 open_n[a] = __builtin_popcountll(now_of(b + "o_v"));
             } else {
@@ -282,7 +293,8 @@ struct Attach {
             const uint32_t event = (uint32_t)bits(at(q, x.event), 6, 32), request = (uint32_t)bits(h, 56, 32);
             Agent &g = agent[x.a];
             in_time(event, g.last[0], base[x.a] + "event");
-            if (checks && !g.lost_places && (request > event || (!moved[i] && request <= g.last_request)))
+g.mixed |= mixture(g, (uint32_t)bits(at(q, x.event), 0, 6), request <= event && (moved[i] || request > g.last_request));
+            if (checks && !g.lost_places && !(ring_sums && g.mixed) && (request > event || (!moved[i] && request <= g.last_request)))
                 throw Broken{base[x.a] + ": a request of cycle " + std::to_string(request) + " answered at " + std::to_string(event) + ", after one of cycle " + std::to_string(g.last_request)};
             if (!moved[i]) g.last_request = request;
             pk_push_bus(x.a, (int)event, h);

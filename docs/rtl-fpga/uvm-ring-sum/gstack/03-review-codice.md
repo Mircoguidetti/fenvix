@@ -3,5 +3,5 @@
 
 **Esito: PULITO.** Critici 0, alti 0, medi 2, bassi 4. Tutti sulle prove, nessuno sulla somma.
 - **Medio.** `attach_engine.cpp` includeva il modello del motore dall'albero di lavoro e non dal commit fisso. I due file erano identici. Corretto, e `build.sh` lo controlla.
-- **Medio.** Uno sbaglio messo apposta (tabella piena) si trovava solo con certi semi. Corretto due volte: vedi `RISULTATI.md` §2.
+- **Medio.** Uno sbaglio messo apposta (tabella piena) si trovava solo con certi semi. Corretto: più semi, e corse da 300.000 cicli (`sum_mutants.sh`).
 - **Bassi:** una corsa di zero cicli dava esito buono; i casi rari non avevano un minimo; uno sbaglio contava come trovato anche se il programma non partiva; un testo del piano.

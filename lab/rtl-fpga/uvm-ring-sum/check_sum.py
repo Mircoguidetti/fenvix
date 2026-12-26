@@ -53,6 +53,7 @@ for name, parts in (('head of a core, 83 bits', (19, 64)), ('head of a request, 
             place[low + b] = at + b
         at += slots[parts[i]]
     say(all(place[b] == b for b in range(width)), f'{name}: near in the memory, near in the sum')
+say(power(1024) == sum(1 << i for i in (48, 16, 4, 3, 1)), 'x^1024 = x^48 + x^16 + x^4 + x^3 + x')
 blind = []
 for m in range(1, 1 << 12):                             # multiples of P: the patterns of wrong bits that pass
     r = 0
@@ -61,6 +62,7 @@ for m in range(1, 1 << 12):                             # multiples of P: the pa
     blind.append((r.bit_count(), r.bit_length()))
 short = min(blind)
 say(short == (5, 65), f'the shortest pattern that is never seen, among the first 4,095: {short[0]} bits, spread over {short[1]}')
+say(sum(b[1] <= 65 for b in blind) == 1, 'and it is the only one that fits in 65 bits in a row')
 
 
 def after(s, x, room):                                  # x goes in behind s, in as many bits
@@ -75,6 +77,10 @@ def request(head, banks):                               # request() of ring_sum.
                 word = banks[first + i & 7]
                 s = after(after(s, word >> 64, 8), word & 2**64 - 1, 64)
     return after(after(s, head >> 64, 32), head & 2**64 - 1, 64)
+
+
+def bus_record(s, head, banks, event):                   # bus_record() of ring_sum.h
+    return after(after(times(s, power(1024)), request(head, banks), 64), event, 64)
 
 
 def record(s, head, words, mask, over=0):               # tile_record of ring_sum.h, as one long division
@@ -115,7 +121,31 @@ ask = (dice.getrandbits(88) & ~(7 << 42 | 7 << 36 | 255 << 45)) | 6 << 36 | 0b11
 event = dice.getrandbits(38)
 near = sum(1 << b for b in (56, 64, 65, 67, 68))
 say(request(ask, [w ^ (near if i == 2 else 0) for i, w in enumerate(banks)]) != request(ask, banks), 'five wrong bits across data and mask')
-bus = after(after(start, request(ask, banks), 64), event, 64)
+bus = bus_record(start, ask, banks, event)
+# One and two wrong bits, anywhere in four whole records in a row: every single wrong bit changes the sum in its own way, never 0 and never as another one does,
+# so no two of them cancel each other. On a bus this was false when the ring moved on by 128 bits for each request (review 2).
+RECORDS = 4
+
+
+def ring(kind, wrong=None):                             # wrong: record, part, bit. The bits that say how many words there are stay as they are
+    s = start
+    for r in range(RECORDS):
+        part = lambda p, x: x ^ (1 << wrong[2] if wrong and wrong[:2] == (r, p) else 0)
+        if kind == 'core':
+            s = record(s, part(8, full), [part(i, w) for i, w in enumerate(words)], 255)
+        else:
+            s = bus_record(s, part(8, ask & ~(7 << 3)), [part(i, w) for i, w in enumerate(banks)], part(9, event))
+    return s
+
+
+full = head | 255 << 41
+for kind, parts in (('core', [64] * 8 + [82]), ('bus', [72] * 8 + [88, 38])):
+    keep = range(41, 49) if kind == 'core' else (3, 4, 5, 36, 37, 38, 42, 43, 44, *range(45, 53))
+    places = [(r, p, b) for r in range(RECORDS) for p, width in enumerate(parts) for b in range(width) if p != 8 or b not in keep]
+    clean, ways = ring(kind), set()
+    for w in places:
+        ways.add(ring(kind, w) ^ clean)
+    say(0 not in ways and len(ways) == len(places), f'{RECORDS} whole records of a {kind} in a row: {len(places)} wrong bits, {len(ways)} different sums, so any two are seen')
 print('VECTORBUS', *(f'{x:x}' for x in (start, event, ask & 2**64 - 1, ask >> 64, *(y for w in banks for y in (w & 2**64 - 1, w >> 64)), bus)))
 print('VECTOR', *(f'{x:x}' for x in (start, head & 2**64 - 1, head >> 64, *words, good)))
 raise SystemExit(not ok)

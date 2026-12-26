@@ -7,23 +7,24 @@ Incarico: `../lavori-lanciabili/CONTROLLO-25-12-sera.md` §2. Si scrive solo in 
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** il polinomio scelto è primitivo (conto con i fattori di 2^64−1); i punti del codice dove un pacchetto nasce (`uvm-packets/rtl/pk_tile.sv`, `pk_slave.sv`) e dove si legge (`uvm-attach/pk_attach.cpp`).
-- **MISURATO, prova di fattibilità** (`rtl/convert.sh`, logica da sola): il convertitore la prende. Operazioni in più: 270 con 1 agente, 1.136 con 8, **3.152 con 22**, cioè lo 0,13% di lr10. Registri in più: 4, 28, 84. Due memorie in più.
+- **MISURATO, prova di fattibilità** (`rtl/convert.sh`, logica da sola): il convertitore la prende. Operazioni in più: 314 con 1 agente, 1.178 con 8, **3.194 con 22**, cioè lo 0,13% di lr10 (prima della correzione del giro 2 erano 42-44 in meno). Registri in più: 4, 28, 84. Due memorie in più.
 - **NON verificato:** tutto il resto, cioè quanti guasti si vedono, i falsi allarmi, quanto rallenta UVM. Sono le prove della sezione 4.
 
 ## 1. Quale somma
 Un **CRC a 64 bit** (polinomio x^64+x^4+x^3+x+1), tenuto in un registro per anello, che parte dal nome dell'anello e non riparte mai.
-- **Vede sempre** (si dimostra, e lo rifà un programma), quando le parole che la testata dice di leggere restano le stesse: una parola di dati di un core sbagliata, in qualunque modo; bit sbagliati tutti entro 64 di fila dentro la stessa testata o la stessa parola con la sua maschera; due bit di dati sbagliati ovunque; due parole di dati di un core scambiate di posto; la somma stessa rovinata; un anello intero, somma compresa, letto al posto di un altro.
-- **Non vede con probabilità 1 su 2^64** (circa 1 su 18 miliardi di miliardi), se i dati sono come a caso: un pacchetto intero al posto di un altro; più parole sbagliate insieme; un bit sbagliato nei campi della testata che dicono quante parole ci sono (maschera, misura, operazione, indirizzo di un bus).
-- **Esistono combinazioni fisse che non vede mai:** la più corta sono 5 bit sbagliati insieme, in posti precisi e distanti fino a 64 (è il polinomio stesso). Ogni somma a 64 bit ne ha.
+- **Vede sempre** (si dimostra, e lo rifà un programma), quando le parole che la testata dice di leggere restano le stesse: una parola di dati di un core sbagliata, in qualunque modo; bit sbagliati tutti entro 64 di fila dentro la stessa testata o la stessa parola con la sua maschera; due bit di dati sbagliati ovunque, anche in due pacchetti diversi; due parole di dati di un core scambiate di posto; la somma stessa rovinata; un anello intero, somma compresa, letto al posto di un altro dall'inizio della corsa.
+- **Non vede con probabilità 1 su 2^64** (circa 1 su 18 miliardi di miliardi), se i dati sono come a caso: un pacchetto intero al posto di un altro; un anello intero scambiato a metà corsa; più parole sbagliate insieme; un bit sbagliato nei campi della testata che dicono quante parole ci sono (maschera, misura, operazione, indirizzo di un bus).
+- **Esistono combinazioni fisse che non vede mai,** di almeno 3 bit in posti precisi: la più stretta sono 5 bit, distanti fino a 64 (è il polinomio stesso). Ogni somma a 64 bit ne ha.
 - **Perché non una più semplice.** Una somma normale o uno XOR non vedono due parole scambiate. Un CRC che avanza di pochi bit per parola costa meno ma non vede certe coppie di bit in parole vicine.
 - **Perché 64 bit.** I dati sono parole da 64, e il motore lavora a pezzi da 16: spostare di 32 è gratis, il resto sono pochi XOR. Se con 22 agenti il 4× non regge più per colpa della somma, si prova quella a 32 bit.
 
 ## 2. Dove si calcola
 - **Anelli di un core (C e D):** la somma prende ogni parola nel ciclo in cui passa, e la testata all'ultima. Due registri: `run`, con dentro il messaggio in corso, e `sum`, che cambia solo quando il pacchetto è finito. Un messaggio che non lascia pacchetto non lascia traccia: il prossimo riparte da `sum`.
-- **Anello dei due bus:** chi legge vede solo le richieste già risposte. Ogni richiesta ha quindi una somma sua, che aspetta nel suo posto (una memoria da 64 parole per bus) ed entra nella somma dell'anello quando arriva la risposta, insieme all'evento.
+- **Anello dei due bus:** chi legge vede solo le richieste già risposte. Ogni richiesta ha quindi una somma sua, che aspetta nel suo posto (una memoria da 64 parole per bus) ed entra nella somma dell'anello quando arriva la risposta, insieme all'evento. Prima di ogni richiesta la somma dell'anello avanza di 1.024 bit, perché una richiesta è lunga fino a 736: così ogni bit ha un posto suo (corretto dopo il giro 2: avanzava di 128, e due bit sbagliati in due richieste vicine potevano annullarsi sempre).
 - **Chi legge** riceve le somme nello stesso messaggio dei puntatori, quindi sono della stessa fermata: rifà il conto sui pacchetti letti e confronta **a ogni fermata**, anche se non ce ne sono di nuovi. Se non torna, `UVM_FATAL [LINK]` prima che UVM veda i pacchetti di quella fermata.
 - **Ordine:** ogni testata e ogni parola con la sua maschera entra dal bit più alto al più basso, come sta in memoria (corretto dopo il giro 1: prima un gruppo di 13 bit poteva non vedersi).
 - **Tabella di un bus piena** (errore `CAPACITY`): una richiesta nuova copre una vecchia ancora da leggere. Da lì la somma di quel bus non si confronta più e si scrive nel log: l'errore lo dice UVM.
+- **Chip che sbaglia le risposte di un bus** (errori 7 e 8 del bus): un posto può essere riusato prima che la sua risposta sia registrata, e quello che si legge è un misto di due richieste. Se in una fermata così la somma non torna, si scrive nel log e quel bus non si confronta più (corretto dopo il giro 2: era un falso allarme). In ogni altro caso resta `UVM_FATAL [LINK]`.
 - **Messaggi vietati più lunghi di 8 parole:** scrivono due volte gli stessi posti. Le loro parole non entrano nella somma, solo la testata: se no un errore del chip diventerebbe un falso allarme del collegamento. Per gli anelli dei core lo dice un bit in più nella testata (82 → 83 bit, stessi byte). Sul bus basta la misura 7.
 
 ## 3. Che cosa si riusa
@@ -32,7 +33,7 @@ Tutto il codice vecchio si estrae al commit df25dcc4 in una cartella fuori dal r
 ## 4. Prove
 1. **La somma da sola** (`check_sum.py`): polinomio primitivo; le garanzie della sezione 1, rifatte.
 2. **Falsi allarmi con ingressi a caso** (`sum_test`): `pk_logic` in Verilator riceve messaggi a caso, buoni e vietati, con fermate a caso; il lettore vero legge e controlla. Milioni di cicli, nessun allarme. Contati: messaggi lunghi, richieste non allineate, risposte nello stesso ciclo, anelli pieni, fermate a metà di un messaggio, tabelle piene.
-3. **Guasti a migliaia**, stesso programma: bit, parole, pacchetti, pacchetti di un altro anello con lo stesso ciclo, pacchetti del giro prima, somma, puntatore. Conta solo un guasto che cambia davvero qualcosa che si consegna; le parole dei messaggi vietati lunghi si contano a parte, come scoperte attese.
+3. **Guasti a migliaia**, stesso programma: bit, parole, pacchetti, pacchetti di un altro anello con lo stesso ciclo, pacchetti del giro prima, un bit in due pacchetti diversi, somma, puntatore. Conta solo un guasto che cambia davvero qualcosa che si consegna; le parole dei messaggi vietati lunghi si contano a parte, come scoperte attese.
 4. **I 128 guasti di `uvm-attach` §4**, con gli stessi comandi: tutti visti. Quelli nuovi, con e senza somma, per far vedere che senza passavano.
 5. **Stessi errori di prima:** 12 corse buone del 3×3, 28 con i 7 guasti del chip, più le fermate (ogni ciclo, 1-37, 1-500, 1-200 con 1 agente). `check.sh` di prima, non cambiato. Una corsa con Verilator accanto a ogni ciclo, sul chip buono e su uno guasto.
 6. **`taps_test`** di prima, con la logica nuova e il controllo della somma spento (i registri lì sono a caso).
@@ -47,6 +48,7 @@ Tutto il codice vecchio si estrae al commit df25dcc4 in una cartella fuori dal r
 - Quello che non sta in un anello: registri di stato (errori, contatori, richieste aperte) e quello che UVM manda al chip. Li copre la somma di ogni messaggio, che sulla FPGA dovrà fare il guscio.
 - Il margine sul 4× vale per la forma del motore di oggi: si rifà con quella nuova.
 - lr10 intero resta fermo.
+- Dopo una risposta sbagliata del chip su un bus, un guasto del collegamento che cade proprio su un posto riusato si vede solo come riga nel log. UVM ha già dato l'errore del chip.
 
 ## 6. Trappole
 - Un programma compilato nuovo chiede `early_reads.py`. La memoria nuova delle somme dei bus la scrive solo il chip: se il compilatore la legge in anticipo non è un errore, ma lo script va guardato.
@@ -57,3 +59,4 @@ Tutto il codice vecchio si estrae al commit df25dcc4 in una cartella fuori dal r
 | --- | --- | --- | --- |
 | 1 | gstack `plan-eng-review` (`gstack/01`) | **pulito**: 0 / 0 / 3 / 1 | il costo della somma lo paghiamo solo noi; tabella piena; parola "sempre" ristretta; limiti |
 | 1 | revisore esterno nuovo (`gstack/02`) | NON pulito: 0 / 1 / 1 / 1 | l'alto: un gruppo di 13 bit vicini poteva non vedersi. Cambiato l'ordine in cui i pezzi entrano nella somma |
+| 2, codice | `RISULTATI.md` §9 | | la somma dei bus avanza di 1.024 bit per richiesta; il falso allarme con un chip che sbaglia le risposte |

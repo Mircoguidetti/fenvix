@@ -1,7 +1,8 @@
 // The sums of the rings with random traffic, good and forbidden: pk_logic in Verilator, clocked, read by the real pk_attach.cpp at random stops.
 //   no false alarm    at every stop the sums must be equal, whatever goes by on the channels
 //   faults            at some stops the same state is read again with a fault in what is read; it must stop, or change nothing of what UVM gets
-// Usage: sum_test MODE SEED CYCLES FAULTS          MODE 0 good messages only, 1 a wrong bit now and then, 2 often, 3 as 1 with buses that do not take answers
+// Usage: sum_test MODE SEED CYCLES FAULTS          MODE 0 good messages only, 1 a wrong bit now and then, 2 often, 3 as 1 with buses that do not take answers,
+//                                               4 one fixed story: a chip that uses a number again too early, until a place is written over before its answer is out
 //        sum_test vector < the lines VECTOR and VECTORBUS of check_sum.py
 // Exit 0: no false alarm, no fault missed. FAULTS: how many faults to try (0: none).
 #define TAPS_TEST                       // pk_attach.cpp without its socket
@@ -109,6 +110,19 @@ struct Bus {
     bool busy = true;                   // mmio stops the chip at every answer: with little traffic there the rings of the cores can fill
     uint64_t see(const std::string &n) { return s[n].word(0, 0) | (uint64_t)s[n].word(0, 1) << 32; }
     void put(const std::string &n, uint64_t x) { s[n].put(0, 0, (uint32_t)x); s[n].put(0, 1, (uint32_t)(x >> 32)); }
+    int sent = 0, beat = 0;
+    long after = 0;
+    // Three requests, the third with the number of the first, that is still open; the checks of the answers lag behind the answers; then as many requests as there are places, and a write left halfway.
+    void story() {
+        const bool third = see("dp") >= 3 && (after || sent == 4), all = sent == 65;
+        if (third) after++;
+        Beat b;
+        b.opcode = all ? 0 : 4; b.size = all || sent == 1 ? 6 : sent == 2 ? 5 : 3; b.source = sent == 2 ? 0 : (uint64_t)sent % 16; b.address = 0x80000000u; b.mask = 0xff; b.data = 0x1111u * (uint64_t)(sent + 1) + (uint64_t)beat;
+        b.valid = sent < 4 || (after && sent < 65) || (all && beat < 3); b.ready = (sent >= 4 && !after) || (all && beat >= 3);
+        for (const char *f : {"valid", "opcode", "param", "size", "source", "address", "mask", "data", "corrupt"}) put(std::string("a_") + f, field(b, f));
+        put("d_ready", b.ready);
+        if (b.valid && see("a_ready")) { if (all) beat++; else sent++; }
+    }
     void drive(int dirt, bool flood) {
         if (!on && (busy ? !one_in(3) : one_in(400))) {
             const uint64_t src = dice() % 16;
@@ -145,8 +159,8 @@ std::string packets() {                 // everything UVM would get
 
 // ---- faults in what is read. A packet: where its words are in the answer to a READ
 struct Packet { uint32_t ring, slot; size_t at, words; int cycle_at; bool bus, data_unsummed; };     // cycle_at: first bit of the cycle
-enum Fault { BIT, BITS2, BURST, WORD, WORDS, SHIFT, PACKETS, REPEAT, OTHER, OTHER_NOW, LAP, LAP_NOW, SUM, MORE, FEWER, WHOLE_RING, KINDS };
-const char *KIND[KINDS] = {"one wrong bit", "two wrong bits", "wrong bits within 64 in a row", "a wrong word", "two words of a packet change places", "every word takes the next one", "two packets of a ring change places",
+enum Fault { BIT, BITS2, APART, BURST, WORD, WORDS, SHIFT, PACKETS, REPEAT, OTHER, OTHER_NOW, LAP, LAP_NOW, SUM, MORE, FEWER, WHOLE_RING, KINDS };
+const char *KIND[KINDS] = {"one wrong bit", "two wrong bits", "a wrong bit in each of two packets of a ring", "wrong bits within 64 in a row", "a wrong word", "two words of a packet change places", "every word takes the next one", "two packets of a ring change places",
     "a packet twice", "a packet of another ring", "a packet of another ring, with the right cycle", "a packet of the lap before", "a packet of the lap before, with the right cycle", "the sum itself, one bit", "pointer one more", "pointer one less", "a whole ring of another core, records, pointer and sum"};
 std::map<std::pair<uint32_t, uint32_t>, std::vector<uint32_t>> lap;         // ring and slot: what was read there last
 std::vector<Packet> find(const Message &q, const Message &a) {
@@ -185,6 +199,23 @@ bool strike(Fault k, const Message &q, Message &a, bool &unsummed) {         // 
     switch (k) {
     case BIT: { const size_t b = real_bit(); w[b / 32] ^= 1u << b % 32; return true; }
     case BITS2: { const size_t b = real_bit(); size_t c; do c = real_bit(); while (c == b); w[b / 32] ^= 1u << b % 32; w[c / 32] ^= 1u << c % 32; return true; }
+    case APART: {                                                           // half of the times, on a bus, where they would cancel if the ring moved on by only 128 bits for each request
+        const Packet *x = nullptr;
+        for (auto &y : v) if (y.ring == p.ring && y.at > p.at) { x = &y; break; }
+        if (!x) return false;
+        uint32_t *z = &a.words[x->at];
+        unsummed |= x->data_unsummed;
+        auto words_of = [](const uint32_t *h) { return __builtin_popcount(h[3] >> 13 & 255); };
+        auto bank_of = [&](const uint32_t *h, int back) { return ((h[2] >> 3 & 7) + (uint32_t)(words_of(h) - 1 - back)) & 7; };
+        if (p.bus && one_in(2)) {
+            const int back = (int)(dice() % 8), bit = (int)(dice() % 64), place = 72 * back + bit + 128;
+            if (back >= words_of(w) || place / 72 >= words_of(z)) return false;
+            w[5 + 3 * bank_of(w, back) + (uint32_t)bit / 32] ^= 1u << bit % 32;
+            z[5 + 3 * bank_of(z, place / 72) + (uint32_t)(place % 72) / 32] ^= 1u << place % 72 % 32;
+            return true;
+        }
+        const size_t b = real_bit(), c = real_bit();
+        w[b / 32] ^= 1u << b % 32; z[c / 32] ^= 1u << c % 32; return true; }
     case BURST: {
         const bool head = one_in(2);
         uint32_t *x = head ? (p.bus ? w + 2 : w) : word(dice() % 8);
@@ -250,6 +281,7 @@ int main(int argc, char **argv) {
     for (int b = 0; b < 2; b++) {
         const std::string n = b ? "mmio_" : "mem_";
         for (const char *f : {"a_valid", "a_opcode", "a_param", "a_size", "a_source", "a_address", "a_mask", "a_data", "a_corrupt", "d_ready", "a_ready"}) buses[b].s[f] = top(n + f);
+        buses[b].s["dp"] = top(b ? "u_logic/u_mmio/dp" : "u_logic/u_mem/dp");
         buses[b].s["o_v"] = top(b ? "u_logic/u_mmio/o_v" : "u_logic/u_mem/o_v");
     }
     buses[1].busy = mode > 1;
@@ -273,7 +305,8 @@ int main(int argc, char **argv) {
             bool stopped = false;
             for (uint32_t c = 0; c < q.words[0] && !stopped; c++) {
                 ack.put(0, 0, c == 0 && q.words[2]);
-                if (!A.inputs[0]) { for (auto &x : cores) x.drive(dirt); for (auto &x : buses) x.drive(dirt, mode == 3); }     // nothing goes by during the reset
+                if (mode == 4) { if (!A.inputs[0]) buses[0].story(); }
+                else if (!A.inputs[0]) { for (auto &x : cores) x.drive(dirt); for (auto &x : buses) x.drive(dirt, mode == 3); }     // nothing goes by during the reset
                 s->settle();
                 at_once += same[0].word(0, 0) && same[1].word(0, 0) && same[2].word(0, 0);
                 longs += over.word(0, 0) && c_last.word(0, 0); long_puts += long_put.word(0, 0) && long_last.word(0, 0);
@@ -292,8 +325,8 @@ int main(int argc, char **argv) {
     };
     uint64_t wrong_name[NTILES][2][NTILES];                                  // the sum of ring r of core u for a reader that thinks it is core t
     for (int u = 0; u < NTILES; u++) for (int r = 0; r < 2; r++) for (int t = 0; t < NTILES; t++) wrong_name[u][r][t] = ring_sum::start(t + 2, r);
-    struct Count { long tried, harmless, seen, without, expected, missed; } count[KINDS] = {};
-    long full = 0, bad = 0;
+    struct Count { long tried, harmless, seen, said, without, expected, missed; } count[KINDS] = {};
+    long full = 0, bad = 0, doubts = 0;
     uint64_t kinds[2] = {};
     int c, d, k, open_n[130] = {};
     svLogicVecVal stats[650] = {};
@@ -308,7 +341,7 @@ int main(int argc, char **argv) {
             for (int b = 0; b < 2; b++) {
                 int w, x;
                 pk_need(b, &w, &x);
-                while (w-- > 0) pk_give_ready(b, (long long)(mode == 3 ? ~0ull : dice() | dice()));
+                while (w-- > 0) pk_give_ready(b, (long long)(mode >= 3 ? ~0ull : dice() | dice()));
                 while (x-- > 0) pk_give_delay(b, one_in(3) ? 0 : (int)(dice() % 30));
             }
             A.every = one_in(4) ? -8 : one_in(3) ? -1000 : -60;
@@ -327,6 +360,7 @@ int main(int argc, char **argv) {
             spoil = nullptr;
             bool lost = false;
             for (int b = 0; b < 2; b++) lost |= A.agent[(size_t)b].lost_places;
+            for (int b = 0; b < 2; b++) doubts += A.agent[(size_t)b].lost_places && !agents_before[(size_t)b].lost_places && !(A.now_of(b ? "u_logic/u_mmio/err" : "u_logic/u_mem/err") >> 11 & 1);
             places = lost ? places + 1 : places;
             if (faults > 0 && !lost && A.stops > 20) {
                 const std::string want = packets();
@@ -335,7 +369,7 @@ int main(int argc, char **argv) {
                 for (int n = 0; n < 6 && faults > 0; n++) {
                     const Fault kind = (Fault)(dice() % KINDS);
                     const auto from = dice;
-                    bool struck = false, unsummed = false, thrown[2], changed = false;
+                    bool struck = false, unsummed = false, thrown[2], changed = false, said = false;
                     for (int sums = 0; sums < 2; sums++) {                  // the same fault, first without the sums of the rings
                         dice = from; A.agent = agents_before; A.ring_sums = sums; struck = unsummed = false;
                         if (kind == WHOLE_RING) {                                 // the names in the questions change places, so the answers do too; from the start on, as a reader that takes one ring for the other all the time
@@ -369,6 +403,7 @@ int main(int argc, char **argv) {
                         thrown[sums] = false;
                         pk_stop_begins((int)A.cycle);
                         try { A.collect(open_n, stats); } catch (Broken &) { thrown[sums] = true; }
+                        said = !thrown[sums] && (A.agent[0].lost_places || A.agent[1].lost_places);
                         if (!thrown[sums]) changed = packets() != want;
                         spoil = nullptr; A.status = status;
                     }
@@ -378,7 +413,7 @@ int main(int argc, char **argv) {
                     Count &x = count[kind];
                     x.tried++;
                     x.without += thrown[0];
-                    if (thrown[1]) x.seen++; else if (kind == SUM) { x.missed++; bad = 1; } else if (!changed) x.harmless++; else if (unsummed) x.expected++; else { x.missed++; bad = 1; }
+                    if (thrown[1]) x.seen++; else if (said) x.said++; else if (kind == SUM) { x.missed++; bad = 1; } else if (!changed) x.harmless++; else if (unsummed) x.expected++; else { x.missed++; bad = 1; }
                 }
             }
             for (size_t i = 0; i < news.size(); i++) {
@@ -389,11 +424,12 @@ int main(int argc, char **argv) {
             for (auto &f : fresh) lap[f.first] = f.second;      // now what was read is one lap old for the next one
         }
     } catch (Broken &x) { printf("FALSE ALARM at cycle %u: %s\n", A.cycle, x.text.c_str()); bad = 1; }
+    if (mode == 4 && doubts != 1) bad = 1;                                   // the story did not happen
     if (A.cycle < cycles || !A.compared || cycles < 1) bad = 1;              // nothing tried is not a good run
     printf("%s mode %d seed %s: %u cycles, %llu stops, %llu records summed, %llu sums compared | in the traffic: %ld stops with an error, %ld messages of a core and %ld of a bus too long, %ld answers in the cycle of the request, "
-           "%ld stops with a full ring, stops halfway through a message C %ld D %ld, request %ld, answer %ld, %ld stops after CAPACITY, kinds of error: buses %llx, cores %llx\n", bad ? "BAD" : "GOOD", mode, argv[2], A.cycle, (unsigned long long)A.stops,
-           (unsigned long long)A.summed, (unsigned long long)A.compared, errors, longs, long_puts, at_once, full, halves[0], halves[1], halves[2], halves[3], places, (unsigned long long)kinds[0], (unsigned long long)kinds[1]);
-    if (atol(argv[4])) for (int i = 0; i < KINDS; i++) printf("  FAULT %s | tried %ld | seen %ld | seen without the sums %ld | nothing changes for UVM %ld | in a message too long, not summed %ld | MISSED %ld\n",
-        KIND[i], count[i].tried, count[i].seen, count[i].without, count[i].harmless, count[i].expected, count[i].missed);
+           "%ld stops with a full ring, stops halfway through a message C %ld D %ld, request %ld, answer %ld, %ld stops with a bus not checked any more, %ld buses given up after wrong answers, kinds of error: buses %llx, cores %llx\n", bad ? "BAD" : "GOOD", mode, argv[2], A.cycle, (unsigned long long)A.stops,
+           (unsigned long long)A.summed, (unsigned long long)A.compared, errors, longs, long_puts, at_once, full, halves[0], halves[1], halves[2], halves[3], places, doubts, (unsigned long long)kinds[0], (unsigned long long)kinds[1]);
+    if (atol(argv[4])) for (int i = 0; i < KINDS; i++) printf("  FAULT %s | tried %ld | seen %ld | said, after wrong answers of the chip %ld | seen without the sums %ld | nothing changes for UVM %ld | in a message too long, not summed %ld | MISSED %ld\n",
+        KIND[i], count[i].tried, count[i].seen, count[i].said, count[i].without, count[i].harmless, count[i].expected, count[i].missed);
     return (int)bad;
 }
