@@ -2,17 +2,18 @@
 
 Compito: `../lavori-lanciabili/CONTROLLO-26-12.md` §4, lavoro 5. Solo studio: 0 €, niente GitHub Actions, nessuna modifica a motore, scambio o compilatore. Si scrive solo in `lab/rtl-fpga/reactive-bench/` e in questa cartella.
 
-**Regole scritte prima di classificare.** Finora ho letto solo i nomi delle classi, per sapere quante sono, non che cosa fanno.
+**Regole scritte prima di dare i voti.** La prima versione (commit 2339eabf) è di quando avevo letto solo i nomi delle classi. Questa è la seconda: corregge i 9 rilievi di gstack (`gstack/01-plan-eng-review.md`), arrivati mentre leggevo i primi piloti e prima di dare qualunque voto.
 
 ## 1. Quali banchi
-Non è un campione del mercato. Sono i banchi pubblici già citati nel repository (`../testbench-clienti/STIMA.md`, `../uvm-reference-bench/SCELTA.md`, `lab/rtl-fpga/mercato/dati/github-controllo.md`), più le librerie cocotb che quei banchi usano. Commit fissati in `lab/rtl-fpga/reactive-bench/repos.csv`.
+Non è un campione del mercato. Li ho scelti io: quelli già citati nel repository (`../testbench-clienti/STIMA.md`, `../uvm-reference-bench/SCELTA.md`, `lab/rtl-fpga/mercato/dati/github-controllo.md`), più tre aggiunti adesso perché sono librerie di piloti molto riusate: tvip-axi, le cocotbext di Forencich con corundum che le usa, e cocotb-bus. Commit fissati in `lab/rtl-fpga/reactive-bench/repos.csv`.
 - **UVM:** OpenTitan, Ibex, CORE-V-VERIF, CVA6, Caliptra, VeeR EL2, tvip-axi, dual-core-ooo-riscv, tt-oca-harness di Tenstorrent.
 - **cocotb:** cocotbext-axi, -eth e -pcie, cocotb-bus, gli esempi di cocotb, VeeR EL2, tt-oca-harness, sdio-host-model di Morse Micro, corundum, coreblocks.
+- **Fuori:** NVDLA (nel ramo letto nessun file nomina `uvm_driver`) e ChiselAIA (scrive i segnali solo da funzioni dentro i test, nessun componente riusabile).
 
 ## 2. Che cosa è un pilota
-Un componente riusabile che scrive ingressi del chip.
-- **UVM:** ogni classe che deriva da `uvm_driver`, anche passando da una classe base del progetto. Fuori: le basi che non scrivono niente, gli esempi nei commenti di UVM, le copie dello stesso file in un altro repository.
-- **cocotb:** ogni classe che scrive un segnale, trovata da `list_cocotb.py`, fuori dai test (`tests/`, `seq_lib/`, classi `TB`, `BaseTest`, `Test*`) e dal codice di cocotb stesso. Una classe con lo stesso nome nello stesso repository conta una volta.
+Un componente riusabile che il test usa per muovere gli ingressi del chip, anche se li scrive attraverso un'altra classe o un'interfaccia. **Il voto è del pilota insieme alla sequenza che di solito lo alimenta e alla sua interfaccia (BFM):** da solo un pilota che risponde a una memoria sembra non guardare niente, perché l'indirizzo lo legge la sequenza.
+- **UVM:** ogni classe con `driver` o `drv` nella classe da cui deriva, trovata da `list_uvm.py`: prende anche `uvmf_driver_base`, `tue_driver` e le basi dei progetti. Fuori: le basi che non scrivono niente, gli esempi nei commenti di UVM, le copie dello stesso file in un altro repository.
+- **cocotb:** ogni classe che scrive un segnale, trovata da `list_cocotb.py`, più le classi che scrivono attraverso quelle (`AxiMaster`, `AxiRam`...), aggiunte a mano e segnate; fuori dai test (`tests/`, `seq_lib/`, classi `TB`, `BaseTest`, `Test*`) e dal codice di cocotb stesso. Due classi con lo stesso nome nello stesso repository contano una volta solo se il testo è identico.
 - I test cocotb che scrivono segnali da soli non sono piloti: si contano a parte.
 
 ## 3. Le tre domande
@@ -23,8 +24,12 @@ Un componente riusabile che scrive ingressi del chip.
 | 1 | solo il passo: aspetta un ready, un valid o un ack per andare avanti, ma i valori che scrive li sapeva già |
 | 2 | anche il contenuto: quello che scrive dipende dal valore di un'uscita (un indirizzo, un comando, dati) |
 
-**B. Entro quando risponde?** `stesso` ciclo, cioè prima del fronte dopo; `dopo`, al fronte dopo; `lento`, può farlo dopo un ritardo che sceglie il banco.
-Un pilota **dipende dalle uscite del ciclo prima** se A vale 1 o 2. `lento` conta come dipendente: il ritardo si può cambiare, ma allora il test non è più lo stesso, ciclo per ciclo.
+**B. Entro quando risponde?** Dal più severo:
+- `stesso`: un ingresso del ciclo k dipende da un'uscita dello stesso ciclo k. È fuori dal conto di §5: il motore dà gli ingressi di k solo dopo le uscite di k − 1;
+- `dopo`: un ingresso di k + 1 dipende dalle uscite di k. È il caso normale, anche quando il banco legge al fronte e scrive subito dopo;
+- `lento`: fra l'uscita e la risposta c'è sempre almeno un ciclo in più.
+
+Un pilota **dipende dalle uscite del ciclo prima** se A vale 1 o 2. `lento` conta come dipendente: il chip non si può mandare avanti senza sapere se la risposta partirà.
 
 **C. I pacchetti bastano?** "Pacchetti" = la parte che risponde sta accanto al chip, dentro la FPGA, e il software manda e riceve operazioni intere, come in `../uvm-packets/`.
 | Voto | Vuol dire |
@@ -35,18 +40,18 @@ Un pilota **dipende dalle uscite del ciclo prima** se A vale 1 o 2. `lento` cont
 | fermata | la risposta la decide il software, una volta per operazione: i pacchetti funzionano, ma il chip si ferma ogni volta |
 | no | il software decide a ogni ciclo, o entra nel chip con un `force` |
 
-Nel dubbio fra due voti si sceglie il peggiore per noi.
+Nel dubbio fra due voti si sceglie il peggiore per noi: per A il più alto, per B il primo dell'elenco, per C l'ultimo della tabella.
 
 ## 4. Come si controlla
 1. Lettura a mano di ogni pilota; ogni riga di `drivers.csv` ha file, classe, voti e la riga di codice che lo prova.
-2. Un programma separato (`check.py`) controlla che file, classe e riga di prova esistano davvero, che non manchi nessun pilota della lista, e rifà i totali. `check.awk` rifà i totali in un secondo modo.
-3. Il revisore esterno rilegge un campione scelto a sorte, senza vedere i voti, e poi si confronta.
+2. Un programma separato (`check.py`) controlla che file, classe e riga di prova esistano davvero, che ogni classe trovata da `list_uvm.py` e `list_cocotb.py` sia in `drivers.csv` o in `discarded.csv` con il motivo, e rifà i totali. `check.awk` rifà i totali in un secondo modo.
+3. Un'altra istanza di Claude rilegge **24 piloti presi a sorte** (12 UVM e 12 cocotb, seme 20261226, `sample.py`) senza vedere i miei voti. Se più del 10% dei voti di A o di C è diverso, si rileggono tutti.
 
 ## 5. Il conto della velocità
-- **Cicli:** `cycles` e `cycles_reactive` presi dalle 60 righe vere di `lab/rtl-fpga/multi-fpga/github/results/run2-86c3a8fd2.txt`. `cycles_reactive` è STIMATO dal compilatore: ultima uscita + stadi + 2 scambi + 1 − primo ingresso.
-- **Il tempo del banco:** quel conto lo mette a 1 ciclo. Qui si aggiunge, da tutte e due le parti, quello MISURATO nel repository (UVM in `../uvm-attach/`, cocotb in `lab/rtl-fpga/cocotb-k0/`).
+- **Cicli:** `cycles` e `cycles_reactive` presi dalle 60 righe vere di `lab/rtl-fpga/multi-fpga/github/results/run2-86c3a8fd2.txt`. `cycles_reactive` è STIMATO dal compilatore: ultima uscita + stadi + 2 scambi + 1 − primo ingresso, più un passo di pausa non pieno. Mediana ed estremi, separati per lo scambio previsto (1.919, i numeri principali) e lento (2.700).
+- **Il tempo del banco:** quel conto lo mette a 1 ciclo. Qui si aggiunge, da tutte e due le parti, quello MISURATO nel repository. Per UVM attaccato ai segnali: 56,9 µs per ciclo, o 17,1 corretto (`../uvm-packets/RISULTATI.md` §4). Per cocotb attivo a ogni ciclo: `lab/rtl-fpga/cocotb-k0/`. I 1,29-2,29 µs di `../uvm-attach/` valgono solo quando la risposta è nella FPGA.
 - **Quanto spesso:** velocità in funzione di quanti cicli passano fra due risposte del computer.
-- **Come alzarlo:** risposta nella FPGA, senza campanello, uscite prima e ingressi dopo; ognuna da sola e insieme, con il limite che nessuna può superare.
+- **Come alzarlo:** risposta nella FPGA, senza campanello, uscite prima e ingressi dopo; ognuna da sola e insieme. Quanto si può stringere fra ultima uscita e primo ingresso non è misurato: si scrive "se scende di X". Nessuna di queste può scendere sotto `cycles`.
 - Due programmi senza codice in comune, uguali.
 
 ## 6. Che cosa lo studio non può dire
