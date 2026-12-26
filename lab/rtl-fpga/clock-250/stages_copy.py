@@ -16,6 +16,8 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import graft  # noqa: E402
 LAB = os.path.normpath(os.path.join(HERE, '..'))
 ROOT = os.path.normpath(os.path.join(LAB, '..', '..'))
 MARK = '.made_by_stages_copy'
@@ -52,6 +54,7 @@ CHANGES = {
                                    ('GRANDE = dict(NX=8, NY=8, L=14,', f'GRANDE = dict(NX=8, NY=8, L={S},')],
     'core-v4-shell/banco/cl4.py': [("'-GL=4'", f"'-GL={S}'")],
     'cl-v4-exchange/bench/bridge.py': [("'-GL=4'", f"'-GL={S}'")],
+    'cl-v4-exchange/bench/mailbox_net.py': [('fnx4_core_before #(.P(64)', f'fnx4_core_before #(.L({S}), .P(64)')],       # the frozen core next to ours: it would keep its 14
     'cl-v4-exchange/bench/cl_cores.py': [
         ('SIZES = [dict(NX=2, NY=2, L=4, DP=3, DT=2), dict(NX=3, NY=2, L=14,', f'SIZES = [dict(NX=2, NY=2, L={S}, DP=3, DT=2), dict(NX=3, NY=2, L={S},'),
         ('LARGE = dict(NX=8, NY=8, L=14,', f'LARGE = dict(NX=8, NY=8, L={S},'), ('TODAY = dict(L=14,', f'TODAY = dict(L={S},'),
@@ -91,6 +94,8 @@ def main():
         new = sorted(x for x in os.listdir(a.rtl) if x.endswith('.sv'))
         if not new or set(new) - set(RTL):
             sys.exit(f'{a.rtl}: {new}; the files that can take the place of a real one are {sorted(RTL)}')
+        if os.path.abspath(a.rtl) == os.path.join(HERE, 'rtl'):      # the new files: the whole graft, with the faults that look for their lines
+            graft.graft(lab)
         for f in new:
             shutil.copy(os.path.join(a.rtl, f), os.path.join(lab, RTL[f], f))
     if not a.keep_stages:

@@ -72,16 +72,19 @@ CHANGES = [                                                          # (text of 
 ]
 
 
-def bridge():
-    with open(TODAY, encoding='utf-8') as f:
-        s = f.read()
-    for old, new, times in CHANGES:
+def shorter(s, changes=CHANGES[1:]):
+    for old, new, times in changes:
         if s.count(old) != times:
             raise SystemExit(f'fnx4_cl.sv has changed: this text is there {s.count(old)} times and not {times}: {old!r}')
         s = s.replace(old, new)
     for gone in ('p_strb', 'strb_c', 'fuori_c', 'w_ultima_corsia'):
         assert gone not in s, gone
     return s
+
+
+def bridge():
+    with open(TODAY, encoding='utf-8') as f:
+        return shorter(f.read(), CHANGES)
 
 
 if __name__ == '__main__':

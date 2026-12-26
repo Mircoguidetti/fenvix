@@ -9,8 +9,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: clock-250
-  cancel-in-progress: true
+  group: clock-250-${{ github.sha }}
+  cancel-in-progress: false
 env:
   AWS_COMMIT: c0671419010779e0ebcc136987ba2c8fd167b063
 jobs:
