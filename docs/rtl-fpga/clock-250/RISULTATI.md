@@ -99,7 +99,7 @@ A 5 stadi, dopo la scelta del valore ci sono due cicli che aspettano e basta. La
 **Non è una promessa di 250 MHz.** Restano da accorciare il percorso del nodo qui sopra e i fili fra la macchina e i core, fra 234,5 e 242,5 MHz: porta dell'host, reset, inizio del Vcycle. Sono nella tabella del piano (§3), quasi tutti in file della corsia. E il clock vero lo dice solo Vivado.
 
 **Che cosa controllare quando si mette nel core vero:**
-- la memoria si legge un ciclo dopo. Il contratto (`ISA-v4`, §2.4) vieta già di leggere una parola mentre la si sta scrivendo, e le prove passano;
+- la memoria si legge un ciclo dopo, alla fine del ciclo t+2. Una scrittura che parte dopo la lettura arriva alla fine di t+5 o più tardi, quindi non la disturba. Una scrittura partita prima deve essere già finita, perché il contratto (`ISA-v4`, §2) vieta di leggere una parola con una scrittura in volo;
 - i guasti messi apposta nel core cercano le righe vecchie: vanno riscritti. Non è stato fatto;
 - vale solo per 5 stadi.
 
