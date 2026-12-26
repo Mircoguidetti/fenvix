@@ -16,7 +16,16 @@ from party import MASK, Broken
 from play import U32, Play, Seen
 
 DRILLS = {}
-Prog = functools.lru_cache(None)(lambda **k: family.Program(shape.CONF, **k))
+
+
+@functools.lru_cache(None)
+def Prog(**k):
+    p = family.Program(shape.CONF, **k)
+    p.how = k                                                          # drills_test.py makes it again, and compares it with the C++ model of the core
+    return p
+
+
+
 QUIET = (50, 150, 0, 1, 0, 8, 0)                                       # an easy memory: the drills that count cycles
 C4, Z = B.C4, B.C4
 ISA, TAB = B.real_cores.prove4.ISA, B.real_cores.prove4.TAB
@@ -42,7 +51,7 @@ class Trial:
     """one time of one drill: the circuit (fault), the place of the real FPGA, the seed of the times, the first run number; cut: without the ingredient"""
 
     def __init__(self, name, fault=None, real=0, seed=1, run=65527, cut=False, trace=False):
-        self.trace, self.traces = trace, []
+        self.trace, self.traces, self.programs = trace, [], []
         self.name, self.fault, self.real, self.seed, self.run, self.cut = name, fault, real, seed, run, cut
         self.r = random.Random(f'{name} {seed} {real} {run}')
         self.b = None
@@ -52,6 +61,8 @@ class Trial:
             self.traces.append(self.b.trace())
             self.b.close()
         assert prog.F == DRILLS[self.name].F, f'{self.name}: a program of {prog.F} FPGAs in a drill of {DRILLS[self.name].F}'
+        if prog.how not in self.programs:
+            self.programs.append(prog.how)
         self.b = None                                                  # a board that does not even open is a mistake of the drill
         self.b = B.Board(shape.CONF, shape.W, shape.LIM, prog.F, self.real, self.r.getrandbits(40), times or B.real_cores.random_times(self.r), a, self.fault, self.name.startswith('clocks_'))
         self.b.v.b_trace(self.b.b, int(self.trace))

@@ -4,7 +4,7 @@ Each stimulus runs on the right circuit and on the broken one, with the same tim
 cycle. The reason is wrong if a stimulus sees something; `nothing` is wrong also if one trace is different. Where only the times change, at least one trace must be different: a fault
 that never moves anything has not been put to the test.
 
-Usage: refute.py [words of the fault or of the stimulus] [--seeds 2] [--processes 3] [--out results.jsonl]"""
+Usage: refute.py [words of the fault or of the stimulus] [--seeds 2] [--processes 3] [--out results.jsonl]; check.py makes the table from what is written there"""
 import argparse
 import concurrent.futures
 import json
@@ -116,7 +116,7 @@ def collection_behind_at_every_distance(t):
             pl.finish()
 
 
-@stimulus('core, host: fermo un ciclo prima dei core')
+@stimulus('core, host: fermo un ciclo prima dei core', F=3)
 def write_after_state_0(t):
     """the state is read in every cycle around the end; as soon as it says 0, a write in a core: it must be accepted"""
     pl = t.play(Prog())
@@ -325,7 +325,7 @@ def one(job):
         seen, t = drills.run(name, fault=f, real=real, seed=seed, run=run, trace=True)
         out.append((seen and f'{seen.kind}: {seen.text}', t.traces + [t.b.trace()], t.b.cycle, t.b.referee()))
     (r, a, _, ref), (f, b, cycles, _) = out
-    return dict(fault=fault, stimulus=name, real=real, seed=seed, run=run, right=r or (f'referee: {ref[1]}' if ref[0] else None), seen=f, same=a == b, cycles=cycles, seconds=round(time.time() - begin, 1))
+    return dict(fault=fault, stimulus=name, real=real, seed=seed, run=run, right=r or (f'referee: {ref[1]}' if ref[0] else None), seen=f, same=a == b, cycles=cycles, programs=t.programs, seconds=round(time.time() - begin, 1))
 
 
 def jobs(words=(), seeds=2):

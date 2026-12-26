@@ -1,7 +1,8 @@
-"""Runs drills. Usage: run_drills.py [names] [--right] [--faults] [--cut] [--seeds 1] [--processes 3]
+"""Runs drills. Usage: run_drills.py [names] [--right] [--faults] [--cut] [--seeds 1] [--processes 3] [--out results.jsonl]
 --right: on the right circuit, with every FPGA in the place of the real one and from both starts; --faults: each drill on the circuits it must see broken; --cut: the same without the ingredient"""
 import argparse
 import concurrent.futures
+import json
 import time
 
 import drills
@@ -14,7 +15,16 @@ def one(job):
     begin = time.time()
     seen, t = drills.run(name, fault=fault, real=real, seed=seed, run=run, cut=kind == 'cut')
     referee = t.b.referee() if t.b else (0, '')
-    return job, seen and (seen.kind, seen.text), referee, t.b.cycle if t.b else 0, time.time() - begin
+    row = dict(kind=kind, drill=name, fault=fault, real=real, seed=seed, run=run, seen=seen and seen.kind, text=seen and seen.text, referee=referee[1] if referee[0] else None,
+               cycles=t.b.cycle if t.b else 0, seconds=round(time.time() - begin, 1), programs=t.programs)
+    return row
+
+
+def good(x):
+    """a broken circuit must be seen; the right one, and every one without the ingredient, must pass, and nobody must break the rules of the bus with the right one"""
+    if x['kind'] == 'faults':
+        return x['seen'] is not None
+    return x['seen'] is None and bool(x['fault'] or not x['referee'] or drills.DRILLS[x['drill']].nowhere)
 
 
 def jobs(names, a):
@@ -41,10 +51,13 @@ if __name__ == '__main__':
         p.add_argument('--' + x, action='store_true')
     p.add_argument('--seeds', type=int, default=1)
     p.add_argument('--processes', type=int, default=3)
+    p.add_argument('--out', help='the results are added here, one line each')
     a = p.parse_args()
     names = [n for n in drills.DRILLS if not a.names or any(x in n for x in a.names)]
+    out = open(a.out, 'a', encoding='utf-8') if a.out else None
     with concurrent.futures.ProcessPoolExecutor(a.processes) as e:
-        for (kind, name, fault, real, seed, run), seen, referee, cycles, seconds in e.map(one, jobs(names, a)):
-            good = (seen is not None) if kind == 'faults' else seen is None and bool(fault or not referee[0] or drills.DRILLS[name].nowhere)
-            print('ok ' if good else 'BAD', kind, name, f'[{fault}]' if fault else '', f'real {real} seed {seed} run {run}:', f'{seen[0]}: {seen[1][:170]}' if seen else 'nothing seen',
-                  f'| referee: {referee[1][:100]}' if referee[0] else '', f'({cycles} cycles, {seconds:.1f} s)', flush=True)
+        for x in e.map(one, jobs(names, a)):
+            if out:
+                out.write(json.dumps(x, ensure_ascii=False) + '\n')
+            print('ok ' if good(x) else 'BAD', x['kind'], x['drill'], f'[{x["fault"]}]' if x['fault'] else '', f'real {x["real"]} seed {x["seed"]} run {x["run"]}:',
+                  f'{x["seen"]}: {x["text"][:170]}' if x['seen'] else 'nothing seen', f'| referee: {x["referee"][:100]}' if x['referee'] else '', f'({x["cycles"]} cycles, {x["seconds"]} s)', flush=True)

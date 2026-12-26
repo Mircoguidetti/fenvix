@@ -1,0 +1,142 @@
+"""The table of the 106 faults, made from saved runs, and the rules it must obey. It stops if one is broken.
+
+Usage: check.py --plan                                   every fault is in a drill or in a reason (before running anything)
+       check.py results.jsonl refutations.jsonl [--table where.md]
+
+Rules: 1. every fault of not_shown.txt has a row, and nobody else;
+       2. the class is the worst one seen in a run: silent, mute, stops, times; or `nothing` / `times` with a reason that no stimulus has proved wrong (refute.py);
+       3. a fault that is silent or mute has a drill that sees it on one FPGA among fakes and that a program on the board can do. The drills `bus_` ask for something that only the shell
+          can do: they do not count, and their faults go in the exceptions;
+       4. that drill sees it in every run, except those `timing_`: these go by attempts, and the table says in how many runs out of how many;
+       5. without its ingredient the drill does not see the fault, in any run;
+       6. the right circuit passes every drill, with and without the ingredient, with every FPGA in the place of the real one, from both starts, without a word from the referee of the bus."""
+import argparse
+import collections
+import json
+import sys
+
+import board as B
+import drills
+import refute
+import run_drills
+
+ORDER = ('silent', 'mute', 'stops', 'times', 'nothing')
+CLASSES = dict(silent='valore sbagliato in silenzio', mute='tace quando dovrebbe dare un errore', stops='si blocca o accende un errore', times='cambia solo i tempi', nothing='non cambia niente che si possa vedere')
+# silent or mute, and nobody can cause them on a real FPGA: why
+EXCEPTIONS = {
+    'exchange, a poll with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
+    'exchange, a header with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
+    'exchange, a line with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
+    'exchange, `idle` with a bell still to ring': 'serve che il guscio smetta di prendere indirizzi proprio con un campanello pronto',
+    'exchange, writes in flight without a limit': 'serve che il guscio tenga in sospeso 64 scritture senza confermarle',
+}
+
+
+def stop(text):
+    raise SystemExit('check: ' + text)
+
+
+def plan():
+    seen = {f for d in drills.DRILLS.values() for f in d.sees}
+    for f in (*seen, *refute.REASONS):
+        if f not in B.HIDDEN:
+            stop(f'{f} is not one of the {len(B.HIDDEN)}')
+    if seen & set(refute.REASONS):
+        stop(f'seen by a drill and with a reason too: {seen & set(refute.REASONS)}')
+    missing = [f for f in B.HIDDEN if f not in seen and f not in refute.REASONS]
+    if missing:
+        stop(f'{len(missing)} faults with neither a drill nor a reason: {missing}')
+    alone = [f for f in refute.REASONS if not any(f in s.against for s in refute.STIMULI.values())]
+    if alone:
+        stop(f'a reason that nobody tries to refute: {alone}')
+
+
+def right_circuit(rows):
+    done = collections.defaultdict(set)
+    for x in rows:
+        if not x['fault']:
+            if not run_drills.good(x):
+                stop(f'the right circuit does not pass {x["drill"]} ({x["kind"]}, real {x["real"]}, seed {x["seed"]}, run {x["run"]}): {x["text"] or x["referee"]}')
+            done[x['drill'], x['kind']].add((x['real'], x['run']))
+    for name, d in drills.DRILLS.items():
+        if name not in refute.STIMULI:
+            for kind in ('right', 'cut'):
+                missing = {(r, s) for r in range(d.F) for s in run_drills.STARTS} - done[name, kind]
+                if missing:
+                    stop(f'{name} ({kind}): never on the right circuit with (real FPGA, first run) = {sorted(missing)}')
+
+
+def table(rows, tries):
+    right_circuit(rows)
+    verdicts, out = refute.verdict(tries), {}
+    for f in B.HIDDEN:
+        if f in refute.REASONS:
+            kind, bad = verdicts[f]
+            if bad:
+                stop(f'{f}: {bad}')
+            mine = [x for x in tries if x['fault'] == f]
+            out[f] = dict(kind=kind, drill=', '.join(sorted({x['stimulus'] for x in mine})), runs=f'{len(mine)} corse', text=refute.REASONS[f][1], reason=True)
+            continue
+        found = []
+        for name, d in drills.DRILLS.items():
+            if f in d.sees:
+                with_it, without = ([x for x in rows if x['fault'] == f and x['drill'] == name and x['kind'] == k] for k in ('faults', 'cut'))
+                hits = [x for x in with_it if x['seen']]
+                if not with_it or not without:
+                    stop(f'{f}: {name} has never been run on it, or never without its ingredient')
+                if any(x['seen'] for x in without):
+                    stop(f'{f}: {name} sees it even without its ingredient')
+                if not hits or len(hits) < len(with_it) and not name.startswith('timing_'):
+                    stop(f'{f}: {name} sees it in {len(hits)} runs out of {len(with_it)}')
+                worst = min(hits, key=lambda x: (ORDER.index(x['seen']), x['seed'], x['real']))
+                found.append(dict(kind=worst['seen'], drill=name, runs=f'{len(hits)} su {len(with_it)}', text=f'{worst["text"]} (FPGA {worst["real"]}, seme {worst["seed"]}, corsa {worst["run"]})', reason=False))
+        if not found:
+            stop(f'{f}: no row')
+        worst = min(found, key=lambda x: ORDER.index(x['kind']))
+        if worst['kind'] in ('silent', 'mute'):
+            for_real = [x for x in found if not x['drill'].startswith('bus_')]
+            if not for_real and f not in EXCEPTIONS:
+                stop(f'{f} is {worst["kind"]}, and no drill sees it that can be done on a real FPGA')
+            if for_real and f in EXCEPTIONS:
+                stop(f'{f} is among the exceptions, and {for_real[0]["drill"]} sees it')
+        out[f] = worst
+    return out
+
+
+def markdown(t):
+    count = collections.Counter(x['kind'] for x in t.values())
+    lines = ['# I 106 guasti, uno per uno', '', 'Scritta da `check.py` con le corse salvate in `lab/rtl-fpga/exchange-hidden-faults/results/`: non si tocca a mano.', '',
+             '| classe | quanti |', '|---|---|', *(f'| {CLASSES[k]} | {count[k]} |' for k in ORDER), f'| totale | {len(t)} |', '']
+    for k in ORDER:
+        lines += [f'## {CLASSES[k][0].upper()}{CLASSES[k][1:]} ({count[k]})', '',
+                  '| guasto | prova | corse che lo vedono | che cosa si vede |' if not all(x['reason'] for x in t.values() if x['kind'] == k) else '| guasto | prove fatte per smentire | corse | ragione |', '|---|---|---|---|']
+        for f, x in t.items():
+            if x['kind'] == k:
+                what = ('ragione: ' if x['reason'] else '') + x['text'] + (f' **Eccezione:** {EXCEPTIONS[f]}.' if f in EXCEPTIONS else '')
+                lines.append('| ' + ' | '.join(z.replace('|', '\\|') for z in (f, x['drill'], x['runs'], what)) + ' |')
+        lines.append('')
+    return '\n'.join(lines)
+
+
+def read(name):
+    with open(name, encoding='utf-8') as f:
+        return [json.loads(x) for x in f]
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser()
+    p.add_argument('results', nargs='?')
+    p.add_argument('refutations', nargs='?')
+    p.add_argument('--plan', action='store_true')
+    p.add_argument('--table')
+    a = p.parse_args()
+    plan()
+    if a.plan:
+        sys.exit(print(f'ok: {len(B.HIDDEN)} faults, {len(B.HIDDEN) - len(refute.REASONS)} in {len(drills.DRILLS) - len(refute.STIMULI)} drills, {len(refute.REASONS)} with a reason and {len(refute.STIMULI)} stimuli against it'))
+    if not a.refutations:
+        p.error('both files are needed')
+    t = table(read(a.results), read(a.refutations))
+    if a.table:
+        with open(a.table, 'w', encoding='utf-8') as f:
+            f.write(markdown(t))
+    print('ok:', ', '.join(f'{n} {k}' for k, n in collections.Counter(x['kind'] for x in t.values()).items()), f'-- {len(t)} faults')
