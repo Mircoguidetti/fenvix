@@ -60,8 +60,9 @@ def one(folder, name, benches):
         with open(b, 'w') as fh:
             fh.write(F.bench(r, parts, resets, inputs, outputs, (), top, ticks))
         options = ('-Wno-fatal', '-Wno-lint', '-Wno-style', '--timescale', '1ns/1ps')
-        a = K.build(os.path.join(folder, f'{name}-c{j}'), [b], chip=files, options=options)
-        w = K.build(os.path.join(folder, f'{name}-w{j}'), [b], wrapper=d, top=top, common=os.path.join(folder, 'common'), options=options)
+        level = '-O1' if name in ('pico', 'rocket') else '-O0'
+        a = K.build(os.path.join(folder, f'{name}-c{j}'), [b], chip=files, options=options, level=level)
+        w = K.build(os.path.join(folder, f'{name}-w{j}'), [b], wrapper=d, top=top, common=os.path.join(folder, 'common'), options=options, level=level)
         for s in (1, 2, 3, 4):
             ra, rb = (os.path.join(folder, f'{name}-{x}{j}-{s}') for x in ('rc', 'rw'))
             K.run(a, ra, f'+seed={s}')

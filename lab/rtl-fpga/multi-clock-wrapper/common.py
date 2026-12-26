@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-G12 = os.path.join(HERE, '..', 'g1-g2')
+G12 = os.environ.get('FNX_G12', os.path.join(HERE, '..', 'g1-g2'))      # prova_faults.py gives copies with a fault
 N5 = os.path.join(HERE, '..', 'n5-clock')
 ENGINE = os.path.join(HERE, '..', 'fase2', 'modello', 'motore.cpp')
 TOOLS = os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti')
@@ -43,12 +43,12 @@ def objects(folder):
     return got
 
 
-def build(folder, bench, chip=(), wrapper=None, top=None, common=None, options=('-Wno-fatal', '-Wno-lint', '-Wno-style')):
+def build(folder, bench, chip=(), wrapper=None, top=None, common=None, level='-O0', options=('-Wno-fatal', '-Wno-lint', '-Wno-style')):
     """bench: files; chip: the files of the chip, or wrapper: the folder of generate() -> the program"""
     files = list(chip)
     if wrapper:
         files = [os.path.join(wrapper, f'guscio_{top}.{x}') for x in ('sv', 'cpp')] + objects(common)
-    r = subprocess.run([VERILATOR, '--binary', '--timing', '-j', '2', '--x-initial', '0', '--x-assign', '0', *options, '-CFLAGS', f'-I{G12} -std=c++17 -O1',
+    r = subprocess.run([VERILATOR, '--binary', '--timing', '-j', '2', '--x-initial', '0', '--x-assign', '0', *options, '-CFLAGS', f'-I{G12} -std=c++17 {level}',
                         '--top-module', 'tb', '-Mdir', folder, *files, *bench], capture_output=True, text=True)
     if r.returncode:
         raise TestError('the bench does not build: ' + '; '.join(x for x in (r.stdout + r.stderr).split('\n') if '%Error' in x)[:600])
@@ -60,16 +60,19 @@ def watcher(name, ports):
     names = [n for n, _w in ports]
     decl = ', '.join(f'input wire [{w - 1}:0] {n}' for n, w in ports)
     return '\n'.join([f'module {name} #(parameter string FILE = "watch.log") ({decl});', '  integer fd; initial fd = $fopen("watch.log", "w");',
-                      f'  always @({" or ".join(names)}) $fdisplay(fd, "%0t {" ".join(["%h"] * len(ports))}", $time, {", ".join(names)});', 'endmodule', ''])
+                      f'  always @({" or ".join(names)}) $fdisplay(fd, "%0t {" ".join(["%h"] * len(ports))}", $time, {", ".join(names)});',
+                      f'  initial #1 $fdisplay(fd, "%0t {" ".join(["%h"] * len(ports))}", $time, {", ".join(names)});', 'endmodule', ''])
 
 
 def seen(folder):
-    """{time: the ports at the end of that instant}, in order, only the instants that end with other values than the one before"""
+    """{time: the ports at the end of that instant}, in order, only the instants that end with other values than the one before. Of
+    time 0 the values that it leaves, seen one time unit later: whether they count as a change there depends on the first values"""
     out = {}
     with open(os.path.join(folder, 'watch.log')) as fh:
         for x in fh:
             t, _s, v = x.rstrip('\n').partition(' ')
-            out[int(t)] = v
+            if int(t):
+                out[int(t)] = v
     last, kept = None, {}
     for t, v in out.items():
         if v != last:

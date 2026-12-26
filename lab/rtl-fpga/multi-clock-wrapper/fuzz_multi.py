@@ -1,10 +1,11 @@
 """Test 4: random chips with one, two or three clocks, asynchronous resets active high and low, outputs that are registers and outputs that
 are logic, and random benches. The chip and the wrapper must show the same ports at every instant, or genera.py or the wrapper stops with
 a message; the random comparison of genera.py is on. With --backdoor half of the benches also read and write registers by name.
-Usage: python3 -I fuzz_multi.py NEW_FOLDER [FROM:TO] [cycles of the comparison]"""
+Usage: python3 -I fuzz_multi.py NEW_FOLDER [FROM:TO] [cycles of the comparison] [names: every chip by name]"""
 import concurrent.futures as cf
 import os
 import random
+import re
 import shutil
 import sys
 
@@ -78,7 +79,8 @@ def bench(r, clocks, resets, inputs, outputs, names, top='fz', ticks=(40, 400, 1
     t += [f'  reg [{w - 1}:0] {n} = {start.get(n, 0)};' for n, w in ports if (n, w) not in outputs]
     t += [f'  wire [{w - 1}:0] {n};' for n, w in outputs]
     t += [f'  {top} dut({", ".join(f".{n}({n})" for n, _w in ports)});', f'  watch w({", ".join(f".{n}({n})" for n, _w in ports)});',
-          '  integer seed; initial begin if (!$value$plusargs("seed=%d", seed)) seed = 1; void\'($urandom(seed)); end']
+          '  integer seed;', '']
+    start_seeds = len(t) - 1
     for c, p, f in clocks:      # base tick k at (k + 1) * T
         t.append(f'  initial begin #({(f + 1) * T}); forever begin {c} = 1; #({p // 2 * T}); {c} = 0; #({p // 2 * T}); end end')
     c = r.choice(clocks)[0]
@@ -96,10 +98,24 @@ def bench(r, clocks, resets, inputs, outputs, names, top='fz', ticks=(40, 400, 1
         t += ['  int k; logic [63:0] v; integer fd; initial fd = $fopen("names.log", "w");',
               f'  initial begin #{r.choice([4, 9, 14])}; forever begin', '    k = $urandom;', '    case (k[15:0] % ' + str(len(names)) + ')']
         for k, (n, w) in enumerate(names):
-            t += [f'      {k}: begin', f'        void\'(fz_hdl(0, "tb.dut.{n}", v)); $fdisplay(fd, "%0t {n} %h", $time, v);',
-                  f'        if (k[20:18] == 0) begin v = {{$urandom, $urandom}} & 64\'h{(1 << w) - 1:x}; if (fz_hdl(1, "tb.dut.{n}", v) == 0) $fdisplay(fd, "%0t REFUSED {n}", $time); end', '      end']
+            t += [f'      {k}: begin', '`ifdef CHIP', f'        v = 64\'(tb.dut.{n});', '`else', f'        void\'(fz_hdl(0, "tb.dut.{n}", v));', '`endif',
+                  f'        $fdisplay(fd, "%0t {n} %h", $time, v);',
+                  f'        if (k[20:18] == 0) begin v = {{$urandom, $urandom}} & 64\'h{(1 << w) - 1:x}; if (fz_hdl(1, "tb.dut.{n}", v) == 0) $fdisplay(fd, "%0t REFUSED {n}", $time);',
+                  '`ifdef CHIP', f'          else tb.dut.{n} = v[{w - 1}:0];', '`endif', '        end', '      end']
         t += ['    endcase', f'    #({r.choice([T, 2 * T, 3 * T])});', '  end end']
     t += [f'  initial #({r.choice(ticks) * T}) $finish;', 'endmodule', K.watcher('watch', ports)]
+    # each process has its own random numbers: with one generator for all, chip and wrapper would use it in another order
+    k = 0
+    for j, x in enumerate(t):
+        if '$urandom' in x and 'watch' not in x:
+            t[j], k = x.replace('$urandom', f'$random(rnd{k})'), k + 1
+        elif names and x.startswith('  int k;'):
+            first = j
+    if names:       # the lines of the access by name are one process
+        for j in range(first, len(t)):
+            t[j] = re.sub(r'rnd\d+', f'rnd{k}', t[j])
+    t[start_seeds] = f'  integer {", ".join(f"rnd{j}" for j in range(k + 1))}; initial begin if (!$value$plusargs("seed=%d", seed)) seed = 1; ' + \
+        ' '.join(f'rnd{j} = seed * 1000 + {j};' for j in range(k + 1)) + ' end'
     return '\n'.join(t)
 
 
@@ -107,31 +123,16 @@ def c_period(clocks):
     return max(p for _c, p, _f in clocks)
 
 
-# read and write by name: VPI with the chip, guscio_comune.h with the wrapper. A refused write is made on neither side: the bench of
-# the chip gets the list of the refused ones, so the two go on together
-HDL = {'chip': '''#include "verilated_vpi.h"
-#include "svdpi.h"
+# read and write by name: hierarchical names with the chip (a write by VPI in the middle of a step does not reach the logic after the register
+# in Verilator 5.054), guscio_comune.h with the wrapper. A refused write is made on neither side: the bench of the chip gets the list of the
+# refused ones, so the two go on together
+HDL = {'chip': '''#include "svdpi.h"
 #include <fstream>
-#include <map>
 #include <set>
-#include <string>
-extern "C" int fz_hdl(int what, const char *path, svLogicVecVal *x) {
+extern "C" int fz_hdl(int, const char *, svLogicVecVal *) {
     static std::set<long> refused; static bool first = true; static long writes = 0;
     if (first) { std::ifstream f("refused.txt"); for (long k; f >> k;) refused.insert(k); first = false; }
-    if (what && refused.count(writes++)) return 0;
-    vpiHandle h = vpi_handle_by_name((PLI_BYTE8 *)path, nullptr);
-    if (!h) { fprintf(stderr, "no %s\\n", path); exit(3); }
-    int w = vpi_get(vpiSize, h);
-    s_vpi_value v; v.format = vpiVectorVal;
-    if (!what) {
-        vpi_get_value(h, &v); x[0] = x[1] = {0, 0};
-        for (int k = 0; k < (w + 31) / 32; k++) x[k] = {(uint32_t)v.value.vector[k].aval, 0};
-        return 1;
-    }
-    s_vpi_vecval y[2] = {{(decltype(y[0].aval))x[0].aval, 0}, {(decltype(y[0].aval))x[1].aval, 0}};
-    v.value.vector = y;
-    vpi_put_value(h, &v, nullptr, vpiNoDelay);
-    return 1;
+    return !refused.count(writes++);
 }
 ''', 'wrapper': '''#include "guscio_comune.h"
 #include <cstdio>
@@ -152,14 +153,14 @@ extern "C" int fz_hdl(int what, const char *path, svLogicVecVal *x) {
 '''}
 
 
-def one(folder, seed, cycles):
+def one(folder, seed, cycles, names_too):
     r = random.Random(seed)
     d = os.path.join(folder, str(seed))
     os.makedirs(d)
     text, clocks, resets, inputs, outputs, regs = chip(r)
     v = os.path.join(d, 'fz.v')
     open(v, 'w').write(text)
-    named = r.random() < .5
+    named = r.random() < .5 or names_too
     rc, out = K.generate(os.path.join(d, 'g'), 'fz', [v], [f'{c}={p}@{f}' for c, p, f in clocks],
                          ['--cicli-confronto', str(cycles), '--accetta-rapporto', *(['--backdoor'] if named else [])])
     if rc:
@@ -183,7 +184,7 @@ def one(folder, seed, cycles):
             cpp[x] = os.path.join(d, f'hdl_{x}.cpp')
             open(cpp[x], 'w').write(HDL[x])
         a = K.build(os.path.join(d, f'c{j}'), [b, *([cpp['chip']] if names else [])], chip=[v],
-                    options=('-Wno-fatal', '-Wno-lint', '-Wno-style', *(('--vpi', '--public-flat-rw') if names else ())))
+                    options=('-Wno-fatal', '-Wno-lint', '-Wno-style', *(('-DCHIP', '-Wno-BLKANDNBLK') if names else ())))
         w = K.build(os.path.join(d, f'w{j}'), [b, *([cpp['wrapper']] if names else [])], wrapper=os.path.join(d, 'g'), top='fz', common=os.path.join(folder, 'common'))
         for s in (1, 2, 3):
             ra, rb = (os.path.join(d, f'{x}{j}_{s}') for x in ('rc', 'rw'))
@@ -210,14 +211,14 @@ def one(folder, seed, cycles):
     return seed, 'ok', (f'{len(clocks)} clocks, {"names, " if names else ""}{good} runs the same, {stops} stopped, {instants} instants, {refused} writes refused', sorted(whys))
 
 
-def main(folder, seeds='1:12', cycles='300'):
+def main(folder, seeds='1:12', cycles='300', names=''):
     a, b = map(int, seeds.split(':'))
     K.objects(os.path.join(folder, 'common'))
     count, whys = {}, {}
 
     def job(s):
         try:
-            return one(folder, s, int(cycles))
+            return one(folder, s, int(cycles), bool(names))
         except Exception as e:
             return s, 'WRONG', f'{type(e).__name__}: {e}'
     with cf.ThreadPoolExecutor(4) as pool:
