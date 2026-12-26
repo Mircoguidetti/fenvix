@@ -8,3 +8,4 @@ once tb_attach.sv 'attach_open(path, agents, `NTILES,' 1; sed -i 's/attach_open(
 old='  +define+NTILES="$NT" +incdir+"$D" +incdir+"$BU" +incdir+"$UP/uvm" "$UVM"'; once build.sh "$old" 1
 sed -i 's/^  +define+NTILES="$NT" +incdir+"$D" +incdir+"$BU" +incdir+"$UP\/uvm" "$UVM"/  +define+WATCHED='"$T"' +define+NTILES="$NT" +incdir+"$D" +incdir+"$BU" +incdir+"$UP\/uvm" "$UVM"/' "$D/build.sh"
 once build.sh "+define+WATCHED=$T " 1
+once link_faults.sh "LIMIT=300" 1; sed -i 's/LIMIT=300/LIMIT=${LIMIT:-300}/' "$D/link_faults.sh"            # the model of the new engine is slower than the old one
