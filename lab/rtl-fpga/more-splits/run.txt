@@ -1,9 +1,6 @@
-# run 8: the seed lost by GitHub, a seventh partition, the best one without the lane (docs/rtl-fpga/more-splits/PIANO.md)
+# run 9: the best one without the lane, seeds 3, 4, 5 (docs/rtl-fpga/more-splits/PIANO.md)
 # partition WEIGHT-SEED-EPSILON, first characters of its sha256, seed of the split between the cores, lane or none
-machines 6
-time2-3-0.005 3b5e0c525a9b58ea 1 lane
-time2-2-0.005 32597aa904587392 1 none
-time2-3-0.005 3b5e0c525a9b58ea 2 lane
-time2-2-0.005 32597aa904587392 2 none
-time2-2-0.005 32597aa904587392 3 lane
-time2-3-0.005 3b5e0c525a9b58ea 3 lane
+machines 3
+time2-2-0.005 32597aa904587392 3 none
+time2-2-0.005 32597aa904587392 4 none
+time2-2-0.005 32597aa904587392 5 none
