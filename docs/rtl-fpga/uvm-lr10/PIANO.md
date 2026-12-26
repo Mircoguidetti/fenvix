@@ -11,7 +11,7 @@ Con gli agenti UVM dentro, un ciclo di lr10 resta abbastanza corto per il 4× co
 L'esito con la corsia vale quando il suo circuito c'è: il 26/12 è su `claude/agenti` (`lane-circuit/`); che cosa prova e che cosa no si legge nel suo foglio e si riporta.
 
 ## 2. Pezzo A: i cicli
-**I chip.** Una sola conversione per ogni numero di agenti (`chip.sh`): 1 agente = solo i due bus, 8 = 6 core guardati, 22 = 20 core guardati, tutti su lr10 con 97 core. 0 agenti = lr10 di sempre (`219896a3`).
+**I chip.** Una sola conversione per ogni numero di agenti (`chip.sh`): 1 agente = solo i due bus, 8 = 6 core guardati, 22 = 20 core guardati, tutti su lr10 con 97 core. 0 agenti = lr10 di sempre (`219896a3`). La logica riceve `cores` = 97, i core del chip e non quelli guardati, come nella corsa di Verilator.
 **I programmi.** 8 FPGA, core a 5 stadi, scambio 1.919, `--levels 3`, memorie in un core su 4, corsia 18x17 (306 core) e senza 18x18 (324), semi 1, 2, 3 uno alla volta. Il compilatore è quello di `multi-fpga/`, non cambiato.
 **Lo stato morto.** UVM legge gli anelli per nome, quindi tutti i programmi si compilano con `--keep-dead-state`, anche quello con 0 agenti. Il programma con 0 agenti e senza stato morto è già misurato: la differenza fra i due è il costo dello stato tenuto, e si scrive a parte.
 **La divisione fra le FPGA:** `words-1`. `github/split.py` toglie lo stato morto prima di dividere, quindi non va bene qui. `split_all.py` fa gli stessi passi senza toglierlo; con l'opzione per toglierlo deve ridare la divisione di `split.py`, byte per byte (`bfb3fb4a…`).
@@ -32,7 +32,7 @@ Se la prova dello strumento non ridà gli stessi cicli ci si ferma e si cerca la
 - a ogni ciclo controlla che ognuno valga la parola di memoria che il suo indirizzo indica;
 - gira per 30 cicli su ogni programma, registri a caso ogni 10. Due guasti messi apposta devono essere visti: un registro anticipato non rifatto e un bit di registro cambiato.
 
-`early_reads` sul compilatore nuovo: dal front end si prende quale memoria legge ogni registro anticipato. Nessuna deve stare in `u_logic`, dove UVM scrive a motore fermo. Se una c'è, il programma si rifiuta.
+`early_reads` sul compilatore nuovo: dal front end si prende quale memoria legge ogni registro anticipato. Nessuna deve stare in `u_logic`, dove UVM scrive a motore fermo. Se una c'è, il programma si rifiuta. Su lr10 senza pacchetti le letture anticipate sono 0: zero va bene se è anche il numero del rapporto, e allora il primo dei due guasti si prova solo sul chip a 6 core.
 
 ## 4. Pezzo B: il motore del formato nuovo attaccato a UVM
 **Che cosa si copia.** `run_v4.cpp` ed `export.py` dal commit `a3d95b49` del ramo `claude/project-thread-jg0mhu` (non ancora su `claude/agenti`), presi da git e non riscritti. `attach_engine.cpp` di `uvm-ring-sum`: messaggi, guasti, confronto con Verilator. `pk_attach.cpp` è quello di `uvm-light-stops`, non cambiato.
@@ -41,18 +41,21 @@ Se la prova dello strumento non ridà gli stessi cicli ci si ferma e si cerca la
 - `engine_v4.cpp`: `attach_engine.cpp` con dentro la macchina di `run_v4.cpp` al posto di `Macchina`. Le scritture per nome rispettano tutte le copie e le cassette. Un registro anticipato la cui memoria è scritta dal banco è un errore, non un silenzio.
 - `--twin` (confronto con il modello vecchio) non serve più: al suo posto c'è il confronto con Verilator a ogni ciclo, e `run_v4` ha già le sue prove contro l'interprete (`../lr10-v4-run/`, ramo detto sopra).
 
+- Le uscite si leggono come parole da 32 bit, quante ne servono: `run_v4.cpp` le tiene in 64 bit, e `hr_head` ne ha 96.
+- `tb_attach.sv` e `build.sh` di `uvm-ring-sum` hanno un numero solo per i core del chip e per quelli guardati. Qui sono 97 e 20: una copia dei due file li separa (97 a UVM, 20 a chi legge gli anelli). `pk_attach.cpp` non cambia.
+
 **`stop_next`** resta un'uscita, letta a fine ciclo come oggi.
 
 | Prova | Passa se |
 | --- | --- |
-| B1. Chip a 6 core buono e guasto, con e senza corsia (4 programmi), con Verilator accanto | tutti i registri, le uscite e le memorie uguali a ogni ciclo: 1 corsa intera con 8 agenti per ogni programma buono, 1 con un guasto per ogni programma guasto; un bit cambiato apposta è visto |
+| B1. Chip a 6 core buono e guasto, con e senza corsia (4 programmi), con Verilator accanto | tutti i registri e le uscite uguali a ogni ciclo, le memorie a ogni ciclo per i primi 3.000 e poi ogni 1.000: 1 corsa intera con 8 agenti per ogni programma buono, 1 con un guasto per ogni programma guasto; un bit cambiato apposta è visto |
 | B2. `check.sh` | 12 corse buone su 12 e 28 su 28 con i 7 guasti, sia con la corsia sia senza |
 | B3. `link_faults.sh old` | 128 su 128 visti, con e senza corsia. Le 95 nuove con la corsia |
 | B4. lr10 intero, 22 agenti, seme 1, `+WINDOW=120000 +MAX_OPEN=300000` come nella corsa di Verilator | 316.253 cicli, 9.019 operazioni, 0 errori |
 | B5. lr10, riga per riga | si rifà la registrazione in Verilator in questo container (`uvm-packets/build.sh both`, 20 core guardati) e la lista delle operazioni è uguale riga per riga. La registrazione serve comunque a B4, perché le attese devono essere le stesse |
 
 Il programma di lr10 di B4 è quello con la corsia, seme mediano. Quello senza corsia si fa se resta tempo; altrimenti si scrive che manca.
-**Tempo.** `run_v4` fa circa 51 cicli al secondo su lr10 con 3 thread (MISURATO nel suo foglio): B4 dura circa 1 ora e 45. Sul chip a 6 core si misura prima; se B2 supera 5 ore si traduce il programma in C++ come fa `native_gen.cpp`, e la traduzione si prova contro `run_v4`.
+**Tempo.** `run_v4` fa circa 51 cicli al secondo su lr10 con 3 thread (MISURATO nel suo foglio): B4 dura circa 1 ora e 45, quindi si alzano i tempi massimi: `LIMIT=14400` per la corsa, `+WAIT_MS=600000` e `--wait-ms 600000` per una risposta (4.094 cicli fra due fermate sono 80 secondi, e il limite di serie è 60). Sul chip a 6 core si misura prima; se B2 supera 5 ore si traduce il programma in C++ come fa `native_gen.cpp`, e la traduzione si prova contro `run_v4`.
 
 ## 5. Il conto del 4×
 `cost_lr10.py`: la formula di `light4.py`, con il tempo vero di un ciclo (cicli ÷ clock) al posto di `V / 5,5 × (1 + operazioni) × 1,15`. Dà, per 1, 8 e 22 agenti, con e senza corsia, a 229,9 e 250 MHz: volte Verilator (numero basso e alto), clock più basso che basta per 4×, e il rallentamento vero al posto del 15%. `cost_lr10.sh` lo rifà con awk, senza codice in comune. Con i cicli finti che riproducono il 15% deve ridare 4,16 e 4,13.
@@ -65,7 +68,7 @@ CALCOLATO il 26/12 con `cost_lr10.py --limits`, prima di compilare il primo prog
 
 | 22 agenti, cicli al massimo per il 4× | 229,9 MHz, mezzo; peggiore | 250 MHz, mezzo; peggiore |
 | --- | --- | --- |
-| **regola del foglio** (UVM come in `uvm-ring-sum`) | 2.465; **2.447** | 2.681; **2.661** |
+| **regola del foglio** (UVM come in `uvm-ring-sum`) | 2.465; **2.447** | 2.680; **2.661** |
 | accanto: UVM più leggero | 2.550; 2.529 | 2.773; 2.751 |
 
 ## 8. Limiti già noti
@@ -75,3 +78,7 @@ CALCOLATO il 26/12 con `cost_lr10.py --limits`, prima di compilare il primo prog
 - Il chip non ha licenza: Verilog, programmi e registrazioni restano fuori dal repository e dai log.
 
 ## 9. Revisione
+| Giro | Chi | Critici / alti / medi / bassi | Che cosa è cambiato |
+| --- | --- | --- | --- |
+| 1 | gstack `plan-eng-review` (`gstack/01`) | **pulito**: 0 / 0 / 2 / 2 | tempi massimi di B4, uscite oltre 64 bit, zero letture anticipate, una cifra |
+| 1 | revisore esterno nuovo (`gstack/02`) | **non pulito**: 0 / 1 / 3 / 2 | l'alto: UVM avrebbe chiesto gli anelli di 97 core e la logica ne ha 20. In più: `cores` = 97 nella logica, le memorie non a ogni ciclo. Corretti tutti |

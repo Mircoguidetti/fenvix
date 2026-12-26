@@ -8,8 +8,10 @@ HERE=$(cd "$(dirname "$0")" && pwd); RS=$HERE/../uvm-ring-sum; CFG=$1; mkdir -p 
 source "$RS/base.sh"; A=$BASE/uvm-attach; source "$FNX_STRUMENTI/ambiente.sh"
 bash "$BASE/uvm-reference-bench/prepare.sh" "$CFG" "$W/chip" $F
 [ -z "$F" ] || python3 -I "$A/faults_convertible.py" "$W/chip" hits
-[ "$T" -le "$(cat "$W/chip/tiles.txt")" ]; echo "$T" > "$W/watched.txt"
-python3 "$A/pk_top.py" "$T" $F > "$W/pktop.sv"; bash "$RS/rtl/convert.sh" "$W/logic" "$T"
+N=$(cat "$W/chip/tiles.txt"); [ "$T" -le "$N" ]; echo "$T" > "$W/watched.txt"
+python3 "$A/pk_top.py" "$T" $F > "$W/pktop.sv"; [ "$(grep -o "\.cores(8'd$T)" "$W/pktop.sv" | wc -l)" = 1 ]
+sed -i "s/\.cores(8'd$T)/.cores(8'd$N)/" "$W/pktop.sv"                  # the logic wants the cores of the chip, watched or not (pk_logic.sv)
+bash "$RS/rtl/convert.sh" "$W/logic" "$T"
 ls "$W"/logic/bench_types.sv "$BASE"/uvm-packets/rtl/pk_watch.sv "$RS"/rtl/pk_{ring_sum,slave,tile}.sv "$W/logic/pk_logic_$T.sv" "$W"/chip/src/*.sv "$W"/chip/src/*.v "$W/pktop.sv" | grep -v fnx_fault_pkg > "$W/order.txt"
 { grep bench_types "$W/order.txt"; grep pk_ring_sum "$W/order.txt"; grep -vE 'bench_types|pk_ring_sum' "$W/order.txt"; } > "$W/sources.txt"
 begin=$(date +%s)
