@@ -1,0 +1,1 @@
+module divn3(input clk, rst, output o); logic [1:0] p, n; logic a, b; always_ff @(posedge clk) if (rst) p <= 0; else p <= p == 2 ? 0 : p + 1; always_ff @(posedge clk) a <= p == 1; always_ff @(negedge clk) b <= a; assign o = a | b; endmodule

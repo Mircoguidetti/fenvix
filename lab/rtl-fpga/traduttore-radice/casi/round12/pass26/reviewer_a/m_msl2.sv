@@ -1,0 +1,1 @@
+module msl2(input clk, en, input [3:0] d, output logic [3:0] q, output logic [3:0] c); logic [3:0] m, s; always_latch if (!clk && en) m = d ^ s; always_latch if (clk) s = m; always_ff @(posedge clk) q <= s; always_ff @(negedge clk) c <= c + s; endmodule

@@ -374,6 +374,11 @@ class Runner:
         else:
             w = s.words().bit_length() + 1; address = g.const(0, w)
             for i, d in zip(index, s.dims): address = g.op("add", w, [g.op("mul", w, [address, g.const(d, w)]), g.fit(self.shorter(i, d), w)])
+            if writing and g.value(address) is None:   # the elements that it may be, when a condition keeps every index inside of its own dimension
+                self.reach = 0, 0
+                for i, d in zip(index, s.dims):
+                    top = g.highest(i); top = d - 1 if top >= d and g.never(g.both(st.path, g.op("ugt", 1, [i, g.const(d - 1, g.width(i))]))) else top
+                    self.reach = self.reach[0] * d + g.lowest(i), self.reach[1] * d + top
         if not writing: self.looked(var, (address,), st)
         return var, address
 
@@ -402,7 +407,8 @@ class Runner:
             places.add(place(n)); return
 
     def outside(self, n, at, st, what):
-        """n: bits that are written, or read (what), at: their position in the variable, or in the element of an array. Verilator, and this circuit, look only at the end of that, not at the end of the field"""
+        """n: bits that are written, or read (what), at: their position in the variable, or in the element of an array. Verilator, and this circuit, look only at the end of that, not at the end of the field.
+        Gives back (first bit, end) of what holds them, if they are proven to stay inside of it"""
         if not self.tree.folder or n["loc"] not in standard.fields(self.tree): return
         g, places = self.g, self.against.setdefault(standard.INNER[what], set())
         if place(n) in places: return
@@ -410,6 +416,7 @@ class Runner:
         if len({b for *_, b in found}) > 1:   # the copies of a `generate` have the same place: this one is the one that starts where this sum starts
             if k["type"] == "CONST": found = [] if any(b is not None and b <= g.value(at) <= b + whole - many for whole, many, b in found) else found
             else: start = standard.number(k["lhsp"][0]) if k["type"] == "ADD" else 0; found = [x for x in found if x[2] in (None, start)] or found
+        inside = None
         for whole, many, base in found:
             k, low, w = n["lsbp"][0], at, g.width(at)
             if base is None:   # where the field starts is a part of the sum
@@ -420,6 +427,8 @@ class Runner:
             if base and g.lowest(low) < base: bad = g.op("ult", 1, [low, g.const(base, w)]) if base >> w == 0 else g.const(1, 1)
             if g.highest(low) > last: bad = g.either(bad, g.op("ugt", 1, [low, g.const(last, w)]))
             if not g.never(g.both(st.path, bad)): places.add(place(n)); return
+            if low == at and len(found) == 1: inside = base, base + whole
+        return inside
 
     def shorter(self, i, size):
         """an index without the zeros that a wider type puts in front"""
@@ -434,7 +443,8 @@ class Runner:
         wa = g.width(a); self.outside(n, low, st, "read")
         if not self.tree.folder: self.risks.append((n, "sel", low, w, wa, st.path))
         if g.value(low) is not None:   # `t.v[9:5]` with only 3 of them: with more than 64 bits the C++ gives all ones, also for the bits that are there (VL_SEL_WWII)
-            r = g.extract(a, g.value(low), w); return self.unknown(w) if wa > 64 and g.value(low) + w > wa and self.strange(n, "bits that are read past the end of a vector") else r
+            beyond = g.value(low) + w > wa and self.strange(n, "bits that are read past the end of a vector")   # with less, V3Const.cpp may take them from what the vector has been cut from
+            return g.extract(a, g.value(low), w) if not beyond else self.unknown(w) if wa > 64 else g.extract(g.concat([self.unknown(w), a]), g.value(low), w)
         beyond = g.highest(low) + w > wa and not (wa >= w and g.never(g.op("ugt", 1, [low, g.const(wa - w, g.width(low))]))) and self.strange(n, "bits that may be read past the end of a vector")
         wide = g.concat([self.unknown(w), a]) if beyond else g.fit(a, max(w, wa))
         r = g.extract_at(wide, low, w)
@@ -641,8 +651,8 @@ class Runner:
 
     def assign(self, n, value, st, later):
         t, g = n["type"], self.g
-        low, w, at = 0, g.width(value), None   # at: the position in the variable or in the element, when it is only a part. Verilator joins a part of a part
-        if t == "SEL": at = self.expr(n["lsbp"][0], st); self.wraps(n, n["lsbp"][0], st); self.outside(n, at, st, "write"); n = n["fromp"][0]; t = n["type"]
+        low, w, at, inside = 0, g.width(value), None, None   # at: the position in the variable or in the element, when it is only a part. Verilator joins a part of a part
+        if t == "SEL": at = self.expr(n["lsbp"][0], st); self.wraps(n, n["lsbp"][0], st); inside = self.outside(n, at, st, "write"); n = n["fromp"][0]; t = n["type"]
         if t == "VARREF":
             var = self.variable(n); s = self.shape(var)
             if not later and var in st.now: self.rewritten.add(var)
@@ -653,8 +663,9 @@ class Runner:
             else: new, low, known = g.insert_at(old, value, at), g.value(at) or 0, g.value(at) is not None
             if at is None and w > s.width: raise Stop(f"{place(n)}: {w} bits written on {s.width}")
             if at is None and w < s.width: new, w = g.extend(new, s.width), s.width   # Verilator leaves it so for {<<{x}} = narrower
-            if self.furthest(at, s.width - g.width(value)) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector" + (", also past its last word, where Verilator writes over its other variables" if s.width > 64 and self.furthest(at, s.width - g.width(value)) + g.width(value) > (s.width + 31) // 32 * 32 else ""))
+            if not inside and self.furthest(at, s.width - g.width(value)) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector" + (", also past its last word, where Verilator writes over its other variables" if s.width > 64 and self.furthest(at, s.width - g.width(value)) + g.width(value) > (s.width + 31) // 32 * 32 else ""))
             first, last = (low, low + w) if known else (self.g.lowest(at), self.furthest(at, s.width - g.width(value)) + g.width(value))
+            if inside and not known: first, last = max(first, inside[0]), min(last, inside[1])   # one row of a table for each process
             every, r = (0, low) if known else self.steady(at); self.strides.setdefault(var, set()).add((every, r, w))
             if self.logic and var in self.common and not known and w < every and last - first <= MAX_COLUMN:   # a column of a table: the bits in between may belong to other processes
                 for x in range(first + (r - first) % every, min(last, s.width), every): self.note(var, x, min(w, s.width - x), later)
@@ -669,6 +680,7 @@ class Runner:
             if size > 0:
                 self.lanes.setdefault(var, set()).add((start, size)); split = v is None and size < s.width and self.logic and s.words() <= MAX_LANES
                 first, last = self.g.lowest(address), min(g.highest(address) + 1, s.words())
+                if v is None and len(s.dims) > 1: first, last = max(first, self.reach[0]), min(last, self.reach[1] + 1)
                 for k in range(s.words()) if split else (v,) if v is not None or first < last else (): self.note(var, *((k * s.width + start, size) if k is not None else (first * s.width, (last - first) * s.width)), later)   # for a latch or a wire the other bits of each element may belong to other processes
             log = st.array_later if later else st.array_now
             if not later: st.bound |= {var}

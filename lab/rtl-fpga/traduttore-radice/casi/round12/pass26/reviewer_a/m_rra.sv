@@ -1,0 +1,1 @@
+module rra #(parameter N = 5)(input clk, rst, input [N-1:0] rq, input en, output logic [N-1:0] g); logic [N-1:0] mask; wire [N-1:0] mq = rq & mask; wire [N-1:0] mg = mq & -mq, ug = rq & -rq; assign g = |mq ? mg : ug; always_ff @(posedge clk) if (rst) mask <= '1; else if (en && |rq) mask <= ~((g - 1'b1) | g); endmodule

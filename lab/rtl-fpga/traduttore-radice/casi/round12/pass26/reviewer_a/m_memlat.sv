@@ -1,0 +1,1 @@
+module memlat(input clk, input we, input [1:0] wa, ra, input [3:0] d, output [3:0] q); logic [3:0] m [4]; logic wl; logic [1:0] al; logic [3:0] dl; always_ff @(posedge clk) begin wl <= we; al <= wa; dl <= d; end always_latch if (!clk && wl) m[al] = dl; assign q = m[ra]; endmodule

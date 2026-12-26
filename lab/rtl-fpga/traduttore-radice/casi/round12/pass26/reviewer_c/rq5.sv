@@ -1,0 +1,1 @@
+module rq5(input clk, rst, input [7:0] a, output logic [7:0] q, r); logic e; always @(posedge clk or posedge rst) if (rst) e <= 0; else e <= a[0]; always @(posedge clk iff e or posedge rst) if (rst) q <= 0; else q <= a; assign r = q; endmodule

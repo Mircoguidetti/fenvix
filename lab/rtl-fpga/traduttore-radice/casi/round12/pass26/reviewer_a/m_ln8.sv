@@ -1,0 +1,1 @@
+module ln8(input clk, rst, input [2:0] ix, input [3:0] v, input [7:0] d, output logic [31:0] o); for (genvar l = 0; l < 4; l++) begin : lane logic [7:0] m [6]; always_ff @(posedge clk) if (v[l] && ix < 6) m[ix] <= d; assign o[8*l +: 8] = m[ix < 6 ? ix : 0]; end endmodule

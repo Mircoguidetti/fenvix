@@ -1,0 +1,2 @@
+//C clk=2
+module rec(input clk, input [3:0] n, input [15:0] a, output logic [15:0] f, output logic [4:0] p); function automatic [15:0] fact(input [15:0] x); if (x <= 1) return 1; else return x * fact(x - 1); endfunction function automatic logic [4:0] pc(input logic [15:0] v, input int w); if (w == 1) return 5'(v[0]); return pc(v & ((16'd1 << (w/2)) - 1), w/2) + pc(v >> (w/2), w/2); endfunction always_ff @(posedge clk) f <= fact({13'b0, n[2:0]}); assign p = pc(a, 16); endmodule

@@ -1,0 +1,20 @@
+module lb3(input clk, input [69:0] w, input signed [69:0] ws, input [39:0] q, input signed [39:0] qs, input [12:0] i, input signed [12:0] is, input [6:0] n, input signed [3:0] m, input b, output [99:0] y0, output [99:0] y1, output [99:0] y2, output [99:0] y3, output [99:0] y4, output [99:0] y5, output [99:0] y6, output [99:0] y7, output [99:0] y8, output [99:0] y9, output [99:0] y10, output [99:0] y11, output [99:0] y12, output [99:0] y13, output [99:0] y14, output [99:0] y15, output [99:0] y16, output [99:0] y17);
+assign y0 = ws < qs;
+assign y1 = ws <= 70'sd0;
+assign y2 = ws > m;
+assign y3 = qs >= is;
+assign y4 = ws == qs;
+assign y5 = w > q;
+assign y6 = $signed(w[64:0]) < $signed(w[69:5]);
+assign y7 = ws < 0;
+assign y8 = {w,q} < {q,w};
+assign y9 = $signed({w,q}) > $signed({q,w});
+assign y10 = &w;
+assign y11 = |w;
+assign y12 = ^w;
+assign y13 = ~^q;
+assign y14 = ^{w,q,i};
+assign y15 = &{w,q};
+assign y16 = ws !=  m;
+assign y17 = qs < 40'sh8000000000;
+endmodule

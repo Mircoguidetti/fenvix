@@ -1,0 +1,1 @@
+module bcdc(input clk, rst, en, output logic [11:0] q); always_ff @(posedge clk) if (rst) q <= '0; else if (en) begin if (q[3:0] == 9) begin q[3:0] <= 0; if (q[7:4] == 9) begin q[7:4] <= 0; q[11:8] <= q[11:8] == 9 ? 0 : q[11:8] + 1; end else q[7:4] <= q[7:4] + 1; end else q[3:0] <= q[3:0] + 1; end endmodule

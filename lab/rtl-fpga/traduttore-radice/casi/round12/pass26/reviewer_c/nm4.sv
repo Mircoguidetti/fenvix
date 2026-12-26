@@ -1,0 +1,1 @@
+module nm4(input clk, input [7:0] a, output logic [7:0] q, r); logic [7:0] in, was, state, clock, \clock~2 ; always_ff @(posedge clk) begin in <= a; was <= in; state <= was; clock <= state; \clock~2 <= clock; end assign q = clock ^ \clock~2 ; assign r = in + was; endmodule

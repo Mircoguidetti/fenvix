@@ -116,6 +116,20 @@ def y7(x): return sum((x["b"] >> i % 32 & 1) << i for i in range(100))   # all t
 def z2(x, sh): return (sh[0] << 1 | x["a"] & 1) & (1 << 80) - 1
 
 
+def signed(x, w): return x - (x >> w - 1 << w)
+
+
+def power(b, n): return pow(b, n, 1 << 32) if n >= 0 else 0   # on 32 bits
+
+
+def s_wide(x): return int(0 <= signed(x["c"], 64) < 32)   # all ones % 2 is 1, and 2 ** c has a bit on 32 only there
+
+
+TURNED = {"sl1": "yz", "sl2": "z", "sl4": "z", "sl5": "z", "su35": "36 40 48 63 64 65 100 128 300", "su9": "10 32 33 40 65 96 200 1000", "sv31": "32 33 34 35", "sv32": "33 34 63 65 66 99 129", "sv60": "65 66 70 96 97 129", "sv64": "64 65 70 100"}   # {<<N{a}} with N not less than all of a: a as it is (11.4.14.2)
+POWERS = {"pq1": lambda x: x["n"] & int(x["n"] < 32), "pq2": lambda x: signed(power(2, x["n"]), 32) & (1 << 64) - 1, "pr1": lambda x: int(x["n"] < 32), "pr2": lambda x: 5 if x["n"] < 32 else 6, "pr3": lambda x: int(x["n"] >= 32), "pr4": lambda x: int(x["n"] >= 32),
+          "pr5": lambda x: int(power(2, x["n"]) < x["h"]), "pr7": lambda x: power(x["h"], x["n"]) >> 3 << 1, "s_wide351400078": s_wide}   # a power on 32 bits, with an exponent of 64
+
+
 def cv_div_if(x, r): return 0x80000000 if x["m"] else r[0]   # the smallest number divided by -1: on 32 bits it is the smallest again
 
 
@@ -129,12 +143,15 @@ CASES = {"round12/pass16/reviewer_c/findings/q8.sv": (lambda x: 1 << 31, "output
          **{f"round12/pass12/reviewer_b/findings/b6/{f}.sv": (u_base, kind, at) for f, kind, at in (("u_base", "output", "x"), ("u_ffs", "register", "x"), ("u_mem", "output", "z"))},
          "round12/pass14/reviewer_c/findings/p/p4.sv": (p4, "output", "o"), "round12/pass14/reviewer_c/findings/h/n4.sv": (n4, "register", "m"),
          "round12/pass13/reviewer_b/findings/f1/y7.sv": (y7, "register", "q"), "round12/pass13/reviewer_b/findings/f1/y1.sv": (lambda x: x["b"], "register", "q"),
-         "round12/pass13/reviewer_b/findings/f1/z2.sv": (z2, "register", "sh")}
+         "round12/pass13/reviewer_b/findings/f1/z2.sv": (z2, "register", "sh"),
+         **{f"round12/pass26/reviewer_c/{f}.sv": (lambda x: x["a"], "output", tuple(f"y{n}" for n in out.split()) if out[0].isdigit() else tuple(out)) for f, out in TURNED.items()},
+         **{f"round12/pass26/reviewer_c/{f}.sv": (lambda x: (x["a"] & 511) << 7, "output", "y") for f in ("st1", "st3")},   # st1: N is 16387 because Verilator, and we with it, lose the sign in 16'(O >>> 2) (there is a note): it would be 3
+         **{f"round12/pass26/own/{f}.sv": (work, "output", "o0" if f[0] == "s" else "y") for f, work in POWERS.items()}}
 
 
-def different(name):
-    """(how many times the value has been worked out, how many of our values are not that one, how many of those of Verilator without optimizations)"""
-    work, kind, wanted = CASES[name]; names = work.__code__.co_varnames[:work.__code__.co_argcount]; path = os.path.abspath(os.path.join(HERE, "..", "casi", name)); top = os.path.splitext(os.path.basename(name))[0]
+def different(name, wanted):
+    """wanted: the output or the register. Gives back (how many times the value has been worked out, how many of our values are not that one, how many of those of Verilator without optimizations)"""
+    work, kind, _ = CASES[name]; names = work.__code__.co_varnames[:work.__code__.co_argcount]; path = os.path.abspath(os.path.join(HERE, "..", "casi", name)); top = os.path.splitext(os.path.basename(name))[0].replace("s_wide", "case_")
     folders = [tempfile.mkdtemp(prefix="hand_") for _ in range(2)]
     try:
         tree.verilator([path], top, folders[0]); t = tree.load(folders[0], ([path], top, ())); clocks = check.periods(netlist.clocks_of(t)[0])[0]; fnx, net = netlist.translate(t, clocks)
@@ -177,7 +194,9 @@ def different(name):
 
 def main(names):
     bad = 0
-    for name in names or CASES: tried, ours, theirs = different(name); bad += ours > 0 or not tried; print("CASE", name, "| times", tried, "| ours is not the one worked out by hand:", ours, "| Verilator is not:", theirs, flush=True)
+    for name in names or CASES:
+        for wanted in (w if isinstance(w := CASES[name][2], tuple) else (w,)):
+            tried, ours, theirs = different(name, wanted); bad += ours > 0 or not tried; print("CASE", name, wanted, "| times", tried, "| ours is not the one worked out by hand:", ours, "| Verilator is not:", theirs, flush=True)
     return 1 if bad else 0
 
 

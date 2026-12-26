@@ -1,0 +1,1 @@
+module nm1(input clk, input [3:0] a, output logic [3:0] q); module inner(input [3:0] x, output [3:0] y); assign y = x ^ 4'h9; endmodule wire [3:0] z; inner i(a, z); always_ff @(posedge clk) q <= z; endmodule

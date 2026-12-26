@@ -1,0 +1,2 @@
+//C clk=2 rst_n
+module en(input clk, rst_n, input go, input [7:0] d, output logic [2:0] c, output logic [1:0] nn, output logic l); typedef enum logic [2:0] {R = 1, G = 2, Y = 4} c_e; c_e s; always_ff @(posedge clk or negedge rst_n) if (!rst_n) s <= s.first(); else if (go) s <= s == s.last ? s.first : s.next(); assign c = s; assign nn = s.num(); always_comb begin l = 0; for (c_e x = x.first; ; x = x.next) begin if (x == c_e'(d[2:0])) l = 1; if (x == x.last) break; end end endmodule

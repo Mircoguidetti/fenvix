@@ -1,0 +1,1 @@
+module pr1(input clk, rst, input a, b, output logic q); property p; @(posedge clk) disable iff (rst) a |=> b; endproperty assert property (p) else $error("x"); cover property (p); sequence s; a ##1 b; endsequence always_ff @(posedge clk) q <= a & b; endmodule

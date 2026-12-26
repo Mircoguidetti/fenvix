@@ -1,0 +1,1 @@
+module h3(input clk, input [7:0] a, output logic [7:0] q, output logic v); logic [7:0] n; logic nv; always_comb begin n = 'x; nv = 0; if (a[0]) begin n = a; nv = 1; end end always_ff @(posedge clk) begin q <= nv ? n : q; v <= nv; end endmodule

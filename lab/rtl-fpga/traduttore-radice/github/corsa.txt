@@ -1,41 +1,46 @@
 # one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | past COUNT SEED | variants | other known | other COUNT SEED GENERATOR | standard KIND SEED FILES | typed KIND SEED COUNT | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# twenty-ninth run (26/12/2026), quick: the corrections of the twenty-fifth reading. The whole one is corsa_intera.txt
+# thirtieth run (26/12/2026), quick: the corrections of the twenty-sixth reading. The whole one is corsa_intera.txt
 plain all
 known
 scale
-past 480 336000000
+past 480 360000000
 variants
 other known
-other 200 336100000 r_forms
-standard all 336200000 2
-standard place 336250000 6
-standard name 336260000 6
-standard path 336270000 4
-standard cast 336280000 6
-standard early 336290000 6
-standard default 336295000 12
-standard twice 336220000 12
-standard truth 336230000 12
+other 200 360100000 r_forms
+standard all 360200000 2
+standard place 360250000 6
+standard name 360260000 6
+standard path 360270000 4
+standard cast 360280000 6
+standard early 360290000 6
+standard default 360295000 12
+standard twice 360220000 12
+standard truth 360230000 12
 table all
-value constants 339000000 12
-value running 339100000 12
-value functions 339200000 12
-typed all 338000000 80
-fuzz 4000 336300000 r_empty
-fuzz 2000 336400000 r_whole
-fuzz 1000 336500000 r_forms
-fuzz 1500 336600000 r_const
-fuzz 1000 336700000 w16b
-fuzz 1000 336800000 p_ring
-fuzz 2000 336900000 p_start
-fuzz 1000 337000000 p_same
-fuzz 1000 337100000 p_soc
-fuzz 1000 337200000 p_begin
-fuzz 1000 337300000 init
-fuzz 1000 337400000 p_div
-fuzz 1000 337500000 p_mem
-fuzz 1000 337600000
-fuzz 1000 337800000 first
-fuzz 3000 340000000 idle
+value constants 363000000 12
+value running 363100000 12
+value functions 363200000 12
+typed all 362000000 80
+fuzz 4000 360300000 r_empty
+fuzz 2000 360400000 r_whole
+fuzz 1000 360500000 r_forms
+fuzz 1500 360600000 r_const
+fuzz 1000 360700000 w16b
+fuzz 1000 360800000 p_ring
+fuzz 2000 360900000 p_start
+fuzz 1000 361000000 p_same
+fuzz 1000 361100000 p_soc
+fuzz 1000 361200000 p_begin
+fuzz 1000 361300000 init
+fuzz 1000 361400000 p_div
+fuzz 1000 361500000 p_mem
+fuzz 1000 361600000
+fuzz 1000 361800000 first
+fuzz 3000 364000000 idle
+fuzz 3000 365000000 beyond
+fuzz 1000 365100000 s_core
+fuzz 1000 365200000 s_idle
+fuzz 1000 365300000 s_still
+fuzz 1000 365400000 s_wide
 plain on
-graph 1500 337700000
+graph 1500 361700000

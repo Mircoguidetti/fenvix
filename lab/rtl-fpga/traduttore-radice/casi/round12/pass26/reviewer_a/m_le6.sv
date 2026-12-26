@@ -1,0 +1,1 @@
+module le6(input clk, input [7:0] a, output logic [7:0] q); let cnt = $countones(a); let wide(int n) = {n{1'b1}}; let ok(v, r) = v && !r; always_ff @(posedge clk) if (ok(a[0], a[1])) q <= 8'(cnt); else q <= q + 1; endmodule

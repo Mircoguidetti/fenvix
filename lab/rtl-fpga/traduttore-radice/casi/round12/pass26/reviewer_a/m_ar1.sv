@@ -1,0 +1,1 @@
+module ar1(input clk, input [1:0] x, y, z, input [7:0] d, input we, output logic [7:0] q, output logic [31:0] row); logic [7:0] m [4][4][2]; always_ff @(posedge clk) begin if (we) m[x][y][z[0]] <= d; q <= m[y][x][z[1]]; end always_comb for (int k = 0; k < 4; k++) row[8*k +: 8] = m[x][k][0]; endmodule

@@ -1,0 +1,1 @@
+module ddr(input clk, input d, output logic [1:0] q, output o); logic a, b; always_ff @(posedge clk) a <= d; always_ff @(negedge clk) b <= d; always_ff @(posedge clk) q <= {a, b}; assign o = clk ? a : b; endmodule

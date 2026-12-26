@@ -1,0 +1,1 @@
+module div2(input clk, rst, input [3:0] d, output logic [3:0] q, output logic c2, c3); logic [1:0] n; always_ff @(posedge clk or posedge rst) if (rst) c2 <= 0; else c2 <= ~c2; always_ff @(posedge clk or posedge rst) if (rst) begin n <= 0; c3 <= 0; end else if (n == 2) begin n <= 0; c3 <= 1; end else begin n <= n + 1; c3 <= 0; end always_ff @(posedge c2) q <= q + d; endmodule

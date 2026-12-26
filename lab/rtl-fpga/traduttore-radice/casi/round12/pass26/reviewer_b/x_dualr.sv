@@ -1,0 +1,2 @@
+//C clka=2,clkb=4@1
+module dualr(input clka, clkb, input wea, input [2:0] aa, ab, input [7:0] da, output logic [7:0] qa, qb, output logic [7:0] cb); (* ram_style = "block" *) reg [7:0] m [7:0]; reg [7:0] o; always @(posedge clka) begin if (wea) begin m[aa] <= da; qa <= da; end else qa <= m[aa]; end always @(posedge clkb) begin o <= m[ab]; qb <= o; cb <= cb + qa; end initial begin for (int i = 0; i < 8; i++) m[i] = 8'(i*17); end endmodule

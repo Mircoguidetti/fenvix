@@ -17,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "casi", "a-caso")]
 import check  # noqa: E402
+import gen_beyond  # noqa: E402
 import gen_chain  # noqa: E402
 import gen_clocks  # noqa: E402
 import gen_constants  # noqa: E402
@@ -48,12 +49,12 @@ GENERATORS = {
     "chain": lambda n, r: gen_chain.module(n, r, piece),
 }
 TURNS = list(GENERATORS); GENERATORS["corners"] = lambda n, r: gen_corners.module(n, r, 5); GENERATORS["rare"] = lambda n, r: gen_rare.module(n, r, 6); GENERATORS["init"] = gen_init.module; GENERATORS["zero"] = gen_zero.module
-GENERATORS["first"] = gen_first.module; GENERATORS["idle"] = gen_idle.module; GENERATORS["twice"] = gen_twice.module; GENERATORS["refused"] = gen_twice.refused; GENERATORS["mix"] = gen_mix.module
+GENERATORS["first"] = gen_first.module; GENERATORS["idle"] = gen_idle.module; GENERATORS["beyond"] = gen_beyond.module; GENERATORS["twice"] = gen_twice.module; GENERATORS["refused"] = gen_twice.refused; GENERATORS["mix"] = gen_mix.module
 GENERATORS["moments"] = lambda n, r: gen_moments.module(n, r, int(n.split("_")[-1]))
 
 REVIEWERS = {**dict.fromkeys(("gcase", "gev", "gjump", "glat", "gmix", "garr", "gblk", "gclk", "gcom", "gloop", "gpart", "x_cond", "x_jump", "x_lane"), "module"),
              **dict.fromkeys(("g_beh", "g_ev", "g_mem", "g_quiet", "g_smp", "g_sys", "n_arr", "n_arr2", "n_clk", "n_cpu", "n_half", "n_init", "n_tab", "n_wide", "a_jump", "b_types", "c_multi", "c_small", "h_idx", "e_std", "gx", "gy"), "make"),
-             **dict.fromkeys(("y_deep", "y_mem", "y_nest", "z_arr", "z_dfg", "q_a", "q_b", "q_c", "q_d", "q_e", "q_f", "q_g", "q_h", "ra_clk", "ra_own", "ra_two", "b_gr", "b_gs", "b_gt", "pa_mix", "rb_a", "rb_b", "rb_c", "rb_d", "rb_e", "rb_g", "gz", "gy2", "va", "vb", "vc", "vd", "w_int", "w_sub", "w_fx", "w_str", "gc7", "xa", "xb", "b_wide", "d_part", "p_wide", "p_pos", "p_units", "p_table", "p_div", "p_mem", "p_mid", "p_begin", "p_ring", "p_start", "p_same", "p_soc", "p_odd", "r_const", "r_empty", "r_forms", "r_whole", "w16b", "c_gt", "c_gt2", "c_gt3"), "text")}   # written by the reviewers of round 12, and kept as they were
+             **dict.fromkeys(("y_deep", "y_mem", "y_nest", "z_arr", "z_dfg", "q_a", "q_b", "q_c", "q_d", "q_e", "q_f", "q_g", "q_h", "ra_clk", "ra_own", "ra_two", "b_gr", "b_gs", "b_gt", "pa_mix", "rb_a", "rb_b", "rb_c", "rb_d", "rb_e", "rb_g", "gz", "gy2", "va", "vb", "vc", "vd", "w_int", "w_sub", "w_fx", "w_str", "gc7", "xa", "xb", "b_wide", "d_part", "p_wide", "p_pos", "p_units", "p_table", "p_div", "p_mem", "p_mid", "p_begin", "p_ring", "p_start", "p_same", "p_soc", "p_odd", "r_const", "r_empty", "r_forms", "r_whole", "w16b", "c_gt", "c_gt2", "c_gt3", "s_core", "s_idle", "s_still", "s_wide"), "text")}   # written by the reviewers of round 12, and kept as they were
 
 
 def reviewer(kind):

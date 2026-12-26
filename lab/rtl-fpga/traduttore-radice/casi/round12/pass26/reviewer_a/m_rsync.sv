@@ -1,0 +1,1 @@
+module rsync(input clk, rst_n, input d, output logic q); logic [1:0] s; always_ff @(posedge clk or negedge rst_n) if (!rst_n) s <= 0; else s <= {s[0], 1'b1}; wire rn = s[1]; always_ff @(posedge clk or negedge rn) if (!rn) q <= 0; else q <= d; endmodule

@@ -1,0 +1,1 @@
+module st2(input clk, input [7:0] a, output logic [7:0] q); function [7:0] cnt(input [7:0] x); reg [7:0] tot; begin tot = x; repeat (3) tot = {tot[6:0], tot[7] ^ tot[2]}; cnt = tot; end endfunction always @(posedge clk) q <= cnt(a) ^ cnt(q); endmodule

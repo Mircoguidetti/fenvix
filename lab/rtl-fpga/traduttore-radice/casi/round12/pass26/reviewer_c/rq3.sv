@@ -1,0 +1,1 @@
+module rq3(input clk, input [7:0] a, output logic [7:0] q, r); logic [7:0] m [4]; always @(posedge clk) m[a[1:0]] <= a; always @(posedge clk iff m[a[3:2]][0]) q <= a; always @(posedge clk iff ^m[1]) r <= m[2]; endmodule

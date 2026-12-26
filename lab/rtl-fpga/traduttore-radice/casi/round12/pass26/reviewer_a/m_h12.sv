@@ -1,0 +1,1 @@
+module h12(input clk, rst, input [7:0] a, output logic [7:0] y); logic [1:0][7:0] p; always_ff @(posedge clk) if (rst) p[1] <= 0; else p[1] <= p[0]; always_comb p[0] = a ^ 8'h3; assign y = p[1]; endmodule

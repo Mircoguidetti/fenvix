@@ -1,0 +1,1 @@
+module divuse(input clk, rst, input [3:0] d, output logic [3:0] q, r); logic [1:0] p; logic a, b; always_ff @(posedge clk) if (rst) p <= 0; else p <= p == 2 ? 0 : p + 1; always_ff @(posedge clk) a <= p == 1; always_ff @(negedge clk) b <= a; wire o = a | b; always_ff @(posedge o) q <= q + d; always_ff @(negedge o) r <= q; endmodule

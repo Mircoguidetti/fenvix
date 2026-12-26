@@ -1,0 +1,1 @@
+module h11(input clk, input [7:0] a, output logic [7:0] y, z); wire [7:0] w; assign w[3:0] = a[7:4]; assign w[7:4] = ~w[3:0]; always_comb begin y = w; y[0] = w[7]; end logic [7:0] k; always_comb k[3:0] = a[3:0]; always_ff @(posedge clk) z <= {4'd0, k[3:0]}; endmodule

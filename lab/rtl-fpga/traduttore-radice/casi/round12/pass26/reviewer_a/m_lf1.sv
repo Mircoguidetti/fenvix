@@ -1,0 +1,1 @@
+module lf1 #(parameter N = 16, parameter logic [N-1:0] T = 16'hB400)(input clk, rst, output logic [N-1:0] q); always_ff @(posedge clk) if (rst) q <= '1; else q <= (q >> 1) ^ ({N{q[0]}} & T); endmodule

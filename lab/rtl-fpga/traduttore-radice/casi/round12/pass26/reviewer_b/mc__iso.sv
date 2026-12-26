@@ -1,0 +1,2 @@
+//C clk=2
+module iso(input clk, input [7:0] a, output logic [7:0] y, output [7:0] z); logic [7:0] m /*verilator isolate_assignments*/; always_comb begin m = a; if (a[0]) m[7:4] = 4'h3; y = m; y[0] = ^m; end function automatic [7:0] f /*verilator isolate_assignments*/ (input [7:0] x); f = x + 1; endfunction assign z = f(m); /* verilator lint_off WIDTH */ wire g /*verilator clocker*/ = clk; endmodule

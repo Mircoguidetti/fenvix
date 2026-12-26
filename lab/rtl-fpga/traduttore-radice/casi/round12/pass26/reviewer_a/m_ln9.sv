@@ -1,0 +1,1 @@
+module ln9(input clk, rst, input [3:0] v, input [7:0] d, input [2:0] r, output logic [7:0] o); logic [7:0] m [4][5]; for (genvar l = 0; l < 4; l++) begin : lane logic [2:0] p; always_ff @(posedge clk) if (rst) p <= 0; else if (v[l]) begin p <= p == 4 ? 3'd0 : p + 3'd1; m[l][p] <= d; end end assign o = m[r[1:0]][r]; endmodule

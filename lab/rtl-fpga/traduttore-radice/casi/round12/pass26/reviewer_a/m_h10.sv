@@ -1,0 +1,1 @@
+module h10(input clk, rst, input [7:0] a, output logic [7:0] y); logic [7:0] st [2:0]; integer i; always @(posedge clk) if (rst) for (i = 0; i <= 2; i = i + 1) st[i] <= 0; else begin st[0] <= a; for (i = 1; i <= 2; i = i + 1) st[i] <= st[i-1]; end assign y = st[2]; endmodule

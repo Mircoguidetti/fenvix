@@ -1,0 +1,1 @@
+module score20(input clk, rst, input [4:0] s, c, input se, ce, output logic [19:0] b); for (genvar g = 0; g < 20; g++) always_ff @(posedge clk) if (rst) b[g] <= 0; else if (se && s == g) b[g] <= 1; else if (ce && c == g) b[g] <= 0; endmodule

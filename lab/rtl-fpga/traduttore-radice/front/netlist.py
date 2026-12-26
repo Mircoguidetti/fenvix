@@ -82,7 +82,7 @@ class Netlist:
         junk: see Runner.junk. watch: adds outputs that show what registers and memories are worth at the end of a tick, also when a clock or a reset made inside is
         about to change them (Verilator has done it already, here it is the beginning of the next tick)"""
         self.given, self.known_remarks, self.known_needs, self.known_same, self.kept_cones, self.ringed, self.known_plainest, self.known_flow = clocks, None, None, None, {}, None, None, None
-        self.dropped, self.kept_clocks = set(), set()   # clocks that a translation did not need and that are ordinary inputs in the next one; those that have to be looked at as clocks all the same, though nothing comes from them (see emit)
+        self.by_place = None; self.dropped, self.kept_clocks = set(), set()   # clocks that a translation did not need and that are ordinary inputs in the next one; those that have to be looked at as clocks all the same, though nothing comes from them (see emit)
         self.watch, self.general = watch, general   # general: the way that can do every circuit, but whose registers have no clock of their own
         self.tree, self.g, self.fate, self.junk = tree, Graph(), fate, junk
         self.edge, self.comb, self.initial, self.senses, self.statics, self.closed = [], [], [], {}, 0, {}
@@ -202,7 +202,7 @@ class Netlist:
         if joined: out.append((f"a division of two registers that always have the same value: Verilator may keep only one of them and write 1, also for 0 / 0, that here is 0: {first({place({'loc': x}) for x in joined})}", written(p for x in joined for p in at[x]), set().union(*joined.values())))
         for kind, found in self.unfolded().items():
             what = {"divs": "the smallest number divided by -1, at least one of the two never changing: Verilator may work it out by itself and give it back, with -O0 it is 0", "sel": "bits read past the end of a vector, at a position that never changes: Verilator works them out by itself, with -O0 it reads what lies beyond",
-                    "zero": "a division by a 0 that never changes: Verilator may work it out by itself, and then all that is made from it in the same expression is 0, with -O0 only the division is"}[kind]
+                    "zero": "a division by a 0 that never changes, or a comparison with a number that has digits x: Verilator may work it out by itself, and then all that is made from it in the same expression is 0, with -O0 only the division is"}[kind]
             out.append((f"{what}: {first({x for x, _ in found})}", set().union(*(vs for _, vs in found)), {"only with -O0"}))
         mine = [(p, n) for p in self.edge if p.runner and p.runner.samples for m in walk(p.node) if m["type"] == "LOOP" for n in walk(m) if n["type"] == "SAMPLED" and self.written(n, "RD") & self.written(m)]
         if mine: out.append((f"$sampled of something that has in it a variable that its loop writes (`for (...) q[i] <= $sampled(a[i])`): here it is the value from before the process, a Verilator that unrolls the loop takes the one of each round: {first({place(n) for _, n in mine})}", written(p for p, _ in mine)))
@@ -333,14 +333,14 @@ class Netlist:
             return x["type"] in ("POWSS", "POWUS") and number(x["lhsp"][0]) in (None, 0)
 
         def count(t): return collections.Counter((x["type"], x["loc"]) for x in t.at.values() if moves(t, x))   # the copies of a module, or of a `generate`, have the same place: one may be lost and the others not
-        left = count(self.tree); lost = {k for k, n in count(plain).items() if n > left[k]}; early = standard.still(self.tree)   # early: what neither of the two trees has any more
+        left = count(self.tree); lost = {k for k, n in count(plain).items() if n > left[k]}; early = standard.still(self.tree, self.worth_always)   # early: what neither of the two trees has any more
         if not lost and not early: return {}
         other = self.plainest(); out = {}
         there = {}   # {place: the statements that have something of it}
         for n in (n for a in plain.active for n in a.get("stmtsp", [])) if early else ():
             for x in {x.get("loc") for x in walk(n)}: there.setdefault(x, []).append(n)
-        for kind, at, around, read in dict.fromkeys(early):   # the copies of a module, or of a `generate`, have the same place
-            if not all(self.never_moves(x, kind == "zero" and len(read) == 1) for x in read): continue
+        for kind, at, around, read, *any_value in dict.fromkeys(early):   # the copies of a module, or of a `generate`, have the same place
+            if not all(self.never_moves(x, not any_value and kind == "zero" and len(read) == 1) for x in read): continue
             for n in next((there[x] for x in around if x in there), ()): out.setdefault(kind, []).append((at, self.carried(n)))
         if other is None:   # not known: it may be any of them
             for a in plain.active:
@@ -380,9 +380,29 @@ class Netlist:
                 out.setdefault(kind, []).append((place(n), self.same_writes(p.node) | {ours[y] for v in other.downstream(other.written(p.node), False) if (y := other.names.get(v)) in ours}))
         return out
 
+    def called(self, name, at):
+        """the variables with this name that are declared there: more than one if the module has copies"""
+        if self.by_place is None:
+            self.by_place = {}
+            for v, x in self.names.items():
+                try: made = self.shape(v)
+                except Stop: continue   # a string, a class
+                if made: self.by_place.setdefault((x.split(".")[-1], self.tree.at[self.tree.at[v]["varp"]]["loc"]), []).append(v)
+        return self.by_place.get((name, at), ())
+
+    def worth_always(self, n, w, signed):
+        """(value, value) of a variable that is worth always the same, for standard.span; None if it changes, or if its copies are not all equal"""
+        found = set()
+        for v in self.called(n["name"].split(".")[-1], self.tree.wide.at.get(n.get("varp"), {}).get("loc")):
+            if (s := self.shape(v)).dims: return None
+            try: found.add(self.g.value(self.free.resolve(self.g.make("ref", s.width, (), (v, 0)))))
+            except (Stop, Loop): return None
+        if len(found) != 1 or None in found: return None
+        x = found.pop(); x -= x >> w - 1 << w if signed else 0; return x, x
+
     def never_moves(self, name, zero=False):
         """name: (name, place where it is declared). One of these variables is worth always the same (zero: always 0), or nobody can say"""
-        name, at = name; found = [v for v, x in self.names.items() if x.split(".")[-1] == name and self.shape(v) and self.tree.at[self.tree.at[v]["varp"]]["loc"] == at]
+        found = self.called(*name)
         for v in found:
             s = self.shape(v)
             try: x = self.free.resolve(self.g.make("ref", s.width * s.words(), (), (v, 0)))
@@ -435,7 +455,7 @@ class Netlist:
         wires = {v for v, (_, d) in self.tree.variables.items() if (d.get("varType") in ("WIRE", "PORT") or d.get("varType") == "VAR" and v not in kept and not d.get("isParam") and not d.get("hasUserInit")) and not d.get("isFuncLocal") and self.tree.shape(d["dtypep"])} - self.inputs.keys(); done = {v: [] for v in wires}
         for p in everybody:
             for v in self.written(p.node) & wires: done[v] += p.runner.writes.get(v, ()) if p.runner else [(0, self.shape(v).width * self.shape(v).words())] if self.shape(v) else ()
-        read = set().union(self.outputs, *(self.written(p.node, "RD") for p in everybody)); out = set()
+        read = set().union(self.outputs, self.conditions(), *(self.written(p.node, "RD") for p in everybody)); out = set()
         for v in wires & read:
             if not self.shape(v): continue
             at = 0
@@ -1736,9 +1756,13 @@ class Netlist:
             if taken: raise Stop(f"{place(p.node)}: a process that writes some bits of {min(self.names[v] for v in taken)} and then reads others, that another process writes: Verilator takes them all for its own, and may read the value from before")
         return f
 
+    def conditions(self):
+        """variables that the conditions of the events (`@(posedge clk iff ok)`) read"""
+        return {self.g.nodes[i][3][0] for s in self.senses.values() if s.condition is not None for i in self.g.support(s.condition) if self.g.nodes[i][0] in ("ref", "aref")}
+
     def read_inputs(self):
-        """names of the inputs that an output or a process with a clock may read, directly or through wires (what starts the processes does not count)"""
-        seen, todo = set(), [*self.outputs, *(v for p in self.edge for v in self.written(p.node, "RD"))]
+        """names of the inputs that an output or a process with a clock may read, directly or through wires (what starts the processes does not count, the conditions of `iff` do)"""
+        seen, todo = set(), [*self.outputs, *(v for p in self.edge for v in self.written(p.node, "RD")), *self.conditions()]
         while todo:
             v = todo.pop()
             if v not in seen: seen.add(v); todo += [x for p in self.by_variable.get(v, ()) for x in self.written(p.node, "RD")]
@@ -1856,6 +1880,9 @@ class Netlist:
         for s in self.senses.values():
             if len(s.clocks) > 1: raise Stop("a process that starts on a signal made with more than one clock")
         inner = {s for s in self.senses.values() if s.clocks}
+        for s in inner:   # `f | (clk & f)`: no edge of the clock can move it, and what does would not be seen
+            n = next(iter(s.clocks)); low, high = (self.signal(Moment(self, {**self.free.clock, n: g.const(x, 1)}, "in"), s) for x in (0, 1))
+            if g.value(low) is None and g.never(self.event(s, low, high)) and g.never(self.event(s, high, low)): raise Stop("a signal that starts processes and reads a clock without following it, in a circuit with more than one clock")
         start, now = self.begin(self.free.clock); m, now = self.settle(start.change(inputs="in"), now, inner); t = Tick(start, m, m, m, now, m.change())
         self.every(fnx2.OGNI_TICK, start, lambda f: f(t)); together = []
         for v, log in m.logs.items(): self.memory_writes += [(v, fnx2.OGNI_TICK, x) for x in log]
@@ -1984,6 +2011,9 @@ class Netlist:
         for v, log in late.items():
             for names, w in zip(self.late_writes[v], log):
                 for n, x in zip(names, w): f.uscita(n, put(x))
+        if len(f.clocks) > 1:
+            try: calendario.tick_attivi(f.clocks, f.domini_usati())
+            except calendario.ErroreCalendario as e: raise Stop(f"clocks: {e} (what comes after this translator has to know every edge until they come together again: give the periods in a larger unit)") from None
         return f
 
     # ---------- for the bench

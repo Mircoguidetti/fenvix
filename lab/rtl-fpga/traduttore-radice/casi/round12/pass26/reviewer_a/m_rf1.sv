@@ -1,0 +1,1 @@
+module rf1(input clk, we, input [2:0] wa, ra, input [7:0] d, input sel, output logic [7:0] q, output par); logic [7:0][7:0] rf; always_ff @(posedge clk) if (we) begin rf[wa] <= d; rf[wa][7] <= ^d[6:0]; end always_ff @(posedge clk) q <= rf[ra]; assign par = rf[ra][7]; endmodule

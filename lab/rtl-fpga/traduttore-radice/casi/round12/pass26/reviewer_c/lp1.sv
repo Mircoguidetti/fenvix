@@ -1,0 +1,1 @@
+module lp1(input clk, en, input [7:0] a, output logic [7:0] q, r); wire [2:0] w; assign w[0] = en & a[0]; assign w[1] = w[0] ^ a[1]; assign w[2] = w[1] | a[2]; always @(posedge clk iff w[2]) q <= q + a; always @(posedge clk iff !w[1]) r <= r + a; endmodule

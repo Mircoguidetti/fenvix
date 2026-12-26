@@ -4,8 +4,9 @@
   ICARUS=FOLDER python3 -I other_simulator.py fuzz GENERATOR FIRST LAST [JOBS]
   ICARUS=FOLDER python3 -I other_simulator.py FILE[,FILE]:TOP ...
 ICARUS is where its package has been unpacked (dpkg-deb -x): nothing has to be installed. By itself Icarus starts from x and Verilator from 0, so start_from_zero.c clears what is unknown at the end of time 0.
-Only the bits that Icarus knows are compared. One line for each circuit that is different, or that has not been tried: DIFF (no note says anything), noted (there is some note), after x (no note, but something in the circuit was already x, that is 0 for us: PIANO.md, section 3), unknown (Icarus knows less than half of
-the bits: nothing is proved), norun. A DIFF is something to look at, not yet a mistake: it may be a race, an x that has chosen a branch, or Icarus itself. Those that have been looked at are in casi/other_known.tsv, each with its reason, and are "expected"; for any other one the exit code is 1."""
+Only the bits that Icarus knows are compared. One line for each circuit that is different, or that has not been tried: DIFF (no note says anything), noted (there is some note), beside x (no note, and the first x of the circuit came in the same moment: part of a value is right and part is not),
+after x (no note, but something in the circuit was already x, that is 0 for us: PIANO.md, section 3), unknown (Icarus knows less than half of
+the bits: nothing is proved), norun. A DIFF, or a beside x, is something to look at, not yet a mistake: it may be a race, an x that has chosen a branch, or Icarus itself. Those that have been looked at are in casi/other_known.tsv, each with its reason, and are "expected"; for any other one the exit code is 1."""
 import collections
 import os
 import random
@@ -86,7 +87,7 @@ def one(job):
         notes = [x.split(":")[0] if re.match(r"[a-zA-Z`]", x) else x for x in net.notes()]; text = "; ".join([*bad.values()][:3])
         said = [(x, vs) for x, vs, *_ in net.remarks() if not x.startswith("resets that are active when high")]; named = {n.split(".")[-1].split("[")[0] for n in net.affected(set().union(*(vs for _, vs in said)))} if said else set()
         excused = any(not vs for _, vs in said) or bad.keys() <= named   # a remark on some variables explains only what is made from them
-        if bad: return name, "noted" if excused else "DIFF" if first < clean else "after x", text + (" | " + " / ".join(x[:110] for x in notes) if notes else "")
+        if bad: return name, "noted" if excused else "DIFF" if first < clean else "beside x" if first == clean else "after x", text + (" | " + " / ".join(x[:110] for x in notes) if notes else "")
         return name, "unknown" if known * 2 < every else "same", f"{known * 100 // max(every, 1)}% of the bits known"
     except (tree.Stop, tree.NoReference, RecursionError, netlist.Loop) as e: return name, "norun", "translator: " + str(e)[:120]
     except (subprocess.TimeoutExpired, TimeoutError): return name, "norun", f"more than {LIMIT} seconds"
@@ -98,6 +99,9 @@ def late(*_): raise TimeoutError
 
 
 def hexed(bits): return f"{int(bits, 2):x}" if set(bits) <= {"0", "1"} else bits[-40:]
+
+
+SIGNED_CASE = r"\bcase[xz]? *\(\$signed\("   # Icarus 12 compares it with the bits that it has, not as wide as the widest item (12.5.1): the same value in a variable goes elsewhere
 
 
 def jobs(a):
@@ -127,10 +131,10 @@ def main(a):
         todo = [*jobs(a)]
         for (_, _, top, *_), (name, outcome, text) in zip(todo, pool.map(one, todo, chunksize=4)):
             if a[0] == "known": name = f"{name}:{top}"   # a file may have more circuits: FILE:TOP can be given as it is
-            if outcome == "DIFF" and name in expected: outcome = "expected"
+            if outcome in ("DIFF", "beside x") and (name in expected or a[0] == "fuzz" and re.search(SIGNED_CASE, open(name).read())): outcome = "expected"
             count[outcome] += 1
             if outcome != "same": print(outcome, name, "|", text, flush=True)
-    print("COUNT other simulator", dict(count)); return 1 if count["broken"] or count["DIFF"] or not count["same"] else 0   # nothing the same: Icarus has not run
+    print("COUNT other simulator", dict(count)); return 1 if count["broken"] or count["DIFF"] or count["beside x"] or not count["same"] else 0   # nothing the same: Icarus has not run
 
 
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

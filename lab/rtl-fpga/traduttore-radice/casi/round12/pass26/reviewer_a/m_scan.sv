@@ -1,0 +1,1 @@
+module scan(input clk, se, si, input [3:0] d, output logic [3:0] q, output so); always_ff @(posedge clk) q <= se ? {q[2:0], si} : d; logic lk; always_latch if (!clk) lk = q[3]; assign so = lk; endmodule

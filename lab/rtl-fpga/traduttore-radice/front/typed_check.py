@@ -1,10 +1,10 @@
 """Random circuits on packed and unpacked types, lists, streams, slices and methods, with the right values worked out here by the rules of IEEE 1800, not by a simulator: is there a remark wherever our netlist gives others?
-Written by an external reader of the nineteenth reading, and kept as it was: only the way to start it, and which remarks explain a wrong value, have been changed.
+Written by an external reader of the nineteenth reading, and kept as it was: only the way to start it, and which remarks explain a wrong value, have been changed; and 8'($countones(...)) keeps its sign.
 Usage: python3 typed_check.py KIND FIRST LAST: the seeds from FIRST to LAST. KIND: logic, registers, wide (vectors up to 130 bits), or all. Exit 1 if a value is not the right one and nothing says it."""
 import collections,os,random,re,shutil,sys,tempfile
 from concurrent.futures import ProcessPoolExecutor
 F=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,F); sys.setrecursionlimit(20000)
-SAYS=("list of values","a cast to less bits","own elements","a power (**)","`inside`","default: ","divided by -1","turned round")   # the remarks on the forms that are written here: another one, as that on the resets that are active when high, does not explain a value
+SAYS=("list of values","list with places","a cast to less bits","own elements","a power (**)","`inside`","default: ","divided by -1","turned round")   # the remarks on the forms that are written here: another one, as that on the resets that are active when high, does not explain a value
 KINDS={"logic":{},"registers":{"SEQ":"1"},"wide":{"WIDE":"1"}}
 ones=lambda w:(1<<w)-1
 # ---------- types: ("v",l,r,signed) ("a",l,r,elem) packed; ("s",[(name,type)],signed,tname); ("u",l,r,elem) unpacked; 
@@ -138,7 +138,7 @@ class Gen:
         if k=="cast":
             n=r.choice([1,3,4,7,8,12,33]); m=max(n,a[1]); return f"{n}'({a[0]})",n,a[2],(lambda env,W,S:ext(a[3](env,m,a[2])&ones(n),n,a[2] and S,W)) 
         if k in("sgn","uns"): return f"${'signed' if k=='sgn' else 'unsigned'}({a[0]})",a[1],k=="sgn",(lambda env,W,S:ext(s.self(a)(env),a[1],S and k=="sgn",W))
-        if k=="fn": o=r.choice(["$countones","$onehot","$onehot0"]); return f"8'({o}({a[0]}))",8,o=="$countones",(lambda env,W,S:(lambda n:{"$countones":n,"$onehot":int(n==1),"$onehot0":int(n<2)}[o])(bin(s.self(a)(env)).count("1")))
+        if k=="fn": o=r.choice(["$countones","$onehot","$onehot0"]); return f"8'({o}({a[0]}))",8,o=="$countones",(lambda env,W,S:ext((lambda n:{"$countones":n&255,"$onehot":int(n==1),"$onehot0":int(n<2)}[o])(bin(s.self(a)(env)).count("1")),8,S and o=="$countones",W))
         if k=="inside" and not a[2]:
             vals=[r.getrandbits(a[1]) for _ in range(3)]; lo,hi=sorted(vals[:2]); return f"({a[0]} inside {{[{a[1]}'h{lo:x}:{a[1]}'h{hi:x}], {a[1]}'h{vals[2]:x}}})",1,False,(lambda env,W,S:int(lo<=s.self(a)(env)<=hi or s.self(a)(env)==vals[2]))
         if k=="tcast":

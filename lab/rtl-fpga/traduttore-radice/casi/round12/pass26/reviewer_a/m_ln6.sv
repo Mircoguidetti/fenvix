@@ -1,0 +1,1 @@
+module ln6(input clk, rst, input [2:0] ix, input [3:0] v, output logic [5:0] b [4]); for (genvar l = 0; l < 4; l++) begin : lane always_ff @(posedge clk) if (rst) b[l] <= '0; else if (v[l] && ix < 6) b[l][ix] <= 1'b1; end endmodule

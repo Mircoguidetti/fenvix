@@ -1,0 +1,1 @@
+module mb2(input ca, cb, input wa, wb, input [3:0] aa, ab, input [7:0] da, db, output logic [7:0] qa, qb); reg [7:0] m [16]; always @(posedge ca) begin if (wa) m[aa] <= da; qa <= m[aa]; end always @(posedge cb) begin qb <= m[ab]; end endmodule

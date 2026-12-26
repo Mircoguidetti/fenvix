@@ -1,0 +1,2 @@
+//C clk=2
+module ar2(input clk, input logic [1:0] i, j, input logic [3:0] d, input we, output logic [3:0] q, output logic [15:0] r, output logic [3:0] mx); logic [3:0] g [4][4]; logic [3:0] row [4]; always_ff @(posedge clk) begin if (we) g[i][j] <= d; else if (d[0]) g[i] <= g[j]; else foreach (g[a, b]) if (a == b) g[a][b] <= g[b][3-a] + 1; end assign row = g[j]; assign q = g[i][j]; assign r = {row[3], row[2], row[1], row[0]}; always_comb begin mx = 0; foreach (g[a]) foreach (g[a][b]) if (g[a][b] > mx) mx = g[a][b]; end endmodule

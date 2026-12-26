@@ -1,0 +1,1 @@
+module rq1(input clk, input [7:0] a, output logic [7:0] q, r); logic e, t; always @(posedge clk) begin e <= a[0]; t <= ~t; end always @(posedge t iff e) q <= a; always @(posedge clk) r <= q; endmodule

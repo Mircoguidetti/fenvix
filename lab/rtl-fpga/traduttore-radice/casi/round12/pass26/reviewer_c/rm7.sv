@@ -1,0 +1,1 @@
+module rm7(input clk, input [7:0] a, output logic [7:0] q, output logic h); wire [7:0] c = 8'h1; assign h = 0; logic [7:0] m[4]; always_ff @(posedge clk iff (|c[c -: 8])) m[a[1:0]] <= a; assign q = m[a[3:2]]; endmodule

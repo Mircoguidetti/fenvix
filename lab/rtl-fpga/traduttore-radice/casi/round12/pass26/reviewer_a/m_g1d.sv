@@ -1,0 +1,1 @@
+module g1d(input clk, input [2:0] n, input [1:0] d, output logic [1:0][4:0] v); for (genvar g = 0; g < 2; g++) always_comb begin v[g] = '0; for (int k = 0; k < 5; k++) if (n == k) v[g][k] = d[g]; end endmodule

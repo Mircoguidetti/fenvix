@@ -1,0 +1,1 @@
+module mul1(input clk, input signed [15:0] a, b, output logic signed [31:0] p, output logic signed [39:0] acc); logic signed [15:0] x, y; always_ff @(posedge clk) begin x <= a; y <= b; p <= x * y; acc <= acc + p; end endmodule

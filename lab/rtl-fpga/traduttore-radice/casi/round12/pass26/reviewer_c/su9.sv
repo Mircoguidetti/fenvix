@@ -1,0 +1,24 @@
+module su9(input clk, input [8:0] a, output [8:0] y10, output [8:0] y12, output [8:0] y15, output [8:0] y16, output [8:0] y17, output [8:0] y31, output [8:0] y32, output [8:0] y33, output [8:0] y40, output [8:0] y48, output [8:0] y63, output [8:0] y64, output [8:0] y65, output [8:0] y96, output [8:0] y127, output [8:0] y128, output [8:0] y200, output [8:0] y255, output [8:0] y256, output [8:0] y300, output [8:0] y511, output [8:0] y1000);
+assign y10 = {<<10{a}};
+assign y12 = {<<12{a}};
+assign y15 = {<<15{a}};
+assign y16 = {<<16{a}};
+assign y17 = {<<17{a}};
+assign y31 = {<<31{a}};
+assign y32 = {<<32{a}};
+assign y33 = {<<33{a}};
+assign y40 = {<<40{a}};
+assign y48 = {<<48{a}};
+assign y63 = {<<63{a}};
+assign y64 = {<<64{a}};
+assign y65 = {<<65{a}};
+assign y96 = {<<96{a}};
+assign y127 = {<<127{a}};
+assign y128 = {<<128{a}};
+assign y200 = {<<200{a}};
+assign y255 = {<<255{a}};
+assign y256 = {<<256{a}};
+assign y300 = {<<300{a}};
+assign y511 = {<<511{a}};
+assign y1000 = {<<1000{a}};
+endmodule

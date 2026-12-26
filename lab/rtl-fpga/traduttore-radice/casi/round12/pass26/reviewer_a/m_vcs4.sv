@@ -1,0 +1,1 @@
+module vcs4(input clk, rst, input [2:0] vc, input [1:0] inc, output logic [1:0][7:0] cr); for (genvar p = 0; p < 2; p++) always_ff @(posedge clk) if (rst) cr[p] <= '0; else if (inc[p]) cr[p][vc] <= ~cr[p][vc]; endmodule

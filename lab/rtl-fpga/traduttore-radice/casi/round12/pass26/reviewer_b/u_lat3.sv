@@ -1,0 +1,2 @@
+//C clk=2,ck2=4@1
+module lat3(input clk, ck2, input [7:0] a, input [1:0] s, input en, output logic [7:0] q, r, output logic [31:0] w); logic [7:0] l [4]; logic [3:0] e; always_latch if (!clk) e = en ? 4'b1 << s : 0; for (genvar i = 0; i < 4; i++) always_latch if (clk & e[i]) l[i] <= a; always_latch if (ck2) q = l[s]; always_ff @(negedge ck2) r <= q + l[0]; assign w = {l[3], l[2], l[1], l[0]}; endmodule

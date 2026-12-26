@@ -1,0 +1,1 @@
+module sl1(input clk, input [31:0] a, output logic [31:0] y, z, output logic [31:0] w, k); always_comb {<<40{y}} = a; assign z = {<<40{a}}; always_ff @(posedge clk) w <= {<<40{a}}; localparam logic [31:0] K = {<<40{32'h12345678}}; assign k = K; endmodule

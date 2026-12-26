@@ -1,0 +1,2 @@
+//C clk=2
+module ds(input clk, input [2:0] a, output logic [2:0] y, output logic q); /*verilator coverage_off*/ logic [2:0] s /*verilator fsm_state*/; always_ff @(posedge clk) begin /*verilator tracing_off*/ unique case (s) 0: s <= 1; 1: s <= a; 2, 3, 4, 5, 6, 7: s <= 0; endcase end /*verilator no_inline_task*/ assign y = s; function automatic f(input [2:0] x); /*verilator no_inline_task*/ return ^x; endfunction always_comb q = f(s); endmodule

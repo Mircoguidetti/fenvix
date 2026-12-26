@@ -1,0 +1,1 @@
+module h7(input clk, input [2:0] wa, input we, input [3:0] d, output logic [3:0] q [6]); always_ff @(posedge clk) if (we) case (wa) 0: q[0] <= d; 1: q[1] <= d; 2: q[2] <= d; 3, 4: q[3] <= d; 5: q[4] <= d; default: q[5] <= d; endcase endmodule

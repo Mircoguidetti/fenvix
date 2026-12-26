@@ -1,0 +1,1 @@
+module crc1(input clk, rst, input [7:0] d, input v, output logic [15:0] c); function automatic logic [15:0] nx(logic [15:0] c, logic [7:0] d); for (int i = 7; i >= 0; i--) c = {c[14:0], 1'b0} ^ ((c[15] ^ d[i]) ? 16'h1021 : 16'h0); return c; endfunction always_ff @(posedge clk) if (rst) c <= '1; else if (v) c <= nx(c, d); endmodule

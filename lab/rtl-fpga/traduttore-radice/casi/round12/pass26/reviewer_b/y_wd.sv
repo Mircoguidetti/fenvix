@@ -1,0 +1,2 @@
+//C clk=2
+module wd(input clk, input [127:0] a, b, input signed [95:0] s, t, input [6:0] k, output logic [255:0] p, output [127:0] q, r, output signed [95:0] sq, sr, output [127:0] rl, output lt, ge, output [95:0] sh); always_ff @(posedge clk) p <= a * b; assign q = a / (b >> 60), r = a % {64'd0, b[63:0]}; assign sq = s / t, sr = s % t; assign rl = (a << k) | (a >> (128 - k)); assign lt = s < t, ge = s >= -t; assign sh = s >>> k; endmodule

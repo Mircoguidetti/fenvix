@@ -1,0 +1,2 @@
+//C clk=2,ck2=6@1 arst_n
+module rst2(input clk, ck2, arst_n, sft, input [7:0] d, output logic [7:0] q, r, output logic done); logic [2:0] s; logic s2_n; logic por; always_ff @(posedge clk or negedge arst_n) if (!arst_n) s <= 0; else s <= {s[1:0], 1'b1}; assign s2_n = s[2] & ~sft; always_ff @(posedge ck2 or negedge s2_n) if (!s2_n) q <= 8'h80; else q <= q + d; always_ff @(posedge clk or negedge s2_n) if (!s2_n) begin r <= 0; done <= 0; end else if (!done) begin r <= r + 1; done <= r == 8'd3; end always_latch if (!arst_n) por = 1; else if (done) por = 0; endmodule

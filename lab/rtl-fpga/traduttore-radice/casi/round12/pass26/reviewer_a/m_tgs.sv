@@ -1,0 +1,1 @@
+module tgs(input ca, cb, input p, input [7:0] d, output logic v, output logic [7:0] q); logic t; logic [7:0] h; always_ff @(posedge ca) if (p) begin t <= ~t; h <= d; end logic [2:0] s; always_ff @(posedge cb) begin s <= {s[1:0], t}; v <= s[2] ^ s[1]; if (s[2] ^ s[1]) q <= h; end endmodule

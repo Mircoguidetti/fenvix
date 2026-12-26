@@ -1,0 +1,1 @@
+module lp4(input clk, input [7:0] a, output logic [7:0] q, r); logic s; always @(posedge clk) s <= a[7]; wire x, y; assign x = s ? a[0] : y; assign y = s ? x ^ a[1] : a[2]; always @(posedge clk iff y) q <= q + a; always @(posedge s iff x) r <= r + 1; endmodule

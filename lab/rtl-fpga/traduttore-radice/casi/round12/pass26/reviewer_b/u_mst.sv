@@ -1,0 +1,2 @@
+//C clk=2
+module mst(input clk, input r, input [3:0] a, output logic [3:0] y, output logic [7:0] z, output o); logic [3:0] s; always @(posedge clk) begin : p reg [3:0] t; integer k; t = a; for (k = 0; k < 4; k = k + 1) begin if (t[0]) t = t >> 1; else t = {1'b1, t[3:1]}; end s = t; if (r) s = 0; y <= s; end always @(posedge clk) z <= {z[3:0], y}; always @* begin : c reg q; q = ^z; if (r) q = ~q; ox = q; end reg ox; assign o = ox; endmodule

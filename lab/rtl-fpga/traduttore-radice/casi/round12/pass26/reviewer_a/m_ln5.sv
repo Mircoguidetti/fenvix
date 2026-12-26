@@ -1,0 +1,1 @@
+module ln5(input clk, rst, input [3:0] v, output logic [3:0][4:0] b); for (genvar l = 0; l < 4; l++) begin : lane logic [2:0] p; always_ff @(posedge clk) if (rst) p <= 0; else if (v[l]) p <= p == 4 ? 3'd0 : p + 3'd1; always_ff @(posedge clk) if (rst) b[l] <= '0; else if (v[l]) b[l][p] <= ~b[l][p]; end endmodule

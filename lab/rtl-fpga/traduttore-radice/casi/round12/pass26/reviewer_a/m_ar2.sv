@@ -1,0 +1,1 @@
+module ar2(input clk, input [1:0] x, y, input [7:0] d, input we, output logic [3:0][7:0] q); logic [3:0][7:0] m [4]; always_ff @(posedge clk) begin if (we) begin m[x][y] <= d; m[x][~y][3:0] <= d[7:4]; end end assign q = m[y]; endmodule

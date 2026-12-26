@@ -1,0 +1,2 @@
+//C clk=2
+module stat(input clk, input en, input [7:0] a, output logic [7:0] q, output logic [7:0] r); function [7:0] acc(input [7:0] x); reg [7:0] s; begin s = x + 1; acc = s; end endfunction always_ff @(posedge clk) begin static logic [7:0] n = 8'd3; n = n + a; if (en) q <= n; end task tt(input [7:0] x); static int k = 0; begin k = k + x; r <= k[7:0]; end endtask always_ff @(posedge clk) if (en) tt(acc(a)); endmodule

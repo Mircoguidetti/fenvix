@@ -1,0 +1,2 @@
+//C clk=2
+module mm3(input clk, input [1:0] i, input j, input [2:0] k, input [5:0] d, input we, output logic [5:0] q, output logic [47:0] r, output logic p); logic [7:0][5:0] m [3][2]; always_ff @(posedge clk) begin if (we) m[i][j][k] <= d; else if (d[5]) m[i][j] <= {m[i][~j][3:0], m[2][0][7:4]}; else if (d[4]) m[i][j][k][d[2:0] % 6] <= d[3]; q <= m[i][j][k]; end always_comb begin r = '0; foreach (m[x, y]) r ^= m[x][y]; end assign p = m[i][0][k][d[1:0]]; endmodule

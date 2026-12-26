@@ -1,0 +1,2 @@
+//C clk=2
+module sync2(input clk, input rst, input [3:0] d, output logic [3:0] q, output logic t, output logic [2:0] g); logic r0, r1; always_ff @(posedge clk or posedge rst) if (rst) {r1, r0} <= 2'b11; else {r1, r0} <= {r0, 1'b0}; always_ff @(posedge clk or posedge r1) if (r1) q <= '1; else q <= d; always_ff @(posedge clk) t <= r1 ? 1'b0 : ~t; always_ff @(negedge t or posedge r1) if (r1) g <= 0; else g <= g + 1; endmodule

@@ -1,0 +1,1 @@
+module wrdec(input clk, input [1:0] ra, rb, input wa, wb, input [7:0] da, db, output logic [7:0] r [3]); always_ff @(posedge clk) begin if (wa && ra != 3) r[ra] <= da; if (wb && rb != 3) r[rb] <= db; end endmodule

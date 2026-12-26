@@ -1,4 +1,4 @@
-"""Random circuits with a clock that opens latches and starts, through them, processes that may never run: the translator may find out that it does not need that clock."""
+"""Random circuits with a clock that opens latches and starts, through them, processes that may never run: the translator may find out that it does not need that clock. The conditions after `iff` read the clocks and the latches too, and some wires read a clock that cannot change them."""
 
 
 def module(name, r):
@@ -9,7 +9,8 @@ def module(name, r):
     for k in range(r.randint(1, 3)):
         v, first = f"l{k}", r.choice(["", " = 0", " = 1", " = 1"]); opened = r.choice(["en", "en", "!en", "clk", "en & f", "en | clk", "en ^ clk", r.choice(signals)])
         lines += [f"logic {v}{first};", f"always_latch if ({opened}) {v} = {ones()};"]; signals.append(v)
-        if r.random() < .5: lines.append(f"wire w{k} = {r.choice([f'~{v}', f'{v} & en', f'{v} | clk', f'{v} ^ v0', f'{v} & {r.choice(signals)}'])};"); signals.append(f"w{k}")
-    lines.append(f"always_ff @({r.choice(['posedge', 'negedge'])} {r.choice(signals[2:])}) o <= {r.choice(['o + 1', 'a', 'q', 'o + a'])};")
-    lines.append(f"always_ff @({r.choice(['posedge', 'negedge'])} {r.choice(['clk', *signals])}{r.choice(['', '', f' or posedge {signals[-1]}'])}) begin if ({r.choice(signals)}) q <= {r.choice(['a', 'q + 1', 'o', 'n'])}; n <= n + {r.choice(['1', 'q', 'a'])}; end")
+        if r.random() < .5: lines.append(f"wire w{k} = {r.choice([f'~{v}', f'{v} & en', f'{v} | clk', f'{v} ^ v0', f'{v} & {r.choice(signals)}', f'f | ({r.choice(signals)} & f)', f'f ? f : {r.choice(signals)} & f', f'({v} & a[2]) | (~{v} & a[2])', f'f & ({v} | a[0] | ~a[0])'])};"); signals.append(f"w{k}")
+    asks = lambda: r.choice(["", "", f" iff {r.choice(signals)}", f" iff ({r.choice(signals)} {r.choice('&|^')} {r.choice(['f', *signals])})", f" iff !{r.choice(signals)}"])   # noqa: E731
+    lines.append(f"always_ff @({r.choice(['posedge', 'negedge'])} {r.choice(signals[2:])}{asks()}) o <= {r.choice(['o + 1', 'a', 'q', 'o + a'])};")
+    lines.append(f"always_ff @({r.choice(['posedge', 'negedge'])} {r.choice(['clk', *signals])}{r.choice(['', '', f' or posedge {signals[-1]}'])}{asks()}) begin if ({r.choice(signals)}) q <= {r.choice(['a', 'q + 1', 'o', 'n'])}; n <= n + {r.choice(['1', 'q', 'a'])}; end")
     return "\n".join([*lines, f"assign y = {r.choice(['q', 'n', 'q ^ n', 'q + ' + r.choice(signals[2:])])};", "endmodule"]) + "\n"

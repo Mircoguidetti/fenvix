@@ -1,0 +1,1 @@
+module rp0(input clk, input [7:0] v, output logic [7:0] o1); wire [7:0] k0 = 0; wire signed [31:0] mi = 32'sh80000000, m1 = -1; wire z = 0; wire [7:0] m [8]; assign m[0]=v, m[1]=v, m[2]=1, m[3]=2, m[4]=3,m[5]=4,m[6]=5,m[7]=6; assign o1 = m[k0 + 9] + 8'd1; endmodule

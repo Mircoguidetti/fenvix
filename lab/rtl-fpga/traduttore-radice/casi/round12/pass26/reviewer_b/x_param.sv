@@ -1,0 +1,4 @@
+//C clk=2
+package cfg; typedef struct packed {int unsigned W; int unsigned D; logic en; logic [3:0] m;} c_t; localparam c_t DEF = '{W: 8, D: 4, en: 1, m: 4'hA}; function automatic c_t mk(int unsigned w); c_t c = DEF; c.W = w; c.D = w > 8 ? 8 : 4; return c; endfunction endpackage
+module st #(parameter cfg::c_t C = cfg::DEF, parameter type T = logic [C.W-1:0], localparam int A = $clog2(C.D))(input clk, input T d, input [A-1:0] a, output T q); T m [C.D]; if (C.en) begin : g always_ff @(posedge clk) begin m[a] <= d; for (int i = 0; i < C.D; i++) if (C.m[i%4] && i != a) m[i] <= m[(i+1) % C.D]; end end assign q = m[C.D-1]; endmodule
+module param(input clk, input [11:0] d, input [2:0] a, output [7:0] x, output [11:0] y); st u0(clk, d[7:0], a[1:0], x); st #(.C(cfg::mk(12))) u1(.clk, .d, .a, .q(y)); endmodule

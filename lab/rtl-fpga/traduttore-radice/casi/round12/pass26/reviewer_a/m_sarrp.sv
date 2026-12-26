@@ -1,0 +1,1 @@
+module sarrp(input clk, input [1:0] w, input [7:0] d, input v, output logic [35:0] q); typedef struct packed {logic v; logic [7:0] d;} e_t; e_t [3:0] e; for (genvar g = 0; g < 4; g++) begin always_ff @(posedge clk) e[g].v <= v && w == g; always_ff @(posedge clk) if (v) e[w].d[g +: 1] <= d[g]; end assign q = e; endmodule

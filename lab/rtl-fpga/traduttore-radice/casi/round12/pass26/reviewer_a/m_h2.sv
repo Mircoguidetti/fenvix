@@ -1,0 +1,1 @@
+module h2(input clk, rst, input [3:0] set, clr, output logic [3:0] f, output any); for (genvar i = 0; i < 4; i++) begin : g always_ff @(posedge clk or posedge rst) if (rst) f[i] <= 1'b0; else if (set[i]) f[i] <= 1'b1; else if (clr[i]) f[i] <= 1'b0; end assign any = |f; endmodule

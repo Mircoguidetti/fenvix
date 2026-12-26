@@ -1,0 +1,1 @@
+module vcs3(input clk, rst, input [2:0][2:0] vc, input [2:0] inc, output logic [3:0] cr [3][5]); for (genvar p = 0; p < 3; p++) always_ff @(posedge clk) if (rst) for (int k = 0; k < 5; k++) cr[p][k] <= '0; else if (inc[p] && vc[p] < 5) cr[p][vc[p]] <= cr[p][vc[p]] + 1; endmodule

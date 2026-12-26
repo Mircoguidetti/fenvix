@@ -1,0 +1,1 @@
+module q3(input clk, input [1:0] a, input [15:0] d, output logic q); typedef struct packed {logic [3:0] tag; logic [3:0] len;} t_t; t_t [1:0] t; always_ff @(posedge clk) t <= d; assign q = t[a[0]].tag[3]; endmodule

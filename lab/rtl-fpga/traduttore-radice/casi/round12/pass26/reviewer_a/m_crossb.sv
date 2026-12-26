@@ -1,0 +1,1 @@
+module crossb(input clk, input [2:0][1:0] sel, input [2:0][7:0] d, output logic [2:0][7:0] q); for (genvar g = 0; g < 3; g++) always_comb begin q[g] = '0; for (int k = 0; k < 3; k++) if (sel[g] == k) q[g] = d[k]; end endmodule

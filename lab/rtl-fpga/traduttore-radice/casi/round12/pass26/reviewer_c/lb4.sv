@@ -1,0 +1,26 @@
+module lb4(input clk, input [69:0] w, input signed [69:0] ws, input [39:0] q, input signed [39:0] qs, input [12:0] i, input signed [12:0] is, input [6:0] n, input signed [3:0] m, input b, output [99:0] y0, output [99:0] y1, output [99:0] y2, output [99:0] y3, output [99:0] y4, output [99:0] y5, output [99:0] y6, output [99:0] y7, output [99:0] y8, output [99:0] y9, output [99:0] y10, output [99:0] y11, output [99:0] y12, output [99:0] y13, output [99:0] y14, output [99:0] y15, output [99:0] y16, output [99:0] y17, output [99:0] y18, output [99:0] y19, output [99:0] y20, output [99:0] y21, output [99:0] y22, output [99:0] y23);
+assign y0 = ws >>> n;
+assign y1 = ws >>> q;
+assign y2 = qs >>> n;
+assign y3 = qs >>> w;
+assign y4 = is >>> q;
+assign y5 = is >>> w;
+assign y6 = w >> q;
+assign y7 = w >> w;
+assign y8 = w << w;
+assign y9 = q << w;
+assign y10 = i << w;
+assign y11 = i << q;
+assign y12 = q >> i;
+assign y13 = w << n;
+assign y14 = {w, q} >> {n, 1'b0};
+assign y15 = $signed({w, q}) >>> n;
+assign y16 = ws >>> 70;
+assign y17 = ws >>> 69;
+assign y18 = qs >>> 40;
+assign y19 = is >>> 13;
+assign y20 = is >>> 200;
+assign y21 = w << 70;
+assign y22 = w >> 64;
+assign y23 = w << 65;
+endmodule

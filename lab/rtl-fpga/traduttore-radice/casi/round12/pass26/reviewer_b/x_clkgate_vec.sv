@@ -1,0 +1,2 @@
+//C clk=2 rst_n
+module clkgate_vec(input clk, input rst_n, input [3:0] en, input [7:0] d, output logic [3:0][7:0] q, output logic [3:0] ov); logic [3:0] gclk, l; for (genvar i = 0; i < 4; i++) begin : g always_latch if (!clk) l[i] = en[i]; assign gclk[i] = clk & l[i]; always_ff @(posedge gclk[i] or negedge rst_n) if (!rst_n) q[i] <= '0; else q[i] <= q[(i + 3) % 4] + d; end always_ff @(posedge gclk[0]) ov[0] <= &q[0]; always_ff @(posedge gclk[3], negedge rst_n) if (!rst_n) ov[3:1] <= 0; else ov[3:1] <= ov[2:0]; endmodule

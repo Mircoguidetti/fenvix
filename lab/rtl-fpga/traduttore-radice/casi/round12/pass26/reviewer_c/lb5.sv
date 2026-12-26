@@ -1,0 +1,28 @@
+module lb5(input clk, input [69:0] w, input signed [69:0] ws, input [39:0] q, input signed [39:0] qs, input [12:0] i, input signed [12:0] is, input [6:0] n, input signed [3:0] m, input b, output [99:0] y0, output [99:0] y1, output [99:0] y2, output [99:0] y3, output [99:0] y4, output [99:0] y5, output [99:0] y6, output [99:0] y7, output [99:0] y8, output [99:0] y9, output [99:0] y10, output [99:0] y11, output [99:0] y12, output [99:0] y13, output [99:0] y14, output [99:0] y15, output [99:0] y16, output [99:0] y17, output [99:0] y18, output [99:0] y19, output [99:0] y20, output [99:0] y21, output [99:0] y22, output [99:0] y23, output [99:0] y24, output [99:0] y25);
+assign y0 = ws * m;
+assign y1 = ws * qs;
+assign y2 = w * w;
+assign y3 = qs * qs;
+assign y4 = qs * m;
+assign y5 = is * is;
+assign y6 = q * i;
+assign y7 = $signed({w,q}) * m;
+assign y8 = -ws;
+assign y9 = ~ws;
+assign y10 = -qs;
+assign y11 = ws + m;
+assign y12 = ws - qs;
+assign y13 = {w} - {q};
+assign y14 = {b, w} + 1;
+assign y15 = {3{w}};
+assign y16 = {40{b}};
+assign y17 = {65{b}};
+assign y18 = {33{i[1:0]}};
+assign y19 = b ? ws : m;
+assign y20 = b ? w : q;
+assign y21 = 70'(is);
+assign y22 = 65'(m);
+assign y23 = 64'(qs);
+assign y24 = 33'(m);
+assign y25 = 70'(signed'(b));
+endmodule

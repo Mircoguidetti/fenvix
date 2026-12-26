@@ -1,0 +1,22 @@
+module pw2(input clk, input [69:0] w, input signed [69:0] ws, input [39:0] q, input signed [39:0] qs, input [12:0] i, input signed [12:0] is, input [6:0] n, input signed [3:0] m, input b, output [39:0] y0, output [32:0] y1, output [63:0] y2, output [12:0] y3, output [12:0] y4, output [12:0] y5, output [39:0] y6, output [63:0] y7, output [7:0] y8, output [31:0] y9, output [63:0] y10, output [63:0] y11, output [0:0] y12, output [31:0] y13, output [31:0] y14, output [63:0] y15, output [32:0] y16, output [15:0] y17, output [63:0] y18, output [31:0] y19);
+assign y0 = q ** n;
+assign y1 = q ** q;
+assign y2 = q ** i;
+assign y3 = i ** n;
+assign y4 = i ** m;
+assign y5 = is ** m;
+assign y6 = qs ** m;
+assign y7 = qs ** is;
+assign y8 = n ** n;
+assign y9 = 32'd2 ** q;
+assign y10 = 64'd2 ** n;
+assign y11 = 64'd2 ** w;
+assign y12 = b ** b;
+assign y13 = is ** qs;
+assign y14 = m ** m;
+assign y15 = m ** m;
+assign y16 = 33'sd2 ** m;
+assign y17 = (-16'sd1) ** m;
+assign y18 = (-64'sd1) ** qs;
+assign y19 = 0 ** m;
+endmodule

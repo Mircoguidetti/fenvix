@@ -1,0 +1,1 @@
+module gn1 #(parameter int N = 5)(input [N-1:0] a, b, input ci, output [N-1:0] s, output co); wire [N:0] c; assign c[0] = ci; generate genvar i; for (i = 0; i < N; i = i + 1) begin : fa assign s[i] = a[i] ^ b[i] ^ c[i]; assign c[i+1] = (a[i] & b[i]) | (c[i] & (a[i] ^ b[i])); end endgenerate assign co = c[N]; endmodule

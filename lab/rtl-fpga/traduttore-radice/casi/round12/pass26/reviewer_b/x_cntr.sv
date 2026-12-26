@@ -1,0 +1,2 @@
+//C clk=2,scl=8@3 rst_n
+module cntr(input clk, scl, rst_n, input sda, output logic [7:0] sh, output logic st, output logic [3:0] bc, output ack); logic sdl; always_ff @(negedge sda or negedge rst_n) if (!rst_n) sdl <= 0; else sdl <= scl; always_ff @(posedge scl or negedge rst_n or posedge sdl) if (!rst_n) bc <= 0; else if (sdl) bc <= 0; else bc <= bc == 8 ? 0 : bc + 1; always_ff @(negedge scl) if (bc < 8) sh <= {sh[6:0], sda}; assign ack = bc == 8 & scl; always_ff @(posedge clk) st <= sdl; endmodule

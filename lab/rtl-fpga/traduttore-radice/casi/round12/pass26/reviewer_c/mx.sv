@@ -1,0 +1,27 @@
+module mx(input clk, input [69:0] w, input signed [69:0] ws, input [39:0] q, input signed [39:0] qs, input [12:0] i, input signed [12:0] is, input [6:0] n, input signed [3:0] m, input b, output [0:0] y0, output [0:0] y1, output [39:0] y2, output [32:0] y3, output [63:0] y4, output [64:0] y5, output [31:0] y6, output [15:0] y7, output [39:0] y8, output [39:0] y9, output [63:0] y10, output [63:0] y11, output [69:0] y12, output [0:0] y13, output [0:0] y14, output [1:0] y15, output [69:0] y16, output [63:0] y17, output [64:0] y18, output [65:0] y19, output [32:0] y20, output [32:0] y21, output [0:0] y22, output [0:0] y23, output [0:0] y24);
+assign y0 = $signed(w[31:0]) < $signed(w[63:32]);
+assign y1 = $signed(q[32:0]) >= $signed(q[33:1]);
+assign y2 = b ? qs : is;
+assign y3 = $signed({b}) + is;
+assign y4 = $signed(q[31:0]) * $signed(q[39:8]);
+assign y5 = $signed({1'b0, q}) * is;
+assign y6 = $signed(i[0]) >>> 3;
+assign y7 = $signed(n[2:0]) / $signed(m[1:0]);
+assign y8 = qs % qs;
+assign y9 = q % q;
+assign y10 = 64'(qs) / 64'(is);
+assign y11 = 64'(w) % n;
+assign y12 = -w;
+assign y13 = !w;
+assign y14 = w && q;
+assign y15 = {!qs, |i};
+assign y16 = {2{w[34:0]}};
+assign y17 = {q[0], w[62:0]};
+assign y18 = {q[0], w[63:0]};
+assign y19 = {w[65:33], w[32:0]};
+assign y20 = ~q[32:0];
+assign y21 = -q[32:0];
+assign y22 = ^q[32:0];
+assign y23 = &q[32:0];
+assign y24 = &w[64:0];
+endmodule

@@ -1,0 +1,2 @@
+//C clk=2
+module w15(input clk, input [94:0] a, input [9:0] b, input z, output logic [63:0] y); wire [94:0] A = 95'h7; wire [9:0] B = 10'h3ff; wire [3:0] K = 4'd9; assign y = z ? A[3 -: 33] / B : 1; endmodule

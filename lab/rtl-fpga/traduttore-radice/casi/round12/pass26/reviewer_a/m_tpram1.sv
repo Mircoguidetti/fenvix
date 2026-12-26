@@ -1,0 +1,1 @@
+module tpram1(input clk, input wa, wb, input [3:0] aa, ab, input [7:0] da, db, output logic [7:0] qa, qb); reg [7:0] m [16]; always @(posedge clk) begin if (wa) m[aa] <= da; qa <= m[aa]; end always @(posedge clk) begin if (wb) m[ab] <= db; qb <= m[ab]; end endmodule

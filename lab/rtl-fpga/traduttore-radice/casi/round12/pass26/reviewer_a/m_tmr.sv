@@ -1,0 +1,1 @@
+module tmr(input clk, load, input [15:0] v, input [2:0] ps, output logic irq); logic [15:0] c; logic [7:0] p; wire tk = p[ps]; logic tq; always_ff @(posedge clk) begin p <= p + 1; tq <= tk; if (load) c <= v; else if (tk & ~tq) c <= c == 0 ? v : c - 1; irq <= tk & ~tq & (c == 0); end endmodule

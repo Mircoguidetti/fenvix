@@ -1,0 +1,1 @@
+module h1d(input clk, input [1:0] a, input [3:0] d, output logic [31:0] q); typedef struct packed {logic v; logic [6:0] len;} t_t; t_t t [4]; always_ff @(posedge clk) begin t[a].len <= 7'(d); t[a].len[6] <= 1'b1; end assign q = {t[0], t[1], t[2], t[3]}; endmodule

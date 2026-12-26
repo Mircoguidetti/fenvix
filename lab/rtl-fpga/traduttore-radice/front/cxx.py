@@ -19,7 +19,9 @@ LOGIC = {"LOGAND", "LOGOR", "LOGEQ", "LOGIF", "LOGNOT"}
 SIGN = "a negative `int` in the C++ of Verilator, that brings its ones along"
 LARGE = "a calculation on small numbers that does not fit in an `int` of the C++ of Verilator: C++ does not say what it is worth, and it may change with the options of the compiler"
 SHORT = "an operation on 32 bits in the C++ of Verilator, where 64 are needed"
+POWER = "a power (**) of not more than 32 bits with an exponent of more than 32: the C++ of Verilator gives 64 bits (VL_POW_IIQ), and those past the width are not taken away where it is used in something wider"
 PAST = "bits past the width of a calculation of more than 64 bits, that the C++ of Verilator does not take away"
+TURNED = "`{<<N{x}}` with N wider than all of x: the C++ of Verilator 5.054 loses some of the bits (for the standard, and here, x stays as it is)"
 DIRTY = "a word of a vector that is read before it is written: Verilator leaves there whatever was in memory"
 
 
@@ -116,7 +118,7 @@ class Reader:
 
     def need(self, n, v, bits, sign=False):
         """v is used in a place where all its `bits` count, and its sign too"""
-        if v[0] != "w" and (v[3] < bits or sign and v[1] < 0): self.report(n, PAST if self.spilled else SIGN)
+        if v[0] != "w" and (v[3] < bits or sign and v[1] < 0): self.report(n, PAST if self.spilled else POWER if self.powered else SIGN)
 
     def made(self, n, kind, low, high, right):
         """the result of an operation, that may not fit in its kind"""
@@ -150,7 +152,7 @@ class Reader:
             top = (1 << s) - 1; fits = 0 <= v[1] and v[2] <= top
             return ("i" if s <= 16 else "u", v[1] if fits else 0, v[2] if fits else top, ALL if v[3] >= s else v[3])
         if t == "COND":
-            self.need(n, self.value(n["condp"][0]), 32); a, b = self.value(n["thenp"][0]), self.value(n["elsep"][0]); k = self.join(a, b); a, b = self.to(a, k), self.to(b, k)
+            c = self.value(n["condp"][0]); self.need(n, c, SIZE[c[0]]); a, b = self.value(n["thenp"][0]), self.value(n["elsep"][0]); k = self.join(a, b); a, b = self.to(a, k), self.to(b, k)
             return a if k == "w" else self.made(n, k, min(a[1], b[1]), max(a[2], b[2]), min(a[3], b[3]))
         if t == "EXPRSTMT":
             for s in n.get("stmtsp", []): self.run(s)
@@ -163,14 +165,19 @@ class Reader:
             return self.other(n, [v])
         sides = [self.value(n[k][0]) for k in ("lhsp", "rhsp") if n.get(k)]
         if t not in PASSES and any(self.soiled(n[k][0]) for k in ("lhsp", "rhsp") if n.get(k)): self.report(n, PAST)   # `>>`, a comparison, a wider type: what is past the width comes in
+        if t.startswith("POW") and self.width(n) <= 32 < self.width(n["rhsp"][0]) and sides[1][0] == "w": self.powered = True; self.other(n); return "q", 0, FULL["q"][1], 32
         if any(v[0] == "w" for v in sides) or not sides: self.other(n); return ("i", 0, 1, ALL) if t in TRUTH else self.kind(n)
         a, b = sides[0], sides[-1]
         if t in ORDER | EQUAL and len(sides) == 2:
             k = self.join(a, b)
             for v in sides: self.need(n, self.to(v, k), SIZE[k], k == "i" and t in ORDER)
             return "i", 0, 1, ALL
+        if t.startswith("POW") and self.width(n) <= 32 < self.width(n["rhsp"][0]): self.powered = True; self.other(n, sides); return "q", 0, FULL["q"][1], 32
+        if t == "STREAML" and self.width(n) <= 64:   # VL_STREAML_III, _QQI: the mask of a piece is made with `size % 32`, or 64
+            k, w = T.number(n["rhsp"][0]), self.width(n)
+            if k is not None and k > w and 0 < k % (32 if w <= 32 else 64) < w: self.report(n, TURNED)
         if t in LOGIC or t in ("REDOR", "REDAND"):
-            for v in sides: self.need(n, v, 32)
+            for v in sides: self.need(n, v, SIZE[v[0]])
             return "i", 0, 1, ALL
         if t in ("AND", "OR", "XOR", "ADD", "SUB", "MUL"): return self.both(n, t, a, b)
         if t in ("NOT", "NEGATE"):
@@ -267,7 +274,7 @@ class Reader:
         for k, x in past.items(): self.past[k] = min(self.past.get(k, x), x)
 
     def run(self, n, again=False):
-        t = n["type"]; self.spilled = False   # one of the values of this statement has something past its width
+        t = n["type"]; self.spilled = self.powered = False   # one of the values of this statement has something past its width
         if t.startswith("ASSIGN") and "rhsp" in n:
             left, right = n["lhsp"][0], n["rhsp"][0]; self.target = next((x["varp"] for x in T.walk(left) if x["type"] == "VARREF"), None); self.reads(n, right); v = self.value(right)
             if left["type"] in ("WORDSEL", "ARRAYSEL"): self.need(left, self.value(left["bitp"][0]), 32, True)

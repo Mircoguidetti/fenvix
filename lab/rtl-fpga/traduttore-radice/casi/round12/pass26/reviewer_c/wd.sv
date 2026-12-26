@@ -1,0 +1,24 @@
+module wd(input clk, input [7:0] a, input [63:0] b, input [127:0] c, input [255:0] d, input [6:0] k, output [7:0] y0, output [63:0] y1, output [63:0] y2, output [127:0] y3, output [127:0] y4, output [127:0] y5, output [127:0] y6, output [255:0] y7, output [255:0] y8, output [255:0] y9, output [127:0] y10, output [127:0] y11, output [0:0] y12, output [0:0] y13, output [7:0] y14, output [7:0] y15, output [255:0] y16, output [255:0] y17, output [255:0] y18, output [199:0] y19, output [127:0] y20, output [128:0] y21);
+assign y0 = d[k*2 +: 8];
+assign y1 = d[{k[1:0], 6'b0} +: 64];
+assign y2 = d[k +: 64];
+assign y3 = d[k -: 128] ;
+assign y4 = c << k;
+assign y5 = c >> k;
+assign y6 = $signed(c) >>> k;
+assign y7 = {c, c} * d[127:0];
+assign y8 = d - {c, b, b};
+assign y9 = d >> {k, 1'b1};
+assign y10 = c / b;
+assign y11 = c % {b, a};
+assign y12 = c > d[127:0];
+assign y13 = d == {c, c};
+assign y14 = $countones(d);
+assign y15 = $clog2(c);
+assign y16 = {32{a}};
+assign y17 = {<<8{d}};
+assign y18 = {<<{d}};
+assign y19 = {<<24{d[199:0]}};
+assign y20 = b[0] ? c : ~c;
+assign y21 = {1'b0, c} + {1'b0, d[127:0]};
+endmodule

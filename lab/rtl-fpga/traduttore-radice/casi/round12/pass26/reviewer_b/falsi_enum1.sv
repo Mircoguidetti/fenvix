@@ -1,0 +1,1 @@
+module enum1(input clk, input [15:0] a, output [7:0] y); parameter N = 16; typedef enum logic [7:0] {IDLE = 0, LAST = $bits(a), CW = $clog2(N)} e_t; e_t s; assign s = a[0] ? LAST : CW; assign y = s; endmodule

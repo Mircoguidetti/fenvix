@@ -1,0 +1,2 @@
+//C clk=2
+module dw(input clk, input [15:0] a, output logic [15:0] y, output logic [4:0] n); always_comb begin int i; i = 0; n = 0; do begin n += a[i]; i++; end while (i < 16); y = a; repeat (4) y = {y[0] ^ y[2] ^ y[3] ^ y[5], y[15:1]}; for (int k = 0, m = 15; k < m; k++, m--) if (a[k] == a[m]) y[k] ^= 1; begin : bl for (int k = 0; k < 16; k++) begin if (y[k]) disable bl; y[k] = 1; end end end endmodule

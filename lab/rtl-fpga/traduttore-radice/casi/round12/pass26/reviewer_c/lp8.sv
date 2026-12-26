@@ -1,0 +1,1 @@
+module lp8(input clk, en, input [7:0] a, output logic [7:0] q, r); logic [7:0] m [4]; always @(posedge en) m[a[1:0]] <= a; always @(posedge clk iff m[a[3:2]][0]) q <= m[a[5:4]]; logic [7:0] c; always @(posedge clk iff en) begin c = c + 1; if (c[0]) r <= c; end endmodule

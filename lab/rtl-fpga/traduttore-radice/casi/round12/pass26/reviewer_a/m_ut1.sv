@@ -1,0 +1,1 @@
+module ut1(input clk, input [7:0] a, output logic [7:0] q); timeunit 1ns; timeprecision 1ps; wire logic [7:0] w = a + 1; var logic [7:0] v; always_ff @(posedge clk) begin v <= w; q <= v; end final $display("bye"); endmodule

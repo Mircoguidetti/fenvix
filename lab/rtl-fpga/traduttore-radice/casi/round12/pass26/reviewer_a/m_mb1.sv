@@ -1,0 +1,1 @@
+module mb1(input clk, input [3:0] be, input [4:0] wa, ra, input [31:0] d, output logic [31:0] q); (* ram_style = "block" *) reg [31:0] m [0:31]; integer i; always @(posedge clk) begin for (i = 0; i < 4; i = i + 1) if (be[i]) m[wa][8*i +: 8] <= d[8*i +: 8]; q <= m[ra]; end endmodule

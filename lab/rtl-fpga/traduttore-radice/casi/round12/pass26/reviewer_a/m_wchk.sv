@@ -1,0 +1,1 @@
+module wchk(input clk, input [2:0] n, input [1:0][3:0] d, output logic [1:0][5:0][3:0] v); for (genvar g = 0; g < 2; g++) always_ff @(posedge clk) case (n) 3'd0, 3'd1, 3'd2, 3'd3, 3'd4, 3'd5: v[g][n] <= d[g]; default: ; endcase endmodule

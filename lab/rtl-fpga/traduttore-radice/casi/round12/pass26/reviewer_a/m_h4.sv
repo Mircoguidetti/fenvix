@@ -1,0 +1,1 @@
+module h4(input clk, input [2:0] s, input [7:0] a, b, output logic [7:0] q, r); always_ff @(posedge clk) begin case (s) 0: begin q[7:4] <= a[3:0]; r[0] <= b[7]; end 1: {q, r} <= {a, b}; 2: q[a[2:0]] <= b[0]; 3: r <= r << 1 | b[1]; 4: {r[3:0], q[7:6]} <= 6'(a); default: ; endcase end endmodule

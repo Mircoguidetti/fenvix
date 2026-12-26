@@ -360,3 +360,20 @@ round12/pass24/own/case_sign3.sv:t	Icarus: in a `case` that chooses the circuit 
 round12/pass24/own/case_sign4.sv:t	Icarus: in a `case` that chooses the circuit the expressions are not all made as wide as the widest one (12.5.1) before they are worked out
 round12/pass25/reviewer_a/q12/t1.sv:t1	not a difference: the circuit prints with $write just before the line of the bench, and the printed 1 is read as the first digit of the value
 round12/pass25/reviewer_c/s/s10.sv:top	Icarus: `int k;` inside the loop of an automatic function keeps the value of the turn before; it starts from 0 at each turn (6.21)
+giro8/b/gf/gf2002.sv:gf2002	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+giro8/b/bk/bk43.sv:bk43	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+giro8/b/gf/gf124.sv:gf124	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass13/reviewer_c/findings/a/b6.sv:b6	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+giro8/b/ck/ck249.sv:ck249	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass17/reviewer_a/x/s/t_5.sv:t_5	Icarus: -1 to a power below 0 on 64 bits is 0, the standard says 1 or -1 (table 11-4)
+round12/pass17/reviewer_b/b8.sv:c149bigconst	Icarus: a calculation on numbers without a size is not cut to 32 bits
+round12/pass12/reviewer_b/findings/fz_g3/c_520000136.sv:c_520000136	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass17/reviewer_a/M/hit.sv:hit	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+giro8/b/bk/bk24.sv:bk24	Icarus: the amount of a shift written as `<<=` or `>>>=` is not worked out on its own bits
+round12/pass11/reviewer_a/s/s09.sv:s09	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+giro8/b/ck/ck138.sv:ck138	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass17/reviewer_a/x/n/t_3.sv:t_3	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+giro8/a/b6/f12_const_reset.sv:f12_const_reset	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+giro8/b/ck/ck206.sv:ck206	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+giro8/b/gf/gf1077.sv:gf1077	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass12/reviewer_b/findings/fz_g3/c_520000199.sv:c_520000199	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose

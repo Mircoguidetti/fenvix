@@ -1,0 +1,1 @@
+module h14(input clk, input [4:0] a, input v, output logic [31:0] oh, output logic [4:0] enc); always_comb begin oh = '0; oh[a] = v; enc = '0; for (int i = 0; i < 32; i++) enc |= {5{oh[i]}} & 5'(i); end endmodule

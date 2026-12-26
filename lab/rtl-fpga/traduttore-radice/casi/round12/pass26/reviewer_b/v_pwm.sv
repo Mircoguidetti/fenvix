@@ -1,0 +1,2 @@
+//C clk=2 rst
+module pwm #(parameter N = 3, W = 8)(input clk, rst, input [N-1:0][W-1:0] duty, input [W-1:0] top, output logic [N-1:0] o, output logic sync); logic [W-1:0] c; logic up; always_ff @(posedge clk) if (rst) begin c <= '0; up <= 1; end else if (up) begin if (c >= top) up <= 0; else c <= c + 1; end else if (c == 0) up <= 1; else c <= c - 1; for (genvar i = 0; i < N; i++) begin : ch logic [W-1:0] sh; always_ff @(posedge clk) if (sync) sh <= duty[i]; assign o[i] = c < sh; end assign sync = c == 0 && !up; endmodule

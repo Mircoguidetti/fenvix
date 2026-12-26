@@ -1,0 +1,1 @@
+module h5(input clk, en, input [7:0] a, output logic [7:0] q); logic [7:0] s0, s1, s2; always_ff @(posedge clk) if (en) {s2, s1, s0} <= {s1, s0, a}; assign q = (s0 & s1) | (s1 & s2) | (s0 & s2); endmodule

@@ -1,0 +1,551 @@
+# 26th reading, reviewer A: every form in every place (before ||| inside; y the form, e the value of the standard)
+interface bus #(parameter int W = 8)(input logic clk); logic [W-1:0] d; logic v; logic r; modport s(output d, v, input r, clk); modport t(input d, v, clk, output r); function automatic logic go(); return v & r; endfunction endinterface
+module src(bus.s b, input [7:0] a); always_ff @(posedge b.clk) if (b.r) begin b.d <= a; b.v <= a[0]; end endmodule
+module snk(bus.t b, output logic [7:0] q); assign b.r = ~q[7] | ~b.v; always_ff @(posedge b.clk) if (b.go()) q <= q + b.d; endmodule
+module if1(input clk, input [7:0] a [2], output [7:0] q [2]); bus #(8) b [2] (clk); for (genvar g = 0; g < 2; g++) begin : l src u(b[g], a[g]); snk w(.b(b[g]), .q(q[g])); end endmodule
+package p; typedef struct packed {logic [2:0] op; logic signed [4:0] im;} ins_t; typedef enum logic [1:0] {IDLE, RUN, HALT} st_t; typedef struct {ins_t i; st_t s; logic [7:0] r [3];} full_t; endpackage
+module st1 import p::*; (input clk, rst, input ins_t in, output st_t s, output logic signed [7:0] acc); logic signed [7:0] r [3]; always_ff @(posedge clk) if (rst) begin s <= IDLE; r <= '{default: '0}; end else unique case (s) IDLE: if (in.op[0]) s <= RUN; RUN: begin r[in.op[1]] <= r[in.op[1]] + in.im; if (&in.op) s <= HALT; end HALT: s <= st_t'(in.im[1:0] & 2'b01); default: s <= IDLE; endcase assign acc = r[0] - r[1] + r[2]; endmodule
+module chk(input clk, input [3:0] q, output logic bad); always_ff @(posedge clk) bad <= q == 9; endmodule
+module dut(input clk, input [3:0] d, output logic [3:0] q); always_ff @(posedge clk) q <= q + d; endmodule
+module bd1(input clk, input [3:0] d, output [3:0] q, output b); dut u(.*); assign b = u.c.bad; endmodule
+bind dut chk c(.clk(clk), .q(q), .bad());
+module ar1(input clk, input [1:0] x, y, z, input [7:0] d, input we, output logic [7:0] q, output logic [31:0] row); logic [7:0] m [4][4][2]; always_ff @(posedge clk) begin if (we) m[x][y][z[0]] <= d; q <= m[y][x][z[1]]; end always_comb for (int k = 0; k < 4; k++) row[8*k +: 8] = m[x][k][0]; endmodule
+module ar2(input clk, input [1:0] x, y, input [7:0] d, input we, output logic [3:0][7:0] q); logic [3:0][7:0] m [4]; always_ff @(posedge clk) begin if (we) begin m[x][y] <= d; m[x][~y][3:0] <= d[7:4]; end end assign q = m[y]; endmodule
+module fsm1(input clk, rst_n, input a, b, c, output logic [2:0] o, output logic v); parameter S0 = 3'b001, S1 = 3'b010, S2 = 3'b100; reg [2:0] st, nx; always @(posedge clk or negedge rst_n) if (!rst_n) st <= S0; else st <= nx; always @(*) begin nx = st; v = 0; case (1'b1) st[0]: if (a) nx = S1; st[1]: begin v = b; if (b & c) nx = S2; else if (~a) nx = S0; end st[2]: if (c) nx = S0; endcase end assign o = st; endmodule
+module fifo1 #(parameter D = 5, W = 9)(input clk, rst, push, pop, input [W-1:0] d, output logic [W-1:0] q, output full, empty); localparam A = $clog2(D); logic [W-1:0] m [D]; logic [A-1:0] wp, rp; logic [A:0] n; assign full = n == D; assign empty = n == 0; always_ff @(posedge clk) if (rst) begin wp <= 0; rp <= 0; n <= 0; end else begin if (push && !full) begin m[wp] <= d; wp <= wp == D - 1 ? '0 : wp + 1'b1; end if (pop && !empty) rp <= rp == D - 1 ? '0 : rp + 1'b1; n <= n + (push && !full) - (pop && !empty); end assign q = m[rp]; endmodule
+module afifo(input wclk, rclk, rst, input we, re, input [7:0] d, output [7:0] q, output logic full, empty); logic [7:0] m [8]; logic [3:0] wb, wg, rb, rg, w1, w2, r1, r2; wire [3:0] wn = wb + (we & ~full), rn = rb + (re & ~empty); always_ff @(posedge wclk or posedge rst) if (rst) {wb, wg, r1, r2, full} <= 0; else begin wb <= wn; wg <= wn ^ (wn >> 1); {r2, r1} <= {r1, rg}; full <= (wn ^ (wn >> 1)) == {~r2[3:2], r2[1:0]}; end always_ff @(posedge rclk or posedge rst) if (rst) begin {rb, rg, w1, w2} <= 0; empty <= 1; end else begin rb <= rn; rg <= rn ^ (rn >> 1); {w2, w1} <= {w1, wg}; empty <= (rn ^ (rn >> 1)) == w2; end always_ff @(posedge wclk) if (we & ~full) m[wb[2:0]] <= d; assign q = m[rb[2:0]]; endmodule
+module cg(input clk, en, te, output g); logic l; always_latch if (!clk) l = en | te; assign g = clk & l; endmodule
+module icg1(input clk, en, te, input [7:0] d, output logic [7:0] q, p); wire g, h; cg u(clk, en, te, g); cg w(g, d[0], 1'b0, h); always_ff @(posedge g) q <= d; always_ff @(posedge h) p <= q; endmodule
+module div2(input clk, rst, input [3:0] d, output logic [3:0] q, output logic c2, c3); logic [1:0] n; always_ff @(posedge clk or posedge rst) if (rst) c2 <= 0; else c2 <= ~c2; always_ff @(posedge clk or posedge rst) if (rst) begin n <= 0; c3 <= 0; end else if (n == 2) begin n <= 0; c3 <= 1; end else begin n <= n + 1; c3 <= 0; end always_ff @(posedge c2) q <= q + d; endmodule
+module mx1(input clk, tck, sel, input [3:0] d, output logic [3:0] q); wire g = sel ? tck : clk; always_ff @(posedge g) q <= d + q; endmodule
+module tk1(input clk, input [7:0] a, output logic [7:0] q, r); logic [7:0] m; task automatic t(input [7:0] x, output [7:0] z, inout [7:0] w); z = x + w; w = w ^ x; endtask always_ff @(posedge clk) begin logic [7:0] k; k = q; t(a, m, k); q <= k; r <= m; end endmodule
+module st2(input clk, input [7:0] a, output logic [7:0] q); function [7:0] cnt(input [7:0] x); reg [7:0] tot; begin tot = x; repeat (3) tot = {tot[6:0], tot[7] ^ tot[2]}; cnt = tot; end endfunction always @(posedge clk) q <= cnt(a) ^ cnt(q); endmodule
+module un1(input clk, input [31:0] a, output logic [31:0] q); typedef union packed {logic [31:0] w; logic [3:0][7:0] b; struct packed {logic [15:0] h; logic signed [15:0] l;} s;} u_t; u_t u; always_ff @(posedge clk) begin u.w <= a; if (a[0]) u.b[a[2:1]] <= 8'h5a; if (a[3]) u.s.l <= -u.s.l; end assign q = u; endmodule
+module buf1(inout [7:0] io, input oe, input [7:0] d, output [7:0] q); assign io = oe ? d : 8'bz; assign q = io; endmodule
+module tri1(input clk, input oe, input [7:0] a, b, output [7:0] x, y); wire [7:0] io; buf1 u(io, oe, a, x); buf1 w(io, ~oe, b, y); endmodule
+module cv1(input clk, input [3:0] a, output logic [3:0] q); covergroup cg @(posedge clk); coverpoint a; endgroup cg c = new; always_ff @(posedge clk) q <= a; endmodule
+module pr1(input clk, rst, input a, b, output logic q); property p; @(posedge clk) disable iff (rst) a |=> b; endproperty assert property (p) else $error("x"); cover property (p); sequence s; a ##1 b; endsequence always_ff @(posedge clk) q <= a & b; endmodule
+module es1(input clk, input [3:0] \a.b , output logic [3:0] \q[0] , output [3:0] \$x ); always_ff @(posedge clk) \q[0] <= \a.b + \q[0] ; assign \$x = ~\q[0] ; endmodule
+module nm1(input clk, input [3:0] a, output logic [3:0] q); module inner(input [3:0] x, output [3:0] y); assign y = x ^ 4'h9; endmodule wire [3:0] z; inner i(a, z); always_ff @(posedge clk) q <= z; endmodule
+module sw1(input clk, input [2:0] s, input [7:0] a, b, output logic [7:0] q); always_comb priority casez (s) 3'b1??: q = a; 3'b01?: q = b; 3'b001: q = a ^ b; default: q = 0; endcase endmodule
+module lf1 #(parameter N = 16, parameter logic [N-1:0] T = 16'hB400)(input clk, rst, output logic [N-1:0] q); always_ff @(posedge clk) if (rst) q <= '1; else q <= (q >> 1) ^ ({N{q[0]}} & T); endmodule
+module dly #(parameter N = 7)(input clk, input [3:0] d, output [3:0] q); logic [3:0] s [N:0]; always_comb s[0] = d; for (genvar g = 0; g < N; g++) always_ff @(posedge clk) s[g+1] <= s[g]; assign q = s[N]; endmodule
+module rom1(input clk, input [3:0] a, output logic [7:0] q); logic [7:0] m [0:15]; initial begin for (int i = 0; i < 16; i++) m[i] = 8'(i * i + 3); end always_ff @(posedge clk) q <= m[a]; endmodule
+module crc1(input clk, rst, input [7:0] d, input v, output logic [15:0] c); function automatic logic [15:0] nx(logic [15:0] c, logic [7:0] d); for (int i = 7; i >= 0; i--) c = {c[14:0], 1'b0} ^ ((c[15] ^ d[i]) ? 16'h1021 : 16'h0); return c; endfunction always_ff @(posedge clk) if (rst) c <= '1; else if (v) c <= nx(c, d); endmodule
+module mul1(input clk, input signed [15:0] a, b, output logic signed [31:0] p, output logic signed [39:0] acc); logic signed [15:0] x, y; always_ff @(posedge clk) begin x <= a; y <= b; p <= x * y; acc <= acc + p; end endmodule
+module sat1(input clk, input signed [7:0] a, b, output logic signed [7:0] q); wire signed [8:0] s = a + b; always_ff @(posedge clk) q <= s > 127 ? 8'sd127 : s < -128 ? -8'sd128 : s[7:0]; endmodule
+module up1(input clk, input [5:0] i, input [63:0] a, output logic [7:0] q, output logic [63:0] z); always_ff @(posedge clk) begin q <= a[i -: 8]; z[i +: 8] <= a[7:0]; end endmodule
+module mb1(input clk, input [3:0] be, input [4:0] wa, ra, input [31:0] d, output logic [31:0] q); (* ram_style = "block" *) reg [31:0] m [0:31]; integer i; always @(posedge clk) begin for (i = 0; i < 4; i = i + 1) if (be[i]) m[wa][8*i +: 8] <= d[8*i +: 8]; q <= m[ra]; end endmodule
+module mb2(input ca, cb, input wa, wb, input [3:0] aa, ab, input [7:0] da, db, output logic [7:0] qa, qb); reg [7:0] m [16]; always @(posedge ca) begin if (wa) m[aa] <= da; qa <= m[aa]; end always @(posedge cb) begin qb <= m[ab]; end endmodule
+module sr1(input s, r, output q, qn); nor (q, r, qn); nor (qn, s, q); endmodule
+module gn1 #(parameter int N = 5)(input [N-1:0] a, b, input ci, output [N-1:0] s, output co); wire [N:0] c; assign c[0] = ci; generate genvar i; for (i = 0; i < N; i = i + 1) begin : fa assign s[i] = a[i] ^ b[i] ^ c[i]; assign c[i+1] = (a[i] & b[i]) | (c[i] & (a[i] ^ b[i])); end endgenerate assign co = c[N]; endmodule
+module tree #(parameter int N = 8)(input [N-1:0] a, output y); if (N == 1) assign y = a[0]; else begin wire l, r; tree #(N/2) u(a[N/2-1:0], l); tree #(N - N/2) w(a[N-1:N/2], r); assign y = l ^ r; end endmodule
+module rec(input [12:0] a, output y); tree #(13) t(a, y); endmodule
+module dpi(input clk, input [7:0] a, output logic [7:0] q); import "DPI-C" function int foo(input int x); always_ff @(posedge clk) q <= a; endmodule
+module ut1(input clk, input [7:0] a, output logic [7:0] q); timeunit 1ns; timeprecision 1ps; wire logic [7:0] w = a + 1; var logic [7:0] v; always_ff @(posedge clk) begin v <= w; q <= v; end final $display("bye"); endmodule
+module ed1(input clk, rst, d, output logic p, n, e); logic l; always @(posedge clk, posedge rst) if (rst) l <= 1'b0; else l <= d; assign p = d & ~l, n = ~d & l, e = d ^ l; endmodule
+module deb(input clk, d, output logic q); logic [2:0] sh = '0; always @(posedge clk) begin sh = {sh[1:0], d}; if (&sh) q = 1; else if (~|sh) q = 0; end endmodule
+module neg(input clk, input [3:0] d, output logic [3:0] q, output [3:0] y); logic [3:0] p; always_ff @(negedge clk) p <= d; always_ff @(posedge clk) q <= p; assign y = clk ? q : p; endmodule
+module ddr(input clk, input d, output logic [1:0] q, output o); logic a, b; always_ff @(posedge clk) a <= d; always_ff @(negedge clk) b <= d; always_ff @(posedge clk) q <= {a, b}; assign o = clk ? a : b; endmodule
+module p1(input clk, input [1:0] a, input [3:0] d, output logic [15:0] q); logic [3:0][3:0] t; always_ff @(posedge clk) t[a][3] <= d[0]; assign q = t; endmodule
+module p2(input clk, input [1:0] a, input [3:0] d, output logic [15:0] q); logic [3:0][3:0] t; always_ff @(posedge clk) t[a][1:0] <= d[1:0]; assign q = t; endmodule
+module p3(input clk, input [1:0] a, input [3:0] d, output logic [15:0] q); logic [3:0][3:0] t; always_ff @(posedge clk) t[a] <= d; assign q = t; endmodule
+module p4(input clk, input [1:0] a, input [3:0] d, output logic [31:0] q); typedef struct packed {logic [3:0] tag; logic [3:0] len;} t_t; t_t [3:0] t; always_ff @(posedge clk) t[a].len <= d; assign q = t; endmodule
+module p5(input clk, input [1:0] a, b, input [3:0] d, output logic [15:0] q); logic [3:0][3:0] t; always_ff @(posedge clk) t[a][b] <= d[0]; assign q = t; endmodule
+module p6(input clk, input [1:0] a, input [3:0] d, output logic [15:0] q); logic [3:0][3:0] t; always_ff @(posedge clk) t[a][2:1] <= d[1:0]; assign q = t; endmodule
+module p7(input clk, input [2:0] a, input [3:0] d, output logic [63:0] q); logic [7:0][7:0] t; always_ff @(posedge clk) begin t[a][3:0] <= d; t[a][7] <= 1; end assign q = t; endmodule
+module p8(input clk, input [1:0] a, input [3:0] d, output logic [15:0] q); logic [3:0][3:0] t; always_comb begin t = '0; t[a][3] = d[0]; end always_ff @(posedge clk) q <= t; endmodule
+module p9(input clk, input [1:0] a, input [3:0] d, output logic [15:0] q); logic [3:0][3:0] t; always_ff @(posedge clk) begin t[2][a] <= d[0]; t[1][a[0]] <= d[1]; end assign q = t; endmodule
+module q1(input clk, input [1:0] a, input [15:0] d, output logic q); logic [3:0][3:0] t; always_ff @(posedge clk) t <= d; assign q = t[a][3]; endmodule
+module q2(input clk, input [1:0] a, input [15:0] d, output logic q); logic [3:0][3:0] t; always_ff @(posedge clk) t <= d; assign q = t[2][3]; endmodule
+module q3(input clk, input [1:0] a, input [15:0] d, output logic q); typedef struct packed {logic [3:0] tag; logic [3:0] len;} t_t; t_t [1:0] t; always_ff @(posedge clk) t <= d; assign q = t[a[0]].tag[3]; endmodule
+module lp1(input clk, rst, output [3:0] q); logic [3:0] m, s; always_latch if (!clk) m = rst ? 4'd0 : s + 4'd1; always_latch if (clk) s = m; assign q = s; endmodule
+module lp2(input clk, rst, input [3:0] d, output [3:0] q); logic [3:0] m, s; always_latch if (!clk) m = d; always_latch if (clk) s = m; assign q = s; endmodule
+module rf1(input clk, we, input [2:0] wa, ra, input [7:0] d, input sel, output logic [7:0] q, output par); logic [7:0][7:0] rf; always_ff @(posedge clk) if (we) begin rf[wa] <= d; rf[wa][7] <= ^d[6:0]; end always_ff @(posedge clk) q <= rf[ra]; assign par = rf[ra][7]; endmodule
+module sg1(input clk, input [1:0] a, input [15:0] d, output logic s, output logic [3:0] z); logic signed [3:0][3:0] t; always_ff @(posedge clk) t <= d; always_comb begin s = t[a][3]; z = {4{t[a][3]}}; end endmodule
+module g1a(input clk, input [2:0] n, input [1:0] d, output logic [1:0][4:0] v); for (genvar g = 0; g < 2; g++) always_ff @(posedge clk) if (n < 5) v[g][n] <= d[g]; endmodule
+module g1b(input clk, input [2:0] n, input [1:0] d, output logic [1:0][4:0] v); for (genvar g = 0; g < 2; g++) always_ff @(posedge clk) v[g][n] <= d[g]; endmodule
+module g1c(input clk, input [2:0] n, input [1:0] d, output logic [1:0][4:0] v); for (genvar g = 0; g < 2; g++) always_comb begin v[g] = '0; if (n < 5) v[g][n] = d[g]; end endmodule
+module g1d(input clk, input [2:0] n, input [1:0] d, output logic [1:0][4:0] v); for (genvar g = 0; g < 2; g++) always_comb begin v[g] = '0; for (int k = 0; k < 5; k++) if (n == k) v[g][k] = d[g]; end endmodule
+module g1e(input clk, input [2:0] n, input [7:0] d, output logic [2:0][5:0][7:0] v); for (genvar g = 0; g < 3; g++) always_ff @(posedge clk) if (n <= 5 && d[g]) v[g][n] <= d; endmodule
+module g1f(input clk, input [2:0] n, input [7:0] d, output logic [7:0] v [3][6]); for (genvar g = 0; g < 3; g++) always_ff @(posedge clk) if (n <= 5 && d[g]) v[g][n] <= d; endmodule
+module g1g(input clk, input rst, input [2:0] n, input [1:0] d, output logic [1:0][4:0] v); for (genvar g = 0; g < 2; g++) always_ff @(posedge clk) if (rst) v[g] <= '0; else if (n < 5) v[g][n] <= d[g]; endmodule
+module lane(input clk, input [2:0] n, input d, output logic [4:0] v); always_ff @(posedge clk) if (n < 5) v[n] <= d; endmodule
+module g1h(input clk, input [2:0] n, input [1:0] d, output logic [1:0][4:0] v); for (genvar g = 0; g < 2; g++) lane u(clk, n, d[g], v[g]); endmodule
+module g1i(input clk, input [2:0] n, input [1:0] d, output logic [1:0][4:0] v); always_ff @(posedge clk) for (int g = 0; g < 2; g++) if (n < 5) v[g][n] <= d[g]; endmodule
+module g1j(input clk, input [2:0] n, input [2:0] d, output logic [2:0][4:0] v); for (genvar g = 0; g < 3; g++) begin : l always_comb begin v[g] = '0; case (n) 0, 1, 2, 3, 4: v[g][n] = d[g]; default: ; endcase end end endmodule
+module g1k(input clk, input [2:0] n, input [2:0] d, output logic [2:0][4:0] v); for (genvar g = 0; g < 3; g++) begin : l assign v[g] = n < 5 ? 5'(d[g]) << n : '0; end endmodule
+module skid #(parameter W = 8)(input clk, rst, iv, output ir, input [W-1:0] id, output logic ov, input or_, output logic [W-1:0] od); logic bv; logic [W-1:0] bd; assign ir = !bv; always_ff @(posedge clk) if (rst) begin ov <= 0; bv <= 0; end else begin if (ir && iv && ov && !or_) begin bv <= 1; bd <= id; end else if (or_) bv <= 0; if (or_ || !ov) begin ov <= bv | iv; od <= bv ? bd : id; end end endmodule
+module bebank(input clk, input [3:0] be, input [3:0] a, input [31:0] d, output [31:0] q); logic [31:0] m [16]; for (genvar g = 0; g < 4; g++) always_ff @(posedge clk) if (be[g]) m[a][8*g +: 8] <= d[8*g +: 8]; assign q = m[a]; endmodule
+module bebank3(input clk, input [2:0] be, input [3:0] a, input [23:0] d, output [23:0] q); logic [2:0][7:0] m [12]; for (genvar g = 0; g < 3; g++) always_ff @(posedge clk) if (be[g]) m[a][g] <= d[8*g +: 8]; assign q = m[a]; endmodule
+module score(input clk, rst, input [4:0] s, c, input se, ce, output logic [31:0] b); always_ff @(posedge clk) if (rst) b <= 0; else begin if (ce) b[c] <= 0; if (se) b[s] <= 1; end endmodule
+module score20(input clk, rst, input [4:0] s, c, input se, ce, output logic [19:0] b); for (genvar g = 0; g < 20; g++) always_ff @(posedge clk) if (rst) b[g] <= 0; else if (se && s == g) b[g] <= 1; else if (ce && c == g) b[g] <= 0; endmodule
+module sarr(input clk, input [1:0] w, input [7:0] d, input v, output logic [35:0] q); typedef struct packed {logic v; logic [7:0] d;} e_t; e_t e [4]; for (genvar g = 0; g < 4; g++) begin always_ff @(posedge clk) e[g].v <= v && w == g; always_ff @(posedge clk) if (v && w == g) e[g].d <= d; assign q[9*g +: 9] = e[g]; end endmodule
+module sarrp(input clk, input [1:0] w, input [7:0] d, input v, output logic [35:0] q); typedef struct packed {logic v; logic [7:0] d;} e_t; e_t [3:0] e; for (genvar g = 0; g < 4; g++) begin always_ff @(posedge clk) e[g].v <= v && w == g; always_ff @(posedge clk) if (v) e[w].d[g +: 1] <= d[g]; end assign q = e; endmodule
+module crossb(input clk, input [2:0][1:0] sel, input [2:0][7:0] d, output logic [2:0][7:0] q); for (genvar g = 0; g < 3; g++) always_comb begin q[g] = '0; for (int k = 0; k < 3; k++) if (sel[g] == k) q[g] = d[k]; end endmodule
+module dmx(input clk, input [1:0] s, input v, input [7:0] d, output logic [3:0] vo, output logic [3:0][7:0] q); always_comb begin vo = '0; q = '{default: 'x}; vo[s] = v; q[s] = d; end endmodule
+module hist(input clk, rst, input [2:0] b, output logic [5:0][7:0] n); always_ff @(posedge clk) if (rst) n <= '0; else if (b < 6) n[b] <= n[b] + 1'b1; endmodule
+module vcs(input clk, rst, input [2:0][2:0] vc, input [2:0] inc, output logic [2:0][4:0][3:0] cr); for (genvar p = 0; p < 3; p++) begin : pp for (genvar v = 0; v < 5; v++) begin : vv always_ff @(posedge clk) if (rst) cr[p][v] <= 4'd8; else if (inc[p] && vc[p] == v) cr[p][v] <= cr[p][v] - 1; end end endmodule
+module vcs2(input clk, rst, input [2:0][2:0] vc, input [2:0] inc, output logic [2:0][4:0][3:0] cr); for (genvar p = 0; p < 3; p++) always_ff @(posedge clk) if (rst) cr[p] <= '0; else if (inc[p] && vc[p] < 5) cr[p][vc[p]] <= cr[p][vc[p]] + 1; endmodule
+module vcs3(input clk, rst, input [2:0][2:0] vc, input [2:0] inc, output logic [3:0] cr [3][5]); for (genvar p = 0; p < 3; p++) always_ff @(posedge clk) if (rst) for (int k = 0; k < 5; k++) cr[p][k] <= '0; else if (inc[p] && vc[p] < 5) cr[p][vc[p]] <= cr[p][vc[p]] + 1; endmodule
+module vcs4(input clk, rst, input [2:0] vc, input [1:0] inc, output logic [1:0][7:0] cr); for (genvar p = 0; p < 2; p++) always_ff @(posedge clk) if (rst) cr[p] <= '0; else if (inc[p]) cr[p][vc] <= ~cr[p][vc]; endmodule
+module wrdec(input clk, input [1:0] ra, rb, input wa, wb, input [7:0] da, db, output logic [7:0] r [3]); always_ff @(posedge clk) begin if (wa && ra != 3) r[ra] <= da; if (wb && rb != 3) r[rb] <= db; end endmodule
+module axil(input clk, rst_n, input awv, wv, input [3:0] aw, input [31:0] wd, input [3:0] ws, input br, output logic awr, wr, bv, output logic [31:0] r0, r1, r2); wire go = awv & wv & ~bv; assign awr = go; assign wr = go; logic [31:0] regs [3]; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin bv <= 0; regs <= '{default: 0}; end else begin if (go) begin bv <= 1; for (int k = 0; k < 4; k++) if (ws[k] && aw[3:2] < 3) regs[aw[3:2]][8*k +: 8] <= wd[8*k +: 8]; end else if (br) bv <= 0; end assign {r0, r1, r2} = {regs[0], regs[1], regs[2]}; endmodule
+module tpram(input ca, cb, input wa, wb, input [3:0] aa, ab, input [7:0] da, db, output logic [7:0] qa, qb); reg [7:0] m [16]; always @(posedge ca) begin if (wa) m[aa] <= da; qa <= m[aa]; end always @(posedge cb) begin if (wb) m[ab] <= db; qb <= m[ab]; end endmodule
+module tpram1(input clk, input wa, wb, input [3:0] aa, ab, input [7:0] da, db, output logic [7:0] qa, qb); reg [7:0] m [16]; always @(posedge clk) begin if (wa) m[aa] <= da; qa <= m[aa]; end always @(posedge clk) begin if (wb) m[ab] <= db; qb <= m[ab]; end endmodule
+module psel(input clk, input [3:0] rq, output logic [3:0] g); always_comb begin g = '0; for (int k = 0; k < 4; k++) if (rq[k]) begin g[k] = 1; break; end end endmodule
+module rtask(input clk, rst, input [7:0] a, output logic [7:0] x, y); task rs; x <= 0; y <= 0; endtask task st(input [7:0] v); x <= v; y <= x; endtask always @(posedge clk) if (rst) rs; else st(a); endmodule
+module mrst(input clk, arst, srst, input [7:0] a, output logic [7:0] q); wire r = arst | srst; always_ff @(posedge clk or posedge r) if (r) q <= 8'h5a; else q <= q + a; endmodule
+module rsync(input clk, rst_n, input d, output logic q); logic [1:0] s; always_ff @(posedge clk or negedge rst_n) if (!rst_n) s <= 0; else s <= {s[0], 1'b1}; wire rn = s[1]; always_ff @(posedge clk or negedge rn) if (!rn) q <= 0; else q <= d; endmodule
+module chain0(input clk, input [7:0] d, output [7:0] q); logic [4:0][7:0] p; assign p[0] = d; for (genvar g = 1; g < 5; g++) always_ff @(posedge clk) p[g] <= p[g-1]; assign q = p[4]; endmodule
+module lpar(input clk, input [7:0] a, output logic [7:0] q); logic [7:0] n; always_comb begin n = q; if (a[0]) n[3:0] = a[7:4]; if (a[1]) n[7:4] = n[3:0]; end always_ff @(posedge clk) q <= n; endmodule
+module wchk(input clk, input [2:0] n, input [1:0][3:0] d, output logic [1:0][5:0][3:0] v); for (genvar g = 0; g < 2; g++) always_ff @(posedge clk) case (n) 3'd0, 3'd1, 3'd2, 3'd3, 3'd4, 3'd5: v[g][n] <= d[g]; default: ; endcase endmodule
+module ln1(input clk, rst, input [2:0] ix, input [3:0] v, input [7:0] d, output logic [3:0][5:0][7:0] b); for (genvar l = 0; l < 4; l++) begin : lane always_ff @(posedge clk) if (rst) b[l] <= '0; else if (v[l] && ix < 6) b[l][ix] <= d; end endmodule
+module ln2(input clk, rst, input [2:0] ix, input [3:0] v, output logic [3:0][5:0] b); for (genvar l = 0; l < 4; l++) begin : lane always_ff @(posedge clk) if (rst) b[l] <= '0; else if (v[l] && ix <= 5) b[l][ix] <= 1'b1; end endmodule
+module ln3(input clk, rst, input [1:0] ix, input [3:0] v, output logic [3:0][2:0] b); for (genvar l = 0; l < 4; l++) begin : lane always_ff @(posedge clk) if (rst) b[l] <= '0; else if (v[l] && ix != 3) b[l][ix] <= 1'b1; end endmodule
+module ln4(input clk, rst, input [2:0] ix, input [3:0] v, output logic [3:0][7:0] b); for (genvar l = 0; l < 4; l++) begin : lane always_ff @(posedge clk) if (rst) b[l] <= '0; else if (v[l]) b[l][ix] <= 1'b1; end endmodule
+module ln5(input clk, rst, input [3:0] v, output logic [3:0][4:0] b); for (genvar l = 0; l < 4; l++) begin : lane logic [2:0] p; always_ff @(posedge clk) if (rst) p <= 0; else if (v[l]) p <= p == 4 ? 3'd0 : p + 3'd1; always_ff @(posedge clk) if (rst) b[l] <= '0; else if (v[l]) b[l][p] <= ~b[l][p]; end endmodule
+module ln6(input clk, rst, input [2:0] ix, input [3:0] v, output logic [5:0] b [4]); for (genvar l = 0; l < 4; l++) begin : lane always_ff @(posedge clk) if (rst) b[l] <= '0; else if (v[l] && ix < 6) b[l][ix] <= 1'b1; end endmodule
+module ln7(input clk, rst, input [2:0] ix, input [3:0] v, input [7:0] d, output logic [7:0] b [4][6]); for (genvar l = 0; l < 4; l++) begin : lane always_ff @(posedge clk) if (rst) b[l] <= '{default: '0}; else if (v[l] && ix < 6) b[l][ix] <= d; end endmodule
+module ln8(input clk, rst, input [2:0] ix, input [3:0] v, input [7:0] d, output logic [31:0] o); for (genvar l = 0; l < 4; l++) begin : lane logic [7:0] m [6]; always_ff @(posedge clk) if (v[l] && ix < 6) m[ix] <= d; assign o[8*l +: 8] = m[ix < 6 ? ix : 0]; end endmodule
+module ln9(input clk, rst, input [3:0] v, input [7:0] d, input [2:0] r, output logic [7:0] o); logic [7:0] m [4][5]; for (genvar l = 0; l < 4; l++) begin : lane logic [2:0] p; always_ff @(posedge clk) if (rst) p <= 0; else if (v[l]) begin p <= p == 4 ? 3'd0 : p + 3'd1; m[l][p] <= d; end end assign o = m[r[1:0]][r]; endmodule
+package p; let mx(x, y = 3) = x > y ? x : y; let w = 8'd200 + 8'd100; endpackage
+module sub #(parameter logic [15:0] P = 1)(output [15:0] y); assign y = P; endmodule
+module le1(input clk, input [7:0] a, output logic [7:0] q, output [15:0] y, z); logic [7:0] mx, w [2]; always_comb mx = a + 1; for (genvar g = 0; g < 2; g++) always_ff @(posedge clk) w[g] <= mx + 8'(g); always_ff @(posedge clk) begin q <= w[a[0]]; end
+ sub u(y); defparam u.P = 16'd5; function automatic int f(int mx); f = mx * 2; endfunction localparam int K = f(4); sub #(.P(K)) v(z); endmodule
+let f(x) = x + 1;
+module le2(input clk, input [7:0] a, output logic [7:0] q, r); let g(x) = f(x) * 2; if (1) begin : b let g(x) = x - 1; always_ff @(posedge clk) q <= g(a); end always_ff @(posedge clk) begin r <= g(a); end endmodule
+module oth(input [7:0] a, output [7:0] y); function automatic logic [7:0] f(input logic [7:0] x); for (int i = 0; i < 3; i++) x = x ^ (x << 1); return x; endfunction localparam logic [7:0] T [2] = '{f(3), f(4)}; assign y = f(a) + T[a[0]]; endmodule
+module le3(input clk, input [7:0] a, output logic [7:0] q, output [7:0] y); oth o(a, y); always_ff @(posedge clk) q <= f(a); endmodule
+let st = 3;
+module le4(input clk, input [7:0] a, output logic [7:0] q, output [7:0] y); typedef struct packed {logic [3:0] st; logic [3:0] b;} s_t; s_t s; enum logic [1:0] {A, B = 2} st; always_ff @(posedge clk) begin s.st <= a[3:0]; s.b <= '{default: 1}; st <= st == A ? B : A; end assign y = {s.st, 4'(st)}; assign q = s; localparam s_t C = '{st: 5, b: 6}; wire [7:0] unused = C.st; endmodule
+package p; let en(x) = |x; endpackage
+module sb(input en, input [3:0] d, output [3:0] q); assign q = en ? d : 0; endmodule
+module le5(input clk, input en, input [3:0] d, output logic [3:0] q, output [3:0] z); import p::*; sb u(.en(en), .d, .q(z)); always_ff @(posedge clk) case (en) 1'b1: q <= d; default: q <= {4{en}}; endcase endmodule
+module le6(input clk, input [7:0] a, output logic [7:0] q); let cnt = $countones(a); let wide(int n) = {n{1'b1}}; let ok(v, r) = v && !r; always_ff @(posedge clk) if (ok(a[0], a[1])) q <= 8'(cnt); else q <= q + 1; endmodule
+interface ib(input clk); logic [7:0] d; let dbl = d * 2; endinterface
+module le7(input clk, input [7:0] a, output logic [7:0] q); ib i(clk); assign i.d = a; class c #(int W = 4); static function logic [7:0] g(logic [7:0] x); return x + W; endfunction endclass let sum(x) = c#(3)::g(x); always_ff @(posedge clk) q <= sum(i.d); endmodule
+module cpu8(input clk, rst, input [15:0] ir, input [7:0] din, output logic [7:0] pc, dout, output logic wr, output logic [7:0] ma); logic [7:0] r [8]; logic z, c; wire [3:0] op = ir[15:12]; wire [2:0] rd = ir[11:9], rs = ir[8:6]; wire [7:0] im = ir[7:0]; logic [8:0] res; always_comb begin res = '0; case (op) 4'd0: res = r[rd] + r[rs]; 4'd1: res = r[rd] - r[rs]; 4'd2: res = {1'b0, r[rd] & r[rs]}; 4'd3: res = {1'b0, r[rd] | r[rs]}; 4'd4: res = {r[rd], 1'b0}; 4'd5: res = {r[rd][0], 1'b0, r[rd][7:1]}; 4'd6: res = r[rd] + im + c; 4'd7: res = {1'b0, $signed(r[rd]) >>> r[rs][2:0]}; 4'd8: res = {8'd0, $signed(r[rd]) < $signed(r[rs])}; 4'd9: res = {1'b0, din}; default: res = r[rd]; endcase end always_ff @(posedge clk) if (rst) begin pc <= 0; z <= 0; c <= 0; wr <= 0; for (int i = 0; i < 8; i++) r[i] <= 0; end else begin wr <= 0; pc <= pc + 1; if (op < 10) begin r[rd] <= res[7:0]; z <= res[7:0] == 0; c <= res[8]; end else if (op == 10 && z) pc <= pc + {{4{im[3]}}, im[3:0]}; else if (op == 11) begin wr <= 1; ma <= r[rs]; dout <= r[rd]; end else if (op == 12) pc <= r[rd]; end endmodule
+module uart #(parameter DIV = 5)(input clk, rst_n, input [7:0] d, input go, output logic tx, output busy); typedef enum logic [1:0] {IDLE, START, DATA, STOP} s_t; s_t s; logic [$clog2(DIV)-1:0] n; logic [2:0] k; logic [7:0] sh; wire tick = n == DIV - 1; assign busy = s != IDLE; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin s <= IDLE; tx <= 1; n <= 0; k <= 0; end else begin n <= (s == IDLE || tick) ? '0 : n + 1'b1; unique case (s) IDLE: if (go) begin s <= START; sh <= d; tx <= 0; end START: if (tick) begin s <= DATA; tx <= sh[0]; k <= 0; end DATA: if (tick) begin sh <= sh >> 1; k <= k + 1; tx <= sh[1]; if (&k) begin s <= STOP; tx <= 1; end end STOP: if (tick) s <= IDLE; endcase end endmodule
+module spi(input clk, rst, input [7:0] d, input go, miso, output logic sck, mosi, cs, output logic [7:0] q); logic [3:0] n; logic [7:0] so, si; always_ff @(posedge clk) if (rst) begin sck <= 0; cs <= 1; n <= 0; end else if (cs) begin if (go) begin cs <= 0; so <= d; n <= 8; end end else begin sck <= ~sck; if (!sck) si <= {si[6:0], miso}; else begin so <= so << 1; n <= n - 1; if (n == 1) begin cs <= 1; q <= si; end end end assign mosi = so[7]; endmodule
+module spis(input clk, sck, cs, mosi, output miso, output logic [7:0] q, output logic v); logic [7:0] s; logic [2:0] n; logic d; always_ff @(posedge sck or posedge cs) if (cs) n <= 0; else n <= n + 1; always_ff @(posedge sck) s <= {s[6:0], mosi}; always_ff @(posedge sck) if (n == 7) d <= ~d; logic [2:0] y; always_ff @(posedge clk) begin y <= {y[1:0], d}; v <= y[2] ^ y[1]; if (y[2] ^ y[1]) q <= s; end logic o; always_ff @(negedge sck) o <= s[7]; assign miso = cs ? 1'b0 : o; endmodule
+module pwm(input clk, rst, input [3:0][7:0] duty, output logic [3:0] o); logic [7:0] c; always_ff @(posedge clk) c <= rst ? '0 : c + 1; for (genvar i = 0; i < 4; i++) begin : ch logic [7:0] d; always_ff @(posedge clk) begin if (c == '1) d <= duty[i]; o[i] <= c < d; end end endmodule
+module cache(input clk, rst, input req, we, input [11:0] a, input [31:0] wd, output logic hit, output logic [31:0] rd, output logic mreq, output logic [11:0] ma, input mv, input [31:0] md); logic [5:0] tag [16]; logic [15:0] v; logic [31:0] dat [16]; wire [3:0] ix = a[5:2]; wire [5:0] tg = a[11:6]; assign hit = req && v[ix] && tag[ix] == tg; assign rd = dat[ix]; always_ff @(posedge clk) if (rst) begin v <= '0; mreq <= 0; end else begin if (req && we && hit) dat[ix] <= wd; if (req && !hit && !mreq) begin mreq <= 1; ma <= a; end if (mreq && mv) begin mreq <= 0; v[ma[5:2]] <= 1; tag[ma[5:2]] <= ma[11:6]; dat[ma[5:2]] <= md; end end endmodule
+module fir #(parameter int N = 6, parameter logic signed [7:0] C [N] = '{-3, 7, 20, 20, 7, -3})(input clk, rst, input signed [7:0] x, output logic signed [18:0] y); logic signed [7:0] d [N]; logic signed [18:0] s; always_comb begin s = 0; for (int i = 0; i < N; i++) s += d[i] * C[i]; end always_ff @(posedge clk) if (rst) begin d <= '{default: '0}; y <= 0; end else begin d[0] <= x; for (int i = 1; i < N; i++) d[i] <= d[i-1]; y <= s; end endmodule
+module rra #(parameter N = 5)(input clk, rst, input [N-1:0] rq, input en, output logic [N-1:0] g); logic [N-1:0] mask; wire [N-1:0] mq = rq & mask; wire [N-1:0] mg = mq & -mq, ug = rq & -rq; assign g = |mq ? mg : ug; always_ff @(posedge clk) if (rst) mask <= '1; else if (en && |rq) mask <= ~((g - 1'b1) | g); endmodule
+module hammg(input clk, input [7:0] d, input [11:0] e, output logic [7:0] q, output logic err); function automatic logic [11:0] enc(input logic [7:0] d); logic [11:0] c; int j; c = '0; j = 0; for (int i = 1; i <= 12; i++) if ((i & (i - 1)) != 0) begin c[i-1] = d[j]; j++; end for (int p = 0; p < 4; p++) for (int i = 1; i <= 12; i++) if (i[p] && i != (1 << p)) c[(1 << p) - 1] ^= c[i-1]; return c; endfunction logic [11:0] w; logic [3:0] s; always_comb begin w = enc(d) ^ e; s = '0; for (int i = 1; i <= 12; i++) if (w[i-1]) s ^= 4'(i); err = |s; if (s != 0 && s <= 12) w[s-1] = ~w[s-1]; q = {w[11:8], w[6:4], w[2]}; end endmodule
+module bcdc(input clk, rst, en, output logic [11:0] q); always_ff @(posedge clk) if (rst) q <= '0; else if (en) begin if (q[3:0] == 9) begin q[3:0] <= 0; if (q[7:4] == 9) begin q[7:4] <= 0; q[11:8] <= q[11:8] == 9 ? 0 : q[11:8] + 1; end else q[7:4] <= q[7:4] + 1; end else q[3:0] <= q[3:0] + 1; end endmodule
+module vend(input clk, rst, input [1:0] coin, output logic open, output logic [1:0] chg); logic [2:0] t; always_ff @(posedge clk) if (rst) {t, open, chg} <= '0; else begin automatic logic [2:0] s = t + coin; open <= 0; chg <= 0; if (s >= 4) begin open <= 1; chg <= 2'(s - 4); t <= 0; end else t <= s; end endmodule
+module mswitch(input clk, ck2, sel, rst, input [3:0] d, output logic [3:0] q); logic a1, a2, b1, b2; always_ff @(posedge clk or posedge rst) if (rst) a1 <= 0; else a1 <= sel & ~b2; always_ff @(negedge clk or posedge rst) if (rst) a2 <= 0; else a2 <= a1; always_ff @(posedge ck2 or posedge rst) if (rst) b1 <= 0; else b1 <= ~sel & ~a2; always_ff @(negedge ck2 or posedge rst) if (rst) b2 <= 0; else b2 <= b1; wire g = (clk & a2) | (ck2 & b2); always_ff @(posedge g) q <= q + d; endmodule
+module pe(input clk, rst, input signed [7:0] a, b, output logic signed [7:0] ao, bo, output logic signed [19:0] c); always_ff @(posedge clk) if (rst) begin ao <= 0; bo <= 0; c <= 0; end else begin ao <= a; bo <= b; c <= c + a * b; end endmodule
+module systo(input clk, rst, input signed [2:0][7:0] a, b, output logic signed [2:0][2:0][19:0] c); wire signed [7:0] h [3][4]; wire signed [7:0] v [4][3]; for (genvar i = 0; i < 3; i++) begin : r assign h[i][0] = a[i]; assign v[0][i] = b[i]; for (genvar j = 0; j < 3; j++) begin : k pe u(clk, rst, h[i][j], v[i][j], h[i][j+1], v[i+1][j], c[i][j]); end end endmodule
+module tmr(input clk, load, input [15:0] v, input [2:0] ps, output logic irq); logic [15:0] c; logic [7:0] p; wire tk = p[ps]; logic tq; always_ff @(posedge clk) begin p <= p + 1; tq <= tk; if (load) c <= v; else if (tk & ~tq) c <= c == 0 ? v : c - 1; irq <= tk & ~tq & (c == 0); end endmodule
+module h1(input clk, input [3:0] a, input [7:0] d, output logic [31:0] q); typedef struct packed {logic valid; logic [2:0] id; logic [3:0] len;} hd_t; hd_t [3:0] t; always_ff @(posedge clk) begin t[a[1:0]].valid <= d[0]; t[a[1:0]].id <= d[3:1]; if (a[2]) t[a[1:0]].len[3] <= 1'b1; end assign q = t; endmodule
+module h2(input clk, rst, input [3:0] set, clr, output logic [3:0] f, output any); for (genvar i = 0; i < 4; i++) begin : g always_ff @(posedge clk or posedge rst) if (rst) f[i] <= 1'b0; else if (set[i]) f[i] <= 1'b1; else if (clr[i]) f[i] <= 1'b0; end assign any = |f; endmodule
+module h3(input clk, input [7:0] a, output logic [7:0] q, output logic v); logic [7:0] n; logic nv; always_comb begin n = 'x; nv = 0; if (a[0]) begin n = a; nv = 1; end end always_ff @(posedge clk) begin q <= nv ? n : q; v <= nv; end endmodule
+module h4(input clk, input [2:0] s, input [7:0] a, b, output logic [7:0] q, r); always_ff @(posedge clk) begin case (s) 0: begin q[7:4] <= a[3:0]; r[0] <= b[7]; end 1: {q, r} <= {a, b}; 2: q[a[2:0]] <= b[0]; 3: r <= r << 1 | b[1]; 4: {r[3:0], q[7:6]} <= 6'(a); default: ; endcase end endmodule
+module h5(input clk, en, input [7:0] a, output logic [7:0] q); logic [7:0] s0, s1, s2; always_ff @(posedge clk) if (en) {s2, s1, s0} <= {s1, s0, a}; assign q = (s0 & s1) | (s1 & s2) | (s0 & s2); endmodule
+module h6(input clk, input [1:0] a, input we, input [3:0] d, output logic [15:0] q); logic [3:0] m [4]; always_ff @(posedge clk) if (we) m[a] <= d; assign q = {m[3], m[2], m[1], m[0]}; endmodule
+module h7(input clk, input [2:0] wa, input we, input [3:0] d, output logic [3:0] q [6]); always_ff @(posedge clk) if (we) case (wa) 0: q[0] <= d; 1: q[1] <= d; 2: q[2] <= d; 3, 4: q[3] <= d; 5: q[4] <= d; default: q[5] <= d; endcase endmodule
+module h8(input clk, input a, b, output logic x, y); initial begin x = 0; y = 1; end always @(posedge clk) begin x <= #1 a; y <= #1 x ^ b; end endmodule
+module h9(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] t; always @(a or t) begin t = a + 1; y = t ^ 8'h55; end endmodule
+module h10(input clk, rst, input [7:0] a, output logic [7:0] y); logic [7:0] st [2:0]; integer i; always @(posedge clk) if (rst) for (i = 0; i <= 2; i = i + 1) st[i] <= 0; else begin st[0] <= a; for (i = 1; i <= 2; i = i + 1) st[i] <= st[i-1]; end assign y = st[2]; endmodule
+module h11(input clk, input [7:0] a, output logic [7:0] y, z); wire [7:0] w; assign w[3:0] = a[7:4]; assign w[7:4] = ~w[3:0]; always_comb begin y = w; y[0] = w[7]; end logic [7:0] k; always_comb k[3:0] = a[3:0]; always_ff @(posedge clk) z <= {4'd0, k[3:0]}; endmodule
+module h12(input clk, rst, input [7:0] a, output logic [7:0] y); logic [1:0][7:0] p; always_ff @(posedge clk) if (rst) p[1] <= 0; else p[1] <= p[0]; always_comb p[0] = a ^ 8'h3; assign y = p[1]; endmodule
+module h13(input clk, rst, input [3:0] a, output logic [3:0] o); struct packed {logic [3:0] c; logic [3:0] n;} s; assign s.n = s.c + a; always_ff @(posedge clk) if (rst) s.c <= 0; else s.c <= s.n; assign o = s.c; endmodule
+module h14(input clk, input [4:0] a, input v, output logic [31:0] oh, output logic [4:0] enc); always_comb begin oh = '0; oh[a] = v; enc = '0; for (int i = 0; i < 32; i++) enc |= {5{oh[i]}} & 5'(i); end endmodule
+module h15(input clk, rst, input wr, rd, input [7:0] d, output logic [7:0] q, output logic [3:0] n); logic [7:0] m [8]; always_ff @(posedge clk) if (rst) n <= 0; else case ({wr & ~n[3], rd & |n}) 2'b10: begin m[n[2:0]] <= d; n <= n + 1; end 2'b01: begin for (int i = 0; i < 7; i++) m[i] <= m[i+1]; n <= n - 1; end 2'b11: begin for (int i = 0; i < 7; i++) m[i] <= m[i+1]; m[3'(n - 1)] <= d; end default: ; endcase assign q = m[0]; endmodule
+module tap(input tck, clk, trst_n, tms, tdi, input [7:0] st, output logic tdo, output logic [7:0] ctl, output logic upd); typedef enum logic [2:0] {R, I, SD, CD, SH, E1, UD} s_t; s_t s; always_ff @(posedge tck or negedge trst_n) if (!trst_n) s <= R; else case (s) R: s <= tms ? R : I; I: s <= tms ? SD : I; SD: s <= tms ? R : CD; CD: s <= tms ? E1 : SH; SH: s <= tms ? E1 : SH; E1: s <= tms ? UD : SH; UD: s <= tms ? SD : I; default: s <= R; endcase logic [7:0] sr, ur; always_ff @(posedge tck) if (s == CD) sr <= st; else if (s == SH) sr <= {tdi, sr[7:1]}; always_ff @(negedge tck) begin tdo <= sr[0]; if (s == UD) ur <= sr; end logic [1:0] y; always_ff @(posedge clk) begin y <= {y[0], s == UD}; upd <= y[0] & ~y[1]; if (upd) ctl <= ur; end endmodule
+module rip(input clk, rst, output [3:0] q); logic [3:0] t; always_ff @(negedge clk or posedge rst) if (rst) t[0] <= 0; else t[0] <= ~t[0]; for (genvar i = 1; i < 4; i++) begin : g always_ff @(negedge t[i-1] or posedge rst) if (rst) t[i] <= 0; else t[i] <= ~t[i]; end assign q = t; endmodule
+module tf(input c, r, output logic q); always_ff @(negedge c or posedge r) if (r) q <= 0; else q <= ~q; endmodule
+module rip2(input clk, rst, output [3:0] q); wire a, b, c, d; tf u0(clk, rst, a), u1(a, rst, b), u2(b, rst, c), u3(c, rst, d); assign q = {d, c, b, a}; endmodule
+module orgate(input clk, en, input [3:0] d, output logic [3:0] q); logic l; always_latch if (clk) l = ~en; wire g = clk | l; always_ff @(posedge g) q <= q + d; endmodule
+module srff(input clk, s, r, d, output logic q); always_ff @(posedge clk or posedge r or posedge s) if (r) q <= 0; else if (s) q <= 1; else q <= d; endmodule
+module arstval(input clk, ld, input [3:0] d, output logic [3:0] q); always_ff @(posedge clk or posedge ld) if (ld) q <= d; else q <= q + 1; endmodule
+module bothe(input clk, input d, output o); logic p, n; always_ff @(posedge clk) p <= d ^ n; always_ff @(negedge clk) n <= d ^ p; assign o = p ^ n; endmodule
+module msl(input clk, input [3:0] d, output logic [3:0] q); logic [3:0] m; always_latch if (!clk) m = d; always_latch if (clk) q = m; endmodule
+module msl2(input clk, en, input [3:0] d, output logic [3:0] q, output logic [3:0] c); logic [3:0] m, s; always_latch if (!clk && en) m = d ^ s; always_latch if (clk) s = m; always_ff @(posedge clk) q <= s; always_ff @(negedge clk) c <= c + s; endmodule
+module rstx(input ca, cb, rst_n, input [3:0] d, output logic [3:0] qa, qb); logic [1:0] ra, rb; always_ff @(posedge ca or negedge rst_n) if (!rst_n) ra <= 0; else ra <= {ra[0], 1'b1}; always_ff @(posedge cb or negedge rst_n) if (!rst_n) rb <= 0; else rb <= {rb[0], 1'b1}; always_ff @(posedge ca or negedge ra[1]) if (!ra[1]) qa <= 1; else qa <= qa + d; always_ff @(posedge cb or negedge rb[1]) if (!rb[1]) qb <= 2; else qb <= qb + d; endmodule
+module tgs(input ca, cb, input p, input [7:0] d, output logic v, output logic [7:0] q); logic t; logic [7:0] h; always_ff @(posedge ca) if (p) begin t <= ~t; h <= d; end logic [2:0] s; always_ff @(posedge cb) begin s <= {s[1:0], t}; v <= s[2] ^ s[1]; if (s[2] ^ s[1]) q <= h; end endmodule
+module divn3(input clk, rst, output o); logic [1:0] p, n; logic a, b; always_ff @(posedge clk) if (rst) p <= 0; else p <= p == 2 ? 0 : p + 1; always_ff @(posedge clk) a <= p == 1; always_ff @(negedge clk) b <= a; assign o = a | b; endmodule
+module divuse(input clk, rst, input [3:0] d, output logic [3:0] q, r); logic [1:0] p; logic a, b; always_ff @(posedge clk) if (rst) p <= 0; else p <= p == 2 ? 0 : p + 1; always_ff @(posedge clk) a <= p == 1; always_ff @(negedge clk) b <= a; wire o = a | b; always_ff @(posedge o) q <= q + d; always_ff @(negedge o) r <= q; endmodule
+module memlat(input clk, input we, input [1:0] wa, ra, input [3:0] d, output [3:0] q); logic [3:0] m [4]; logic wl; logic [1:0] al; logic [3:0] dl; always_ff @(posedge clk) begin wl <= we; al <= wa; dl <= d; end always_latch if (!clk && wl) m[al] = dl; assign q = m[ra]; endmodule
+module scan(input clk, se, si, input [3:0] d, output logic [3:0] q, output so); always_ff @(posedge clk) q <= se ? {q[2:0], si} : d; logic lk; always_latch if (!clk) lk = q[3]; assign so = lk; endmodule
+module h1a(input clk, input [1:0] a, input [3:0] d, output logic [31:0] q); typedef struct packed {logic [3:0] tag; logic [3:0] len;} t_t; t_t [3:0] t; always_ff @(posedge clk) begin t[a] <= {d, d}; t[a].len[3] <= 1'b1; end assign q = t; endmodule
+module h1b(input clk, input [1:0] a, input [3:0] d, output logic [31:0] q); typedef struct packed {logic [3:0] tag; logic [3:0] len;} t_t; t_t [3:0] t; always_ff @(posedge clk) begin t[a] <= {d, d}; t[a].len[2] <= 1'b1; end assign q = t; endmodule
+module h1c(input clk, input [1:0] a, input [3:0] d, output logic [15:0] q); logic [3:0][3:0] t; always_ff @(posedge clk) begin t[a] <= d; t[a][3] <= 1'b1; end assign q = t; endmodule
+module h1d(input clk, input [1:0] a, input [3:0] d, output logic [31:0] q); typedef struct packed {logic v; logic [6:0] len;} t_t; t_t t [4]; always_ff @(posedge clk) begin t[a].len <= 7'(d); t[a].len[6] <= 1'b1; end assign q = {t[0], t[1], t[2], t[3]}; endmodule
+class c@ #(int W = 4, type T = logic [W-1:0], type U = T); static function int f(); return $bits(U); endfunction endclass ||| assign y = c@#(8)::f(); assign e = 8;
+class c@ #(int W = 4, type T = logic [W-1:0], type U = T); static function int f(); return $bits(U); endfunction endclass ||| assign y = c@#(.T(logic [6:0]))::f(); assign e = 7;
+class c@ #(type T = logic [3:0], type U = T); static function int f(); return $bits(U); endfunction endclass ||| assign y = c@#(logic [7:0])::f(); assign e = 8;
+class c@ #(type T = logic [3:0], type U = struct packed {T p; logic q;}); static function int f(); return $bits(U); endfunction endclass ||| assign y = c@#(logic [7:0])::f(); assign e = 9;
+class c@ #(type T = logic [3:0], int W = $bits(T)); static function int f(); return W; endfunction endclass ||| assign y = c@#(logic [7:0])::f(); assign e = 8;
+class c@ #(type T = logic [3:0], int W = $bits(T), type U = logic [W-1:0]); static function int f(); return $bits(U); endfunction endclass ||| assign y = c@#(logic [7:0])::f(); assign e = 8;
+class c@ #(type T = logic [3:0]); typedef struct packed {T p; logic q;} U; static function int f(); return $bits(U); endfunction endclass ||| assign y = c@#(logic [7:0])::f(); assign e = 9;
+class c@ #(type T = logic [3:0]); localparam type U = T; static function int f(); return $bits(U); endfunction endclass ||| assign y = c@#(logic [7:0])::f(); assign e = 8;
+class c@ #(int W = 4, type T = logic [W-1:0]); static function T f(T x); return x + 1; endfunction endclass module w@ #(int K = 4)(input [15:0] a, output [15:0] y); assign y = c@#(K)::f(a); endmodule ||| w@ #(8) u(a, y); assign e = 8'(a + 1);
+class c@ #(int W = 4, type T = logic [W-1:0]); static function T f(T x); return x + 1; endfunction endclass class d@ #(int K = 4); static function int g(int x); return c@#(K)::f(x); endfunction endclass ||| assign y = d@#(8)::g(a); assign e = 8'(a + 1);
+class c@ #(int W = 4, type T = logic [W-1:0]); static function int f(); return $bits(T); endfunction endclass class d@ #(int K = 4) extends c@ #(K); endclass ||| assign y = d@#(8)::f(); assign e = 8;
+module w@ #(int W = 4, type T = logic [W-1:0], type U = T)(output [15:0] y); assign y = $bits(U); endmodule ||| w@ #(8) u(y); assign e = 8;
+module w@ #(type T = logic [3:0], type U = T)(output [15:0] y); assign y = $bits(U); endmodule ||| w@ #(logic [7:0]) u(y); assign e = 8;
+module w@ #(type T = logic [3:0], type U = T, int W = $bits(U))(output [15:0] y); assign y = W; endmodule ||| w@ #(.T(logic [7:0])) u(y); assign e = 8;
+module w@ #(int W = 4, type T = logic [W-1:0])(output [15:0] y); assign y = $bits(T); endmodule ||| w@ u(y); defparam u.W = 8; assign e = 8;
+interface w@ #(int W = 4, type T = logic [W-1:0], type U = T); U v; assign v = '1; endinterface ||| w@ #(8) u(); assign y = u.v; assign e = 255;
+class c@ #(int W = 4); typedef logic [W-1:0] T; static function int f(); return $bits(T); endfunction endclass ||| assign y = $bits(c@#(8)::T); assign e = 8;
+class c@ #(int W = 4, type T = logic [W-1:0]); typedef T Q; endclass ||| c@#(8)::Q v; assign v = '1; assign y = v; assign e = 255;
+class c@ #(int W = 4, type T = logic [W-1:0]); typedef T Q; endclass ||| typedef c@#(8) z; z::Q v; assign v = '1; assign y = v; assign e = 255;
+class c@ #(int W = 4, type T = logic [W-1:0]); typedef T Q; endclass module w@ #(type T = int)(output [15:0] y); assign y = $bits(T); endmodule ||| w@ #(c@#(8)::Q) u(y); assign e = 8;
+class c@ #(int W = 4, int K = W * 2, type T = logic [K-1:0]); static function int f(); return $bits(T); endfunction endclass ||| assign y = c@#(8)::f(); assign e = 16;
+class c@ #(int W = 4, type T = logic [W-1:0]); static function int f(); return $bits(T); endfunction endclass ||| assign y = c@#(4)::f(); assign e = 4;
+class c@ #(int W = 4, type T = logic [W-1:0]); static function int f(); return $bits(T); endfunction endclass ||| assign y = c@#()::f(); assign e = 4;
+class c@ #(int W = 4, type T = logic [W-1:0]); static function int f(); return $bits(T); endfunction endclass ||| assign y = c@#(8, byte)::f() + c@#(3, int)::f(); assign e = 40;
+parameter int G@ = 6; class c@ #(int W = G@, type T = logic [W-1:0]); static function int f(); return $bits(T); endfunction endclass ||| assign y = c@#(8)::f(); assign e = 8;
+class c@ #(int W = 4); localparam int L = W + 1; static function int f(); logic [L-1:0] q; q = '1; return q; endfunction endclass ||| assign y = c@#(8)::f(); assign e = 511;
+class c@ #(int W = 4); localparam int L = W + 1; enum logic [L-1:0] {A = L} q; static function int f(); return A; endfunction endclass ||| assign y = c@#(8)::f(); assign e = 9;
+logic signed [1:0][7:0] v; assign v = {s,8'h1}; localparam logic signed [1:0][7:0] P = 16'h8001; wire [23:0] z = P[1:0]; assign y = z[23:16]; assign e = 0;
+localparam logic signed [1:0][7:0] P = 16'h8001; assign y = P[1:0] < 0; assign e = 0;
+localparam logic signed [1:0][7:0] P = 16'h8001; if (P[1:0] < 0) assign y = 1; else assign y = 2; assign e = 2;
+localparam logic signed [1:0][7:0] P = 16'h8001; localparam logic [23:0] Q = P[1:0]; assign y = Q >> 8; assign e = 16'h80;
+localparam logic signed [1:0][7:0] P = 16'h8001; localparam Q = P[1:0]; assign y = Q < 0; assign e = 0;
+localparam logic signed [1:0][7:0] P = 16'h8001; localparam Q = P[1:0]; assign y = Q >>> 4; assign e = 16'h800;
+logic signed [1:0][3:0] v; assign v = s; assign y = v[1:0]; assign e = {8'h0, s};
+logic signed [1:0][3:0] v; assign v = s; assign y = v[1:0] >>> 1; assign e = {8'h0, s} >> 1;
+logic signed [1:0][3:0] v; assign v = s; always_comb case (v[1:0]) -1: y = 1; default: y = 0; endcase assign e = 0;
+logic signed [1:0][3:0] v; assign v = s; assign y = v[1:0] inside {[-5:5]}; assign e = 1'b0;
+logic signed [1:0][3:0] v; assign v = s; assign y = c ? v[1:0] : 16'sd1; assign e = c ? {8'h0, s} : 1;
+logic signed [1:0][3:0] v; assign v = s; function automatic logic [15:0] f(input logic [15:0] x); return x; endfunction assign y = f(v[1:0]); assign e = {8'h0, s};
+logic signed [1:0][3:0] v; assign v = s; assign y = 16'(v[1:0]); assign e = {8'h0, s};
+logic signed [1:0][3:0] v; assign v = s; assign y = int'(v[1:0]) >>> 1; assign e = {8'h0, s} >> 1;
+logic signed [1:0][3:0] v; assign v = s; localparam Z = $bits(v[1:0]); wire [2:0] sh = 1; assign y = (v[1:0] ** 2); assign e = {8'h0, s} * {8'h0, s};
+logic signed [1:0][3:0] v; assign v = s; assign y = v[1:0] / 3; assign e = {8'h0, s} / 3;
+logic signed [1:0][3:0] v; assign v = s; assign y = v[1:0] * 3; assign e = {8'h0, s} * 3;
+logic signed [1:0][3:0] v; assign v = s; assign y = -v[1:0]; assign e = -{8'h0, s};
+logic signed [1:0][3:0] v; assign v = s; assign y = v[1:0] + 8'sd1; assign e = {8'h0, s} + 1;
+logic signed [1:0][3:0] v; assign v = s; module_dummy: assert property (@(posedge c) 1); assign y = v[1:0]; assign e = {8'h0, s};
+typedef struct packed {logic signed [1:0][3:0] v; logic q;} b@; b@ v; assign v = {s, c}; assign y = v.v[1:0]; assign e = {8'h0, s};
+logic signed [1:0][3:0] v [2]; assign v[0] = s; assign v[1] = 0; assign y = v[n[0]][1:0]; assign e = n[0] ? 0 : {8'h0, s};
+logic signed [1:0][1:0][3:0] v; assign v = {s, s}; assign y = v[1][1:0]; assign e = {8'h0, s};
+logic signed [0:1][3:0] v; assign v = s; assign y = v[0:1]; assign e = {8'h0, s};
+typedef logic signed [1:0][3:0] b@; function automatic logic [15:0] f(input b@ v); return v[1:0]; endfunction assign y = f(s); assign e = {8'h0, s};
+typedef logic signed [1:0][3:0] b@; function automatic logic [15:0] f(input b@ v); return v[1:0]; endfunction localparam Q = f(8'h81); assign y = Q; assign e = 16'h81;
+typedef logic signed [1:0][3:0] b@; function automatic logic [15:0] f(input b@ v); return v[1:0] < 0; endfunction localparam Q = f(8'h81); assign y = Q; assign e = 0;
+module w@ (input [15:0] v, output [15:0] y); assign y = v; endmodule ||| logic signed [1:0][3:0] v; assign v = s; w@ u(v[1:0], y); assign e = {8'h0, s};
+package pk@; let K = 8'd3; endpackage module m@ #(parameter logic [15:0] P = 1)(output [15:0] y); assign y = P; endmodule ||| localparam logic [7:0] K = 200; m@ #(.P(K + 8'd100)) u(y); assign e = 300;
+module m@ #(parameter logic [15:0] P = 1)(output [15:0] y); assign y = P; endmodule ||| localparam logic [7:0] K2 = 200; m@ #(.P(K2 + 8'd100)) u(y); assign e = 300;
+package pk@; let f3(x) = 8'd1; endpackage module m@ #(parameter logic [15:0] P = 1)(output [15:0] y); assign y = P; endmodule ||| function automatic logic [7:0] f3(input int x); return 200; endfunction m@ #(.P(f3(1) + 8'd100)) u(y); assign e = 300;
+module h@(output y); let K4 = 8'd3; assign y = K4 == 3; endmodule module m@ #(parameter logic [15:0] P = 1)(output [15:0] y); assign y = P; endmodule ||| wire q; h@ i1(q); localparam logic [7:0] K4 = 200; m@ #(.P(K4 + 8'd100)) u(y); assign e = 300;
+package pk@; let K5 = 1; endpackage ||| localparam logic signed [7:0] K5 = -40; enum logic [15:0] {T = K5} q; assign y = T; assign e = 16'hffd8;
+package pk@; let K6 = 1; endpackage ||| localparam logic signed [7:0] K6 = -8'sd3; localparam logic [15:0] U = 16'd1 + K6 ** 2; assign y = U; assign e = 16'(1 + 253 * 253);
+package pk@; let K7 = 1; endpackage ||| localparam logic signed [7:0] K7 = -8'sd4; localparam logic [15:0] U = 16'd1 + 16'(K7 >>> 1); if (U == 16'hffff) assign y = 1; else assign y = 2; assign e = 1;
+logic [3:0][3:0] v; always_comb begin v = 0; v[2][6 +: 2] = i[1:0]; end assign y = v; assign e = 0;
+module z@(input [1:0] i, output logic [3:0][3:0] v); parameter G = 0; always_comb begin v = 0; v[G][G * 3 +: 2] = i; end endmodule ||| wire [15:0] p [4]; for (genvar g = 0; g < 4; g++) begin : l z@ #(g) u(i[1:0], p[g]); end assign y = p[2]; assign e = 0;
+module z@(input [1:0] i, input [2:0] n, output logic [3:0][3:0] v); parameter G = 0; always_comb begin v = 0; for (int k = 0; k < 2; k++) v[G][G * 3 + k] = i[k]; end endmodule ||| wire [15:0] p [4]; for (genvar g = 0; g < 4; g++) begin : l z@ #(g) u(i[1:0], n, p[g]); end assign y = p[2]; assign e = 0;
+module z@(input [1:0] i, input [2:0] n, output logic [79:0] v); parameter G = 0; typedef struct packed {logic [3:0] a; logic [4:0] q; logic [6:0] b;} s_t; s_t [4:0] w; always_comb begin w = 0; for (int k = 0; k < 2; k++) w[G].q[G * 3 + k] = i[k]; end assign v = w; endmodule ||| wire [79:0] p [4]; for (genvar g = 0; g < 4; g++) begin : l z@ #(g) u(i[1:0], n, p[g]); end assign y = p[2][47:32]; assign e = 0;
+module z@(input [1:0] i, input [2:0] n, output logic [79:0] v); parameter G = 0; typedef struct packed {logic [3:0] a; logic [4:0] q; logic [6:0] b;} s_t; s_t [4:0] w; always_comb begin w = 0; w[G].q[G * 3 +: 2] = i; end assign v = w; endmodule ||| wire [79:0] p [4]; for (genvar g = 0; g < 4; g++) begin : l z@ #(g) u(i[1:0], n, p[g]); end assign y = p[2][47:32]; assign e = 0;
+module z@(input [1:0] i, input [2:0] n, output logic [79:0] v); parameter G = 0; typedef struct packed {logic [3:0] a; logic [4:0] q; logic [6:0] b;} s_t; s_t [4:0] w; always_comb begin w = 0; w[G].b[G * 8 +: 2] = i; end assign v = w; endmodule ||| wire [79:0] p [4]; for (genvar g = 0; g < 4; g++) begin : l z@ #(g) u(i[1:0], n, p[g]); end assign y = p[1][31:16]; assign e = 0;
+logic [1:0][19:0] w; always_comb begin w = 0; w[0][n * 3 +: 8] = 8'hff; end assign y = w[0][19:4]; assign e = 20'(8'hff << n * 3) >> 4;
+logic [15:0] v; always_comb begin v = a; {v[3:0], v[15:12]} = {v[15:12], v[3:0]}; y = v; end assign e = {a[3:0], a[11:4], a[15:12]};
+logic [15:0] v; always_comb begin v = a; v[n +: 4] = i; y = v; end assign e = (a & ~(16'hf << n)) | 16'(i) << n;
+logic [15:0] v; always_comb begin v = a; v[n + 8 -: 4] = i; y = v; end assign e = (a & ~(16'hf << (n + 5))) | 16'(i) << (n + 5);
+logic [15:0] v; always_comb begin v = a; for (int k = 0; k < 16; k += 4) v[k +: 4] = v[k +: 4] + i; y = v; end assign e = {4'(a[15:12] + i), 4'(a[11:8] + i), 4'(a[7:4] + i), 4'(a[3:0] + i)};
+logic [3:0] v [4]; always_comb begin v = '{4{i}}; v[n[1:0]] = 4'd9; {v[0], v[1]} = {v[1], v[0]}; y = {v[0], v[1], v[2], v[3]}; end assign e = {n[1:0] == 1 ? 4'd9 : i, n[1:0] == 0 ? 4'd9 : i, n[1:0] == 2 ? 4'd9 : i, n[1:0] == 3 ? 4'd9 : i};
+function automatic void sw(ref logic [7:0] p, ref logic [7:0] q); logic [7:0] t; t = p; p = q; q = t; endfunction logic [7:0] p, q; always_comb begin p = a[7:0]; q = a[15:8]; sw(p, q); y = {q, p}; end assign e = {a[7:0], a[15:8]};
+function automatic void st(output logic [3:0] p, input logic [3:0] q); p = q + 1; endfunction logic [15:0] v; always_comb begin v = a; st(v[7:4], i); y = v; end assign e = {a[15:8], 4'(i + 1), a[3:0]};
+typedef struct packed {logic [7:0] h; logic [7:0] l;} b@; function automatic b@ f(b@ x); x.h = x.h + x.l; return x; endfunction b@ v; assign v = f(a); assign y = v; assign e = {8'(a[15:8] + a[7:0]), a[7:0]};
+typedef struct packed {logic [7:0] h; logic [7:0] l;} b@; assign y = b@'(a).h; assign e = a[15:8];
+typedef struct packed {logic [3:0] k; logic [3:0] [2:0] z;} b@; b@ v; always_comb begin v = a; v.z[n[1:0]] = 3'd5; v.z[0][2] = c; y = v; end logic [15:0] w; always_comb begin w = a; w[n[1:0] * 3 +: 3] = 5; w[2] = c; end assign e = w;
+always_comb begin y = 0; for (int k = 0; k < 16; k++) begin if (a[k]) continue; if (k > 9) break; y[k] = 1; end end assign e = ~a & 16'h3ff;
+always_comb begin y = 0; begin : o for (int k = 0; k < 4; k++) for (int j = 0; j < 4; j++) begin if (a[k * 4 + j]) disable o; y = y + 1; end end end logic [15:0] w; always_comb begin w = 16; for (int k = 15; k >= 0; k--) if (a[k]) w = 16'(k); end assign e = w;
+function automatic int cl(input logic [15:0] x); cl = 16; for (int k = 0; k < 16; k++) if (x[k]) cl = 15 - k; endfunction assign y = cl(a); logic [15:0] w; always_comb begin w = 0; while (w < 16 && !a[15 - w]) w = w + 1; end assign e = w;
+function automatic int g(int x); return x < 2 ? x : g(x - 1) + g(x - 2); endfunction localparam int K = g(9); assign y = K; assign e = 34;
+wire [15:0] z = {<<{a}}; assign y = z; logic [15:0] w; always_comb for (int k = 0; k < 16; k++) w[k] = a[15 - k]; assign e = w;
+wire [15:0] z = {<<4{a}}; assign y = z; assign e = {a[3:0], a[7:4], a[11:8], a[15:12]};
+wire [15:0] z = {<<8{a}}; assign y = z; assign e = {a[7:0], a[15:8]};
+logic [7:0] p, q; assign {<<8{p, q}} = a; assign y = {p, q}; assign e = {a[7:0], a[15:8]};
+logic [7:0] p [2]; assign {>>{p}} = a; assign y = {p[0], p[1]}; assign e = a;
+assign y = a ? 16'd1 : 16'd2; assign e = a != 0 ? 1 : 2;
+assign y = !a; assign e = a == 0;
+assign y = ~|a + &a; assign e = (a == 0) + (a == 16'hffff);
+assign y = 16'(signed'(i)); assign e = {{12{i[3]}}, i};
+assign y = unsigned'(m) + 16'd0; assign e = {12'd0, m[3:0]};
+assign y = signed'({m, 1'b0}); assign e = {{11{m[3]}}, m, 1'b0};
+assign y = {m, m} >>> 1; assign e = {8'd0, m, m} >> 1;
+assign y = m <<< 2; assign e = {{12{m[3]}}, m} << 2;
+assign y = (m <<< 2) >>> 2; wire [15:0] w = {{12{m[3]}}, m}; assign e = w;
+assign y = -m; assign e = -{{12{m[3]}}, m};
+assign y = ~i; assign e = ~{12'd0, i};
+assign y = {~i}; assign e = {12'd0, ~i};
+assign y = i - n > 0; assign e = i != n;
+assign y = i - 4'd5 > 0; assign e = i != 5;
+assign y = {(i + i)} >> 1; assign e = i[2:0];
+assign y = i == m; assign e = i == {m[3:0]};
+assign y = s == m; assign e = s == {{4{m[3]}}, m};
+assign y = s == {m}; assign e = {s} == {4'd0, m[3:0]};
+assign y = s < i; assign e = {s} < {4'd0, i};
+assign y = s < $signed({1'b0, i}); assign e = s[7] || s[6:0] < i;
+assign y = c ? m : i; assign e = c ? {12'd0, m[3:0]} : i;
+assign y = c ? m : s; assign e = c ? {{12{m[3]}}, m} : {{8{s[7]}}, s};
+assign y = c ? m : 0; assign e = c ? {{12{m[3]}}, m} : 0;
+assign y = c ? m : 1'b0; assign e = c ? {12'd0, m[3:0]} : 0;
+assign y = c ? m : '0; assign e = c ? {12'd0, m[3:0]} : 0;
+assign y = $signed(c); assign e = {16{c}};
+assign y = 4'shf + 0; assign e = 16'hffff;
+assign y = 'hf_f + '1; assign e = 16'hfe;
+assign y = '1 >> 8; assign e = 16'hff;
+assign y = {2{'1}} + 0; assign e = 3;
+wire signed [15:0] z = a; assign y = z / -2; wire [15:0] w = z < 0 ? -z : z; assign e = z < 0 ? w >> 1 : -(w >> 1);
+wire signed [15:0] z = a; assign y = z >>> 3 << 3; assign e = a & 16'hfff8;
+always_comb case (m) -8, -7: y = 1; 5: y = 2; default: y = 3; endcase assign e = m[3:1] == 4 ? 1 : m == 5 ? 2 : 3;
+always_comb case (i) -8, -7: y = 1; 5: y = 2; default: y = 3; endcase assign e = i == 5 ? 2 : 3;
+always_comb casez ({i, c}) 5'b1??_?1: y = 1; 5'b?1??0: y = 2; default: y = 3; endcase assign e = i[3] && c ? 1 : i[2] && !c ? 2 : 3;
+always_comb casex (i) 4'b1xx0: y = 1; 4'bx1x1: y = 2; default: y = 3; endcase assign e = i[3] && !i[0] ? 1 : i[2] && i[0] ? 2 : 3;
+typedef struct packed {logic [3:0] k; logic [3:0] [2:0] z;} b@; b@ v; always_comb begin v = a; v.z[0][2] = c; end assign y = v; assign e = {a[15:3], c, a[1:0]};
+logic [3:0] [2:0] v; always_comb begin v = a; v[0][2] = c; end assign y = v; assign e = {4'd0, a[11:3], c, a[1:0]};
+logic [3:0] [2:0] v; always_comb begin v = a; v[1][2] = c; end assign y = v; assign e = {4'd0, a[11:6], c, a[4:0]};
+logic [3:0] [2:0] v; always_comb begin v = a; v[1][1] = c; end assign y = v; assign e = {4'd0, a[11:5], c, a[3:0]};
+logic [3:0] [2:0] v; always_comb begin v = a; v[1][2:1] = {c, c}; end assign y = v; assign e = {4'd0, a[11:6], c, c, a[3:0]};
+logic [3:0] [3:0] v; always_comb begin v = a; v[1][3] = c; end assign y = v; assign e = {a[15:8], c, a[6:0]};
+logic [1:0] [4:0] v; always_comb begin v = a; v[1][4] = c; end assign y = v; assign e = {6'd0, c, a[8:0]};
+logic [1:0] [4:0] v; always_comb begin v = a; v[1][3] = c; end assign y = v; assign e = {6'd0, a[9], c, a[7:0]};
+logic [1:0] [5:0] v; always_comb begin v = a; v[0][5] = c; end assign y = v; assign e = {4'd0, a[11:6], c, a[4:0]};
+typedef struct packed {logic [4:0] h; logic [2:0] l;} b@; b@ v; always_comb begin v = a; v.h[4] = c; end assign y = v; assign e = {8'd0, c, a[6:0]};
+typedef struct packed {logic [4:0] h; logic [2:0] l;} b@; b@ v; always_comb begin v = a; v.l[2] = c; end assign y = v; assign e = {8'd0, a[7:3], c, a[1:0]};
+logic [1:0] [4:0] v; logic r; always_comb begin v = 10'(a); end assign y = v[1][4]; assign e = a[9];
+let f@(x) = x inside {[-4:4]}; ||| always_comb if (f@(s)) y = 1; else y = 0; assign e = s >= -4 && s <= 4;
+let g@(x, w) = x + w; ||| assign y = g@(a, 1) >> 1; assign e = 17'(a + 1) >> 1;
+let p@(x) = x ** 2; ||| assign y = a + p@(s); assign e = a + {8'd0,s} * {8'd0,s};
+let p@(x) = 16'(x >>> 2); ||| assign y = a + p@(s); assign e = a + {{10{s[7]}}, s[7:2]};
+let p@(x) = 16'(x >>> 2); ||| wire [15:0] z [2]; assign z = '{a + p@(s), a}; assign y = z[0]; assign e = a + {{10{s[7]}}, s[7:2]};
+let q@(x, k) = !(x inside {k}); ||| assign y = q@(i, a[3:0]); assign e = i != a[3:0];
+let q@(x, k) = x == k; ||| always_comb if (q@(i, 4'b1x00)) y = 1; else y = 0; assign e = 0;
+let v@(x) = x[1:0]; ||| logic signed [1:0][3:0] v; assign v = s; assign y = v@(v); assign e = {8'h0, s};
+let v@(x) = {<<{x}}; ||| wire [15:0] z; assign z = v@(i); assign y = z; assign e = {i[0],i[1],i[2],i[3],12'd0};
+let v@(x) = x; ||| localparam logic [15:0] P = v@(8'd200 + 8'd100); assign y = P; assign e = 300;
+package pk@; let w@(x) = x + 8'd100; endpackage module m@ #(parameter logic [15:0] P = 1)(output [15:0] y); assign y = P; endmodule ||| m@ #(.P(pk@::w@(8'd200))) u(y); assign e = 300;
+package pk@; let w@(x, z = x) = x + z; endpackage ||| assign y = pk@::w@(i); assign e = i + i;
+package pk@; let w@(x, z = 3) = x + z; endpackage ||| assign y = pk@::w@(.z(i), .x(n)); assign e = i + n;
+let w@(x) = (x + 4'd1) inside {4'd0, 20}; ||| assign y = w@(i); assign e = i == 15;
+let w@(x) = (x + 4'd1) inside {4'd0, 20}; ||| if (w@(4'd15)) assign y = 1; else assign y = 0; assign e = 1;
+module m@ #(parameter logic [15:0] P = 1)(output [15:0] y); assign y = P; endmodule ||| let w(x) = x; m@ #(.P(w(8'd200 + 8'd100))) u(y); assign e = 300;
+module m@ #(parameter logic [15:0] P = 1)(output [15:0] y); assign y = P; endmodule ||| let w = 8'd200 + 8'd100; m@ #(.P(w)) u(y); assign e = 300;
+module m@ #(parameter logic [15:0] P = 1)(output [15:0] y); assign y = P; endmodule ||| localparam int x = 5; let w(q) = q + x; if (1) begin : b localparam int x = 7; m@ #(.P(w(1))) u(y); end assign e = 6;
+localparam int x = 5; let w(q) = q + x; if (1) begin : b localparam int x = 7; assign y = w(1); end assign e = 6;
+wire [3:0] z = i; let w(q) = q + z; if (1) begin : b wire [3:0] z = 7; assign y = w(1); end assign e = 6'(i) + 1;
+let w(q) = q + n; function automatic int f(int n); return w(n); endfunction assign y = f(5); assign e = 5 + n;
+assign y = (i + 4'd1) inside {4'd0, 20}; assign e = i == 15;
+assign y = (i + 4'd1) inside {20, 4'd0}; assign e = i == 15;
+assign y = (i + 4'd1) inside {[4'd3 : 20]}; assign e = 4'(i + 1) >= 3 && i + 1 <= 20;
+assign y = (i - 4'd1) inside {4'd15, 100}; assign e = i == 0;
+assign y = -i inside {4'd15, 100}; assign e = i == 1;
+assign y = ~i inside {4'd15, 100}; assign e = i == 0;
+assign y = (i << 1) inside {4'd2, 100}; assign e = i == 1 || i == 9 ;
+assign y = ((i + 4'd1) >> 1) inside {4'd0, 100}; assign e = i == 0 || i == 15;
+assign y = {i + 4'd1} inside {4'd0, 100}; assign e = i == 15;
+assign y = i inside {n + 3'd1, 100}; assign e = i == 4'(n + 1);
+assign y = n inside {3'd7 + n, 100}; assign e = 0;
+assign y = n inside {3'd7 + n, 100, 4'd3}; assign e = n == 3;
+always_comb case (i + 4'd1) inside 4'd0: y = 1; 20: y = 2; default: y = 3; endcase assign e = i == 15 ? 1 : 3;
+always_comb case (i + 4'd1) inside [4'd0:4'd2]: y = 1; 20: y = 2; default: y = 3; endcase assign e = i == 15 || i <= 1 ? 1 : 3;
+always_comb case (i) inside n + 3'd1: y = 1; 20: y = 2; default: y = 3; endcase assign e = i == 4'(n + 1) ? 1 : 3;
+always_comb case (n) inside n + 3'd7: y = 1; 20: y = 2; default: y = 3; endcase assign e = 3;
+localparam int A [2] = '{0, 100}; assign y = (i + 4'd1) inside {A}; assign e = 0;
+localparam int A [2] = '{0, 100}; assign y = (i + 4'd1) inside {4'd0, A}; assign e = i == 15;
+localparam logic [3:0] A [2] = '{0, 5}; assign y = (i + 4'd1) inside {20, A}; assign e = i == 15 || i == 4;
+localparam logic [3:0] A [2] = '{0, 5}; assign y = (i + 4'd1) inside {A}; assign e = i == 15 || i == 4;
+wire [3:0] A [2]; assign A = '{0, 5}; assign y = (i + 4'd1) inside {A, 20}; assign e = i == 15 || i == 4;
+function automatic logic f(input logic [3:0] i); return (i + 4'd1) inside {4'd0, 20}; endfunction localparam P = f(15); assign y = P; assign e = 1;
+function automatic logic f(input logic [3:0] i); return (i + 4'd1) inside {4'd0, 20}; endfunction if (f(15)) assign y = 1; else assign y = 2; assign e = 1;
+function automatic logic [15:0] f(input logic [3:0] i); case (i + 4'd1) inside 4'd0: return 1; 20: return 2; default: return 3; endcase endfunction localparam P = f(15); assign y = P; assign e = 1;
+genvar g; generate for (g = 0; g < 1; g++) begin case ((4'd15 + 4'd1) inside {4'd0, 20}) 1: assign y = 1; default: assign y = 2; endcase end endgenerate assign e = 1;
+typedef enum logic [3:0] {A = 4'd0, B = 4'd9} b@; assign y = (i + 4'd1) inside {A, B, 20}; assign e = i == 15 || i == 8;
+class k@; static function logic f(input logic [3:0] i); return (i + 4'd1) inside {4'd0, 20}; endfunction endclass ||| assign y = k@::f(i); assign e = i == 15;
+interface if@; logic [3:0] i; function automatic logic f(); return (i + 4'd1) inside {4'd0, 20}; endfunction endinterface ||| if@ u(); assign u.i = i; assign y = u.f(); assign e = i == 15;
+assign y = !((i + 4'd1) inside {4'd0, 20}); assign e = i != 15;
+assign y = (i + 4'(1)) inside {4'd0, 20}; assign e = i == 15;
+assign y = (i + 1'b1) inside {4'd0, 5'd16}; assign e = i == 15 ;
+assign y = (i * 4'd2) inside {4'd0, 20}; assign e = i == 0 || i == 8 || i == 10;
+assign y = (i ** 2) inside {4'd0, 20}; assign e = i[1:0] == 0;
+assign y = (c ? i + 4'd1 : i) inside {4'd0, 20}; assign e = c ? i == 15 : i == 0;
+logic [3:0][3:0] v; always_comb begin v = 0; v[0][2] = i[0]; v[2][4] = i[1]; end assign y = v; assign e = {13'd0, i[0], 2'd0};
+logic [3:0][3:0] v; for (genvar g = 0; g < 3; g += 2) begin always_comb begin v[g] = 0; v[g][g + 2] = i[g]; end end assign v[1] = 0; assign v[3] = 0; assign y = v; assign e = {13'd0, i[0], 2'd0};
+logic [3:0][3:0] v; always_comb begin v = 0; for (int g = 0; g < 4; g++) v[g][g + 2] = i[g]; end assign y = v; assign e = {8'd0, i[1], 4'd0, i[0], 2'd0};
+logic [3:0][3:0] v; always_comb begin v = 0; for (int g = 0; g < 4; g++) if (c) v[g][g + 2] = i[g]; end assign y = v; assign e = c ? {8'd0, i[1], 4'd0, i[0], 2'd0} : 0;
+logic [1:0][3:0] v [2]; for (genvar g = 0; g < 2; g++) always_comb begin v[g] = 0; v[g][0][g * 3 + 2] = i[g]; end assign y = {v[1], v[0]}; assign e = {13'd0, i[0], 2'd0};
+typedef struct packed {logic [3:0] p, q;} b@; b@ v [2]; for (genvar g = 0; g < 2; g++) always_comb begin v[g] = 0; v[g].q[g * 3 + 2] = i[g]; end assign y = {v[1], v[0]}; assign e = {13'd0, i[0], 2'd0};
+typedef struct packed {logic [3:0] p, q;} b@; b@ v [2]; for (genvar g = 0; g < 2; g++) always_comb begin v[g] = 0; v[g].q[n + g] = i[g]; end assign y = {v[1], v[0]}; assign e = {4'd0, n + 1 < 4 ? 4'(i[1]) << (n + 1) : 4'd0, 4'd0, n < 4 ? 4'(i[0]) << n : 4'd0};
+typedef struct packed {logic [1:0] p, q;} b@; b@ v [2]; for (genvar g = 0; g < 2; g++) always_comb begin v[g] = 0; v[g].q[n[0] + g * 2] = i[g]; end assign y = {v[1], v[0]}; assign e = 4'(i[0]) << n[0];
+logic [3:0][1:0] v; for (genvar g = 0; g < 4; g += 2) begin always_comb begin v[g +: 2] = 0; v[g][2 + n[0]] = i[g]; end end assign y = v; assign e = 0;
+logic [3:0][1:0] v; for (genvar g = 0; g < 4; g += 2) begin always_comb begin v[g +: 2] = 0; v[g][n[0] + (g == 0 ? 2 : 0)] = i[g]; end end assign y = v; assign e = 8'(i[2]) << (4 + n[0]);
+module w@ #(parameter int K = 0)(input [3:0] i, input [2:0] n, output logic [3:0][1:0] v); always_comb begin v = 0; v[K][n[0] + (K == 0 ? 2 : 0)] = i[0]; end endmodule ||| wire [7:0] p, q; w@ #(0) u(i, n, p); w@ #(1) u1(i, n, q); assign y = {q, p}; assign e = {8'(i[0]) << 2 + n[0], 8'd0};
+module w@ #(parameter int K = 0, O = 0)(input [3:0] i, input [2:0] n, output logic [3:0][1:0] v); always_comb begin v = 0; v[K][O] = i[0]; end endmodule ||| wire [7:0] p, q; w@ #(0, 2) u(i, n, p); w@ #(1, 0) u1(i, n, q); assign y = {q, p}; assign e = {8'(i[0]) << 2, 8'd0};
+module w@ #(parameter int K = 0, O = 0)(input [3:0] i, input [2:0] n, output logic [3:0][3:0] v); always_comb begin v = 0; v[K][O +: 2] = i[1:0]; end endmodule ||| wire [15:0] p, q; w@ #(0, 3) u(i, n, p); w@ #(1, 0) u1(i, n, q); assign y = {q[7:0], p[7:0]}; assign e = {2'd0, i[1:0], 4'd0, 4'd0, i[0], 3'd0};
+module w@ #(parameter int K = 0, O = 0)(input [3:0] i, input [2:0] n, output logic [3:0][3:0] v); always_comb begin v = 0; v[K][O +: 2] = i[1:0]; end endmodule ||| wire [15:0] p, q; w@ #(0, 4) u(i, n, p); w@ #(1, 0) u1(i, n, q); assign y = {q[7:0], p[7:0]}; assign e = {2'd0, i[1:0], 4'd0, 8'd0};
+module w@ #(parameter int K = 0, O = 0)(input [3:0] i, output logic [3:0][3:0] v); always_comb begin v = 0; v[K][O +: 2] = i[1:0]; end endmodule ||| wire [15:0] p, q; w@ #(0, 4) u(i, p); w@ #(1, 0) u1(i, q); assign y = {q[7:0], p[7:0]}; assign e = {2'd0, i[1:0], 4'd0, 8'd0};
+module w@ #(parameter int K = 0, O = 0)(input [3:0] i, output logic [3:0][3:0] v); always_comb begin v = 0; v[K][O +: 2] = i[1:0]; end endmodule ||| wire [15:0] p; w@ #(0, 4) u(i, p); assign y = p; assign e = 0;
+module w@ #(parameter int K = 0, O = 0)(input [3:0] i, output logic [3:0][3:0] v); always_comb begin v = 0; v[K][O +: 2] = i[1:0]; end endmodule ||| wire [15:0] p, q; w@ #(1, 4) u(i, p); w@ #(1, 0) u1(i, q); assign y = p; assign e = 0;
+logic [3:0][3:0] v; always_comb begin v = 0; v[1][4 +: 2] = i[1:0]; end assign y = v; assign e = 0;
+logic [3:0][3:0] v; always_comb begin v = 0; v[1][5:4] = i[1:0]; end assign y = v; assign e = 0;
+logic [3:0][3:0] v; always_comb begin v = 0; v[1][4] = i[0]; end assign y = v; assign e = 0;
+typedef struct packed {logic [3:0] p, q;} b@; b@ v; always_comb begin v = 0; v.q[4 +: 2] = i[1:0]; end assign y = v; assign e = 0;
+module w@ #(parameter int K = 0, O = 0)(input [3:0] i, output logic [3:0][3:0] v); always_comb begin v = 0; v[K][O] = i[0]; end endmodule ||| wire [15:0] p, q; w@ #(0, 4) u(i, p); w@ #(1, 0) u1(i, q); assign y = {q[7:0], p[7:0]}; assign e = {3'd0, i[0], 4'd0, 8'd0};
+module w@ #(parameter int K = 0, O = 0)(input [3:0] i, output logic [3:0][3:0] v); always_comb begin v = 0; v[K][O+1:O] = i[1:0]; end endmodule ||| wire [15:0] p, q; w@ #(0, 4) u(i, p); w@ #(1, 0) u1(i, q); assign y = {q[7:0], p[7:0]}; assign e = {2'd0, i[1:0], 4'd0, 8'd0};
+module w@ #(parameter int K = 0, O = 0)(input [3:0] i, input clk, output logic [3:0][3:0] v); always_ff @(posedge clk) begin v[K][O +: 2] <= i[1:0]; end endmodule ||| wire [15:0] p, q; w@ #(0, 4) u(i, c, p); w@ #(1, 0) u1(i, c, q); assign y = {q[7:0], p[7:0]}; assign e = {2'd0, p[7:4]*4'd0, 4'd0, 8'd0};
+typedef enum logic [2:0] {A=1,B=3,C=6} b@; b@ v; always_comb begin v = B; v = v.next(); y = v; v = v.next(); y += 16'(v) << 4; end assign e = 16'h16;
+typedef enum logic [2:0] {A=1,B=3,C=6} b@; b@ v; always_comb begin v = B; y = v.next(2) + v.prev() * 16 + v.first() * 256 + v.last() * 4096; end assign e = 16'h6111;
+typedef enum logic [2:0] {A=1,B=3,C=6} b@; b@ v; assign v = b@'(n); assign y = v.next(); assign e = n == 1 ? 3 : n == 3 ? 6 : n == 6 ? 1 : 0;
+typedef enum logic [2:0] {A=1,B=3,C=6} b@; assign y = b@'(3).num(); assign e = 3;
+typedef enum {A,B,C} b@; b@ v; assign v = B; assign y = v.num; assign e = 3;
+localparam string S = "AB"; assign y = S == "AB" ? S.len() : 0; assign e = 2;
+module w@ #(parameter P = "X")(output [15:0] y); if (P == "FAST") assign y = 1; else if (P == "SLOW") assign y = 2; else assign y = 3; endmodule ||| w@ #("SLOW") u(y); assign e = 2;
+module w@ #(parameter P = "X")(output [15:0] y); case (P) "FAST": assign y = 1; "SLOW": assign y = 2; default: assign y = 3; endcase endmodule ||| w@ #(.P("FAST")) u(y); assign e = 1;
+module w@ #(parameter [31:0] P = "X")(output [15:0] y); assign y = P[15:0]; endmodule ||| w@ #(.P("AB")) u(y); assign e = 16'h4142;
+module w@ #(parameter P = "TRUE")(output [15:0] y); assign y = $bits(P); endmodule ||| w@ #(.P("NO")) u(y); assign e = 16;
+logic [3:0] q [2][3]; always_comb foreach (q[j, k]) q[j][k] = 4'(j * 3 + k); assign y = {q[1][2], q[1][0], q[0][2], q[0][1]}; assign e = 16'h5321;
+logic [1:0][2:0][1:0] q; always_comb foreach (q[j, , k]) q[j][1][k] = i[j * 2 + k]; assign y = {q[1][1], q[0][1]}; assign e = i;
+logic [1:0][3:0] q [3]; assign y = $size(q) + $size(q, 2) * 16 + $dimensions(q) * 256 + $unpacked_dimensions(q) * 4096; assign e = 16'h1323;
+logic [2:5] q; assign y = $left(q) + $right(q) * 16 + $increment(q) * 256 + $high(q) * 4096; assign e = 16'(2 + 5 * 16 - 256 + 5 * 4096);
+logic [3:0] q [4]; assign q = '{0: i, 2: 4'd3, default: 4'd9}; assign y = {q[3], q[2], q[1], q[0]}; assign e = {4'd9, 4'd3, 4'd9, i};
+typedef struct packed {logic [3:0] p; logic [7:0] q; logic [3:0] r;} b@; b@ v; assign v = '{q: s, default: 5}; assign y = v; assign e = {4'd5, s, 4'd5};
+typedef struct packed {logic [3:0] p; int q;} b@; b@ v; assign v = '{int: 7, default: 1}; assign y = v[31:0] + v.p * 256; assign e = 16'h107;
+typedef struct {logic [3:0] p; logic [7:0] q;} b@; b@ v; assign v = '{i, s}; assign y = {v.p, v.q}; assign e = {4'd0, i, s};
+logic [3:0] p [3], q [3]; assign p = '{i, i, i}; assign q = '{i, i, 4'd2}; assign y = {p == q, p != q}; assign e = i == 2 ? 2 : 1;
+logic [3:0] p [2], q [4]; assign p = '{i, 4'd1}; assign q = {p, 4'd7, 4'd8}; assign y = {q[0], q[1], q[2], q[3]}; assign e = {i, 12'h178};
+logic [3:0] p [4]; assign p = '{4'd1, i, 4'd3, 4'd4}; logic [3:0] q [2]; assign q = p[1:2]; assign y = {q[0], q[1]}; assign e = {i, 4'd3};
+function automatic int f(int x, int k = 3, int z = 4); return x * k + z; endfunction assign y = f(i) + f(i, , 1) * 1 + f(.z(2), .x(i)); assign e = i * 9 + 7;
+function automatic void f(input int x, output int p, inout int q); p = x + 1; q = q + x; endfunction int p, q; always_comb begin q = 5; f(i, p, q); y = p + q; end assign e = i * 2 + 6;
+function automatic logic [3:0] f(logic [7:0] x); return x; endfunction assign y = f(a); assign e = a[3:0];
+function automatic logic signed [3:0] f(logic [7:0] x); return x; endfunction assign y = f(a); assign e = {{12{a[3]}}, a[3:0]};
+function f(input [3:0] x); f = x; endfunction assign y = f(i); assign e = i[0];
+function integer f; input x; f = -x; endfunction assign y = f(c); assign e = {16{c}};
+module w@ (input signed [3:0] x, output [15:0] y); assign y = x; endmodule ||| w@ u(i, y); assign e = {{12{i[3]}}, i};
+module w@ (input [15:0] x, output [15:0] y); assign y = x; endmodule ||| w@ u(m, y); assign e = {{12{m[3]}}, m};
+module w@ (output signed [3:0] x, input [3:0] q); assign x = q; endmodule ||| wire [7:0] z; w@ u(z[3:0], i); assign z[7:4] = 0; assign y = z; assign e = i;
+module w@ (output signed [3:0] x, input [3:0] q); assign x = q; endmodule ||| wire [15:0] z; w@ u(z, i); assign y = z; assign e = {{12{i[3]}}, i};
+module w@ (output [3:0] x, input [3:0] q); assign x = q; endmodule ||| w@ u(y[7:4], i); assign y[3:0] = 1; assign y[15:8] = 2; assign e = {8'd2, i, 4'd1};
+and g1[3:0] (y[3:0], i, a[3:0]); nand g2 (y[4], c, i[0], i[1]); xnor g3 (y[5], c, i[0], i[1]); assign y[15:6] = 0; assign e = {!(c ^ i[0] ^ i[1]), !(c & i[0] & i[1]), i & a[3:0]};
+primitive u@ (o, a, b, s); output o; input a, b, s; table 0 ? 0 : 0; 1 ? 0 : 1; ? 0 1 : 0; ? 1 1 : 1; 0 0 ? : 0; 1 1 ? : 1; endtable endprimitive ||| wire z; u@ g(z, i[0], i[1], c); assign y = z; assign e = c ? i[1] : i[0];
+assign y = (c -> i[0]) + (c <-> i[0]) * 2; assign e = (!c || i[0]) + (c == i[0]) * 2;
+always_comb begin y = a; y += 3; y <<= 2; y ^= 16'(i); y %= 100; y -= 7; end assign e = 16'(((16'((a + 3) << 2) ^ i) % 100) - 7);
+always_comb begin y = 0; for (int k = 0, j = 5; k < j; k++, j--) y += 16'(j * 16 + k); end assign e = 16'(5 * 16 + 4 * 16 + 1 + 3 * 16 + 2);
+always_comb begin : bb int k; k = 0; repeat (i) k += 2; y = k; end assign e = i * 2;
+typedef union packed {logic [15:0] w; logic [1:0][7:0] b; struct packed {logic [3:0] h; logic [11:0] l;} s;} b@; b@ v; assign v.w = a; assign y = {v.b[0], v.s.h, v.b[1][3:0]}; assign e = {a[7:0], a[15:12], a[11:8]};
+shortint p; byte q; assign p = a; assign q = s; assign y = p + q; assign e = a + {{8{s[7]}}, s};
+byte unsigned q; assign q = s; assign y = q; assign e = {8'd0, s};
+bit [3:0] p = 5; assign y = p; assign e = 5;
+assign y = s >>> n; assign e = {{8{s[7]}}, s} >> n | ({16{s[7]}} & ~(16'hffff >> n));
+assign y = $signed({1'b0, i}) * m; assign e = {12'd0, i} * {{12{m[3]}}, m};
+assign y = i * m; assign e = {12'd0, i} * {12'd0, 4'(m)};
+assign y = s / m; assign e = m == 0 ? 0 : 16'($signed({{24{s[7]}}, s}) / $signed({{28{m[3]}}, m}));
+assign y = s % 4'sd3; wire [7:0] z = s[7] ? -s : s; assign e = s[7] ? -(z % 3) : z % 3;
+assign y = {4{i}} >> {n, 1'b0}; assign e = 16'({i, i, i, i} >> n >> n);
+assign y = $clog2(a); wire [15:0] z = a - 1; int k; always_comb begin k = 0; for (int j = 0; j < 16; j++) if (z[j]) k = j + 1; end assign e = a < 2 ? 0 : k;
+assign y = {$onehot(i), $onehot0(i), $isunknown(i), $countones(i) == 2}; assign e = {i == 1 || i == 2 || i == 4 || i == 8, i == 0 || i == 1 || i == 2 || i == 4 || i == 8, 1'b0, i == 3 || i == 5 || i == 6 || i == 9 || i == 10 || i == 12};
+wire [3:0] z = i; assign y = $past(z, 0); assign e = i;
+module w@ (input [3:0] x, input [3:0] z, output [15:0] y); assign y = {x, z}; endmodule ||| wire [3:0] x = i, z = n; w@ u(.*); assign e = {i, 1'b0, n};
+if (1) begin : gg wire [3:0] q = i; end assign y = gg.q + 1; assign e = i + 1;
+for (genvar g = 0; g < 4; g++) begin : gg wire q; if (g == 0) assign q = i[0]; else assign q = gg[g-1].q ^ i[g]; end assign y = gg[3].q; assign e = ^i;
+module w@ (input [3:0] x); wire [3:0] q = x + 1; endmodule ||| w@ u(i); assign y = u.q; assign e = 4'(i + 1);
+module w@ (output [3:0] x); wire [3:0] q; assign x = q ^ 5; endmodule ||| wire [3:0] z; w@ u(z); assign u.q = i; assign y = z; assign e = i ^ 5;
+localparam int T [4] = '{3, 1, 4, 1}; localparam int S = T.sum(); assign y = S + T[n[1:0]]; assign e = 9 + (n[1:0] == 0 ? 3 : n[1:0] == 2 ? 4 : 1);
+localparam logic [7:0] T [2][2] = '{'{1, 2}, '{3, 4}}; assign y = T[i[1]][i[0]]; assign e = i[1:0] + 1;
+localparam logic [0:3][3:0] T = 16'h1234; assign y = T[i[1:0]]; assign e = i[1:0] + 1;
+supply1 z; supply0 q; assign y = {z, q}; assign e = 2;
+wand z; assign z = i[0]; assign z = i[1]; assign y = z; assign e = i[0] & i[1];
+wire [15:0] t = a + 3; wire [11:0] u = t; wire [11:0] w = u >> 3; assign y = 8'(12'(a + 3) >> 3); assign e = w[7:0];
+wire [15:0] t = a + 1; wire [7:0] u = t; wire [7:0] w = u / 3; assign y = 16'(8'(a + 1) / 3); assign e = w;
+wire [15:0] t = a + 3; wire [15:0] w = (t ^ i) % 100; assign y = 16'((16'(a + 3) ^ i) % 100); assign e = w;
+wire [15:0] t = a + 3; wire [15:0] w = t % 100; assign y = 16'(16'(a + 3) % 100); assign e = w;
+wire [7:0] t = a[7:0]; wire [15:0] w = (t + 16'd1) / 3; assign y = 16'((8'(a) + 1) / 3); assign e = w;
+wire [15:0] t = a + n; wire [11:0] u = t; wire [11:0] w = u >> 3; assign y = 8'(12'(a + n) >> 3); assign e = w[7:0];
+class k@ #(parameter logic [15:0] P = 1); static function logic [15:0] f(); return P; endfunction endclass ||| assign y = k@#(8'd200 + 8'd100)::f(); assign e = 300;
+class k@ #(parameter logic [3:0] P = '1); static function logic [15:0] f(); return P; endfunction endclass ||| assign y = k@#(1)::f(); assign e = 1;
+class k@ #(parameter int P = 255); static function logic [15:0] f(); return P; endfunction endclass ||| assign y = k@#(-8'sd1)::f(); assign e = 65535;
+class k@ #(parameter EN = 1); static function logic [15:0] f(); return $bits(EN); endfunction endclass ||| assign y = k@#(1'b1)::f(); assign e = 1;
+class k@ #(parameter EN = 1); static function logic [15:0] f(); return $bits(EN); endfunction endclass ||| assign y = k@#(.EN(4'd3))::f(); assign e = 4;
+class k@ #(parameter int A = 4, B = 3); localparam T = {A, B}; static function logic [15:0] f(); return $bits(T); endfunction endclass ||| assign y = k@#(5)::f(); assign e = 64;
+class k@ #(parameter int A = 4); enum logic [3:0] {S = 160 / 16 + A} q; static function logic [15:0] f(); return S; endfunction endclass ||| assign y = k@#(5)::f(); assign e = 15;
+class k@ #(parameter int A = 4); static function logic [15:0] f(logic signed [7:0] s, logic [15:0] a); return a + 16'(s >>> A); endfunction endclass ||| assign y = k@#(2)::f(s, a); assign e = a + {{10{s[7]}}, s[7:2]};
+class k@ #(parameter int A = 4); static function logic [15:0] f(logic signed [7:0] s); logic [15:0] r; r = {8'd0, 8'd1} + 16'(s >>> A); return r; endfunction endclass ||| localparam logic [15:0] Q = k@#(2)::f(-8'sd100); assign y = Q; assign e = 16'(1 - 25);
+class k@ #(parameter int A = 4); static function int f(logic [3:0] s); casez (s) 4'b1???: return A; 4'b01??: return 2; default: return 3; endcase endfunction endclass ||| localparam int Q = k@#(7)::f(4'b1010); assign y = Q; assign e = 7;
+class k@ #(parameter int A = 4); static function int f(); logic [A-1:0] v; v = 0; for (int j = 0; j <= A; j++) v[j] = 1; v[A] = 0; return v; endfunction endclass ||| localparam int Q = k@#(4)::f(); assign y = Q; assign e = 15;
+class k@ #(parameter int A = 4); static function int f(); logic [7:0] v [A]; foreach (v[j]) v[j] = 100; return v.sum(); endfunction endclass ||| localparam int Q = k@#(4)::f(); assign y = Q; assign e = 400 % 256;
+class k@ #(parameter int A = 4); static function int f(logic signed [3:0] x); return x inside {[-4:4]}; endfunction endclass ||| localparam int Q = k@#(4)::f(-2); assign y = Q; assign e = 1;
+class k@ #(parameter int A = 4); static function int f(logic signed [3:0] x); if (x inside {[-4:4]}) return 1; return 0; endfunction endclass ||| localparam int Q = k@#(4)::f(-2); assign y = Q; assign e = 1;
+class k@ #(parameter int A = 4); static function int f(logic signed [3:0] x); if (x inside {[-4:4]}) return 1; return 0; endfunction endclass ||| assign y = k@#(4)::f(m); assign e = m >= -4 && m <= 4;
+class k@ #(parameter int A = 4); static function int f(logic [15:0] u, logic signed [7:0] x); return 16'(u + x ** 2); endfunction endclass ||| localparam int Q = k@#(4)::f(1, -3); assign y = Q; assign e = 16'(1 + 253 * 253);
+class k@ #(parameter int A = 4); static function int f(int n); int r = 0; repeat (2'(n) + 2'd3) r++; return r; endfunction endclass ||| localparam int Q = k@#(4)::f(2); assign y = Q; assign e = 1;
+class k@ #(parameter W = 1); static function logic [7:0] f(logic x); return x + W'('1); endfunction endclass ||| assign y = k@#(1)::f(c); assign e = c + 1;
+class k@ #(parameter W = 1); static function logic [7:0] f(logic x); return {7'd0, x} + W'('1); endfunction endclass ||| localparam int Q = k@#(1)::f(1); assign y = Q; assign e = 2;
+interface k@ #(parameter logic [15:0] P = 1); endinterface ||| k@ #(8'd200 + 8'd100) u(); assign y = u.P; assign e = 300;
+interface k@ #(parameter EN = 1); localparam int B = $bits(EN); endinterface ||| k@ #(1'b1) u(); assign y = u.B; assign e = 1;
+package k@; class z #(parameter logic [15:0] P = 1); static function logic [15:0] f(); return P; endfunction endclass typedef z#(8'd200 + 8'd100) t; endpackage ||| assign y = k@::t::f(); assign e = 300;
+module w@ #(parameter type T = logic [3:0], parameter T P = '1)(output [15:0] y); assign y = P; endmodule ||| w@ #(logic [7:0]) u(y); assign e = 255;
+module w@ #(parameter type T = logic [3:0], parameter T P = '1)(output [15:0] y); assign y = P; endmodule ||| w@ #(logic [7:0], 15) u(y); assign e = 15;
+module w@ #(parameter type T = logic [3:0], parameter T P = 4'd15)(output [15:0] y); assign y = P; endmodule ||| w@ #(logic signed [7:0], -8'sd1) u(y); assign e = 16'hffff;
+module w@ #(parameter type T = logic [3:0], parameter T P = 3)(output [15:0] y); assign y = P; endmodule ||| w@ #(logic [15:0], 8'd200 + 8'd100) u(y); assign e = 300;
+module w@ #(parameter int N = 2, parameter logic [N-1:0] P = '1)(output [15:0] y); assign y = P; endmodule ||| w@ #(8) u(y); assign e = 255;
+module w@ #(parameter int N = 2, parameter logic [N-1:0] P = '1)(output [15:0] y); assign y = P; endmodule ||| w@ #(8, 1) u(y); assign e = 1;
+module w@ #(parameter int N = 2, parameter logic [N-1:0] P = '1)(output [15:0] y); assign y = P; endmodule ||| w@ #(8, 3) u(y); assign e = 3;
+module w@ #(parameter int N = 2, parameter logic [N-1:0][7:0] P = {N{8'd3}})(output [15:0] y); assign y = P[N-1]; endmodule ||| w@ #(3) u(y); assign e = 3;
+module w@ #(parameter int N = 2, parameter int P [N] = '{default: 7})(output [15:0] y); assign y = P[N-1] + N; endmodule ||| w@ #(5) u(y); assign e = 12;
+module w@ #(parameter int P [2] = '{1, 2})(output [15:0] y); assign y = P[0] * 16 + P[1]; endmodule ||| w@ #('{3, 4}) u(y); assign e = 52;
+module w@ #(parameter logic [15:0] P [2] = '{1, 2})(output [15:0] y); assign y = P[0]; endmodule ||| w@ #('{8'd200 + 8'd100, 4}) u(y); assign e = 300;
+module w@ #(parameter struct packed {logic [7:0] a; logic [7:0] b;} P = '{1, 2})(output [15:0] y); assign y = P; endmodule ||| w@ #('{b: 3, a: 4}) u(y); assign e = 16'h403;
+module w@ #(parameter bit P = 1)(output [15:0] y); assign y = P; endmodule ||| w@ #(2) u(y); assign e = 0;
+module w@ #(parameter bit P = 0)(output [15:0] y); assign y = P; endmodule ||| w@ #(2) u(y); assign e = 0;
+module w@ #(parameter bit P = 0)(output [15:0] y); assign y = P; endmodule ||| w@ #('1) u(y); assign e = 1;
+module w@ #(parameter byte P = 0)(output [15:0] y); assign y = P; endmodule ||| w@ #(200) u(y); assign e = 16'(200 - 256);
+module w@ #(parameter integer P = 0)(output [15:0] y); assign y = P / 2; endmodule ||| w@ #(32'hffff_fff0) u(y); assign e = 16'(-8);
+module w@ #(parameter P = 0)(output [15:0] y); assign y = P / 2; endmodule ||| w@ #(32'hffff_fff0) u(y); assign e = 16'hfff8;
+module w@ #(parameter signed P = 0)(output [15:0] y); assign y = P / 2; endmodule ||| w@ #(8'hf0) u(y); assign e = 16'(-8);
+module w@ #(parameter [7:0] P = 0)(output [15:0] y); assign y = P >>> 1; endmodule ||| w@ #(-16) u(y); assign e = 8'h78;
+module w@ #(parameter signed [7:0] P = 0)(output [15:0] y); assign y = P >>> 1; endmodule ||| w@ #(8'hf0) u(y); assign e = 16'hfff8;
+assign y = int'(s ** 2 + a); assign e = a + {8'd0,s} * {8'd0,s};
+assign y = signed'(s ** 2 + a) + 16'sd1; assign e = a + {8'd0,s} * {8'd0,s} + 1;
+assign y = $signed(s ** 2 + a) >>> 1; wire signed [15:0] z = a + {8'd0,s} * {8'd0,s}; assign e = z >>> 1;
+assign y = int'(s ** 2) + a; assign e = a + 16'(s * s);
+assign y = c ? int'(s ** 2 + i) : -1; assign e = c ? 16'(i) + {8'd0,s} * {8'd0,s} : -1;
+assign y = int'(-(s ** 2 - a)); assign e = -({8'd0,s} * {8'd0,s} - a);
+assign y = int'((s ** 2 + a) >>> 1); assign e = 32'(32'(a) + 32'({24'd0,s}) * 32'({24'd0,s})) >> 1;
+assign y = int'((s ** 2) * a); assign e = {8'd0,s} * {8'd0,s} * a;
+assign y = (c ? s ** 2 : a); assign e = c ? {8'd0,s} * {8'd0,s} : a;
+assign y = {s ** 2 + a}; assign e = a + {8'd0,s} * {8'd0,s};
+assign y = (s ** 2 + a) == 16'd9; assign e = 16'(a + {8'd0,s} * {8'd0,s}) == 9;
+assign y = (s ** 2 + a) inside {16'd9, 16'd10}; wire [15:0] z = a + {8'd0,s} * {8'd0,s}; assign e = z == 9 || z == 10;
+always_comb begin y = a; y += s ** 2; end assign e = a + {8'd0,s} * {8'd0,s};
+always_comb begin y = a; y -= s ** 3; end assign e = a - {8'd0,s} * {8'd0,s} * {8'd0,s};
+assign y = a / (s ** 2 | 16'd1); wire [15:0] z = {8'd0,s} * {8'd0,s} | 1; assign e = a / z;
+assign y = a << (s ** 2); wire [7:0] z = s * s; assign e = z > 15 ? 0 : a << z;
+localparam int O = -40; enum logic [15:0] {T = 256 + O / 4} q; assign y = T; assign e = 246;
+localparam int O = -40; enum logic [15:0] {T = 256 + (O >>> 2)} q; assign y = T; assign e = 246;
+localparam int O = -40; enum logic [7:0] {T = O / 4} q; assign y = T; assign e = 246;
+localparam int O = -40; enum logic [7:0] {T = 8'(O / 4)} q; assign y = T; assign e = 246;
+localparam int O = -40; enum bit [15:0] {T = O < 0 ? 5 : 6} q; assign y = T; assign e = 5;
+localparam logic signed [7:0] O = -40; enum logic [15:0] {T = O} q; assign y = T; assign e = 16'hffd8;
+localparam logic signed [7:0] O = -40; enum logic [15:0] {T = O + 1, U} q; assign y = U; assign e = 16'hffda;
+localparam logic signed [7:0] O = -40; enum int unsigned {T = O + 1, U} q; assign y = U; assign e = 16'hffda;
+localparam logic signed [7:0] O = -40; enum int {T = O + 1, U} q; assign y = U; assign e = 16'hffda;
+localparam logic signed [7:0] O = -40; enum logic [15:0] {T = O % 7} q; assign y = T; assign e = 16'hfffb;
+localparam logic [7:0] O = 200; enum logic [15:0] {T = O + 8'd100} q; assign y = T; assign e = 300;
+localparam logic [7:0] O = 200; enum logic [15:0] {T = O << 1} q; assign y = T; assign e = 400;
+localparam logic [15:0] O = 400; enum logic [7:0] {T = O >> 1} q; assign y = T; assign e = 200;
+localparam logic [15:0] O = 400; enum logic [7:0] {T = O / 2 + 1, U} q; assign y = U; assign e = 202;
+localparam logic [15:0] O = 400; enum logic [7:0] {T = $clog2(O)} q; assign y = T; assign e = 9;
+localparam logic [15:0] O = 400; enum logic [7:0] {T = O[15:8]} q; assign y = T; assign e = 1;
+localparam logic [15:0] O = 400; enum logic [7:0] {T = O > 300 ? O / 100 : 0} q; assign y = T; assign e = 4;
+localparam logic [15:0] O = 400; enum logic [0:0] {T = O > 300, U = O < 300} q; assign y = T * 2 + U; assign e = 2;
+assign y = (i !=? 4'(n)) ? 8'd0 : 8'd1; assign e = i == n;
+bit [3:0] p; assign p = n; assign y = (i !=? p) ? 8'd0 : 8'd1; assign e = i == n;
+bit [3:0] p; assign p = n; assign y = (i ==? p) ? 8'd0 : 8'd1; assign e = i != n;
+bit [3:0] p; assign p = n; assign y = (i inside {p}) ? 16'd0 : 16'd1; assign e = i != n;
+bit [3:0] p; assign p = n; always_comb case (i inside {p}) 0: y = 1; 1: y = 0; endcase assign e = i != n;
+bit [3:0] p; assign p = n; always_comb begin y = 1; if (i inside {p}) y = 0; end assign e = i != n;
+bit [3:0] p; assign p = n; always_comb begin y = 0; for (int k = 0; !(i inside {p}) && k < 3; k++) y++; end assign e = i != n ? 3 : 0;
+bit [3:0] p; assign p = n; assign y = ~(i inside {p}); assign e = i != n ? 16'hffff : 16'hfffe;
+bit [3:0] p; assign p = n; assign y = (i inside {p}) == 1'b0; assign e = i != n;
+bit [3:0] p; assign p = n; assign y = (i inside {p}) ^ 1'b1; assign e = i != n;
+bit [3:0] p; assign p = n; assign y = (i inside {p}) ? 4'd0 : {3'd0, 1'b1}; assign e = i != n;
+bit [3:0] p; assign p = n; assign y = {15'd0, !(i inside {p})}; assign e = i != n;
+bit [3:0] p; assign p = n; wire w = i inside {p}; assign y = !w; assign e = i != n;
+bit [3:0] p; assign p = n; wire w = i inside {p}; wire q = ~w; assign y = q ? 3 : 4; assign e = i != n ? 3 : 4;
+bit [3:0] p; assign p = n; wire w = i inside {p}; always_comb if (!w) y = 1; else y = 0; assign e = i != n;

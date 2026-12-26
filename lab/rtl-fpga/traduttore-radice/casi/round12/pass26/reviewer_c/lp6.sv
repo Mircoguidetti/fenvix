@@ -1,0 +1,1 @@
+module lp6(input clk, en, input [7:0] a, output logic [7:0] q, r); logic [1:0] l; always_latch if (en) l[0] = a[0]; always_latch if (!en) l[1] = l[0]; always @(posedge clk iff l[1]) q <= q + a; always @(negedge clk iff l[0]) r <= r + a; endmodule

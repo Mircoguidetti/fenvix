@@ -1,0 +1,1 @@
+module pwm(input clk, rst, input [3:0][7:0] duty, output logic [3:0] o); logic [7:0] c; always_ff @(posedge clk) c <= rst ? '0 : c + 1; for (genvar i = 0; i < 4; i++) begin : ch logic [7:0] d; always_ff @(posedge clk) begin if (c == '1) d <= duty[i]; o[i] <= c < d; end end endmodule

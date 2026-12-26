@@ -1,0 +1,1 @@
+module g1j(input clk, input [2:0] n, input [2:0] d, output logic [2:0][4:0] v); for (genvar g = 0; g < 3; g++) begin : l always_comb begin v[g] = '0; case (n) 0, 1, 2, 3, 4: v[g][n] = d[g]; default: ; endcase end end endmodule

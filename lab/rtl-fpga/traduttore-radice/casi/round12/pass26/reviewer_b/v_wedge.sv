@@ -1,0 +1,1 @@
+module wedge(input clk, input [3:0] v, input [3:0] a, output logic [3:0] n, m, output logic [3:0] k); always @(posedge v) n <= n + 1; always @(posedge (a > 4'd7)) m <= m + v; always @(v or a) k = v & a; endmodule

@@ -1,0 +1,1 @@
+module rip(input clk, rst, output [3:0] q); logic [3:0] t; always_ff @(negedge clk or posedge rst) if (rst) t[0] <= 0; else t[0] <= ~t[0]; for (genvar i = 1; i < 4; i++) begin : g always_ff @(negedge t[i-1] or posedge rst) if (rst) t[i] <= 0; else t[i] <= ~t[i]; end assign q = t; endmodule

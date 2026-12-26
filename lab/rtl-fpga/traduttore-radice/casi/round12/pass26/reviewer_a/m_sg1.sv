@@ -1,0 +1,1 @@
+module sg1(input clk, input [1:0] a, input [15:0] d, output logic s, output logic [3:0] z); logic signed [3:0][3:0] t; always_ff @(posedge clk) t <= d; always_comb begin s = t[a][3]; z = {4{t[a][3]}}; end endmodule

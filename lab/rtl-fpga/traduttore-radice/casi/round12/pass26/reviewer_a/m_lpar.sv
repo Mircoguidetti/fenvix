@@ -1,0 +1,1 @@
+module lpar(input clk, input [7:0] a, output logic [7:0] q); logic [7:0] n; always_comb begin n = q; if (a[0]) n[3:0] = a[7:4]; if (a[1]) n[7:4] = n[3:0]; end always_ff @(posedge clk) q <= n; endmodule

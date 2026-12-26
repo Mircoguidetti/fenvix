@@ -1,0 +1,1 @@
+module h13(input clk, rst, input [3:0] a, output logic [3:0] o); struct packed {logic [3:0] c; logic [3:0] n;} s; assign s.n = s.c + a; always_ff @(posedge clk) if (rst) s.c <= 0; else s.c <= s.n; assign o = s.c; endmodule

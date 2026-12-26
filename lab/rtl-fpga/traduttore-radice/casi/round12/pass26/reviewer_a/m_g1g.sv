@@ -1,0 +1,1 @@
+module g1g(input clk, input rst, input [2:0] n, input [1:0] d, output logic [1:0][4:0] v); for (genvar g = 0; g < 2; g++) always_ff @(posedge clk) if (rst) v[g] <= '0; else if (n < 5) v[g][n] <= d[g]; endmodule

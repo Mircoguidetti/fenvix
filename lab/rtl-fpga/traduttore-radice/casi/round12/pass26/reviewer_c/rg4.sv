@@ -1,0 +1,1 @@
+module rg4(input clk, input [32:0] v0, v2, input s, input [69:0] z, output logic o1, output logic [69:0] o2); wire signed [6:0] c = 7'h7f; wire [32:0] v1; wire [63:0] b=3; assign v1 = (((z[27:27] >>> 31) / (v0 ? 2'sh2 : b)) << c); assign o2 = 0; always_ff @(posedge clk) o1 <= ({2{1'sh1}} % (70'sh0 <<< c)) > (v0 & (v1[0] ? v2 : v0)); endmodule

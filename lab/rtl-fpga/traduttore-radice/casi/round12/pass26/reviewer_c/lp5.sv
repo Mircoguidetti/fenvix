@@ -1,0 +1,1 @@
+module lp5(input clk, input [7:0] a, output logic [7:0] q, r); logic [1:0] s; always @(posedge clk) begin s[0] = a[7]; s[1] = s[0] ^ a[6]; end wire [2:0] w; assign w[0] = s[1]; assign w[1] = w[0] & a[1]; assign w[2] = w[1] ^ s[0]; always @(posedge w[2]) q <= q + a; always @(negedge clk iff w[1]) r <= r + 1; endmodule

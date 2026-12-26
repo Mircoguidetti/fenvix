@@ -1,0 +1,1 @@
+module rtask(input clk, rst, input [7:0] a, output logic [7:0] x, y); task rs; x <= 0; y <= 0; endtask task st(input [7:0] v); x <= v; y <= x; endtask always @(posedge clk) if (rst) rs; else st(a); endmodule

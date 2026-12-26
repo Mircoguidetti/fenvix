@@ -1,0 +1,1 @@
+module p2(input clk, ck2, input [7:0] d, input e, output logic [7:0] q, r, s); logic l; always_latch if (ck2) l = e ^ q[0]; wire g = clk ? ck2 : l; always_ff @(posedge g) q <= q + d; always_ff @(posedge clk or posedge ck2) r <= q; always_latch if (clk & !ck2) s = r; endmodule

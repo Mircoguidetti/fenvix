@@ -1,0 +1,20 @@
+module m0(input [7:0] b, output [31:0] y); assign y = b[8:4]; endmodule
+module m1(input [7:0] b, output [31:0] y); assign y = b[9:4]; endmodule
+module m2(input [7:0] b, output [31:0] y); assign y = b[4 +: 5]; endmodule
+module m3(input [7:0] b, output [31:0] y); assign y = b[1 -: 3]; endmodule
+module m4(input [15:0] b, output [31:0] y); assign y = b[17:12]; endmodule
+module m5(input [31:0] b, output [31:0] y); assign y = b[34:28]; endmodule
+module m6(input [32:0] b, output [31:0] y); assign y = b[34:28]; endmodule
+module m7(input [4:0] b, output [31:0] y); assign y = b[7:2]; endmodule
+module m8(input [94:0] b, output [31:0] y); assign y = b[96:90]; endmodule
+module m9(input [94:0] b, output [31:0] y); assign y = b[1 -: 3]; endmodule
+module m10(input [63:0] b, output [31:0] y); assign y = b[65:60]; endmodule
+module m11(input [63:0] b, output [31:0] y); assign y = b[60 +: 6]; endmodule
+module m12(input [6:2] b, output [31:0] y); assign y = b[7:5]; endmodule
+module m13(input [6:2] b, output [31:0] y); assign y = b[3:0]; endmodule
+module m14(input [0:7] b, output [31:0] y); assign y = b[5:9]; endmodule
+module m15(input [2:6] b, output [31:0] y); assign y = b[0:3]; endmodule
+module m16(input [2:6] b, output [31:0] y); assign y = b[5:9]; endmodule
+module m17(input [95:0] b, output [31:0] y); assign y = b[97:90]; endmodule
+module m18(input signed [7:0] b, output [31:0] y); assign y = b[9:4]; endmodule
+module top(input [7:0] b0, output [31:0] y0, input [7:0] b1, output [31:0] y1, input [7:0] b2, output [31:0] y2, input [7:0] b3, output [31:0] y3, input [15:0] b4, output [31:0] y4, input [31:0] b5, output [31:0] y5, input [32:0] b6, output [31:0] y6, input [4:0] b7, output [31:0] y7, input [94:0] b8, output [31:0] y8, input [94:0] b9, output [31:0] y9, input [63:0] b10, output [31:0] y10, input [63:0] b11, output [31:0] y11, input [6:2] b12, output [31:0] y12, input [6:2] b13, output [31:0] y13, input [0:7] b14, output [31:0] y14, input [2:6] b15, output [31:0] y15, input [2:6] b16, output [31:0] y16, input [95:0] b17, output [31:0] y17, input signed [7:0] b18, output [31:0] y18); m0 u0(b0, y0); m1 u1(b1, y1); m2 u2(b2, y2); m3 u3(b3, y3); m4 u4(b4, y4); m5 u5(b5, y5); m6 u6(b6, y6); m7 u7(b7, y7); m8 u8(b8, y8); m9 u9(b9, y9); m10 u10(b10, y10); m11 u11(b11, y11); m12 u12(b12, y12); m13 u13(b13, y13); m14 u14(b14, y14); m15 u15(b15, y15); m16 u16(b16, y16); m17 u17(b17, y17); m18 u18(b18, y18); endmodule

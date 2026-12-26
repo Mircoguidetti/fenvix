@@ -1,0 +1,1 @@
+module lp3(input clk, en, input [7:0] a, output logic [7:0] q, r); wire x, y; assign x = en ? a[0] : y; assign y = en ? x ^ a[1] : a[2]; always @(posedge clk iff y) q <= q + a; always @(posedge clk) r <= {r[6:0], x}; endmodule

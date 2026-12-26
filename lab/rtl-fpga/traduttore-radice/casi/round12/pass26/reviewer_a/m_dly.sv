@@ -1,0 +1,1 @@
+module dly #(parameter N = 7)(input clk, input [3:0] d, output [3:0] q); logic [3:0] s [N:0]; always_comb s[0] = d; for (genvar g = 0; g < N; g++) always_ff @(posedge clk) s[g+1] <= s[g]; assign q = s[N]; endmodule

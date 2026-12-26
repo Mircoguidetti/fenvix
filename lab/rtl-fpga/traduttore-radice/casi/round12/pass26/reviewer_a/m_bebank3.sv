@@ -1,0 +1,1 @@
+module bebank3(input clk, input [2:0] be, input [3:0] a, input [23:0] d, output [23:0] q); logic [2:0][7:0] m [12]; for (genvar g = 0; g < 3; g++) always_ff @(posedge clk) if (be[g]) m[a][g] <= d[8*g +: 8]; assign q = m[a]; endmodule

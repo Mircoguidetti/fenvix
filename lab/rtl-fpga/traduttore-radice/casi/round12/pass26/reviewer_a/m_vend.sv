@@ -1,0 +1,1 @@
+module vend(input clk, rst, input [1:0] coin, output logic open, output logic [1:0] chg); logic [2:0] t; always_ff @(posedge clk) if (rst) {t, open, chg} <= '0; else begin automatic logic [2:0] s = t + coin; open <= 0; chg <= 0; if (s >= 4) begin open <= 1; chg <= 2'(s - 4); t <= 0; end else t <= s; end endmodule

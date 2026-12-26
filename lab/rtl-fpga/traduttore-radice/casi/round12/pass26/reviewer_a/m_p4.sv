@@ -1,0 +1,1 @@
+module p4(input clk, input [1:0] a, input [3:0] d, output logic [31:0] q); typedef struct packed {logic [3:0] tag; logic [3:0] len;} t_t; t_t [3:0] t; always_ff @(posedge clk) t[a].len <= d; assign q = t; endmodule

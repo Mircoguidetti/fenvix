@@ -1,0 +1,1 @@
+module rh0(input clk, input [32:0] v0, output logic o1, o2, o3, output logic [69:0] o4); wire v1 = 0; assign o1 = (70'h3 % 70'h0) > (v0 & (v1 ? 33'h5 : v0)); assign o2 = (70'h3 % 70'h0) > (v1 ? 70'h5 : 70'(v0)); assign o3 = (70'h3 / 70'h0) > (v0 & (v1 ? 33'h5 : v0)); assign o4 = (70'h3 % 70'h0) + (v0 & (v1 ? 33'h5 : v0)); endmodule
