@@ -99,6 +99,7 @@ core, consegna: decide coi confronti di prima (j)
 core, consegna: decide coi confronti di prima (j, ingressi)
 core, consegna: decide coi confronti di prima (stato, corsa)
 core, raccolta: fine del periodo e ultimo passo insieme
+core, credito perso se la porta non è pronta
 
 [too long] wants a run of more than 65,536 Vcycles: a recording is much shorter, and each round starts again from 0
 core, N a 16 bit
