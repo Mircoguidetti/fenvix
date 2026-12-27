@@ -1,0 +1,5 @@
+lr10, words-1 seed 2 without the lane, 8 FPGAs, host_run.py at commit 6e4856bea (27/12/2026)
+    58 s  8 FPGAs, 2228 cycles, accepted by the loader in Python
+    98 s  loaded by the host program
+   217 s  1000 cycles
+   345 s  EQUAL: outputs at every one of 2000 cycles, then 172243 registers and 9773 memories by name (19271 and 1479 not zero); 2 runs, delays with seed 1

@@ -1,0 +1,6 @@
+6-core chip, none, host_run.py at commit 1a99ee83 (27/12/2026)
+     3 s  8 FPGAs, 2651 cycles, accepted by the loader in Python
+     6 s  loaded by the host program
+    17 s  1000 cycles
+   114 s  11000 cycles
+   123 s  EQUAL: outputs at every one of 12000 cycles, then 13847 registers and 780 memories by name (3905 and 552 not zero); 12 runs, delays with seed 1

@@ -1,0 +1,23 @@
+ready in /home/runner/lr10p
+     102  1 FPGAs, with the lane
+     144  1 FPGAs, without the lane
+     109  2 FPGAs, with the lane
+     155  2 FPGAs, without the lane
+     117  3 FPGAs, with the lane
+     128  3 FPGAs, without the lane
+     120  4 FPGAs, with the lane
+     127  4 FPGAs, without the lane
+     125  6 FPGAs, with the lane
+     142  6 FPGAs, without the lane
+     266  8 FPGAs, with the lane
+     289  8 FPGAs, without the lane
+     767  a read of a word on its way
+     877  a write to a word of no memory
+     877  an address outside the memory
+   64577  instructions in the lane
+    1824  programs
+     144  refused: FPGA #: no seed fits: ['FPGA #, seed #: CompileError: regist
+       8  refused: FPGA #: no seed fits: ['seed #: GraphError: # input words ar
+      24  refused: no output depends on a register or a memory: use --keep-dead
+     857  the same marks with and without the lane
+1000 circuits, 0 wrong
