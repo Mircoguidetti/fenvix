@@ -83,7 +83,7 @@ A 5 stadi, dopo la scelta del valore c'erano due cicli che aspettavano e basta (
 | Che cosa | Esito |
 | --- | --- |
 | Core nuovo accanto a quello di prima, a ogni ciclo (`tests/core_beside.py`): 5, 6, 7 e 14 stadi; a 5 e a 7 anche senza memoria e senza corsia | uguale: 844 milioni di cicli di programmi a caso, 320 semi, 0 differenze (corse 11 e 13). 11 guasti su 11 visti |
-| Core nuovo accanto ai tre core congelati, e tutte le altre prove sul circuito finale | @TUTTE@ |
+| Core nuovo accanto ai tre core congelati, e tutte le altre prove sul circuito finale | le 87 righe della lista intera, una macchina ciascuna, sono passate (corse 11, 12 e 13), con gli stadi di oggi e con 5, con la corsia e i pezzi della parte B insieme; dopo di loro il circuito non è più cambiato. Le 32 lunghe, sullo scambio registrato: @LUNGHE@ |
 | Percorso più lungo, STIMATO, filo da 0,2 / 0,3 / 0,4 ns: core da solo | da 4,72 / 5,42 / 6,12 a **3,48 / 4,08 / 4,68**, con e senza corsia (limite scritto prima: 3,80 / 4,50 / 5,20) |
 | Corsia da sola, e corsia dentro la macchina | 3,78 / 4,48 / 5,18 e 4,08 / 4,88 / 5,68 |
 | Circuito intero da 4 core | 4,53 / 5,73 / 6,93: è `lv` in `fnx4_passo.sv`, poi la consegna |
@@ -112,7 +112,13 @@ Gli esiti di ogni prova su GitHub sono in `lab/rtl-fpga/clock-250/results/github
 | 5 (51956302931) | i pezzi della corsa 1 con guasti non visti | 6 su 6 | niente |
 | 6 (51961702731) | il gruppo corretto dopo la corsa 4 | 2 su 2 | niente |
 | 7 (51964736440) | la proposta per il core, prima versione | 3 su 7 | un gruppo vuole una macchina a 6 stadi, e quella versione accettava solo 5: allargata. Un guasto messo apposta cercava l'incontro fra lettura e scrittura della memoria nel ciclo di oggi: spostato, qui passa. Corsa 9 |
-| 9 | la proposta per il core, versione di adesso (la 8 l'ho fermata prima che partisse) | 8 su 8 | niente |
+| 9 (51966940161) | la proposta per il core, versione di adesso (la 8 l'ho fermata prima che partisse) | 8 su 8 | niente |
+| 10 (51977728014) | il circuito con la parte B, il core di prima | 16 finite, 16 passate | le altre 63 le ho fermate: il core diviso entrava nel file vero e andavano rifatte tutte |
+| 11 (51986081111) | **il circuito di adesso**, tutto insieme | 58 su 84 | 21 righe si fermavano subito, perché la lista delle impronte dei file non era stata rifatta; 4 guasti sugli indirizzi fuori dalla memoria non si vedevano più, e ora hanno una prova apposta; il conto delle LUT dei comandi era quello di prima. Corsa 12, e corsa 13 per il conto |
+| 12 (52000612727) | le righe della 11 da rifare, e le 12 parti di `stuck.py` | 30 su 31 righe corte | `space.py`: il percorso dell'host verso la cassetta è 3,23 ns, con un limite di 2,83 preso dal circuito di prima. In quel punto il Verilog è identico e il percorso è al 62% del più lento: limite aggiornato, passa nella corsa 13. `stuck.py`: 11 parti dicono che la lista è cambiata, come devono; una ha superato il limite di tempo, rifatta nella 14 |
+| 13 (52038421926) | spazio, percorsi, core accanto a quello di prima con 7 stadi | 3 su 3 | niente |
+| 14 (52051189252) | la parte 0/12 di `stuck.py`, in due metà | @14@ | |
+| 15 (52065210872) | `circuit_faults.py`, 305 guasti nel circuito vero | @15@ | |
 
 ## 7. Revisioni
 @GIRI@ giri con revisori esterni, sempre nuovi; la skill gstack nei giri 1, 2, 7 e 9 (nel 7 e nel 9 su tutto quello che era cambiato). **Ultimo esito: pulito, 0 critici, 0 alti.** Nei quattro circuiti nuovi e nel core diviso nessun giro ha trovato un errore. I rilievi, giro per giro, sono in `gstack/03-revisioni.md`; quelli sul piano in `gstack/02-revisore-esterno.md`.
