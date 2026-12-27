@@ -74,5 +74,5 @@ Trovati in questa lettura e corretti subito, prima dei revisori esterni: 0 criti
 La proposta di partenza, "vendere prima i test con software sul chip", è stata ridotta a un criterio dentro il piano. I tre giri hanno mostrato, con i dati del repository, che i test da 2 ore non convengono su 8 FPGA e che quelli di OpenTitan si fanno in pochi minuti con Verilator.
 
 ## Decisione
-Alternativa A. Deciso da Claude, da rivedere: la scelta finale è di Mirco.
+Alternativa A. Accettata da Mirco il 27/12/2026, con un secondo bersaglio sullo stesso motore: chi non ha un emulatore o ce l'ha sempre occupato (`../RISPOSTA.md`).
 Voce esterna: `02-revisore-esterno.md`.

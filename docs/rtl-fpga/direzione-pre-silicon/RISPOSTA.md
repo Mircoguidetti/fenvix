@@ -1,6 +1,11 @@
 # "Prova il software del tuo chip AI prima che il chip esista": sì, no o in parte?
 
-27/12/2026. Fonti, conti e limiti: [DETTAGLI.md](DETTAGLI.md). Deciso da Claude, da rivedere: la scelta finale è di Mirco.
+27/12/2026. Fonti, conti e limiti: [DETTAGLI.md](DETTAGLI.md). Proposta di Claude, accettata da Mirco il 27/12/2026.
+
+**Che cosa è deciso**
+- Il piano resta, il bersaglio principale è chi paga VCS, e si parte dai test in cui sul chip gira un programma e il banco lavora poco.
+- Secondo bersaglio, con lo stesso motore: chi non ha un emulatore, o ce l'ha sempre occupato, e ha un pezzo di chip fino a 18-28 milioni di porte (il massimo stimato). Gli si vende il costo per iniziare: 23 $ l'ora, prezzo provvisorio, contro circa un milione di dollari.
+- Manca un dato: il prezzo di un emulatore in affitto non è pubblico, quindi non sappiamo se costiamo meno. Per ogni test, un emulatore sempre pieno costa meno di noi (stima).
 
 *Parole. **VCS**: il simulatore a pagamento con cui oggi si prova un chip. **Verilator**: quello gratis. **Emulatore**: macchina da milioni che imita il chip ad alta velocità. **Banco**: il programma che dà gli ingressi al chip e controlla le uscite. **FPGA**: il chip programmabile che affittiamo da AWS. **Porte**: la grandezza di un chip.*
 
