@@ -1,0 +1,32 @@
+1. size
+one_fpga_tops=9.2-12.0 proven=4.1
+eight_fpga_tops=74-96 proven=33
+box_tops=86-111
+groq_logic_gates_M=3932 fpgas=364
+Kneron,KL520: 0.35 TOPS -> one; box=yes; one core 0.35
+Expedera,Origin E1: 1 TOPS -> one; box=yes; one core 1
+MemryX,MX3: 5 TOPS -> one; box=yes; one core 5
+Mobilint,REGULUS: 10 TOPS -> one; box=yes; one core 10
+Hailo,Hailo-8L: 13 TOPS -> eight; box=yes; one core 13
+Blaize,1600: 16 TOPS -> eight; box=yes; one core 16
+DeepX,DX-M1: 25 TOPS -> eight; box=yes; one core 25
+Hailo,Hailo-8: 26 TOPS -> eight; box=yes; one core 26
+SiMa.ai,Modalix: 50 TOPS -> eight; box=yes; one core 50
+EdgeCortix,SAKURA-II: 60 TOPS -> eight; box=yes; one core 60
+Mobilint,ARIES: 80 TOPS -> eight; box=yes; one core 80
+Axelera AI,Metis: 214 TOPS -> more; box=no; one core 53.5
+smallest chip, high limit: one=4 eight=5 more=1
+smallest chip, low limit: one=3 eight=6 more=1
+smallest chip, proven limit: one=2 eight=5 more=3
+2. AI companies outside China, no large groups, none bought or closed
+ai=150 independent=108 small_chips=28
+independent: with_source=53 emulator_or_fpga=35 uvm_or_paid_simulator=44 paid_simulator_by_name=11
+small_chips: with_source=13 emulator_or_fpga=6 uvm_or_paid_simulator=10 paid_simulator_by_name=3
+3. money
+prototyping not_first_M=39 second_M=19.2
+simulation_year_M=560 not_first_two_M=28-84
+one_machine_year=44620
+if_all_small_rent_M=1.2 if_all_small_buy_the_box_M=2.5
+box_hours eight=5587 one=44697
+4. days from zero
+first_version=35-65
