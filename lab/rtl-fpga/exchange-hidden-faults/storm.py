@@ -1,7 +1,8 @@
 """Programs, traffic and moments taken at random, always within the contract: a search for faults that do worse than their own drill shows. Nobody chose these runs looking at a fault.
 
 A storm goes on for a few rounds. In each one: a program of family.py of any shape, other times for the bus, another register 7, some of the others who do not free their ring for a while, and
-runs of any length one after the other. Then one of: a new program at once; the exchange turned off when the status says that nothing is left; turned off in the middle, and on again.
+runs of any length one after the other. Then one of: more runs at once; the exchange turned off
+when the status says that nothing is left; turned off in the middle. After these two it is on again, with the cores reset and another program on the same board.
 
 Usage: storm.py results.jsonl [--seeds 6] [--processes 3] --out storms.jsonl: on the right circuit, and on every fault that in those results is never a wrong value in silence"""
 import argparse
@@ -14,7 +15,7 @@ import board as B
 import drills
 import run_drills
 from board import HOST
-from drills import Prog, calm, drill, expect, loops, machine, wait_stop
+from drills import Play, Prog, calm, drill, expect, loops, machine, wait_stop
 
 STORMS = {}
 AT_LEAST = 6                                                          # seeds of each storm for each fault
@@ -89,10 +90,11 @@ def round_(t, r, F):
             b.off()
         b.reset_cores()
         b.on()
-        for x in pl.party.values():
-            x.start()
-        if part < 2:
-            pl.load(t.next_run())
+        prog = Prog(**any_program(r, F))
+        t.programs += [prog.how] * (prog.how not in t.programs)
+        pl, gap = Play(b, prog), pl.gap
+        pl.gap = gap
+        pl.load(t.next_run())
 
 
 def storm(name, F):

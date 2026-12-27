@@ -32,6 +32,7 @@ def Prog(**k):
 
 
 
+MEASURED = (288, 416, 0, 1, 0, 8, 1)                                   # the memory of the host as phase 3a has measured it on the board (scambio-pcim/bench/memory.h)
 QUIET = (50, 150, 0, 1, 0, 8, 0)                                       # an easy memory: the drills that count cycles
 C4, Z = B.C4, B.C4
 ISA, TAB = B.real_cores.prove4.ISA, B.real_cores.prove4.TAB
@@ -80,9 +81,10 @@ def expect(good, kind, text):
 
 
 class Trial:
-    """one time of one drill: the circuit (fault), the place of the real FPGA, the seed of the times, the first run number; cut: without the ingredient"""
+    """one time of one drill: the circuit (fault), the place of the real FPGA, the seed of the times, the first run number; cut: without the ingredient; measured: with the memory of the board, whatever the drill asks for"""
 
-    def __init__(self, name, fault=None, real=0, seed=1, run=65527, cut=False, trace=False):
+    def __init__(self, name, fault=None, real=0, seed=1, run=65527, cut=False, trace=False, measured=False):
+        self.measured = measured
         self.trace, self.traces, self.programs = trace, [], []
         self.name, self.fault, self.real, self.seed, self.run, self.cut = name, fault, real, seed, run, cut
         self.run0 = run
@@ -99,7 +101,7 @@ class Trial:
         if prog.how not in self.programs:
             self.programs.append(prog.how)
         self.b = None                                                  # a board that does not even open is a mistake of the drill
-        self.b = B.Board(shape.CONF, shape.W, shape.LIM, prog.F, self.real, self.r.getrandbits(40), times or B.real_cores.random_times(self.r), a, self.fault, speed(self.name), self.slow)
+        self.b = B.Board(shape.CONF, shape.W, shape.LIM, prog.F, self.real, self.r.getrandbits(40), MEASURED if self.measured else times or B.real_cores.random_times(self.r), a, self.fault, speed(self.name), self.slow)
         self.b.v.b_trace(self.b.b, int(self.trace))
         return Play(self.b, prog, **k)
 
@@ -960,19 +962,20 @@ def more_than_16_credits_waiting(t):
 @drill('exchange, one credit more than 16', '8 input lots for one FPGA, Q = 4: 32 credits', 'the host always gives the ring back', F=2)
 def a_full_ring_and_32_credits_waiting(t):
     """the count of the credits has 5 bits: 32 of them that wait for the ring are 0, if nothing stops the count at 16"""
-    pl = t.play(Prog(F=2, state=False, words=480, inputs=16, split=8, outs=480, Q=4))
-    pl.b.set_reg(B.CADENCE, 48 | 64 << 16)
-    pl.load(t.run)
-    pl.start(t.run, 36)
-    if not t.cut:
-        pl.party[HOST].cap = 0
-        calm(pl)
-    pl.party[HOST].cap = None
-    loops(pl, 40000)
-    out, s = sum(pl.flying.values()), pl.b.reg(B.STATUS)
-    expect(not (out and s & B.IDLE), 'mute', f'{out} credits have never left, and the status says that there is nothing to send: {s:#x}, {pl.errors()}')
-    pl.play()
-    pl.finish()
+    for _ in range(4):                                                 # all 32 must be waiting when the ring is full
+        pl = t.play(Prog(F=2, state=False, words=480, inputs=16, split=8, outs=480, Q=4), times=QUIET)
+        pl.b.set_reg(B.CADENCE, 48 | 64 << 16)
+        pl.load(t.run)
+        pl.start(t.run, 36)
+        if not t.cut:
+            pl.party[HOST].cap = 0
+            calm(pl)
+        pl.party[HOST].cap = None
+        loops(pl, 40000)
+        out, s = sum(pl.flying.values()), pl.b.reg(B.STATUS)
+        expect(not (out and s & B.IDLE), 'mute', f'{out} credits have never left, and the status says that there is nothing to send: {s:#x}, {pl.errors()}')
+        pl.play()
+        pl.finish()
 
 
 @drill(['exchange, the credits alone leave only when there are no lots', 'exchange, the credits for who has no room stop the others'], '3 FPGAs', 'every ring has room')
@@ -1485,12 +1488,14 @@ def bus_idle_with_a_bell_that_cannot_leave(t):
             expect(back == n, 'mute', f'nothing left to send, said the status, but the bus was still: turned off, {n - back} credits out of {n} never came')
 
 
-@drill('exchange, WLAST out of place', 'any shape', 'only the bells are sent')
+@drill('exchange, WLAST out of place', 'any shape', 'the exchange is off: not even the bells are sent')
 def bursts_that_the_shell_refuses(t):
     """a burst whose last beat is not where the length says: the AWS shell answers SLVERR (AXI4 Error Handling)"""
     pl = t.play(Prog(words=100, outs=100))
-    if t.cut:                                                          # also a burst of one line would be wrong: only the bells are left, repeated every 512 cycles
-        return pl.b.wait(5000)
+    if t.cut:                                                          # the bells are bursts too, and the shell refuses them
+        pl.b.off()
+        pl.b.wait(5000)
+        return expect(not pl.errors(), 'stops', pl.errors())
     pl.round(t.run, 4)
 
 
@@ -1565,33 +1570,33 @@ def clocks_half_lots_for_itself_behind_a_full_ring(t):
     """The ring of the host is full, and behind the lots for the host wait those for itself, up to the queue of the crossing. Then the inputs come, faster than the cores take them, and the
     ring is freed: the lines for itself come out one per cycle, and have to wait. With the cores at 4/5 the queue gets to its 16 places, and no more: nothing happens.
     One word of each of those lines goes in a mailbox that no core reads, and the host looks at it at the end: the machine does not check that a lot has all its lines"""
-    pl = t.play(Prog(F=2, state=False, words=352, outs=352, inputs=1980, outputs=31, Q=3), times=(5, 10, 0, 1, 0, 8, 0))
-    b, host, lines = pl.b, pl.party[HOST], pl.p.lines[pl.mine[0]]
-    mine = pl.mine[12:17]                                              # the ring and the buffers fill with 89 lots for the host: three Vcycles of 26, and 11
-    pl.load(t.run)
-    steps, last = len(pl.car.consegna[pl.real]), shape.LIM['CP'] - 1
-    lots_for_itself(pl, mine, lines, steps)
-    place = [(i, line, n % 9, last - n // 9) for n, (i, line) in enumerate((i, line) for i in mine for line in range(lines))]       # lot, line, core, mailbox
-    for n, (_, line, core, post) in enumerate(place):
-        for part in range(4):                                          # one step: word 0 of the line
-            b.put(C4.a_macchina(Z.Z_CONSEGNA, 4 * (steps + n) + part), 0 if part else line | (1 | core << 1 | post << 12) << 10)
-    host.cap = None if t.cut else 0
-    pl.start(t.run, 5)
-    calm(pl)
-    pl.strays(3)                                                       # three copies of an input, and nobody takes them
-    b.wait(400)                                                        # 300-450 cycles after the inputs have started, the queue towards the cores is full
-    host.cap = None
-    pl.play()
-    pl.finish()
-    b.wait(3000)
-    k = 3                                                              # the Vcycle in which it has stopped; its mailboxes are not written again
-    got = b.dump([C4.a_core(core, C4.SP_CTL, C4.CTL_CAS + 2 * post + k % 2) for _, _, core, post in place])
-    bad = [f'lot {i}, line {line}: {int(x) & 0xFFFF} instead of {want}' for x, (i, line, _, _) in zip(got, place) if int(x) & 0xFFFF != (want := int(pl.p.lot_words(i, k, *pl.at(k))[32 * line]))]
-    if bad:
-        pl.wrong(f'every lot for the host is right, the machine has stopped where it must and lights no error, but in the lots to itself of Vcycle {k} {len(bad)} words are wrong: {"; ".join(bad[:3])}')
-    out = [out_of(pl, i) for i in mine]
-    expect(not any(out), 'stops', f'credits for lots to itself that are missing: {out}, {pl.errors()}')
-
+    for wait in range(350, 951, 100):                                  # how long the inputs take to fill the queue towards the cores depends on the memory: 400 cycles with a quick one, 650 with that of the board
+        pl = t.play(Prog(F=2, state=False, words=352, outs=352, inputs=1980, outputs=31, Q=3), times=(5, 10, 0, 1, 0, 8, 0))
+        b, host, lines = pl.b, pl.party[HOST], pl.p.lines[pl.mine[0]]
+        mine = pl.mine[12:17]                                              # the ring and the buffers fill with 89 lots for the host: three Vcycles of 26, and 11
+        pl.load(t.run)
+        steps, last = len(pl.car.consegna[pl.real]), shape.LIM['CP'] - 1
+        lots_for_itself(pl, mine, lines, steps)
+        place = [(i, line, n % 9, last - n // 9) for n, (i, line) in enumerate((i, line) for i in mine for line in range(lines))]       # lot, line, core, mailbox
+        for n, (_, line, core, post) in enumerate(place):
+            for part in range(4):                                          # one step: word 0 of the line
+                b.put(C4.a_macchina(Z.Z_CONSEGNA, 4 * (steps + n) + part), 0 if part else line | (1 | core << 1 | post << 12) << 10)
+        host.cap = None if t.cut else 0
+        pl.start(t.run, 5)
+        calm(pl)
+        pl.strays(3)                                                       # three copies of an input, and nobody takes them
+        b.wait(wait)
+        host.cap = None
+        pl.play()
+        pl.finish()
+        b.wait(3000)
+        k = 3                                                              # the Vcycle in which it has stopped; its mailboxes are not written again
+        got = b.dump([C4.a_core(core, C4.SP_CTL, C4.CTL_CAS + 2 * post + k % 2) for _, _, core, post in place])
+        bad = [f'lot {i}, line {line}: {int(x) & 0xFFFF} instead of {want}' for x, (i, line, _, _) in zip(got, place) if int(x) & 0xFFFF != (want := int(pl.p.lot_words(i, k, *pl.at(k))[32 * line]))]
+        if bad:
+            pl.wrong(f'every lot for the host is right, the machine has stopped where it must and lights no error, but in the lots to itself of Vcycle {k} {len(bad)} words are wrong: {"; ".join(bad[:3])}')
+        out = [out_of(pl, i) for i in mine]
+        expect(not any(out), 'stops', f'credits for lots to itself that are missing: {out}, {pl.errors()}')
 
 # ====================================================================== things that only change when something happens
 @drill('exchange, bells repeated every 256 cycles and not 512', 'any shape', 'nobody waits')
@@ -1652,4 +1657,5 @@ def ring_given_back_at_a_quarter(t):
         pl.b.wait(t.r.randrange(1500))
         x.read()
     middle = sorted(waits)[len(waits) // 2]                            # a repeated bell in the middle takes a part, and then the rest waits for the next one
-    expect(middle < 450, 'times', f'`head` given back {middle} cycles after a quarter of the ring, half of the times more than that')
+    more = middle - min(waits)                                         # the least is what the memory takes, whatever memory it is
+    expect(more < 350, 'times', f'`head` given back {middle} cycles after a quarter of the ring, half of the times more than that, and {more} more than the quickest')

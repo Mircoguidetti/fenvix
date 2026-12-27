@@ -20,16 +20,18 @@ Per tutti e due c'è una prova apposta (`clocks_...`): va usata ogni volta che i
 - la regola dell'incarico: `check.py` si ferma se manca un guasto, se una classe non viene da una corsa salvata, se un guasto silenzioso non ha una prova, se il circuito giusto non passa;
 - il controllo di ogni prova: senza il suo ingrediente non vede più il guasto;
 - nessun guasto fa di peggio della sua classe in una delle prove degli altri guasti (@CROSS@ corse incrociate; restano fuori le prove lunghe e quelle con due orologi), né in corse a caso che nessuno ha scelto guardando un guasto (@STORMS@, `storm.py`: programmi, traffico, tempi e spegnimenti presi a sorte, sempre dentro il contratto). Anche il circuito giusto le passa tutte;
+- la velocità della memoria: tutte le prove sono rifatte anche con i tempi misurati sulla scheda nella fase 3a. Il circuito giusto le passa, e ogni guasto silenzioso o che tace, tolte le eccezioni, si vede ancora;
 - i valori attesi delle prove: uguali a quelli del modello C++ del core (`drills_test.py`).
 
 **NON verificato:**
 - niente su una FPGA vera. Manca anche il collegamento fra queste prove (in Python) e la scheda: il banco usa solo cose che sulla scheda si possono fare, ma il programma che lo fa là non è scritto;
+- la corsa di `small-cl` che può togliere qualche guasto dai 106 (51953681777, righe `STALE`): al momento di chiudere era ancora in coda, quindi non è stata letta;
 - la forma vera del circuito: le prove girano su 3 x 3 core. Ogni prova dice nel codice (`needs`) quali misure le servono;
 - le prove con due orologi usano la coda vera fra i due lati, ma con un orologio solo: è il passaggio delle righe verso i core e dai core che si ferma un ciclo su cinque, oppure uno su due. I core calcolano a ogni ciclo;
 - che cosa fa davvero il guscio di AWS quando si violano le sue regole (due letture con lo stesso numero, indirizzo che non è il primo byte scritto): AWS non lo scrive. Qui si suppone un rifiuto o una risposta persa.
 
 ## Le eccezioni: guasti che su una FPGA vera nessuno può provocare
-Cinque guasti "tacciono", ma un programma su una FPGA vera non può provocarli o accorgersene. Quattro chiedono al guscio di AWS un comportamento che un programma non può chiedere; il quinto dice il falso per pochi cicli, meno di quanto dura una lettura. Li vede una prova simulata:
+Cinque guasti "tacciono", ma un programma su una FPGA vera non può provocarli o accorgersene. Quattro chiedono al guscio di AWS un comportamento che un programma non può chiedere; il quinto dice il falso per pochi cicli, meno di quanto dura una lettura. I primi quattro li vede una prova simulata; il quinto si vede solo confrontando ciclo per ciclo con il circuito giusto:
 
 @EXCEPTIONS@
 

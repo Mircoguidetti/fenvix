@@ -16,7 +16,7 @@ Here each of them has a class, given by a run, and those that do harm have a dri
 | `formal.py` | the same faults inside the proofs of branch `claude/extra-exchange-formal` |
 | `check.py` | makes the table of the 106, and stops if a rule is broken |
 
-How to do everything again (4 processors, about an hour; needs what `f2-exchange-prep` needs, and `F2X_BUILD` for the 115 circuits it builds):
+How to do everything again (4 processors, about an hour and a half; needs what `f2-exchange-prep` needs, and `F2X_BUILD` for the 115 circuits it builds):
 
     python3 build_all.py
     python3 run_drills.py --right --cut --places --out right.jsonl
@@ -25,7 +25,9 @@ How to do everything again (4 processors, about an hour; needs what `f2-exchange
     cat right.jsonl faults.jsonl > runs.jsonl
     python3 run_drills.py --cross runs.jsonl --out cross.jsonl
     python3 storm.py runs.jsonl --out storms.jsonl
+    python3 run_drills.py --measured --right --places --out measured.jsonl
+    python3 run_drills.py --measured --faults --places --out measured.jsonl
     python3 drills_test.py runs.jsonl refute.jsonl storms.jsonl
-    python3 check.py runs.jsonl refute.jsonl cross.jsonl storms.jsonl --table ../../../docs/rtl-fpga/exchange-hidden-faults/TABELLA.md
+    python3 check.py runs.jsonl refute.jsonl cross.jsonl storms.jsonl measured.jsonl --table ../../../docs/rtl-fpga/exchange-hidden-faults/TABELLA.md
 
 The text of a fault always comes from `circuit_faults.all_faults()`: if the circuit changes and a fault no longer applies, nothing here hides it.

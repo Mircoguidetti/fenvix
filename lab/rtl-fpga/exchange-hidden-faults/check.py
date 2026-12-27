@@ -1,7 +1,7 @@
 """The table of the 106 faults, made from saved runs, and the rules it must obey. It stops if one is broken.
 
 Usage: check.py --plan                                   every fault is in a drill or in a reason (before running anything)
-       check.py results.jsonl refutations.jsonl cross.jsonl storms.jsonl [--table where.md]
+       check.py results.jsonl refutations.jsonl cross.jsonl storms.jsonl measured.jsonl [--table where.md]
 
 Rules: 1. every fault of not_shown.txt has a row, and nobody else;
        2. the class is the worst one seen in a run: silent, mute, stops, times; or the class of a reason that no stimulus has proved wrong (refute.py);
@@ -13,7 +13,9 @@ Rules: 1. every fault of not_shown.txt has a row, and nobody else;
        7. the runs are of the drills and of the circuit that are in the repository now;
        8. the runs of `run_drills.py --cross` are all there, and none shows something worse than the class of its fault; those that have not reached their moment (`missed`) say nothing, and are counted apart.
           The same for the storms (storm.py), that the right circuit must pass;
-       9. the right circuit passes every drill, with and without the ingredient, with every FPGA in the place of the real one, from both starts, without a word from the referee of the bus; the drills that give impossible addresses (`nowhere`) may make it say only that."""
+       9. the right circuit passes every drill, with and without the ingredient, with every FPGA in the place of the real one, from both starts, without a word from the referee of the bus; the drills that give impossible addresses (`nowhere`) may make it say only that;
+       10. with the memory of the host as it was measured on the board (`run_drills.py --measured`) the right circuit passes every drill in every place, and every fault that is silent or mute, and not
+          among the exceptions, is still seen by a drill that is not `bus_`; the runs are those of all the drills."""
 import argparse
 import collections
 import json
@@ -33,7 +35,7 @@ EXCEPTIONS = {
     'exchange, a poll with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
     'exchange, a header with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
     'exchange, a line with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
-    'exchange, `idle` with lines queued for itself': 'il falso dura poche decine di cicli, e una lettura sulla scheda circa 240: quando la risposta arriva è già vero; lo vede la prova simulata `clocks_half_status_while_lines_for_itself_wait`',
+    'exchange, `idle` with lines queued for itself': 'il falso dura poche decine di cicli, e una lettura sulla scheda circa 240: quando la risposta arriva è già vero; si vede solo confrontando ciclo per ciclo con il circuito giusto (`clocks_half_status_while_lines_for_itself_wait`)',
     'exchange, writes in flight without a limit': 'serve che il guscio tenga in sospeso 64 scritture senza confermarle',
 }
 
@@ -79,7 +81,7 @@ def plan():
         stop(f'a reason that nobody tries to refute: {alone}')
 
 
-def right_circuit(rows):
+def right_circuit(rows, kinds=('right', 'cut')):
     done = collections.defaultdict(set)
     for x in rows:
         if not x['fault']:
@@ -88,7 +90,7 @@ def right_circuit(rows):
             done[x['drill'], x['kind']].add((x['real'], x['run']))
     for name, d in drills.DRILLS.items():
         if name not in OTHERS:
-            for kind in ('right', 'cut'):
+            for kind in kinds:
                 missing = {(r, s) for r in range(d.F) for s in run_drills.STARTS} - done[name, kind]
                 if missing:
                     stop(f'{name} ({kind}): never on the right circuit with (real FPGA, first run) = {sorted(missing)}')
@@ -138,6 +140,26 @@ def table(rows, tries):
     return out
 
 
+def as_on_the_board(t, rows):
+    """the faults that are seen, and in how many runs"""
+    right_circuit(rows, ('right',))
+    ran, seen = collections.Counter(), collections.Counter()
+    for x in rows:
+        if not x['measured']:
+            stop('a run that is not with the memory of the board')
+        if x['kind'] == 'faults' and not x['drill'].startswith('bus_'):
+            ran[x['drill'], x['fault']] += 1
+            seen[x['fault']] += x['seen'] not in (None, 'missed')
+    for name, d in drills.DRILLS.items():
+        for f in d.sees if not name.startswith('bus_') else ():
+            if not ran[name, f]:
+                stop(f'{name} has never been run on {f} with the memory of the board')
+    unseen = [f for f, x in t.items() if x['kind'] in ('silent', 'mute') and f not in EXCEPTIONS and not seen[f]]
+    if unseen:
+        stop(f'with the memory of the board nobody sees {unseen}')
+    return sum(x['kind'] in ('silent', 'mute') and f not in EXCEPTIONS for f, x in t.items())
+
+
 def crossed(t, others, storms):
     names = [n for n in drills.DRILLS if n not in OTHERS and run_drills.crossed(n)]
     missing = {(n, f) for f, x in t.items() if x['kind'] != 'silent' for n in names if f not in drills.DRILLS[n].sees} - {(x['drill'], x['fault']) for x in others if x['kind'] == 'cross'}
@@ -183,21 +205,25 @@ if __name__ == '__main__':
     p.add_argument('refutations', nargs='?')
     p.add_argument('cross', nargs='?')
     p.add_argument('storms', nargs='?')
+    p.add_argument('measured', nargs='?')
     p.add_argument('--plan', action='store_true')
     p.add_argument('--table')
     a = p.parse_args()
     plan()
     if a.plan:
         sys.exit(print(f'ok: {len(B.HIDDEN)} faults, {len(B.HIDDEN) - len(refute.REASONS) + len(refute.TIMED)} in {len(drills.DRILLS) - len(OTHERS)} drills, {len(refute.REASONS) - len(refute.TIMED)} with only a reason and {len(refute.STIMULI)} stimuli against it'))
-    if not a.storms:
-        p.error('the four files are needed')
-    rows, tries, others, storms = (read(x) for x in (a.results, a.refutations, a.cross, a.storms))
-    old = {x['version'] for x in rows + tries + others + storms} - {drills.version()}
+    if not a.measured:
+        p.error('the five files are needed')
+    rows, tries, others, storms, board = (read(x) for x in (a.results, a.refutations, a.cross, a.storms, a.measured))
+    old = {x['version'] for x in rows + tries + others + storms + board} - {drills.version()}
     if old:
         stop(f'runs of another version of the drills or of the circuit: {old}, today it is {drills.version()}')
     t = table(rows, tries)
+    if any(x['measured'] for x in rows):
+        stop('runs with the memory of the board among the others')
+    harm = as_on_the_board(t, board)
     n, missed = crossed(t, others, storms)
     if a.table:
         with open(a.table, 'w', encoding='utf-8') as f:
             f.write(markdown(t))
-    print('ok:', ', '.join(f'{n} {k}' for k, n in collections.Counter(x['kind'] for x in t.values()).items()), f'-- {len(t)} faults; {n} crossed runs, {missed} of them without reaching the moment; {len(storms)} storms')
+    print('ok:', ', '.join(f'{n} {k}' for k, n in collections.Counter(x['kind'] for x in t.values()).items()), f'-- {len(t)} faults; {n} crossed runs, {missed} of them without reaching the moment; {len(storms)} storms; with the memory of the board {harm} silent or mute faults are still seen')
