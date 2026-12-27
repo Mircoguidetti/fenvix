@@ -1,6 +1,6 @@
 # I 106 guasti che la prova dello scambio non vedeva: risultati (26/12/2026)
 
-**Sì: adesso ognuno dei 106 ha una classe decisa da una corsa, e nessun guasto che sbaglia in silenzio, o che tace, resta senza una prova.** Le prove nuove sono 81 e usano una sola FPGA "vera" fra FPGA finte, come si farà sulla scheda. Qui la FPGA "vera" è ancora simulata: nessuna prova è mai girata su una scheda. Spesa 0 €, nessuna macchina GitHub.
+**Sì: adesso ognuno dei 106 ha una classe decisa da una corsa, e nessun guasto che sbaglia in silenzio, o che tace, resta senza una prova.** Le prove nuove sono 84 e usano una sola FPGA "vera" fra FPGA finte, come si farà sulla scheda. Qui la FPGA "vera" è ancora simulata: nessuna prova è mai girata su una scheda. Spesa 0 €, nessuna macchina GitHub.
 
 @TABLE@
 
@@ -19,7 +19,7 @@ Per tutti e due c'è una prova apposta (`clocks_...`): va usata ogni volta che i
 - la classe di ogni guasto: `TABELLA.md`, scritta da `check.py`, con la corsa, il seme e quello che si vede;
 - la regola dell'incarico: `check.py` si ferma se manca un guasto, se una classe non viene da una corsa salvata, se un guasto silenzioso non ha una prova, se il circuito giusto non passa;
 - il controllo di ogni prova: senza il suo ingrediente non vede più il guasto;
-- nessun guasto fa di peggio della sua classe in una delle prove degli altri guasti (@CROSS@ corse incrociate; restano fuori le prove lunghe e quelle con due orologi);
+- nessun guasto fa di peggio della sua classe in una delle prove degli altri guasti (@CROSS@ corse incrociate; restano fuori le prove lunghe e quelle con due orologi), né in corse a caso che nessuno ha scelto guardando un guasto (@STORMS@, `storm.py`: programmi, traffico, tempi e spegnimenti presi a sorte, sempre dentro il contratto). Anche il circuito giusto le passa tutte;
 - i valori attesi delle prove: uguali a quelli del modello C++ del core (`drills_test.py`).
 
 **NON verificato:**
@@ -29,7 +29,7 @@ Per tutti e due c'è una prova apposta (`clocks_...`): va usata ogni volta che i
 - che cosa fa davvero il guscio di AWS quando si violano le sue regole (due letture con lo stesso numero, indirizzo che non è il primo byte scritto): AWS non lo scrive. Qui si suppone un rifiuto o una risposta persa.
 
 ## Le eccezioni: guasti che su una FPGA vera nessuno può provocare
-Sei guasti "tacciono", ma un programma su una FPGA vera non può provocarli o accorgersene. Cinque chiedono al guscio di AWS un comportamento che un programma non può chiedere; il sesto dice il falso per pochi cicli, meno di quanto dura una lettura. Li vede una prova simulata:
+Cinque guasti "tacciono", ma un programma su una FPGA vera non può provocarli o accorgersene. Quattro chiedono al guscio di AWS un comportamento che un programma non può chiedere; il quinto dice il falso per pochi cicli, meno di quanto dura una lettura. Li vede una prova simulata:
 
 @EXCEPTIONS@
 
@@ -41,9 +41,9 @@ Per ognuno c'è la ragione, letta nel circuito, e prove fatte apposta per smenti
 @FORMAL@
 
 ## Limiti delle prove
-- **La classe è la peggiore che ho visto, non la peggiore possibile.** Durante le revisioni una quindicina di guasti è passata da "si blocca", "tace" o "niente" a "sbaglia in silenzio", con un programma diverso. Per questo ho aggiunto le corse incrociate; un programma ancora diverso potrebbe spostarne altri, fra quelli che tacciono e fra quelli che bloccano. La regola resta coperta: anche questi hanno una prova che li vede.
+- **La classe è la peggiore che ho visto, non la peggiore possibile.** Durante le revisioni una quindicina di guasti è passata da "si blocca", "tace" o "niente" a "sbaglia in silenzio", con un programma diverso. Per questo ho aggiunto le corse incrociate e quelle a caso; un programma ancora diverso potrebbe spostarne altri, fra quelli che tacciono e fra quelli che bloccano. La regola resta coperta: anche questi hanno una prova che li vede.
 - **Scritture in volo senza limite.** Si vede solo se le conferme del guscio tardano più di 100-200 cicli; il banco di oggi le dà dopo 52 cicli circa. Se sulla scheda tardassero così, il guasto si vedrebbe anche là.
-- **Registri letti piano.** Metà delle corse legge i registri con 240 cicli di attesa, come una scheda vera; l'altra metà senza attesa.
+- **Registri letti piano.** Quasi metà delle corse delle prove legge i registri con 240 cicli di attesa, come una scheda vera; così anche metà delle corse a caso. Le corse incrociate e quelle di `refute.py` leggono senza attesa.
 - **A tentativi.** Le prove `timing_...` hanno bisogno di un ciclo preciso, che dal computer non si può scegliere: ci arrivano provando più volte. La tabella dice in quante corse su quante hanno visto il guasto. Sulla scheda i tentativi necessari possono essere diversi.
 - **FPGA finte che mentono.** Alcune prove vogliono che un'altra FPGA o l'host violi il contratto (messaggi sbagliati, crediti falsi, tabelle riscritte in corsa). Dicono che il circuito si difende, non che un programma normale ci arriverebbe.
 - **Più di 8 letture dei campanelli.** Il guasto si ferma o dà un errore finché il guscio tiene in sospeso al massimo 32 letture, come AWS dichiara. Oltre, anche `stopped` potrebbe dire il falso: non provato.

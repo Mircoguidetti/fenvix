@@ -28,7 +28,7 @@ def good(x):
         return x['seen'] not in (None, 'missed')
     if x['kind'] == 'cross':
         return True
-    return x['seen'] is None and bool(x['fault'] or not x['referee'] or drills.DRILLS[x['drill']].nowhere)
+    return x['seen'] is None and bool(x['fault'] or not x['referee'] or drills.DRILLS[x['drill']].nowhere and 'out of place at 0x4' in x['referee'])
 
 
 def crossed(name):

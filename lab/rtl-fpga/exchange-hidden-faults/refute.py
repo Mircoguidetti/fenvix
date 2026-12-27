@@ -55,7 +55,7 @@ TIMED = {
     'exchange, cadence of register 7 ignored': 'The cadence says only how often the bells are looked at: a new one is seen earlier or later.',
     'exchange, wait of register 7 ignored': 'The wait says only how long a credit looks for a message to travel with: it leaves earlier or later, always once.',
     'exchange, `head` given back at half a ring and not at a quarter': 'The room of the ring is given back later: who writes thinks that there is less than there is, and waits. It never thinks that there is more.',
-    'exchange, `head` given back only with the repetition': 'As the one before: the room is known with the next repeated bell, at most 512 cycles later.',
+    'exchange, `head` given back only with the repetition': 'As the one before: the room is known with the next repeated bell for that participant: one leaves every 512 cycles, a participant at a time.',
 }
 REASONS.update({f: ('times', x) for f, x in TIMED.items()})
 STIMULI = {}

@@ -58,7 +58,7 @@ def drill(sees, needs, cut, F=3, long=False, nowhere=False, blind=()):
 def version():
     """of the drills, of the bench, of the circuit (also with slower cores) and of the faults: a saved run says something only about these"""
     sha = B.real_cores.motore4.sha
-    ours = [os.path.join(B.HERE, n) for n in ('party.py', 'play.py', 'family.py', 'shape.py', 'drills.py', 'refute.py')]
+    ours = [os.path.join(B.HERE, n) for n in ('party.py', 'play.py', 'family.py', 'shape.py', 'drills.py', 'refute.py', 'storm.py')]
     circuit = sorted({*B.sources(None, B.BUILD), *(x for s in B.SPEEDS for x in B.sources(None, B.BUILD, s)), os.path.join(B.real_cores.RTL, 'fnxs_crc.svh')})
     faults = hashlib.sha256(json.dumps([[f, *B.FAULTS[f][1:]] for f in B.HIDDEN]).encode()).hexdigest()[:16]
     return f'{sha(*ours, *B.READ, os.path.join(B.HERE, "board.py"), *B.bench_files()[1], os.path.join(B.patches.EXCHANGE, "bench", "memory.h"))} {sha(*circuit)} {faults}'
@@ -89,7 +89,7 @@ class Trial:
         self.r = random.Random(f'{name} {seed} {real} {run}')
         self.b = None
 
-    slow = property(lambda self: self.run0 == SLOW_START and bool(DRILLS[self.name].sees))      # the stimuli of refute.py look at single cycles: never slow
+    slow = property(lambda self: self.run0 == SLOW_START and (bool(DRILLS[self.name].sees) or self.name.startswith('storm')))      # the stimuli of refute.py look at single cycles: never slow
 
     def play(self, prog, a=9, times=None, **k):
         if self.b:
@@ -468,6 +468,23 @@ def exchange_registers_written_while_on(t):
     pl.late = set()
     pl.play()
     pl.finish()
+
+
+@drill('exchange, registers written while on', '3 FPGAs', 'the host writes nothing')
+def the_ring_of_another_while_on(t):
+    """the host writes, while the exchange is on, the address of the ring of one participant in the place of that of another: refused, and all the values stay right"""
+    pl = t.play(Prog(words=480, inputs=0))
+    b = pl.b
+    pl.load(t.run)
+    p, q = (B.word(x) for x in pl.who[:2])
+    for r in () if t.cut else range(2):
+        b.set_reg(q + r, b.reg(p + r))
+    e = b.reg(B.ERRORS)
+    b.set_reg(B.ERRORS, 1)
+    pl.start(t.run, 4)
+    pl.play()
+    pl.finish()
+    expect(e == (not t.cut), not_lit(e, 1), f'the address of a ring written while on: errors {e:#x} instead of 0x1')
 
 
 @drill(['exchange, turning on before `stopped`', 'exchange, `stopped` with reads in flight'], 'any shape', 'the host waits for `stopped`')
@@ -940,6 +957,24 @@ def more_than_16_credits_waiting(t):
     pl.finish()
 
 
+@drill('exchange, one credit more than 16', '8 input lots for one FPGA, Q = 4: 32 credits', 'the host always gives the ring back', F=2)
+def a_full_ring_and_32_credits_waiting(t):
+    """the count of the credits has 5 bits: 32 of them that wait for the ring are 0, if nothing stops the count at 16"""
+    pl = t.play(Prog(F=2, state=False, words=480, inputs=16, split=8, outs=480, Q=4))
+    pl.b.set_reg(B.CADENCE, 48 | 64 << 16)
+    pl.load(t.run)
+    pl.start(t.run, 36)
+    if not t.cut:
+        pl.party[HOST].cap = 0
+        calm(pl)
+    pl.party[HOST].cap = None
+    loops(pl, 40000)
+    out, s = sum(pl.flying.values()), pl.b.reg(B.STATUS)
+    expect(not (out and s & B.IDLE), 'mute', f'{out} credits have never left, and the status says that there is nothing to send: {s:#x}, {pl.errors()}')
+    pl.play()
+    pl.finish()
+
+
 @drill(['exchange, the credits alone leave only when there are no lots', 'exchange, the credits for who has no room stop the others'], '3 FPGAs', 'every ring has room')
 def one_ring_full_and_credits_for_the_others(t):
     """the first of the fakes does not free its ring. The lots stop (they are in one queue), but the credits of the lots already used must still get to the others.
@@ -1274,6 +1309,37 @@ def idle_with_credits_waiting(t):
     pl.b.set_reg(B.CADENCE, 48 | 64 << 16)
     pl.play()
     pl.finish()
+
+
+@drill('exchange, `idle` with a bell still to ring', 'four or more lots of more than 32 lines for the host: eight bursts wait for their data', 'the host waits 2,000 cycles before turning off', F=2, long=True)
+def timing_off_when_the_last_bell_waits_for_the_lines(t):
+    """the host frees a full ring at last: the lines leave all together, eight addresses wait for their data and the last bell waits behind them. Turned off as soon as the status says that
+    nothing is left, every lot must have been announced"""
+    n, sizes, times = (3, dict(words=1484, outs=1484, outputs=5), (50, 150, 0, 1, 0, 2, 0)) if t.slow else (4, dict(words=1300, outs=1300, outputs=4), QUIET)
+    for z in range(30):
+        pl = t.play(Prog(F=2, state=False, inputs=0, Q=4, **sizes), times=times)
+        b, host = pl.b, pl.party[HOST]
+        pl.load(t.run)
+        host.cap = 0
+        pl.start(t.run, n)
+        calm(pl)
+        wait_stop(pl)
+        host.cap = None
+        host.read()
+        host.ring()
+        b.wait(t.r.randrange(250))
+        for _ in range(5000):
+            if b.reg(B.STATUS) & B.IDLE:
+                break
+        else:
+            raise Seen('stops', f'attempt {z + 1}: the ring is free, and the status never says that nothing is left')
+        b.wait(2000 if t.cut else 0)
+        b.off()
+        b.wait(4000)
+        for _ in range(4):
+            pl.loop()
+        lost = {i: n - x for i, x in pl.arrived.items() if x < n}
+        expect(not lost, 'mute', f'attempt {z + 1}: nothing left to send, said the status; turned off, and lots {lost} have never been announced: {pl.errors() or "no error"}')
 
 
 @drill('exchange, message without a bell right after', 'any shape', 'the host waits for the repetition too')
