@@ -1,4 +1,3 @@
-# run 13: three lines that do not wait for the lists of stuck.py
-real cl-v4-exchange python3 space.py
-real cl-v4-merge python3 space_large.py --fewer 256 --stages 5
-real clock-250 python3 tests/core_beside.py --stages 7 --no-memory 7 --no-lane 7 --seeds 40
+# run 14: part 0/12 of stuck.py again, in two halves: its machine was slow and it was stopped at the limit of 340 minutes
+real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 0/24
+real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 12/24
