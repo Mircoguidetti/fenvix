@@ -1,0 +1,11 @@
+First stop, stops in the middle, last stop and closing, us; 22 agents, the tape with waits of 30 ms, the last of 3 runs
+u5oldp:
+PARTS first uvm 2.1 host_for_uvm 0.0 question 11.4 send 17.6 wait 30341.6 check_answer 0.7 status_by_name 0.0 list_of_places 0.0 records_to_host 0.0 ring_sums 0.0 other_of_the_link 1.0
+PARTS middle uvm 108252.2 host_for_uvm 1483.4 question 4467.2 send 6417.4 wait 3958798.6 check_answer 688.7 status_by_name 19934.6 list_of_places 16151.0 records_to_host 2674.4 ring_sums 3262.1 other_of_the_link 2862.3
+PARTS last uvm 3973.5 host_for_uvm 0.9 question 0.0 send 53.4 wait 94.5 check_answer 0.2 status_by_name 189.7 list_of_places 3.6 records_to_host 1.7 ring_sums 16.0 other_of_the_link 9.4
+PARTS cpu_waiting 8424.9
+u5new-parts:
+PARTS first uvm 2.8 host_for_uvm 0.0 question 5.0 send 13.8 wait 30251.8 check_answer 0.7 status_by_name 0.0 list_of_places 0.0 records_to_host 0.0 ring_sums 0.0 other_of_the_link 0.9
+PARTS middle uvm 114218.5 host_for_uvm 1484.8 question 752.1 send 8135.6 wait 3964858.5 check_answer 632.9 status_by_name 878.7 list_of_places 2517.4 records_to_host 1909.5 ring_sums 708.8 other_of_the_link 1061.6
+PARTS last uvm 1694.6 host_for_uvm 1.2 question 0.0 send 33.1 wait 116.7 check_answer 0.2 status_by_name 3.1 list_of_places 0.6 records_to_host 1.3 ring_sums 0.4 other_of_the_link 3.3
+PARTS cpu_waiting 8984.1

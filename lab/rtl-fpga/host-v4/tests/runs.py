@@ -35,7 +35,7 @@ def model():
     for name, returns, takes in (('new', V, [u32, V, u32, I, I, I]), ('free', None, [V]), ('port', None, [V, V]), ('program', I, [V, V, C.c_long, V, V]),
                                  ('wanted', None, [V, I, V, V, C.c_long]), ('trouble', None, [V, I, I, I]), ('fired', I, [V]), ('wrong', C.c_char_p, [V]),
                                  ('calls', u64, [V]), ('resets', I, [V]), ('lengths', C.c_long, [V, V, C.c_long]), ('same', I, [V, V, C.c_char_p, C.c_size_t]), ('core', I, [V, I, I, V, C.c_char_p, C.c_size_t]),
-                                 ('pace', None, [V, I, I, I]), ('nap', None, [V, u32]), ('sizes', None, [V, V])):
+                                 ('pace', None, [V, I, I, I]), ('nap', None, [V, u32]), ('sizes', None, [V, V]), ('lane', None, [V, u64])):
         f = getattr(so, 'model_' + name)
         f.restype, f.argtypes = returns, takes
     return chip.motore4.tipi(so, chip.motore4.FUNZIONI)
@@ -115,20 +115,24 @@ class Machine:
         SO.model_free(self.m)
 
 
-def sequence(seed, steps):
+def life(seed, r):
+    return chip.Program(*chip.life(seed, r))
+
+
+def sequence(seed, steps, life=life):
     r, tally, machine, before = random.Random(f'runs {seed}'), collections.Counter(), None, lib.live.value
     title, i = '', None
     with tempfile.TemporaryDirectory(prefix='host-v4-') as folder:
         try:
             programs = r.choice([1, 1, 2, 3])
             for n in range(programs):             # one program after the other, on the same machines
-                name, doc, istr, lim, circuit = chip.life(seed * 10 + n, r)
-                title = name
-                p = chip.Program(name, doc, istr, lim, circuit)
+                p = life(seed * 10 + n, r)
+                title = name = p.title
                 if machine is None:
                     machine = Machine(r, r.randint(p.p.F, 3) if programs == 1 else 3, p.sizes())
                 else:
                     SO.model_sizes(machine.m, p.sizes())
+                SO.model_lane(machine.m, p.lane)
                 i = 'opening'
                 s = chip.Scenario(seed * 10 + n, r, p, machine, folder)
                 try:
@@ -171,20 +175,20 @@ def sequence(seed, steps):
     return tally
 
 
-def many(x):
+def many(x, life=life):
     first, n, steps = x
     out, bad = collections.Counter(), []
     for i in range(first, first + n):
         with open(f'{NOW}{os.getpid()}', 'w') as f:             # if the library kills the process, this says with what
             f.write(f'sequence {i}')
         try:
-            out += sequence(i, steps)
+            out += sequence(i, steps, life)
         except AssertionError as e:
             bad.append(str(e))
     return out, bad
 
 
-def main():
+def main(many=many):
     a = argparse.ArgumentParser()
     a.add_argument('--sequences', type=int, default=1000)
     a.add_argument('--first', type=int, default=0)

@@ -1,4 +1,4 @@
-/* Core of the host program (docs/rtl-fpga/runtime-host/PROGETTO-runtime.md): reads an ISA v4 program (V = 1; `isa` 4, or 104 with images), reads and writes the
+/* Core of the host program (docs/rtl-fpga/runtime-host/PROGETTO-runtime.md): reads an ISA v4 program (V = 1; `isa` 4, 5 with the fast lane, or 104 with images), reads and writes the
  * state by name, takes and restores snapshots, runs the machine with a test bench.
  *
  * Every function that returns `int` gives FNXRT_OK (0) or an error code; fnxrt_error gives the text. Nothing is ever printed.
@@ -37,7 +37,7 @@ enum {
 typedef struct fnxrt fnxrt;
 
 /* ---- program ---- */
-/* reads PROGRAM.fnxp.json and PROGRAM.fnxp.bin (ISA v4 §8); `backend` is copied. After an error *rt still exists, only to read the
+/* reads PROGRAM.fnxp.json and PROGRAM.fnxp.bin (ISA v4 §8), and with `isa` 5 PROGRAM.fnxc.bin (CORSIA-v4.md §7); `backend` is copied. After an error *rt still exists, only to read the
  * text, and must be closed; it is NULL only if there is no memory even for that. */
 int fnxrt_open(fnxrt **rt, const char *program, const fnx_backend *backend);
 /* from inside a bench function it does nothing */
