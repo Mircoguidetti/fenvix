@@ -1,0 +1,48 @@
+ready in /home/runner/lr10p
+FnxTop: 2456120 operazioni, 184875 registri, 9775 memorie, 4 ingressi, 43 uscite
+  rapporto di pulizia e annotazioni (S2, S8d, S8l): {'chiamate_vuote_tolte': 0}
+MISURA_ALBERO: uscita 0, 639 s, picco della memoria di tutti i processi insieme 5.39 GB, picco della macchina 6.46 GB (campioni ogni 0,2 s)
+warnings: 3276
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  /home/runner/lr10p/10x10/chip.fnx
+Sat Dec 26 23:26:59 UTC 2026
+split words 1: words 7815.0, operations [336459, 335363, 345667, 304592, 311128, 341622, 325567, 337422]
+Sat Dec 26 23:40:20 UTC 2026
+front end: words between the FPGAs 2790; 569 s
+FPGA 0: seed 2, 2212 cycles without the exchange, 0 instructions in the lane; 700 s
+FPGA 1: seed 2, 2224 cycles without the exchange, 0 instructions in the lane; 700 s
+FPGA 2: seed 2, 2197 cycles without the exchange, 0 instructions in the lane; 850 s
+FPGA 3: seed 2, 2149 cycles without the exchange, 0 instructions in the lane; 850 s
+FPGA 4: seed 2, 2044 cycles without the exchange, 0 instructions in the lane; 922 s
+FPGA 5: seed 2, 2200 cycles without the exchange, 0 instructions in the lane; 978 s
+FPGA 6: seed 2, 2199 cycles without the exchange, 0 instructions in the lane; 1036 s
+FPGA 7: seed 2, 2140 cycles without the exchange, 0 instructions in the lane; 1123 s
+3 levels, deadlines: [(None, 2689), (0.25, 2228), (0.15, 2228), (0.35, 2228), (0.5, 2228), (0.75, 2542)]
+PROGRAM words-1 seed 2 torus 18x18 {'isa': 4, 'cycles': 2228, 'exchange': 1919, 'exchange_tolerated': 1965, 'exchange_bound': 2588, 'early_reads': 0, 'dead_state_removed': 12634, 'torus': [18, 18]}
+/home/runner/lr10p/lr10/none.run: isa 4, 8 FPGAs, 2228 cycles, 4054113 instructions, 172243 registers (0 of them early reads), 9773 memories
+bfb3fb4aef28b5b647cd2124198cb435c37951801908cb8e6246c5247aab1af8  lr10/split-words-1.json
+2cb2c7223b96df653d190b2b7fbf51d5f66556870695ec0747c3fd1e7b925a92  lr10/none.fnxp.bin
+def2514c780966919a658dc99ede11507df65e5f3312bc95d3644b4687a028ac  lr10/none.fnxp.json
+aeac6b71a6319b88419c6719b9b05e03e7515d587a9d630a00a830781928202d  lr10/none.run
+Sun Dec 27 00:08:00 UTC 2026
+/home/runner/lr10p/lr10/none.all.hex: code 1072 bytes, 97 cores, 2 laps, 1024 repetitions, total 9797
+RUN OF none aeac6b71a6319b88419c6719b9b05e03e7515d587a9d630a00a830781928202d 58509c84324843f077b8398141e5ffbe835c5898e6aea2952e6a0423ba3cdf53 c35ed74f991400c987334621c9a12081088c66983812bda5be1af872372a40a4 
+loaded in 0.9 s: isa 4, 2228 cycles, 8 FPGAs, 2592 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 0
+20000 cycles in 174.2 s, 114.8 per second; registers changed 65442 of 172243, memories changed 4339 of 9773
+EQUAL at every cycle: the first 10000 of 19765 cycles after the reset
+loaded in 0.9 s: isa 4, 2228 cycles, 8 FPGAs, 2592 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 20000
+10100 cycles in 87.0 s, 116.1 per second; registers changed 76973 of 172243, memories changed 5463 of 9773
+EQUAL at every cycle: the first 20000 of 29865 cycles after the reset
+EQUAL at every cycle: the first 20000 of 29865 cycles after the reset
+marks 0-9999 296eef9662df4a632059cd2a1073fb5d046bce75201f3205f77fb0933bfdcce3
+marks 10000-19999 ba3b49a2cf7978c67164a6dca6c80970cbd797cfc55df80ecff4632c3d301254
+marks 20000-29999 8c9346418c0b4973a485ac42e2a55a4445101f6a4292450bfcde427bf8486c23
+marks 30000-30099 58112d6e548d29b56a977dd9409fb277ed28566331549f355e32554827b67e5a
+marks of 30100 cycles e4a2e7418293659a328be680f7933e12c23495a706aaab2d2e371749f10a6778
+A TRIAL: only the first 30100 cycles
+Sun Dec 27 00:12:27 UTC 2026
+the states are those of the whole run: the same marks and trace for 30050 cycles
+EQUAL to the interpreter from cycle 30000, 50 cycles: outputs at each one, 172243 registers with their marks at each one and by name at the end (15005 change), marks of 9773 memories 1 times and by name at the end (546 change); 131 s
+isa 4, from cycle 30000, 30 cycles, transport random (1, 5757) with 1919 asked and 1965 tolerated: values EQUAL; pauses [2637, 2631, 2643, 2613, 2624, 2621, 2629, 2610]; 159730 cycles of the engine, 66840 without pauses, start and end apart; 96 + 5746 s
+every window is right
+EVERY WINDOW OF lr10 IS RIGHT: none, from 30000
+Sun Dec 27 01:59:39 UTC 2026

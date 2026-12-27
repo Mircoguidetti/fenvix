@@ -1,4 +1,4 @@
-# lr10 dal reset alla fine su 8 FPGA simulate, con i programmi nuovi: risultati (26/12/2026)
+# lr10 dal reset alla fine su 8 FPGA simulate, con i programmi nuovi: risultati (26-27/12/2026)
 
 **Sì, funziona.** lr10 intero, 97 core al lavoro, diviso fra 8 FPGA, fa in simulazione le stesse cose del chip vero dall'accensione alla fine: **491.400 cicli su 491.400 con i 40 segnali dei due bus uguali a Verilator**, il test finisce giusto allo stesso ciclo e la memoria finale è uguale. Vale per tutti e due i programmi: **con la corsia** (306 core per FPGA, 2.046 cicli di motore per ciclo del chip) e **senza** (324 core, 2.228 cicli).
 E i due programmi, compilati in modi diversi, hanno la stessa impronta di tutti i 172.243 registri dopo ogni ciclo. Costo: 0 €.
@@ -67,14 +67,16 @@ Modelli di riferimento, che contano cicli veri, ritardi e pause. Si parte da uno
 | **lr10 con la corsia**, dai cicli 30.000 e 60.000 | il massimo che il programma sopporta (1.992) | 60 | uguali | **0** |
 | | un ciclo in più (1.993) | 60 | uguali | sì, 1 per punto |
 | | a caso, fino a 3 volte 1.919 | 60 | uguali | tante |
-| **lr10 senza corsia**, dagli stessi punti | 1.965, 1.966, a caso | 60 per caso | **in corso** | **in corso** |
+| **lr10 senza corsia**, dagli stessi punti | il massimo che il programma sopporta (1.965) | 60 | uguali | **0** |
+| | un ciclo in più (1.966) | 60 | uguali | sì: da 1 a 14 per FPGA in 30 cicli; su 68.360 cicli di motore, 35 in più |
+| | a caso, fino a 3 volte 1.919 | 60 | uguali | tante |
 
 **Che cosa vuol dire:** finché lo scambio sta entro quello che il programma sopporta, le FPGA non aspettano. Se dura di più i risultati restano giusti, il motore va solo più piano. Il numero non è una garanzia: il compilatore stesso, con il suo conto prudente, dice che lo scambio può arrivare a 2.585 cicli con la corsia e 2.588 senza.
 Le pause sono contate con gli ingressi fermi e senza il programma host.
 
 **Contro l'interprete del chip**, che non sa niente del compilatore: dagli stessi due punti, 50 cicli ciascuno, con e senza corsia. Uscite e tutti i 172.243 registri uguali a ogni ciclo; tutte le memorie uguali a un ciclo e alla fine. A ogni ciclo si confrontano le impronte, alla fine i valori uno per uno per nome: è meno del piano, che voleva i nomi a ogni ciclo. In quei 50 cicli cambiano 15.005 e 19.741 registri, 546 e 670 memorie.
 
-La prova con i ritardi senza corsia al primo tentativo non è finita nelle 6 ore di GitHub: due modelli insieme vogliono 15,3 GB su una macchina da 16 (da soli 7,6, MISURATO, `results/memory-delays.txt`), e molto probabilmente la macchina passava il tempo a spostare memoria su disco. Rifatta con un caso per macchina.
+La prova con i ritardi senza corsia al primo tentativo non è finita nelle 6 ore di GitHub: due modelli insieme vogliono 15,3 GB su una macchina da 16 (da soli 7,6, MISURATO, `results/memory-delays.txt`), e molto probabilmente la macchina passava il tempo a spostare memoria su disco. Rifatta con un caso per macchina: 6 casi finiti, da 2 ore e mezza a poco più di 3 ore ciascuno (`results/run4-*`).
 
 ## 4. Il programma host vero, 8 FPGA simulate
 Il programma senza corsia, caricato dal caricatore in C e comandato dal programma host, con lotti e crediti che arrivano con ritardi a caso.
@@ -85,6 +87,7 @@ Il programma senza corsia, caricato dal caricatore in C e comandato dal programm
 | **lr10** | 12.000, una serie di ritardi | uscite uguali a ogni ciclo; alla fine 172.243 registri e 9.773 memorie uguali |
 
 Le prove del programma host nel repository arrivavano a 3 FPGA; un revisore ne aveva provate 8 su chip piccoli. Le FPGA qui sono il modello in C++ del core v4, non il circuito.
+Quel modello è cambiato sul ramo comune mentre queste prove giravano. Con la versione di oggi ho rifatto il pezzo corto, 6 core senza corsia per 12.000 cicli: ancora tutto uguale. Le prove della tabella sono con la versione di prima.
 
 ## 5. Gli errori si vedono?
 | Guasto messo apposta | Quanti | Visti |
@@ -120,6 +123,7 @@ Un giro è gstack più un revisore esterno nuovo. Voti: critici / alti / medi / 
 | Codice, 2 | 0 / 1 / 3 / 3 (`gstack/03`) | 0 / 1 / 1 / 0 (`gstack/03b`) |
 | Codice, 3 | 0 / 0 / 0 / 4, **pulito** (`gstack/04`) | 0 / 0 / 0 / 0, **pulito** (`gstack/04b`) |
 | Risultati, 1, con il codice cambiato dopo | 0 / 0 / 5 / 8, pulito (`gstack/05`) | 0 / 1 / 1 / 4 (`gstack/05b`) |
-@@GIRO2@@
+| Risultati, 2 | in corso | in corso |
 
+Dopo l'ultimo giro pulito del codice alcuni script sono cambiati ancora: sono stati riletti nei giri dei risultati.
 Il critico: lo script della corsa lunga poteva dire "uguale" anche se il test non finiva mai. Corretto prima di lanciarla, e provato (§5, ultima riga). L'alto dei risultati: il §6 diceva mancante una prova sul circuito che un altro lavoro aveva finito lo stesso giorno. Nel motore nessun calcolo sbagliato; due difetti bassi, corretti.
