@@ -1,4 +1,4 @@
-"""Programs, traffic and moments taken at random, always within the contract: a search for faults that do worse than their own drill shows. Nobody chose these runs looking at a fault.
+"""Programs, traffic and moments taken at random, always within the contract (but for the 1 ms between off and on, rule 7.3 of SCAMBIO.md, that here is much shorter): a search for faults that do worse than their own drill shows. Nobody chose these runs looking at a fault.
 
 A storm goes on for a few rounds. In each one: a program of family.py of any shape, other times for the bus, another register 7, some of the others who do not free their ring for a while, and
 runs of any length one after the other. Then one of: more runs at once; the exchange turned off

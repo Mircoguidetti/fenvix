@@ -2,7 +2,7 @@
 --right: on the right circuit, with every FPGA in the place of the real one and from both starts; --faults: each drill on the circuits it must see broken; --cut: the same without the ingredient;
 --cross: the faults that in those results never give a wrong value in silence, or are not there, each on every drill that is not its own (without the long ones and `clocks_`): one of them
 may do worse than what its own drill shows. Whether it does is for check.py to say;
---measured: with the memory of the host as fast as it was measured on the board, whatever the drill asks for"""
+--measured: with the memory of the host as fast as it was measured on the board, whatever the drill asks for, and its slow registers"""
 import argparse
 import concurrent.futures
 import json

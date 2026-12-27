@@ -19,8 +19,8 @@ Per tutti e due c'è una prova apposta (`clocks_...`): va usata ogni volta che i
 - la classe di ogni guasto: `TABELLA.md`, scritta da `check.py`, con la corsa, il seme e quello che si vede;
 - la regola dell'incarico: `check.py` si ferma se manca un guasto, se una classe non viene da una corsa salvata, se un guasto silenzioso non ha una prova, se il circuito giusto non passa;
 - il controllo di ogni prova: senza il suo ingrediente non vede più il guasto;
-- nessun guasto fa di peggio della sua classe in una delle prove degli altri guasti (@CROSS@ corse incrociate; restano fuori le prove lunghe e quelle con due orologi), né in corse a caso che nessuno ha scelto guardando un guasto (@STORMS@, `storm.py`: programmi, traffico, tempi e spegnimenti presi a sorte, sempre dentro il contratto). Anche il circuito giusto le passa tutte;
-- la velocità della memoria: tutte le prove sono rifatte anche con i tempi misurati sulla scheda nella fase 3a. Il circuito giusto le passa, e ogni guasto silenzioso o che tace, tolte le eccezioni, si vede ancora;
+- nessun guasto fa di peggio della sua classe in una delle prove degli altri guasti (@CROSS@ corse incrociate; restano fuori le prove lunghe e quelle con due orologi), né in corse a caso che nessuno ha scelto guardando un guasto (@STORMS@, `storm.py`: programmi, traffico, tempi e spegnimenti presi a sorte, sempre dentro il contratto, tranne l'attesa di 1 ms prima di riaccendere, qui molto più corta). Anche il circuito giusto le passa tutte;
+- la velocità della memoria: tutte le prove sono rifatte anche con la memoria e i registri lenti come misurati sulla scheda nella fase 3a (letture da 288 a 416 cicli, un registro circa 240). Il circuito giusto le passa, e ogni guasto silenzioso o che tace, tolte le eccezioni, si vede ancora;
 - i valori attesi delle prove: uguali a quelli del modello C++ del core (`drills_test.py`).
 
 **NON verificato:**
@@ -31,7 +31,7 @@ Per tutti e due c'è una prova apposta (`clocks_...`): va usata ogni volta che i
 - che cosa fa davvero il guscio di AWS quando si violano le sue regole (due letture con lo stesso numero, indirizzo che non è il primo byte scritto): AWS non lo scrive. Qui si suppone un rifiuto o una risposta persa.
 
 ## Le eccezioni: guasti che su una FPGA vera nessuno può provocare
-Cinque guasti "tacciono", ma un programma su una FPGA vera non può provocarli o accorgersene. Quattro chiedono al guscio di AWS un comportamento che un programma non può chiedere; il quinto dice il falso per pochi cicli, meno di quanto dura una lettura. I primi quattro li vede una prova simulata; il quinto si vede solo confrontando ciclo per ciclo con il circuito giusto:
+Sei guasti "tacciono", ma un programma su una FPGA vera non può provocarli o accorgersene. Quattro chiedono al guscio di AWS un comportamento che un programma non può chiedere; gli altri due dicono il falso per poche decine di cicli, meno di quanto dura una lettura. Cinque li vede una prova simulata; il sesto si vede solo confrontando ciclo per ciclo con il circuito giusto:
 
 @EXCEPTIONS@
 

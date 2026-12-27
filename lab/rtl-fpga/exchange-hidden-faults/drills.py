@@ -32,7 +32,7 @@ def Prog(**k):
 
 
 
-MEASURED = (288, 416, 0, 1, 0, 8, 1)                                   # the memory of the host as phase 3a has measured it on the board (scambio-pcim/bench/memory.h)
+MEASURED = (288, 416, 55, 1, 0, 8, 1)                                  # the memory of the host as phase 3a has measured it on the board (scambio-pcim/bench/memory.h)
 QUIET = (50, 150, 0, 1, 0, 8, 0)                                       # an easy memory: the drills that count cycles
 C4, Z = B.C4, B.C4
 ISA, TAB = B.real_cores.prove4.ISA, B.real_cores.prove4.TAB
@@ -81,7 +81,7 @@ def expect(good, kind, text):
 
 
 class Trial:
-    """one time of one drill: the circuit (fault), the place of the real FPGA, the seed of the times, the first run number; cut: without the ingredient; measured: with the memory of the board, whatever the drill asks for"""
+    """one time of one drill: the circuit (fault), the place of the real FPGA, the seed of the times, the first run number; cut: without the ingredient; measured: as on the board, with its memory, whatever the drill asks for, and its slow registers"""
 
     def __init__(self, name, fault=None, real=0, seed=1, run=65527, cut=False, trace=False, measured=False):
         self.measured = measured
@@ -91,7 +91,7 @@ class Trial:
         self.r = random.Random(f'{name} {seed} {real} {run}')
         self.b = None
 
-    slow = property(lambda self: self.run0 == SLOW_START and (bool(DRILLS[self.name].sees) or self.name.startswith('storm')))      # the stimuli of refute.py look at single cycles: never slow
+    slow = property(lambda self: (self.measured or self.run0 == SLOW_START) and (bool(DRILLS[self.name].sees) or self.name.startswith('storm')))      # the stimuli of refute.py look at single cycles: never slow
 
     def play(self, prog, a=9, times=None, **k):
         if self.b:
@@ -1024,17 +1024,21 @@ def one_ring_full_and_credits_for_the_others(t):
 
 
 # ====================================================================== one run after the other
-def hammer(pl, run, vcycles, gap):
+def hammer(pl, run, vcycles, gap, wait=0):
     """the next run is asked for before the machine has stopped, again and again: the first start that is not refused is the one in the first cycles in which it can be. (On the board the
-    host cannot choose the cycle: a start is one posted write.) The refused ones light error 0. N is the same, so it is not written"""
+    host cannot choose the cycle: a start is one posted write.) The refused ones light error 0. N is the same, so it is not written. wait: cycles before
+    the first one, by chance: where a read takes hundreds of cycles, the starts would always come at the same distance from the end"""
     pl.known = (1, 0)
     pl.plan(run, vcycles)
     begin = pl.b.cycle
-    while machine(pl.b, B.M_RUN) != run & 0xFFFF:
+    pl.b.wait(wait)
+    while True:
         pl.b.posts([(REG(B.M_START), run & 0xFFFF)] * (pl.p.V * vcycles // gap), gap)   # shorter than a run: a start after its end would be one run more
         keep, pl.gap = pl.gap, 1
         pl.loop()
         pl.gap = keep
+        if machine(pl.b, B.M_RUN) == run & 0xFFFF:                     # after the lots have left: it may be a slow read
+            break
         expect(pl.b.cycle - begin < 200_000, 'stops', f'the machine never takes the start of run {run}: {pl.waiting()}')
 
 
@@ -1052,7 +1056,7 @@ def many_starts(t, prog, starts, vcycles, stray=0, spread=1, **k):
             pl.play(until=lambda: all(pl.next[i] == pl.end for i in inputs_of(pl)))
             pl.b.wait(t.r.randrange(spread))
             pl.strays(0 if t.cut else stray)
-        hammer(pl, t.next_run(), vcycles, t.r.choice([1, 1, 2, 3]))
+        hammer(pl, t.next_run(), vcycles, t.r.choice([1, 1, 2, 3]), t.r.randrange(900) if pl.b.slow else 0)
     pl.play()
     pl.finish()
 
@@ -1066,7 +1070,7 @@ def timing_start_while_an_old_input_goes_in(t):
 
 @drill(['core, consegna: prende la corsa vecchia', 'core, consegna: decide coi confronti di prima (stato, corsa)'], 'any shape', 'the host sends nothing after the end', F=2)
 def timing_old_inputs_at_the_start(t):
-    many_starts(t, Prog(F=2, words=4, inputs=4, outs=2, Q=4), 500, 1, stray=3, spread=150, times=QUIET)
+    many_starts(t, Prog(F=2, words=4, inputs=4, outs=2, Q=4), 1200, 1, stray=3, spread=150, times=QUIET)
 
 
 @drill('core, scolo: non aspetta la raccolta', 'outputs of so many words that the collection stays behind the cores for more than the drain',
@@ -1319,10 +1323,11 @@ def idle_with_credits_waiting(t):
     pl.finish()
 
 
-@drill('exchange, `idle` with a bell still to ring', 'four or more lots of more than 32 lines for the host: eight bursts wait for their data', 'the host waits 2,000 cycles before turning off', F=2, long=True)
-def timing_off_when_the_last_bell_waits_for_the_lines(t):
+@drill('exchange, `idle` with a bell still to ring', 'four or more lots of more than 32 lines for the host: eight bursts wait for their data; a shell that takes the writes slowly', 'the host waits 2,000 cycles before turning off', F=2, long=True)
+def bus_off_when_the_last_bell_waits_for_the_lines(t):
     """the host frees a full ring at last: the lines leave all together, eight addresses wait for their data and the last bell waits behind them. Turned off as soon as the status says that
-    nothing is left, every lot must have been announced"""
+    nothing is left, every lot must have been announced. The status is false as long as one burst of at most 64 lines takes to leave: about 72 cycles on the board (40 seen in 160 programs), and
+    the answer of a read and the command that follows take 240. It is seen here because the shell takes a line every 4 cycles, or because the registers answer at once"""
     n, sizes, times = (3, dict(words=1484, outs=1484, outputs=5), (50, 150, 0, 1, 0, 2, 0)) if t.slow else (4, dict(words=1300, outs=1300, outputs=4), QUIET)
     for z in range(30):
         pl = t.play(Prog(F=2, state=False, inputs=0, Q=4, **sizes), times=times)
@@ -1514,13 +1519,12 @@ def bus_few_reads_at_once(t):
     pl.round(t.run, 8)
 
 
-@drill('exchange, more than 8 polls', 'any shape', 'the cadence of the start (48)')
+@drill('exchange, more than 8 polls', 'any shape', 'a look every 500 cycles')
 def bus_bells_looked_at_without_a_pause(t):
     """the bells looked at in every cycle, and a memory that takes 200 cycles: 9 reads would be in flight. The IDs of the polls are 8, and the AWS shell does not support two reads in flight
     with one ID (AWS_Shell_ERRATA.md). What it does then is not written: this memory answers only one of the two, and `stopped` never comes"""
     pl = t.play(Prog(), times=(100, 200, 0, 1, 0, 8, 0))
-    if not t.cut:
-        pl.b.set_reg(B.CADENCE, 1 | 64 << 16)
+    pl.b.set_reg(B.CADENCE, (500 if t.cut else 1) | 64 << 16)
     pl.round(t.run, 20)
     pl.b.set_reg(B.COMMAND, 0)
     pl.b.wait(20000)

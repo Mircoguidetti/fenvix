@@ -13,6 +13,7 @@ Here each of them has a class, given by a run, and those that do harm have a dri
 | `run_drills.py` | runs them on the right circuit and on the broken ones |
 | `refute.py` | the faults that change nothing, or only the times: the reason, and the stimuli made to prove it wrong |
 | `storm.py` | programs, traffic and moments taken at random, within the contract: a search for faults that do worse than their own drill shows |
+| `false_idle.py` | how long a false `idle` lasts with the memory of the board: the reason of one exception |
 | `formal.py` | the same faults inside the proofs of branch `claude/extra-exchange-formal` |
 | `check.py` | makes the table of the 106, and stops if a rule is broken |
 
@@ -25,8 +26,8 @@ How to do everything again (4 processors, about an hour and a half; needs what `
     cat right.jsonl faults.jsonl > runs.jsonl
     python3 run_drills.py --cross runs.jsonl --out cross.jsonl
     python3 storm.py runs.jsonl --out storms.jsonl
-    python3 run_drills.py --measured --right --places --out measured.jsonl
-    python3 run_drills.py --measured --faults --places --out measured.jsonl
+    python3 run_drills.py --measured --right --cut --places --out measured.jsonl
+    python3 run_drills.py --measured --faults --cut --places --out measured.jsonl
     python3 drills_test.py runs.jsonl refute.jsonl storms.jsonl
     python3 check.py runs.jsonl refute.jsonl cross.jsonl storms.jsonl measured.jsonl --table ../../../docs/rtl-fpga/exchange-hidden-faults/TABELLA.md
 
