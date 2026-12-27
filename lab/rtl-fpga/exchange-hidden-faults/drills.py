@@ -69,6 +69,11 @@ def not_lit(e, want):
     return 'mute' if want & ~e and not e & ~want else 'stops'
 
 
+def missed(text):
+    """the drill has not got to its moment: this says nothing about the circuit"""
+    raise Seen('missed', text)
+
+
 def expect(good, kind, text):
     if not good:
         raise Seen(kind, text)
@@ -728,6 +733,37 @@ def exchange_off_and_on_in_the_middle_of_a_lot(t):
         expect((m.data[:len(words)] == words).all(), 'silent', f'lot {i} of Vcycle {m.k} has wrong words')
 
 
+@drill('exchange, a lot that does not start from line 0', 'a lot for itself of many lines', 'the cores are reset too', F=2)
+def timing_off_and_on_in_a_lot_for_itself(t):
+    """the same, and the lot is for the FPGA itself: no CRC, and the machine looks only at the last line. Without error 4 of the exchange nobody knows that its first lines are old"""
+    pl = t.play(Prog(F=2, state=False, words=504, inputs=504, outs=504, still=True), times=QUIET, still=True)
+    b, i, n = pl.b, pl.mine[0], 8
+    lines, steps, last = pl.p.lines[i], len(pl.car.consegna[pl.real]), shape.LIM['CP'] - 1
+    place = [(line, line % 9, last - line // 9) for line in range(lines)]                                # line, core, mailbox: nobody else uses it
+    for d in range(12, 40):
+        pl.load(t.run)
+        lots_for_itself(pl, [i], lines, steps)
+        for line, core, post in place:
+            for part in range(4):
+                b.put(C4.a_macchina(Z.Z_CONSEGNA, 4 * (steps + line) + part), 0 if part else line | (1 | core << 1 | post << 12) << 10)
+        for r, v in ((B.M_STILL, 1), (B.M_N, n), (B.M_START, t.run)):
+            b.put(REG(r), v)
+        b.wait((n - 1) * pl.p.V + d)
+        b.set_reg(B.COMMAND, 0)                                        # only posted writes from here: the machine goes on in the meantime, and must still want that lot
+        b.wait(100)
+        if t.cut:
+            b.reset_cores()
+        b.on(b.session % 0xFFFF + 1)
+        for x in pl.party.values():
+            x.start()
+        b.wait(4000)
+        for copy in (0, 1):
+            got = [int(x) & 0xFFFF for x in b.dump([C4.a_core(core, C4.SP_CTL, C4.CTL_CAS + 2 * post + copy) for _, core, post in place])]
+            of = [next((k for k in range(n) if int(pl.p.lot_words(i, k, *pl.at(k))[32 * line]) == g), None) for line, g in enumerate(got)]
+            expect(len(set(of)) == 1 or pl.errors() or out_of(pl, i), 'silent', f'off and on in the middle of a lot for itself: its credit is back, no error, and its lines are of the Vcycles {of}')
+        b.reset_cores()
+
+
 @drill('exchange, `idle` in the middle of a lot', 'as everything_full_and_then_free', 'the cores are not reset', F=2)
 def idle_with_half_a_lot(t):
     """the cores are reset with a lot halfway: the exchange has lines that it will never be able to send, and must not say that there is nothing left"""
@@ -937,7 +973,7 @@ def one_ring_full_and_credits_for_the_others(t):
         if stuck:
             break
     else:
-        expect(False, 'stops', 'there have never been credits for the full ring')
+        missed('there have never been credits for the full ring')
     pl.max_ahead = None
     pl.party[first].cap = None
     pl.play()
@@ -996,12 +1032,51 @@ def timing_start_with_lots_to_collect(t):
     many_starts(t, Prog(F=2, state=False, words=1056, inputs=4, outs=1056), 12, 1)
 
 
+@drill('core, host: scrive i registri in corsa', 'any shape', 'the host waits for the end before it starts again', F=2)
+def start_refused_and_done(t):
+    """a start that comes too early is refused, with error 0; but the number of the run has changed, and the lots of the run that is still going on leave with the new one"""
+    pl = t.play(Prog(F=2, state=False, inputs=0, words=4, outs=2, Q=4), times=QUIET)      # it waits for nothing: with the wrong run it would only refuse its inputs, and stop
+    pl.load(t.run)
+    pl.start(t.run, 6)
+    if t.cut:
+        pl.play()
+        wait_stop(pl)
+    else:
+        pl.play(until=lambda: max(pl.arrived.values()) == 2)
+    pl.b.put(REG(B.M_START), t.next_run())
+    pl.known = (1, 0)                                                  # that error the host knows: it has been too early, and will ask again
+    if t.cut:
+        pl.plan(t.run, 6)
+    pl.play()
+    pl.finish()
+
+
 @drill('core, scolo: non aspetta la pipeline', 'any shape', 'the FPGA has something to send', F=2)
 def run_after_run_of_who_only_listens(t):
     pl = t.play(Prog(F=2, state=False, only_in=() if t.cut else (0, 1)))
     pl.round(t.run, 5)
     for _ in range(3):
         pl.round(t.next_run(), 5, load=False)
+
+
+@drill('core, scolo: non aspetta la pipeline', 'the shortest period (L = 4 cycles), and starts that do not wait for the state', 'the host waits 200 cycles', F=2)
+def timing_start_right_after_a_short_run(t):
+    """three runs of one Vcycle, asked for one after the other at every distance: a start is refused, with error 0, or it is good. Never a lot with the number of the run that follows"""
+    prog = Prog(F=2, state=False, inputs=0, words=1, outs=1, Q=4, period=4)
+    for gap in (200,) if t.cut else (40, *range(30, 11, -2), 13, 15, 17):
+        pl = t.play(prog, times=QUIET)
+        pl.load(t.run)
+        pl.start(t.run, 1, write=False)
+        pl.done_before, starts = 0, [(REG(B.M_START), t.run)]
+        for _ in range(2):
+            pl.plan(t.next_run(), 1)
+            starts.append((REG(B.M_START), t.run))
+        pl.b.put(REG(B.M_N), 1)
+        pl.b.posts(starts, gap)
+        pl.b.wait(300)
+        if not machine(pl.b, B.M_ERR) & 1:
+            pl.play()
+            pl.finish()
 
 
 @drill('core, copie in viaggio perse all\'avvio', 'any shape', 'the credits come back before the next run')
@@ -1053,7 +1128,7 @@ def registers_written_between_two_runs(t):
     expect(lots == 6 * len(pl.mine), 'stops', f'{lots} lots out of {6 * len(pl.mine)}')
 
 
-@drill('core, copie: attivo un ciclo dopo', 'any shape', 'the host writes 200 cycles after the stop')
+@drill(['core, copie: attivo un ciclo dopo', 'core, host: comando vietato non segnalato'], 'any shape', 'the host writes 200 cycles after the stop')
 def timing_write_when_it_stops(t):
     """one write in a core, at every moment around the stop: either it is refused, with error 0, or it is done. Never lost in silence"""
     pl = t.play(Prog())
@@ -1244,6 +1319,32 @@ def timing_off_in_the_middle_of_the_traffic(t):
         b.on()
         for x in pl.party.values():
             x.start()
+
+
+@drill('exchange, turned off with messages in the queue: header of another one', '3 FPGAs: the header does not say for whom it is', 'the traffic is over', long=True)
+def timing_off_while_a_state_goes_to_two(t):
+    """the same words go to the two others, often at the same position of their rings: the header of the message for one of them is good for the other too, and says another number of lot"""
+    pl = t.play(Prog(words=480, inputs=0), times=(20, 60, 0, 1, 0, 8, 0))
+    b, bad = pl.b, None
+    for d in range(430, 520):
+        pl.load(t.run)
+        pl.start(t.run, 1)
+        b.wait(6000 if t.cut else d)
+        b.off()
+        b.wait(1000)
+        for p, x in pl.party.items():
+            for m in x.read():
+                i = pl.by_number.get((p, m.lot))
+                if m.lines:
+                    expect(i is not None and (m.data[:pl.p.lots[i]['entries']] == pl.p.lot_words(i, 0, *pl.at(0))).all(), 'silent',
+                           f'off {d} cycles after the start: {p} takes a good message for its lot number {m.lot}, that is not from {t.real}; {pl.errors() or "no error"}')
+            if x.head != x.seen:
+                bad = p
+        b.reset_cores()
+        b.on()
+        for x in pl.party.values():
+            x.start()
+    expect(bad is None, 'stops', f'turned off, and one of the messages already announced to {bad} is not good')
 
 
 @drill('exchange, credits taken while off', 'fewer than 41 lots leave from one FPGA', 'the exchange is on')

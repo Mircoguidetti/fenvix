@@ -7,7 +7,7 @@ Rules: 1. every fault of not_shown.txt has a row, and nobody else;
        2. the class is the worst one seen in a run: silent, mute, stops, times; or the class of a reason that no stimulus has proved wrong (refute.py);
        3. a fault that is silent or mute has a drill that sees it on one FPGA among fakes and that a program on the board can do. The drills `bus_` ask for something that only the shell
           can do: they do not count, and their faults go in the exceptions;
-       4. a fault that stops has a reason why it cannot be silent (LOUD), read in the circuit;
+       4. a fault that changes only the times has a reason too, and stimuli that have not proved it wrong (TIMED in refute.py); one that stops has a reason why it cannot be silent (LOUD), read in the circuit;
        5. that drill sees it in every run, except those `timing_`: these go by attempts, and the table says in how many runs out of how many;
        6. without its ingredient the drill does not see the fault, in any run;
        7. the runs are of the drills and of the circuit that are in the repository now;
@@ -48,15 +48,13 @@ LOUD = {
     'exchange, one credit more than 16': 'la testata dice 17 crediti e il contratto ne ammette 16: chi la rifiuta la rilegge per sempre; chi la prendesse avrebbe un credito in meno e uno di troppo, cioè un blocco o errore 7 (copie oltre Q)',
     'exchange, the credits alone leave only when there are no lots': 'i crediti partono più tardi o mai: può solo far aspettare',
     'exchange, the credits for who has no room stop the others': 'i crediti partono più tardi o mai: può solo far aspettare',
-    'core, scolo: non aspetta la pipeline': "provato con periodi di 4, 5, 6 e 8 cicli: escono numeri di corsa sbagliati, ma si accende l'errore 6 della macchina",
     'core, raccolta: fine del periodo e ultimo passo insieme': "la raccolta resta avanti di un periodo per sempre, finché toglie un valore che non c'è ancora: errore 6 della macchina",
     'core, agenda: due periodi avanti': 'il conto dei periodi avanti fa il giro e la macchina crede di essere più indietro: può solo aspettare di più',
     'ours, 16 bits of the position in the ring': 'la posizione nella testata non è più quella che chi riceve aspetta: il messaggio è rifiutato',
     'exchange, the reader does not go round the participants': 'legge sempre dallo stesso: può solo far aspettare gli altri',
-    'exchange, turned off with messages in the queue: header of another one': 'la testata non va con le sue righe: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge',
     'exchange, WLAST out of place': 'il guscio rifiuta la scrittura con SLVERR: errore 1',
     'exchange, the polls always go before the lines': 'le righe si leggono più tardi o mai: può solo far aspettare',
-    'exchange, more than 8 polls': 'un campanello dato a un altro fa leggere righe non scritte o riscriverne di non lette: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge',
+    'exchange, more than 8 polls': 'un campanello dato a un altro fa leggere righe non scritte o riscriverne di non lette: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge. Vale finché il guscio non tiene in sospeso più di 32 letture (AWS ne dichiara 32): oltre, anche `stopped` potrebbe dire il falso',
     'exchange, address of the bell aligned to 64 bytes': "se il guscio rifiuta la scrittura c'è l'errore 1; se la accetta cambia solo l'indirizzo detto, non i byte scritti",
 }
 
@@ -70,8 +68,8 @@ def plan():
     for f in (*seen, *refute.REASONS):
         if f not in B.HIDDEN:
             stop(f'{f} is not one of the {len(B.HIDDEN)}')
-    if seen & set(refute.REASONS):
-        stop(f'seen by a drill and with a reason too: {seen & set(refute.REASONS)}')
+    if seen & set(refute.REASONS) != set(refute.TIMED):
+        stop(f'seen by a drill and with a reason too: {seen & set(refute.REASONS) ^ set(refute.TIMED)}')
     missing = [f for f in B.HIDDEN if f not in seen and f not in refute.REASONS]
     if missing:
         stop(f'{len(missing)} faults with neither a drill nor a reason: {missing}')
@@ -103,6 +101,7 @@ def table(rows, tries):
             kind, bad = verdicts[f]
             if bad:
                 stop(f'{f}: {bad}')
+        if f in refute.REASONS and f not in refute.TIMED:
             if (kind == 'mute') != (f in EXCEPTIONS):
                 stop(f'{f} is {kind}, and {"" if f in EXCEPTIONS else "not "}among the exceptions')
             mine = [x for x in tries if x['fault'] == f]
@@ -112,7 +111,7 @@ def table(rows, tries):
         for name, d in drills.DRILLS.items():
             if f in d.sees:
                 with_it, without = ([x for x in rows if x['fault'] == f and x['drill'] == name and x['kind'] == k] for k in ('faults', 'cut'))
-                hits = [x for x in with_it if x['seen']]
+                hits = [x for x in with_it if x['seen'] not in (None, 'missed')]
                 if not with_it or not without:
                     stop(f'{f}: {name} has never been run on it, or never without its ingredient')
                 if any(x['seen'] for x in without):
@@ -132,6 +131,8 @@ def table(rows, tries):
                 stop(f'{f} is among the exceptions, and {for_real[0]["drill"]} sees it')
         if (worst['kind'] == 'stops') != (f in LOUD):
             stop(f'{f} is {worst["kind"]}, and there is {"a" if f in LOUD else "no"} reason why it cannot be silent')
+        if (worst['kind'] == 'times') != (f in refute.TIMED):
+            stop(f'{f} is {worst["kind"]}, and there is {"a" if f in refute.TIMED else "no"} reason why only the times change')
         out[f] = worst
     return out
 
@@ -142,7 +143,7 @@ def crossed(t, others):
     if missing:
         stop(f'{len(missing)} crossed runs are missing, for example {min(missing)}')
     for x in others:
-        if x['seen'] and ORDER.index(x['seen']) < ORDER.index(t[x['fault']]['kind']):
+        if x['seen'] not in (None, 'missed') and ORDER.index(x['seen']) < ORDER.index(t[x['fault']]['kind']):
             stop(f'{x["fault"]} is `{t[x["fault"]]["kind"]}`, and in {x["drill"]} it is worse: {x["seen"]}, {x["text"]}')
 
 
@@ -155,7 +156,7 @@ def markdown(t):
                   '| guasto | prova | corse che lo vedono | che cosa si vede |' if not all(x['reason'] for x in t.values() if x['kind'] == k) else '| guasto | prove fatte per smentire | corse | ragione |', '|---|---|---|---|']
         for f, x in t.items():
             if x['kind'] == k:
-                what = ('ragione: ' if x['reason'] else '') + x['text'] + (f' **Eccezione:** {EXCEPTIONS[f]}.' if f in EXCEPTIONS else '') + (f' **Perché non può tacere:** {LOUD[f]}.' if f in LOUD else '')
+                what = ('ragione: ' if x['reason'] else '') + x['text'] + (f' **Eccezione:** {EXCEPTIONS[f]}.' if f in EXCEPTIONS else '') + (f' **Perché non può tacere:** {LOUD[f]}.' if f in LOUD else '') + (f' **Perché cambiano solo i tempi:** {refute.TIMED[f]}' if f in refute.TIMED else '')
                 lines.append('| ' + ' | '.join(z.replace('|', '\\|') for z in (f, x['drill'], x['runs'], what)) + ' |')
         lines.append('')
     return '\n'.join(lines)
@@ -176,7 +177,7 @@ if __name__ == '__main__':
     a = p.parse_args()
     plan()
     if a.plan:
-        sys.exit(print(f'ok: {len(B.HIDDEN)} faults, {len(B.HIDDEN) - len(refute.REASONS)} in {len(drills.DRILLS) - len(refute.STIMULI)} drills, {len(refute.REASONS)} with a reason and {len(refute.STIMULI)} stimuli against it'))
+        sys.exit(print(f'ok: {len(B.HIDDEN)} faults, {len(B.HIDDEN) - len(refute.REASONS) + len(refute.TIMED)} in {len(drills.DRILLS) - len(refute.STIMULI)} drills, {len(refute.REASONS) - len(refute.TIMED)} with only a reason and {len(refute.STIMULI)} stimuli against it'))
     if not a.cross:
         p.error('the three files are needed')
     rows, tries, others = read(a.results), read(a.refutations), read(a.cross)

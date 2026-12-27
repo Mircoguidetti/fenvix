@@ -25,7 +25,7 @@ def one(job):
 def good(x):
     """a broken circuit must be seen; the right one, and every one without the ingredient, must pass, and nobody must break the rules of the bus with the right one"""
     if x['kind'] == 'faults':
-        return x['seen'] is not None
+        return x['seen'] not in (None, 'missed')
     if x['kind'] == 'cross':
         return True
     return x['seen'] is None and bool(x['fault'] or not x['referee'] or drills.DRILLS[x['drill']].nowhere)

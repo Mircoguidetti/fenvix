@@ -48,6 +48,16 @@ REASONS = {
         'As the one before, only for the lots that are not of state: an input for Vcycle k, or its stop word, opens when j is k - 1, and at worst it is looked at again when j becomes k.'),
 }
 SHORT = tuple(f for f in REASONS if f.startswith('core, '))
+# these have a drill too, that measures the time (drills.py); here the reason why the values cannot change, and the programs that look at them
+TIMED = {
+    'core, consegna: apre gli ingressi un periodo dopo': 'An input for Vcycle k goes in when j is k, and not when it is k - 1. The agenda does not let the core that reads it go on before it has gone in: the core waits longer.',
+    'exchange, bells repeated every 256 cycles and not 512': 'A repeated bell says the same positions as the one before, and who reads it takes only a position further on: it is only a write more.',
+    'exchange, cadence of register 7 ignored': 'The cadence says only how often the bells are looked at: a new one is seen earlier or later.',
+    'exchange, wait of register 7 ignored': 'The wait says only how long a credit looks for a message to travel with: it leaves earlier or later, always once.',
+    'exchange, `head` given back at half a ring and not at a quarter': 'The room of the ring is given back later: who writes thinks that there is less than there is, and waits. It never thinks that there is more.',
+    'exchange, `head` given back only with the repetition': 'As the one before: the room is known with the next repeated bell, at most 512 cycles later.',
+}
+REASONS.update({f: ('times', x) for f, x in TIMED.items()})
 STIMULI = {}
 
 
@@ -83,6 +93,36 @@ short('last_read', 900, F=2, words=4, inputs=4, outs=2, Q=4, last_read=True)
 short('last_read_three', 600, words=9, inputs=9, outs=9, Q=3, last_read=True)
 short('wide', 150, F=2, words=360, inputs=360, outs=36, Q=3)
 short('outputs', 300, F=2, state=False, words=200, inputs=2, outs=200, Q=4)
+
+short('all_lots', 300, against=TIMED, words=9, inputs=9, outs=9, Q=2)
+short('all_lots_four_deep', 300, against=TIMED, F=2, words=200, inputs=200, outs=200, Q=4)
+short('full_rings', 60, against=TIMED, F=2, state=False, words=1184, inputs=1184, outs=1184, outputs=4, Q=4)
+
+
+@stimulus([f for f in TIMED if 'register 7' in f])
+def every_cadence_and_wait(t):
+    """register 7 with other numbers for each run: from bells looked at without a pause to one every 700 cycles, from credits that never wait to 3,000 cycles"""
+    pl = t.play(Prog(F=2, words=9, inputs=9, outs=9, Q=2))
+    pl.load(t.run)
+    for i, (cadence, wait) in enumerate(((1, 1), (700, 64), (48, 3000), (1, 3000), (700, 1), (100, 300))):
+        pl.b.set_reg(B.CADENCE, cadence | wait << 16)
+        pl.start(t.run if i == 0 else t.next_run(), 30)
+        pl.play()
+        wait_stop(pl)
+        pl.finish()
+
+
+@stimulus([f for f in TIMED if 'given back' in f])
+def rings_full_of_inputs(t):
+    """nothing leaves but credits, and they wait up to 2,000 cycles: the only bells are those for the ring, of which twelve lots of 11 lines take more than a quarter"""
+    pl = t.play(Prog(F=2, state=False, only_in=(0, 1), words=1056, inputs=1056, split=3, Q=4), times=(5, 10, 0, 1, 0, 8, 0))
+    pl.b.set_reg(B.CADENCE, 48 | 2000 << 16)
+    pl.load(t.run)
+    for i in range(3):
+        pl.start(t.run if i == 0 else t.next_run(), 25)
+        pl.play()
+        wait_stop(pl)
+    pl.finish()
 
 
 @stimulus([f for f in SHORT if 'apertura' not in f and 'raccolta' not in f])
@@ -219,7 +259,8 @@ def off_as_soon_as_idle(t):
         b.wait(600)
         got, done, e = out_of(pl, i), machine(b, B.M_DONE), pl.errors()
         expect(got == 0 and done == n and not e, 'mute', f'attempt {d + 1}: the status said that nothing was left, and a lot for itself is lost: {got} copies out, {done} Vcycles, {e}')
-    expect(0 < said < 120, 'stops', f'`idle` was read in {said} attempts out of 120: the moment has not been crossed')
+    if not 0 < said < 120:
+        drills.missed(f'`idle` was read in {said} attempts out of 120: the moment has not been crossed')
 
 
 stimulus('exchange, `idle` with lines queued for itself')(off_as_soon_as_idle)

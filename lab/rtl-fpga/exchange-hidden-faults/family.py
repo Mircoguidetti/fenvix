@@ -17,10 +17,12 @@ R, TEMP, SUM, CONST, OUT, ADDEND = 20, 200, 800, 1200, 1300, 7919
 
 
 class Program:
-    def __init__(self, conf, F=3, words=3, inputs=2, outs=2, outputs=1, Q=2, stop=0, state=True, only_in=(), slack=0, deadline=2, still=False, split=1, order=None, last_read=False, myself_last=False):
+    def __init__(self, conf, F=3, words=3, inputs=2, outs=2, outputs=1, Q=2, stop=0, state=True, only_in=(), slack=0, deadline=2, still=False, split=1, order=None, last_read=False, myself_last=False, period=0):
         self.conf, self.F, self.words, self.inputs, self.outs, self.outputs, self.Q, self.stop, self.state, self.only_in = conf, F, words, inputs, outs, outputs, Q, stop, state, tuple(only_in)
         self.still, self.split, self.last_read = still, split, last_read
         assert outs <= words, 'an output is a word of the state plus a constant'
+        self.addend = 0 if period else ADDEND                          # period: the state goes out as it is, at once, and the Vcycle is that short
+        assert not period or not (state or inputs or stop) and outputs == 1, 'a short period: only one output lot'
         L_, nc = conf['L'], conf['NX'] * conf['NY']
         code, lots, regs, inp, outp = {}, [], {}, {}, {}
         places = {}
@@ -36,7 +38,8 @@ class Program:
             x0 = self.first(f)
             for q in range(words):
                 init[f, q % nc].append([R + q // nc, int(x0[q])])
-                regs[f'x{f}_{q}'] = dict(w=16, padrone=[[f, q % nc, R + q // nc]], copie=[])
+                if not period:                                          # a register has one name: here that of the output
+                    regs[f'x{f}_{q}'] = dict(w=16, padrone=[[f, q % nc, R + q // nc]], copie=[])
             blocks = len(others[f]) + (inputs > 0)
             wide = self.wide()
             t1 = deadline + blocks * wide + L_
@@ -61,7 +64,7 @@ class Program:
             t2 = t1 + blocks * step + L_
             sends = f not in only_in
             t = t2
-            for o in range(banks if sends else 0):
+            for o in range(banks if sends and not period else 0):
                 for q in range(outs):
                     c, k = q % nc, q // nc
                     code[f, c] += [(t + k, 'ADD', dict(rd=OUT + o * top + k, a=R + k, b=1 if o == 0 else CONST + o))]
@@ -73,7 +76,11 @@ class Program:
                 for q in range(words):
                     code[f, q % nc].append((t + q // nc, 'XSEND', dict(slot=place(f, 'x', q), a=R + q // nc)))
                 t += top
-            for o in (order or range(outputs)) if sends else ():
+            if sends and period:
+                for q in range(outs):
+                    code[f, q % nc].append((q // nc, 'XSEND', dict(slot=place(f, 'out', 0, q), a=R + q // nc)))
+                outp[f'o{f}_0'] = dict(w=16 * outs, parole=[[f, z % nc, R + z // nc] for z in range(outs)])
+            for o in (order or range(outputs)) if sends and not period else ():
                 for q in range(outs):
                     code[f, q % nc].append((t + q // nc, 'XSEND', dict(slot=place(f, 'out', o, q), a=OUT + o % banks * top + q // nc)))
                     outp.setdefault(f'o{f}_{o}', dict(w=16 * outs, parole=[[f, z % nc, OUT + o % banks * top + z // nc] for z in range(outs)]))
@@ -88,7 +95,7 @@ class Program:
                 regs['count'] = dict(w=16, padrone=[[0, nc - 1, 10]], copie=[])
                 t += L_ + 1
             ends.append(t)
-        self.V = V = max(ends) + L_ + 2 + slack
+        self.V = V = period or max(ends) + L_ + 2 + slack
         self.at_the_end = {}
         for f in range(F if last_read else 0):                         # the last read that the contract allows: a state word in core 0, an input in core 1
             for c, post in ((0, 0 if others[f] else None), (1, self.input_post(f, 1) if inputs > 1 else None)):
@@ -171,4 +178,4 @@ class Program:
             return x[o['frm']]
         if o['type'] == 'fermata':
             return np.array([word], np.uint16)
-        return (x[o['frm']][:self.outs].astype(np.int64) + ADDEND + o['output'] % self.banks).astype(np.uint16)
+        return (x[o['frm']][:self.outs].astype(np.int64) + self.addend + o['output'] % self.banks).astype(np.uint16)

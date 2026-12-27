@@ -1,6 +1,6 @@
 # I 106 guasti che la prova dello scambio non vedeva: risultati (26/12/2026)
 
-**Sì: adesso ognuno dei 106 ha una classe decisa da una corsa, e nessun guasto che sbaglia in silenzio, o che tace, resta senza una prova.** Le prove nuove sono 77 e usano una sola FPGA "vera" fra FPGA finte, come si farà sulla scheda. Qui la FPGA "vera" è ancora simulata: nessuna prova è mai girata su una scheda. Spesa 0 €, nessuna macchina GitHub.
+**Sì: adesso ognuno dei 106 ha una classe decisa da una corsa, e nessun guasto che sbaglia in silenzio, o che tace, resta senza una prova.** Le prove nuove sono 81 e usano una sola FPGA "vera" fra FPGA finte, come si farà sulla scheda. Qui la FPGA "vera" è ancora simulata: nessuna prova è mai girata su una scheda. Spesa 0 €, nessuna macchina GitHub.
 
 @TABLE@
 
@@ -36,16 +36,17 @@ Sei guasti "tacciono", ma un programma su una FPGA vera non può provocarli o ac
 Altri quattro si fermano o si segnalano solo con il guscio di mezzo: più di 8 letture dei campanelli insieme, letture dei campanelli sempre davanti alle righe, indirizzo del campanello, e in parte `WLAST`.
 
 ## I nove che non si vedono
-Per ognuno c'è la ragione, letta nel circuito, e prove fatte apposta per smentirla (25 in tutto, `refute.py`), con lo stesso stimolo sul circuito giusto e su quello guasto, confrontati ciclo per ciclo. Le nove di oggi hanno resistito; una decima, scritta all'inizio per la coda verso sé stessa, è stata smentita durante le revisioni e il guasto adesso ha la sua prova. Due ragioni valgono solo per la forma di oggi: `DT = 2`, per due guasti del core.
+Per ognuno c'è la ragione, letta nel circuito, e prove fatte apposta per smentirla (25, `refute.py`), con lo stesso stimolo sul circuito giusto e su quello guasto, confrontati ciclo per ciclo. Le nove di oggi hanno resistito; una decima, scritta all'inizio per la coda verso sé stessa, è stata smentita durante le revisioni e il guasto adesso ha la sua prova. Due ragioni valgono solo per la forma di oggi: `DT = 2`, per due guasti del core.
 
 @FORMAL@
 
 ## Limiti delle prove
-- **La classe è la peggiore che ho visto, non la peggiore possibile.** Durante le revisioni cinque guasti sono passati da "si blocca" o "niente" a "sbaglia in silenzio" con un programma diverso, e altri quattro da "tace" a "sbaglia in silenzio". Per questo ho aggiunto le corse incrociate; un programma ancora diverso potrebbe spostarne altri. La regola resta coperta: anche i guasti che bloccano hanno una prova che li vede.
+- **La classe è la peggiore che ho visto, non la peggiore possibile.** Durante le revisioni una quindicina di guasti è passata da "si blocca", "tace" o "niente" a "sbaglia in silenzio", con un programma diverso. Per questo ho aggiunto le corse incrociate; un programma ancora diverso potrebbe spostarne altri, fra quelli che tacciono e fra quelli che bloccano. La regola resta coperta: anche questi hanno una prova che li vede.
 - **Scritture in volo senza limite.** Si vede solo se le conferme del guscio tardano più di 100-200 cicli; il banco di oggi le dà dopo 52 cicli circa. Se sulla scheda tardassero così, il guasto si vedrebbe anche là.
 - **Registri letti piano.** Metà delle corse legge i registri con 240 cicli di attesa, come una scheda vera; l'altra metà senza attesa.
 - **A tentativi.** Le prove `timing_...` hanno bisogno di un ciclo preciso, che dal computer non si può scegliere: ci arrivano provando più volte. La tabella dice in quante corse su quante hanno visto il guasto. Sulla scheda i tentativi necessari possono essere diversi.
 - **FPGA finte che mentono.** Alcune prove vogliono che un'altra FPGA o l'host violi il contratto (messaggi sbagliati, crediti falsi, tabelle riscritte in corsa). Dicono che il circuito si difende, non che un programma normale ci arriverebbe.
+- **Più di 8 letture dei campanelli.** Il guasto si ferma o dà un errore finché il guscio tiene in sospeso al massimo 32 letture, come AWS dichiara. Oltre, anche `stopped` potrebbe dire il falso: non provato.
 - **Un guasto per volta.** Due guasti insieme non sono provati.
 
 ## Per chi usa queste prove
