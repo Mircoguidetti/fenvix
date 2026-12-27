@@ -757,6 +757,11 @@ def timing_off_and_on_in_a_lot_for_itself(t):
     """the same, and the lot is for the FPGA itself: no CRC, and the machine looks only at the last line. Without error 4 of the exchange nobody knows that its first lines are old"""
     pl = t.play(Prog(F=2, state=False, words=504, inputs=504, outs=504, still=True), times=QUIET, still=True)
     b, i, n = pl.b, pl.mine[0], 8
+    b.off()
+    b.set_reg(B.CADENCE, 0xFFFF | 64 << 16)                            # nobody writes to it: no bells to look at, and no read in flight when it is turned off, whatever the memory
+    b.on()
+    for x in pl.party.values():
+        x.start()
     lines, steps, last = pl.p.lines[i], len(pl.car.consegna[pl.real]), shape.LIM['CP'] - 1
     place = [(line, line % 9, last - line // 9) for line in range(lines)]                                # line, core, mailbox: nobody else uses it
     for d in range(12, 40):
