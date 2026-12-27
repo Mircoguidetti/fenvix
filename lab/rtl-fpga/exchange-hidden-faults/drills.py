@@ -1326,7 +1326,7 @@ def idle_with_credits_waiting(t):
 @drill('exchange, `idle` with a bell still to ring', 'four or more lots of more than 32 lines for the host: eight bursts wait for their data; a shell that takes the writes slowly', 'the host waits 2,000 cycles before turning off', F=2, long=True)
 def bus_off_when_the_last_bell_waits_for_the_lines(t):
     """the host frees a full ring at last: the lines leave all together, eight addresses wait for their data and the last bell waits behind them. Turned off as soon as the status says that
-    nothing is left, every lot must have been announced. The status is false as long as one burst of at most 64 lines takes to leave: about 72 cycles on the board (40 seen in 160 programs), and
+    nothing is left, every lot must have been announced. The status is false as long as one burst of at most 64 lines takes to leave: about 72 cycles on the board (35 seen in 160 programs, false_idle.py), and
     the answer of a read and the command that follows take 240. It is seen here because the shell takes a line every 4 cycles, or because the registers answer at once"""
     n, sizes, times = (3, dict(words=1484, outs=1484, outputs=5), (50, 150, 0, 1, 0, 2, 0)) if t.slow else (4, dict(words=1300, outs=1300, outputs=4), QUIET)
     for z in range(30):

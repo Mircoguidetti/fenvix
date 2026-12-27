@@ -36,7 +36,7 @@ EXCEPTIONS = {
     'exchange, a poll with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
     'exchange, a header with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
     'exchange, a line with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
-    'exchange, `idle` with a bell still to ring': 'il falso dura finché escono al massimo 64 righe, circa 72 cicli con la memoria misurata (il massimo visto è 40, su 160 programmi: `false_idle.py`), e fra la risposta di una lettura sulla scheda e il comando che spegne ne passano circa 240; si vede se il guscio prende le scritture a un quarto della velocità, e un programma non può chiederlo',
+    'exchange, `idle` with a bell still to ring': 'il falso dura finché escono al massimo 64 righe, circa 72 cicli con la memoria misurata (il massimo visto è 35, su 160 programmi: `false_idle.py`), e fra la risposta di una lettura sulla scheda e il comando che spegne ne passano circa 240; si vede se il guscio prende le scritture a un quarto della velocità, e un programma non può chiederlo',
     'exchange, `idle` with lines queued for itself': 'il falso dura poche decine di cicli, e una lettura sulla scheda circa 240: quando la risposta arriva è già vero; si vede solo confrontando ciclo per ciclo con il circuito giusto (`clocks_half_status_while_lines_for_itself_wait`)',
     'exchange, writes in flight without a limit': 'serve che il guscio tenga in sospeso 64 scritture senza confermarle',
 }
