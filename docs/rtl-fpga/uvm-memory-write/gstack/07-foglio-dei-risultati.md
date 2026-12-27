@@ -11,3 +11,9 @@
 - `prova_forms.py` cambia tre righe e due forme in più del foglio di incarico: ora è scritto.
 
 Controllato anche: nel diff non ci sono chiavi, dati privati, indirizzi, Verilog di altri o file compilati; i file cambiati sono solo quelli permessi.
+
+## Giro 2, commit 664b0c222: pulito (un revisore nuovo, con la skill gstack `review`)
+1 medio, 1 basso, tutti e due sulla frase del limite 4: l'avviso sull'indice non è raro (sul Rocket piccolo vale per 632 nomi su 672) e riguarda anche i vettori. Corretti. Le altre frasi corrette sono vere; le quattro prove rifatte sul codice finale danno gli stessi numeri.
+
+## Giro 3, solo le frasi corrette: pulito, nessun rilievo
+Un revisore nuovo ha ricontato i nomi con avviso sul Rocket piccolo e su PicoRV32: i numeri sono giusti.

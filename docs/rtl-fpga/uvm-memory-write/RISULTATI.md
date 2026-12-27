@@ -10,7 +10,7 @@ Incarico: `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-26-12-sera-uvm.md`, paragra
 1. **Un banco UVM scrive una memoria del chip per nome**, anche attraverso il guscio: `uvm_hdl_deposit("tb.dut.ram[5]", x)`, una parte di una parola (`ram[5][31:20]`), o `uvm_mem` con `poke`. Così si carica un programma in un processore senza passare dal bus. Prima il guscio rifiutava.
 2. **Due modi comuni di dare il reset non fermano più il guscio:** `reg rst = 1;` (acceso dalla dichiarazione) e `rst_n` che parte da 1 e scende prima del primo fronte.
 
-Quando il guscio non può dare il valore giusto rifiuta o si ferma, con un messaggio che dice perché. In due casi rari avvisa e va avanti (limiti 3 e 4).
+Quando il guscio non può dare il valore giusto rifiuta o si ferma, con un messaggio che dice perché. In due casi avvisa e va avanti (limiti 3 e 4).
 
 ## Le prove di chiusura
 | # | Prova | Risultato |
@@ -23,7 +23,7 @@ Quando il guscio non può dare il valore giusto rifiuta o si ferma, con un messa
 | 6 | Le due forme di reset uguali al chip in ogni istante; le altre fermate restano | 48 forme di banco su 48 come attese: 7 che prima si fermavano ora sono uguali al chip, 2 nuove si fermano. Orologi, reset e ingressi mescolati a caso: 6.400 corse, 4.800 rifatte sul codice finale, 0 diverse dal chip; circa 7 su 10 finiscono con una fermata con messaggio, e fin lì sono uguali |
 | 7 | Il guscio di prima e quello di adesso | Senza `--backdoor`: 112 chip a un orologio, tutti identici byte per byte (107 gusci uguali; 5 chip si fermano prima e dopo, con lo stesso messaggio). Con `--backdoor`: 100 chip cambiano in una frase di un messaggio ("a register **or a memory**") e nella riga di rapporto; 3 anche nell'avviso del `full_case`; 12 si fermano prima e dopo. Con reset asincrono: vedi sotto |
 | 8 | Guasti messi apposta, e le prove di prima | 27 guasti nel codice nuovo, 27 visti; altri 24 su 24 in `multi-clock-wrapper/`. `rifai_g12.sh`: 17 passi su 17 (216 casi). `rifai_uvm.sh`: tutte le parti, guasti 76 su 76 come attesi, casi di G3 60 su 60, messaggi 55 su 55, modello dei registri UVM 2017 e 2020 con memorie scritte. Banco UVM pubblico del sommatore: uguale. `memory-images/proofs/uvm.py`, `big-memories/proofs/outside.py` (con `uvm`) passano senza cambiarle; `by_name.sh` in parte, vedi in fondo |
-| 9 | gstack e revisore esterno | Codice: 4 giri, l'ultimo pulito per tutti e due. Foglio: 2 giri, l'ultimo @@DOC@@ |
+| 9 | gstack e revisore esterno | Codice: 4 giri, l'ultimo pulito per tutti e due. Foglio: 3 giri, l'ultimo pulito |
 
 **Prova 7, chip con reset asincrono** (3 fissi e 23 a caso; 2 a caso si fermano prima e dopo). Quando il motore ha lo stesso programma (12 chip) nel guscio cambiano solo le righe del reset: la tabella dei valori di reset, la funzione che li scrive nel motore, la chiamata prima del primo passo, e la fermata, che ora vale solo se il reset è stato dato **e tolto**. Il programma del motore cambia in 12 chip, tutti con un reset attivo alto e un registro che non parte dal valore di reset. Passi per ciclo prima e dopo: `mix.v` 101 e 112; quelli a caso 140 e 154, 142 e 156, 141 e 155 (due volte), 168 e 183, 113 e 141, 154 e 155 (due volte), 100 e 127, 154 e 154, 140 e 154. Il caso peggiore è +27%, su chip di pochi registri: il costo è un registro da 1 bit e due operazioni per ogni reset così.
 
@@ -31,7 +31,7 @@ Quando il guscio non può dare il valore giusto rifiuta o si ferma, con un messa
 1. **Una memoria riempita da file** (`$readmemh` nel chip) si legge soltanto: la scrittura è rifiutata. Se quel programma ha anche letture fatte in anticipo, sono rifiutate tutte le memorie.
 2. **Una memoria che può scegliere il ramo di un `case` con `full_case`** si legge soltanto, se il traduttore ha bisogno di quel `full_case` e non è provato che ogni valore ha un ramo. Per un PicoRV32 è provato.
 3. **Se un `full_case` può arrivare a un valore senza ramo**, la prima scrittura per nome lo dice, nel registro della simulazione: in quello stato chip e guscio possono dare valori diversi. Prima di questo lavoro succedeva già con i registri, e lo diceva solo `genera.py`.
-4. **Se un indice può uscire dalla sua memoria** per colpa di quello che il banco scrive, la prima scrittura avvisa: fuori dalla memoria chip e motore possono leggere parole diverse. Era già così per i registri.
+4. **Se un indice può uscire dalla sua memoria o dal suo vettore** per colpa di quello che il banco scrive, la prima scrittura avvisa: lì fuori chip e motore possono leggere valori diversi. L'avviso dice che può succedere, non che succede. Sul Rocket piccolo vale per 632 nomi su 672 (30 memorie su 35), su PicoRV32 per nessuno. Era già così per i registri.
 5. **Momento della scrittura:** fra due fronti. Un registro con il reset asincrono ancora acceso rifiuta la scrittura, come prima: si scrive dopo il reset. Nello stesso istante di un fronte è rifiutata, o la simulazione si ferma, con un messaggio.
 6. **Una memoria che il chip non scrive mai** la rifiuta già il traduttore. Una dentro un blocco `generate` non ha un nome per il banco: non si legge e non si scrive per nome, come prima.
 7. **Un reset dato e tolto prima del primo fronte** ferma ancora il guscio, e così tutte le altre forme che si fermavano già.
@@ -46,6 +46,9 @@ Quando il guscio non può dare il valore giusto rifiuta o si ferma, con un messa
 | codice 2 | 1 basso (pulito) | 1 medio, 1 basso (pulito) |
 | codice 3 | nessuno (pulito) | nessuno (pulito) |
 | codice 4 | 1 medio (**pulito**) | 1 medio, 1 basso (**pulito**) |
+| foglio 1 | 4 medi, 4 bassi (pulito) | 3 medi, 3 bassi (pulito) |
+| foglio 2 | | 1 medio, 1 basso (pulito) |
+| foglio 3, solo le frasi corrette | | nessuno (**pulito**) |
 
 Un problema l'ha trovato una prova e non un revisore: la memoria di un chip con PicoRV32 era rifiutata senza bisogno. Corretto, e la regola nuova è passata ai giri 2 e 3. Il giro 4 rilegge una correzione nata dalle prove lunghe. Tutti i rilievi provati sono stati corretti.
 
