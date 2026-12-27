@@ -2,8 +2,7 @@
 """The two forms of the core with 5 stages that are waiting for a synthesis. It prints them and checks them: no command here calls AWS.
    forms.py            the lines `export` for lancia.sh, without the commit and the frequency, which are decided with the launch
    forms.py --check    also the folder that Vivado would read, with the real kit and Yosys (core-v4-shell/aws/prova_design.py): rc 1 if it is not that form. About 3 minutes
-324 cores: without the lane. 306 cores: with the lane, 18 columns and 17 rows like the programs of multi-fpga. Ready means ready for a synthesis: the program of the
-host (host-v4/src/check.c) still refuses the programs that use the lane.
+324 cores: without the lane. 306 cores: with the lane, 18 columns and 17 rows like the programs of multi-fpga. Ready means ready for a synthesis.
 Both have 18 columns: with the node of the torus of today the slowest path would be there (6.71 ns estimated, the core 5.42), so a line is `ready` only when fase3/rtl/fnx_nodo.sv is the new one (graft.py)."""
 import os
 import subprocess

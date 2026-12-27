@@ -22,7 +22,7 @@ Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-2
 | Core a 5 stadi, guasti | 179 su 179 trovati, con i file di oggi (corse 1 e 5) e con quelli nuovi della parte B (corsa 2) |
 | Circuito a 5 stadi, con lo scambio | tutte passate, guasti compresi (corse 1, 2, 4, 5 e 6); 34 circuiti a caso su cui il compilatore rinuncia (oggi 29) |
 | Circuito a 5 stadi, con due clock | tutte passate, con i core a 200 MHz; 260 guasti su 260 trovati, con i file di oggi e con quelli nuovi (altri 7 non cambiano niente, e infatti non si vedono) |
-| Forma da 324 core (18 × 18) e da 306 (18 × 17) | i comandi li stampa `python3 clock-250/forms.py`: **pronte** tutte e due, 324 senza corsia e 306 con la corsia. Pronte per misurare il clock: il programma dell'host rifiuta ancora i programmi con la corsia |
+| Forma da 324 core (18 × 18) e da 306 (18 × 17) | i comandi li stampa `python3 clock-250/forms.py`: **pronte** tutte e due, 324 senza corsia e 306 con la corsia. Dal 26/12 sera il programma dell'host carica anche i programmi con la corsia (`../host-lane/RISULTATI.md`); le sue prove rifatte sul circuito di questo lavoro: la mappa dei registri (`map.py`), 40 sequenze sulla CL intera senza corsia (`cl.py`) e 200 con la corsia (`cl_lane.py`), 0 differenze |
 | Spazio (STIMATO) | con le memorie di lr10, cassetta nelle LUT e coda da 256. 324 core: Block RAM 85,0%, LUT 78,8%, URAM 60,8%. 306 core con la corsia: 80,7%, 82,4%, 58,2%. Il circuito nuovo usa circa 150 LUT in meno per core di quello di prima (83,4% → 78,8% con 324 core). I comandi di sintesi ne contavano fino al 7% in più: ora il conto è entro il 2% di quello di Yosys (`cl-v4-merge/results/`), quindi vicino al 100% dice poco. Le due forme sono lontane da lì |
 | `small-cl` (il circuito piccolo, a 14 stadi) | la modifica è applicata: anche i suoi comandi chiedono gli stadi e li contano nel circuito finito. Le sue 34 prove passano, sulla versione del 26/12 delle 13:57 UTC |
 
@@ -82,7 +82,7 @@ A 5 stadi, dopo la scelta del valore c'erano due cicli che aspettavano e basta (
 
 | Che cosa | Esito |
 | --- | --- |
-| Core nuovo accanto a quello di prima, a ogni ciclo (`tests/core_beside.py`): 5, 6, 7 e 14 stadi, con e senza memoria, con e senza corsia | @BESIDE@ |
+| Core nuovo accanto a quello di prima, a ogni ciclo (`tests/core_beside.py`): 5, 6 e 14 stadi; a 5 anche senza memoria e senza corsia | uguale: 528 milioni di cicli di programmi a caso, 200 semi, 0 differenze (corsa 11). 11 guasti su 11 visti |
 | Core nuovo accanto ai tre core congelati, e tutte le altre prove sul circuito finale | @TUTTE@ |
 | Percorso più lungo, STIMATO, filo da 0,2 / 0,3 / 0,4 ns: core da solo | da 4,72 / 5,42 / 6,12 a **3,48 / 4,08 / 4,68**, con e senza corsia (limite scritto prima: 3,80 / 4,50 / 5,20) |
 | Corsia da sola, e corsia dentro la macchina | 3,78 / 4,48 / 5,18 e 4,08 / 4,88 / 5,68 |

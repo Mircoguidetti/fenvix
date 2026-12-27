@@ -1,0 +1,80 @@
+      41 ('run', 0, 0, False)
+     121 ('run', 1, 0, False)
+       2 ('run', 1, 8, True)
+      58 ('run', 2, 0, False)
+       1 ('run', 2, 8, True)
+       3 ('trouble', 0, 0)
+      11 ('trouble', 1, 6)
+      13 ('trouble', 2, 7)
+      15 ('trouble', 3, 7)
+       5 ('trouble', 4, 7)
+       8 ('trouble', 5, 7)
+      11 ('trouble', 6, 7)
+      11 ('trouble', 7, 5)
+       7 ('trouble', 8, 7)
+       8 a dead card does not give a register or a memory
+       2 a dead card does not give an output
+       1 a dead card does not give snapshot
+      14 a read gone wrong once: a register or a memory
+       1 a read gone wrong once: snapshot
+       1 accesses lost, count: all is right
+       3 accesses lost, count: none
+       4 accesses lost, deposit: an error
+       3 accesses lost, deposit: none
+       1 accesses lost, held inputs: all is right
+       1 accesses lost, held inputs: none
+       1 accesses lost, load: all is right
+       1 accesses lost, load: an error
+       3 accesses lost, load: none
+       3 accesses lost, read: an error
+       2 accesses lost, read: none
+       2 accesses lost, restore: an error
+       2 accesses lost, run: all is right
+       3 accesses lost, run: an error
+       6 accesses lost, run: none
+       1 accesses lost, snapshot: an error
+       2 accesses lost, snapshot: none
+       9 another program after an error, without a load
+       4 another program: the one before closes
+       6 another program: the one before dies
+       3 another program: the one before falls off
+       5 another program: the one before loads the AFI
+       7 another program: the one before loses its clock
+23750685 cycles
+      14 far away
+       3 loads gone wrong, a lost block: 1
+       3 loads gone wrong, a lost block: 2
+       3 loads gone wrong, a lost block: 3
+       3 loads gone wrong, a register not written: 1
+       6 loads gone wrong, a register not written: 2
+       6 loads gone wrong, a register not written: 3
+       3 loads gone wrong, an error of the CL: 1
+       1 loads gone wrong, an error of the CL: 2
+       2 loads gone wrong, an error of the CL: 3
+       8 loads on a dead card
+       1 mask without its batch
+    4142 messages read again
+      58 programs
+       7 programs ahead
+       4 programs circuit
+      25 programs dense
+       3 programs mute
+       7 programs silent
+      12 programs small
+      17 programs with 1 FPGAs
+      26 programs with 2 FPGAs
+      15 programs with 3 FPGAs
+     446 seconds of one CPU
+      40 sequences
+       6 sequences with messages read again
+       3 snapshots with a queue
+       2 the clock of the cores lost, held inputs
+       2 the clock of the cores lost, read
+       2 the clock of the cores lost, run
+       1 the clock of the cores lost, snapshot
+      12 with FPGAs that the program does not use
+      16 with slots without the exchange
+       7 words that arrive late
+162 s
+RIGHT
+rc 0

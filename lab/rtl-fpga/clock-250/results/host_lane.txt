@@ -1,0 +1,94 @@
+     415 ('run', 0, 0, False)
+       5 ('run', 0, 8, True)
+    1053 ('run', 1, 0, False)
+       2 ('run', 1, 8, False)
+       6 ('run', 1, 8, True)
+     383 ('run', 2, 0, False)
+       3 ('run', 2, 8, False)
+       6 ('run', 2, 8, True)
+      14 ('trouble', 0, 0)
+      77 ('trouble', 1, 6)
+      59 ('trouble', 2, 7)
+      81 ('trouble', 3, 7)
+      51 ('trouble', 4, 7)
+      72 ('trouble', 5, 7)
+      70 ('trouble', 6, 7)
+      87 ('trouble', 7, 5)
+      73 ('trouble', 8, 7)
+      40 a dead card does not give a register or a memory
+      10 a dead card does not give an output
+       9 a dead card does not give snapshot
+      70 a read gone wrong once: a register or a memory
+      12 a read gone wrong once: an output
+      15 a read gone wrong once: snapshot
+      10 accesses lost, count: all is right
+      11 accesses lost, count: none
+       8 accesses lost, deposit: all is right
+       9 accesses lost, deposit: an error
+       6 accesses lost, deposit: none
+       4 accesses lost, held inputs: all is right
+       5 accesses lost, held inputs: an error
+      13 accesses lost, held inputs: none
+      25 accesses lost, load: all is right
+      12 accesses lost, load: an error
+      19 accesses lost, load: none
+       3 accesses lost, read: all is right
+       3 accesses lost, read: an error
+      19 accesses lost, read: none
+       4 accesses lost, restore: all is right
+      12 accesses lost, restore: an error
+       9 accesses lost, restore: none
+      10 accesses lost, run: all is right
+      11 accesses lost, run: an error
+      30 accesses lost, run: none
+       6 accesses lost, snapshot: all is right
+       9 accesses lost, snapshot: an error
+      14 accesses lost, snapshot: none
+      44 an old lane under a program of isa 4
+      68 an old lane under a program of isa 5 without lanes
+     278 an old lane under a program with the lane
+     113 another program after an error, without a load
+      23 another program: the one before closes
+      37 another program: the one before dies
+      14 another program: the one before falls off
+      21 another program: the one before loads the AFI
+      39 another program: the one before loses its clock
+198575423 cycles
+      56 far away
+      19 loads gone wrong, a lost block: 1
+      24 loads gone wrong, a lost block: 2
+      28 loads gone wrong, a lost block: 3
+      18 loads gone wrong, a register not written: 1
+      24 loads gone wrong, a register not written: 2
+      29 loads gone wrong, a register not written: 3
+      26 loads gone wrong, an error of the CL: 1
+      18 loads gone wrong, an error of the CL: 2
+      21 loads gone wrong, an error of the CL: 3
+      36 loads on a dead card
+  126131 messages read again
+     390 programs
+     138 programs circuit
+      40 programs dense
+      44 programs isa4
+      56 programs mute
+      55 programs no
+      57 programs silent
+     124 programs with 1 FPGAs
+     175 programs with 2 FPGAs
+      91 programs with 3 FPGAs
+    5409 seconds of one CPU
+     200 sequences
+      59 sequences with messages read again
+      19 snapshots with a queue
+       3 the clock of the cores lost, deposit
+       5 the clock of the cores lost, held inputs
+      11 the clock of the cores lost, load
+       1 the clock of the cores lost, read
+      17 the clock of the cores lost, run
+       2 the clock of the cores lost, snapshot
+      56 with FPGAs that the program does not use
+     100 with slots without the exchange
+      47 words that arrive late
+1377 s
+RIGHT
+rc 0
