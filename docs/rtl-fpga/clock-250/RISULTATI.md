@@ -117,7 +117,7 @@ Gli esiti di ogni prova su GitHub sono in `lab/rtl-fpga/clock-250/results/github
 | 11 (51986081111) | **il circuito di adesso**, tutto insieme | 58 su 84 | 21 righe si fermavano subito, perché la lista delle impronte dei file non era stata rifatta; 4 guasti sugli indirizzi fuori dalla memoria non si vedevano più, e ora hanno una prova apposta; il conto delle LUT dei comandi era quello di prima. Corsa 12, e corsa 13 per il conto |
 | 12 (52000612727) | le righe della 11 da rifare, e le 12 parti di `stuck.py` | 30 su 31 righe corte | `space.py`: il percorso dell'host verso la cassetta è 3,23 ns, con un limite di 2,83 preso dal circuito di prima. In quel punto il Verilog è identico e il percorso è al 62% del più lento: limite aggiornato, passa nella corsa 13. `stuck.py`: 11 parti dicono che la lista è cambiata, come devono; una ha superato il limite di tempo, rifatta nella 14 |
 | 13 (52038421926) | spazio, percorsi, core accanto a quello di prima con 7 stadi | 3 su 3 | niente |
-| 14 (52051189252) | la parte 0/12 di `stuck.py`, in due metà | @14@ | |
+| 14 (52051189252) | la parte 0/12 di `stuck.py`, in due metà | finite tutte e due | la lista è un'altra, come deve: unita alle altre 11 parti e scritta in `not_seen.txt`, 7.121 bit su 21.525. I registri del core diviso quelle ripetizioni li provano poco, perché quasi tutte girano a 4 stadi: li provano le prove del core |
 | 15 (52065210872) | `circuit_faults.py`, 305 guasti nel circuito vero | @15@ | |
 
 ## 7. Revisioni

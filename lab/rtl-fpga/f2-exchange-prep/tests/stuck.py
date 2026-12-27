@@ -6,7 +6,7 @@ An entry of the list is a way of writing a register: `x[]` is a register written
 A bit is seen if replay_many stops with at least one program and one FPGA in the place of the real one, as in circuit_faults.py. Not said here: a bit held at 1, two bits together, one alone of many copies (cores, lanes, places of a table: the fault is in all of them), a comparison that ignores
 some bits, a wire or an input that no register holds, and the few registers that are not held (they are in the list).
 Usage: stuck.py [--part 0/1] [--processes 4] [--programs 24] [words of a name ...]        prints `N| name: bits` for those not seen; not 0 if not_seen.txt says something else.
-                                        The list is made with 12 parts: the groups held together, and so a few bits, depend on it
+                                        The list is made with 12 parts: the groups held together, and so a few bits, depend on it. The one of 27/12/2026 has 0/12 done as 0/24 and 12/24
        stuck.py --check                 two minutes: cuts whose answer is known, and that --merge takes only whole lists
        stuck.py --merge file ... [--write]       the printed lines of all the parts, against not_seen.txt (or written there). 0 if they are the same"""
 import argparse
