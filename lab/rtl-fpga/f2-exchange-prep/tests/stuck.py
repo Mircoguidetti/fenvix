@@ -12,6 +12,7 @@ Usage: stuck.py [--part 0/1] [--processes 4] [--programs 24] [words of a name ..
 import argparse
 import collections
 import concurrent.futures
+import math
 import os
 import re
 import subprocess
@@ -293,26 +294,28 @@ def parsed(lines):
     return out
 
 
-KNOWN = [('code', 1, 'fnx4_passo.sv voce', 12, True), ('code', 0, 'fnx4_core.sv plen', 11, True), ('host', 1, 'fnx4_raccolta.sv d_capo[]', 17, True), ('early', 0, 'fnx4_passo.sv n_corsa', 8, True),
+KNOWN = [('code', 1, 'fnx4_passo.sv voce', 12, True, 24), ('code', 0, 'fnx4_core.sv plen', 11, True), ('host', 1, 'fnx4_raccolta.sv d_capo[]', 17, True), ('early', 0, 'fnx4_passo.sv n_corsa', 8, True),
          ('many', 0, 'fnxs_receive.sv tail[]', 3, True), ('long', 0, 'exchange_skid.sv w.m_data', 300, True), ('early', 0, 'fnx4_passo.sv n_corsa', 9, False), ('code', 0, 'fnx4_raccolta.sv d_capo[]', 17, False),
          ('early', 0, 'exchange_skid.sv r.s_ready', 0, True), ('early', 0, 'exchange_skid.sv b.s_ready', 0, True), ('early', 0, 'fnx4_macchina.sv {h_ack,b_ack,a_ack}', 2, True)]
 
 
 def check():
-    """the reviews found the first four by hand (in circuit_faults.py they are cuts written one by one); the two that are not seen can only be right; the last three stop the circuit at its first steps"""
+    """the reviews found the first four by hand (in circuit_faults.py they are cuts written one by one); the two that are not seen can only be right; the last three stop the circuit at its first steps.
+    The first is seen only when the lot before it comes late, by chance: within 6 rounds on the circuit before the graft of part B, and between 13 and 24 on the one of today"""
     import circuit_faults as cf
     at = {k: next(i for i, x in enumerate(cf.PROGRAMS) if x[0] == k) for k, *_ in KNOWN}
     number = {v: k for k, v in names()[0].items()}
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        answers = list(pool.map(lambda x: ask(at[x[0]], x[1], ROUNDS[-1], [[(number[x[2]], x[3])]])[0], KNOWN))
+        answers = list(pool.map(lambda x: ask(at[x[0]], x[1], (*x, ROUNDS[-1])[5], [[(number[x[2]], x[3])]])[0], KNOWN))
         wide = pool.submit(right, at['host']).result()[0]
     bad = [f'{x}: {got}' for x, got in zip(KNOWN, answers) if got is not x[4]]
     bad += [f'{k}: {wide[number[k]]} bits, {n} wanted' for k, n in (('exchange_skid.sv w.m_data', 577), ('exchange_skid.sv b.m_data', 18), ('fnxs_exchange.sv ring_write[][63:32]', 32)) if wide[number[k]] != n]
     with tempfile.TemporaryDirectory() as d:
         ends = {'a': 'part 0/2 done: 5 bits of 10, 0 not seen', 'b': 'part 1/2 done: 5 bits of 10, 0 not seen', 'c': 'part 1/3 done: 5 bits of 10, 0 not seen', 'd': 'part 0/1 done: 10 bits of 10, 0 not seen, only some names or programs', 'e': 'part 1/2 done: 4 bits of 10, 0 not seen'}
+        ends |= {'f': 'part 0/4 done: 3 bits of 10, 0 not seen', 'g': 'part 2/4 done: 2 bits of 10, 0 not seen'}
         for k, x in ends.items():
             open(os.path.join(d, k), 'w').write(x + '\n')
-        for files, good in (('ab', True), ('a', False), ('ac', False), ('d', False), ('ae', False), ('abb', False)):
+        for files, good in (('ab', True), ('a', False), ('ac', False), ('d', False), ('ae', False), ('abb', False), ('fgb', True), ('fb', False), ('fga', False), ('afb', False)):
             try:
                 together([os.path.join(d, k) for k in files])
                 right_so = good
@@ -331,7 +334,8 @@ def together(paths):
         m = re.search(r'part (\d+)/(\d+) done: (\d+) bits of (\d+), \d+ not seen(.*)$', x)
         if m:
             ends.append((*map(int, m.groups()[:4]), m[5]))
-    if not ends or any(x[4] for x in ends) or len({x[1:2] + x[3:4] for x in ends}) != 1 or sorted(x[0] for x in ends) != list(range(ends[0][1])) or sum(x[2] for x in ends) != ends[0][3]:
+    every = math.lcm(*(x[1] for x in ends))                                             # a part may also be done in smaller ones: 0/12 is 0/24 and 12/24
+    if not ends or any(x[4] for x in ends) or len({x[3] for x in ends}) != 1 or sorted(i for x in ends for i in range(x[0], every, x[1])) != list(range(every)) or sum(x[2] for x in ends) != ends[0][3]:
         raise SystemExit(f'these are not all the parts of one whole list: {sorted(ends)}')
     words = {k: next(iter(v)) for k, v in got.items() if isinstance(next(iter(v)), str)}
     return [f'{k}: ' + (words.get(k) or runs(v)) for k, v in sorted(got.items())], sum(len(v) for k, v in got.items() if k not in words), ends[0][3]

@@ -82,7 +82,7 @@ A 5 stadi, dopo la scelta del valore c'erano due cicli che aspettavano e basta (
 
 | Che cosa | Esito |
 | --- | --- |
-| Core nuovo accanto a quello di prima, a ogni ciclo (`tests/core_beside.py`): 5, 6 e 14 stadi; a 5 anche senza memoria e senza corsia | uguale: 528 milioni di cicli di programmi a caso, 200 semi, 0 differenze (corsa 11). 11 guasti su 11 visti |
+| Core nuovo accanto a quello di prima, a ogni ciclo (`tests/core_beside.py`): 5, 6, 7 e 14 stadi; a 5 e a 7 anche senza memoria e senza corsia | uguale: 844 milioni di cicli di programmi a caso, 320 semi, 0 differenze (corse 11 e 13). 11 guasti su 11 visti |
 | Core nuovo accanto ai tre core congelati, e tutte le altre prove sul circuito finale | @TUTTE@ |
 | Percorso più lungo, STIMATO, filo da 0,2 / 0,3 / 0,4 ns: core da solo | da 4,72 / 5,42 / 6,12 a **3,48 / 4,08 / 4,68**, con e senza corsia (limite scritto prima: 3,80 / 4,50 / 5,20) |
 | Corsia da sola, e corsia dentro la macchina | 3,78 / 4,48 / 5,18 e 4,08 / 4,88 / 5,68 |
