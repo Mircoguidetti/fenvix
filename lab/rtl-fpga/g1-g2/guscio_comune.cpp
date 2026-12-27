@@ -70,6 +70,8 @@ struct Guscio {
     svScope scope = nullptr;
     std::vector<std::pair<int, std::pair<int, const uint16_t *>>> resets;       // (k, (entry, value)), see FnxgReset
     int (*covered)(int) = nullptr;
+    std::map<int, int> copied;          // entry of a memory -> its copy in the wrapper module (fnxg_memories)
+    int (*copy)(int, int, int, int) = nullptr;
     std::map<int, std::vector<uint16_t>> written;       // registers written by the bench since the last Vcycle
     std::vector<uint16_t> before, now;                  // the whole state before the last Vcycle; after it
     bool have_before = false, have_now = false;
@@ -412,6 +414,18 @@ int fnxg_resets(void *gg, const FnxgReset *r, int (*covered)(int)) {
     return 0;
 }
 
+int fnxg_memories(void *gg, const char *early, const char *const *copied, int (*copy)(int, int, int, int)) {
+    Guscio *g = (Guscio *)gg;
+    if (*early && fnxn_early(g->n, early)) { g->errore = fnxn_errore(g->n); return 1; }
+    g->copy = copy;
+    for (int k = 0; copied[k]; k++) {
+        int entry = fnxn_trova_esatto(g->n, copied[k]);
+        if (entry < 0 || !copy) { g->errore = std::string("memory ") + copied[k] + " of the wrapper: " + (copy ? "not in the .fnxm file" : "no function to write it"); return 1; }
+        g->copied[entry] = k;
+    }
+    return 0;
+}
+
 int fnxg_reset(void *gg, int k) {
     Guscio *g = (Guscio *)gg;
     for (auto &r : g->resets) {
@@ -516,8 +530,7 @@ int fnxg_hdl(int what, const char *path, svLogicVecVal *value, int limit, const 
             if (v[(size_t)(low + i) / 16] >> ((low + i) % 16) & 1) value[i / 32].aval |= 1u << (i % 32);
         return done(1);
     }
-    if (d.memory) return done(no(p + ": a memory cannot be written from outside, the engine has no function for it"));
-    if (d.no_write) return done(no(p + ": this register can be read but not written: " + d.no_write));
+    if (d.no_write) return done(no(p + ": this " + (d.memory ? "memory" : "register") + " can be read but not written: " + d.no_write));
     if (moment)
         return done(no(p + ": written at an edge of the clock, before the registers are updated: the chip would mix old and "
                            "new values there. Write it after the update or at another moment, for example one time unit after the falling edge"));
@@ -532,13 +545,26 @@ int fnxg_hdl(int what, const char *path, svLogicVecVal *value, int limit, const 
         uint16_t one = (uint16_t)(1u << ((low + i) % 16));
         w = (uint16_t)(value[i / 32].aval & bit ? w | one : w & ~one);
     }
-    if (fnxn_scrivi(g->n, g->m, x.entry, v.data())) return done(no(fnxn_errore(g->n)));
-    g->written[x.entry] = v;
-    g->have_now = false;
+    if (d.memory) {
+        if (fnxn_scrivi_parola(g->n, g->m, x.entry, entry, v.data())) return done(no(p + ": " + fnxn_errore(g->n)));
+        memcpy(g->now.data() + fnxn_offset(g->n, x.entry) + entry * x.words, v.data(), v.size() * sizeof(uint16_t));       // the rest of the picture is still right
+        auto c = g->copied.find(x.entry);
+        for (int k = (d.width + 31) / 32; c != g->copied.end() && k-- > 0;) {
+            uint32_t part = v[(size_t)2 * k] | (2 * k + 1 < x.words ? (uint32_t)v[(size_t)2 * k + 1] << 16 : 0);
+            in_scope(g, [&] { return g->copy(c->second, (int)entry, k, (int)part); });
+        }
+    } else {
+        if (fnxn_scrivi(g->n, g->m, x.entry, v.data())) return done(no(fnxn_errore(g->n)));
+        g->written[x.entry] = v;
+        g->have_now = false;
+    }
     if (in_scope(g, g->refresh)) return done(no(p + ": " + g->errore));
     std::stringstream notes(d.note ? d.note : "");
     for (std::string x; std::getline(notes, x);)
-        if (g->noted.insert(x).second) g_why += (g_why.empty() ? p + ": " : "; ") + x;
+        if (g->noted.insert(x).second) {
+            if (x.rfind("whole chip: ", 0)) g_why += (g_why.empty() ? p + ": " : "; ") + x;
+            else fprintf(stderr, "guscio %s: WARNING, first write from outside (%s): %s\n", g->chip.c_str(), p.c_str(), x.c_str());
+        }
     return done(1);
 }
 

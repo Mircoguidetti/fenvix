@@ -40,7 +40,7 @@ struct Port { std::string name; int w, entry; bool reset; int active; };       /
 struct Clock { int place; long period, phase; bool rise, fall; };
 struct Reg { std::string vpi, engine; int w, entry, words; long offset; bool bad = false; int reset; };       // reset: the input that
                                         // is its active-high asynchronous reset, or -1
-struct Mem { std::string vpi, engine; int w, depth, reversed, entry, words; long offset; };
+struct Mem { std::string vpi, engine; int w, depth, reversed; bool bad; int entry, words; long offset; };       // bad: no word of it is written
 
 struct Chip {       // one library of fase1/banco/vlib.cpp
     void *lib;
@@ -236,7 +236,7 @@ struct Rig {
 int main(int argc, char **argv) {
     Rig g;
     std::ifstream f(argc > 1 ? argv[1] : "");
-    std::string line, so[2], fnxm;
+    std::string line, so[2], fnxm, early;
     long rounds = 4, plain = 300;
     int writes = 8;
     while (std::getline(f, line)) {     // fields separated by tabs: a name can have spaces
@@ -252,7 +252,8 @@ int main(int argc, char **argv) {
         else if (x[0] == "OUT") g.out.push_back({x[1], std::stoi(x[2]), -1, false, -1});
         else if (x[0] == "CLOCK") g.clocks.push_back({std::stoi(x[1]), std::stol(x[2]), std::stol(x[3]), x[4] == "1", x[5] == "1"});
         else if (x[0] == "REG") g.regs.push_back({x[1], x[2], std::stoi(x[3]), -1, 0, 0, x[4] == "1", x.size() > 5 ? std::stoi(x[5]) : -1});
-        else if (x[0] == "MEM") g.mems.push_back({x[1], x[2], std::stoi(x[3]), std::stoi(x[4]), std::stoi(x[5]), -1, 0, 0});
+        else if (x[0] == "MEM") g.mems.push_back({x[1], x[2], std::stoi(x[3]), std::stoi(x[4]), std::stoi(x[5]), x[6] == "1", -1, 0, 0});
+        else if (x[0] == "EARLY") early = x[1];
         else { printf("STOP line not understood: %s\n", line.c_str()); return 1; }
     }
     std::ifstream e(fnxm);
@@ -261,6 +262,12 @@ int main(int argc, char **argv) {
     g.text = t.str();
     g.names = fnxn_carica(g.text.c_str());
     if (!g.names) { printf("STOP %s\n", fnxn_errore_caricamento()); return 1; }
+    if (!early.empty()) {
+        std::ifstream y(early);
+        std::stringstream z;
+        z << y.rdbuf();
+        if (fnxn_early(g.names, z.str().c_str())) { printf("STOP %s\n", fnxn_errore(g.names)); return 1; }
+    }
     int type, w, depth;
     const char *nn;
     for (auto &p : g.in) p.entry = fnxn_trova_in(g.names, p.name.c_str());
@@ -322,7 +329,7 @@ int main(int argc, char **argv) {
         if (d.empty()) d = g.memories();
         if (!d.empty()) { printf("STOP without any write the chip and the engine differ: %s\n", d.c_str()); return 1; }
     }
-    long done = 0, bad = 0, all = 0;
+    long done = 0, bad = 0, all = 0, words = 0, bad_words = 0;
     for (auto &m : g.mems) all += (long)m.depth * m.words;
     size_t every = all < 20000 ? 1 : 16;        // the memories are compared after so many registers
     for (long round = 0; round < rounds * (long)ways; round++) {
@@ -364,10 +371,34 @@ int main(int argc, char **argv) {
                 begin(way);
             }
         }
+        // one word at a time of each memory, half of the times one of the first 8, which a chip uses more: the engine refuses some memories (nomi.h, fnxn_no_word)
+        for (size_t q = 0; q < g.mems.size(); q++) {
+            Mem &m = g.mems[q];
+            if (m.bad || fnxn_no_word(g.names, m.entry)) continue;
+            std::string d = g.chip[0]->mems[q].size() == 1 ? g.memories() : "", what;      // it finds the words of the memories in the chip
+            for (int k = 0; k < 4 * writes && d.empty(); k++) {
+                int at = (int)(g.rnd() % (uint64_t)(g.rnd() % 2 ? m.depth : std::min(m.depth, 8)));
+                Bits x = g.random(m.w);
+                if (g.rnd() % 4 == 0) std::fill(x.begin(), x.end(), 0);
+                what = "word " + std::to_string(at) + " written with " + Rig::hex(x);
+                for (auto &c : g.chip) c->write(c->mems[q][(size_t)at + 1], x);
+                if (fnxn_scrivi_parola(g.names, g.engine, m.entry, m.reversed ? m.depth - 1 - at : at, Rig::words(x, m.words).data())) d = fnxn_errore(g.names);
+                words++;
+                for (int c = 1 + (int)(g.rnd() % 3); c > 0 && d.empty(); c--) d = step(way);
+            }
+            if (d.empty()) d = g.memories();
+            if (d.empty()) continue;
+            m.bad = true;
+            bad_words++;
+            printf("BADMEM\t%zu\t%s, %s\n", q, what.c_str(), d.c_str());
+            g.start(false);
+            g.restarts++;
+            begin(way);
+        }
         std::string d = g.memories();
         if (!d.empty()) { printf("STOP after the writes of a round: %s\n", d.c_str()); return 1; }
     }
-    printf("DONE\t%ld writes, %ld cycles, %ld words compared, %ld registers that cannot be written\n", done, g.cycles, g.compared, bad);
+    printf("DONE\t%ld writes, %ld cycles, %ld words compared, %ld registers that cannot be written; %ld words of memories written, %ld memories that cannot\n", done, g.cycles, g.compared, bad, words, bad_words);
     fflush(stdout);
     _exit(0);
 }
