@@ -1,0 +1,55 @@
+1. seconds per workload
+matmul ours8=0.1 ours1=0.2 emul=0.0 firesim1=0.0 vot=0.5 vlr10=0.6
+fw_low ours8=16.2 ours1=24.1 emul=1.8 firesim1=0.2 vot=72.5 vlr10=89.4
+fw_high ours8=75.4 ours1=111.9 emul=8.3 firesim1=0.8 vot=336.5 vlr10=414.8
+fw_verilator ours8=187.2 ours1=277.8 emul=20.6 firesim1=2.1 vot=835.6 vlr10=1029.9
+resnet50 ours8=399.5 ours1=592.7 emul=43.9 firesim1=4.4 vot=1782.9 vlr10=2197.4
+linux ours8=34981.1 ours1=51904.3 emul=3840.9 firesim1=384.1 vot=156135.0 vlr10=192430.9
+2. language model
+high ours8 cycles_per_token=976562 token_s=8.9 layer_s=0.28 prompt_min=14.8 million_days=103
+high emul cycles_per_token=976562 token_s=1.0 layer_s=0.03 prompt_min=1.6 million_days=11
+low ours8 cycles_per_token=3906250 token_s=35.6 layer_s=1.11 prompt_min=59.3 million_days=412
+low emul cycles_per_token=3906250 token_s=3.9 layer_s=0.12 prompt_min=6.5 million_days=45
+model_MB=8000 layer_MB=250 engine_MB=140
+3. software tests published for OpenTitan with VCS
+tests=26 software=24 vcs_hours=63.7 cycles=92051700 median_cycles_per_s=309
+at=20000 run_min=76.7 with_one_compilation_min=118.3
+at=24600 run_min=62.4 with_one_compilation_min=103.9
+at=109800 run_min=14.0 with_one_compilation_min=55.6
+4. companies designing AI chips outside China
+all=150 with_source=80 emulator_or_fpga=58 uvm_or_paid=61 both=43
+5. the other engine
+gates_per_fpga_M=15.4 after_shell_M=10.8 fpgas_for_big_chip=93
+ours8_fpgas_for_big_chip=286 exchange_limit_kHz=112-316
+low days=25 syntheses_eur=270 f2_usd=198
+high days=45 syntheses_eur=1200 f2_usd=396
+6. money
+margin_per_hour=7.16 hours_for_target=139665 machines_always_on=15.9
+7. saving on one waited test, 8 FPGAs, paid simulator
+hours=2.25 runs=1 speed=5.5 at9=24..28 day=18..23
+hours=2.25 runs=1 speed=4 at9=8..13 day=1..7
+hours=2.25 runs=1 speed=2.8 at9=-17..-11 day=-25..-18
+hours=2.25 runs=10 speed=5.5 at9=53..55 day=49..51
+hours=2.25 runs=10 speed=4 at9=36..39 day=31..34
+hours=2.25 runs=10 speed=2.8 at9=11..15 day=3..7
+hours=8 runs=1 speed=5.5 at9=47..49 day=10..18
+hours=8 runs=1 speed=4 at9=30..33 day=-16..-5
+hours=8 runs=1 speed=2.8 at9=4..9 day=-56..-41
+hours=8 runs=10 speed=5.5 at9=55..57 day=23..30
+hours=8 runs=10 speed=4 at9=39..41 day=-5..5
+hours=8 runs=10 speed=2.8 at9=13..17 day=-46..-32
+8. same test, 1 FPGA, paid simulator
+hours=2.25 runs=1 speed=4 at9=39..41 day=34..37
+hours=2.25 runs=1 speed=2.8 at9=26..29 day=22..25
+hours=2.25 runs=10 speed=4 at9=67..68 day=64..65
+hours=2.25 runs=10 speed=2.8 at9=55..56 day=51..52
+9. ten programs of 2.25 h launched together at 9, speed 5.5 on 8 FPGAs, dollars
+license=0.27 one_license=225 ten_licenses=70 ours=291
+license=2.4 one_license=273 ten_licenses=118 ours=300
+10. engine 5.5, 8 h launched at 9 and all day, 8 FPGAs, against the paid simulator of today with its bench of today
+bench=0.2 lighter=1 speed=2.89 at9=7..11 day=-51..-37
+bench=0.2 lighter=4 speed=5.12 at9=43..46 day=5..14
+bench=0.5 lighter=1 speed=1.69 at9=-52..-45 day=-135..-113
+bench=0.5 lighter=4 speed=4.63 at9=38..41 day=-3..7
+11. other checks
+other_engine_8_fpgas_M=86 emulator_cost_ratio=0.009-0.16

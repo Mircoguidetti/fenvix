@@ -1,0 +1,65 @@
+# name;value;label;source. Read by calc.py and calc.awk.
+# speeds, cycles per second
+S_ours8;109800;TARGET;5.5 x 19.96 kHz, launch gate on lr10, 8 FPGAs, not an estimate (on paper 6.1 x at 250 MHz)
+S_ours1;74000;ESTIMATED;Gemmini 16x16 + Rocket on 1 FPGA, 3,368 cycles at 250 MHz, old compiler (VELOCITA-SIMULATORI-A-PAGAMENTO)
+S_emul;1000000;REPORTED;emulators 600-1,400 kHz, Palladium Z2 (aziende-ai/ANALISI)
+S_firesim1;10000000;DECLARED;FireSim README, "10s to 100s of MHz", low end, one FPGA
+S_vot;24600;MEASURED;best Verilator on OpenTitan, 4 threads (opentitan/RISULTATI-O1a)
+S_vlr10;19960;MEASURED;Verilator on lr10, c8a.16xlarge
+# workloads, clock cycles of the customer chip
+W_matmul;12453;MEASURED;small matrix multiplication on Gemmini, our repository
+W_fw_low;1783700;REPORTED;shortest of the 26 longest OpenTitan tests, 17.837 ms at 100 MHz
+W_fw_high;8279100;REPORTED;longest of the 26, 82.791 ms at 100 MHz
+W_fw_verilator;20555994;MEASURED;OpenTitan CSRNG program on Verilator
+W_resnet50;43859649;REPORTED;Gemmini paper, 22.8 images/s at 1 GHz
+W_linux;3840921346;REPORTED;FireAxe paper, Linux boot on one Rocket tile
+# language model, from first principles
+L_params;8000000000;REPORTED;Llama 8B, one multiplication per weight per token
+L_layers;32;REPORTED;Etched/Synopsys page
+L_copies;32;ESTIMATED;copies of Gemmini 16x16 that fit in 8 FPGAs, upper end (24-32)
+L_macs;256;REPORTED;multipliers in one 16x16 array
+L_use_high;1.0;ASSUMPTION;multipliers always busy, best case
+L_use_low;0.25;ASSUMPTION;multipliers busy one cycle in four
+L_prompt;100;ASSUMPTION;short question plus answer, tokens
+L_million;1000000;DECLARED;tokens run by Etched on ZeBu
+L_memory_MiB;200;ESTIMATED;URAM of 8 FPGAs with 266 cores each (capacita/CAPACITA)
+L_program_MiB;66.5;ESTIMATED;part of it taken by the engine program (capacita/CAPACITA)
+# the other engine (chip mapped straight on the FPGA)
+C_vp1902_cells;18507000;DECLARED;AMD VP1902 logic cells
+C_vp1902_gates;100000000;DECLARED;S2C, ASIC gates on one VP1902
+C_vu47p_cells;2850000;DECLARED;AWS, F2 FPGA
+C_shell_keep;0.7;ASSUMPTION;share left after AWS shell, host link and memory model
+C_big_low;1000000000;REPORTED;Samsung SoCs, low end, not AI chips: no public number for an AI chip (capacita/CAPACITA)
+C_ours8_low;18;ESTIMATED;million gates, ceiling of our engine on 8 FPGAs (capacita/CAPACITA)
+C_ours8_high;28;ESTIMATED;same
+X_low;791;MEASURED;our exchange between FPGAs, engine cycles, simulation, 64-core Rocket (scambio-pcim)
+X_high;2240;ESTIMATED;same on lr10, slow case
+X_clock;250000000;TARGET;engine clock
+P_days_low;25;ESTIMATED;sum of the rows in DETTAGLI.md
+P_days_high;45;ESTIMATED;same
+P_syn_low;30;ESTIMATED;syntheses
+P_syn_high;60;ESTIMATED;syntheses
+P_syn_eur_low;9;ESTIMATED;one synthesis
+P_syn_eur_high;20;ESTIMATED;one synthesis
+P_f2_hours_low;100;ESTIMATED;one FPGA
+P_f2_hours_high;200;ESTIMATED;one FPGA
+P_f2_usd;1.98;REPORTED;f2.6xlarge per hour
+# money
+M_price;23;ESTIMATED;our price per hour of 8 FPGAs, not decided
+M_aws;15.84;REPORTED;f2.48xlarge per hour
+M_target;1000000;ASSUMPTION;yearly margin used as a yardstick
+# our compilation and VCS compilation on a big chip
+B_ours;2495;MEASURED;lr10, 8 FPGAs, 4 CPUs
+B_vcs;180;REPORTED;paid simulator, another chip
+# saving on one waited test, 8 FPGAs, against the paid simulator (same model and values as obiettivo-uvm/customer_inputs.txt)
+T_core;0.08925;REPORTED;one core of a 32-core machine, 2.856 / 32 $/h
+T_machine;2.856;REPORTED;machine that compiles, $/h
+T_lic_low;0.27;REPORTED;paid license, $/h
+T_lic_high;2.40;REPORTED;paid license, $/h
+T_eng;108.22;ESTIMATED;engineer, $/h
+T_wait;0.25;ESTIMATED;share of waiting that is lost work
+M_aws1;1.98;REPORTED;f2.6xlarge, 1 FPGA, $/h
+M_price1;2.875;ESTIMATED;our price for 1 FPGA, $/h, not decided
+E_low;0.0023;ESTIMATED;same test, emulator cost over ours, at our old goal (mercato/emulatori/EMULATORI, case B)
+E_high;0.041;ESTIMATED;same, with the hardware
+E_goal;27800;TARGET;the old goal used there, cycles per second
