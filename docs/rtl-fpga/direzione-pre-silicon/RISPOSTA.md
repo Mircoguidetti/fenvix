@@ -5,6 +5,7 @@
 **Che cosa è deciso**
 - Il piano resta, il bersaglio principale è chi paga VCS, e si parte dai test in cui sul chip gira un programma e il banco lavora poco.
 - Secondo bersaglio, con lo stesso motore: chi non ha un emulatore, o ce l'ha sempre occupato, e ha un pezzo di chip fino a 18-28 milioni di porte (il massimo stimato). Gli si vende il costo per iniziare: 23 $ l'ora, prezzo provvisorio, contro circa un milione di dollari.
+- **Aggiunto dopo, su richiesta di Mirco:** benchmark e valore dei mesi guadagnati non cambiano il bersaglio principale ([PUNTI-APERTI.md](PUNTI-APERTI.md)). Proposta di Claude, da confermare: nel secondo bersaglio tenere solo chi non può usare nemmeno FireSim.
 - Manca un dato: il prezzo di un emulatore in affitto non è pubblico, quindi non sappiamo se costiamo meno. Per ogni test, un emulatore sempre pieno costa meno di noi (stima).
 
 *Parole. **VCS**: il simulatore a pagamento con cui oggi si prova un chip. **Verilator**: quello gratis. **Emulatore**: macchina da milioni che imita il chip ad alta velocità. **Banco**: il programma che dà gli ingressi al chip e controlla le uscite. **FPGA**: il chip programmabile che affittiamo da AWS. **Porte**: la grandezza di un chip.*
@@ -18,8 +19,8 @@ A 110 mila cicli al secondo, il nostro obiettivo con 8 FPGA, non ancora misurato
 | Che cosa prova il cliente | Cicli | Con noi | Regge? |
 | --- | --- | --- | --- |
 | Firmware (i programmi di base del chip) | 2-21 milioni | da 16 secondi a 3 minuti | **sì** |
-| Pezzo di modello | da 12 mila a decine di milioni | fino a qualche minuto | **sì**, se i dati stanno in 140 MB |
-| Rete piccola intera, una immagine | 44 milioni | circa 7 minuti | **sì**, con lo stesso limite |
+| Pezzo di modello | da 12 mila a decine di milioni | fino a qualche minuto | **sì**, se i dati stanno in circa 40 MB, e ogni memoria in 5 |
+| Rete piccola intera, una immagine | 44 milioni | circa 7 minuti | **forse**: i suoi dati, circa 25 MB, ci stanno a fatica |
 | Driver (comanda il chip da un computer) | pochi milioni (stima) | circa un minuto | **forse**: manca il collegamento |
 | Driver con Linux acceso sul chip | 3,8 miliardi | quasi 10 ore | **no** |
 | Modello da 8 miliardi di pesi | 1-4 milioni per parola | 9-36 secondi a parola | **no**: servono 8 GB |
@@ -60,6 +61,6 @@ Contro gli emulatori perdiamo. Contro VCS possiamo vincere, ma non è misurato.
 **I test in cui il banco lavora poco sono anche i più facili da spostare su Verilator, che è gratis.** Ne abbiamo provati due di OpenTitan, un chip vero e pubblico: 3 e 14 minuti, contro circa 2 ore di VCS (che però controlla anche altre cose). Lì è difficile che qualcuno compri da noi. Ci servono test da almeno 4 ore di clienti che non possono passare a Verilator, e **di test così ne ho trovato uno solo che ci si avvicina**: 4,2 ore, sempre di OpenTitan. Quanto pesa il suo banco non lo so.
 
 ## Il fatto che la farebbe cambiare
-**Con il prodotto in mano, almeno 3 dei primi 10 clienti dicono: "il mio pezzo sta in una FPGA, non ho un emulatore e FireSim non mi basta".** Allora si costruisce l'altro motore. La soglia di 3 l'ho scelta io.
+**Con il prodotto in mano, almeno 3 dei primi 10 clienti dicono: "il mio pezzo sta in una FPGA, non ho un emulatore e FireSim non mi basta".** Allora si costruisce l'altro motore. Se invece il pezzo è più grande, o chiedono solo i cicli esatti, si costruisce la memoria esterna. La soglia di 3 l'ho scelta io.
 
 Il criterio sui test invece cade se nessuno di loro ha test da almeno 4 ore con un programma sul chip che Verilator non può fare.

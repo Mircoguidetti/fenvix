@@ -50,3 +50,26 @@ Dal suggerimento del revisore: il caso di una sola FPGA, il migliore per questa 
 | basso | cliente e test confusi, candidato fuori dai 12, primo dato sui pacchetti, prezzo provvisorio, 43 aziende in tutti e due i gruppi, parole | corretti |
 
 Queste ultime correzioni non sono state rilette da un sesto revisore: non toccano la scelta.
+
+# Punti aperti: benchmark e valore dei mesi (`../PUNTI-APERTI.md`)
+
+| Giro | Critici | Alti | Medi | Bassi | Verdetto |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0 | 2 | 6 | 7 | NON PULITO |
+| 2 | 0 | 1 | 4 | 5 | NON PULITO |
+| 3 | 0 | 0 | 4 | 5 | **PULITO** |
+
+| Gravità | Trovato nel giro 1 | Esito |
+| --- | --- | --- |
+| alto | il "90% cost savings" di NeuReality riguarda il suo chip, non l'affitto dell'emulatore | tolto |
+| alto | l'esempio dei chip a più blocchi è un caso in cui FireSim, gratis, è molto più veloce, e la tabella non lo diceva | corretto: riga FireSim, porte dei due chip, secondo bersaglio più stretto |
+| medio | cicli di ResNet50 per blocco; modello dei tempi HBM non contato; VCS "più lento" non misurato; "nominare" non è "avere"; un mese di spesa non è un mese guadagnato; driver senza collegamento | corretti |
+| basso | rapporto con il prezzo, ipotesi sulla memoria, segnali controllati, che cosa si costruirebbe, esempi non di startup AI, parole | corretti |
+
+| Gravità | Trovato nel giro 2 | Esito |
+| --- | --- | --- |
+| alto | i 140 MB non valgono con i programmi che danno la nostra velocità: circa 40 MB in tutto e 5 per memoria | corretto in tutte le pagine, anche in RISPOSTA.md e DETTAGLI.md; la rete piccola intera passa da "sì" a "forse" |
+| medio | Verilator a più thread quasi pari a noi; FireSim divide i chip e riusa i blocchi uguali; due fatti con azioni opposte; restrizione scritta come decisa da Mirco | corretti |
+| basso | spesa e stipendi, giorni, prezzi, segnali che si muovono, passi | corretti |
+
+Giro 3, PULITO. Corretti i 4 medi (dalla seconda prova siamo avanti a Verilator nel tempo ma non nel costo; 6-12 mesi dichiarati dai venditori; stipendio medio; secondo bersaglio scritto in un modo solo) e i bassi. Queste ultime correzioni non sono state rilette da un altro revisore: non toccano la scelta.

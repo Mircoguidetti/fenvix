@@ -47,7 +47,7 @@ La domanda è quale direzione, non quanto allargarla.
 Alla tappa 7: quanto pesa il banco. Primo mese dopo il prodotto: quanti clienti nominano il bisogno scritto in "Il fatto che la farebbe cambiare".
 
 ## Sezioni 1-10
-1. **Architettura.** WARNING. Chip → traduttore → motore → registro del programma → confronto. Il primo pezzo che si rompe è la memoria: circa 140 MB. Scritto. La memoria esterna resta fuori dalla scelta.
+1. **Architettura.** WARNING. Chip → traduttore → motore → registro del programma → confronto. Il primo pezzo che si rompe è la memoria: circa 40 MB. Scritto. La memoria esterna resta fuori dalla scelta.
 2. **Errori.** Programma più grande della memoria: va rifiutato con un messaggio, mai troncato. Programma che non finisce: serve un limite di cicli. Chi farà il lavoro deve provare tutti e due.
 3. **Sicurezza.** Il programma del cliente gira nel suo account AWS, come il chip. Nessun rischio nuovo.
 4. **Flusso e casi limite.** Test da 16 secondi con 42 minuti di compilazione: il guadagno sparisce se il chip cambia a ogni prova. **Corretto:** aggiunto nella risposta.

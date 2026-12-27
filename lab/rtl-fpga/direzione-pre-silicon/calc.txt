@@ -10,7 +10,7 @@ high ours8 cycles_per_token=976562 token_s=8.9 layer_s=0.28 prompt_min=14.8 mill
 high emul cycles_per_token=976562 token_s=1.0 layer_s=0.03 prompt_min=1.6 million_days=11
 low ours8 cycles_per_token=3906250 token_s=35.6 layer_s=1.11 prompt_min=59.3 million_days=412
 low emul cycles_per_token=3906250 token_s=3.9 layer_s=0.12 prompt_min=6.5 million_days=45
-model_MB=8000 layer_MB=250 engine_MB=140
+model_MB=8000 layer_MB=250 engine_ceiling_all_cores_MB=140
 3. software tests published for OpenTitan with VCS
 tests=26 software=24 vcs_hours=63.7 cycles=92051700 median_cycles_per_s=309
 at=20000 run_min=76.7 with_one_compilation_min=118.3

@@ -29,7 +29,7 @@ END {
         printf "%s %s cycles_per_token=%.0f token_s=%.1f layer_s=%.2f prompt_min=%.1f million_days=%.0f\n", u[i], substr(e[j], 3), \
             t * v[e[j]], t, t / v["L_layers"], t * v["L_prompt"] / 60, t * v["L_million"] / 86400
     }
-    printf "model_MB=%.0f layer_MB=%.0f engine_MB=%.0f\n", v["L_params"] / 1e6, v["L_params"] / 1e6 / v["L_layers"], (v["L_memory_MiB"] - v["L_program_MiB"]) * 1.048576
+    printf "model_MB=%.0f layer_MB=%.0f engine_ceiling_all_cores_MB=%.0f\n", v["L_params"] / 1e6, v["L_params"] / 1e6 / v["L_layers"], (v["L_memory_MiB"] - v["L_program_MiB"]) * 1.048576
     print "3. software tests published for OpenTitan with VCS"
     for (i = 2; i <= n; i++) for (j = i; j > 1 && r[j] < r[j-1]; j--) { x = r[j]; r[j] = r[j-1]; r[j-1] = x }
     med = n % 2 ? r[(n + 1) / 2] : (r[n / 2] + r[n / 2 + 1]) / 2

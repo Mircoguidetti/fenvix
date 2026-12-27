@@ -32,7 +32,7 @@ for use in ('high', 'low'):
         print(use, e[2:], f'cycles_per_token={token:.0f} token_s={s:.1f} layer_s={s / V["L_layers"]:.2f}',
               f'prompt_min={s * V["L_prompt"] / 60:.1f} million_days={s * V["L_million"] / 86400:.0f}')
 print(f'model_MB={V["L_params"] / 1e6:.0f} layer_MB={V["L_params"] / V["L_layers"] / 1e6:.0f}',
-      f'engine_MB={(V["L_memory_MiB"] - V["L_program_MiB"]) * 2 ** 20 / 1e6:.0f}')
+      f'engine_ceiling_all_cores_MB={(V["L_memory_MiB"] - V["L_program_MiB"]) * 2 ** 20 / 1e6:.0f}')
 
 print('3. software tests published for OpenTitan with VCS')
 tests = rows('../obiettivo-uvm/vcs_public.csv')
