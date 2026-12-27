@@ -66,7 +66,9 @@ MOST_FEWER = dict(BRAM36=4, URAM=2)                                 # with the m
 SLOWER = 1.02                                                       # how much longer than before the worst path may be
 QUEUE = (1.81, 2.41, 3.01)                                          # ns, the paths of the queue measured when it went into LUTs. They may grow as much as the worst path
 MAILBOX = (1.53, 2.03, 2.53)                                        # the same for the mailbox: far from the worst path of the core, which would hide a longer one
-MAILBOX_CL = (2.13, 2.83, 3.53)                                     # and in the CL, the best of the twins: there the address of the host, which has its register outside the core, is a longer path.
+MAILBOX_CL = (2.43, 3.23, 4.03)                                     # and in the CL, the best of the twins: there the address of the host, which has its register outside the core, is a longer path.
+# It was 2.13, 2.83, 3.53 in two twins and 2.43, 3.23, 4.03 in the other two; since the core with SPLIT it is the second in all four, with the same lines of Verilog from that register to the mailbox:
+# a multiplexer more, chosen by Yosys, on a path that stays at 0.62 of the worst one of the CL
 # With the mailbox in a block RAM the paths of the mailbox were 1.87, 2.17, 2.53 ns; the worst path of the CL is about twice as long
 
 
