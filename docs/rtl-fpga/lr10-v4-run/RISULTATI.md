@@ -87,7 +87,7 @@ Il programma senza corsia, caricato dal caricatore in C e comandato dal programm
 | **lr10** | 12.000, una serie di ritardi | uscite uguali a ogni ciclo; alla fine 172.243 registri e 9.773 memorie uguali |
 
 Le prove del programma host nel repository arrivavano a 3 FPGA; un revisore ne aveva provate 8 su chip piccoli. Le FPGA qui sono il modello in C++ del core v4, non il circuito.
-Le prove della tabella sono del 26/12 mattina. La sera sul ramo comune sono cambiati il modello, il caricatore e il programma host. Con il codice del 27/12 ho rifatto due pezzi corti: 6 core per 12.000 cicli e lr10 per 2.000. Tutto uguale (`results/run5-host-today-*.txt`).
+Le prove della tabella sono del 26/12, prima di sera. La sera sul ramo comune sono cambiati il modello, il caricatore e il programma host. Con il codice del 27/12 ho rifatto due pezzi corti: 6 core per 12.000 cicli e lr10 per 2.000. Tutto uguale (`results/run5-host-today-*.txt`).
 
 ## 5. Gli errori si vedono?
 | Guasto messo apposta | Quanti | Visti |
@@ -125,7 +125,7 @@ Un giro è gstack più un revisore esterno nuovo. Voti: critici / alti / medi / 
 | Risultati, 1, con il codice cambiato dopo | 0 / 0 / 5 / 8, pulito (`gstack/05`) | 0 / 1 / 1 / 4 (`gstack/05b`) |
 | Risultati, 2 | 0 / 1 / 0 / 5 (`gstack/06`) | 0 / 1 / 0 / 1 (`gstack/06b`) |
 | Risultati, 3 | 0 / 0 / 0 / 2, **pulito** (`gstack/07`) | 0 / 1 / 1 / 1 (`gstack/07b`) |
-| Risultati, 4 | in corso | in corso |
+| Risultati, 4 | 0 / 0 / 0 / 1, **pulito** (`gstack/08`) | 0 / 0 / 0 / 1, **pulito** (`gstack/08b`) |
 
 Dopo l'ultimo giro pulito del codice alcuni script sono cambiati ancora: sono stati riletti nei giri dei risultati.
-Il critico: lo script della corsa lunga poteva dire "uguale" anche se il test non finiva mai. Corretto prima di lanciarla, e provato (§5, ultima riga). I tre alti dei risultati sono dello stesso tipo: frasi sbagliate sullo stato di altri lavori (due prove dette mancanti e già fatte, una revisione detta fatta e mancante). Nessuno riguarda la prova di lr10. Per questo ho cambiato metodo: ogni riga del §6 è stata ricontrollata sui file di oggi, non sui riassunti. Nel motore nessun calcolo sbagliato; due difetti bassi, corretti.
+Il critico: lo script della corsa lunga poteva dire "uguale" anche se il test non finiva mai. Corretto prima di lanciarla, e provato (§5, ultima riga). I tre alti dei risultati sono dello stesso tipo: frasi sbagliate sullo stato di altri lavori (due prove dette mancanti e già fatte, una revisione detta fatta e mancante). Nessuno riguarda la prova di lr10. Il basso del giro 4 era una parola ("mattina"), corretta come chiesto dai due revisori. Per questo ho cambiato metodo: ogni riga del §6 è stata ricontrollata sui file di oggi, non sui riassunti. Nel motore nessun calcolo sbagliato; due difetti bassi, corretti.
