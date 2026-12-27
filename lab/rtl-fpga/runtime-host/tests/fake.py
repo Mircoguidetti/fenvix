@@ -262,7 +262,7 @@ class FakeMachine:
         self.id_mem = {d['nome']: i for i, d in chip.g.mems.items()}
         s = lib.Backend(x=None)
         for name, kind in lib.FUNCTIONS.items():
-            if name in ('place', 'outside') and not chip.alternating or name == 'arrives' and all(chip.arrives) or name == 'warnings' and not warning:
+            if name in ('place', 'outside') and not chip.alternating or name == 'arrives' and all(chip.arrives) or name == 'warnings' and not warning or name == 'lane':        # its programs have none
                 continue
             setattr(s, name, kind(self._guarded(name)))
         self.backend = s

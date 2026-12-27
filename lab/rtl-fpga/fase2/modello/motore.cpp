@@ -710,6 +710,18 @@ void fnxm_scrivi_v(void *mm, int core, int r, int x) { ((Macchina *)mm)->v(core,
 void fnxm_scrivi_c(void *mm, int core, int r, int x) { ((Macchina *)mm)->c(core, r) = (uint8_t)x; }
 long fnxm_parole_stato(void *mm) { return (long)((Macchina *)mm)->parole_stato(); }
 void fnxm_stato(void *mm, uint16_t *out) { ((Macchina *)mm)->stato(out); }
+// writes one entry of memory i (the order of MEM in the file) from outside, between two Vcycles: words[0 .. n-1], word 0 = bits 0..15. A memory in
+// pieces is one memory here too. 0 = done, 1 = nothing written (text in fnxm_errore). The registers of early reads (anticipa.py) are not looked at: nomi.cpp
+int fnxm_scrivi_m(void *mm, int i, long entry, const uint16_t *words) {
+    Macchina *m = (Macchina *)mm;
+    if (i < 0 || i >= (long)m->p.memorie.size()) { m->errore = "memory " + std::to_string(i) + " is not in the program"; return 1; }
+    const Memoria &x = m->p.memorie[(size_t)i];
+    if (entry < 0 || entry >= x.prof) { m->errore = x.nome + ": entry " + std::to_string(entry) + " outside the memory"; return 1; }
+    int high = x.w - 16 * (x.ppv - 1);
+    if (high < 16 && words[x.ppv - 1] >> high) { m->errore = x.nome + ": bits above the width " + std::to_string(x.w); return 1; }
+    for (int k = 0; k < x.ppv; k++) m->M[x.dove(m->p.W, entry, k)] = words[k];
+    return 0;
+}
 void fnxm_solo_veloce(void *mm) { ((Macchina *)mm)->solo_veloce = true; }
 
 }  // extern "C"

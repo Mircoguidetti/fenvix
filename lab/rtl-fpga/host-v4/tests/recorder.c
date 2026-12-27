@@ -9,11 +9,12 @@ struct recorder {
   uint64_t sizes[3];            /* registers 18-20 */
   uint64_t no_memory;           /* bit c: core c has no memory */
   uint64_t errors;              /* what the register of the errors says */
-  uint32_t odd_one;             /* 0, or 1 + an FPGA whose machine has another number of lanes */
+  uint32_t odd_one;             /* 0, or 1 + an FPGA whose machine has another number of lanes; 17 + an FPGA: another register 21 */
   size_t n[8], cap[8];
   uint32_t *address[8];
   uint64_t *word[8];
   uint32_t resets;
+  uint64_t lane;                /* register 21; 0: there is no lane */
 };
 
 /* not counted by memory.c: the machine is not the library */
@@ -41,7 +42,8 @@ static int get(void *x, uint32_t f, uint32_t a, uint64_t *d, uint32_t n, char *e
   if (a >= 0x80000000u + V4_R_SIZES && a < 0x80000000u + V4_R_SIZES + 3) {
     *d = r->sizes[a - 0x80000000u - V4_R_SIZES];
     if (a == V4_MACHINE(V4_Z_REG, V4_R_SIZES + 1) && r->odd_one == f + 1) *d ^= 1;
-  } else if (a == 0x80000000u + V4_R_ERRORS) *d = r->errors;
+  } else if (a == 0x80000000u + V4_R_LANE) *d = r->lane ^ (r->odd_one == f + 17);
+  else if (a == 0x80000000u + V4_R_ERRORS) *d = r->errors;
   else if (!(a >> 31) && (a & 0xfffff) == ((uint32_t)V4_SP_CTL << 18 | V4_CTL_MEMORY)) *d = r->no_memory >> (a >> 20) & 1 ? 0 : r->sizes[0] >> 24 & 0xffff;
   else if (a >> 28 == (8 | V4_Z_DEPARTURES)) *d = 0;             /* no copy on its way */
   else return snprintf(err, FNX_TEXT, "read of %08x", a), FNXRT_EBACKEND;

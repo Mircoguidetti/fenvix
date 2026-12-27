@@ -43,7 +43,7 @@ u32, u64 = C.c_uint32, C.c_uint64
 
 class Recorder(C.Structure):
     _fields_ = [('sizes', u64 * 3), ('no_memory', u64), ('errors', u64), ('odd_one', u32), ('n', C.c_size_t * 8), ('cap', C.c_size_t * 8),
-                ('address', C.POINTER(u32) * 8), ('word', C.POINTER(u64) * 8), ('resets', u32)]
+                ('address', C.POINTER(u32) * 8), ('word', C.POINTER(u64) * 8), ('resets', u32), ('lane', u64)]
 
 
 class Port(C.Structure):
@@ -136,7 +136,7 @@ def packed(s):
 def ours(path, s, fpgas=8, odd_one=0, errors=0, raw=False, fail=0, exhausted=0, later=None):
     """like `python`; with `raw` the errors stay errors, and `fail` is the request of memory that is refused"""
     before = lib.live.value
-    r, port, v, b = Recorder(sizes=packed(s), no_memory=s['SENZA_MEM'], odd_one=odd_one, errors=errors), Port(), C.c_void_p(), lib.Backend()
+    r, port, v, b = Recorder(sizes=packed(s), no_memory=s['SENZA_MEM'], odd_one=odd_one, errors=errors, lane=s.get('lane', 0)), Port(), C.c_void_p(), lib.Backend()
     L.recorder_port(C.byref(r), fpgas, C.byref(port))
     assert L.fnx_v4_open(C.byref(v), C.byref(port), None) == 0
     L.fnx_v4_backend(v, C.byref(b))
@@ -152,7 +152,7 @@ def ours(path, s, fpgas=8, odd_one=0, errors=0, raw=False, fail=0, exhausted=0, 
             assert not any(r.n), 'something has been written of a program that was refused'
             return KIND[e.code], e.text
         if later:
-            r.sizes = packed(later)
+            r.sizes, r.lane = packed(later), later.get('lane', 0)
         try:
             rt.load()
         except lib.LibError as e:
@@ -193,7 +193,7 @@ def malformed(doc):
     return type(names) is not list or any(type(x) is not str for x in names) or any(not 1 <= x['w'] <= 1 << 24 for x in doc['ingressi'].values())
 
 
-def compare(name, doc, istr, s, **k):
+def compare(name, doc, istr, s, reference=python, write=programs.write, **k):
     """the outcome of both; raises if they differ. What differs on purpose:
     - with two Vcycles in flight (voli = 2) our loader looks no further: it says at once that it only handles one
     - the names of the conditions must be a list of texts, and an input at least 1 bit wide and at most 2^24: the Python loader takes anything
@@ -202,10 +202,10 @@ def compare(name, doc, istr, s, **k):
         big = max(x['w'] for x in doc['ingressi'].values()) > 1 << 24
     except (TypeError, KeyError, AttributeError, ValueError):
         big = False
-    a = ('too big for Python',) if big else python(doc, istr, s)        # it makes the list of the words of an input
+    a = ('too big for Python',) if big else reference(doc, istr, s)     # it makes the list of the words of an input
     with tempfile.TemporaryDirectory(prefix='host-v4-') as d:
         path = os.path.join(d, 'p')
-        programs.write(path, doc, istr)
+        write(path, doc, istr)
         b = ours(path, s, **k)
     if doc.get('voli') == 2 and b == ('unsuitable', 'voli = 2: this library only handles 1'):
         return 'two in flight'

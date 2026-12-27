@@ -1,6 +1,6 @@
 # Core of the host program
 
-A C library: it reads an ISA v4 program (V = 1), reads and writes registers and memories by name, recomputes the derived registers, takes
+A C library: it reads an ISA v4 program (V = 1), also with the fast lane (`isa` 5, with a third file, `NAME.fnxc.bin`), reads and writes registers and memories by name, recomputes the derived registers, takes
 and restores snapshots, and runs the machine with a test bench. By itself it talks to no machine: underneath it needs a "backend"
 (`include/fnx_backend.h`). Design and choices (in Italian): `docs/rtl-fpga/runtime-host/PROGETTO-runtime.md`. Results and durations:
 `docs/rtl-fpga/runtime-host/RISULTATI-runtime.md`.

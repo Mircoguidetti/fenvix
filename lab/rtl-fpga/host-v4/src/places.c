@@ -24,7 +24,7 @@ int v4_places(fnx_v4 *v) {
 
 uint32_t v4_place(void *x, uint32_t fpga, uint32_t core, uint32_t r, uint64_t k) {
   const struct program *p = &((fnx_v4 *)x)->p;
-  return v4_double(p, &p->core[fpga * p->cores + core], r) ? r ^ (uint32_t)(k & 1) : r;
+  return v4_double(p, v4_core(p, fpga, core), r) ? r ^ (uint32_t)(k & 1) : r;
 }
 
 size_t v4_outside(void *x, uint32_t reg, uint32_t q, uint64_t k, fnx_place *out, size_t max) {

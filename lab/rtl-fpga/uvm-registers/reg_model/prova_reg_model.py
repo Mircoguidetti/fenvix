@@ -1,6 +1,6 @@
 """U3: the register model of UVM (uvm_reg, UVM_BACKDOOR) on the wrapper and on the chip in Verilator, with UVM 2017-1.0 and
-2020.3.2: the same lines, and the same number of UVM_ERROR (the checks of `mirror` that must fail are in the bench). A write of a
-memory must give a UVM_ERROR with the wrapper.
+2020.3.2: the same lines, and the same number of UVM_ERROR (the checks of `mirror` that must fail are in the bench); and with
+words of a memory written too (+MEMORY).
 Usage: venv/bin/python -I prova_reg_model.py --gen DIR (genera.py --backdoor for chips/dev.v) --work DIR [--uvm 2017|2020]"""
 import argparse
 import os
@@ -49,13 +49,12 @@ def main():
             with open(f'{d}{"_memory" if more else ""}.txt', 'w') as fh:
                 fh.write(text)
     for v in sorted({x[0] for x in out}):
-        (c, ce, _t), (w, we, wt) = out[v, 'chip', False], out[v, 'wrapper', False]
-        ok = c == w and len(c) == 1200 and ce == we > 0 and 'FNX/HDL' not in wt
-        print(f'UVM {v}: {"ok" if ok else "WRONG"}, {len(c)} and {len(w)} lines, {sum(x != y for x, y in zip(c, w))} different, UVM_ERROR of `mirror`: {ce} and {we}')
-        _w, me, mt = out[v, 'wrapper', True]
-        good = me == we + 1 and 'MEMORY UVM_NOT_OK' in mt and 'a memory cannot be written from outside' in mt
-        print(f'UVM {v}, a memory written: {"ok" if good else "WRONG"}, one more UVM_ERROR, status not ok')
-        wrong += (not ok) + (not good)
+        for memory, lines in (False, 1200), (True, 1800):
+            (c, ce, _t), (w, we, wt) = out[v, 'chip', memory], out[v, 'wrapper', memory]
+            ok = c == w and len(c) == lines and ce == we > 0 and 'FNX/HDL' not in wt
+            print(f'UVM {v}{", words of a memory written too" if memory else ""}: {"ok" if ok else "WRONG"}, {len(c)} and {len(w)} lines, '
+                  f'{sum(x != y for x, y in zip(c, w))} different, UVM_ERROR of `mirror`: {ce} and {we}')
+            wrong += not ok
     sys.exit(bool(wrong))
 
 

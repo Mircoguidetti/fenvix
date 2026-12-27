@@ -66,6 +66,10 @@ typedef struct {
   size_t (*outside)(void *x, uint32_t reg, uint32_t q, uint64_t k, fnx_place *out, size_t max);
   /* 1 if output number `output` arrives during the run. If missing: all of them */
   int (*arrives)(void *x, uint32_t output);
+
+  /* isa 5 only, once, right before program(): the words of the lane (NAME.fnxc.bin, corsia-v4/CORSIA-v4.md §7), n of them, each one two numbers of 64 bits,
+   * the low half first. Valid as long as the instructions. If missing: a program with the lane is refused as not suitable */
+  int (*lane)(void *x, const uint64_t *words, size_t n, char *err);
 } fnx_backend;
 
 #ifdef __cplusplus

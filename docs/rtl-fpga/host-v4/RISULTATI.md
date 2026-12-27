@@ -6,6 +6,8 @@
 Codice: `lab/rtl-fpga/host-v4/` (in inglese, il `README.md` dice come si lancia). Piano: `PIANO.md`. Costo: 0 €. Nessun server acceso, nessuna sintesi, nessun file degli altri cambiato. `runtime-host` non ha avuto bisogno di modifiche.
 Le scelte sono "decise da Claude, da rivedere".
 
+**Dal 26/12 sera** accetta anche i programmi con la corsia (`isa` 5). Quel lavoro ha cambiato `host-v4`, `runtime-host` e l'elenco dei numeri della mappa (oggi 73): prove e limiti in `../host-lane/RISULTATI.md`. I numeri qui sotto sono di prima; i guasti sono 133 da quando ci sono le memorie da file.
+
 Parole: **CL** è la parte nostra dentro la FPGA di AWS; **shell** è la parte di AWS che le sta attorno; **lotto** è un pacco di dati, **credito** il permesso di mandarne un altro; **anello** è la memoria dell'host dove passano i lotti; **guasto** è un errore messo apposta per vedere se le prove lo trovano; **DMA** è la strada veloce per i blocchi di dati.
 
 ## Cosa ha verificato / cosa NON ha verificato
