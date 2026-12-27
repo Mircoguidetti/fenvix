@@ -47,11 +47,11 @@ CL fewer BRAMs: paths of the queue 1.75 2.15 2.55 ns, 0.97 0.89 0.85 times those
 CL fewer BRAMs, twin 3: paths of the queue 1.75 2.15 2.55 ns, 0.97 0.89 0.85 times those of K1 (u_m.u_m4.g_core[0].u_core.st_t[0][39] -> u_m.u_m4.g_core[0].u_core.x_w[8])
 CL fewer BRAMs, twin 0: paths of the queue 1.75 2.15 2.55 ns, 0.97 0.89 0.85 times those of K1 (u_m.u_m4.g_core[0].u_core.st_t[0][39] -> u_m.u_m4.g_core[0].u_core.x_w[8])
 CL fewer BRAMs, twin 5: paths of the queue 1.75 2.15 2.55 ns, 0.97 0.89 0.85 times those of K1 (u_m.u_m4.g_core[0].u_core.st_t[0][39] -> u_m.u_m4.g_core[0].u_core.x_w[8])
-core, fewer BRAMs: paths of the mailbox 1.53 2.03 2.53 ns, 1.00 1.00 1.00 times those measured when it went into LUTs, 0.40 0.45 0.49 times the worst path (s1_par[0] -> cas_q[0])
-CL fewer BRAMs: paths of the mailbox 2.43 3.23 4.03 ns, 1.00 1.00 1.00 times those measured when it went into LUTs, 0.57 0.60 0.62 times the worst path (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
-CL fewer BRAMs, twin 3: paths of the mailbox 2.43 3.23 4.03 ns, 1.00 1.00 1.00 times those measured when it went into LUTs, 0.57 0.60 0.62 times the worst path (u_m.u_m4.g_core[2].g_porta.r_addr[17] -> u_m.u_m4.g_core[2].u_core.cas.0.0)
-CL fewer BRAMs, twin 0: paths of the mailbox 2.43 3.23 4.03 ns, 1.00 1.00 1.00 times those measured when it went into LUTs, 0.54 0.56 0.58 times the worst path (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
-CL fewer BRAMs, twin 5: paths of the mailbox 2.43 3.23 4.03 ns, 1.00 1.00 1.00 times those measured when it went into LUTs, 0.54 0.56 0.58 times the worst path (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
+core, fewer BRAMs: paths of the mailbox 1.53 2.03 2.53 ns, 1.00 1.00 1.00 times the yardstick (MAILBOX), 0.40 0.45 0.49 times the worst path (s1_par[0] -> cas_q[0])
+CL fewer BRAMs: paths of the mailbox 2.43 3.23 4.03 ns, 1.00 1.00 1.00 times the yardstick (MAILBOX_CL), 0.57 0.60 0.62 times the worst path (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
+CL fewer BRAMs, twin 3: paths of the mailbox 2.43 3.23 4.03 ns, 1.00 1.00 1.00 times the yardstick (MAILBOX_CL), 0.57 0.60 0.62 times the worst path (u_m.u_m4.g_core[2].g_porta.r_addr[17] -> u_m.u_m4.g_core[2].u_core.cas.0.0)
+CL fewer BRAMs, twin 0: paths of the mailbox 2.43 3.23 4.03 ns, 1.00 1.00 1.00 times the yardstick (MAILBOX_CL), 0.54 0.56 0.58 times the worst path (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
+CL fewer BRAMs, twin 5: paths of the mailbox 2.43 3.23 4.03 ns, 1.00 1.00 1.00 times the yardstick (MAILBOX_CL), 0.54 0.56 0.58 times the worst path (u_m.u_m4.g_core[0].g_porta.r_addr[17] -> u_m.u_m4.g_core[0].u_core.cas.0.0)
 a multiplication after the mailbox: paths of the mailbox 2.27 2.01 1.85 times; worst path of the core 0.93 0.92 0.91 times
 a multiplication after the ALU: worst path 1.14 1.12 1.11 times the one before
 a multiplication after the queue: paths of the queue 2.08 1.85 1.71 times those of K1

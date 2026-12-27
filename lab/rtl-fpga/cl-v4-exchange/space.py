@@ -68,7 +68,7 @@ QUEUE = (1.81, 2.41, 3.01)                                          # ns, the pa
 MAILBOX = (1.53, 2.03, 2.53)                                        # the same for the mailbox: far from the worst path of the core, which would hide a longer one
 MAILBOX_CL = (2.43, 3.23, 4.03)                                     # and in the CL, the best of the twins: there the address of the host, which has its register outside the core, is a longer path.
 # It was 2.13, 2.83, 3.53 in two twins and 2.43, 3.23, 4.03 in the other two; since the core with SPLIT it is the second in all four, with the same lines of Verilog from that register to the mailbox:
-# a multiplexer more, chosen by Yosys, on a path that stays at 0.62 of the worst one of the CL
+# a multiplexer more, chosen by Yosys, on a path that stays at 0.57-0.62 of the worst one of the CL
 # With the mailbox in a block RAM the paths of the mailbox were 1.87, 2.17, 2.53 ns; the worst path of the CL is about twice as long
 
 
@@ -209,12 +209,12 @@ def main():
             bad.append(f'{n}: a path of the queue is {max(at_queue(n)):.2f} times that of K1')
     at_mailbox = lambda n: [q[0] / most for q, most in zip(res[n][6], MAILBOX_CL if n.startswith('CL') else MAILBOX)]
     for n in ('core, fewer BRAMs', *('CL fewer BRAMs' + t for t in TWINS)):
-        lines.append(f'{n}: paths of the mailbox {say(x[0] for x in res[n][6])} ns, {say(at_mailbox(n))} times those measured when it went into LUTs, '
+        lines.append(f'{n}: paths of the mailbox {say(x[0] for x in res[n][6])} ns, {say(at_mailbox(n))} times the yardstick ({"MAILBOX_CL" if n.startswith("CL") else "MAILBOX"}), '
                      f'{say(m[0] / w[0] for m, w in zip(res[n][6], res[n][1]))} times the worst path ({res[n][6][0][2]} -> {res[n][6][0][3]})')
     for n, all_of_it in (('core, fewer BRAMs', ['core, fewer BRAMs']), ('CL fewer BRAMs', ['CL fewer BRAMs' + t for t in TWINS])):      # as the worst path: long in all the twins
         longest = min(max(at_mailbox(x)) for x in all_of_it)
         if longest > SLOWER:
-            bad.append(f'{n}: a path of the mailbox is {longest:.2f} times that measured when it went into LUTs')
+            bad.append(f'{n}: a path of the mailbox is {longest:.2f} times the yardstick')
     slow, slow_queue, slow_mailbox = SLOW
     if slow_mailbox in res:
         lines.append(f'{slow_mailbox}: paths of the mailbox {say(at_mailbox(slow_mailbox))} times; worst path of the core {say(ratios(res, slow_mailbox, "core")[1])} times')

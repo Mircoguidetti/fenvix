@@ -25,7 +25,7 @@ def main(runs):
         out.append(f'\n== run {run}, commit {head["head_sha"][:9]}: ' + ', '.join(f'{ended.count(x)} {x}' for x in sorted(set(ended), reverse=True)))
         for j in sorted(jobs, key=lambda j: j['name']):
             out.append(f'{j["conclusion"] or j["status"]:8} {j["name"]}')
-            if j['status'] != 'completed':
+            if j['status'] != 'completed' or not j['steps']:                             # stopped before it had a machine: no log
                 continue
             lines = [re.sub(r'^\S+Z ', '', x) for x in api(f'{REPO}/jobs/{j["id"]}/logs').splitlines()]
             first = max((i for i, x in enumerate(lines) if x.startswith('ngroup') or 'model name' in x), default=0)
