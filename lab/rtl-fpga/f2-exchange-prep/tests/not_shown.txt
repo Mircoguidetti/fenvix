@@ -109,7 +109,7 @@ core, consegna: k senza giro
 # here `replay_tests.py far` shows it with 200 rounds
 ours, 16 bits of the position in the ring
 
-[not used] the replay never uses or never reads it: still inputs; four registers that the host can read back and the replay does not; the start from an odd Vcycle (every recording starts from 0); writes and reads of the memories from the host during a run; errors cleared one by one; the register with the stop word, that the host already has from its lot; a signal that is always 1 with this core
+[not used] the replay never uses or never reads it: still inputs; four registers that the host can read back and the replay does not; the start from an odd Vcycle (every recording starts from 0); writes and reads of the memories from the host during a run; errors cleared one by one; the register with the stop word, that the host already has from its lot; a signal that is always 1 with this core; the branch of the collection for DT = 1, while the real circuit has DT = 2 (the same two on its branch are `(gruppi)`)
 core, ingressi fermi aspettati
 core, parola della fermata non tenuta
 exchange, `rx_pronto` ignored at the output
@@ -125,6 +125,8 @@ core, host: scrive i registri in corsa
 core, host: ingressi fermi riletti sbagliati
 core, host: maschera riletta sbagliata
 core, core senza memoria che dice di averla
+core, raccolta: il valore non esce
+core, raccolta: esce sempre
 
 [outside our pages] writes where no page of ours is: on a real machine nobody looks there (RISULTATI.md §5)
 exchange, bells repeated also to who is not there

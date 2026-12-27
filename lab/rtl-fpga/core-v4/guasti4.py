@@ -118,6 +118,8 @@ GUASTI = {
     'raccolta: riga a 3 bit': (R, "p_riga = pu[29:22]", "p_riga = {5'b0, pu[24:22]}"),
     'raccolta: lotto a 4 bit': (R, "p_lotto = pu[16 +: LB]", "p_lotto = LB'(pu[16 +: 4])"),
     'raccolta: esce sempre': (R, " && pu[45 + 18*i]) togli", ") togli"),
+    'raccolta: il valore non esce (gruppi)': (R, "togli[2][n] <= 1'b1", "togli[2][n] <= 1'b0"),          # le due di prima sono nel ramo di DT = 1, queste in quello del circuito vero
+    'raccolta: esce sempre (gruppi)': (R, "pu[33 + 18*i] && pu[45 + 18*i] && pu[34 + GB", "pu[33 + 18*i] && pu[34 + GB"),
     'raccolta: parola spostata': (R, "+: 5] == 5'(w) && !p_doppia[i]", "+: 5] == (5'(w) ^ 5'd1) && !p_doppia[i]"),
     'raccolta: riga 0 sempre': (R, "b_ind <= a_inizio + HB'(a_riga)", "b_ind <= a_inizio"),
     'raccolta: una copia sola': (R, "wire a_giro = {1'b0, a_copia} + 3'd1 == q_max", "wire a_giro = 1'b1"),
