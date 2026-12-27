@@ -10,6 +10,9 @@ Domande del coordinatore: 1) le 102 parti dei 305 guasti si fanno una volta sola
 - **STIMATO:** le ore che mancano.
 - **NON verificato:** quando l'altro account salva la parte B su `claude/agenti` (sul suo ramo è già dentro il circuito, ma il foglio ha ancora un segnaposto, `@COMUNE@`); quanto dura una parte dei 305 guasti sulle macchine di GitHub, perché nessuna è cominciata; se le differenze della corsia, spenta, cambiano qualcosa nelle nostre prove.
 
+## Aggiornamento del 27/12
+**Corsa annullata il 27/12 alle 08:53 circa (ora italiana), con il sì di Mirco.** Finite 12 parti di bit bloccati su 24; i log sono nella cartella comune del progetto, `small-cl/github-51953681777/`. In tutto 4 parti sono state fermate dal limite di 350 minuti (1, 5, 9 e 11). Nelle 12 finite 3.297 bit non visti: 3.292 sono anche nell'elenco dello scambio, **5 solo qui**: bit 2 e 3 di `vcpl`, bit 2 di `maschera` (`fnx4_macchina`), bit 2 di `cf[]` (`fnx4_consegna`), bit 86 di `passo[]` (`fnx4_raccolta`). Il passo 4 qui sotto vale per tutti e cinque. I fatti che seguono sono quelli del 26/12 notte.
+
 ## I fatti
 1. **La corsa prova un circuito superato.** È ferma al commit 202f3e6e. Su `claude/agenti` c'è già la corsia (cambiano `fnx4_core`, `fnx4_macchina`, `fnx4_raccolta`). Sul ramo `claude/project-thread-2mzare` sono già innestati anche nodo, raccolta, consegna, porta dell'host e il core diviso. `small-cl` fa la sintesi con quegli stessi file: l'FPGA vera avrà il circuito nuovo.
 2. **I guasti cambiano con il circuito.** Dei 305, 129 stanno in file diversi sul ramo `2mzare` (88 in file già diversi su `claude/agenti`), e per 22 la riga da rompere non c'è più: quel ramo li riscrive.

@@ -14,7 +14,7 @@ Per chi riprende il lavoro e vede solo questo repository. **Il lavoro è riparti
 
 **NON verificato:**
 - niente su AWS vero e niente su una FPGA vera. Se AWS accetta un file in chiaro, e se la nostra licenza di Vivado sa cifrare un circuito finito (AMD chiede "an IEEE-1735 V2 encryption license"), si sa solo provando;
-- i 305 guasti e i bit bloccati a 0, tutti: **in corso su GitHub**, vedi §3. Finiti solo gli 8 qui sopra;
+- i 305 guasti e i bit bloccati a 0, tutti: da rifare sul circuito nuovo, vedi §3. Finiti solo gli 8 qui sopra;
 - il driver XDMA: lo compila la macchina vera, con il suo kernel; in un contenitore non si può provare.
 
 ## 1. Dove sta
@@ -55,9 +55,9 @@ Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule upd
 Nota per `f2-exchange-prep`: il suo `l-agenda` ha lo stesso periodo di 5.000 cicli. Il thread dello scambio lo ha confermato il 25/12: il suo `l-agenda` non vede quel guasto, ma lo vede il suo programma `code` (2 volte su 4).
 
 ## 3. Che cosa manca
-**Decisione del 26/12, notte: `DECISIONE-GUASTI-26-12.md`.** La corsa qui sotto prova un circuito superato: si propone di annullarla (serve il sì di Mirco) e di rifare tutto una volta, dopo la parte B di `clock-250`. 2 parti di `stuck` su 8 sono state fermate dal limite di 350 minuti.
+**Decisione del 26/12, notte: `DECISIONE-GUASTI-26-12.md`.** La corsa qui sotto provava un circuito superato: **annullata il 27/12 con il sì di Mirco.** Si rifà tutto una volta, dopo la parte B di `clock-250`. 2 parti di `stuck` su 8 sono state fermate dal limite di 350 minuti.
 
-1. **In corso su GitHub, al massimo 4 macchine gratuite insieme:** corsa 51953681777, `small-cl-faults.yml`. 24 parti di `stuck` (ogni bit di ogni registro tenuto a 0) e 102 di `circuit_faults` (305 guasti). Stima: più di un giorno. Come si legge:
+1. **Da rifare sul circuito nuovo (annullata il 27/12, 12 parti di `stuck` finite):** corsa 51953681777, `small-cl-faults.yml`. 24 parti di `stuck` (ogni bit di ogni registro tenuto a 0) e 102 di `circuit_faults` (305 guasti). Stima: più di un giorno. Come si legge:
    - le parti `stuck` finiscono **rosse anche se vanno bene**, perché l'elenco `tests/not_seen.txt` non c'è ancora: conta la riga `part i/24 done`. Con i 24 log: `python3 tests/shaped.py stuck --merge <log> --write`, poi `--merge` senza `--write`;
    - nelle parti `circuit_faults`: `HOLE` è un difetto vero; `UNDECLARED` e `STALE` dicono quali nomi entrano o escono da `tests/not_shown.txt`, che oggi è la copia di quello di `f2-exchange-prep`;
    - una parte da rifare: `tests/run_on_github.txt`, per esempio `circuit_faults 102: 5 17`, e push. Il codice della corsa è quello di 202f3e6e: se una parte si ferma con "it does not say the shape", va rifatta con quello di adesso (rilievo del revisore, corretto dopo).
