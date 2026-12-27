@@ -1,3 +1,21 @@
-# run 14: part 0/12 of stuck.py again, in two halves: its machine was slow and it was stopped at the limit of 340 minutes
-real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 0/24
-real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 12/24
+# run 15: every planted fault in the real circuit, seen or not by the replays; it reads not_shown.txt, not the lists of stuck.py
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 0/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 1/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 2/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 3/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 4/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 5/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 6/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 7/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 8/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 9/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 10/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 11/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 12/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 13/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 14/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 15/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 16/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 17/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 18/20
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 19/20
