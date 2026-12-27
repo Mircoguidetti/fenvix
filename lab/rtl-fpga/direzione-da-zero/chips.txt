@@ -1,0 +1,14 @@
+# company;chip;TOPS;cores;source. Public peak INT8 figures declared by the makers.
+# MX3 is declared in floating point (5 TFLOPS): its multipliers are larger, so its place is uncertain.
+Kneron;KL520;0.35;1;https://pleahmacaka.github.io/awesome-npu/
+Expedera;Origin E1;1;1;https://www.expedera.com/products-overview/
+MemryX;MX3;5;1;https://pleahmacaka.github.io/awesome-npu/
+Mobilint;REGULUS;10;1;https://www.libreyolo.com/articles/edge-ai-npu-companies-computer-vision
+Hailo;Hailo-8L;13;1;https://pleahmacaka.github.io/awesome-npu/
+Blaize;1600;16;1;https://pleahmacaka.github.io/awesome-npu/
+DeepX;DX-M1;25;1;https://pleahmacaka.github.io/awesome-npu/
+Hailo;Hailo-8;26;1;https://pleahmacaka.github.io/awesome-npu/
+SiMa.ai;Modalix;50;1;https://pleahmacaka.github.io/awesome-npu/
+EdgeCortix;SAKURA-II;60;1;https://pleahmacaka.github.io/awesome-npu/
+Mobilint;ARIES;80;1;https://pleahmacaka.github.io/awesome-npu/
+Axelera AI;Metis;214;4;https://pleahmacaka.github.io/awesome-npu/

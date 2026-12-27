@@ -1,0 +1,33 @@
+# name;value;label;source. Read by calc.py and calc.awk.
+tile_ops;123145;MEASURED;engine operations of Gemmini 16x16 with its Rocket (docs/rtl-fpga/capacita/CAPACITA.md)
+gates_op_low;3.73;ESTIMATED;gates per operation (same file)
+gates_op_high;4.86;ESTIMATED;same
+tile_macs;256;PUBLIC;multipliers of a 16x16 array
+chip_ghz;1;ASSUMPTION;clock of the customer chip
+fpga_gates;10.8;ESTIMATED;million gates in one AWS F2 FPGA, chip placed directly (direzione-pre-silicon/DETTAGLI.md section 2)
+fpgas;8;PUBLIC;FPGAs in the largest F2 machine
+proven_tiles;8;REPORTED;Gemmini tiles on one older AWS FPGA with FireSim (MoCA, arXiv 2305.05843)
+box_gates;100;DECLARED;million gates of a board with one VP1902 (S2C)
+box_price;88500;DECLARED;dollars in the US, board with software (S2C, limited offer, read 27/12/2026)
+f2_one;1.98;REPORTED;dollars per hour, one FPGA
+f2_eight;15.84;REPORTED;dollars per hour, eight FPGAs
+groq_transistors;26800;REPORTED;millions, first Groq chip (aziende-ai/FONTI-GREZZE.md, ISCA 2020)
+groq_sram_mib;220;REPORTED;same
+bit_transistors;6;PUBLIC;transistors of one SRAM bit
+gate_transistors;4;PUBLIC;transistors of one two-input gate
+proto_market;216;REPORTED;million dollars, FPGA prototyping in the world, 2020 (CSIA, in the S2C listing papers)
+proto_first;82.08;REPORTED;percent, Synopsys
+proto_second;8.88;REPORTED;percent, S2C
+sim_quarter;140;REPORTED;million dollars a quarter, RTL simulation, upper value (Siemens EDA, SemiEngineering 2021)
+sim_two_low;85;REPORTED;percent, VCS 45 plus Xcelium 40 (SemiAnalysis 2026)
+sim_two_high;95;REPORTED;percent, VCS 50 plus Xcelium 45
+emulation_market;1500;REPORTED;million dollars, SemiAnalysis 2026
+price;23;ESTIMATED;dollars per hour for eight FPGAs on top of AWS, not decided
+hours;2000;ASSUMPTION;hours a year, one machine
+aws_fee;0.03;REPORTED;share kept by AWS (mercato/MERCATO.md)
+days_low;25;ESTIMATED;engine with the chip placed directly, reusing our host program (direzione-pre-silicon/DETTAGLI.md)
+days_high;45;ESTIMATED;same
+host_low;5;ESTIMATED;more days to write the host program from zero
+host_high;10;ESTIMATED;same
+cloud_low;5;ESTIMATED;more days for upload, queue, access and logs
+cloud_high;10;ESTIMATED;same
