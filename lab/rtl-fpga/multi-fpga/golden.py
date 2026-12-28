@@ -2,11 +2,11 @@
 
     python golden.py [--write] [--processes 4] [--only SEED ...]           five minutes with 4 processes; exit code 1 when anything differs
 
-Every line of golden.txt is a case: its number, `program` or `refused`, the fingerprint of the document, the instruction words, the lane file, the state
-removed and the report (without the seconds), and whether it goes down in levels because of the registers. Who is right is said by `tests.py`; this says that
+Every line of golden.txt is a case: its number, `program` or `refused`, the fingerprint of the program (document, instruction words, lane file, state
+removed), the one of the report (without the seconds), and whether it goes down in levels because of the registers. Who is right is said by `tests.py`; this says that
 nothing has changed. lr10 is too big for here: `github/golden_lr10.txt` holds the fingerprints of its files, `github/lr10.sh` prints them.
 After a change made on purpose: `--write`, and say in the commit which lines changed and why. A line that goes from `refused` to `program` is a chip that is
-accepted now; a line of a `program` must not change.
+accepted now; the first fingerprint of a `program` must not change.
 
 The options are written here, not taken from `tests.py`, so a new proof does not move them.
 """
@@ -50,16 +50,17 @@ def fingerprint(seed):
     """-> the line of golden.txt"""
     f, F, o, keep = case(seed)
     said, h = [], hashlib.sha256()
+    short = lambda text: hashlib.sha256(text.encode()).hexdigest()[:16]
     try:
         p = C.compile_chip(f, F, o, keep_dead_state=keep, tell=said.append)
     except C.CompileError as e:
-        return f'{seed} refused {hashlib.sha256(str(e).encode()).hexdigest()[:16]} {" ".join(str(e).split())[:90]}'
+        return f'{seed} refused {short(str(e))} {" ".join(str(e).split())[:90]}'
     report = {k: x for k, x in p.report.items() if k != 'seconds'}
-    for x in (json.dumps(p.doc), json.dumps([[*k, *w] for k, w in sorted(p.words.items())]), p.data, json.dumps(p.removed), json.dumps(report)):
+    for x in (json.dumps(p.doc), json.dumps([[*k, *w] for k, w in sorted(p.words.items())]), p.data, json.dumps(p.removed)):
         h.update(x if isinstance(x, bytes) else x.encode())
         h.update(b'|')
     down = any(re.match(r'\d+ levels: .*registers: core', x) for x in said)
-    return f'{seed} program {h.hexdigest()[:16]} {p.report["cycles"]} cycles' + ', other seeds' * bool(p.report['refused']) + ', fewer levels for the registers' * down
+    return f'{seed} program {h.hexdigest()[:16]} report {short(json.dumps(report))} {p.report["cycles"]} cycles' + ', other seeds' * bool(p.report['refused']) + ', fewer levels for the registers' * down
 
 
 def main():
