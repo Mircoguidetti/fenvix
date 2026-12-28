@@ -1,4 +1,4 @@
-# One machine for each line, at most 4 together (clock-step.yml). The lines of the runs before are in the history of this file.
+# One machine for each line, at most 4 together (clock-step.yml), in this order. The lines of the runs before are in the history of this file.
 real rich-instructions bash github/lr10.sh 3 rich
 real rich-instructions bash github/lr10.sh 3 today
 real rich-instructions bash github/lr10.sh 1 rich
