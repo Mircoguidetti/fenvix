@@ -50,7 +50,7 @@ FAULTS += [
     ('machine', M, 'port', 'n_wd <= h_wd;', 'n_wd <= {h_wd[31:0], h_wd[63:32]};', 'halves of a word exchanged'),
     ('machine', M, 'port mirror:0', 'always_ff @(posedge clk) begin\n    m_rst <= rst;', 'logic m_rst0;\n  always_ff @(posedge clk) begin\n    m_rst0 <= rst; m_rst <= m_rst0;', 'the reset one cycle later'),
     # the registers of the host port in the machine (HR = 1): only the tests of the CL have them. They were in core-v4-shell/guasti_cl4.py
-    ('host port', V, 'port mirror:0', "d_core <= rst ? '0 : va_core;", "d_core <= rst ? '0 : {va_core[N-2:0], va_core[N-1]};", 'a request to the next core'),
+    ('host port', V, 'port mirror:0', "d_core <= rst ? '1 : va_core;", "d_core <= rst ? '1 : {va_core[N-2:0], va_core[N-1]};", 'a request to the next core'),
     ('host port', V, 'port mirror:0', "r_rd <= r_letto ? k_rd : '0;", 'r_rd <= k_rd;', 'every core answers'),
     ('host port', V, 'port mirror:0', 'r_letto <= r_req;', 'r_letto <= d_core[n];', 'the answer of a core taken one cycle early'),
     ('host port', V, 'port mirror:0', 'b_reg <= a_reg;', "b_reg <= q_macch ? q_reg : '0;", 'the registers one cycle early'),

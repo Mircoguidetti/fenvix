@@ -38,10 +38,10 @@ FAULTS = {
     'half 1 with 7 bits': (N, "{h_wd[7:0], low}", "{1'b0, h_wd[6:0], low}"),
     'half 0 of a word kept as half 1': (N, "h_sp == 2'd2 && !h_off[0]) low", "h_sp == 2'd2 && h_off[0]) low"),
     # ------------------------------------------------ which banks are read
-    'fields: ADDC without c': (N, "5'd3, 5'd5, 5'd20: fields = 4'b0111;", "5'd3, 5'd5, 5'd20: fields = 4'b0011;"),
+    'fields: ADDC without c': (N, "5'd3, 5'd5, 5'd20, 5'd25, 5'd26, 5'd27: fields = 4'b0111;", "5'd25, 5'd26, 5'd27: fields = 4'b0111;\n      5'd3, 5'd5, 5'd20: fields = 4'b0011;"),
     'fields: LUT without d': (N, "5'd30: fields = 4'b1111;", "5'd30: fields = 4'b0111;"),
     'fields: SLICE reads b': (N, "5'd6, 5'd12, 5'd13, 5'd14, 5'd16, 5'd23, 5'd24: fields = 4'b0001;", "5'd6, 5'd12, 5'd13, 5'd14, 5'd16, 5'd23, 5'd24: fields = 4'b0011;"),
-    'fields: FSHR reads c': (N, "5'd11, 5'd15, 5'd17", "5'd11, 5'd17", "5'd3, 5'd5, 5'd20:", "5'd3, 5'd5, 5'd20, 5'd15:"),
+    'fields: FSHR reads c': (N, "5'd11, 5'd15, 5'd17", "5'd11, 5'd17", "5'd3, 5'd5, 5'd20, 5'd25,", "5'd3, 5'd5, 5'd20, 5'd15, 5'd25,"),
     'fields: SET reads a': (N, "default: fields = 4'b0000;", "default: fields = 4'b0001;"),
     'heads on when the engine is stopped': (N, "wire off = quiet[DP];", "wire off = 1'b0;"),
     'heads off too early': (N, "wire off = quiet[DP];", "wire off = quiet[0];"),
@@ -53,33 +53,33 @@ FAULTS = {
     'value on its way: only slots 0-3': (N, "if (same[p][w] && wv[w]) x = wd[w];", "if (same[p][w] && wv[w] && w < 4) x = wd[w];"),
     'value on its way: any register of the bank': (N, "at == {4'(PB + w), prd[K][w][7:0]}", "at[11:8] == 4'(PB + w)"),
     # ------------------------------------------------ instructions
-    'SET': (N, "z = {1'b0, a1[s][7:0], b1[s][7:0]};", "z = {1'b0, b1[s][7:0], a1[s][7:0]};"),
+    'SET': (N, "z = {1'b0, a1_s[s][7:0], b1_s[s][7:0]};", "z = {1'b0, b1_s[s][7:0], a1_s[s][7:0]};"),
     'ADD without carry': (N, "5'd2:  z = {1'b0, a} + {1'b0, b};", "5'd2:  z = {1'b0, a + b};"),
     'ADDC without C[c]': (N, "5'd3:  z = {1'b0, a} + {1'b0, b} + 17'(c[16]);", "5'd3:  z = {1'b0, a} + {1'b0, b};"),
     'SUB borrow': (N, "5'd4:  z = {a < b, a - b};", "5'd4:  z = {a <= b, a - b};"),
     'SUBB value': (N, "a - b - 16'(c[16])};", "a - b};"),
     'SUBB borrow': (N, "({1'b0, b} + 17'(c[16]))", "{1'b0, b}"),
-    'GETC': (N, "5'd6:  z = {16'd0, opnd[s*4][16]};", "5'd6:  z = {16'd0, opnd[s*4][15]};"),
+    'GETC': (N, "5'd6:  z = {16'd0, opnd_s[s*4][16]};", "5'd6:  z = {16'd0, opnd_s[s*4][15]};"),
     'MUL': (N, "5'd7:  z = {1'b0, m[15:0]};", "5'd7:  z = {1'b0, m[16:1]};"),
     'MULH': (N, "5'd8:  z = {1'b0, m[31:16]};", "5'd8:  z = {1'b0, m[30:15]};"),
     'AND': (N, "a & b};", "a | b};"),
     'OR': (N, "5'd10: z = {1'b0, a | b};", "5'd10: z = {1'b0, a ^ b};"),
     'XOR': (N, "5'd11: z = {1'b0, a ^ b};", "5'd11: z = {1'b0, a | b};"),
-    'SHL': (N, "a << b1[s][3:0]", "a << b1[s][2:0]"),
-    'SHR': (N, "5'd13: z = {1'b0, a >> b1[s][3:0]};", "5'd13: z = {1'b0, a >> b1[s][2:0]};"),
-    'SRA without sign': (N, "$signed(a) >>> b1[s][3:0]", "a >> b1[s][3:0]"),
-    'FSHR words swapped': (N, "{b, a} >> c1[s][3:0]", "{a, b} >> c1[s][3:0]"),
-    'SLICE of 16 bits': (N, "c1[s][4] ? 16'hFFFF : ", ""),
-    'SLICE mask': (N, "(16'd1 << c1[s][3:0]) - 16'd1", "(16'd1 << c1[s][3:0])"),
+    'SHL': (N, "a << b1_s[s][3:0]", "a << b1_s[s][2:0]"),
+    'SHR': (N, "5'd13: z = {1'b0, a >> b1_s[s][3:0]};", "5'd13: z = {1'b0, a >> b1_s[s][2:0]};"),
+    'SRA without sign': (N, "$signed(a) >>> b1_s[s][3:0]", "a >> b1_s[s][3:0]"),
+    'FSHR words swapped': (N, "{b, a} >> c1_s[s][3:0]", "{a, b} >> c1_s[s][3:0]"),
+    'SLICE of 16 bits': (N, "c1_s[s][4] ? 16'hFFFF : ", ""),
+    'SLICE mask': (N, "(16'd1 << c1_s[s][3:0]) - 16'd1", "(16'd1 << c1_s[s][3:0])"),
     'EQ': (N, "a == b};", "a != b};"),
     'SLTU': (N, "5'd18: z = {16'd0, a < b};", "5'd18: z = {16'd0, a <= b};"),
     'SLTS without sign': (N, "$signed(a) < $signed(b)", "a < b"),
     'MUX': (N, "c[0] ? a : b};", "c[1] ? a : b};"),
-    'LUT inputs swapped': (N, "{opnd[s*4+3][i], c[i], b[i], a[i]}", "{opnd[s*4+3][i], b[i], c[i], a[i]}"),
+    'LUT inputs swapped': (N, "{opnd_s[s*4+3][i], c[i], b[i], a[i]}", "{opnd_s[s*4+3][i], b[i], c[i], a[i]}"),
     'LUT: 16 functions': (N, "tab[f0[s]];", "tab[{1'b0, f0[s][3:0]}];"),
     # ------------------------------------------------ writes, SEND, XSEND
-    'a SEND writes a register too': (N, "pv[1][s] <= v1[s] && op1[s] != SEND && ", "pv[1][s] <= v1[s] && "),
-    'an XSEND writes a register too': (N, "op1[s] != SEND && op1[s] != XSEND &&", "op1[s] != SEND &&"),
+    'a SEND writes a register too': (N, "pv[1][s] <= v1_s[s] && op1_s[s] != SEND && ", "pv[1][s] <= v1_s[s] && "),
+    'an XSEND writes a register too': (N, "op1_s[s] != SEND && op1_s[s] != XSEND &&", "op1_s[s] != SEND &&"),
     'an arrival brings a carry': (N, "w  = attivo ? {1'b0, a_val[b]}", "w  = attivo ? {1'b1, a_val[b]}"),
     'number of the core: remainder too large': (N, "s_x[s] <= er1[LF][s][8] ? er[LF][s] : er1[LF][s][7:0];", "s_x[s] <= er[LF][s];"),
     'number of the core: quotient without the unit': (N, "eq1[4][s] <= dq[s][7:0] + 8'd1;", "eq1[4][s] <= dq[s][7:0];"),
@@ -157,7 +157,7 @@ FAULTS = {
 #   `s_v <= attivo ? ps[K] : 0` without `attivo`: the engine stops only when every SEND has left (the drain is longer than Lf + Sc);
 #   the queue of the XSENDs emptied by `rst` in the place of `prep_inizio`: a run ends when every word has been collected, so the next one finds it empty anyway;
 #   half 0 of a word written by its half 1 too: the host writes half 0 before every half 1 (head of fnx5_lane.sv), so what the half 1 leaves is never read;
-#   `op1 != LLD && op1 != LST`: the loader refuses those two in the lane (CORSIA-v4.md §4)
+#   `op1_s != LLD && op1_s != LST`: the loader refuses those two in the lane (CORSIA-v4.md §4)
 C0, C1, C2, C3, C4 = P.CONF
 # the proofs, the fastest and those that see most first
 PROOFS = [(P.case_dense, (s, C0)) for s in range(6)] + [(P.case_random, (s, C0)) for s in range(6)] + [(P.case_host, (0, C0)), (P.case_one_at_a_time, (C0,))]
