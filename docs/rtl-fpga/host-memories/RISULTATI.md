@@ -1,0 +1,46 @@
+# Programma host: memorie riempite da file e memorie più grandi di un core. Risultati (28/12/2026)
+
+**Sì, funziona in simulazione.** Il programma in C che comanda le FPGA adesso carica anche i programmi con memorie riempite da un file (formati `isa` 104, e 105 con la corsia veloce) e quelli con una memoria tagliata in pezzi perché più grande di un core. Prima li rifiutava. Li fa correre, ne legge e ne cambia le memorie, e può cambiare il file senza ricompilare.
+**La prova finale:** una memoria da 131.072 parole di 76 bit, riempita da un file e tagliata in 20 pezzi, è uguale a Verilator per 3.000 cicli dal ciclo 0, con 1 e con 2 FPGA, con e senza corsia.
+**Per i programmi di oggi non cambia una parola:** 70 milioni di parole confrontate con la versione di prima, nello stesso ordine.
+**Che cosa manca:** una F2 vera, come per tutto `host-v4`. Shell, driver e tempi di AWS qui sono imitati.
+
+Codice: `lab/rtl-fpga/runtime-host/src/program.c` e `lab/rtl-fpga/host-v4/src/check.c`, poche righe: il resto era già pronto e veniva fermato prima. Prove nuove: `lab/rtl-fpga/host-v4/tests/filled.py` e `big.py`. Piano: `PIANO.md`. Revisioni: `gstack/`. Costo 0 €. Le scelte sono "decise da Claude, da rivedere".
+
+Parole: **corsia** è un core in più per ogni FPGA con istruzioni veloci; **CL** è la parte nostra dentro la FPGA di AWS; **registro derivato** è un registro che tiene una lettura di memoria già fatta un ciclo prima; **guasto** è un errore messo apposta per vedere se le prove lo trovano.
+
+## Cosa ha verificato / cosa NON ha verificato
+- **MISURATO in simulazione:** tutto il §1, sul modello C++ del core, sulla CL intera in Verilator e contro Verilator sul Verilog di partenza. Partenza: commit cb017864.
+- **NON verificabile gratis:** la F2, la shell e il driver veri; quindi anche il tempo vero di caricamento. Qui si conta solo quante volte il programma chiama la porta: 1.486-2.310 per caricare tutto, immagini comprese.
+- **NON provato qui:**
+  - una sola memoria a cavallo di due FPGA **contro Verilator**: nessun compilatore di oggi la produce, perché chi la legge nello stesso ciclo deve stare con tutti i suoi pezzi. Il programma host la carica giusta: lo dicono le parole e le sequenze a caso (righe 1, 3 e 4), confrontate con il modello Python. Con 2 FPGA Verilator controlla una memoria grande su una, o una per parte;
+  - la CL intera con più di 3 FPGA: da 4 a 8 c'è solo il modello C++;
+  - `multi-fpga` non sa ancora tagliare le memorie: la prova finale taglia prima e rimette insieme dopo, con `split_memories.py`.
+
+## 1. Le prove
+| # | Prova | Esito |
+| --- | --- | --- |
+| 1 | parole scritte dal C: prima quelle del caricatore Python, poi ogni parola delle immagini una volta sola nel suo posto | **4.084 programmi, 0 differenze**: 1.846 senza corsia (1-3 FPGA) e 2.238 con la corsia (1-8 FPGA), con immagini, con pezzi, con tutti e due; 692 con i pezzi di una memoria su FPGA diverse. Un pezzo in un core costruito senza memoria è rifiutato |
+| 2 | programmi di oggi contro la libreria di partenza (`host-lane/same.py`) | **5.200 programmi, 70,6 milioni di parole uguali nello stesso ordine**; cambia solo il testo del rifiuto di 14 programmi con un `isa` sbagliato |
+| 3 | sequenze a caso sul modello C++: corse, letture, depositi, fotografie, ripristini, errori, cambio dell'immagine | **12.000 sequenze giuste**: 4.000 senza corsia e 4.000 con la corsia su 1-3 FPGA, 4.000 miste su 4-8 FPGA. Migliaia con registri derivati, che nel file hanno apposta il valore di memorie vuote |
+| 4 | le stesse sulla CL intera in Verilator, solo dalle porte della shell | **380 sequenze giuste**: 100 con accessi persi, 120 con letture che falliscono e schede che si spengono |
+| 5 | contro Verilator dal ciclo 0 (`big.py`) | **16 corse da 3.000 cicli giuste**: 2 circuiti, 1 e 2 FPGA, 104 e 105, due file diversi per ognuna. Uscite e registri a ogni ciclo, memorie intere a metà e alla fine; indirizzi scritti e riletti sui due lati di ogni confine tra i pezzi. Una parola cambiata apposta nel riferimento, la prima o l'ultima, è vista |
+| 6 | guasti nel codice | nuovi: **17 su 17 visti**. Di prima, `host-v4` e corsia: **131 su 131 e 64 su 64**. Ogni cambio possibile sulle righe toccate del nucleo: 63, di cui 62 visti e 1 che non cambia niente |
+| 7 | le prove degli altri lavori, con le righe del rifiuto diventate "caricato giusto" | passano: `runtime-host`, `host-v4` (`loader`, `runs`, `cl`, `reset`, `pico`, `credits`, `map` per la corsia), `host-lane` (`words`, `runs5`, `cl_lane`), le 14 di `memory-images`, `big-memories` (50 passi, e 35 guasti visti) |
+| 8 | memoria (ASan e UBSan) | 0 errori: nucleo, parole, 300 sequenze, la prova 5 con 300 cicli |
+
+## 2. Che cosa non si carica nemmeno adesso
+`isa` 6 e 106 (due corsie): il circuito non c'è. I due caricatori Python (`carica4.py`, `loader5.py`) continuano a rifiutare immagini e pezzi: il riferimento delle prove è il loro caricamento dello stesso programma senza immagini, più il contenuto dei file nei posti che dice `split_memories.py`.
+
+## 3. Difetti trovati dalle prove lunghe e dalle revisioni
+Nessuno nel programma host. Nelle prove, tutti corretti:
+- riscrivendo `loader.py` erano spariti quattro controlli sul caricatore Python: li ha segnalati la prova stessa, che conta quali controlli sono scattati. Rimessi: 93 su 93;
+- due guasti di `host-v4` ("una lettura DMA che fallisce") si vedono sul container ma non sulle macchine GitHub di oggi: succede uguale con il commit di partenza. La prova si fidava di quello che restava per caso nel buffer. Ora il banco ci mette valori sbagliati apposta, e si vedono ovunque;
+- la prova `opening` di `memory-images` finisce con un errore da prima di questo lavoro, per 19 file di altri che non sono nella sua lista. Nel nostro lancio è verde solo se le 14 prove passano e la lista è quella di partenza;
+- un guasto automatico non cambia niente (`>= 100` contro `> 100`, con 100 già rifiutato): ora è fra quelli noti, con il motivo.
+
+`../host-lane/RISULTATI.md` riga 38 dice ancora che 104 e 105 sono rifiutati: era vero il 26/12, da oggi vale questo documento.
+
+## 4. Revisioni
+Piano: 1 giro, gstack `plan-eng-review` e revisore esterno: 0 critici, 4 alti, 5 medi, 3 bassi, tutti corretti prima di scrivere la prova finale.
+Codice, giro 1, gstack `review` completa e revisore esterno: **"pulito" tutti e due**, 0 critici, 0 alti, 1 medio, 8 bassi (alcuni uguali fra i due), corretti. Hanno anche riletto il piano corretto.
