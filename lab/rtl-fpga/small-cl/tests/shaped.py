@@ -7,7 +7,7 @@ every child says the shape of the circuits it has built (shape.line), and who ha
 
 Usage: shaped.py circuit_faults|stuck [their arguments]
        shaped.py stuck --ones        writes given_a_one.json.xz again: half an hour; without it, or with another circuit, every part of stuck asks for itself
-F2X_TESTS: another folder instead of ../../f2-exchange-prep/tests. SHAPED_FAULT=old-child: only for the test, the children are started as before.
+F2X_TESTS: another folder instead of ../../f2-exchange-prep/tests. SHAPED_FAULT, only for the test: old-child, the children are started as before; bad-questions, the circuit of the questions is wrong.
 With circuit_faults, --processes says how many faults at the same time, each with a program on every processor: 1, if there is nothing else to do."""
 import collections
 import concurrent.futures
@@ -145,7 +145,7 @@ def without_tell(text):
     out, n = ASKS.subn(r'(\1', text)
     if 'f2x_tell(' in out or n != text.count('f2x_stuck::f2x_tell('):
         raise SystemExit('shaped.py: stuck.py writes the held registers in another way')
-    return out
+    return out.replace('& ~(f2x_stuck::held[', '& (f2x_stuck::held[') if os.environ.get('SHAPED_FAULT') == 'bad-questions' else out
 
 
 def key_of(stuck, circuit_faults, rr, i):
@@ -153,16 +153,19 @@ def key_of(stuck, circuit_faults, rr, i):
     h = hashlib.sha256()
     for name, text in sorted(stuck.names.texts.items()):
         h.update(f'{name}\n{text}\n'.encode())
-    f2x = os.path.dirname(TESTS)
-    for folder in ('host', 'bench'):
-        for x in sorted(glob.glob(os.path.join(f2x, folder, '*.[ch]*'))):
-            h.update(open(x, 'rb').read())
-    h.update(open(os.path.join(TESTS, 'stuck.py'), 'rb').read())
+    f2x, cores = os.path.dirname(TESTS), rr.real_cores
+    # whole folders, more than record_replay.library() builds with: what changes there and does not matter costs only half an hour
+    folders = [os.path.join(f2x, 'host'), os.path.join(f2x, 'bench'), os.path.dirname(rr.rtl4.__file__), rr.SHELL_TESTS, rr.cores.HOST, rr.cores.RTL, cores.RTL, os.path.join(cores.ROOT, 'bench'), os.path.join(cores.ROOT, 'host'), rr.rtl4.RTL]
+    files = sorted(x for d in folders for x in glob.glob(os.path.join(d, '*')) if x.endswith(('.c', '.cpp', '.h', '.sv', '.svh', '.v', '.vh', '.vlt', '.py')))
+    for x in [*files, *(os.path.join(TESTS, m + '.py') for m in ('stuck', 'record_replay', 'programs', 'circuit_faults'))]:
+        h.update(open(x, 'rb').read())
+    h.update(subprocess.run(['verilator', '--version'], capture_output=True, check=True).stdout)
     kind, seed, n = circuit_faults.PROGRAMS[i]
     h.update(repr((kind, seed, n, circuit_faults.ROUNDS.get(kind), circuit_faults.VCYCLES, shape.CONF)).encode())
     with tempfile.TemporaryDirectory() as d:
         rec = rr.Recorded(d, kind, seed, n, circuit_faults.VCYCLES)
         h.update(open(rec.path, 'rb').read())
+        h.update(repr((rec.m.p.W, sorted(rec.car.lim.items()))).encode())            # the widths of many registers
         for real in (rec.busy[0], *rec.busy[1:][-1:]):
             h.update(repr((real, list(rec.car.scritture(real, 0)), rec.asked, rec.mask, rec.done)).encode())
     return h.hexdigest()
@@ -171,10 +174,11 @@ def key_of(stuck, circuit_faults, rr, i):
 def fewer_questions(stuck, circuit_faults, rr):
     """stuck.py with the same questions asked faster, and some not asked again. The answers of right(), slow and the same for every part, are kept in ONES and used if their key is the one of today. The
     questions go to a circuit without f2x_tell. And search(): most bits that no replay sees are those of LISTED: every program asks them again, and they take most of the time. With one round they are not
-    asked: the first of the 6 rounds is the same one. Only the long look at the rings after the last round moves, from round 0 to round 5: a bit that shows only there, and only after round 0, stays in
-    the list, which can be longer than it could be and never shorter. With 6 rounds they are held in groups of 64, apart from the others: some are seen here, and the group is cut as always. The size of
-    the groups of the others follows how many of the others were seen the last time"""
-    plain, state = stuck.search, dict(rate=1, rounds=1, listed=None)
+    asked: the first of the 6 rounds is the same one. Two things change: the long look at the rings after the last round moves from round 0 to round 5, and these bits are never asked one by one from the
+    start, so two of them can hide each other. Both can leave in the list a bit that could be out, and never the other way round. With 6 rounds they are held in groups of 64, apart from the others: some are seen here, and the group is cut as always. The size of
+    the groups of the others follows how many of the others were seen the last time. The circuit of the questions is another one than that of right(): so in every part each program also runs on it
+    with nothing held, the short and the long run, and must go right"""
+    plain, state, right_so = stuck.search, dict(rate=1, rounds=1, listed=None), set()
     plain_text, plain_right, plain_names = stuck.instrumented, stuck.right, stuck.names
 
     def instrumented(sources):
@@ -208,7 +212,13 @@ def fewer_questions(stuck, circuit_faults, rr):
         listed = [q for q in bits if q in state['listed']]
         others = [q for q in bits if q not in state['listed']]
         size = 1 if state['rate'] > .2 else 8 if state['rate'] > .03 else 64
+        nothing = pool.submit(stuck.run, i, [f'{real} {n}' for n in stuck.ROUNDS]) if (i, real) not in right_so else None
         seen = plain(pool, processes, i, real, rounds, others, size)
+        if nothing:
+            said = [x for x in nothing.result()[1] if x in ('seen', 'not seen')]
+            if said != ['not seen'] * len(stuck.ROUNDS):
+                raise SystemExit(f'program {i}, real {real}: the circuit of the questions is stopped with nothing held: {said}')
+            right_so.add((i, real))
         state['rate'] = len(seen) / max(1, len(others))
         more = plain(pool, processes, i, real, rounds, listed, 64) if rounds == stuck.ROUNDS[-1] else set()
         print(f'  {len(others)} in groups of {size}, {len(seen)} seen; {len(listed)} listed by the exchange ' + (f'in groups of 64, {len(more)} seen' if rounds == stuck.ROUNDS[-1] else 'wait for the last rounds'), flush=True)
