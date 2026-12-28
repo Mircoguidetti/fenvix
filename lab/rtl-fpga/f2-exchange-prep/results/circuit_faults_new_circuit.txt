@@ -1,7 +1,8 @@
-circuit_faults.py on the circuit of 27/12/2026 (part B, split core, lane off), one fault at a time. The list of before (25/12) is in circuit_faults.txt.
-GitHub: run 52065210872, parts 0..17 of 20 (the logs are not there any more); run 52280163699, parts 18 and 19. The two called `(gruppi)`, added after, were tried alone on 27/12 on the machine of the session.
+circuit_faults.py on the circuit of 27/12/2026 (part B, split core, lane off): the 307 faults, each once. The list of before (25/12, 305 faults) is in circuit_faults.txt.
+307 faults: 198 seen, 109 not seen by any program and harmless with all the FPGAs simulated.
 UNDECLARED: nothing shows it and it was not in tests/not_shown.txt. All three are there since, with the reason. Of a harmless one only the reason is kept here: `harmless` with every program.
 
+== run 52065210872 on GitHub, 27/12, parts 0..17 of 20 of the 305 (the logs are not there any more)
 seen     core, SET | early 0 2: not seen; dense 22 2: seen 4/4 | round 0 (run 65527), check: see the board | cycle 29220: state at 0x414: machine 8001, model 8000 | register 4 of the re | 547 s
 seen     core, LST senza predicato | early 0 2: not seen; dense 22 2: seen 4/4 | round 0 (run 65527), check: see the board | cycle 29220: state at 0x40005: machine fff6, model 0 | register 4 of the rea | 566 s
 seen     core, coda del programma corta | early 0 2: seen 4/4 | round 0 (run 65527), check: see the board | cycle 137859: error set in the machine | register 4 of the real one: 0 | 140 s
@@ -296,6 +297,50 @@ harmless (wrong partner) exchange, turning on before `stopped`
 seen     ours, credits of the lots from 32 on ignored | early 0 2: not seen; dense 22 2: not seen; dense 32 3: not seen; dense 2 3: not seen; dense 4 8: not seen; long 0 2: not seen; stop 0 2: not seen; pauses 0 2: not seen; many 0 8: seen 16/16 | round 6 (run 65533), replay: lot 57 for the host, Vcycle 2: 3 copies without a credit, 2 allowed | register 4 of the rea | 1226 s
 15 faults, part 17/20: 2 harmless (halfway), 1 harmless (never so full), 2 harmless (not used), 2 harmless (wrong partner), 8 seen; missed by some program: 0
 
-alone, after:
+== the two `(gruppi)`, added after, alone, on the machine of the session, 27/12
 seen     core, raccolta: il valore non esce (gruppi) | early 0 2: seen 4/4 | round 0 (run 65527), replay: lot 0 for FPGA 1, Vcycle 1, word 0: 0x1ef4, the recording has 0x3de3 | register 4 of the re | 69 s
 seen     core, raccolta: esce sempre (gruppi) | early 0 2: not seen; dense 22 2: seen 2/4 | round 0 (run 65527), replay: lot 6 for FPGA 0, Vcycle 0, word 0: 0xf1e8, the recording has 0xe4ed | register 4 of the re | 252 s
+2 faults, part 0/1: 2 seen; missed by some program: 0
+
+== run 52287856116 on GitHub, 28/12: 22 of the 30 that were left, by name (`tail` accepted was already seen above)
+harmless (a coincidence) core, consegna: decide coi confronti di prima (j)
+seen     exchange, credit that arrives while the header takes them | early 0 2: seen 2/4 | round 2 (run 65529), replay: nothing moves: 1 credits of the real FPGA not back | register 4 of the real one: 0 | 250 s
+harmless (halfway) exchange, errors and counters not cleared
+3 faults of 3, part 0/1: 1 harmless (a coincidence), 1 harmless (halfway), 1 seen; missed by some program: 0
+harmless (wrong partner) core, host: errore x muto
+seen     exchange, CRC not checked | early 0 2: seen 4/4 | round 0 (run 65527), replay: the real FPGA has taken a message of FPGA 1 that is not right (CRC) | register 4 of the rea | 56 s
+2 faults of 2, part 0/1: 1 harmless (wrong partner), 1 seen; missed by some program: 0
+seen     core, consegna: butta la corsa nuova | early 0 2: seen 4/4 | round 1 (run 65528), check: see the board | cycle 672667: the machine does not stop | register 4 of the real one: 0 | 128 s
+seen     core, host: j non scritto nell'apertura | early 0 2: seen 4/4 | round 1 (run 65528), check: see the board | cycle 272744: state at 0xb: machine 131c1, model 8d03 | register 4 of the re | 126 s
+harmless (wrong partner) exchange, impossible `head` accepted
+4 faults of 4, part 0/1: 2 harmless (wrong partner), 2 seen; missed by some program: 0
+seen     core, consegna: prende la corsa nuova | early 0 2: seen 4/4 | round 1 (run 65528), replay: nothing moves: FPGA 1 waits for 1 of 1 lots of Vcycle 2; FPGA 1 waits for a credit for lot  | 87 s
+harmless (wrong partner) exchange, a lot of 256 lines goes through
+seen     exchange, the place of the host read as its own | early 0 2: seen 2/4 | round 0 (run 65527), replay: nothing moves: FPGA 0 waits for 1 of 1 lots of Vcycle 0; the host waits for 1 of 1 lots of  | 117 s
+3 faults of 3, part 0/1: 1 harmless (wrong partner), 2 seen; missed by some program: 0
+harmless (a coincidence) core, consegna: decide coi confronti di prima (j, ingressi)
+seen     exchange, the credits alone never leave | early 0 2: seen 4/4 | round 0 (run 65527), replay: nothing moves: 1 credits of the real FPGA not back | register 4 of the real one: 0 | 116 s
+seen     exchange, a line lost when there is one from itself | early 0 2: not seen; dense 22 2: seen 1/4 | round 1 (run 65528), replay: nothing moves: FPGA 0 waits for 3 of 3 lots of Vcycle 29; the host waits for 2 of 2 lots of | 274 s
+3 faults of 3, part 0/1: 1 harmless (a coincidence), 2 seen; missed by some program: 0
+harmless (a coincidence) core, raccolta: fine del periodo e ultimo passo insieme
+harmless (halfway) exchange, `idle` with a bell still to ring
+seen     ours, the CRC not looked at in a message of credits alone | early 0 2: seen 4/4 | round 18 (run 9), replay: the real FPGA has taken a message of FPGA 1 that is not right (CRC) | register 4 of the real o | 373 s
+3 faults of 3, part 0/1: 1 harmless (a coincidence), 1 harmless (halfway), 1 seen; missed by some program: 0
+seen     core, consegna: 1.024 passi | early 0 2: not seen; dense 22 2: not seen; dense 32 3: not seen; dense 2 3: not seen; dense 4 8: not seen; long 0 2: not seen; stop 0 2: not seen; pauses 0 2: not seen; many 0 8: not seen; dense 14 8: not seen; code 0 2: not seen; host 0 8: not seen; dense 0 2: not seen; l-lines 0 2: not seen; l-tables 0 2: seen 2/2 | round 0 (run 65527), replay: lot 5 for the host, Vcycle 0, wo
+harmless (wrong partner) exchange, BRESP ignored
+seen     ours, only 8 bits of the CRC compared | early 0 2: seen 4/4 | round 0 (run 65527), replay: the real FPGA has taken a message of FPGA 1 that is not right (CRC) | register 4 of the rea | 67 s
+3 faults of 3, part 0/1: 1 harmless (wrong partner), 2 seen; missed by some program: 0
+harmless (not used) core, host: gli errori si spengono tutti
+seen     exchange, right position only for the first line of a read | early 0 2: not seen; dense 22 2: not seen; dense 32 3: not seen; dense 2 3: not seen; dense 4 8: not seen; long 0 2: not seen; stop 0 2: not seen; pauses 0 2: not seen; many 0 8: not seen; dense 14 8: not seen; code 0 2: not seen; host 0 8: seen 4/16 | round 0 (run 65527), check: see the board | cycle 244378: a credit has not come back to the machi
+2 faults of 2, part 0/1: 1 harmless (not used), 1 seen; missed by some program: 0
+
+== the other 8, by name, on the machine of the session, 28/12 (they are also in parts 18 and 19 of 20 of run 52280163699)
+seen     core, LLD prende la ALU | early 0 2: not seen; dense 22 2: not seen; dense 32 3: not seen; dense 2 3: seen 2/6 | round 0 (run 65527), check: see the board | cycle 29117: state at 0x100761: machine 1, model 0 | register 4 of the real  | 457 s
+seen     core, XRCV prende la ALU | early 0 2: seen 4/4 | round 0 (run 65527), check: see the board | cycle 137864: state at 0xb: machine 1, model 8d03 | register 4 of the real o | 87 s
+seen     core, il programma non riparte | early 0 2: seen 4/4 | round 0 (run 65527), replay: lot 0 for FPGA 1, Vcycle 1, word 0: 0x848b, the recording has 0x3de3 | register 4 of the re | 87 s
+seen     core, la prima parola non aspetta il periodo | early 0 2: seen 4/4 | round 0 (run 65527), check: see the board | cycle 137859: error set in the machine | register 4 of the real one: 0 | 88 s
+seen     core, ingressi mai aspettati | early 0 2: seen 2/4 | round 1 (run 65528), check: see the board | cycle 590272: state at 0x15: machine 62f4, model 91f8 | register 4 of the re | 130 s
+seen     core, il lotto non si consuma | early 0 2: seen 4/4 | round 0 (run 65527), check: see the board | cycle 155355: state at 0xb: machine c3cb, model 8d03 | register 4 of the rea | 73 s
+seen     core, conti del credito letti sbagliati | early 0 2: seen 4/4 | round 0 (run 65527), check: see the board | cycle 156959: a credit has not come back to the machine | register 4 of the  | 79 s
+seen     core, raccolta un ciclo prima | early 0 2: seen 4/4 | round 0 (run 65527), check: see the board | cycle 537835: the machine does not stop | register 4 of the real one: 0 | 50 s
+8 faults of 8, part 0/1: 8 seen; missed by some program: 0

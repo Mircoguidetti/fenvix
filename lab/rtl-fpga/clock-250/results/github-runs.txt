@@ -720,3 +720,21 @@ success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --p
            15 faults, part 16/20: 3 harmless (halfway), 1 harmless (too long), 4 harmless (wrong partner), 7 seen; missed by some program: 0
 success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 17/20
            15 faults, part 17/20: 2 harmless (halfway), 1 harmless (never so full), 2 harmless (not used), 2 harmless (wrong partner), 8 seen; missed by some program: 0
+
+== run 52287856116, commit 783ef7b6f: 8 success
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "consegna: 1.024 passi" "BRESP ignored" "only 8 bits of the CRC compared"
+           3 faults of 3, part 0/1: 1 harmless (wrong partner), 2 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "consegna: butta la corsa nuova" "host: j non scritto nell'apertura" " accepted"
+           4 faults of 4, part 0/1: 2 harmless (wrong partner), 2 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "consegna: decide coi confronti di prima (j)" "credit that arrives while the header takes them" "errors and counters not cleared"
+           3 faults of 3, part 0/1: 1 harmless (a coincidence), 1 harmless (halfway), 1 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "consegna: decide coi confronti di prima (j, ingressi)" "the credits alone never leave" "a line lost when there is one from itself"
+           3 faults of 3, part 0/1: 1 harmless (a coincidence), 2 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "consegna: prende la corsa nuova" "a lot of 256 lines goes through" "the place of the host read as its own"
+           3 faults of 3, part 0/1: 1 harmless (wrong partner), 2 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "host: errore x muto" "CRC not checked"
+           2 faults of 2, part 0/1: 1 harmless (wrong partner), 1 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "host: gli errori si spengono tutti" "right position only for the first line of a read"
+           2 faults of 2, part 0/1: 1 harmless (not used), 1 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "raccolta: fine del periodo e ultimo passo insieme" "with a bell still to ring" "the CRC not looked at in a message of credits alone"
+           3 faults of 3, part 0/1: 1 harmless (a coincidence), 1 harmless (halfway), 1 seen; missed by some program: 0
