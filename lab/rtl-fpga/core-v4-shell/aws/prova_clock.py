@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -120,7 +121,7 @@ def controlla(kit, mhz, fatto=None):
         rc, detto = corri_kit(kit, f.name, mult, div)
     fasi = re.findall(r'^(?:STAGE (\S+)|FNXK CROSSING (OK \(.*?\)))', detto, re.M)
     fasi = [a or b for a, b in fasi]
-    male += re.findall(r'^FNXK CROSSING WRONG.*|^FAKE VIVADO: .*|^CRITICAL WARNING: set_.*', detto, re.M)[:3]
+    male += re.findall(r'^FNXK CROSSING WRONG.*|^FAKE VIVADO: .*|^CRITICAL WARNING: (?:set_|\[).*', detto, re.M)[:3]
     vuole = ['synth_design', 'OK (after the synthesis)', 'fnx_cl_f2.prova.post_synth.dcp', 'link_design', 'fnx_cl_f2.prova.post_link.dcp', 'OK (before the placement)', 'opt_design', 'fnx_cl_f2.prova.post_opt.dcp',
              'place_design']
     male += [f'le fasi sono {fasi}'] * (fasi != vuole)
@@ -152,10 +153,20 @@ def originale(kit, nome):
     kit_clock.write(os.path.join(kit, nome), r.stdout)
 
 
+def shell(kit, righe, vuota=False):
+    """la shell con quelle righe in più fra i vincoli, o al posto di tutti"""
+    p = os.path.join(kit, DCP)
+    with zipfile.ZipFile(p) as z:
+        testo = '' if vuota else z.read('top_late.xdc').decode()
+    with zipfile.ZipFile(p, 'w') as z:
+        z.writestr('top_late.xdc', testo + righe)
+
+
 BASE = os.environ.get('FNX_KIT_BASE', '/tmp/p10/af-p10')
 MODELLO = 'hdk/cl/examples/CL_TEMPLATE/build/'
 SYNTH, LEVEL, XDC, DDR = f'{CL}/build/scripts/synth_fnx_cl_f2.tcl', f'{CL}/build/scripts/build_level_1_cl.tcl', f'{CL}/build/constraints/cl_timing_user.xdc', f'{BUILD}/constraints/cl_ddr_timing_aws.xdc'
 D, R = f'{CL}/design/', '`define FNXK_'
+DCP = f'{BUILD}/checkpoints/from_aws/cl_bb_routed.xdma_shell.dcp'
 CONTROLLO = 'fnxk_check_or_stop 187.5 {%s}\n'
 # nome: (il circuito cambia?, che cosa si fa alla copia, che cosa si deve leggere)
 GUASTI = {
@@ -170,6 +181,10 @@ GUASTI = {
     'il file dei vincoli vuoto del modello': (False, lambda k: kit_clock.write(os.path.join(k, XDC), git(MODELLO + 'constraints/cl_timing_user.xdc')), 'the constraints of the crossing have not been read'),
     'i vincoli con un altro nome': (False, lambda k: (os.rename(os.path.join(k, XDC), os.path.join(k, XDC).replace('timing_user', 'timing_core')), kit_clock.write(os.path.join(k, XDC), '# niente\n')), 'the constraints of the crossing have not been read'),
     'i vincoli senza il clock dei core': (False, lambda k: cambia(k, XDC, 'create_generated_clock ', '# create_generated_clock '), 'the constraints of the crossing have not been read'),
+    # the run of 28/12/2026, with the name of that day in the constraints and in the check: right after the synthesis, stopped before the placement
+    'il clock dei core con il nome di un clock della shell': (False, lambda k: (cambia(k, XDC, 'create_generated_clock -name fnx_core_clk ', 'create_generated_clock -name clk_core '),
+                                                                              *[cambia(k, f, CONTROLLO % x, 'set fnxk_clock clk_core\n' + CONTROLLO % x) for f, x in ((SYNTH, 'after the synthesis'), (LEVEL, 'before the placement'))]),
+                                                             'FNXK CROSSING WRONG (before the placement): the clock of the cores is called clk_out_auto, not clk_core: another clock already has that name'),
     'il controllo chiede 200 MHz': (False, lambda k: cambia(k, SYNTH, CONTROLLO % 'after the synthesis', 'fnxk_check_or_stop 200 {after the synthesis}\n'), 'asked for 200 MHz'),
     'set_clock_groups del kit rimasto': (False, lambda k: originale(k, DDR), 'are not timed at all'),
     'nessun controllo dopo la sintesi': (False, lambda k: cambia(k, SYNTH, CONTROLLO % 'after the synthesis', ''), 'le fasi sono'),
@@ -192,6 +207,10 @@ KIT = {
     'il kit non chiama opt_design': (lambda k: cambia(k, LEVEL, '\nopt_design\n', '\nopt_design -directive Explore\n'), 'opt_design in build_level_1_cl.tcl: found 0'),
     'il kit non ha più la sua riga set_clock_groups': (lambda k: cambia(k, DDR, 'set_clock_groups -asynchronous', 'set_false_path'), 'set_clock_groups in cl_ddr_timing_aws.xdc: found 0'),
     'set_clock_groups di altri clock': (lambda k: cambia(k, DDR, 'IS_DDR_PRESENT', 'ALTRO'), 'is not the one of the DDR'),
+    'la shell ha già un clock con il nome del nostro': (lambda k: shell(k, 'create_generated_clock -name fnx_core_clk [get_pins x/O]\n'), 'the shell already has a clock called fnx_core_clk'),
+    'la shell usa quel nome in una sua riga': (lambda k: shell(k, 'set_clock_groups -asynchronous -group [get_clocks {clk_spi fnx_core_clk {pll_clk[0]}}]\n'), 'the shell already has a clock called fnx_core_clk'),
+    'la shell senza nomi di clock': (lambda k: shell(k, '', True), 'clk_main_a0 is not in'),
+    'la shell che non si apre': (lambda k: kit_clock.write(os.path.join(k, DCP), 'x'), 'the shell cannot be read'),
     'la DDR accesa nel nostro top': (lambda k: cambia(k, D + 'fnx_cl_f2.sv', 'parameter EN_DDR = 0,', 'parameter EN_DDR = 1,'), 'EN_DDR = 0'),
     'lo script della sintesi finisce in un altro modo': (lambda k: cambia(k, SYNTH, '# Common footer', '# The end'), 'the end of synth'),
 }

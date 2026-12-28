@@ -3,14 +3,32 @@
 #   tclsh fake_vivado.tcl CELLS MULT DIV XDC CHECK MHZ [extra.tcl]
 lassign $argv cells_file mult div xdc check mhz extra
 set core_period [expr {10.0 * $div / $mult}]
-set core_name clk_out_auto
+set core_name clk_out_auto                                      ;# the object is always called clk_core here, whatever name the constraints give it
+set shell_file [file join [file dirname [file normalize [info script]]] .. .. core-v4-shell aws shell_clocks.txt]
+set shell_clocks {}                                             ;# once the CL is inside the shell: the names of its clocks, other than clk_main_a0
 set shell_period 4.0
 set exceptions {}
 set skews {}
+set crossing {}
 set skew_slack "Slack (MET) :  1.0ns"
 set path_slack 0.5
 set late_from {clk_main_a0 clk_core}                            ;# the clock from which the paths have that slack
 set groups 0
+# the CL goes under WRAPPER/CL/ of the shell, whose clocks are already there with their names (core-v4-shell/aws/shell_clocks.txt, read from the real one)
+proc link_shell {} {
+  set new {}
+  foreach x $::crossing { lappend new [lmap n $x { expr {[string match mmcm:* $n] ? $n : "WRAPPER/CL/$n"} }] }
+  set ::crossing $new
+  foreach a {clock_of async_of ref_of} {
+    upvar #0 $a A
+    set all [array get A]; array unset A
+    foreach {k v} $all { set A(WRAPPER/CL/$k) $v }
+  }
+  set f [open $::shell_file]
+  foreach x [split [read $f] \n] { if {$x ne {} && ![string match #* $x] && $x ne {clk_main_a0}} { lappend ::shell_clocks $x } }
+  close $f
+  if {{clk_hbm_ref} ni $::shell_clocks} { fail "shell_clocks.txt is not the list of the clocks of the shell" }
+}
 set f [open $cells_file]
 while {[gets $f line] >= 0} {
   lassign $line what a b c ref
@@ -34,22 +52,25 @@ proc matching {filter names} {
   return $out
 }
 proc get_cells {args} { global clock_of; array set o [options $args {-filter} {-quiet -hierarchical}]; return [matching $o(-filter) [array names clock_of]] }
-proc get_pins {args} { array set o [options $args {-filter} {-quiet -hierarchical}]; return [matching $o(-filter) {u_clock/g_mmcm.u_mmcm/CLKOUT0 u_clock/g_mmcm.u_mmcm/CLKOUT1}] }
+proc get_pins {args} { array set o [options $args {-filter} {-quiet -hierarchical}]; set in [expr {[llength $::shell_clocks] ? {WRAPPER/CL/} : {}}]; return [matching $o(-filter) [list ${in}u_clock/g_mmcm.u_mmcm/CLKOUT0 ${in}u_clock/g_mmcm.u_mmcm/CLKOUT1]] }
 proc create_generated_clock {args} {
   array set o [options $args {-name} {}]
-  if {$o(rest) ne [list {u_clock/g_mmcm.u_mmcm/CLKOUT0}]} { fail "create_generated_clock on <$o(rest)>" }
+  if {$o(rest) ne [get_pins -filter {NAME =~ *u_clock/g_mmcm.u_mmcm/CLKOUT0}]} { fail "create_generated_clock on <$o(rest)>" }
+  # seen on 28/12/2026 on the real one: the clock keeps the name it had, and Vivado goes on
+  if {$o(-name) in [concat clk_main_a0 $::shell_clocks]} { puts "CRITICAL WARNING: \[Constraints 18-870\] Cannot rename a clock to '$o(-name)' because a clock by that name already exists."; return }
   set ::core_name $o(-name)
 }
 proc get_clocks {args} {
   array set o [options $args {-of_objects} {-quiet}]
   if {[info exists o(-of_objects)]} { return [lsort -unique [lmap c $o(-of_objects) { set k $::clock_of($c); if {$k eq "clk_core" && $::core_period <= 0} continue; set k }]] }
   if {$o(rest) eq {clk_main_a0}} { return clk_main_a0 }
+  if {$o(rest) in $::shell_clocks} { return "shell:$o(rest)" }
   if {$o(rest) eq {} || $o(rest) ne $::core_name} { return {} }
   return clk_core
 }
 proc get_property {name object} {
   switch $name {
-    NAME { return [expr {$object eq "clk_core" ? $::core_name : $object}] }
+    NAME { return [expr {$object eq "clk_core" ? $::core_name : [regsub {^shell:} $object {}]}] }
     PERIOD { return [expr {$object eq "clk_core" ? $::core_period : $::shell_period}] }
     ASYNC_REG { return $::async_of($object) }
     STARTPOINT_PIN { return [lindex $object 0] }
@@ -94,6 +115,7 @@ proc get_timing_paths {args} {
 }
 if {$xdc eq "-"} return                                      ;# fake_build.tcl: only the commands
 if {$extra ne ""} { source $extra }
+if {[info exists linked]} { link_shell }
 source $xdc
 source $check
 if {[catch {fnxk_check_or_stop $mhz "fake"} e]} { puts $e; exit 1 }

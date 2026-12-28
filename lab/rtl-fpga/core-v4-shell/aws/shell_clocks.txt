@@ -1,0 +1,29 @@
+# The clocks of the shell of AWS, xdma_shell 0x10052623: python3 kit_clock.py --shell cl_bb_routed.xdma_shell.dcp
+# https://aws-fpga-hdk-resources.s3.amazonaws.com/hdk/shell_v10052623/cl_bb_routed.xdma_shell.dcp, sha256 2251c266f30c4c1f98ad370b53ad6aaa3c88dd969a41a649aae3ba8c718e59e1. Only for the free tests: on the machine of AWS
+# kit_clock.py reads the names in the shell that is there.
+CLK_DIMM_DP
+WRAPPER/RL/RL_DEBUG_BRIDGE/inst/axi_jtag/inst/u_jtag_proc/tck_i_reg/Q
+WRAPPER/RL/RL_DEBUG_BRIDGE/inst/bsip/inst/USE_SOFTBSCAN.U_BSCAN_TAP/U_BASETAP/U_TAP/UPDATEDR_O_reg/Q
+clk_125
+clk_a_out_no_buf
+clk_core
+clk_fpga
+clk_hbm_ref
+clk_hbm_ref_no_buf
+clk_main_a0
+clk_out1_rl_clkwiz_core
+clk_out2_rl_clkwiz_core
+clk_spi
+mmcm_clkout0
+mmcm_clkout1
+mmcm_clkout2
+mmcm_clkout3
+mmcm_clkout4
+mmcm_clkout5
+mmcm_clkout6
+pll_clk[0]
+pll_clk[0]_DIV
+pll_clk[1]
+pll_clk[1]_DIV
+pll_clk[2]
+pll_clk[2]_DIV

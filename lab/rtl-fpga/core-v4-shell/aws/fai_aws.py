@@ -103,7 +103,7 @@ bad += [f'fnx_cl_f2.sv non prende {n} da fnxk_clock_cfg.vh' for n in ('CROSSING'
 print('\n'.join('ERRORE: ' + x for x in bad) or 'circuito: lo scambio vero c\'è, l\'anello no, e i core hanno il loro clock')
 sys.exit(bool(bad))
 EOP
-mkdir -p clock; python3 carico/make_clock.py --mhz $FNX_MHZ --out clock && python3 carico/make_clock.py --check --out clock && grep -q '^create_generated_clock -name clk_core ' clock/cl_timing_user.xdc \
+mkdir -p clock; python3 carico/make_clock.py --mhz $FNX_MHZ --out clock && python3 carico/make_clock.py --check --out clock && grep -q '^create_generated_clock -name fnx_core_clk ' clock/cl_timing_user.xdc \
   || { echo "ERRORE: il generatore del clock non sa fare $FNX_MHZ MHz, o mancano i vincoli per Vivado: non accendo niente"; exit 1; }
 """
 
@@ -126,6 +126,8 @@ CAMBI = {
         ('P=lab/rtl-fpga/fase3\n', f'P={MIO}\n', 1),
         ('fnx-p10-', 'fnx-v4-', None),
         ('fase3-p10', 'core-v4-sintesi', None),
+        # what stops before the placement does it in about 40 minutes with the largest machine (28/12/2026)
+        ("anche fra circa 2 ore ($(ora 120)); se la corsa", "anche fra circa un'ora ($(ora 60)); se la corsa", 1),
         ('Fase 3, P10: user-data', 'Sintesi del core v4: user-data', 1),
         (Tra('FILE="$P/aws/tetto.sh', 'for f in $FILE $P/aws/sulla_macchina.sh'), 'FILE="' + '\n  '.join(FILE).replace(MIO, '$P') + '"\n', 1),
         (' FNX_SOLO_SIM=${FNX_SOLO_SIM:-0}', '', 1),
@@ -278,7 +280,7 @@ dice "clock_kit|$(tail -1 $D/kit_clock.log)"
         ('# 6. rapporti sui DCP', '# 5. rapporti sui DCP', 1),
         ("# la riga Slack dei 10 percorsi",
          "# le risorse pezzo per pezzo, dalla gerarchia: nome | modulo | LUT | logica | LUTRAM | SRL | FF | RAMB36 | RAMB18 | ...; dei 64 core uno solo\n"
-         "copia <(awk -F'|' '{ n = $2; gsub(/ /, \"\", n) } n ~ /^(Instance|u_exchange|u_fnx|u_m|u_m4|u_passo|u_raccolta|u_consegna|g_core\\[0\\]\\.u_core|u_rf|u_alu|g_core\\[0\\]\\.u_nodo)$/ && !v[n]++' "
+         "copia <(awk -F'|' '{ n = $2; gsub(/ /, \"\", n) } n ~ /^(Instance|u_exchange|u_fnx|u_m|u_m4|u_passo|u_raccolta|u_consegna|g_lane\\.u_lane|u_crossing|g_core\\[0\\]\\.u_core|u_rf|u_alu|g_core\\[0\\]\\.u_nodo)$/ && !v[n]++' "
          "$D/rapporti/util_pezzi.rpt 2>/dev/null | tr -s ' ') util_pezzi 20\n# la riga Slack dei 10 percorsi", 1),
         ('fine "sim=$SIM|build=$B"', 'fine "build=$B"', 1),
         # so that regola.py can tell a run from one with a damaged line
@@ -301,7 +303,7 @@ dice "clock_kit|$(tail -1 $D/kit_clock.log)"
         ('1260', '1100', None),
         ('1274', '1114', None), ('1276', '1116', None), ('1280', '1120', None), ('1230', '1070', None),
         (' FNX_SOLO_SIM=0', '', 1),
-        ('controlla "$O" "lancia raccogli.sh anche fra circa 2 ore', f'FNX_SHA=locale; controlla "$O" "{COLLECT}" comando-raccolta\n'
+        ('controlla "$O" "lancia raccogli.sh anche fra circa 2 ore (23/12 10:00 UTC (11:00 in Italia))" ore', f'FNX_SHA=locale; controlla "$O" "{COLLECT}" comando-raccolta\n'
          '[ "$(grep -c "^export FNX_SHA=locale; curl .*raccogli.sh | bash$" <<<"$O")" = 2 ] || { echo "MANCA: comando di raccolta subito dopo il lancio"; ok=0; }\n'
          # the address in the printed command is a file of this repository
          'F=$(grep -m1 "^export FNX_SHA=" <<<"$O"); F=${F#*fenvix/locale/}; [ -f "$RADICE/${F% | bash}" ] || { echo "ERRATO: non è nel repo: ${F% | bash}"; ok=0; }\n'
@@ -313,7 +315,7 @@ dice "clock_kit|$(tail -1 $D/kit_clock.log)"
          'head -1 $T/home/fnx-v4-raccolta-i-0finto/righe-i-0finto.txt | grep -q "ALTRA CORSA" || { echo "MANCA: altra corsa nel file da scaricare"; ok=0; }\n'
          'O2=$(corri env FNX_LOCALE=$T bash $QUI/raccogli.sh 2>/dev/null); [ "$(tail -1 <<<"$O2" | cut -c1-23)" = "export FNX_SHA=locale; " ] || { echo "MANCA: comando se tetto.sh non arriva"; ok=0; }\n'
          'O2=$(corri env FNX_SHA=0123456789abcdef bash $QUI/raccogli.sh 2>&1); grep -q "ALTRA CORSA" <<<"$O2" && { echo "ERRATO: stessa corsa detta altra"; ok=0; }\n'
-         'controlla "$O" "lancia raccogli.sh anche fra circa 2 ore', 1),
+         'controlla "$O" "lancia raccogli.sh anche fra circa un\'ora (23/12 alle 10:00)" ore', 1),
         ('prima-limite\n', f'prima-limite; controlla "$O" "{COLLECT}" comando-raccolta-2\n', 1),
         ("# caso 3: raccogli mentre",
          "grep -qF 'ResourceType=volume,Tags=[{Key=fnx-prova,Value=core-v4-sintesi}]' $T/chiamate.log || { echo \"MANCA: etichetta del disco\"; ok=0; }\n"
@@ -324,7 +326,6 @@ dice "clock_kit|$(tail -1 $D/kit_clock.log)"
         ('"dalle 23/12 14:00 UTC (15:00 in Italia)"', '"dal 23/12 alle 14:30 in poi"', 1),
         ('24/12 04:15 UTC (05:15 in Italia)', '24/12 alle 02:35', 1),
         ('"fino a 24/12 05:15 UTC (06:15 in Italia)"', '"Il 24/12 alle 03:20 la macchina si cancella da sola"', 1),
-        ('(23/12 10:00 UTC (11:00 in Italia))', '(23/12 alle 11:00)', 1),
         ("Rilancia raccogli.sh fra un'ora o due (ora limite: 1215 min dall'accensione, cioè fra 615 min)", 'Rilancia questo comando il ', 1),
         ("oltre l'ora limite: rilancia raccogli.sh subito", "oltre l'ora limite: rilancia subito questo comando", 1),
         ('*describe-instances*) cat $T/stato >/dev/null 2>&1 && echo i-0finto;;', '*describe-instances*) cat $T/stato >/dev/null 2>&1 && echo 2026-12-23T08:00:00+00:00 i-0finto \\$(cat $T/stato); exit 0;;', 1),
@@ -405,9 +406,20 @@ grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048
         ('echo "source $T/stub.tcl"', 'echo "set T $T; set DESIGN $T/af/hdk/cl/examples/fnx_cl_f2/design"; echo "source $T/stub.tcl"', 1),
         (CARTELLE10, CARTELLE, None),
         ('lab/rtl-fpga/fase3/aws/', f'{MIO}/aws/', None),
+        # the shell of AWS: a checkpoint is a zip, and kit_clock.py reads in it the names of the clocks. Here they are the real ones, shell_clocks.txt
+        ('cat > $T/wgetbin/wget <<EOS\n', '''python3 - "$QUI/shell_clocks.txt" $T/shell.dcp <<'EOP'
+import sys, zipfile
+names = [x for x in open(sys.argv[1], encoding='utf-8').read().split('\\n') if x and x[0] != '#']
+with zipfile.ZipFile(sys.argv[2], 'w') as z:
+    z.writestr('top_late.xdc', ''.join(f'create_generated_clock -name {x} -source [get_pins x/I] [get_pins x/O]\\n' for x in names))
+    z.writestr('top.xn', bytes(1990000))
+EOP
+cat > $T/wgetbin/wget <<EOS
+''', 1),
+        ('head -c 2000000 /dev/zero > "\\$O"', 'cp $T/shell.dcp "\\$O"', 1),
         ('proc report_utilization {args} {', 'proc report_utilization {args} {\n'
          '  if {[lsearch $args -hierarchical] >= 0} { set fd [open [lindex $args end] w]; set r {fnx_cl_f2 WRAPPER/CL u_exchange u_fnx u_m u_m4}\n'
-         '    for {set k 0} {$k < 64} {incr k} { lappend r "g_core\\[$k\\].u_core" u_alu u_rf cp0 "g_core\\[$k\\].u_nodo" }; lappend r u_consegna u_passo u_raccolta\n'
+         '    for {set k 0} {$k < 64} {incr k} { lappend r "g_core\\[$k\\].u_core" u_alu u_rf cp0 "g_core\\[$k\\].u_nodo" }; lappend r u_consegna u_passo u_raccolta g_lane.u_lane u_crossing\n'
          '    foreach n $r { puts $fd "|         $n |  mod |  1271 |" }; close $fd; return }', 1),
         ('echo "CRITICAL WARNING: [Constraints 18-1056] finto" > $LOGF',
          '{ for k in $(seq 20); do echo "CRITICAL WARNING: [Constraints 18-1056] finto"; done; echo "CRITICAL WARNING: [Route 35-7] finto"; } > $LOGF\n'
@@ -434,6 +446,7 @@ proc get_pins {args} { return pin }
 proc get_timing_paths {args} { return [expr {[lindex $args [expr {[lsearch $args -from] + 1}]] eq {clk_main_a0} ? {s2} : {s1}}] }
 rename source source_vero
 proc source {f} { if {[file tail $f] ne {check_crossings.tcl}} { return [uplevel 1 [list source_vero $f]] }; if {![file exists $f]} { error "manca $f" }
+  set fd [open $f]; set testo [read $fd]; close $fd; regexp -line {^set fnxk_clock (\S+)} $testo -> ::fnxk_clock
   proc fnxk_check {mhz} { puts "FNX|finto|controllo a $mhz MHz" }; proc fnxk_late {} {} }
 ''', 1),
         ('proc get_clocks {args} { return clk_main_a0 }', 'proc get_clocks {args} { return [lindex $args end] }', 1),
@@ -504,7 +517,7 @@ fatto() { verdict $1; [''', 1),
          '  ha passa "FNX|pezzi|${ULTIMI[0]} cassetta=$((N+1)) coda=$((2*N))$([ $CORSIA = 0 ] || echo " corsia=1") memoria=$((CON*D)) passo=1 programma=$((N + 8*CORSIA)) raccolta=1${ULTIMI[1]}"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|clock=$(LC_ALL=C printf %.1f $MHZ)|S=179.1|oggi=179.1|scambio=179.1|memoria=179.1|host=?|aws=250.0|passaggio=ok|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"\n'
          '  ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"\n'
          '  ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"\n'
-         '  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_exchange; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }\n  ha', 1),
+         '  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 13 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_exchange g_lane.u_lane u_crossing; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }\n  ha', 1),
         ('"|sim=PASS|build=codice_0|"; righe_giuste passa', '"min|build=codice_0|"; righe_giuste passa', 1),
         (Tra('  # il kit al posto giusto: test e file', '  grep -q "^vivado -mode batch -source build_all.tcl'), '', 1),
         (Tra('  [ "$(cat $T/waves_usato.tcl)" =', '  # freni: solo quelli'), '', 1),

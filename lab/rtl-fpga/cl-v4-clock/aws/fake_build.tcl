@@ -39,17 +39,10 @@ proc synth_design {args} {
 }
 proc write_checkpoint {args} { puts "STAGE [file tail [lindex $args end]]"; close [open [lindex $args end] w] }
 proc add_files {args} { foreach f [lindex $args end] { needs $f } }
-# the circuit is now under WRAPPER/CL/ of the shell; the constraints are the ones inside the checkpoint
+# the circuit is now under WRAPPER/CL/ of the shell, with its clocks; the constraints are the ones inside the checkpoint
 proc link_design {args} {
   puts "STAGE link_design"
-  set new {}
-  foreach x $::crossing { lappend new [lmap n $x { expr {[string match mmcm:* $n] ? $n : "WRAPPER/CL/$n"} }] }
-  set ::crossing $new
-  foreach a {clock_of async_of ref_of} {
-    upvar #0 $a A
-    set all [array get A]; array unset A
-    foreach {k v} $all { set A(WRAPPER/CL/$k) $v }
-  }
+  link_shell
   set ::xdcs [lmap f $::xdcs { if {[file tail $f] in {cl_pins.xdc}} continue; set f }]
   apply
 }

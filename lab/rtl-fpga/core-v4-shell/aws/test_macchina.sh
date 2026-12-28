@@ -45,11 +45,18 @@ echo "dnf \$*" >> $T/dnf.log
 case "\$*" in *python3.11*) ln -sf /usr/bin/python3.11 $T/vecchio/python3.11;;
   *wget*) printf '#!/bin/sh\nexec $T/wgetbin/wget "\$@"\n' > $T/sistema/wget; chmod +x $T/sistema/wget;; esac
 EOS
+python3 - "$QUI/shell_clocks.txt" $T/shell.dcp <<'EOP'
+import sys, zipfile
+names = [x for x in open(sys.argv[1], encoding='utf-8').read().split('\n') if x and x[0] != '#']
+with zipfile.ZipFile(sys.argv[2], 'w') as z:
+    z.writestr('top_late.xdc', ''.join(f'create_generated_clock -name {x} -source [get_pins x/I] [get_pins x/O]\n' for x in names))
+    z.writestr('top.xn', bytes(1990000))
+EOP
 cat > $T/wgetbin/wget <<EOS
 #!/bin/bash
 # file della shell "da S3": un DCP finto e il suo sha256
 while [ \$# -gt 0 ]; do [ "\$1" = -O ] && O=\$2; shift; done
-case "\$O" in *.sha256) sha256sum "\${O%.sha256}" > "\$O";; *) head -c 2000000 /dev/zero > "\$O";; esac
+case "\$O" in *.sha256) sha256sum "\${O%.sha256}" > "\$O";; *) cp $T/shell.dcp "\$O";; esac
 EOS
 cat > $T/bin/git-lfs <<EOS
 #!/bin/bash
@@ -112,7 +119,7 @@ proc close_design {} {}
 proc close_project {} {}
 proc report_utilization {args} {
   if {[lsearch $args -hierarchical] >= 0} { set fd [open [lindex $args end] w]; set r {fnx_cl_f2 WRAPPER/CL u_exchange u_fnx u_m u_m4}
-    for {set k 0} {$k < 64} {incr k} { lappend r "g_core\[$k\].u_core" u_alu u_rf cp0 "g_core\[$k\].u_nodo" }; lappend r u_consegna u_passo u_raccolta
+    for {set k 0} {$k < 64} {incr k} { lappend r "g_core\[$k\].u_core" u_alu u_rf cp0 "g_core\[$k\].u_nodo" }; lappend r u_consegna u_passo u_raccolta g_lane.u_lane u_crossing
     foreach n $r { puts $fd "|         $n |  mod |  1271 |" }; close $fd; return }
   set f [lindex $args [expr {[lsearch $args -file] + 1}]]; set fd [open $f w]
   if {[lsearch $args -pblocks] >= 0} { puts $fd "| CLB LUTs | 0 | 0 | 353000 | 0 | 0 | 0 | 1000000 | 35.30 |" } else {
@@ -139,6 +146,7 @@ proc get_pins {args} { return pin }
 proc get_timing_paths {args} { return [expr {[lindex $args [expr {[lsearch $args -from] + 1}]] eq {clk_main_a0} ? {s2} : {s1}}] }
 rename source source_vero
 proc source {f} { if {[file tail $f] ne {check_crossings.tcl}} { return [uplevel 1 [list source_vero $f]] }; if {![file exists $f]} { error "manca $f" }
+  set fd [open $f]; set testo [read $fd]; close $fd; regexp -line {^set fnxk_clock (\S+)} $testo -> ::fnxk_clock
   proc fnxk_check {mhz} { puts "FNX|finto|controllo a $mhz MHz" }; proc fnxk_late {} {} }
 proc get_clocks {args} { return [lindex $args end] }
 proc get_property {p o} {
@@ -249,7 +257,7 @@ if vuole passa; then corri passa
   ha passa "FNX|pezzi|${ULTIMI[0]} cassetta=$((N+1)) coda=$((2*N))$([ $CORSIA = 0 ] || echo " corsia=1") memoria=$((CON*D)) passo=1 programma=$((N + 8*CORSIA)) raccolta=1${ULTIMI[1]}"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|clock=$(LC_ALL=C printf %.1f $MHZ)|S=179.1|oggi=179.1|scambio=179.1|memoria=179.1|host=?|aws=250.0|passaggio=ok|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"
   ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"
   ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"
-  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_exchange; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }
+  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 13 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_exchange g_lane.u_lane u_crossing; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }
   ha passa "FNX|rapporti_fine"
   ha passa "FNX|util_synth|| CLB LUTs* | 341312 | 0 | 0 | 1303680 | 26.18 |"; ha passa "FNX|util_cl|| CLB LUTs | 0 | 0 | 353000 |"
   ha passa "FNX|slack|fnx_cl_f2.fnx.post_route_timing.rpt|Slack (MET) : 0.051ns"
