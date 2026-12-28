@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Do 306 cores (18 x 17) with 5 stages and the lane fit in the FPGA? LUTs, block RAMs and URAMs, counted in two ways (PIANO.md §4). Yosys, not Vivado: ESTIMATED.
-   space.py [--save] [--processes 3]           about 15 minutes; rc 1 if the two ways do not agree or a form is above 90 % of what is free
+   space.py [--save] [--processes 3]           about 15 minutes; rc 1 if the two ways do not agree or no form is below 90 % of what is free
+(until the step on a source every form had to be: docs/rtl-fpga/clock-250/PIANO-3.md §1 asks for one)
 The two ways are those of cl-v4-merge/space_large.py. First way: every piece alone, times how many there are, plus what is left of the whole CL 2 x 2
 when its pieces are taken away; collection and delivery go on along the line through 64 and 128 cores. Second way: only whole CLs with the lane; the line through
 3 x 3 and 5 x 5 goes on up to 306 cores, and must give back 2 x 2 and 4 x 4. Exchange and clock crossing are outside the CL and are added to both.
@@ -70,7 +71,7 @@ def main():
     row = lambda n, v: f'{n:28s}' + ''.join(f'{v[k]:10g}' for k in CHIP)
     lines = ['# Yosys 0.72: MEASURED with Yosys, an ESTIMATE for Vivado. LUT: also those used as memories and shift registers, which LUTMEM counts apart',
              f'{"":28s}' + ''.join(f'{k:>10s}' for k in CHIP), *(row(n, r[n]) for n in P)]
-    bad = []
+    bad, above = [], {}
     for i, name in enumerate(FORMS):
         one, two, left, slope, back = count(r, i)
         lines += ['', f'form {i}: {name}', row('what is left of the 2 x 2', left), row('one more core, whole CL', slope)]
@@ -81,15 +82,18 @@ def main():
                 bad.append(f'{name}: the line does not give the CL {x} x {y} back')
         for way, v in (('first', one), ('second', two)):
             lines.append(f'{NX} x {NY} = {N} cores and the lane, {way} way: ' + ', '.join(f'{k} {v[k]:.0f} = {100 * v[k] / CHIP[k]:.1f} %' for k in CHIP))
-            bad += [f'{name}, {way} way: {k} above {100 * ROOM:.0f} %' for k in CHIP if v[k] > ROOM * CHIP[k]]
+            above.setdefault(name, []).extend(f'{name}, {way} way: {k} above {100 * ROOM:.0f} %' for k in CHIP if v[k] > ROOM * CHIP[k])
         off = one['LUT'] / two['LUT'] - 1
         lines.append(f'the two ways: LUT {100 * off:+.1f} % apart, BRAM36 and URAM ' + ('equal' if all(abs(one[k] - two[k]) < 1e-9 for k in ('BRAM36', 'URAM')) else 'DIFFERENT'))
         if abs(off) > AGREE or any(abs(one[k] - two[k]) > 1e-9 for k in ('BRAM36', 'URAM')):
             bad.append(f'{name}: the two ways do not agree')
+    over = [x for some in above.values() for x in some]
+    if all(above.values()):
+        bad += over
     extra = S.add((1, r['lane']), (1, r[f'cores to lane, {N}']), (1, r[f'lane to cores, {NX} x {NY}']))
     lines += ['', row('lane and its crossings', extra) + '   ' + ', '.join(f'{k} {100 * extra[k] / CHIP[k]:.1f} %' for k in CHIP) + ' of what is free',
               f'percentages: of the {CHIP["LUT"]} LUTs, {CHIP["BRAM36"]} block RAMs, {CHIP["URAM"]} URAMs and {CHIP["LUTMEM"]} LUTs for memories that the shell leaves free, counted by Vivado on 24/12',
-              'NOT PASSED: ' + '; '.join(bad) if bad else f'it fits, both ways: below {100 * ROOM:.0f} % of everything']
+              'NOT PASSED: ' + '; '.join(bad) if bad else f'it fits, both ways, below {100 * ROOM:.0f} % of everything: ' + '; '.join(n for n in FORMS if not above[n]) + ''.join(f' (NOT: {x})' for x in over)]
     print('\n'.join(lines))
     if a.save:
         os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)

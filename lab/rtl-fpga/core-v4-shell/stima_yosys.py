@@ -52,7 +52,7 @@ NUMERI = (3, 0, 5)
 NEUTRO = lambda n: ('fnx4_cl.sv', "VERSIONE = 32'd1;", f"VERSIONE = 32'd{n};")
 GEMELLE = {f'CL gemella {n} 2 x 2': n for n in NUMERI}
 LENTA = ('fnx4_passo.sv', "wire        passa = esamina && (e_credito ? lib_credito : lib_attesa);\n",
-         "wire        passa = esamina && (e_credito ? lib_credito : lib_attesa) && (((32'(voce) * 32'(vcpl)) >> 7) & 32'hFFFF) != 32'h1234;\n")
+         "wire        passa = esamina && (e_credito ? lib_credito : lib_attesa) && ((((32'(voce) * 32'(vcpl)) >> 7) * 32'(t)) & 32'hFFFF00) != 32'h123400;\n")
 PEZZI.update((g, (*PEZZI['CL intera 2 x 2'], NEUTRO(n))) for g, n in GEMELLE.items())
 
 
@@ -232,7 +232,7 @@ if __name__ == '__main__':
         with multiprocessing.get_context('fork').Pool(a.processi) as pool:
             *cl, metro = pool.map(prova_lenta, ((LENTA,), *((LENTA, NEUTRO(n)) for n in NUMERI), None), chunksize=1)
         lente = sempre(cl, metro)
-        print(f'{"trovato" if lente == ["solo_v4"] else "NON TROVATO"}: una moltiplicazione in più nel passo: troppo lenti in tutte le CL {lente}; ' +
+        print(f'{"trovato" if lente == ["solo_v4"] else "NON TROVATO"}: due moltiplicazioni in più nel passo: troppo lenti in tutte le CL {lente}; ' +
               '; '.join(' '.join(f'{x["solo_v4"][0] / m:.2f}' for x, m in zip(tempi, metro)) for tempi in cl))
         sys.exit(lente != ['solo_v4'])
     if a.prova_larghi:

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Proofs of the model and of the compiler (docs/rtl-fpga/rich-instructions/PIANO-LAVORO.md §3). Proof 2, against the circuits, is `rich_circuits.py`; proof 5 is lr10.
 
-    rich_tests.py words|chips|faults|today|files|all [--count N] [--from SEED] [--processes 2]          rc 1 when a proof does not pass
+    rich_tests.py words|chips|aims|faults|today|files|all [--count N] [--from SEED] [--processes 2]          rc 1 when a proof does not pass
 
 words    1: every instruction with every form of the step, written and read; any other word is refused, or is written back the same
 chips    3: random circuits on 1-8 FPGAs, with and without the lane, against the FNX-IR interpreter: `random` of `../multi-fpga/tests.py`, with the new instructions
+aims     3 again, with `--more-aims`: never longer than without, and the length is the one of the schedule with those deadlines
 faults   4: one thing wrong in a step of a finished program, in `rich.fused`, in the reference machine, in the fast one: seen
 today    6: with the steps off, the words and the document of the compiler of today, which runs in a process of its own that knows nothing of this folder
 files    the command line and its files, then `rich_model.py`; a file that is not the one written is refused
@@ -139,6 +140,26 @@ def chips_case(seed):
         seen.update(m.T.random_case(seed))
     finally:
         m.CM.compile_chip = compile_chip
+    return seen
+
+
+def aims_case(seed):
+    m, seen = modules(), collections.Counter()
+    C, CM = m.C, m.CM
+
+    def checked(team, o, placed, count):
+        deadline, cycles, tried = C.more_aims(team, o, placed, count)
+        short, before = C.CHOOSE(team, o, placed, count)[1:]
+        again = list(team.run(CM.length, [(p, (o, placed[p], deadline)) for p in sorted(placed)]))
+        need(cycles == max(again) == min(t['cycles'] for t in tried if t['cycles'] is not None) <= short, 'aims:', cycles, again, short)
+        need(tried[:len(before)] == before and len({(t.get('aim'), t['part']) for t in tried}) == len(tried), 'aims: tried', tried)
+        seen['schedules: ' + ('shorter' if cycles < short else 'the same length, more aims tried' if len(tried) > len(before) else 'nothing more to try')] += 1
+        return deadline, cycles, tried
+    CM.choose_deadlines = checked
+    try:
+        seen.update(chips_case(seed))
+    finally:
+        CM.choose_deadlines = C.CHOOSE
     return seen
 
 
@@ -430,10 +451,11 @@ def files_case(seed):
     return seen
 
 
-CASES = {'words': (words_case, 20), 'chips': (chips_case, 1000), 'faults': (faults_case, 200), 'today': (today_case, 10), 'files': (files_case, 18)}
+CASES = {'words': (words_case, 20), 'chips': (chips_case, 1000), 'aims': (aims_case, 300), 'faults': (faults_case, 200), 'today': (today_case, 10), 'files': (files_case, 18)}
 NEEDS = {'words': [f'{w}: {x}' for w in ('core', 'lane') for x in ('written and read', 'refused words', 'refused fields', 'other words that are read')],
          'chips': ['programs with the lane', 'programs without the lane', '8 FPGAs', 'memories with a first content, the lane and early reads', *(f'{w}: {x}' for w in ('core', 'lane') for x in (
              'MUX with a bit', 'SHR with a step on a', 'LUT with a step on a', 'LUT with a step on b', 'LUT with a step on c', 'OR with a step on a', 'MUX with a step on a', 'MUX with a step on b'))],
+         'aims': ['schedules: shorter', 'schedules: the same length, more aims tried', 'schedules: nothing more to try', 'programs with the lane', 'programs without the lane'],
          'faults': [*(f'a finished program, {w}, {x}: seen' for w in ('core', 'lane') for x in ('lo', 'w', 'pos', 'bit', 'no step', 'the step of another source', 'LUT: the step of another source')),
                     *(f'a wrong fusion, {x}: seen by the {y}' for y in ('values', 'names') for x in ('lo', 'w', 'pos', 'bit', 'no step', 'the step of another source', 'LUT: the step of another source')),
                     'a LUT with a step that looks at d: refused', *(f'reference machine, {x}: seen' for x in ('lo', 'w', 'pos', 'none', 'source', 'bit')),
