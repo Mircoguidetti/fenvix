@@ -3,6 +3,6 @@ typical: 540 min, 8.55 EUR with VAT
 collected after 14 hours: 840 min, 13.30 EUR with VAT
 ceiling: 1115 min, 17.65 EUR with VAT
 one hour more: 0.95 EUR
-the time of 24/12 in proportion to the LUTs: 6.3 hours
+the time of 24/12 in proportion to the LUTs: 5.2 hours
 2152, seen on the circuit, bears an exchange of 2600: 5.5 times wants 236.2 MHz, 3 times 128.9; 250 MHz 5.82, 236.2 MHz 5.50, 229.9 MHz 5.35, 224.6 MHz 5.23, 200 MHz 4.66, 170 MHz 3.96
 2046, only with an exchange up to 1992: 5.5 times wants 224.6 MHz, 3 times 122.5; 250 MHz 6.12, 236.2 MHz 5.78, 229.9 MHz 5.63, 224.6 MHz 5.50, 200 MHz 4.90, 170 MHz 4.16

@@ -2,7 +2,7 @@
 
 **Lanciata il 28/12 e fermata dopo 39 minuti dal nostro controllo, prima del piazzamento**: un nome uguale a uno della shell di Amazon, corretto (`GUASTO-28-12.md`). Spesi circa 1,75 €.
 
-**Pronta da rifare, non rilanciata.** Si può lanciare dal commit `a5f62e0e9031257f6dde7ae61dea8f6a51dedec9`. Tipico **8,55 €**, massimo **17,65 €**, con IVA. La lancia Mirco, solo dopo un altro suo sì. **Consiglio: prima il circuito piccolo**, che fa gli stessi passi in circa un'ora e li prova tutti; va aggiornato con la stessa correzione.
+**Pronta da rifare, non rilanciata.** Si può lanciare dal commit `a5f62e0e9031257f6dde7ae61dea8f6a51dedec9`. Tipico **8,55 €**, massimo **17,65 €**, con IVA. La lancia Mirco, solo dopo un altro suo sì. **Consiglio: prima il circuito piccolo**, già fra le sintesi approvate: prova sul Vivado vero il nome nuovo e gli script fino in fondo. Non prova se 306 core entrano né il loro clock. Va aggiornato con la stessa correzione; costo e durata in `GUASTO-28-12.md`, §3.
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **MISURATO oggi, a 0 €, con la forma esatta** (la frequenza su una macchina piccola, perché non dipende dalla taglia)**:** `lancia.sh` preso da GitHub a questo commit scarica i suoi file, accetta forma e frequenza e prepara la macchina (fermato prima di chiamare AWS); la cartella che Vivado leggerebbe ha 18 × 17 core, la corsia, 5 stadi e lo scambio vero (`prova_design.py`); il generatore fa 250 MHz (`prova_clock.py`); tutti i casi della macchina passano con il kit vero di AWS e Vivado finto (`test_macchina.sh`), e quelli dei comandi con AWS finto (`test_aws_finto.sh`).

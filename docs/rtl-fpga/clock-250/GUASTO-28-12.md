@@ -40,11 +40,14 @@ Letti tutti gli script di Amazon dal collegamento in poi, i vincoli dentro la sh
 | Vincoli della shell che nascondono i nostri | la shell separa solo `clk_core` da `clk_spi`, tutti e due suoi; l'altra riga del kit la toglie già `kit_clock.py` | chiuso |
 | Il nostro generatore di clock, alimentato da quello di Amazon | la shell ha già il permesso che serve sul filo `clk_hbm_ref`, e anche uno script di Amazon lo dà "for clk_wiz instances connected in the CL". `FNX_MMCM_CASCADE` resta spento | basso |
 | `Pblock 'pblock_CL' already exists` | viene dai file di Amazon (la shell ce l'ha già dentro) | nessuno |
-| I rapporti finali usavano `clk_core` in quattro punti | corretti nel nostro lancio. Il nome è scritto in tre file, e una prova se ne accorge se non sono uguali | chiuso qui; nel circuito piccolo da aggiornare |
+| I rapporti finali usavano `clk_core` in quattro punti | corretti nel nostro lancio. Il nome è scritto in quattro file del lancio; se non sono uguali le prove o il lancio si fermano, prima di accendere | chiuso qui; nel circuito piccolo da aggiornare |
 | **Piazzamento e fili** | vedi §5: lo spazio c'è, ma siamo appena sotto due limiti consigliati e **sopra** quello delle LUT usate come memoria | **resta: si sa solo provando** |
 | I rapporti sul circuito finito | provati con un Vivado finto; le parti nuove (corsia, passaggio fra i clock) mai su un file vero | basso: il clock lo dicono anche i rapporti di Amazon |
 
-**Come togliere quasi tutto il rischio che resta, senza spese in più:** lanciare prima il circuito piccolo, già previsto fra le sintesi approvate. Fa gli stessi passi fino in fondo in circa un'ora (il 24/12 con 64 core: 61 minuti, circa 1 €), così un guasto negli script costa un'ora e non nove. Ha lo stesso difetto del nome, e così com'è non parte: va aggiornato prima (§7).
+**Come togliere il rischio degli script e del nome nuovo:** lanciare prima il circuito piccolo, già previsto fra le sintesi approvate. Fa gli stessi passi di Vivado fino in fondo, ma ha 12 core, niente corsia, 14 stadi e 210 MHz: **non dice niente su piazzamento, fili e clock dei 306 core, che restano il rischio più grande**, né sulla riga della corsia nei rapporti.
+- Dura forse un'ora o due (STIMATO: il 24/12, con 64 core e senza salvare il file per l'immagine, 61 minuti). Costa 1-2 € se si raccoglie appena finito; il suo foglio prevede 8,43 € e al massimo 18,34 € (`small-cl/RISULTATI-Q2.md`).
+- Se al controllo dopo un'ora non è finito, si rifà dopo mezz'ora, senza aspettare l'ora che scrive il comando (5 ore e mezza dall'accensione, 5,22 €).
+- Ha lo stesso difetto del nome, e così com'è non parte: va aggiornato prima (§7).
 
 ## 4. La macchina che resta accesa a vuoto
 Il 28/12 la corsa è finita dopo 39 minuti, la macchina è rimasta accesa circa 1 ora e 50: su circa 1,75 €, 1,10 sono di attesa. Di notte può costare di più: una corsa fermata presto e mai raccolta arriva a 17,65 €, e se si passa l'ora limite si perdono anche i risultati.
@@ -97,5 +100,6 @@ Prima della sua sintesi servono l'unione con questo ramo, le sue prove e una rev
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | gstack `review` completa e `plan-eng-review` | 0 | 0 | 3 | 6 | pulito |
 | 1 | revisore esterno | 0 | 0 | 1 | 2 | pulito |
+| 2 | revisore esterno nuovo, le correzioni | 0 | 0 | 2 | 2 | pulito |
 
-Nessun rilievo nei comandi di questo lancio. **Medi:** il limite di AMD per le LUT usate come memoria esiste, e lo superiamo (trovato da tutti e due); il commit non era ancora su GitHub; il circuito piccolo così com'è non parte. **Bassi:** la durata in proporzione alle LUT usava la stima vecchia, `LEGGIMI.md` diceva ancora 2 ore, e quattro frasi di questo foglio o di `SINTESI-306.md` erano imprecise. Tutti corretti; il circuito piccolo tocca al suo thread.
+Nessun rilievo nei comandi di questo lancio. **Medi del giro 1:** il limite di AMD per le LUT usate come memoria esiste, e lo superiamo (trovato da tutti e due); il commit non era ancora su GitHub; il circuito piccolo così com'è non parte. **Bassi:** la durata in proporzione alle LUT usava la stima vecchia, `LEGGIMI.md` diceva ancora 2 ore, e quattro frasi di questo foglio o di `SINTESI-306.md` erano imprecise. Tutti corretti; il circuito piccolo tocca al suo thread. **Giro 2.** Medi, tutti e due sul consiglio di fare prima il circuito piccolo: diceva che toglie quasi tutto il rischio, mentre toglie solo quello degli script, e dava circa 1 € senza dire che cosa prevede il suo foglio. Bassi: un file di risultati non rifatto, e il conto dei file con il nome. Tutti corretti.
