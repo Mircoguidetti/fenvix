@@ -739,6 +739,8 @@ success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "ho
 success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "raccolta: fine del periodo e ultimo passo insieme" "with a bell still to ring" "the CRC not looked at in a message of credits alone"
            3 faults of 3, part 0/1: 1 harmless (a coincidence), 1 harmless (halfway), 1 seen; missed by some program: 0
 
-== run 52280163699, commit 51831e30f: 2 in_progress
-in_progress real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 18/20
-in_progress real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 19/20
+== run 52280163699, commit 51831e30f: 2 success
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 18/20
+           15 faults, part 18/20: 2 harmless (halfway), 1 harmless (too long), 4 harmless (wrong partner), 8 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 19/20
+           15 faults, part 19/20: 2 harmless (halfway), 1 harmless (never so full), 1 harmless (not used), 2 harmless (wrong partner), 9 seen; missed by some program: 0
