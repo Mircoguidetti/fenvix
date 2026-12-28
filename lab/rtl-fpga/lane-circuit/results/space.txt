@@ -2,50 +2,50 @@
                                    LUT    BRAM36      URAM    LUTMEM
 exchange                         18407      16.5         0      1481
 clock crossing                    3083         0         0      1797
-lane                             25782         0         8      6936
-node of 2                          114         0         0         0
-pass 2 x 2                        1930       0.5         0        16
+lane                             27341         0         8      7048
+node of 2                          137         0         0         0
+pass 2 x 2                        2526         0         0       144
 cores to lane, 4                   293         0         0         8
 lane to cores, 2 x 2               429         0         0         0
-node of 18                         240         0         0         0
-pass 18 x 17                      1930       0.5         0        16
+node of 18                         134         0         0         0
+pass 18 x 17                      2527         0         0       144
 cores to lane, 306               25762         0         0         0
-lane to cores, 18 x 17           29168         0         0         0
-collection 64                     8001        39         0       287
-delivery 64                      11553        46         0       184
-collection 128                   13617        39         0       287
-delivery 128                     19361        46         0       184
-collection 5                      4173        39         0       287
-delivery 4                        4056        46         0       184
-core, form 0                      2027       4.5         2       659
-CL 2 x 2, form 0                 45310     103.5        16     10343
-CL 3 x 3, form 0                 59386       126        26     13718
-CL 4 x 4, form 0                 75558     157.5        40     18635
-CL 5 x 5, form 0                101674       198        58     24774
-core, form 1                      2130         4         2       755
-CL 2 x 2, form 1                 45729     101.5        16     10631
-CL 3 x 3, form 1                 60221     121.5        26     14486
-CL 4 x 4, form 1                 77667     149.5        40     20075
-CL 5 x 5, form 1                104962     185.5        58     27078
+lane to cores, 18 x 17           29171         0         0         0
+collection 64                     7643        39         0       255
+delivery 64                      11892        46         0       184
+collection 128                   11557        39         0       255
+delivery 128                     19735        46         0       184
+collection 5                      4137        39         0       255
+delivery 4                        4633        46         0       272
+core, form 0                      2250       4.5         2       648
+CL 2 x 2, form 0                 49716       103        16     10515
+CL 3 x 3, form 0                 63485     125.5        26     13755
+CL 4 x 4, form 0                 81301       157        40     18483
+CL 5 x 5, form 0                106429     197.5        58     24291
+core, form 1                      2380         4         2       744
+CL 2 x 2, form 1                 49789       101        16     10803
+CL 3 x 3, form 1                 64009       121        26     14523
+CL 4 x 4, form 1                 82872       149        40     19923
+CL 5 x 5, form 1                108968       185        58     26595
 
 form 0: mailbox in block RAM, queue of 512
-what is left of the 2 x 2           83         0         0       276
-one more core, whole CL           2643       4.5         2       691
-the line of the second way gives the CL 2 x 2 back: LUT +1.9 %, BRAM36 103.5 instead of 103.5, URAM 16 instead of 16
-the line of the second way gives the CL 4 x 4 back: LUT +3.1 %, BRAM36 157.5 instead of 157.5, URAM 40 instead of 40
-18 x 17 = 306 cores and the lane, first way: LUT 868318 = 83.9 %, BRAM36 1479 = 90.0 %, URAM 620 = 77.5 %, LUTMEM 212631 = 44.9 %
-18 x 17 = 306 cores and the lane, second way: LUT 865847 = 83.7 %, BRAM36 1479 = 90.0 %, URAM 620 = 77.5 %, LUTMEM 222223 = 46.9 %
-the two ways: LUT +0.3 % apart, BRAM36 and URAM equal
+what is left of the 2 x 2          809         0         0       196
+one more core, whole CL           2684       4.5         2     658.5
+the line of the second way gives the CL 2 x 2 back: LUT +0.7 %, BRAM36 103 instead of 103, URAM 16 instead of 16
+the line of the second way gives the CL 4 x 4 back: LUT +1.2 %, BRAM36 157 instead of 157, URAM 40 instead of 40
+18 x 17 = 306 cores and the lane, first way: LUT 900656 = 87.1 %, BRAM36 1478 = 89.9 %, URAM 620 = 77.5 %, LUTMEM 209393 = 44.2 %
+18 x 17 = 306 cores and the lane, second way: LUT 882123 = 85.3 %, BRAM36 1478 = 89.9 %, URAM 620 = 77.5 %, LUTMEM 212608 = 44.9 %
+the two ways: LUT +2.1 % apart, BRAM36 and URAM equal
 
 form 1: mailbox in LUTs, queue of 256
-what is left of the 2 x 2           90         0         0       180
-one more core, whole CL        2796.31         4         2       787
-the line of the second way gives the CL 2 x 2 back: LUT +1.1 %, BRAM36 101.5 instead of 101.5, URAM 16 instead of 16
-the line of the second way gives the CL 4 x 4 back: LUT +2.7 %, BRAM36 149.5 instead of 149.5, URAM 40 instead of 40
-18 x 17 = 306 cores and the lane, first way: LUT 899843 = 87.0 %, BRAM36 1326 = 80.7 %, URAM 620 = 77.5 %, LUTMEM 241911 = 51.0 %
-18 x 17 = 306 cores and the lane, second way: LUT 912216 = 88.2 %, BRAM36 1326 = 80.7 %, URAM 620 = 77.5 %, LUTMEM 251503 = 53.1 %
-the two ways: LUT -1.4 % apart, BRAM36 and URAM equal
+what is left of the 2 x 2          362         0         0       100
+one more core, whole CL        2809.94         4         2     754.5
+the line of the second way gives the CL 2 x 2 back: LUT +0.3 %, BRAM36 101 instead of 101, URAM 16 instead of 16
+the line of the second way gives the CL 4 x 4 back: LUT +1.0 %, BRAM36 149 instead of 149, URAM 40 instead of 40
+18 x 17 = 306 cores and the lane, first way: LUT 939989 = 90.9 %, BRAM36 1326 = 80.6 %, URAM 620 = 77.5 %, LUTMEM 238673 = 50.4 %
+18 x 17 = 306 cores and the lane, second way: LUT 920050 = 88.9 %, BRAM36 1326 = 80.6 %, URAM 620 = 77.5 %, LUTMEM 241888 = 51.0 %
+the two ways: LUT +2.2 % apart, BRAM36 and URAM equal
 
-lane and its crossings           80712         0         8      6936   LUT 7.8 %, BRAM36 0.0 %, URAM 1.0 %, LUTMEM 1.5 % of what is free
+lane and its crossings           82274         0         8      7048   LUT 8.0 %, BRAM36 0.0 %, URAM 1.0 %, LUTMEM 1.5 % of what is free
 percentages: of the 1034432 LUTs, 1644 block RAMs, 800 URAMs and 474024 LUTs for memories that the shell leaves free, counted by Vivado on 24/12
-it fits, both ways: below 90 % of everything
+it fits, both ways, below 90 % of everything: mailbox in block RAM, queue of 512 (NOT: mailbox in LUTs, queue of 256, first way: LUT above 90 %)

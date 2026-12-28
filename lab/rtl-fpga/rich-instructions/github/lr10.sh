@@ -4,7 +4,7 @@
 # The chip has no license: every machine downloads it and builds it; only numbers and fingerprints come out. To be run on a free standard machine, about an hour.
 # Usage: bash lr10.sh SEED rich|today
 set -euo pipefail
-HERE=$(cd "$(dirname "$0")" && pwd); R=$HERE/..; LAB=$HERE/../..; seed=$1 kind=$2; [ "$kind" = rich ] && more= || { [ "$kind" = today ] && more=--today; }
+HERE=$(cd "$(dirname "$0")" && pwd); R=$HERE/..; LAB=$HERE/../..; seed=$1 kind=$2; case $kind in rich) more=;; today) more=--today;; *) echo "rich or today, not $kind"; exit 2;; esac
 export W=${W:-$HOME/lr10} DEMO=${DEMO:-$HOME/demo}; export FERMO=$W/pinned; mkdir -p "$W"
 if [ -n "${GITHUB_ACTIONS:-}" ]; then                         # as in multi-fpga-lr10.yml: disk, swap, and the path of the Python that convert.sh uses
   sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; sudo apt-get install -y -q clang lld llvm make g++ perl numactl > "$W/apt.log" 2>&1
