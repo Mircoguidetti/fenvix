@@ -79,7 +79,7 @@ Nota per `f2-exchange-prep`: il suo `l-agenda` ha lo stesso periodo di 5.000 cic
 - **Cifrare un circuito finito:** `write_checkpoint [-key <file>] -encrypt <file>`; senza `-key` usa la chiave pubblica di AMD; vale solo per il progetto intero ([UG835](https://docs.amd.com/r/2024.1-English/ug835-vivado-tcl-commands/write_checkpoint), [UG1118](https://docs.amd.com/r/2025.2-English/ug1118-vivado-creating-packaging-custom-ip/Encrypting-a-Checkpoint-with-Vivado)).
 - **La chiave del kit AWS** non contiene il diritto `xilinx_schematic_visibility`: con i sorgenti cifrati così com'è, i nostri controlli non leggerebbero i nomi. `afi_on_machine.sh` lo aggiunge sulla macchina.
 - **Il deposito** cancella da solo quello che sta in `dcp/` dopo 30 giorni.
-- **Il conto alla rovescia:** con l'opzione il tetto della macchina è 1.160 minuti invece di 1.100, massimo 18,61 € invece di 17,66 € (cambio del 24/12/2026).
+- **Il conto alla rovescia:** con l'opzione il tetto della macchina è 1.160 minuti invece di 1.100, massimo 18,62 € invece di 17,66 € (cambio del 24/12/2026).
 - **Il clock dei core si chiama `fnx_core_clk` dal 28/12:** `clk_core` è già un clock della shell di Amazon, e la sintesi dei 306 core si è fermata per quello (`../clock-250/GUASTO-28-12.md`). Il nome sta in `core-v4-shell/aws/make_clock.py`; `make_commands.py` lo porta qui, tranne che in `afi_on_machine.sh`, scritto a mano: `test_commands.py` controlla che sia lo stesso.
 - Una DMA perde il bit 1 di 0x34 se l'orologio dei core cade: va riletto dopo ogni DMA.
 - L'errore 6 dello scambio (computer fermo) scatta dopo 2,1-3,1 ms.

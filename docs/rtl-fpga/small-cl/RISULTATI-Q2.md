@@ -12,10 +12,10 @@ Il conto è `lab/rtl-fpga/small-cl/cost.py`, in due modi: dai file delle registr
 
 | | Previsto | Massimo | Tetto approvato |
 | --- | --- | --- | --- |
-| Sintesi | 8,56 € | 18,61 € | 20 € |
+| Sintesi | 8,56 € | 18,62 € | 20 € |
 | Ore di FPGA | 48,72 € | 51,60 € | 68 € |
 
-Previsti insieme **57,27 €**, massimo **70,21 €**, IVA compresa, con il cambio della BCE del 24/12/2026 (1,0695 dollari per euro; prima il conto usava 1,0855 e dava 56,43 e 69,18). Prezzi letti il 28/12: f2.6xlarge 1,98 $ l'ora ([Vantage](https://instances.vantage.sh/aws/ec2/f2.6xlarge)); m7i.4xlarge 0,8064 $ (`../clock-250/SINTESI-306.md`). Con il cambio vecchio gli euro escono uguali anche dai conti scritti da capo in `cost.awk` e `costo.awk` (a parte l'ora in più della sintesi per l'immagine, che là non c'è).
+Previsti insieme **57,28 €**, massimo **70,21 €**, IVA compresa, con il cambio della BCE del 24/12/2026 ([1,0695 dollari per euro](https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20261224); prima il conto usava 1,0855 e dava 56,43 e 69,18). Prezzi letti il 28/12: f2.6xlarge 1,98 $ l'ora ([Vantage](https://instances.vantage.sh/aws/ec2/f2.6xlarge)); m7i.4xlarge 0,8064 $ (`../clock-250/SINTESI-306.md`). Con il cambio vecchio gli euro escono uguali anche dai conti scritti da capo in `cost.awk` e `costo.awk` (a parte l'ora in più della sintesi per l'immagine, che là non c'è).
 
 | Che cosa fa in 19 ore e 50 minuti (STIMATO) | Dai file | Dalle richieste contate |
 | --- | --- | --- |

@@ -80,8 +80,8 @@ def hours():
 
 def euros(script, folder, line):
     text = subprocess.run([sys.executable, os.path.join(shape.LAB, folder, script)], capture_output=True, text=True, check=True).stdout
-    old = float(re.search(r'^(?:USD_PER_EUR, VAT|CAMBIO, IVA) = ([\d.]+)', open(os.path.join(shape.LAB, folder, script)).read(), re.M)[1])
-    return float(re.search(line + r':.* = ([\d.]+) EUR', text)[1]) * old / USD_PER_EUR
+    vat = float(re.search(r'^(?:USD_PER_EUR, VAT|CAMBIO, IVA) = [\d.]+, ([\d.]+)$', open(os.path.join(shape.LAB, folder, script)).read(), re.M)[1])
+    return float(re.search(line + r': \d+ min, ([\d.]+) \$', text)[1]) / USD_PER_EUR * vat
 
 
 def main():
