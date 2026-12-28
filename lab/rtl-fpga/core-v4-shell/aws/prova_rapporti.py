@@ -45,11 +45,11 @@ TCL = os.path.join(QUI, 'rapporti.tcl')
 
 # modulo -> pezzo, oppure {segnale: pezzo}. st_*[3], o [2] con 3 e 4 stadi (la fine della ALU), è a parte: vedi atteso()
 CORE = {'im': 'programma', **dict.fromkeys('im_q im_primo im_ultimo im_vq pc c_n c_testa c_coda coda testa testa_v resto par finito'.split(), 'emissione'),
-        **dict.fromkeys('s1_v s1_op s1_par s1_rd s1_imm s1_k s1_k2 s1_lo s1_w s1_f s1_base s1_core s2_v s2_op s2_rd s2_imm s2_k s2_k2 s2_lo s2_w s2_f s2_base s2_core v0 v1 v2 v3 mem_v st_t st_chi st_rd st_val'.split(), 'stadi'),
+        **dict.fromkeys('s1_v s1_op s1_which s1_rot s1_mask s1_bit s1_par s1_rd s1_imm s1_k s1_k2 s1_lo s1_w s1_f s1_base s1_core s2_v s2_op s2_rd s2_imm s2_k s2_k2 s2_lo s2_w s2_f s2_base s2_core v0 v1 v2 v3 mem_v st_t st_chi st_rd st_val'.split(), 'stadi'),
         **dict.fromkeys('s1_to_lane s2_to_lane lane_v lane_port'.split(), 'corsia'),
         **dict.fromkeys('mem mem_riga mem_quarto mem_oltre'.split(), 'memoria'), **dict.fromkeys('cas cas_q cas_v'.split(), 'cassetta'),
         **dict.fromkeys('xf x_w x_r x_testa'.split(), 'coda'), **dict.fromkeys('inj_v inj_dst inj_rd inj_val'.split(), 'rete'),
-        **dict.fromkeys('q_sp q_cas q_ctl plen rd_doppi'.split(), 'porta')}
+        **dict.fromkeys('q_sp q_cas q_ctl q_high high plen rd_doppi'.split(), 'porta')}
 MACCHINA = {**dict.fromkeys('vcpl maschera corsa n_vcycle fermi ha_fermata n_agenda n_passi n_stato rnd k_rnd q_max q_ack q_macch q_reg'.split(), 'porta'),
             **dict.fromkeys('err e_core e_riga r_rst'.split(), 'errori'), **dict.fromkeys('k_attivo k_prep_inizio k_prep_fine'.split(), 'stato'),
             **dict.fromkeys('k_av k_fine k_j0'.split(), 'passo'), **dict.fromkeys('l_attivo l_prep_inizio l_prep_fine l_av l_fine e_first e_lane'.split(), 'corsia'), 'd_lane': 'ponte',

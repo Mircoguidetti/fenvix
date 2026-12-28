@@ -96,7 +96,7 @@ set PEZZI [list \
   cassetta  "$CORE[reg {cas|cas_q|cas_v}]" \
   coda      "$CORE[reg {xf|x_w|x_r|x_testa}]" \
   emissione "$CORE[reg {im_q|im_primo|im_ultimo|im_vq|pc|c_n|c_testa|c_coda|coda|testa|testa_v|resto|par|finito}]" \
-  porta     "$CORE[reg {q_sp|q_cas|q_ctl|plen|rd_doppi}]" \
+  porta     "$CORE[reg {q_sp|q_cas|q_ctl|q_high|high|plen|rd_doppi}]" \
   errori    "u_m4/[reg {err|e_core|e_riga|r_rst}]" \
   porta     "u_m4/[reg {vcpl|maschera|corsa|n_vcycle|fermi|ha_fermata|n_agenda|n_passi|n_stato|rnd|k_rnd|q_max|q_ack|q_macch|q_reg}]" \
 ]

@@ -51,7 +51,7 @@ PEZZI = {
 NUMERI = (3, 0, 5)
 NEUTRO = lambda n: ('fnx4_cl.sv', "VERSIONE = 32'd1;", f"VERSIONE = 32'd{n};")
 GEMELLE = {f'CL gemella {n} 2 x 2': n for n in NUMERI}
-LENTA = ('fnx4_passo.sv', '    ia <= ia_n;\n', "    ia <= ia_n ^ AB'((32'(ia_n) * 32'(vcpl)) >> 7);\n")
+LENTA = ('fnx4_passo.sv', "ia <= ia_ultima ? '0 : ia + 1'b1;\n", "ia <= AB'((32'(ia) * 32'(vcpl)) >> 7);\n")
 PEZZI.update((g, (*PEZZI['CL intera 2 x 2'], NEUTRO(n))) for g, n in GEMELLE.items())
 
 

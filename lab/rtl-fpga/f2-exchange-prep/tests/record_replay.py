@@ -101,9 +101,9 @@ MOVED = os.environ.get('F2X_MOVED')          # a folder: each replay leaves ther
 
 CORE, EXCHANGE = 'core-v4/rtl/', 'scambio-pcim/rtl/'
 BROKEN = {             # the real circuit with one thing wrong: what an FPGA that misbehaves would do
-    'sends without credits': (CORE + 'fnx4_passo.sv', 'lib_credito = occupati[lv] < q_max;', "lib_credito = 1'b1;"),
-    'one copy more than the credits': (CORE + 'fnx4_passo.sv', 'lib_credito = occupati[lv] < q_max;', 'lib_credito = occupati[lv] <= q_max;'),
-    'does not wait for the lots': (CORE + 'fnx4_passo.sv', ' || (pronti[lv] != 0);', " || 1'b1;"),
+    'sends without credits': (CORE + 'fnx4_passo.sv', 'lib_credito = si_posto[lv];', "lib_credito = 1'b1;"),
+    'one copy more than the credits': (CORE + 'fnx4_passo.sv', 'si_posto[i] <= oc_n < q_max;', 'si_posto[i] <= oc_n <= q_max;'),
+    'does not wait for the lots': (CORE + 'fnx4_passo.sv', ' || si_pronto[lv];', " || 1'b1;"),
     'does not wait for the stop lot': (CORE + 'fnx4_passo.sv', '(!ha_fermata || f_v[j[0]])', "1'b1"),
     'ends without its last lots': (CORE + 'fnx4_passo.sv', 'cons_ferma && attesi == 0', "cons_ferma"),
     'does not look at the stop word': (CORE + 'fnx4_passo.sv', '|(ferm_w & maschera)', "1'b0"),

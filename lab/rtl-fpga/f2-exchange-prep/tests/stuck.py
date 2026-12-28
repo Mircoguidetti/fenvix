@@ -294,8 +294,8 @@ def parsed(lines):
     return out
 
 
-KNOWN = [('code', 1, 'fnx4_passo.sv voce', 12, True, 24), ('code', 0, 'fnx4_core.sv plen', 11, True), ('host', 1, 'fnx4_raccolta.sv d_capo[]', 17, True), ('early', 0, 'fnx4_passo.sv n_corsa', 8, True),
-         ('many', 0, 'fnxs_receive.sv tail[]', 3, True), ('long', 0, 'exchange_skid.sv w.m_data', 300, True), ('early', 0, 'fnx4_passo.sv n_corsa', 9, False), ('code', 0, 'fnx4_raccolta.sv d_capo[]', 17, False),
+KNOWN = [('code', 1, 'fnx4_passo.sv voce', 12, True, 24), ('code', 0, 'fnx4_core.sv plen', 11, True), ('host', 1, 'fnx4_raccolta.sv d_capo[]', 17, True), ('early', 0, 'fnx4_passo.sv n_resta', 8, True),
+         ('many', 0, 'fnxs_receive.sv tail[]', 3, True), ('long', 0, 'exchange_skid.sv w.m_data', 300, True), ('early', 0, 'fnx4_passo.sv n_resta', 9, False), ('code', 0, 'fnx4_raccolta.sv d_capo[]', 17, False),
          ('early', 0, 'exchange_skid.sv r.s_ready', 0, True), ('early', 0, 'exchange_skid.sv b.s_ready', 0, True), ('early', 0, 'fnx4_macchina.sv {h_ack,b_ack,a_ack}', 2, True)]
 
 

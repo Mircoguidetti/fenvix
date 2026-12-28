@@ -1,5 +1,21 @@
 # One machine for each line, at most 4 together (clock-step.yml). The lines of the runs before are in the history of this file.
+real clock-250 python3 tests/step_beside.py --seeds 8
+real clock-250 python3 tests/high_bits.py
+real clock-250 python3 tests/same_core.py
+real clock-250 python3 tests/fault_texts.py ../../..
+real clock-250 python3 paths.py cl --lane
+real clock-250 python3 paths.py cl
+real cl-v4-exchange python3 space.py
+real clock-250 python3 space_step.py --processes 3 --pieces '^(?!CL )'
 real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form 0, lane 1$'
 real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form 1, lane 1$'
 real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form ., lane 0$'
-real clock-250 python3 space_step.py --processes 3 --pieces '^(?!CL )'
+real cl-v4-merge python3 space_large.py --fewer 256 --stages 5
+real rich-instructions python3 rich_circuits.py ../../.. --count 34 --processes 4 --faults
+real rich-instructions python3 rich_circuits.py ../../.. --count 34 --from 0 --processes 4
+real rich-instructions python3 rich_circuits.py ../../.. --count 34 --from 34 --processes 4
+real rich-instructions python3 rich_circuits.py ../../.. --count 34 --from 68 --processes 4
+real clock-250 python3 tests/core_beside.py --stages 5 6 7 14 --seeds 40
+real core-v4-shell python3 stima_yosys.py
+real core-v4-shell python3 stima_yosys.py --prova-lenti
+real core-v4-shell python3 stima_yosys.py --prova-larghi

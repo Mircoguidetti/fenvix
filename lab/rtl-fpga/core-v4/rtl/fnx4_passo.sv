@@ -51,9 +51,12 @@ module fnx4_passo #(
   localparam int D = DP + L;
 
   // ---------------------------------------------------------------- agenda: {ingresso, tipo, lotto, ciclo}
-  logic [23:0]   ag [0:NAG-1];
-  logic [23:0]   voce;                       // voce in esame
-  logic [AB-1:0] ia, ia_n;
+  // From 28/12/2026 the entry after the one in hand is ready in a register, with the place of the one after it: the decision chooses between registers and does not read the
+  // agenda in the same cycle (docs/rtl-fpga/clock-250/PIANO-3.md §3). No cycle changes. In the LUTs: a block RAM would answer a cycle later
+  (* ram_style = "distributed" *) logic [23:0] ag [0:NAG-1];
+  logic [23:0]   voce, voce_dopo;            // voce in esame, e quella dopo
+  logic          ultima, ultima_dopo;        // è l'ultima dell'agenda
+  logic [AB-1:0] ia;                         // posto della voce dopo ancora
   logic [1:0]    avanti;                     // periodi già scorsi per intero, oltre a quello che si emette: 0, 1 o 2
   logic          primo_giro;                 // le voci in esame sono del primo periodo della corsa
   wire           e_credito = voce[22];
@@ -64,18 +67,23 @@ module fnx4_passo #(
   logic [2:0] pronti   [NLOT];               // arrivi: copie entrate e non ancora usate dall'agenda
   logic [2:0] occupati [NLOT];               // partenze: prenotate o in viaggio
   logic [2:0] viaggio  [NLOT];               // partenze: in viaggio (di cui non è tornato il credito)
-  wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || (pronti[lv] != 0);
-  wire        lib_credito = occupati[lv] < q_max;
+  logic [NLOT-1:0] si_pronto, si_posto;      // for each lot, already looked at: pronti != 0, occupati < q_max (q_max changes only with the engine stopped)
+  wire        lib_attesa = (e_ingresso && fermi) || (primo_giro && !e_ingresso) || si_pronto[lv];
+  wire        lib_credito = si_posto[lv];
   wire        agenda_c = n_agenda != 0;
   wire        esamina = (stato == PREP && !prep_inizio || stato == CORSA) && agenda_c && avanti != 2'd2;
   wire        passa = esamina && (e_credito ? lib_credito : lib_attesa);
   wire        prende = passa && !e_credito && !(e_ingresso && fermi) && !(primo_giro && !e_ingresso);
-  wire        ultima = ({1'b0, ia} + 1'b1) == n_agenda;
-  assign ia_n = prep_inizio ? '0 : passa ? (ultima ? '0 : ia + 1'b1) : ia;
+  // stopped, or on the way to stop: entry 0 waits in `voce_dopo`; it goes into `voce` in the first cycle of the preparation, like before
+  wire        ia_ultima = ({1'b0, ia} + 1'b1) == n_agenda;
+  wire        riposo = stato == FERMO || stato == SCOLO;
+  wire        scorre = prep_inizio || passa;
   always_ff @(posedge clk) begin
     if (ag_we) ag[ag_wa] <= ag_wd;
-    voce <= ag[ia_n];
-    ia <= ia_n;
+    if (scorre) begin voce <= voce_dopo; ultima <= ultima_dopo; end
+    if (scorre || riposo) begin voce_dopo <= ag[ia]; ultima_dopo <= ia_ultima; end
+    if (rst || (riposo && !(stato == FERMO && avvio))) ia <= '0;
+    else if (scorre || riposo) ia <= ia_ultima ? '0 : ia + 1'b1;
   end
   generate
     for (genvar i = 0; i < NLOT; i++) begin : g_lotto
@@ -83,14 +91,13 @@ module fnx4_passo #(
       wire oc_su = passa && e_credito && lv == LB'(i);
       wire vi_su = partito_v && partito_l == LB'(i), cr = cred_v && cred_l == LB'(i);
       wire [2:0] vi_n = viaggio[i] + {2'b0, vi_su} - {2'b0, cr};
+      wire [2:0] pr_n = (rst || prep_inizio) ? 3'd0 : pronti[i] + {2'b0, pr_su} - {2'b0, pr_giu};
+      // all'avvio le prenotazioni di un periodo mai fatto si buttano, le copie in viaggio restano
+      wire [2:0] oc_n = rst ? 3'd0 : prep_inizio ? vi_n : occupati[i] + {2'b0, oc_su} - {2'b0, cr};
       always_ff @(posedge clk) begin
-        if (rst) begin pronti[i] <= '0; occupati[i] <= '0; viaggio[i] <= '0; end
-        else begin
-          pronti[i] <= prep_inizio ? 3'd0 : pronti[i] + {2'b0, pr_su} - {2'b0, pr_giu};
-          viaggio[i] <= vi_n;
-          // all'avvio le prenotazioni di un periodo mai fatto si buttano, le copie in viaggio restano
-          occupati[i] <= prep_inizio ? vi_n : occupati[i] + {2'b0, oc_su} - {2'b0, cr};
-        end
+        pronti[i] <= pr_n; si_pronto[i] <= pr_n != 0;
+        occupati[i] <= oc_n; si_posto[i] <= oc_n < q_max;
+        viaggio[i] <= rst ? 3'd0 : vi_n;
       end
     end
   endgenerate
@@ -102,13 +109,14 @@ module fnx4_passo #(
 
   // ---------------------------------------------------------------- decisione
   logic        da_chiudere;                  // il periodo j è stato emesso tutto, il Vcycle j non è ancora chiuso
-  logic        in_pausa;
+  logic        in_pausa, p_finita;           // p_finita: p_cnt == 0
   logic [15:0] p_cnt, s_cnt, pcnt;
-  logic [31:0] n_corsa;                      // Vcycle chiusi in questa corsa
+  logic [31:0] n_resta;                      // Vcycle che mancano alla fine di questa corsa, compreso quello in corso
+  logic        n_ultimo;                     // n_resta == 1
   wire chiude = stato == CORSA && da_chiudere && (!ha_fermata || f_v[j[0]]);
-  wire basta = (ha_fermata && f_ferma[j[0]]) || (n_corsa + 1 == n_vcycle);
+  wire basta = (ha_fermata && f_ferma[j[0]]) || n_ultimo;
   wire blocca = agenda_c && avanti == 2'd0 && voce[15:0] == t;          // la voce in esame non è mai dietro a t
-  wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
+  wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && !p_finita);
   wire via_fine = via && t == vcpl - 1'b1;
 
   // viaggiano sul chip: registri veri, che la sintesi può spandere e copiare, non una memoria a scorrimento (SRL), che sta in un
@@ -139,14 +147,14 @@ module fnx4_passo #(
   assign prep_fine_d = !rst && quasi;
   always_ff @(posedge clk) begin
     attivo <= attivo_d;
+    prep_inizio <= prep_inizio_d;             // the first cycle with stato == PREP, pcnt == 0
     quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
   end
-  assign prep_inizio = stato == PREP && pcnt == 0;
   wire   prep_fine = stato == PREP && pcnt == 16'(NPREP - 1);
   always_ff @(posedge clk) begin
     if (rst) begin
       stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
-      da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; s_cnt <= '0; n_corsa <= '0; attesi <= '0; avanti <= '0;
+      da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; p_finita <= 1'b1; s_cnt <= '0; n_resta <= '0; n_ultimo <= 1'b0; attesi <= '0; avanti <= '0;
       primo_giro <= 1'b0;
     end else begin
       // agenda
@@ -174,12 +182,12 @@ module fnx4_passo #(
         FERMO: if (avvio) begin stato <= PREP; pcnt <= '0; end
         PREP: begin
           pcnt <= pcnt + 1'b1;
-          t <= '0; da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; n_corsa <= '0;
+          t <= '0; da_chiudere <= 1'b0; in_pausa <= 1'b0; p_cnt <= '0; p_finita <= 1'b1; n_resta <= n_vcycle; n_ultimo <= n_vcycle == 1;
           if (prep_fine) stato <= CORSA;
         end
         CORSA: begin
           if (chiude) begin
-            n_corsa <= n_corsa + 1; fatti <= fatti + 1; da_chiudere <= 1'b0;
+            n_resta <= n_resta - 1; n_ultimo <= n_resta == 2; fatti <= fatti + 1; da_chiudere <= 1'b0;
             if (ha_fermata) parola <= f_w[j[0]];
             if (basta) begin stato <= SCOLO; s_cnt <= 16'(NSCOLO); end
           end
@@ -187,8 +195,8 @@ module fnx4_passo #(
             in_pausa <= 1'b0;
             t <= via_fine ? '0 : t + 1'b1;
             if (via_fine) da_chiudere <= 1'b1;
-          end else if (!in_pausa) begin in_pausa <= 1'b1; p_cnt <= 16'(PAUSA); end
-          else if (p_cnt != 0) p_cnt <= p_cnt - 1'b1;
+          end else if (!in_pausa) begin in_pausa <= 1'b1; p_cnt <= 16'(PAUSA); p_finita <= PAUSA == 0; end
+          else if (!p_finita) begin p_cnt <= p_cnt - 1'b1; p_finita <= p_cnt == 1; end
         end
         SCOLO: begin
           if (s_cnt != 0) s_cnt <= s_cnt - 1'b1;

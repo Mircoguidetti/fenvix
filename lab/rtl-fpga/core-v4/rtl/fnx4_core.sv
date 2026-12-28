@@ -145,7 +145,7 @@ module fnx4_core #(
     im_q <= im[(h_v && h_sp == 2'd2) ? h_off[PB-1:0] : pc[PB-1:0]];
   end
 
-  wire [4:0] im_reg = registri(im_q[63:0]) & {4'b1111, !SPLIT || im_q[WB-1 -: 2] == 2'd0};      // a LUT with a step has no source d
+  wire [4:0] im_reg = registri(im_q[63:0]);   // a LUT with a step has no source d: there bit 4, the only one that `giro[0]` turns, belongs to no field
   voce_t     nuova;
   always_comb begin
     nuova.primo = im_primo;

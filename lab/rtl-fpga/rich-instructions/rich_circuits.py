@@ -49,7 +49,6 @@ CONF = [dict(NX=4, NY=3, L=5, Lf=4, Sc=4, DP=3, DT=2, XF=256), dict(NX=3, NY=2, 
 CORE_FAULTS = (("16'({from, from} >> s1_rot)", "16'({16'd0, from} >> s1_rot)"), ("(4'd15 - {testa[65:64], testa[14:13]})", "(4'd15 - {testa[65:64], 2'b11})"),
                ("s1_rot <= testa[69:66];", "s1_rot <= testa[69:66] ^ 4'd8;"), ("<< testa[12:9];", "<< {testa[12:10], 1'b0};"), ("testa[8:5] : 4'd0;", "{1'b0, testa[7:5]} : 4'd0;"),
                ("(op_t == MUX) ? testa[8:5]", "(op_t == LUT) ? testa[8:5]"), ("(s1_which == 2'd1) ? rd0[15:0] : (s1_which == 2'd2)", "(s1_which != 2'd2) ? rd0[15:0] : (s1_which == 2'd2)"),
-               ("{4'b1111, !SPLIT || im_q[WB-1 -: 2] == 2'd0}", "{4'b0111, !SPLIT || im_q[WB-1 -: 2] == 2'd0}"), ("!SPLIT || im_q[WB-1 -: 2] == 2'd0}", "1'b1}"),
                (">> s1_rot) & s1_mask}", ">> s1_rot)}"), ("v0 <= (s1_which == 2'd1) ? step : rd0;", "v0 <= rd0;"), ("v1 <= (s1_which == 2'd2) ? step", "v1 <= (s1_which == 2'd3) ? step"),
                ("v2 <= (s1_which == 2'd3) ? step", "v2 <= (s1_which == 2'd2) ? step"), ("im[h_off[PB-1:0]] <= WB'({high, h_wd});", "im[h_off[PB-1:0]] <= WB'({high[7:1], 1'b0, h_wd});"))
 LANE_FAULTS = (("ft = 16'({fx, fx} >> r1[s]) & m1[s];", "ft = 16'({16'd0, fx} >> r1[s]) & m1[s];"), ('<< z0[s];', '<< 0;'), ("(4'd15 - n0[s])", "(4'd14 - n0[s])"),
