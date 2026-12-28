@@ -41,6 +41,7 @@ Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`; results: `RISULTATI.md` ther
     python3 tests/filled.py words               # test 8: images and memories in pieces, with the lane: the words (without it: loader.py)
     python3 tests/filled.py runs                # ... random sequences on the model, as runs.py; runs5 with the lane, runs8 on 4-8 FPGAs; cl and cl5 on the whole CL, as cl.py
     python3 tests/big.py TREE WORK              # ... a memory cut in 20 banks, equal to Verilator from cycle 0, on 1 and 2 FPGAs; TREE: ../memory-images/build_tree.py
+    python3 tests/same5.py OLD_TREE             # ... programs with the lane and without images: the words of the library of another tree (isa 4: ../host-lane/same.py)
     python3 tests/credits.py                    # what waiting for the credits costs
     python3 tests/faults.py                     # test 7: errors put in a copy of our sources, one at a time: all must be seen
 
@@ -56,7 +57,8 @@ Nothing is written in the folders of the others: what the tests build goes to `/
 
 ## Memories filled from files, and bigger than a core
 Programs with first contents for their memories (`isa` 104, and 105 with the lane: ISA §8.1) and with memories cut in pieces (`pezzi`, ISA §6) are loaded; the Python
-loaders still refuse both. First the words of the program, with every memory at 0, then the images, then the derived registers computed again: the last two are done by
+loaders still refuse both. Of an image the library reads the words and nothing else: a document with a missing or odd `format`, `lsb`, `start`, `end` or `sha256`, or with
+a key that nobody knows, is loaded, and the Python model refuses it. First the words of the program, with every memory at 0, then the images, then the derived registers computed again: the last two are done by
 `../runtime-host`, with the functions that read and write a memory by name. Results: `docs/rtl-fpga/host-memories/RISULTATI.md`.
 
 ## Where our loader is stricter than the Python one

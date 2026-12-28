@@ -3,7 +3,7 @@
 #   v4 ARGUMENTS | asan ARGUMENTS      host-v4/tests/ARGUMENTS, without and with the sanitizers
 #   before ARGUMENTS                   as v4, with the files of BASE: is something wrong since then, or was it already?
 #   lane ARGUMENTS                     host-lane/ARGUMENTS
-#   same ARGUMENTS                     host-lane/same.py against the libraries of BASE, the commit before this work
+#   same ARGUMENTS                     host-lane/same.py against the libraries of BASE, the commit before this work, then same5.py
 #   core                               runtime-host/tests/run_tests.py, also with the sanitizers
 #   lines K/N                          every fault that can be put in the lines of runtime-host changed since BASE
 #   big ARGUMENTS                      host-v4/tests/big.py, then its last part again with the sanitizers
@@ -39,7 +39,7 @@ case $kind in
   before) aws; old; "$PY" "$S/old/lab/rtl-fpga/host-v4/tests/${a[0]}" "${a[@]:1}" ;;
   asan) aws; sanitizers "$PY" "host-v4/tests/${a[0]}" "${a[@]:1}" ;;
   lane) aws; "$PY" "host-lane/${a[0]}" "${a[@]:1}" ;;
-  same) old; "$PY" host-lane/same.py "$S/old" "${a[@]}" ;;
+  same) old; "$PY" host-lane/same.py "$S/old" "${a[@]}"; "$PY" host-v4/tests/same5.py "$S/old" ;;
   core) "$PY" runtime-host/tests/run_tests.py; "$PY" runtime-host/tests/run_tests.py --asan ;;
   lines) "$PY" -I memory-images/build_tree.py "$S/lines" --at $BASE --base; git -C "$L/../.." archive HEAD lab/rtl-fpga docs/rtl-fpga | tar -x -C "$S/lines"
     make -s -C "$S/lines/lab/rtl-fpga/runtime-host"; "$PY" -I big-memories/proofs/owners_faults.py "$S/lines" --host "${a[0]}" --jobs 4 ;;

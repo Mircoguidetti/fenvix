@@ -1,5 +1,5 @@
 # lab/rtl-fpga/host-v4: the long tests of the host program with memories filled from files and memories cut in pieces. Each line of github/memories.txt is
-# for one machine: free standard runners, at most 3 together (4 with one left from another start), no artifacts, no secrets; the results are in the printed lines. Starts only when
+# for one machine: free standard runners, at most 4 together, also between two starts, no artifacts, no secrets; the results are in the printed lines. Starts only when
 # github/memories.txt changes, on the branch of this work.
 name: host-memories
 on:
@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: host-memories-${{ github.sha }}
+  group: host-memories
 jobs:
   tools:
     runs-on: ubuntu-24.04
@@ -42,7 +42,7 @@ jobs:
     timeout-minutes: 240
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 4
       matrix:
         part: ${{ fromJSON(needs.tools.outputs.parts) }}
     name: ${{ matrix.part }}
