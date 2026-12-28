@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, input [7:0] d, output logic [7:0] q); logic [5:0] n; always_comb begin n = 0; for (int i = 0; i < 32; i++) n += a[i]; end always_ff @(posedge clk) if (n == 6'd31) q <= d; else q <= d + 1; endmodule

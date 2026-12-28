@@ -1,0 +1,1 @@
+module s(input clk, input a, input [7:0] c, output reg [7:0] y); wire w = a & !a; always @(w) y = c; endmodule module t(input clk, input [127:0] a, input [7:0] c, output [127:0][7:0] y); for (genvar g = 0; g < 128; g++) s u(clk, a[g], c, y[g]); endmodule

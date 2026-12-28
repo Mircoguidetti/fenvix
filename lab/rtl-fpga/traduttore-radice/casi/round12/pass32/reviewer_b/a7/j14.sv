@@ -1,0 +1,1 @@
+module j14(input clk, input [3:0] a, output logic [3:0] y, output logic o); logic en=0; always_ff @(posedge clk) en<=1; wire g=en?clk:1'b0; always_ff @(posedge g) y<=a; always @(en) o=~o; initial o=1; endmodule

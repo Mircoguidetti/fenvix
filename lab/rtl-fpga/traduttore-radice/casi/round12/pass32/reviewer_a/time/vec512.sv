@@ -1,0 +1,1 @@
+module s(input clk, input a, input [7:0] c, output reg [7:0] y); always @(posedge clk) y <= c + a; endmodule module t(input clk, input [511:0] a, input [7:0] c, output [511:0][7:0] y); logic [511:0][7:0] w = 5; for (genvar g = 0; g < 512; g++) begin : q s u(clk, a[g], c, w[g]); end assign y = w; endmodule

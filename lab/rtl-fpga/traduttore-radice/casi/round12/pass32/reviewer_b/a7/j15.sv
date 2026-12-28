@@ -1,0 +1,1 @@
+module j15(input clk, input [1:0] i, input [7:0] d, output logic [7:0] q); reg [7:0] m [3:0]; genvar g; generate for(g=0;g<4;g=g+1) begin:z initial m[g]=g*17; always @(posedge clk) if(i==g) m[g]<=d; end endgenerate always @* q=m[i]; endmodule

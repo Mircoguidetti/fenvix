@@ -1,0 +1,1 @@
+module q3(input clk, input [1:0] a, input [7:0] d, input we, output logic [7:0] q, output logic [31:0] all); logic [7:0] l[4]; always_latch for(int i=0;i<4;i++) if(we&&a==i&&!clk) l[i]=d; assign q=l[a]; always_ff @(posedge clk) all<={l[3],l[2],l[1],l[0]}; endmodule

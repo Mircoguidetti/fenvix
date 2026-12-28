@@ -1,0 +1,1 @@
+module t(input clk, input e, input s, input [255:0] r, q, output logic [255:0] g); always_latch if (e) begin for (int i = 0; i < 256; i++) if (s) g[i] = r[i]; else g[i] = i ? q[i] ^ g[i-1] : q[0]; end endmodule

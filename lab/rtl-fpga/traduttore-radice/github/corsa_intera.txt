@@ -6,6 +6,8 @@ regress
 plain all
 known
 scale
+blind
+starts
 past 2400 310700000
 variants
 other known

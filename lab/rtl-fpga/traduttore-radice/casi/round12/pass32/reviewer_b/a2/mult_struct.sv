@@ -1,0 +1,2 @@
+module fa(input a,b,c,output s,co); assign s=a^b^c, co=(a&b)|(c&(a^b)); endmodule
+module mult_struct #(parameter N=16)(input [N-1:0] a,b, output [2*N-1:0] p); wire [N:0] s[0:N]; wire [N:0] c[0:N-1]; assign s[0]=0; genvar i,j; generate for(i=0;i<N;i++) begin: r assign c[i][0]=0; for(j=0;j<N;j++) begin: k fa u(s[i][j],a[j]&b[i],c[i][j],s[i+1][j-1+(j==0?N+1:0)], c[i][j+1]); end end endgenerate assign p=a*b ^ {s[N],c[0][N:0]}; endmodule

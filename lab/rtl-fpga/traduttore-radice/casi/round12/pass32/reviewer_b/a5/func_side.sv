@@ -1,0 +1,1 @@
+module func_side(input clk, input [7:0] a, output logic [7:0] y, s); logic [7:0] st=0; function logic [7:0] nx(logic [7:0] i); st=st+i; return st^8'h3; endfunction always_ff @(posedge clk) begin y<=nx(a); s<=st; end endmodule

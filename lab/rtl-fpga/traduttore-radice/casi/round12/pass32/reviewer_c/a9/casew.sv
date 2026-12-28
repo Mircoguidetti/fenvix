@@ -1,0 +1,1 @@
+module t(input clk, output logic [7:0] y); function automatic logic [7:0] f(input logic signed [3:0] s, input int k); f = 0; case (s) 4'hf: k = k + 1; default: ; endcase f[k] = 1; endfunction localparam logic [7:0] L = f(-1, 7); assign y = L; endmodule

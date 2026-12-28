@@ -1,0 +1,1 @@
+module j5(input clk, input [3:0] a, output logic [7:0] y,z); logic [7:0] v=8'h3c; assign v[3:0]=a; logic [7:0] t; initial begin t=v; z=0; end always_comb y=t^v; always @(posedge clk) begin t<=t+v; z<=z+v[7:4]; end endmodule

@@ -1,0 +1,1 @@
+module q6(input clk, input [7:0] a, output logic [7:0] y, output logic [7:0] cnt); function void add(input [7:0] v, input [7:0] s=8'd2); t=t+v*s; endfunction logic [7:0] t; always_comb begin t=a; add(8'd3); add(a,8'd1); add(.s(t),.v(8'd1)); y=t; end always_ff @(posedge clk) for(int i=0,j=7;i<j;i++,j--) cnt[i]<=t[j]; endmodule

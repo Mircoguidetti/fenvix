@@ -1,0 +1,1 @@
+module arrcmp(input clk, input [7:0] a, output logic e, output logic [7:0] y); logic [7:0] m[0:3], n[0:3]; always_ff @(posedge clk) begin m[1:3]<=m[0:2]; m[0]<=a; if(a[0]) n<=m; e<=(m==n); y<=n[3]; end initial begin m='{default:0}; n='{0,1,2,3}; end endmodule

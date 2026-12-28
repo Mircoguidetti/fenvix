@@ -1,0 +1,1 @@
+module t(input [1:0] op, input c, input [7:0] a, output logic [7:0] o); struct packed {logic [2:0] alu; logic wr, rd; logic [2:0] k;} d; always_comb begin case (op) 0: d.alu = 1; 1: d.alu = 2; 2: d.alu = 4; 3: d.alu = a[2:0]; endcase d.k = 0; d.rd = 0; if (c && d.alu[2]) d.alu = 3'd7; if (a[7]) d.k = d.alu; d.wr = 1; end assign o = d; endmodule

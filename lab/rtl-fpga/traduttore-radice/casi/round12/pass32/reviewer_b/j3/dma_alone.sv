@@ -1,0 +1,1 @@
+module dma_alone(input clk,rst_n, input wr, input [31:0] lim_i, input [31:0] adr, input [15:0] len, output logic err, output logic [7:0] n); logic [31:0] lim; always_ff @(posedge clk or negedge rst_n) if(!rst_n) begin lim<=0; err<=0; n<=0; end else begin if(wr) lim<=lim_i; err<= adr+len > lim; if(adr+len > lim) n<=n+1; end endmodule

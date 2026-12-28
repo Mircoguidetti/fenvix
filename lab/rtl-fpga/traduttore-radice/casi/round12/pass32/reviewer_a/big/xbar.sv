@@ -1,0 +1,1 @@
+module t(input clk, input [31:0][7:0] d, input [31:0][4:0] s, input [31:0] v, output reg [31:0][7:0] q); always_ff @(posedge clk) for (int o = 0; o < 32; o++) begin q[o] <= 0; for (int i = 0; i < 32; i++) if (v[i] && s[i] == o) q[o] <= d[i]; end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] a, input [63:0] b, output reg [63:0] q); logic [63:0] x; always_comb begin x = a; for (int i = 0; i < 64; i++) if (x[i] == b[i] && x[7:0] > b[15:8]) x = x + b; else x = x ^ (b >> i); end always_ff @(posedge clk) q <= x; endmodule

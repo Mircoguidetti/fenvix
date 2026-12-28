@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] k, input [6:0] w, input we, output reg hit, output reg [6:0] at); reg [31:0] m [0:127]; always_ff @(posedge clk) if (we) m[w] <= k; always_comb begin hit = 0; at = 0; for (int i = 0; i < 128; i++) if (m[i] == k) begin hit = 1; at = i; end end endmodule

@@ -1,0 +1,1 @@
+module guard1(input clk, input [3:0] i, input [9:0] v, input [5:0] d, output logic y1,y2,y3,y4, output logic [3:0] z1,z2,z3); assign y1 = i<10 && v[i]; assign y2 = (i>9) | v[i]; assign y3= i<10 ? v[i]:1'b1; assign y4 = v[i]; assign z1 = i<=6 ? v[i+:4] : '0; assign z2 = v[i+:4]; always_ff @(posedge clk) z3 <= (i<7) ? v[i+:4] : (i>12 ? v[i-:4] : d[i[1:0]+:3]); endmodule

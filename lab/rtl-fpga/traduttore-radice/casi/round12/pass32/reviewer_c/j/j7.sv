@@ -1,0 +1,1 @@
+module t(input clk, input en, input [3:0] be, input [31:0] d, output logic hit); logic [31:0] r; always_ff @(posedge clk) begin for (int i = 0; i < 4; i++) if (en && be[i]) r[8*i +: 8] <= d[8*i +: 8]; hit <= {r[7:0], r[15:8], r[23:16], r[31:24]} == 32'h12345678; end endmodule

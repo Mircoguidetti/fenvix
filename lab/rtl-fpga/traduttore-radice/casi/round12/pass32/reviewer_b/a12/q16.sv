@@ -1,0 +1,1 @@
+module q16(input clk, input [63:0] a,b, output logic [63:0] s, output logic c, output logic [127:0] m, output logic [31:0] h); always_ff @(posedge clk) begin {c,s}<=a+b; m<=128'(a)*b; h<=m[95:64]+$signed(m[7:0]); end endmodule

@@ -1,0 +1,1 @@
+module j13(input clk, input rst_n, input [3:0] a, output logic [3:0] y, z); logic [3:0] y2=4'hf; always_ff @(posedge clk or negedge rst_n) if(!rst_n) y2<=4'h3; else y2<=a; assign y=y2; always_ff @(posedge clk) z<=y2+z; initial z=y2; endmodule

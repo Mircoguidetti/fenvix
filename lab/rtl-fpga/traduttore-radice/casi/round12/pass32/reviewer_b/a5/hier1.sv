@@ -1,0 +1,2 @@
+module ctr #(parameter W=4)(input clk, en, output logic [W-1:0] q=0); logic [W-1:0] nx; assign nx=q+1; always_ff @(posedge clk) if(en) q<=nx; task automatic bump(input [W-1:0] k); q=q^k; endtask endmodule
+module hier1(input clk, en, input [3:0] a, output [3:0] y, output logic [3:0] z, output logic [7:0] w); ctr u(clk,en,y); ctr #(8) v(.clk,.en(~en),.q(w)); always_ff @(posedge clk) z<=u.nx^v.nx[7:4]^a; endmodule

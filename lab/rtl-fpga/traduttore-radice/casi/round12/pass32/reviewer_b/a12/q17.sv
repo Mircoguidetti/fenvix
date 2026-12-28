@@ -1,0 +1,1 @@
+module q17(input clk, input [3:0] a,b, output logic [4:0] s); wire [3:0] g=a&b,p=a^b; wire [4:0] c; assign c[0]=0; for(genvar i=0;i<4;i++) begin: k if(i<2) begin: lo assign c[i+1]=g[i]|p[i]&c[i]; end else begin: hi wire x=p[i]&k[i-1].t; wire t=g[i]; assign c[i+1]=t|(p[i]&c[i]); end wire t=g[i]^1'b0; end assign s={c[4],p^c[3:0]}; endmodule

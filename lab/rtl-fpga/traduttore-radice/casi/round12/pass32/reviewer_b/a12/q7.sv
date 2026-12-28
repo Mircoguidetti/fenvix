@@ -1,0 +1,1 @@
+module q7(input clk, input rst_n, input [3:0] req, output logic [3:0] g); logic [1:0] p; logic [7:0] dr; always_comb begin dr={req,req}>>p; g=0; priority case(1'b1) dr[0]:g=4'b1<<p; dr[1]:g=4'b1<<2'(p+1); dr[2]:g=4'b1<<2'(p+2); dr[3]:g=4'b1<<2'(p+3); default:; endcase end always_ff @(posedge clk or negedge rst_n) if(!rst_n) p<=0; else if(|g) p<=(g[0]?1:g[1]?2:g[2]?3:0); endmodule

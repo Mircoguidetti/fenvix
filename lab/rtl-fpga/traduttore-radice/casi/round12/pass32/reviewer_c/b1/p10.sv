@@ -1,0 +1,1 @@
+module t(input clk, input en, input [3:0] d, output logic [7:0] o); logic [3:0] w [2]; initial w[1] = 4'hd; assign w[0] = d; assign o = {w[1], w[0]}; endmodule

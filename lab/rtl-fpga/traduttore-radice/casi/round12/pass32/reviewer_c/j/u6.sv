@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] cnt, input [7:0] w, h, input [7:0] d, output logic [7:0] q); wire [15:0] last = w * h - 1; always_ff @(posedge clk) if (cnt == last) q <= d; else q <= d + 1; endmodule

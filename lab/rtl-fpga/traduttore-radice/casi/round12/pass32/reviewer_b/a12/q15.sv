@@ -1,0 +1,1 @@
+module q15(input clk, input [7:0] a, output logic [7:0] y, output logic v); logic [2:0] st; logic [7:0] sh; localparam logic [2:0] A=3'b001,B=3'b010,C=3'b100; initial st=A; always_ff @(posedge clk) case(1'b1) st[0]: begin sh<=a; st<=B; v<=0; end st[1]: begin sh<={sh[0],sh[7:1]}; if(sh[0]) st<=C; else st<=B; end st[2]: begin y<=sh; v<=1; st<=A; end endcase endmodule

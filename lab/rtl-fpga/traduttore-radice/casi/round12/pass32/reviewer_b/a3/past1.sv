@@ -1,0 +1,1 @@
+module past1(input clk, rst, input [3:0] d, output logic [3:0] a,b, output logic r,f,s); logic [3:0] q; always_ff @(posedge clk) begin q<=d; a<=$past(q,2); b<=$past(d); r<=$rose(q[0]); f<=$fell(d[1]); s<=$stable(q); end endmodule

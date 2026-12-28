@@ -1,0 +1,1 @@
+module gated2(input clk, scan, input [1:0] e, input [7:0] d, output logic [7:0] q0,q1); logic [1:0] l; for(genvar i=0;i<2;i++) begin: g always @(clk or e or scan) if(~clk) l[i]<=e[i]|scan; end wire c0=clk&l[0]; wire c1; and(c1,clk,l[1]); always @(posedge c0) q0<=d; always @(posedge c1) q1<=q0; endmodule

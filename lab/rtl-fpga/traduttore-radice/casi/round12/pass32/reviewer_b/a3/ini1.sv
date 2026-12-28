@@ -1,0 +1,2 @@
+module sub1(input logic e=1'b1, input logic [3:0] n=4'd9, output logic [3:0] q, output logic z); logic r=e; logic [3:0] k=n+1; always_ff @(posedge z) k<=k+1; assign q=k; assign z=e^r; endmodule
+module ini1(input clk, input a, input [3:0] b, output [3:0] q0,q1,q2, output z0,z1,z2); sub1 u0(.q(q0),.z(z0)); sub1 u1(.e(a),.n(b),.q(q1),.z(z1)); wire [3:0] t=b^4'h5; sub1 u2(.e(clk),.n(t),.q(q2),.z(z2)); endmodule

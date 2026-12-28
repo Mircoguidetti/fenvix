@@ -1,0 +1,1 @@
+module q9(input clk, input [7:0] a, input [2:0] sh, output logic [15:0] y, output logic [7:0] n); always_ff @(posedge clk) begin y<=a**2+(a<<sh); n<=-a>>>sh; if(a inside {[8'h10:8'h1f],8'b0101_????}) y<=16'(signed'(a)); end endmodule

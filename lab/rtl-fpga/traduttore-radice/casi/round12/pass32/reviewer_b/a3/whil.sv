@@ -1,0 +1,1 @@
+module whil(input clk, input [15:0] x, output logic [4:0] n, output logic [15:0] g, output logic [7:0] m); always_comb begin int j; j=0; n=0; while(j<16) begin if(x[j]) n++; j++; end end always_comb begin g=x; for(int i=3;i>=0;i--) g=g^(g>>(1<<i)); end always_ff @(posedge clk) begin int k; k=0; do begin if(x[k]) continue; m[k]<=x[k+8]; k++; end while(k<8 && !x[k]); end endmodule

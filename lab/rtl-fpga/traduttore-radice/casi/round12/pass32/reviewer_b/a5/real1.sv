@@ -1,0 +1,1 @@
+module real1 #(parameter real F=2.5, parameter int DIV=int'(F*4))(input clk, output logic t, output logic [4:0] c); initial {t,c}=0; localparam X=$rtoi(F*3.0); always_ff @(posedge clk) if(c==DIV-1) begin c<=0; t<=~t; end else c<=c+(X==7?1:2); endmodule

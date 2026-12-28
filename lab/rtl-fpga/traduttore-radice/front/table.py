@@ -62,7 +62,7 @@ def copied(line):
         x = int(v[-1], 16); base = 2 if re.search("'s?b", v) else 8; return v[:-1] + f"{(x + 1) % base if x < base else x - 1:x}"
     body = re.sub(r"localparam ([^=;()]*?)((?:\w+@? = " + NUMBER + r"\s*,\s*)+\w+@? = " + NUMBER + ");", lambda m: " ".join(f"localparam {m[1]}{z.strip()};" for z in m[2].split(",")), body)
     body = re.sub(r"localparam ((?:[a-z]\w*\s+)*(?:\[[^\]]*\]\s*)*)(\w+@?) = (" + NUMBER + ");", lambda m: got.append(m.groups()) or "", body).strip(); before = before.strip()
-    if not got or "assign e" not in body: return
+    if not got or "assign e" not in body or re.search(r"\bimport\b", body): return   # outside of the block, the constant would no longer hide the one that the block imports
     yield f"{before} ||| for (genvar gg = 0; gg < 2; gg++) begin : G {' '.join(f'localparam {t}{k} = gg ? {other(v)} : {v};' for t, k, v in got)} logic [15:0] y; wire [15:0] e; {body} end assign y = G[0].y; assign e = G[0].e;"
     ports = ", ".join(f"input {w} {x}" for x, w in WIDE.items()); names = ", ".join(WIDE)
     yield (f"{before} module q@ #({', '.join(f'parameter {t}{k} = {v}' for t, k, v in got)})({ports}, output logic [15:0] y, output [15:0] e); {body} endmodule ||| logic [15:0] y2; wire [15:0] e2; "

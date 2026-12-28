@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, input [4:0] sh, input [31:0] d, output logic [31:0] q); wire [31:0] m = a >> sh; wire [31:0] n = $signed(a) >>> sh; always_ff @(posedge clk) if (m == 32'h1234) q <= d; else if (n == 32'hfffffabc) q <= ~d; endmodule

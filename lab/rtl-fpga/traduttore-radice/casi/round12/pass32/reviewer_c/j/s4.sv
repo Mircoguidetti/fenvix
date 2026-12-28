@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, b, input [3:0] be, input [7:0] d, output logic [7:0] q); wire [31:0] m = {{8{be[3]}}, {8{be[2]}}, {8{be[1]}}, {8{be[0]}}}; wire [31:0] p = (a & m) | (b & ~m); always_ff @(posedge clk) if (p == 32'h12345678) q <= d; else q <= d + 1; endmodule

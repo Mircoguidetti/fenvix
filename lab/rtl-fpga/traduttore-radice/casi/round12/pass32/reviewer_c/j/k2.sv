@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] rs1, input [11:0] imm, input [31:0] d, output logic [31:0] q); wire [31:0] ad = rs1 + {{20{imm[11]}}, imm}; logic [31:0] r; always_ff @(posedge clk) begin r <= ad; if (r[31:16] == 16'h1001 && r[15:12] == 4'h3) q <= d; end endmodule

@@ -1,0 +1,2 @@
+package cp; class util #(parameter int N=8); static function logic [N-1:0] g2b(logic [N-1:0] g); logic [N-1:0] r; r[N-1]=g[N-1]; for(int i=N-2;i>=0;i--) r[i]=r[i+1]^g[i]; return r; endfunction typedef logic [N:0] ext_t; endclass endpackage
+module cls(input clk, input [11:0] a, output logic [11:0] y, output cp::util#(4)::ext_t z); always_ff @(posedge clk) begin y<=cp::util#(12)::g2b(a); z<=cp::util#(4)::g2b(a[3:0])+5'd9; end endmodule

@@ -85,7 +85,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     try: net, fnx = translation(False, True)
     except tree.Stop as e: return "stop", str(e)
     except RecursionError: return "stop", DEEP
-    mistake = spoil(fnx) if spoil else ""; outside = {net.port(n): x for n, x in given.items()}   # also those that the translation has not kept as clocks
+    net.asked(fnx); mistake = spoil(fnx) if spoil else ""; outside = {net.port(n): x for n, x in given.items()}   # also those that the translation has not kept as clocks
     ref = bench.Reference(folder, net, fnx, outside, CACHE); resets = {net.port(n) for n in resets or ()}
     if sum(m["profondita"] for m in fnx.mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
 

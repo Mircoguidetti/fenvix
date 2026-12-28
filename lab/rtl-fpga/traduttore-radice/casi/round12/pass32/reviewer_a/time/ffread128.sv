@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] op, input [127:0] a, output logic [127:0] y, output logic p); always @(posedge clk) begin p = 0; for (int i = 0; i < 128; i++) begin case (op) 0: y[i] = a[i]; 1: y[i] = !a[i]; 2: y[i] = q(a[i], i); 3: y[i] = 1; endcase p = p ^ y[i]; end end function q(input x, input int i); q = x ^ i[0]; endfunction endmodule

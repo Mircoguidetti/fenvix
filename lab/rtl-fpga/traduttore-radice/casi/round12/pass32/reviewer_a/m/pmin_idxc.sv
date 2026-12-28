@@ -1,0 +1,1 @@
+module t(input clk, input c, input [2:0] n, input [21:0] f, output [3:0] y);  function automatic [3:0] f2(input [2:0] n); if (c) f2 = f[n+20 -: 4]; else f2 = c ? f[n+20 -: 4] : 4'd9; endfunction assign y = f2(n); endmodule

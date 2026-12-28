@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, b, input rst, input [7:0] d, output logic [7:0] q); logic [31:0] acc; always_ff @(posedge clk) begin if (rst) acc <= 0; else acc <= acc + a * b; if (acc >= 32'hfffffff0) q <= d; else q <= d + 1; end endmodule

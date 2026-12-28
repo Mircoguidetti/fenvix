@@ -1,0 +1,1 @@
+module q14(input clk, input [2:0] s, input [7:0] a, output logic [7:0] y); logic [7:0] t[3]; always_comb begin t='{default:a}; case(s) 0,1:t[s]=8'h1; 2:t[2]++; 3:t[1]-=a>>1; 4: {t[0],t[1]}=16'habcd; endcase y=t[0]^t[1]^t[2]; end endmodule

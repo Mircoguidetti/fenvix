@@ -1,0 +1,1 @@
+module j16(input clk, output logic [7:0] q, r); integer k; reg [7:0] lut [0:255]; initial begin for(k=0;k<256;k=k+1) lut[k]=(k*k)>>4; q=0; r=lut[17]; end always @(posedge clk) begin q<=lut[q]+8'd7; r<=r+lut[r^q]; end endmodule

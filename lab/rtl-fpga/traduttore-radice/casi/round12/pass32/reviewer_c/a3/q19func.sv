@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [7:0] o); wire [7:0] w = a & ~a; function automatic logic [7:0] f(input logic [7:0] x); if (x > 3) return 1; return x + 2; endfunction always @(w) o = f(a); endmodule

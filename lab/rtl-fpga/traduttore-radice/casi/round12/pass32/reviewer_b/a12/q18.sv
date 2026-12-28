@@ -1,0 +1,1 @@
+module q18(input clk, rst, input [7:0] d, output logic [7:0] q); logic rs; always_ff @(posedge clk) rs<=rst; wire ar=rst|rs; logic [7:0] c; always_ff @(posedge clk or posedge ar) if(ar) c<=8'h7; else c<=c+d; always_ff @(negedge clk or posedge ar) if(ar) q<=0; else q<=c; endmodule

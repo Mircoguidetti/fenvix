@@ -1,0 +1,1 @@
+module strings #(parameter MODE="FAST", parameter [8*4-1:0] N="ABCD")(input clk, input [7:0] a, output logic [7:0] y, output [7:0] c); generate if(MODE=="FAST") always @(posedge clk) y<=a; else always @(posedge clk) y<=~a; endgenerate assign c=N[15:8]^a; endmodule

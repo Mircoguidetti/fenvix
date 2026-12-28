@@ -1,0 +1,3 @@
+module cam #(parameter N=64,T=20,P=20)(input clk, rst_n, input we, input [5:0] wi, input [T-1:0] wt, input [P-1:0] wp, input [7:0] was, input wg, input [T-1:0] lt, input [7:0] as, output logic hit, multi, output logic [P-1:0] pp, input fl);
+ typedef struct packed {logic v,g; logic [7:0] as; logic [T-1:0] t; logic [P-1:0] p;} e_t; e_t e[N]; logic [N-1:0] m; always_comb for(int i=0;i<N;i++) m[i]=e[i].v&&(e[i].g||e[i].as==as)&&e[i].t==lt; always_comb begin pp='0; for(int i=0;i<N;i++) pp|=e[i].p&{P{m[i]}}; end assign hit=|m, multi=|(m&(m-1));
+ always_ff @(posedge clk or negedge rst_n) if(!rst_n) for(int i=0;i<N;i++) e[i]<='0; else if(fl) for(int i=0;i<N;i++) begin if(!e[i].g) e[i].v<=0; end else if(we) e[wi]<='{1'b1,wg,was,wt,wp}; endmodule

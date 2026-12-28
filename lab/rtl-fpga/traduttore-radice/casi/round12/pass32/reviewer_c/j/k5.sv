@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, b, input [31:0] d, output logic [31:0] q); wire [32:0] s = {1'b0, a} + {1'b0, b}; always_ff @(posedge clk) if (s[32:1] == 32'h9abcdef0) q <= d; else if (s[32] && s[31:0] == 0) q <= ~d; endmodule

@@ -1,0 +1,4 @@
+interface st_if #(parameter W=8)(input clk); logic v, r; logic [W-1:0] d; modport src(output v,d,input r); modport dst(input v,d,output r); modport tap(input .hs(v&r), input d); endinterface
+module stg #(parameter int K=1)(input clk, st_if.dst i, st_if.src o); logic f=0; logic [7:0] b=0; assign i.r=!f|o.r; assign o.v=f; assign o.d=b; always_ff @(posedge clk) if(i.r) begin f<=i.v; b<=i.d+K; end endmodule
+module tapm(input clk, st_if.tap t[1:0], output logic [7:0] n); initial n=0; always_ff @(posedge clk) n<=n+t[0].hs+{t[1].hs,1'b0}+t[1].d[0]; endmodule
+module ifarr(input clk, input v, r, input [7:0] d, output ov, or_, output [7:0] od, n); st_if s[4](.clk); assign s[0].v=v, s[0].d=d, or_=s[0].r; for(genvar g=0;g<3;g++) stg #(g*2+1) u(.clk,.i(s[g]),.o(s[g+1])); assign ov=s[3].v, od=s[3].d, s[3].r=r; tapm t(.clk,.t(s[1:2]),.n); endmodule

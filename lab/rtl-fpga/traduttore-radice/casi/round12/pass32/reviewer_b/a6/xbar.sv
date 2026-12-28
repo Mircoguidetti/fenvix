@@ -1,0 +1,4 @@
+module xbar #(parameter N=16,W=32)(input clk, rst_n, input [N-1:0] v, input [N-1:0][3:0] dst, input [N-1:0][W-1:0] d, output logic [N-1:0] rdy, output logic [N-1:0] ov, output logic [N-1:0][W-1:0] od, input [N-1:0] ordy);
+ logic [N-1:0][3:0] ptr; logic [N-1:0][N-1:0] g; always_comb begin g='0; for(int o=0;o<N;o++) begin automatic logic f=0; for(int k=0;k<N;k++) begin automatic int i=(k+ptr[o])%N; if(!f && v[i] && dst[i]==o) begin g[o][i]=1; f=1; end end end end
+ always_comb begin rdy='0; for(int o=0;o<N;o++) for(int i=0;i<N;i++) if(g[o][i]&&(ordy[o]|~ov[o])) rdy[i]=1; end
+ always_ff @(posedge clk or negedge rst_n) if(!rst_n) begin ov<=0; ptr<='0; od<='0; end else for(int o=0;o<N;o++) if(ordy[o]|~ov[o]) begin ov[o]<=|g[o]; for(int i=0;i<N;i++) if(g[o][i]) begin od[o]<=d[i]; ptr[o]<=i+1; end end endmodule

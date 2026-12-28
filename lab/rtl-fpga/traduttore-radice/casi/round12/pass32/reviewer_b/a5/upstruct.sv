@@ -1,0 +1,1 @@
+module upstruct(input clk, input [7:0] a, input [1:0] i, output logic [7:0] y, output logic e); typedef struct {logic [7:0] x; logic v;} t; t r[4]; t c; initial foreach(r[k]) r[k]='{x:k,v:0}; always_ff @(posedge clk) begin r[i]<='{x:a,v:1}; c<=r[i+1]; y<=c.x; e<=c.v; end endmodule

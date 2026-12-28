@@ -1,0 +1,1 @@
+module iff1(input clk, input en, a, input [7:0] d, output logic [7:0] q,r,t); logic g; always_latch if(!clk) g=en; always_ff @(posedge clk iff g) q<=q+d; always @(posedge clk iff en or negedge a) if(!a) r<=0; else r<=r+1; always @(clk iff a) t<=d; endmodule

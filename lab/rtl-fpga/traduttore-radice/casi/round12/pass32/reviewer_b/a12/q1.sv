@@ -1,0 +1,1 @@
+module q1(input clk, input [-4:3] a, input [0:15] b, input signed [3:0] i, output logic [-4:3] y, output logic [0:3] z, output logic o); always_ff @(posedge clk) begin y[i]<=a[-i]; z<=b[{1'b0,i[2:0]}+:4]; o<=b[15-i[2:0]]; if(i==-3) y[-4:-1]<=a[0:3]; end endmodule

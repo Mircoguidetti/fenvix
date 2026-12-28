@@ -1,0 +1,1 @@
+module stream1(input clk, input [31:0] a, input [6:0] b, output logic [31:0] y, z, output logic [6:0] r, output logic [38:0] c); always_ff @(posedge clk) begin y<={<<8{a}}; z<={<<{a}}; r<={<<{b}}; c<={<<4{a,b}}; {>>{z[3:0]}}<={a[0],b[2:0]}; end endmodule

@@ -110,6 +110,7 @@ class Runner:
         self.after = {}       # {variable read here: {those that had already been written with = at that moment: self.moves then}}
         self.moves, self.last = 0, {}   # how many times this process has written (not self.steps, that has a limit); {variable: self.moves at its last =}
         self.placed = set()   # arrays with an element written with <= at a position that changes: the rest of the element is the one of that moment
+        self.touched = {}     # {variable: which nodes come from its old value}
         self.settled = None   # see Netlist.settled
         self.jumped, self.halfway = set(), set()   # halfway: variables read when only some paths had written them
         self.elsewhere = set()   # read here, and written before in the text, but on another path
@@ -409,6 +410,10 @@ class Runner:
         def leaf(x, w, signed):
             v = known.get(x["loc"]); return v if v is None or not signed or v[1] < 1 << w - 1 else (v[0] - (1 << w), v[1] - (1 << w)) if v[0] >= 1 << w - 1 else None
         for w, always in standard.fitting(self.tree, n["loc"], standard.number(index), leaf, tuple(sorted(known.items())), standard.outline(self.tree, n)):
+            if here and (bits := standard.signed_bits(self.tree, n["loc"])):   # a field with a sign (`m[f.i]`): it has no bits that are cut, and what is less than 0 is not there for the standard
+                a = self.expr(here, st) if here["type"] == "VARREF" and bits == (low := standard.number(index["lsbp"][0]), bits[1]) else None
+                if a and low + bits[1] <= g.width(a) and g.within(st.path, g.extract(a, low, bits[1]))[1] < 1 << min(w, bits[1] - 1): continue
+                places.add(place(n)); return
             if here and not always and standard.number(index["lsbp"][0]) == 0 and standard.intact(self.tree, n["loc"], here):   # Verilator may have simplified what it cuts (`4 + x` is x for an array of 4), and nothing of it is left to look at
                 a = self.expr(here, st)
                 if g.width(a) <= w or g.never(g.both(st.path, g.true(g.extract(a, w, g.width(a) - w)))) or g.within(st.path, a)[1] < 1 << w: continue
@@ -434,10 +439,12 @@ class Runner:
                 if k["type"] == "ADD" and not any(y["type"] in ("CCALL", "EXPRSTMT", "SAMPLED") for y in walk(k)): low = self.expr(k["rhsp"][0], st); base, w = 0, g.width(low)
                 elif g.value(at) is not None: continue
                 else: places.add(place(n)); return
+            if (self.width(n) != many or n["fromp"][0]["type"] in ("SHIFTL", "ADD", "SUB", "MUL")) and g.value(at) is not None and g.value(at) < base: continue   # not the field, but the bits of an index of it: Verilator gives them the same place
             last = base + whole - many; bad = g.const(0, 1)
             if base and g.lowest(low) < base: bad = g.op("ult", 1, [low, g.const(base, w)]) if base >> w == 0 else g.const(1, 1)
             if g.highest(low) > last: bad = g.either(bad, g.op("ugt", 1, [low, g.const(last, w)]))
-            if not g.never(g.both(self.here(st) if what == "read" else st.path, bad)): places.add(place(n)); return
+            here = self.here(st) if what == "read" else st.path; ends = g.within(here, low)
+            if not (base <= ends[0] and ends[1] <= last or g.never(g.both(here, bad))): places.add(place(n)); return
             if low == at and len(found) == 1: inside = base, base + whole
         return inside
 
@@ -472,7 +479,7 @@ class Runner:
         g, now = self.g, st.now[var]; w = min(w, g.width(now) - low)
         if w <= 0 or low == 0 and w == g.width(now) or g.value(now) is not None: return
         part = g.extract(now, low, w); mine = lambda i: g.nodes[i][0] == "ref" and g.nodes[i][3][0] == var   # noqa: E731
-        if not mine(part) and any(mine(i) for i in g.support(part)) and (x := self.settled(var, part, low)) is not None: st.now[var] = g.insert(now, x, low)
+        if not mine(part) and g.touches(part, mine, self.touched.setdefault(var, {})) and (x := self.settled(var, part, low)) is not None: st.now[var] = g.insert(now, x, low)
 
     def first_match(self, n, st):
         """number of the first pair (mask, bits) of a constant table with value & mask == bits (AstMatchMasked::fold); the last one always matches"""

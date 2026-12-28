@@ -41,11 +41,15 @@ def equal(a, b):
     return low
 
 
+DECIDED = {"eq", "ne", "ult", "ule", "ugt", "uge", "slt", "sle", "sgt", "sge", "and", "or"}
+
+
 class Graph:
     room = None   # how many nodes, besides constants, may still be made: only inside of `inner`
 
     def __init__(self):
         self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps = {}, 0, {}, {}; self.leaves, self.ranges, self.known, self.surely, self.abouts = {}, {}, {}, {}, {}
+        self.folded = {}   # the comparisons, and the conditions that go together, that turned out to be always the same
         self.holding, self.held = bytearray(), False   # for each node, 1 if one of its leaves is the old value of a latch ("held")
 
     def make(self, op, w, args=(), numbers=()):
@@ -69,6 +73,11 @@ class Graph:
 
     def op(self, op, w, args, numbers=()):
         """a node of FNX-IR, written in its simplest form"""
+        r = self.simplest(op, w, args, numbers)
+        if w == 1 and op in DECIDED and self.nodes[r][0] == "const" and (known := sum(self.nodes[a][0] == "const" for a in args)) < (1 if op in ("and", "or") else 2): self.folded[op, tuple(args)] = None
+        return r
+
+    def simplest(self, op, w, args, numbers=()):
         values = [self.value(a) for a in args]
         if None not in values:
             return self.const(OPS[op][2](w, [self.width(a) for a in args], values, list(numbers)), w)
@@ -380,9 +389,15 @@ class Graph:
         seen = set(); leaves = tuple(sorted(self.support(node, seen))); places, bits = self.spread(leaves)
         return None if bits > TRIED or any(self.nodes[i][0] in ("memr", "aref", "sampled") for i in seen) else (leaves, places, bits)
 
+    def hopeless(self, node, deep=4):
+        """True if what is known already is enough to say that a 1 bit node is surely 0: a condition of a path is often made of others that `never` has looked at, and of something that has too many leaves to be tried"""
+        op, _, args, _ = self.nodes[node]
+        return self.value(node) == 0 or self.nevers.get(node, False) or deep > 0 and op in ("and", "or") and (any if op == "and" else all)(self.hopeless(a, deep - 1) for a in args)
+
     def never(self, node):
         """True if a 1 bit node is surely 0: all the values of its leaves are tried, when they are few"""
         if self.value(node) is not None: return self.value(node) == 0
+        if node not in self.nevers and self.hopeless(node): self.nevers[node] = True
         if node not in self.nevers:
             few = self.few(node); self.nevers[node] = few is not None
             if few:

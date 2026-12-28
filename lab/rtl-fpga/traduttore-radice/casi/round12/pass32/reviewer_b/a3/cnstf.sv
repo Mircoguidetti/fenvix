@@ -1,0 +1,1 @@
+module cnstf #(parameter N=37)(input clk, input [clog(N)-1:0] a, output logic [clog(N*3)-1:0] y); function integer clog(input integer v); begin v=v-1; for(clog=0;v>0;clog=clog+1) v=v>>1; end endfunction localparam [N-1:0] M=mk(3); function [N-1:0] mk(input integer s); integer i; for(i=0;i<N;i=i+1) mk[i]=(i%s)==0; endfunction always @(posedge clk) y<=M[a]?a*3:a; endmodule

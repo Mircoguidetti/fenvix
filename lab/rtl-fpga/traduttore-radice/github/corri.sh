@@ -32,6 +32,7 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == graph ]]; then python3 -I "$RADICE/front/test_graph.py" "$modo" "$(( quanti + $1 * modo ))" || esito=1; continue; fi
   if [[ "$elenco" == regress ]]; then python3 -I "$RADICE/front/regress.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == past ]]; then python3 -I "$RADICE/front/past_end.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
+  if [[ "$elenco" == blind || "$elenco" == starts ]]; then python3 -I "$RADICE/front/$elenco.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == scale ]]; then python3 -I "$RADICE/front/scale.py" "$1/$2" 2 || esito=1; continue; fi
   if [[ "$elenco" == mutants ]]; then python3 -I "$RADICE/front/mutants.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == variants ]]; then python3 -I "$RADICE/front/variants.py" "$1/$2" 4 || esito=1; continue; fi

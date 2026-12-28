@@ -1,0 +1,1 @@
+module t(input clk, input [23:0][7:0] d, output reg [23:0][7:0] q); logic [23:0][7:0] v; always_comb begin logic [7:0] x; v = d; for (int i = 0; i < 24; i++) for (int j = 0; j < 23; j++) if (v[j] > v[j+1]) begin x = v[j]; v[j] = v[j+1]; v[j+1] = x; end end always_ff @(posedge clk) q <= v; endmodule

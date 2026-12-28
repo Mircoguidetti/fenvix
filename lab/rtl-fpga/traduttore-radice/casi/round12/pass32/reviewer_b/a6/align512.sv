@@ -1,0 +1,1 @@
+module align512(input clk, input [511:0] d, input [5:0] o, input [63:0] st, input v, output logic [511:0] q, output logic [63:0] k); logic [511:0] h; logic [1023:0] t; always_comb begin t={d,h}>>(o*8); end always_ff @(posedge clk) if(v) begin h<=d; for(int i=0;i<64;i++) if(st[i]) q[i*8+:8]<=t[i*8+:8]; k<=(st<<o)|(st>>(64-o)); end endmodule

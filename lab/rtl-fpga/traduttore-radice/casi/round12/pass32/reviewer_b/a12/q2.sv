@@ -1,0 +1,1 @@
+module q2(input clk, input [2:0][0:3][7:0] m, input [1:0] i,j, input signed [69:0] w, input signed [6:0] k, output logic [7:0] y, output logic l,g, output logic signed [69:0] d, r); always_ff @(posedge clk) begin y<=i<3?m[i][j]:8'hee; l<=w<k; g<=w*k>w; d<=k!=0?w/k:'0; r<=k!=0?w%k:'1; end endmodule

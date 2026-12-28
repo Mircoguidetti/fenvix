@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [7:0] w, h, input [7:0] d, output logic [7:0] q, output logic [15:0] c); always_ff @(posedge clk) if (rst) c <= 0; else if (c == w * h - 16'd1) begin c <= 0; q <= d; end else c <= c + 1; endmodule

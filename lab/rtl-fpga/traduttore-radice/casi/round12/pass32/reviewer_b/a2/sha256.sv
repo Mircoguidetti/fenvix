@@ -1,0 +1,9 @@
+module sha256(input logic clk, rst, init, input logic [511:0] blk, output logic [255:0] dig, output logic rdy);
+localparam logic [31:0] K [0:63] = '{32'h9cfc8652,32'hcfbf3360,32'hc9d488b1,32'hfc241d0b,32'hc2216b02,32'hda45e18a,32'h31f51707,32'hce5b2a92,32'h3d4882a5,32'hd17e4497,32'h66934036,32'hbd685167,32'hcda6c6fd,32'h3a0b9965,32'h332dd331,32'h8483f8b8,32'h7e26f36a,32'h5b06258e,32'hbb2313f5,32'h076b3e36,32'hfd56a926,32'h0726e25c,32'hca44eb86,32'h4787f93b,32'h78e4b98d,32'h42594052,32'h3192b704,32'hb1491e24,32'h9aea6429,32'hf4de2c08,32'h5822cb77,32'h727d8349,32'hcefe2a1f,32'hefe09f07,32'hb91ee9e5,32'hfcf00fec,32'h597a1ecf,32'hf47aebdd,32'hf979d04a,32'h5d58c705,32'h149e259b,32'h38703800,32'h1a26f889,32'h3a12917c,32'h78572976,32'h325b55dd,32'h5675f6ad,32'h3451d013,32'h7b8f2ab5,32'h9fc2d0a1,32'hfc394724,32'he67a9b75,32'h9c3a23cd,32'hd726c86b,32'h007d1034,32'h7abec539,32'he8c14743,32'ha72991b9,32'h5810d60e,32'hccb573d9,32'ha4a45eff,32'h15b40aeb,32'hd5ab8b4d,32'ha91c2439};
+function automatic logic [31:0] rr(logic [31:0] x, int n); return (x>>n)|(x<<(32-n)); endfunction
+logic [31:0] w[16]; logic [31:0] h[8], v[8]; logic [6:0] t; logic [31:0] t1,t2,nw;
+always_comb begin t1=v[7]+(rr(v[4],6)^rr(v[4],11)^rr(v[4],25))+((v[4]&v[5])^(~v[4]&v[6]))+K[t[5:0]]+w[0]; t2=(rr(v[0],2)^rr(v[0],13)^rr(v[0],22))+((v[0]&v[1])^(v[0]&v[2])^(v[1]&v[2])); nw=(rr(w[14],17)^rr(w[14],19)^(w[14]>>10))+w[9]+(rr(w[1],7)^rr(w[1],18)^(w[1]>>3))+w[0]; end
+always_ff @(posedge clk) if(rst) begin h<='{32'h6a09e667,32'hbb67ae85,32'h3c6ef372,32'ha54ff53a,32'h510e527f,32'h9b05688c,32'h1f83d9ab,32'h5be0cd19}; t<=64; rdy<=1; end
+else if(init&&rdy) begin rdy<=0; t<=0; v<=h; for(int i=0;i<16;i++) w[i]<=blk[511-32*i-:32]; end else if(!rdy) begin if(t<64) begin t<=t+1; v<='{t1+t2,v[0],v[1],v[2],v[3]+t1,v[4],v[5],v[6]}; w[0:14]<=w[1:15]; w[15]<=nw; end else begin rdy<=1; foreach(h[i]) h[i]<=h[i]+v[i]; end end
+always_comb for(int i=0;i<8;i++) dig[255-32*i-:32]=h[i];
+endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] op, input [511:0] a, b, output logic [511:0] y); reg c; always @(posedge clk) begin c = op[0]; case (op) 0, 1: for (int i = 0; i < 512; i++) begin y[i] = a[i] ^ b[i] ^ op[0] ^ c; c = (a[i] & (b[i] ^ op[0])) | (c & (a[i] | (b[i] ^ op[0]))); end 2: y = a & b; 3: y = a | b; endcase end endmodule

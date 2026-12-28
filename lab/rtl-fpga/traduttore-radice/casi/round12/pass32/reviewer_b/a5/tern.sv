@@ -1,0 +1,1 @@
+module tern(input clk, input [1:0] s, input [7:0] a,b, input signed [7:0] c, output logic [15:0] y, output logic signed [9:0] z); always_comb y = s==0?a+b: s==1? {a,b}: s==2? c : 'h1ff; always_ff @(posedge clk) z<= s[0]? c : s[1] ? c>>>1 : -c; endmodule

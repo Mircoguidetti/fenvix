@@ -1,0 +1,1 @@
+module ini2(input clk, input [7:0] a, output logic [7:0] y, output logic [15:0] v, w); initial v=16'h1234; assign v[7:0]=a; always_ff @(posedge clk) w<=v+w; initial begin w=v; y=v[15:8]; end always @(negedge clk) y<=y+v[15:8]; endmodule

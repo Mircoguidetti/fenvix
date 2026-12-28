@@ -1,0 +1,1 @@
+module q5(input clk, input [15:0] x, output logic [4:0] p, output logic o1,o0,u, output logic [15:0] r, output logic [3:0] lg); always_comb begin p=$countones(x); o1=$onehot(x); o0=$onehot0(x); u=$isunknown(x); {<<4{r}}=x; lg=$clog2(x); end endmodule

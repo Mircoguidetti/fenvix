@@ -1,0 +1,1 @@
+module final1(input clk, input a, output logic q); wire #1 w=a; always_ff @(posedge clk) q<= #2 w; final $display("x"); initial $timeformat(-9); property p; @(posedge clk) disable iff(!a) a|=>q; endproperty cover property(p); endmodule

@@ -1,0 +1,1 @@
+module rom(input clk, input [3:0] a, output logic [11:0] q, output [7:0] w); logic [11:0] m[16]; initial begin for(int i=0;i<16;i++) m[i]=i*i+3; m[5]=12'habc; end always_ff @(posedge clk) q<=m[a]; localparam [7:0] T[4]='{1,2,4,8}; assign w=T[a[1:0]]; endmodule

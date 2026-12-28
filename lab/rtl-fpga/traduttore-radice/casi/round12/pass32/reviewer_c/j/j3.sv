@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, b, output logic signed [15:0] q); wire signed [31:0] p = $signed(a) * $signed(b); always_ff @(posedge clk) q <= p >= 32'sh3fff8000 ? 16'sh7fff : p[30:15]; endmodule

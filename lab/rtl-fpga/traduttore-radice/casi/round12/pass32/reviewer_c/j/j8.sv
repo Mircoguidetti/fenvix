@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, b, output logic [1:0] o); wire [31:0] x = a & b; wire [31:0] y = a | b; always_ff @(posedge clk) begin o[0] <= x == 32'hffffffff; o[1] <= y == 32'h0000ff00; end endmodule

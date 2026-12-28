@@ -1,0 +1,1 @@
+module wide1(input clk, input [129:0] a,b, input [7:0] s, output logic [129:0] y, output logic [259:0] p, output logic lt, output logic signed [129:0] sr); always_ff @(posedge clk) begin y<=(a+b)>>s; p<=a*b; lt<=$signed(a)<$signed(b); sr<=$signed(a)>>>s; end endmodule

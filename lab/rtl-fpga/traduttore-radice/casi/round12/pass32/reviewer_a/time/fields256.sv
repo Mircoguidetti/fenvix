@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] op, input [31:0][7:0] a, output logic [31:0][7:0] y); always_comb for (int i = 0; i < 32; i++) begin case (op) 0: y[i] = a[i]; 1: y[i] = a[31-i]; 2: y[i] = i ? y[i-1] + a[i] : a[0]; 3: y[i] = 1; endcase end endmodule

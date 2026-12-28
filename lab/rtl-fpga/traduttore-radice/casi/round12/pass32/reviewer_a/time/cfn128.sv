@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, output [127:0] y); function automatic int f(int m); f = 0; for (int i = 0; i < 32; i++) case ((m >> i) & 3) 0: f = f + 1; 1: f = f ^ i; default: f = f + 2; endcase endfunction for (genvar g = 0; g < 128; g++) begin localparam int P = f(g); assign y[g] = a[P % 16]; end endmodule

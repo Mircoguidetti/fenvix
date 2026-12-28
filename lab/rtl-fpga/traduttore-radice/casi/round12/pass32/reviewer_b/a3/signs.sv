@@ -1,0 +1,1 @@
+module signs(input clk, input signed [7:0] a, input [3:0] b, input signed [3:0] c, output logic signed [15:0] y0,y1,y2,y3, output logic l0,l1,l2); always_ff @(posedge clk) begin y0<=a*c; y1<=a*b; y2<=a/c; y3<={a}>>>1; l0<=a<c; l1<=a<b; l2<=-1<b; if(a%c>0) y0<=a**2; end endmodule

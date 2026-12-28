@@ -1,0 +1,1 @@
+module t(input [1:0] op, input c, input [7:0] a, output logic [2:0] o, k); always_comb begin case (op) 0: o = 1; 1: o = 2; 2: o = 4; 3: o = a[2:0]; endcase k = 0; if (c) o[0] = 1;  if (a[7]) k = o; end  endmodule

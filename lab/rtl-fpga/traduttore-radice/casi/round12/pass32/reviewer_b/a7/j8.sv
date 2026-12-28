@@ -1,0 +1,1 @@
+module j8(input clk, input [1:0] a, output logic [3:0] n, output logic [7:0] q); function automatic [7:0] init(input int k); init=k*3+1; endfunction logic [7:0] m[4]; initial for(int i=0;i<4;i++) m[i]=init(i); initial n=m[2][3:0]; always_ff @(posedge clk) begin m[a]<=m[a]+1; n<=n+m[a][0]; q<=m[a]; end endmodule

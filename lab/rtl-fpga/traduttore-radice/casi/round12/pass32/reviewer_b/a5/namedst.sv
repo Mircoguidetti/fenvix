@@ -1,0 +1,1 @@
+module namedst(input clk, input [7:0] a, output logic [7:0] y, z); always_ff @(posedge clk) begin: b static logic [7:0] h=8'h11; logic [7:0] k; h=h+a; k=h>>1; y<=k; begin: c static int n; n++; z<=n[7:0]^h; end end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] op, input [1023:0] a, output logic [1023:0] y); always @(posedge clk) for (int i = 0; i < 1024; i++) begin case (op) 0: y[i] = a[i]; 1: y[i] = !a[i]; 2: y[i] = i ? y[i-1] ^ a[i] : a[0]; 3: y[i] = 1; endcase end endmodule

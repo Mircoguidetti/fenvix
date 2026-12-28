@@ -1,0 +1,1 @@
+module q11(input clk, input [31:0] d, input [1:0] sz, input [1:0] of, output logic [31:0] q, output logic e); always_comb begin e=0; unique case({sz,of}) inside 4'b00??: q={24'b0,d[of*8+:8]}; 4'b010?,4'b0110: q=32'(d[of[1]*16+:16]); 4'b1000: q=d; default: begin q='0; e=1; end endcase end endmodule

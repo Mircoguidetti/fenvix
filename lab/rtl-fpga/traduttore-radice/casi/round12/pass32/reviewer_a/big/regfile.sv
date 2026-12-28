@@ -1,0 +1,1 @@
+module t(input clk, input [6:0] r1, r2, w, input we, input [31:0] d, output [31:0] a, b); reg [31:0] m [0:127]; always_ff @(posedge clk) if (we) m[w] <= d; always_ff @(posedge clk) if (d[0]) for (int i = 0; i < 128; i++) m[i] <= m[i] + 1; assign a = m[r1]; assign b = m[r2]; endmodule

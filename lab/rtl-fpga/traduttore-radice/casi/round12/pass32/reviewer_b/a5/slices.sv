@@ -1,0 +1,1 @@
+module slices(input clk, input [31:0] a, input [2:0] n, output logic [31:0] y, output logic [7:0] b, output logic [3:0] c); logic [1:0][1:0][7:0] m; assign m=a; always_ff @(posedge clk) begin b<=m[n[0]][n[1]]; c<=m[n[0]][n[1]][n[2]*4+:4]; y[n*4+:4]<=a[31-n*4-:4]; y[31-:2]<=m[1][1][7:6]; end endmodule

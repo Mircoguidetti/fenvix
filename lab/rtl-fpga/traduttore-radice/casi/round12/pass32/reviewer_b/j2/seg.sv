@@ -1,0 +1,1 @@
+module seg(input clk, input [15:0] sel, input [15:0] off, input we, input [7:0] d, output reg [7:0] r, output hit); assign hit={sel,off}==32'hB800_03DA; always @(posedge clk) if(we&&hit) r<=d; endmodule

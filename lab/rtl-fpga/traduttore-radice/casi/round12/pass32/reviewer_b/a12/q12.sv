@@ -1,0 +1,1 @@
+module q12 #(parameter int N=3, parameter int unsigned M[N]='{3,5,7})(input clk, input [7:0] a, output logic [N-1:0] h, output logic [7:0] s); for(genvar i=0;i<N;i++) assign h[i]=(a%M[i])==0; always_comb begin s=0; foreach(M[k]) s+=a/M[k]; end endmodule

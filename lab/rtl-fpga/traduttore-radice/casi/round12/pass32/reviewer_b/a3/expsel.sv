@@ -1,0 +1,1 @@
+module expsel(input clk, input [2:0] i, input [7:0] v, output logic [0:7] q, output logic [15:8] r, output logic [3:0] w); always_ff @(posedge clk) begin q[i]<=v[~i]; q[i+:1]<=v[0]; r[{1'b1,i}]<=v[i]; w<=v[i -:4]; end endmodule

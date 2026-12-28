@@ -1,0 +1,1 @@
+module t(input [7:0] a, b, input c, output logic [3:0] o); logic [1:0][3:0] z; always_comb begin case (b[1:0]) 0: z[0] = a[3:0]; 1: z[0] = b[3:0]; 2: z[0] = 5; 3: z[0] = ~a[7:4]; endcase case (c) 0: z[1] = z[0]; 1: z[1] = 3; endcase if (z[1][0]) z[1][2] = 1; end assign o = z[1]; endmodule

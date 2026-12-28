@@ -1,0 +1,1 @@
+module rfrst #(parameter N=128,W=64)(input clk,rst_n, input we, input [6:0] wa,ra,rb, input [W-1:0] wd, input [7:0] be, output [W-1:0] a,b); logic [W-1:0] r[N]; always_ff @(posedge clk or negedge rst_n) if(!rst_n) foreach(r[i]) r[i]<='0; else if(we) foreach(be[k]) if(be[k]) r[wa][k*8+:8]<=wd[k*8+:8]; assign a=r[ra], b=r[rb]; endmodule

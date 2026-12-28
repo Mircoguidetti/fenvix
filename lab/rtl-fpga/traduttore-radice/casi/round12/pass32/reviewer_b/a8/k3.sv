@@ -1,0 +1,1 @@
+module k3(input clk, input [7:0] a, output logic [7:0] r0,r1,y); logic [7:0] m[0:1]; assign m[0]=8'h5a; initial m[1]=8'h22; initial begin r0=m[0]; r1=m[1]; end always_ff @(posedge clk) begin r0<=r0+1; y<=m[0]^m[1]; r1<=r1^y; end endmodule

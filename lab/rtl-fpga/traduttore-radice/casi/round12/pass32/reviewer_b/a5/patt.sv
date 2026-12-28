@@ -1,0 +1,1 @@
+module patt(input clk, input [1:0] i, input [7:0] a, output logic [31:0] y, output logic [2:0][3:0] p); typedef struct packed {logic [3:0] a,b; logic [7:0] c; logic [1:0][7:0] d;} t; t x; assign x='{c:a, d:'{0:8'(a+1),default:8'h7}, default:4'(i)}; always_ff @(posedge clk) begin y<=x; p<='{a[3:0],default:4'hc}; if(i==3) y<=t'{default:'1}; end endmodule

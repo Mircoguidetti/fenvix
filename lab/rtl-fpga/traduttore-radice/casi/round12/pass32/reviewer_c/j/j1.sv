@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] s, input [31:0] a, b, c, d, output logic hit); wire [31:0] m = ({32{s[0]}} & a) | ({32{s[1]}} & b) | ({32{s[2]}} & c) | ({32{s[3]}} & d); always_ff @(posedge clk) hit <= m == 32'hdeadbeef; endmodule

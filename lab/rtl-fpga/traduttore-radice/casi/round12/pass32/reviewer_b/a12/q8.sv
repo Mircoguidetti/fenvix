@@ -1,0 +1,1 @@
+module q8(input clk, input [3:0] a, input s, output logic [3:0] y); logic [3:0] m[2][2]; always_ff @(posedge clk) begin {m[0][0],m[0][1]}<={m[0][1],a}; m[1]<=m[0]; if(s) m[1][0]<=m[1][1]; y<=m[1][s]; end endmodule

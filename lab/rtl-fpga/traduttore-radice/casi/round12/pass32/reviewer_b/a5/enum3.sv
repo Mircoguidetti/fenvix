@@ -1,0 +1,1 @@
+module enum3(input clk, rst, input [2:0] x, output logic [3:0] o); typedef enum logic [3:0] {S[0:2]=4'd3, T[2], X=4'hc} e; e s,n; always_comb begin n=s; unique0 case(s) S0: n=x[0]?S1:T0; S1,S2: n=e'(s+x[1]); T0: n=X; T1: n=S0; X: n=x[2]?s.first:s.last; endcase end always_ff @(posedge clk) if(rst) s<=S0; else s<=n; assign o=s;  endmodule

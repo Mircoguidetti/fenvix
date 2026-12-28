@@ -1,0 +1,1 @@
+module deepif(input clk, input [3:0] s, input [7:0] a,b, output logic [7:0] y, output logic c); logic [7:0] n; logic nc; always @(*) begin : blk reg [7:0] t; t=a; n=y; nc=c; if(s[0]) begin t=t+b; if(s[1]) begin n=t; disable blk; end else nc=~nc; end else if(s[2]) {nc,n}={1'b0,t}-b; if(s[3]) n[3:0]=n[7:4]; end always @(posedge clk) {y,c}<={n,nc}; endmodule
