@@ -309,6 +309,11 @@ def same_calls(_, folder):
 def generated(_, folder):
     p = subprocess.run([sys.executable, os.path.join(OURS, "make_commands.py"), "--check"], capture_output=True, text=True)
     assert p.returncode == 0, p.stdout
+    # afi_on_machine.sh is written by hand: a clock with another name there, and an error in its report would not stop the image
+    read = lambda *f: open(os.path.join(LAB, *f)).read()                       # noqa: E731
+    clock = re.search(r"^CLOCK = '(\w+)'", read("core-v4-shell", "aws", "make_clock.py"), re.M)[1]
+    looked = re.search(r"rapporti_errore\\\|\(([^)]*)\)", read("small-cl", "aws", "afi_on_machine.sh"))[1].split("|")
+    assert {clock, "clk_main_a0"} <= set(looked) and not [x for x in looked if x.endswith("clk_core") and x != clock], (clock, looked)
     return p.stdout.strip()
 
 

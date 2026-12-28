@@ -54,7 +54,7 @@ fai_aws.py (di oggi) ─> make_commands.py ─> lancia.sh, sulla_macchina.sh ...
 | 5 | da una cartella vuota, con i soli file che scarica `on_machine.sh`: user-data, impronte, compilazione; su GitHub una compilazione breve in Rocky 8 (**dopo** aver chiesto le macchine al coordinatore) | file cambiato |
 | 6 | Vivado e AWS finti | cifratura diversa da quella scelta; deposito muto; tempi violati, anche con `FNX_FORZA=si`; passaggio lento sul circuito finito; rapporti interrotti; nomi nascosti; altra frequenza; (a2) che non riesce |
 | 7 | `prova_design.py --taglia "4 3 32768 fff 512 bram 14 0"` | già nella prova |
-| 8 | `../small-cl/RISULTATI-Q2.md`: che cosa vuol dire ogni esito, scritto prima; `cost.py` in due modi | due tetti: 68 € per le ore di FPGA (oggi al massimo 50,84 €), 20 € per la sintesi. Sopra, si ferma |
+| 8 | `../small-cl/RISULTATI-Q2.md`: che cosa vuol dire ogni esito, scritto prima; `cost.py` in due modi | due tetti: 68 € per le ore di FPGA (oggi al massimo 51,60 €), 20 € per la sintesi. Sopra, si ferma |
 
 I 301 guasti di `circuit_faults.py` girano una volta sola, alla fine, sulle macchine di GitHub che il coordinatore assegna.
 

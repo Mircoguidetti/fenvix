@@ -8,6 +8,7 @@
 #      Vivado says it for the skew (UG906)
 # Names have a prefix when the CL is inside the shell (WRAPPER/CL/...): everything is looked for with * in front.
 
+set fnxk_clock fnx_core_clk                                   ;# the name of the clock of the cores: CLOCK of make_clock.py
 set fnxk_limit 4.0                                            ;# ns: LIMIT of make_clock.py
 set fnxk_queues {u_tx u_cr u_rx u_cred u_cmd u_wdata u_b u_rdata u_ask u_rsp}
 
@@ -17,11 +18,11 @@ proc fnxk_cells {pattern} {
 }
 
 proc fnxk_check {mhz} {
-  global fnxk_limit fnxk_queues
+  global fnxk_limit fnxk_queues fnxk_clock
   set wrong {}
   set q {*u_crossing/g_queues.}
   if {$mhz eq "off"} {
-    if {[llength [fnxk_cells "*g_queues.*"]] || [llength [get_clocks -quiet clk_core]]} { lappend wrong "the cores must run on the clock of the shell, and there is a crossing" }
+    if {[llength [fnxk_cells "*g_queues.*"]] || [llength [get_clocks -quiet $fnxk_clock]]} { lappend wrong "the cores must run on the clock of the shell, and there is a crossing" }
     return $wrong
   }
   # one register on each side, to know the two clocks without trusting their names
@@ -32,7 +33,9 @@ proc fnxk_check {mhz} {
   set core [get_clocks -quiet -of_objects $core_reg]
   if {[llength $core] != 1} { return [list "the cores have [llength $core] clocks, not one: nothing in them is timed"] }
   if {[llength $shell] != 1} { return [list "the shell side has [llength $shell] clocks, not one"] }
-  if {[get_property NAME $core] ne "clk_core"} { lappend wrong "the clock of the cores is called [get_property NAME $core], not clk_core: the constraints of the crossing have not been read" }
+  if {[get_property NAME $core] ne $fnxk_clock} {
+    lappend wrong "the clock of the cores is called [get_property NAME $core], not $fnxk_clock: [expr {[llength [get_clocks -quiet $fnxk_clock]] ? "another clock already has that name" : "the constraints of the crossing have not been read"}]"
+  }
   if {abs([get_property PERIOD $core] - 1000.0 / $mhz) > 0.001} { lappend wrong "the clock of the cores has a period of [get_property PERIOD $core] ns: asked for $mhz MHz" }
   if {abs([get_property PERIOD $shell] - 4.0) > 0.001} { lappend wrong "the shell side has a period of [get_property PERIOD $shell] ns, not 4" }
   # receiving registers
@@ -80,8 +83,9 @@ proc fnxk_check {mhz} {
 }
 
 proc fnxk_late {} {
+  global fnxk_clock
   set late {}
-  foreach {a b} {clk_main_a0 clk_core clk_core clk_main_a0} {
+  foreach {a b} [list clk_main_a0 $fnxk_clock $fnxk_clock clk_main_a0] {
     set paths [get_timing_paths -from [get_clocks $a] -to [get_clocks $b] -nworst 1 -max_paths 1]
     if {![llength $paths]} { lappend late "no path from $a to $b" }
     foreach p $paths {

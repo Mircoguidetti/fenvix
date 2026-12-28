@@ -1,4 +1,4 @@
-# Revisioni di codice e risultati (gstack `review` completa nei giri 1, 2, 7, 9, 11 e 12; un revisore esterno nuovo in tutti), 26-28/12/2026
+# Revisioni di codice e risultati (gstack `review` completa nei giri 1, 2, 7, 9, 11, 12 e 13; un revisore esterno nuovo in tutti), 26-28/12/2026
 
 I revisori sono altre istanze di Claude: ricevono solo i file e la domanda. Codex non è installato. Le scelte ai punti di approvazione sono "decise da Claude, da rivedere".
 
@@ -25,6 +25,9 @@ I revisori sono altre istanze di Claude: ricevono solo i file e la domanda. Code
 | 11 | esterno, lo stesso | 0 | 0 | 3 | 4 | pulito |
 | 12 | gstack completa, le correzioni del giro 11 e la corsa dei 305 guasti | 0 | 1 | 0 | 4 | non pulito |
 | 12 | esterno, lo stesso | 0 | 1 | 2 | 2 | non pulito |
+| 13 | gstack completa, le correzioni del giro 12 e i 307 guasti | 0 | 0 | 1 | 5 | pulito |
+| 13 | esterno, lo stesso | 0 | 0 | 1 | 3 | pulito |
+| 14 | esterno, le correzioni del giro 13 | 0 | 0 | 0 | 3 | pulito |
 
 - **Critico del giro 1:** con la parte A sul ramo comune e `small-cl` non aggiornato, una sua sintesi si pagava e il file finale veniva rifiutato. Risolto: `small-cl` è cambiato insieme, con il sì di Mirco.
 - **Alti del giro 2:** un gruppo di prove a 5 stadi non partiva per un conteggio, e il documento lo dava per passato; l'elenco delle prove dopo l'innesto era incompleto. Corretti.
@@ -40,3 +43,6 @@ I revisori sono altre istanze di Claude: ricevono solo i file e la domanda. Code
 - **Giro 11.** Medi: `stuck.py --merge` non si accorgeva se in un pezzo mancavano delle righe (ora confronta con il conto scritto da ogni pezzo, e `--check` lo prova); le corse 10-14 non erano in `results/github-runs.txt` (ci sono); `f2-exchange-prep/RISULTATI.md` dava per rifatti anche i 305 guasti, che erano ancora in corso, e diceva che il core non era cambiato. Bassi: numeri e nomi vecchi in tre frasi, l'etichetta del limite in `space.py`, i conti delle 13 parti non salvati (`f2-exchange-prep/results/stuck.txt`), il ramo da cui partono le corse. Tutti corretti. I due allentamenti di quel giro, il limite della cassetta in `space.py` e i 24 giri del primo taglio di `stuck.py`, li hanno rimisurati tutti e due i revisori: sono giusti.
 - **Alto del giro 12, trovato da tutti e due:** la corsa 16 doveva rifare le parti 18 e 19 della 15, ma due guasti aggiunti in mezzo alla lista avevano spostato tutte le parti: 22 guasti su 307 non li provava nessuno, e i conti sembravano interi. Rifatti per nome (corsa 17). **Perché non succeda più:** `circuit_faults.py` scrive anche quanti guasti ha la lista intera, quindi parti di liste diverse si riconoscono.
 - **Medi e bassi del giro 12:** `stuck.py --merge` contava i bit ma non le voci "mai scritto" e "non tenuto" (ora sì, e `--check` lo prova); `collect.py` perdeva i lavori dopo il centesimo e poteva svuotare una corsa senza più dati (ora legge tutte le pagine, e se i conti non tornano si ferma senza scrivere); due rimandi al file sbagliato e un elenco di giri vecchio. Tutti corretti.
+- **Giro 13.** I due revisori hanno rifatto da soli il conto dei 307 guasti dai file delle prove: 198 visti e 109 no, ognuno una volta, come dice la lista. Medio: `RISULTATI.md` scriveva "ultimo esito: pulito" prima che il giro fosse finito. Bassi: `--check` non provava le voci "non tenuto"; `--merge` accettava un pezzo senza il suo conto delle voci "mai scritto"; `collect.py` poteva svuotare una corsa riaperta e ancora agli attrezzi; quattro frasi vecchie o in disaccordo. Tutti corretti.
+- **Giro 14.** Il revisore ha tolto dai file veri, una alla volta, tutte le righe che contano: `--merge` le rifiuta tutte. I tre bassi restano aperti, con il motivo. 1) `collect.py` sostituisce le righe di una corsa già salvata se quella corsa viene fatta ripartire e la si rilegge prima della fine: le righe vecchie restano in git, e una corsa salvata non si fa ripartire, se ne apre una nuova. 2) `--check` prova il controllo delle voci "non tenuto" ma non che `--merge` lo chiami. 3) `--check` non prova che i pezzi abbiano lo stesso totale. Negli ultimi due casi `--merge` di oggi controlla giusto: manca solo la prova che se ne accorgerebbe se qualcuno togliesse quelle righe.
+- **Perché i giri finiscono qui:** gli ultimi due hanno trovato solo dettagli dei programmi di prova e dei fogli, nessuno nel circuito, e il giro 14 ha già usato un metodo diverso: ha rotto apposta i programmi e i dati, invece di rileggerli.

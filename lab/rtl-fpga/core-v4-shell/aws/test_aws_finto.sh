@@ -206,7 +206,7 @@ controlla "$O2" "ALTRA CORSA: queste righe sono della corsa con commit 012345678
 head -1 $T/home/fnx-v4-raccolta-i-0finto/righe-i-0finto.txt | grep -q "ALTRA CORSA" || { echo "MANCA: altra corsa nel file da scaricare"; ok=0; }
 O2=$(corri env FNX_LOCALE=$T bash $QUI/raccogli.sh 2>/dev/null); [ "$(tail -1 <<<"$O2" | cut -c1-23)" = "export FNX_SHA=locale; " ] || { echo "MANCA: comando se tetto.sh non arriva"; ok=0; }
 O2=$(corri env FNX_SHA=0123456789abcdef bash $QUI/raccogli.sh 2>&1); grep -q "ALTRA CORSA" <<<"$O2" && { echo "ERRATO: stessa corsa detta altra"; ok=0; }
-controlla "$O" "lancia raccogli.sh anche fra circa 2 ore (23/12 alle 11:00)" ore
+controlla "$O" "lancia raccogli.sh anche fra circa un'ora (23/12 alle 10:00)" ore
 # caso 15: la corsa si ferma subito (FINE già sulla console all'avvio) -> lo dice ed esce con 1
 pulisci; printf 'FNX|INIZIO|x\nFNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit\nFNX|FINE|0min|file|righe=3|errori=1\n' > $T/console
 O=$(corri bash $QUI/lancia.sh 2>&1); rc=$?; controlla "$O" "la corsa si è fermata subito" ferma-subito

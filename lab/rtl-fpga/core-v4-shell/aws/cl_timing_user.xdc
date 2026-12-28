@@ -1,8 +1,9 @@
 # Written by make_clock.py --mhz 200 --crossing 1: do not change it by hand.
-# The kit of AWS reads this file by name (synth_CL_TEMPLATE.tcl), only in the synthesis: from there on the constraints are inside the checkpoint.
+# The kit of AWS reads this file by name (synth_CL_TEMPLATE.tcl), only in the synthesis. From there on these lines are inside the checkpoint, and link_design
+# executes them once more on the circuit inside the shell, after the constraints of the shell: they must hold there too.
 
 # The clock of the cores: 100 MHz * 16 / 8 = 200 MHz
-create_generated_clock -name clk_core [get_pins -hierarchical -filter {NAME =~ *u_clock/g_mmcm.u_mmcm/CLKOUT0}]
+create_generated_clock -name fnx_core_clk [get_pins -hierarchical -filter {NAME =~ *u_clock/g_mmcm.u_mmcm/CLKOUT0}]
 
 # Everything that goes from one clock to the other is in fnxk_cross.sv, under these register names; read before the mapping, when no logic has them yet. No set_clock_groups: it would hide a wire that
 # goes round them. checks: check_crossings.tcl

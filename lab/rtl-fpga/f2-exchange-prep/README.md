@@ -17,7 +17,7 @@ Nothing here has run on AWS or on a real FPGA yet. The commands in `aws/` spend 
 | `host/replay.{h,c}` | a recorded run played again around the real FPGA, as many times as one likes, every word compared |
 | `bench/`, `tests/` | the benches (Verilator) and the tests; `tests/record_replay.py` makes a recording |
 | `tests/programs.py` | the programs to be recorded: written by hand, and those with which core-v4 tries its own limits |
-| `tests/circuit_faults.py` | 305 faults, the lists of the core and of the exchange and ours, put in the real circuit: does the replay see them? (on GitHub). `not_shown.txt`: those that no program shows |
+| `tests/circuit_faults.py` | 307 faults, the lists of the core and of the exchange and ours, put in the real circuit: does the replay see them? (on GitHub). `not_shown.txt`: those that no program shows |
 | `tests/stuck.py` | every bit of every register of the real circuit held at 0, one at a time: which ones do the replays not notice? It writes them in `not_seen.txt` (on GitHub, 12 parts). `--check`: the tool itself, two minutes |
 | `tests/moved.py`, `not_moved.txt` | superseded by the line above, and the list is known to be wrong: it counts part of the power-up as movement |
 | `run_tests.py`, `run_faults.py` | every test, and one fault at a time in our files; results in `results/` (the wide run of GitHub is `results/circuit_faults.txt`) |

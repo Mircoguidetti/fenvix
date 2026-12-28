@@ -205,7 +205,7 @@ def risposta(s, oggi, scambio, host, repeats=0, memoria=None, clock=TETTO, aws=N
 
 
 # words of an error of placement that is about the clocks, and says nothing about the core
-CLOCK_WORDS = ('MMCM', 'BUFG', 'u_clock', 'clk_core', 'clk_main_a0', 'clk_hbm_ref', 'clock region', 'clock partition', 'clock nets?', 'clock placer')
+CLOCK_WORDS = ('MMCM', 'BUFG', 'u_clock', 'clk_core', 'fnx_core_clk', 'clk_main_a0', 'clk_hbm_ref', 'clock region', 'clock partition', 'clock nets?', 'clock placer')
 CIRCUIT_ERROR = r'ERROR: \[(Place |Route |DRC UTLZ-)'            # there was no room, or no way to connect it
 CLOCK_PLACE = rf'(?i)ERROR: \[Place .*({"|".join(CLOCK_WORDS)})'
 CASCADE_PAIR = r'ERROR: \[Place .*Sub-optimal placement for an? \S*MMCM\S*-\S*MMCM\S* '       # one generator that feeds another: the only one FNX_MMCM_CASCADE=1 is for
@@ -418,7 +418,7 @@ def check_runs():
     # another number of cores: the clocks and no verdict. With 64, or with the lines of before, nothing changes
     built = lambda n: f'FNX|taglia_costruita|chiesti {n} core, 9 con la memoria di 32768 parole|contati {n} core, 9 con la memoria, 99 URAM\n'
     # two clocks: every number up to the one asked for; the clock of AWS and the crossing apart
-    in_time = 'FNX|tempi_tutto|setup|gruppo=clk_core|slack_ns=-0.900\nFNX|tempi_tutto|hold|gruppo=clk_core|slack_ns=0.012\n'
+    in_time = 'FNX|tempi_tutto|setup|gruppo=fnx_core_clk|slack_ns=-0.900\nFNX|tempi_tutto|hold|gruppo=fnx_core_clk|slack_ns=0.012\n'
     two = lambda aws='250.0', crossing='ok', clock='200.0', s='190.0', times=in_time: times + good.replace('S=130.0', f'clock={clock}|S={s}').replace('host=190.0', f'memoria=200.0|host=200.0|aws={aws}|passaggio={crossing}')
     for args, extra, wanted in (({}, (200, 250, 'ok'), 'V4 fino a 200 MHz: '), (dict(s='150.0'), (200, 250, 'ok'), 'SOTTO: '), (dict(aws='240.0'), (200, 240, 'ok'), OTHER), (dict(crossing='lento', s='150.0'), (200, 250, 'lento'), OTHER)):
         out = from_run(run(two(**args)), '1')
@@ -429,7 +429,7 @@ def check_runs():
     kit = 'FNX|clock_kit|constraints in cl_timing_user.xdc, check after the synthesis and before the placement, set_clock_groups removed, cascade of the MMCM on\n'
     place, more = 'ERROR: [Place 30-', '\nFNX|build_errore|'
     pair, generic = place + '718] Sub-optimal placement for an MMCM/PLL-BUFGCE-MMCM/PLL cascade pair', place + "99] Placer failed with error: 'IO Clock Placer failed'"
-    words = {'MMCM': 'x is a MMCME4_ADV', 'BUFG': '574] Poor placement for routing between an IO pin and BUFGCE', 'u_clock': 'cell CL/u_clock/x', 'clk_core': 'net clk_core', 'clk_main_a0': 'net clk_main_a0',
+    words = {'MMCM': 'x is a MMCME4_ADV', 'BUFG': '574] Poor placement for routing between an IO pin and BUFGCE', 'u_clock': 'cell CL/u_clock/x', 'clk_core': 'net clk_core', 'fnx_core_clk': 'clock fnx_core_clk', 'clk_main_a0': 'net clk_main_a0',
              'clk_hbm_ref': 'net clk_hbm_ref', 'clock region': '678] Failed to do clock region x', 'clock partition': 'failed to resolve clock partition contention', 'clock placer': generic[len(place):],
              'clock nets?': '838] The following clock nets need to use the same clock routing resource'}
     assert tuple(sorted(words)) == tuple(sorted(CLOCK_WORDS)), words

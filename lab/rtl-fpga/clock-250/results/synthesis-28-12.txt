@@ -1,0 +1,63 @@
+FNX|INIZIO|2026-12-28T14:17:58Z|m7i.4xlarge|commit=7519c881df55|16 cpu|61 GB
+FNX|file|33 file al commit, impronte giuste|0min
+FNX|taglia|18 x 17 core|32768 parole|maschera 1111111111111111111111111111111111111111111111111111111111111111111111111111
+FNX|forma|coda 256|cassetta lut|stadi 5|corsia 1
+FNX|clock|chiesti 250 MHz per i core|FNXK_CROSSING 1 FNXK_MHZ10 2500 FNXK_MULT 15.000 FNXK_DIV 6.000 
+FNX|vivado_settings|/opt/Xilinx/2025.2/Vivado/settings64.sh
+FNX|kit|ip=6d32be972e6d (quello fissato)|ip_vivado=2025.2|lfs_puntatori=0/1631|shell_dcp=9MB|vivado v2025.2 (64-bit)|python=Python 3.12.15|disco_libero=47G|1min
+FNX|cl|/root/fnx/aws-fpga/hdk/cl/examples/fnx_cl_f2|1min
+FNX|design|cl_id_defines.vh exchange_ocl_tap.sv exchange_shell.sv exchange_skid.sv fnx4_alu.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx4_sizes.vh fnx5_crossing.sv fnx5_lane.sv
+FNX|design|fnx_cl_f2_defines.vh fnx_cl_f2.sv fnxk_clock_cfg.vh fnxk_clock.sv fnxk_control.sv fnxk_crossing.sv fnxk_cross.sv fnxk_flush.sv fnx_nodo.sv fnxs_crc.svh fnxs_exchange.sv fnxs_receive.sv fnxs_send.sv rf_diviso_rete256_lutram.v
+FNX|clock_kit|constraints in cl_timing_user.xdc, check after the synthesis and before the placement, set_clock_groups removed
+FNX|build_inizio|1min|massimo 960min
+FNX|build_avanzamento|31min|fnx_cl_f2.fnx.post_synth.dcp
+FNX|build_avanzamento|36min|fnx_cl_f2.fnx.post_link.dcp
+FNX|memoria_vivado|build|picco scritto da Vivado, MB: 12996|libera al minimo durante la build, MB: 40562|totale, MB: 63098
+FNX|build|codice_1|36min|dcp: post_synth post_link 
+FNX|build_errore|CRITICAL WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals. [/root/fnx/aws-fpga/hdk/common/shell_stable/build/constraints/cl_pins.xdc:205]
+FNX|build_errore|CRITICAL WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals. [/root/fnx/aws-fpga/hdk/common/shell_stable/build/constraints/cl_pins.xdc:223]
+FNX|build_errore|CRITICAL WARNING: [Vivado 12-4739] set_false_path:No valid object(s) found for '-from [get_pins -of_objects [get_cells -hierarchical -filter { NAME =~ *ram_reg*}] -filter {REF_PIN_NAME == CLK}]'. [/root/fnx/aws-fpga/hdk/common/shell_stable/build/cons
+FNX|build_errore|CRITICAL WARNING: [Constraints 18-870] Cannot rename a clock to 'clk_core' because a clock by that name already exists. [/root/fnx/aws-fpga/hdk/cl/examples/fnx_cl_f2/build/constraints/cl_timing_user.xdc:5]
+FNX|build_errore|CRITICAL WARNING: [Constraints 18-4866] Site IOB_X0Y207 had a top level port PCIE_RP_PERSTN on sitetype net OUTBUF_O which was overwritten!
+FNX|build_errore|CRITICAL WARNING: [Constraints 18-4866] Site IOB_X0Y207 had a top level port PCIE_RP_PERSTN on sitetype net PULL_PAD which was overwritten!
+FNX|build_errore|CRITICAL WARNING: [Constraints 18-4866] Site IOB_X0Y207 had a top level port PCIE_RP_PERSTN on sitetype net IO which was overwritten!
+FNX|build_errore|CRITICAL WARNING: [Constraints 18-4866] Site IOB_X0Y181 had a top level port PCIE_EP_PERSTN on sitetype net OUTBUF_O which was overwritten!
+FNX|build_errore|CRITICAL WARNING: [Constraints 18-4866] Site IOB_X0Y181 had a top level port PCIE_EP_PERSTN on sitetype net PULL_PAD which was overwritten!
+FNX|build_errore|CRITICAL WARNING: [Constraints 18-4866] Site IOB_X0Y181 had a top level port PCIE_EP_PERSTN on sitetype net IO which was overwritten!
+FNX|build_errore|CRITICAL WARNING: WRAPPER/CL/AWS_CLK_GEN/CLK_GRP_A_EN_I.CLK_MMCM_A_I/inst/CLK_CORE_DRP_I/clk_inst/mmcme4_adv_inst cell not found. Clock recipe for this MMCM not applied.
+FNX|build_errore|CRITICAL WARNING: WRAPPER/CL/AWS_CLK_GEN/CLK_GRP_B_EN_I.CLK_MMCM_B_I/inst/CLK_CORE_DRP_I/clk_inst/mmcme4_adv_inst cell not found. Clock recipe for this MMCM not applied.
+FNX|build_errore|CRITICAL WARNING: WRAPPER/CL/AWS_CLK_GEN/CLK_GRP_C_EN_I.CLK_MMCM_C_I/inst/CLK_CORE_DRP_I/clk_inst/mmcme4_adv_inst cell not found. Clock recipe for this MMCM not applied.
+FNX|build_errore|CRITICAL WARNING: WRAPPER/CL/AWS_CLK_GEN/CLK_HBM_EN_I.CLK_MMCM_HBM_I/inst/CLK_CORE_DRP_I/clk_inst/mmcme4_adv_inst cell not found. Clock recipe for this MMCM not applied.
+FNX|build_errore|CRITICAL WARNING: [Vivado 12-795] Pblock 'pblock_CL' already exists. [/root/fnx/aws-fpga/hdk/common/shell_stable/build/constraints/xdma_shell_level_1_fp_cl.xdc:28]
+FNX|passaggio|FNXK CROSSING OK (after the synthesis): cores at 250 MHz, every crossing has its limit
+FNX|passaggio|FNXK CROSSING WRONG (before the placement): the clock of the cores is called g_mmcm.clk_out, not clk_core: the constraints of the crossing have not been read
+FNX|build_uscita|    invoked from within
+FNX|build_uscita|"switch $BUILD_FLOW {
+FNX|build_uscita|  "SynthCL" {
+FNX|build_uscita|    source ${scripts_dir}/synth_${CL}.tcl
+FNX|build_uscita|  }
+FNX|build_uscita|
+FNX|build_uscita|  "ImplCL" {
+FNX|build_uscita|    source ${scripts_dir}/build_level_1_cl.tcl
+FNX|build_uscita|  }
+FNX|build_uscita|
+FNX|build_uscita|  d..."
+FNX|build_uscita|    (file "build_all.tcl" line 265)
+FNX|build_uscita|INFO: [Common 17-206] Exiting Vivado at Mon Dec 28 14:54:54 2026...
+FNX|build_uscita|ERROR: Vivado exited with status 1. Build terminated
+FNX|build_uscita|
+FNX|rapporti|2025.2
+FNX|rapporti_manca|post_opt
+FNX|tempi|nessun DCP dopo il collegamento si apre
+FNX|rapporti_fine
+FNX|rapporti|codice=0|39min
+FNX|util_synth|| CLB LUTs* | 704017 | 0 | 0 | 1303680 | 54.00 |
+FNX|util_synth|| LUT as Logic | 498264 | 0 | 0 | 1303680 | 38.22 |
+FNX|util_synth|| LUT as Memory | 205753 | 0 | 0 | 600960 | 34.24 |
+FNX|util_synth|| CLB Registers | 369404 | 0 | 0 | 2607360 | 14.17 |
+FNX|util_synth|| Block RAM Tile | 1274.5 | 0 | 0 | 2016 | 63.22 |
+FNX|util_synth|| URAM | 473 | 0 | 0 | 960 | 49.27 |
+FNX|util_synth|| DSPs | 314 | 0 | 0 | 9024 | 3.48 |
+FNX|util_synth|| URAM288 | 473 | BLOCKRAM |
+FNX|memoria_vivado|rapporti|picco scritto da Vivado, MB: 8365|libera al minimo durante la build, MB: 40562|totale, MB: 63098
+FNX|FINE|39min|build=codice_1|righe=63|errori=0|impronta=fcac5c959af4
