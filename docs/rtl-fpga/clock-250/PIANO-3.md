@@ -20,7 +20,7 @@ Core e corsia con il passo, più il nodo nuovo, contati insieme per la prima vol
 
 - **Un programma di oggi non cambia di un ciclo né di un valore.** Se l'host non scrive i bit alti, sono 0.
 - **Con 3 e 4 stadi il core resta quello di prima**, cella per cella (`same_core.py`). La bozza non lo garantisce: la parola è di 72 bit anche nella coda e nella testa, e i registri `high` e `q_high` ci sono anche lì. Un core così ignora il passo: contratto, modello e compilatore ora chiedono almeno 5 stadi (prima 4).
-- **Un caricamento rotto a metà non sporca quello dopo.** I bit alti aspettano la metà bassa in un registro del core, che il reset non tocca. Durante il reset la macchina manda a ogni core una lettura, che lo azzera (`fnx4_macchina.sv`).
+- **Un caricamento rotto a metà non sporca quello dopo, se in mezzo c'è un reset** (l'host carica sempre dopo un reset: `host-v4/src/backend.c`). Senza reset i bit alti lasciati a metà vanno nella prossima parola scritta in quel core. I bit alti aspettano la metà bassa in un registro del core, che il reset non tocca. Durante il reset la macchina manda a ogni core una lettura, che lo azzera (`fnx4_macchina.sv`).
 - **Prima gli strumenti:** `space.py` e `rich_circuits.py` prendevano il circuito da `circuit.write_machine`, che qui si ferma perché le righe sono cambiate. Ora prende i file veri.
 - **Non si tocca** il programma host in C: un programma con `isa` = 6 lì resta rifiutato.
 

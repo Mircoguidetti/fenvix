@@ -13,6 +13,17 @@ for n, g in G.GUASTI.items(): look(n, os.path.join(rtl4.RTL, g[0]), g[1])""",
 sys.path.insert(0, '../fase3/banco')
 import prove_ponte as P
 for n, g in {**{x: g[1:] for x, g in P.test_guasti_cl.GUASTI.items() if g[0] == 'fnx_cl.sv' and x not in P.RISCRITTI}, **P.NUOVI}.items(): look(n, P.PONTE, g[0], g[2] if len(g) > 2 else 1)""",
+    'core-v4-shell/..': """
+sys.path.insert(0, 'core-v4-shell')
+import re, stima_yosys as S
+look('stima_yosys LENTA', 'core-v4/rtl/' + S.LENTA[0], S.LENTA[1])
+core = 'core-v4/rtl/fnx4_core.sv'
+at = open('cl-v4-exchange/bench/mailbox_net.py', encoding='utf-8').read()
+look('mailbox_net', core, re.search(r"change\\(new, \\[\\('([^']+)'", at)[1])
+at = open('cl-v4-exchange/space.py', encoding='utf-8').read()
+found = re.findall(r"PLAIN\\('(\\w+)'(?:, '(\\w+)')?(?:, (?:bits=)?'([^']+)')?\\)", at)
+if len(found) != 4: bad.append(f'space.py: {len(found)} texts, not 4')
+for name, style, bits in found: look('space.py ' + name, core, f'(* ram_style = "{style or "ultra"}" *) logic {bits or "[63:0]"} {name} [')""",
     'lane-circuit': """
 import faults5 as F
 for n, g in F.FAULTS.items():

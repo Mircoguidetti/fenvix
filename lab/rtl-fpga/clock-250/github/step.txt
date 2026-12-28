@@ -1,21 +1,92 @@
 # One machine for each line, at most 4 together (clock-step.yml). The lines of the runs before are in the history of this file.
-real clock-250 python3 tests/step_beside.py --seeds 8
-real clock-250 python3 tests/high_bits.py
-real clock-250 python3 tests/same_core.py
 real clock-250 python3 tests/fault_texts.py ../../..
-real clock-250 python3 paths.py cl --lane
-real clock-250 python3 paths.py cl
+real clock-250 python3 tests/same_core.py
+real clock-250 python3 tests/core_beside.py --stages 5 6 7 14 --seeds 40
 real cl-v4-exchange python3 space.py
+real cl-v4-merge python3 space_large.py --fewer 256 --stages 5
+real core-v4-shell python3 stima_yosys.py --prova-lenti
+real rich-instructions python3 rich_circuits.py ../../.. --count 34 --from 200 --processes 4
 real clock-250 python3 space_step.py --processes 3 --pieces '^(?!CL )'
 real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form 0, lane 1$'
 real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form 1, lane 1$'
 real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form ., lane 0$'
-real cl-v4-merge python3 space_large.py --fewer 256 --stages 5
-real rich-instructions python3 rich_circuits.py ../../.. --count 34 --processes 4 --faults
-real rich-instructions python3 rich_circuits.py ../../.. --count 34 --from 0 --processes 4
-real rich-instructions python3 rich_circuits.py ../../.. --count 34 --from 34 --processes 4
-real rich-instructions python3 rich_circuits.py ../../.. --count 34 --from 68 --processes 4
-real clock-250 python3 tests/core_beside.py --stages 5 6 7 14 --seeds 40
-real core-v4-shell python3 stima_yosys.py
-real core-v4-shell python3 stima_yosys.py --prova-lenti
-real core-v4-shell python3 stima_yosys.py --prova-larghi
+real f2-exchange-prep/tests python3 stuck.py --check
+real lane-circuit python3 space.py
+real core-v4-shell python3 equivalenze.py
+real core-v4-shell python3 prove_ponte.py
+real core-v4-shell python3 prove_ponte.py --guasti --parte 0/3
+real core-v4-shell python3 prove_ponte.py --guasti --parte 1/3
+real core-v4-shell python3 prove_ponte.py --guasti --parte 2/3
+real lane-circuit python3 prove5.py --part 1/4
+real lane-circuit python3 prove5.py --part 2/4
+real lane-circuit python3 prove5.py --part 3/4
+real lane-circuit python3 prove5.py --part 4/4
+real lane-circuit python3 cl5.py
+real lane-circuit python3 compiled5.py --count 40 --from 0 --no-needs
+real lane-circuit python3 compiled5.py --count 40 --from 40 --no-needs
+real lane-circuit python3 compiled5.py --count 40 --from 80 --no-needs
+real lane-circuit python3 compiled5.py --count 40 --from 120 --no-needs
+real lane-circuit python3 compiled5.py --count 40 --from 160 --no-needs
+real lane-circuit python3 faults5.py --part 1/7
+real lane-circuit python3 faults5.py --part 2/7
+real lane-circuit python3 faults5.py --part 3/7
+real lane-circuit python3 faults5.py --part 4/7
+real lane-circuit python3 faults5.py --part 5/7
+real lane-circuit python3 faults5.py --part 6/7
+real lane-circuit python3 faults5.py --part 7/7
+five core-v4 python3 prove4.py
+five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 0/5
+five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 1/5
+five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 2/5
+five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 3/5
+five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 4/5
+five cl-v4-exchange python3 run_tests.py --part 0/2 cores
+five cl-v4-exchange python3 run_tests.py --part 1/2 cores
+five cl-v4-exchange python3 run_tests.py --part 0/2 rest
+five cl-v4-exchange python3 run_tests.py --part 1/2 rest
+five cl-v4-exchange python3 run_tests.py lint bridge reset port form places mailbox whole
+five cl-v4-exchange python3 run_tests.py model pair pair-e2 pair-k1 pair-k1-256 random
+five cl-v4-exchange python3 run_faults.py --part 0/6
+five cl-v4-exchange python3 run_faults.py --part 1/6
+five cl-v4-exchange python3 run_faults.py --part 2/6
+five cl-v4-exchange python3 run_faults.py --part 3/6
+five cl-v4-exchange python3 run_faults.py --part 4/6
+five cl-v4-exchange python3 run_faults.py --part 5/6
+five cl-v4-clock python3 run_tests.py --mhz 200 --part 0/2 cores rest
+five cl-v4-clock python3 run_tests.py --mhz 200 --part 1/2 cores rest
+five cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
+five cl-v4-clock python3 run_faults.py --part 0/5
+five cl-v4-clock python3 run_faults.py --part 1/5
+five cl-v4-clock python3 run_faults.py --part 2/5
+five cl-v4-clock python3 run_faults.py --part 3/5
+five cl-v4-clock python3 run_faults.py --part 4/5
+real core-v4 python3 prove4.py
+real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 0/5
+real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 1/5
+real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 2/5
+real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 3/5
+real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 4/5
+real cl-v4-exchange python3 run_tests.py --part 0/2 cores
+real cl-v4-exchange python3 run_tests.py --part 1/2 cores
+real cl-v4-exchange python3 run_tests.py --part 0/2 rest
+real cl-v4-exchange python3 run_tests.py --part 1/2 rest
+real cl-v4-exchange python3 run_tests.py lint bridge reset port form places mailbox whole
+real cl-v4-exchange python3 run_tests.py model pair pair-e2 pair-k1 pair-k1-256 random
+real cl-v4-exchange python3 run_faults.py --part 0/6
+real cl-v4-exchange python3 run_faults.py --part 1/6
+real cl-v4-exchange python3 run_faults.py --part 2/6
+real cl-v4-exchange python3 run_faults.py --part 3/6
+real cl-v4-exchange python3 run_faults.py --part 4/6
+real cl-v4-exchange python3 run_faults.py --part 5/6
+real cl-v4-clock python3 run_tests.py --mhz 200 --part 0/2 cores rest
+real cl-v4-clock python3 run_tests.py --mhz 200 --part 1/2 cores rest
+real cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
+real cl-v4-clock python3 run_faults.py --part 0/5
+real cl-v4-clock python3 run_faults.py --part 1/5
+real cl-v4-clock python3 run_faults.py --part 2/5
+real cl-v4-clock python3 run_faults.py --part 3/5
+real cl-v4-clock python3 run_faults.py --part 4/5
+real f2-exchange-prep python3 run_tests.py --quick --processes 4 lint replay
+real fase3/banco python3 test_guasti_rtl.py --parte 0/3
+real fase3/banco python3 test_guasti_rtl.py --parte 1/3
+real fase3/banco python3 test_guasti_rtl.py --parte 2/3

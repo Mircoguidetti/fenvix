@@ -43,7 +43,7 @@ CORES = {
     'core': (NEW, 'fnx4_core', '', None, True),
     'core of E2': (E2, 'fnx4_core', '', None, False),
     'core before': (OLD, 'fnx4_core', '', None, False),
-    'no ram_style on the program': (NEW, 'fnx4_core', '', PLAIN('im'), False),
+    'no ram_style on the program': (NEW, 'fnx4_core', '', PLAIN('im', bits='[WB-1:0]'), False),
     'no ram_style on the data': (NEW, 'fnx4_core', '', PLAIN('mem'), False),
     'no ram_style on the queue': (NEW, 'fnx4_core', '', PLAIN('xf', 'distributed', '[15:0]'), False),
     'core, fewer BRAMs': (NEW, 'fnx4_core', FEWER, None, True),
@@ -228,10 +228,10 @@ def main():
         lines.append(f'{slow_queue}: paths of the queue {say(at_queue(slow_queue))} times those of K1')
         if min(at_queue(slow_queue)) <= SLOWER:
             bad.append(f'{slow_queue}: not seen')
-    for o, mine in (('CL before', new), ('CL of E2', new), ('CL before', few)):
-        if [mine[4][i] for i in (0, 1, 2, 4)] != [res[o][4][i] for i in (0, 1, 2, 4)]:            # 3: registers without a name, only counted
+    for o, mine in (('CL before', new), ('CL of E2', new), ('CL before', few)):          # 2: levels to the copies, that Yosys chooses: the limit of stima_yosys.py; 3: registers without a name, only counted
+        if [mine[4][i] for i in (0, 1, 4)] != [res[o][4][i] for i in (0, 1, 4)] or mine[4][2][0] > max(stima.LIVELLI_COPIA, res[o][4][2][0]):
             bad.append(f'wires to all the cores: {mine[4]}, {o} {res[o][4]}')
-    lines.append(f'registers that reach all the cores, and paths to the copies of their signals: {"NOT " if any("wires to all" in x for x in bad) else ""}as before and as in E2')
+    lines.append(f'registers that reach all the cores, and paths to the copies of their signals: {"NOT " if any("wires to all" in x for x in bad) else ""}as before and as in E2 (levels to the copies: {new[4][2][0]}, at most {stima.LIVELLI_COPIA})')
     lines.append('NOT PASSED: ' + '; '.join(bad) if bad else f'within the limits: at most {MOST["BRAM36"]} BRAM36 ({MOST_FEWER["BRAM36"]} with the mailbox in LUTs) and {MOST["URAM"]} URAM for each core, worst path at most {SLOWER} times the one before; '
                  f'the {sum(not c[4] for c in CORES.values())} cores that must be over them are, and the {len(SLOW)} slow paths made on purpose are seen')
     print('\n'.join(lines))

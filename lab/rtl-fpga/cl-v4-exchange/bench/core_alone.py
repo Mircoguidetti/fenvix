@@ -49,6 +49,7 @@ E2 = ['mem_riga', 'mem_quarto', 'mem_oltre']                           # the reg
 FILE = [f'u_rf.{x}' for x in ('s0', 's1', 's2', 's3', *(f'c{k}{i}.rd' for k in 'pn' for i in range(4)))]
 VALID = {'t_wdp': 't_wep', 't_mwd': 't_mwe', 't_xval': 't_xwe', 'inj_val': 'inj_v'}      # with SPLIT a value is compared when it is one: the host may write the table of the functions under an instruction that is not there
 STAGES = ('st_t', 'st_chi', 'st_rd', 'st_val')                          # the chain: with SPLIT it starts one stage later
+WORDS = ['im_q', 'testa', 'coda']                                    # they hold a program word, with SPLIT of 72 bits: the 64 low ones are those of the old core, the others are 0 in a program of today
 SMALL = ['cas', 'xf', 'u_alu.tab', *(f'u_rf.c{k}{i}.m' for k in 'pn' for i in range(4))]        # memories with the same shape in the two cores
 OUTPUTS = '''h_rd inj_v inj_dst inj_rd inj_val x_testa t_wep t_wen t_mwe t_xwe t_wap t_wan t_wdp t_wdn t_mwa t_mwd t_xval e_vuota e_piena e_secca'''.split()
 INPUTS = 'clk prep_inizio prep_fine attivo av fine j0 rnd h_v h_we h_sp h_off h_wd arr_v arr_rd arr_val x_togli cw_v cw_a cw_d'.split()
@@ -68,10 +69,14 @@ def pair(new, old, e2=False):
   // ---------------------------------------------------------------- bench only: the core of before, side by side
   logic different /*verilator public_flat_rd*/ = 1'b0;
   int   row = 0;
+  wire  [63:0] w_im_q = im_q[63:0], w_testa = testa[63:0];
+  wire  [70:0] w_coda [0:3];
+  generate for (genvar i = 0; i < 4; i++) begin : g_words assign w_coda[i] = {coda[i][WB +: 7], coda[i][63:0]}; end endgenerate
 ''' + ''.join(f'  logic [$bits({x})-1:0] b_{x};\n' for x in OUTPUTS) + '''  fnx4_core_before #(.L(L), .W(W), .MEM(MEM), .P(P), .CP(CP), .XF(XF)) u_before (
     ''' + ', '.join([f'.{x}({x})' for x in INPUTS] + [f'.{x}(b_{x})' for x in OUTPUTS]) + ''');
   initial begin
-''' + ''.join(f'    u_before.{x} = {x};\n' for x in [*(r for r in REGISTERS if r not in ('mem_q', *STAGES)), *FILE, *SMALL, 'im', *(['mem'] if e2 else [])]) + (
+''' + ''.join(f'    u_before.{x} = {x};\n' for x in [*(r for r in REGISTERS if r not in ('mem_q', *STAGES, *WORDS)), *FILE, *SMALL, *(['mem'] if e2 else [])]) + (
+        '    u_before.im_q = im_q[63:0]; u_before.testa = testa[63:0]; for (int i = 0; i < 4; i++) u_before.coda[i] = {coda[i][WB +: 7], coda[i][63:0]};\n    for (int a = 0; a < P; a++) u_before.im[a] = im[a][63:0];\n') + (
         '' if e2 else '    for (int a = 0; a < W; a++) u_before.mem[a] = mem[a / 4][16*(a % 4) +: 16];\n') + '''  end
   logic stopped = 1'b0;
   always_ff @(posedge clk) stopped <= !attivo;
@@ -91,7 +96,8 @@ def pair(new, old, e2=False):
        "    initial begin g_mem.mem_riga = {4{u_before.mem_q}}; g_mem.mem_oltre = 1'b0; end\n") + '''  end endgenerate
   always_ff @(posedge clk) begin
     row <= row + 1;
-''' + ''.join('    if (' + (f'(!SPLIT || {VALID[x]}) && ' if x in VALID else '') + f'{x} != {y}) begin different <= 1\'b1; if (!different) $display("different: {x}"); end\n' for x, y in [*((x, 'u_before.' + x) for x in [*REGISTERS, *FILE] if x not in ('mem_q', *STAGES)), *((x, 'b_' + x) for x in OUTPUTS if x != 'h_rd')]) + '''    if (im[row % P] != u_before.im[row % P] || cas[row % (2*CP)] != u_before.cas[row % (2*CP)] || xf[row % XF] != u_before.xf[row % XF]) different <= 1'b1;
+''' + ''.join('    if (' + (f'(!SPLIT || {VALID[x]}) && ' if x in VALID else '') + f'{x} != {y}) begin different <= 1\'b1; if (!different) $display("different: {x}"); end\n' for x, y in [*(('w_' * (x in WORDS) + x, 'u_before.' + x) for x in [*REGISTERS, *FILE] if x not in ('mem_q', *STAGES)), *((x, 'b_' + x) for x in OUTPUTS if x != 'h_rd')]) + '''    if (im[row % P][63:0] != u_before.im[row % P] || cas[row % (2*CP)] != u_before.cas[row % (2*CP)] || xf[row % XF] != u_before.xf[row % XF]) different <= 1'b1;
+    if (av && testa_v && (testa >> 64) != 0) begin different <= 1'b1; if (!different) $display("different: bits 71:64 of a program of today"); end
     if (u_rf.cp0.m[row % 2048] != u_before.u_rf.cp0.m[row % 2048]) different <= 1'b1;
 ''' + ("    if (mem[row % RIGHE] != u_before.mem[row % RIGHE]) different <= 1'b1;\n" if e2 else
        "    for (int q = 0; q < 4; q++) if (4 * (row % RIGHE) + q < W && mem[row % RIGHE][16*q +: 16] != u_before.mem[4 * (row % RIGHE) + q]) different <= 1'b1;\n") + '''  end
@@ -124,7 +130,7 @@ RANDOM = [("        mem_riga <= mem[m_ra[2 +: RB]];\n", '''        mem_riga <= m
 '''),
           ("  localparam int RIGHE = (W + 3) / 4;\n", "  localparam int RIGHE = (W + 3) / 4;\n  localparam bit WHOLE = 1'b0;                  // the fault: the whole row at random\n"),
           ("    im_q <= im[(h_v && h_sp == 2'd2) ? h_off[PB-1:0] : pc[PB-1:0]];\n",
-           "    im_q <= (h_v && h_we && h_sp == 2'd2) ? {$urandom, $urandom} : im[(h_v && h_sp == 2'd2) ? h_off[PB-1:0] : pc[PB-1:0]];\n")]
+           "    im_q <= (h_v && h_we && h_sp == 2'd2) ? WB'({$urandom, $urandom, $urandom}) : im[(h_v && h_sp == 2'd2) ? h_off[PB-1:0] : pc[PB-1:0]];\n")]
 BENCH = [('    const uint16_t *mem, *cas;\n', '    const uint16_t *mem, *cas;\n    const uint8_t *different;\n'),
          ('                v.mem = dati<uint16_t>(f, co, "mem");\n', '                v.mem = dati<uint16_t>(f, co, "mem");\n                v.different = dati<uint8_t>(f, co, "different");\n'),
          ('            t.clk = 1; t.eval();\n            risposta(f);',

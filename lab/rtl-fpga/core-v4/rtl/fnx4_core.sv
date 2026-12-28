@@ -118,7 +118,7 @@ module fnx4_core #(
   logic [PB:0] plen;                      // parole di programma (0 .. P)
   logic [PB:0] pc;
   logic [WB-1:0] im_q;
-  logic [7:0]  high = 8'd0;               // bits 71:64 of the next word that the host writes: only if they came just before it
+  logic [7:0]  high = 8'd0;               // bits 71:64 of the next word that the host writes: they wait for the next write in the program, wherever it is; another access to this core, or the reset, clears them
   logic        im_vq, im_primo, im_ultimo;
   voce_t       coda [0:3];
   logic [1:0]  c_testa, c_coda;
@@ -245,7 +245,7 @@ module fnx4_core #(
         s2_imm <= s1_imm; s2_k <= s1_k; s2_k2 <= s1_k2; s2_base <= s1_base;
         v0 <= (s1_which == 2'd1) ? step : rd0;
         v1 <= (s1_which == 2'd2) ? step : rd1;
-        v2 <= (s1_which == 2'd3) ? step : {rd2[16:1], rd2[s1_bit]};
+        v2 <= (s1_which == 2'd3) ? step : {rd2[16:1], rd2[{1'b0, s1_bit}]};
         v3 <= rd3;
       end
     end else begin : g_whole
@@ -417,7 +417,7 @@ module fnx4_core #(
     unique case (q_sp)
       2'd0: h_rd = {47'b0, rd0};
       2'd1: h_rd = {48'b0, mem_q};
-      2'd2: h_rd = q_high ? 64'(im_q >> 64) : im_q[63:0];
+      2'd2: h_rd = (SPLIT && q_high) ? 64'(im_q >> 64) : im_q[63:0];
       default: h_rd = q_cas ? {48'b0, cas_q} : q_ctl;
     endcase
   end

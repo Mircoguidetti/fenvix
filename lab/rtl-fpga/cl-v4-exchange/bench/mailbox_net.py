@@ -84,7 +84,7 @@ def run(fault):
         new = A.make_rtl.change(new, [('cas_q <= cas[k_ra];', 'cas_q <= k_we && k_wa == k_ra ? (attivo ? cw_d : h_wd[15:0]) : cas[k_ra];')], 'the core')
     d = tempfile.mkdtemp(prefix='mailbox-')
     try:
-        files = {'fnx4_core.sv': A.make_rtl.change(new, [('(* ram_style = "ultra" *) logic [63:0] im [', '(* ram_style = "distributed" *) logic [63:0] im [')], 'the core'),
+        files = {'fnx4_core.sv': A.make_rtl.change(new, [('(* ram_style = "ultra" *) logic [WB-1:0] im [', '(* ram_style = "distributed" *) logic [WB-1:0] im [')], 'the core'),
                  'fnx4_alu.sv': open(A.make_rtl.file('fnx4_alu.sv', A.RTL), encoding='utf-8').read()}
         bank = open(A.make_rtl.file('rf_diviso_rete256_lutram.v', A.RTL), encoding='utf-8').read()
         old = open(A.OLD['pair-k1'], encoding='utf-8').read().replace('module fnx4_core #(', 'module fnx4_core_before #(')

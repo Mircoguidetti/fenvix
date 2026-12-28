@@ -54,9 +54,9 @@ if not bad:
     bad += ['la maschera non dà la memoria a nessun core'] * (not mask)
     coda, cassetta = v['FNX_CODA'], v['FNX_CASSETTA']
     per_core = {'bram': 4.5, 'lut': 4}[cassetta]          # Yosys: cl-v4-merge/space_large.py controlla questi numeri
-    bram, lut = per_core * x * y + 102, {('256', 'bram'): 2220, ('512', 'bram'): 2340, ('256', 'lut'): 2450, ('512', 'lut'): 2580}[coda, cassetta] * x * y + 33000 + (26000 + 180 * x * y) * corsia
+    bram, lut = per_core * x * y + 101.5, {('256', 'bram'): 2350, ('512', 'bram'): 2460, ('256', 'lut'): 2610, ('512', 'lut'): 2730}[coda, cassetta] * x * y + 33000 + (27500 + 180 * x * y) * corsia
     bad += [f'servono {uram} URAM, e per noi il chip ne ha 800'] * (uram > 800)
-    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: con la cassetta in {cassetta} al massimo {int((1644 - 102) / per_core)} core'] * (bram > 1644)
+    bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: con la cassetta in {cassetta} al massimo {int((1644 - 101.5) / per_core)} core'] * (bram > 1644)
     bad += [f'servono circa {lut} LUT, e per noi il chip ne ha 1034432'] * (lut > 1034432)
 print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM, circa {bram:g} Block RAM ({100 * bram / 1644:.0f} %) e {lut} LUT ({100 * lut / 1034432:.0f} %)'
       + f'; coda degli invii {coda}, cassetta in {cassetta}; {v["FNX_STADI"]} stadi; {"con la" if corsia else "senza"} corsia' + f'; FNX_MMCM_CASCADE {"acceso" if c == "1" else "spento"}')
