@@ -14,7 +14,7 @@ Per chi riprende il lavoro e vede solo questo repository. **Il lavoro è riparti
 
 **NON verificato:**
 - niente su AWS vero e niente su una FPGA vera. Se AWS accetta un file in chiaro, e se la nostra licenza di Vivado sa cifrare un circuito finito (AMD chiede "an IEEE-1735 V2 encryption license"), si sa solo provando;
-- i 307 guasti e i bit bloccati a 0: girano sul circuito nuovo dal 28/12, vedi §3; non sono finiti;
+- i 307 guasti e i bit bloccati a 0: sul circuito nuovo ne sono finiti una parte, poi il lavoro è stato **fermato il 28/12 con il sì di Mirco**: `FERMO-28-12.md`;
 - il driver XDMA: lo compila la macchina vera, con il suo kernel; in un contenitore non si può provare.
 
 ## 1. Dove sta
@@ -57,7 +57,7 @@ Nota per `f2-exchange-prep`: il suo `l-agenda` ha lo stesso periodo di 5.000 cic
 ## 3. Che cosa manca
 **Il circuito nuovo è dentro dal 28/12** (a8486154) e le prove lunghe annullate il 27/12 si rifanno su quello, una volta sola, come deciso in `DECISIONE-GUASTI-26-12.md`. I log vecchi non ci sono più.
 
-1. **In corso, `small-cl-faults.yml`:** corsa 52306058229, 102 parti di `circuit_faults` (307 guasti); corsa 52317342905, le prime parti di `stuck` (24 in tutto, ogni bit di ogni registro tenuto a 0). I log si salvano con `python3 tests/collect.py CORSA CARTELLA`. Come si legge:
+1. **Fermato il 28/12: che cosa è finito e come si riprende sta in `FERMO-28-12.md`.** `small-cl-faults.yml`: corsa 52306058229, 102 parti di `circuit_faults` (307 guasti); corsa 52317342905, le prime parti di `stuck` (24 in tutto, ogni bit di ogni registro tenuto a 0). I log si salvano con `python3 tests/collect.py CORSA CARTELLA`. Come si legge:
    - le parti `stuck` finiscono **rosse anche se vanno bene**, finché l'elenco `tests/not_seen.txt` non c'è: conta la riga `part i/24 done`. Con i 24 log: `python3 tests/shaped.py stuck --new <log>`, che scrive l'elenco e ne toglie i bit che vede `lanes`;
    - nelle parti `circuit_faults`: `HOLE` è un difetto vero; `UNDECLARED` e `STALE` dicono quali nomi entrano o escono da `tests/not_shown.txt`, che oggi è la copia di quello di `f2-exchange-prep`;
    - una parte da rifare: `tests/run_on_github.txt`, per esempio `circuit_faults 102: 5 17`, e push. Due corse di commit diversi vanno insieme, 4 macchine ciascuna;

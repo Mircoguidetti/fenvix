@@ -13,8 +13,15 @@ gstack `review` 1.113.3.0 (commit 1496096e): questa versione ha un solo lettore 
 | 2 | gstack, lettore trasversale nuovo | 2 "informational" | il controllo senza bit bloccati si fa con 1 e con 6 giri, non solo con 6; nella chiave anche i tempi del bus (`real_cores.py`) |
 | 2 | revisore esterno nuovo | 0 / 0 / 0 / 2, **pulito** | lo stesso sulla chiave; un log arrivato senza fine si richiede |
 | 3 | revisore esterno nuovo, le correzioni | 0 / 0 / 0 / 2, **pulito** | una riga di fine tagliata non vale più come fine; un log intero prende sempre il posto di uno tagliato |
+| 4 | gstack, lettore trasversale nuovo: programma `lanes`, `--new`, `core_sees.py` | 1 critico, 3 "informational" | `--new` perdeva le righe `not held` se mancavano in un log: adesso rifiuta; nomi dei registri letti una volta sola |
+| 4 | revisore esterno nuovo | 0 / 0 / 2 / 4, **pulito** | gli stessi, e numeri del foglio di passaggio |
+| 5 | revisore esterno nuovo, le correzioni | 0 / 0 / 1 / 4, **pulito** | `--new` legge di quale commit è ogni log |
+| 6 | gstack, lettore nuovo: nome del clock e costo | 2 "informational" | un costo vecchio nel piano; "0,94 euro l'ora" in un messaggio del lancio resta, vale 0,95 |
+| 6 | revisore esterno nuovo | 0 / 0 / 1 / 2, **pulito** | la chiave delle risposte non dipende più da righe di `stuck.py` che non chiedono niente; due centesimi |
+| 7 | revisore esterno nuovo, le correzioni | 0 / **1** / 2 / 1, **non pulito** | l'elenco dei file guardati era incompleto. Cambiato metodo: tutto conta, tranne un elenco scritto; e una prova automatica, `test_same_as.py` |
+| 8 | revisore esterno nuovo, le correzioni | 0 / **2** / 2 / 1, **non pulito** | **non corretti: il lavoro è stato fermato.** Sono in `../FERMO-28-12.md`, punto 2 |
 
-L'ultima correzione, in `collect.py`, è provata con quattro righe intere e tagliate e sui log veri: non l'ha riletta un quarto revisore. Se sbagliasse, una parte risulterebbe da rifare o `stuck.py --merge` rifiuterebbe il suo log.
+La correzione del giro 3, in `collect.py`, è provata con quattro righe intere e tagliate e sui log veri: non l'ha riletta un quarto revisore. Se sbagliasse, una parte risulterebbe da rifare o `stuck.py --merge` rifiuterebbe il suo log.
 
 ## Le prove fatte sul codice nuovo
 - **Il circuito delle domande risponde come quello di prima:** stesse domande a caso ai due circuiti, un bit alla volta: 40 su `dense 22`, 40 su `early`, 60 su `pauses`. 140 risposte uguali su 140, 49 "visto". È 3,5 volte più veloce (MISURATO su `early`, tempo di processore: 6,8 s contro 24,3 per due giri).
