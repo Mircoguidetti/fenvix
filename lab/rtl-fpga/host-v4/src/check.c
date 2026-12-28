@@ -81,11 +81,9 @@ static int parameters(struct check *v) {
   int64_t P, isa, flights;
 #define FIELD(name, min, max, x) TRY(number(v, fnx_json_find(D, 0, name), name, min, max, x))
 #define FIELD32(name, min, max, x) TRY(number32(v, fnx_json_find(D, 0, name), name, min, max, x))
-  FIELD("isa", 4, 104, &isa);
-  /* the core of the host program would write them after the load: refused until the random sequences of `tests/runs.py` have them too */
-  if (isa == 104) return v4_fail(v->v, FNXRT_EUNSUITABLE, "isa 104: memories with first contents (images), not handled here");
-  MUST(isa == 4 || isa == 5, "isa %lld: 4 is needed, or 5", (long long)isa);
-  p->fast = isa == 5;
+  FIELD("isa", 4, 105, &isa);
+  MUST(isa == 4 || isa == 5 || isa == 104 || isa == 105, "isa %lld: 4 is needed, or 5, or one of them + 100", (long long)isa);
+  p->fast = isa % 100 == 5;                     /* + 100: the memories have first contents, that the core of the host program writes after the load */
   FIELD("voli", 1, 1, &flights);
   FIELD32("F", 1, 8, &p->F);
   FIELD32("NX", 1, 2048, &p->NX);
@@ -579,6 +577,15 @@ static int starting_mail(struct check *v) {
   return 0;
 }
 
+/* the core of `at`, a memory or a piece of one, must have been built with a memory */
+static int memory_in(struct check *v, uint32_t at) {
+  uint32_t f, c;
+  TRY(number32(v, fnx_json_find(D, at, "fpga"), "memorie, fpga", 0, (int64_t)v->p->F - 1, &f));
+  TRY(number32(v, fnx_json_find(D, at, "core"), "memorie, core", 0, (int64_t)v->p->cores - 1, &c));
+  v4_core(v->p, f, c)->uses_memory = 1;
+  return 0;
+}
+
 static int all(struct check *v, const uint64_t *instructions, size_t n) {
   struct program *p = v->p;
   uint32_t l = fnx_json_find(D, 0, "core");
@@ -604,11 +611,9 @@ static int all(struct check *v, const uint64_t *instructions, size_t n) {
   TRY(starting_mail(v));
   l = fnx_json_find(D, 0, "memorie");           /* checked by the core: here one only looks at who must have a memory */
   for (l = fnx_json_child(D, l); l; l = N(l).next) {
-    uint32_t f, c;
-    if (fnx_json_find(D, l, "pezzi")) return v4_fail(v->v, FNXRT_EUNSUITABLE, "a memory cut in pieces (bigger than a core), not handled here");
-    TRY(number32(v, fnx_json_find(D, l, "fpga"), "memorie, fpga", 0, (int64_t)p->F - 1, &f));
-    TRY(number32(v, fnx_json_find(D, l, "core"), "memorie, core", 0, (int64_t)p->cores - 1, &c));
-    v4_core(p, f, c)->uses_memory = 1;
+    const uint32_t pieces = fnx_json_find(D, l, "pezzi");                       /* a memory bigger than a core: each piece is in a core of its own */
+    if (!pieces) TRY(memory_in(v, l));
+    else for (uint32_t k = fnx_json_child(D, pieces); k; k = N(k).next) TRY(memory_in(v, k));
   }
   return 0;
 }

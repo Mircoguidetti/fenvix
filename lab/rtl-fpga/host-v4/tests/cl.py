@@ -358,7 +358,7 @@ def dead_state(s):
         m.lose(2, 0, r.randrange(4))
     else:
         d = m.p.doc                                                 # one that has something to read
-        holds = {x['padrone'][0][0] for x in d['registri'].values()} | {x['fpga'] for x in d['memorie'].values()} | {w[0] for x in d['uscite'].values() for w in x['parole'] if s.ref.j}
+        holds = {x['padrone'][0][0] for x in d['registri'].values()} | {y['fpga'] for x in d['memorie'].values() for y in x.get('pezzi', [x])} | {w[0] for x in d['uscite'].values() for w in x['parole'] if s.ref.j}
         m.cl.bench_trouble(m.b, DEAD, 0, r.choice(sorted(holds)))
         m.cl.bench_relax(m.b)
     names = [(lib.STATE, n, 1, lambda n=n: s.ref.register(n)) for n in c.registers]
@@ -608,7 +608,7 @@ def sequence(seed, steps, program=program, confs=(*CONFS, *CONFS, SMALL), most_p
                     s.check_same()
                     tally['programs'] += 1
                     tally[f'programs with {p.p.F} FPGAs'] += 1
-                    tally['programs ' + title.split()[0]] += 1
+                    tally['programs ' + title.split(':' if ':' in title else None)[0]] += 1
                     if before_steps:
                         before_steps(s)
                     if r.random() < .15:

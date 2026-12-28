@@ -11,6 +11,7 @@ import glob
 import multiprocessing
 import os
 import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -139,7 +140,7 @@ def sequence(seed, steps, life=life):
                     s.check_same()
                     tally['programs'] += 1
                     tally[f'programs with {p.p.F} FPGAs'] += 1
-                    tally['programs ' + name.split()[0]] += 1
+                    tally['programs ' + name.split(':' if ':' in name else None)[0]] += 1
                     if r.random() < .25:
                         s.run()
                         if not s.broken:
@@ -188,7 +189,8 @@ def many(x, life=life):
     return out, bad
 
 
-def main(many=many):
+def main(many=many, wanted=()):
+    """`wanted`: pieces of the lines of the tally that must be there, or the test has not seen what it is for"""
     a = argparse.ArgumentParser()
     a.add_argument('--sequences', type=int, default=1000)
     a.add_argument('--first', type=int, default=0)
@@ -212,6 +214,7 @@ def main(many=many):
             bad.append('a process has died; they were at: ' + '; '.join(open(x).read() for x in glob.glob(NOW + '*')))
     for x in glob.glob(NOW + '*'):
         os.remove(x)
+    bad += [f'never seen: {x}' for x in wanted if not any(re.search(x, str(k)) for k in tally)]
     for k in sorted(tally, key=str):
         print(f'{tally[k]:8} {k}')
     print(f'{time.time() - t0:.0f} s')

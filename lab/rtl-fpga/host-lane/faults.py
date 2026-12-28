@@ -88,8 +88,8 @@ faults.FAULTS = [
     ('the collection: without the values of the lane', 'words', 'image.c', '  for (uint32_t c = 0; c <= p->cores; c++) {\n    const struct core *q', '  for (uint32_t c = 0; c < p->cores; c++) {\n    const struct core *q'),
 ]
 # Not in the list, because the tests of this folder cannot see them: each is looked at twice, by the core of the host program and by check.c, and the outcome is the
-# same: NX x NY over 2,047; the number of slots; a program past the end of the file; a name over register 2,047 of a core, or in a lane that is not there; `isa` 6; the text
-# of `isa` 105. The tests of the core, `run_tests.py lane`, see all seven.
+# same: NX x NY over 2,047; the number of slots; a program past the end of the file; a name over register 2,047 of a core, or in a lane that is not there; `isa` 6.
+# The tests of the core, `run_tests.py lane`, see all six. The faults of `isa` 105 are in `host-v4/tests/faults.py`.
 # Nobody can see two more:
 # `v->lane = NULL` at the end of program(): the core gives the lane again before every program of isa 5; it is there for who would forget.
 # the bank of the ports for a SEND of a core to the lane (K7): in an instruction of a core `rd` has 11 bits, so it cannot say another one.

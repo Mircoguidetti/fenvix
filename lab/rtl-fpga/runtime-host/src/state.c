@@ -298,7 +298,7 @@ int fnxrt_image(fnxrt *rt, int h, uint32_t n, const uint32_t *val) {
   if (h < 0 || h >= fnxrt_count(rt) || rt->names[h].type != FNXRT_MEMORY) return fnx_error(rt, FNXRT_EARGUMENT, "image: number %d is not a memory", h);
   m = &rt->mem[rt->names[h].i];
   p = words32(m->w);
-  if (!m->loadable || !m->image) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: the program does not say that its image can be changed (isa 104, `loadable`)", m->name);
+  if (!m->loadable || !m->image) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: the program does not say that its image can be changed (isa 104 or 105, `loadable`)", m->name);
   if (n > m->entries) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: image of %u entries, but it has %u", m->name, n, m->entries);
   if (n && !val) return fnx_error(rt, FNXRT_EARGUMENT, "memory %.300s: image without values", m->name);
   for (uint32_t z = 0; z < n; z++)

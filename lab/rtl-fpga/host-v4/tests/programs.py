@@ -152,30 +152,69 @@ def dense(seed, conf, **par):
     return doc, prove4.nop_spezzati(doc, istr, r)
 
 
+def some_contents(r, w, depth):
+    """`depth` entries of `w` bits: few of them different from 0, or almost all"""
+    few = r.random() < .3
+    return [0 if few and r.random() < .8 or r.random() < .05 else r.getrandbits(w) for _ in range(depth)]
+
+
 def with_images(doc, r):
-    """the same program with first contents for some of its memories (isa 104, ISA §8). It has to be without derived registers: with images they
-    start from a value that depends on the contents. `loadable` is as it was"""
-    assert not doc.get('derivati')
-    some = r.sample(sorted(doc['memorie']), r.randint(1, len(doc['memorie'])))
-    images = {}
-    for n in some:
-        x = doc['memorie'][n]
-        words = {i: r.randrange(1, 1 << x['w']) for i in r.sample(range(x['profondita']), r.randint(1, min(5, x['profondita'])))}
-        images[n] = MV.IMMAGINI.to_document(MV.IMMAGINI.Image(words, n in doc['loadable']))
-    return dict(doc, isa=104, derivati=[], immagini=images)
+    """(the same program with first contents for some of its memories: isa + 100, ISA §8; {memory: all its entries}). `loadable` is as it was. The first
+    values of the derived registers stay those of empty memories, on purpose: only who computes them again after the images makes them right"""
+    read = sorted({d['memoria'] for d in doc.get('derivati', [])})
+    some = set(r.sample(sorted(doc['memorie']), r.randint(1, len(doc['memorie'])))) | {n for n in read if r.random() < .8}
+    contents = {n: some_contents(r, doc['memorie'][n]['w'], doc['memorie'][n]['profondita']) for n in sorted(some)}
+    images = {n: MV.IMMAGINI.to_document(MV.IMMAGINI.Image({i: x for i, x in enumerate(v) if x}, n in doc.get('loadable', []))) for n, v in contents.items()}
+    return dict(doc, isa=doc['isa'] + 100, derivati=doc.get('derivati', []), loadable=doc.get('loadable', []), immagini=images), contents
 
 
-def in_pieces(doc, r):
-    """the same program with one of its memories cut in pieces (ISA §6, `pezzi`), one after the other in the words that it had. None: all of one word"""
-    some = [n for n, x in sorted(doc['memorie'].items()) if x['parole_per_voce'] * x['profondita'] > 1]
-    if not some:
+def cut_in_place(doc, r):
+    """the same program with some memories cut in banks (ISA §6, `pezzi`) that stay where their words were: every entry is where it was. None: nothing to cut"""
+    some = [n for n, x in sorted(doc['memorie'].items()) if x['parole_per_voce'] == 1 < x['profondita']]
+    memories = dict(doc['memorie'])
+    for n in r.sample(some, r.randint(1, len(some))) if some else ():
+        x = memories[n]
+        bank = 1 << r.randrange(max(1, (x['profondita'] - 1).bit_length() - 4), (x['profondita'] - 1).bit_length()) if x['profondita'] > 2 else 1
+        memories[n] = dict(w=x['w'], parole_per_voce=1, profondita=x['profondita'], banco=bank,
+                           pezzi=[dict(fpga=x['fpga'], core=x['core'], base=x['base'] + first) for first in range(0, x['profondita'], bank)])
+    return dict(doc, memorie=memories) if some else None
+
+
+def cut_and_mixed(doc, r, without=0):
+    """the same program with the words of several memories, also of other cores and other FPGAs, in one memory `cut` of some slices and some banks, in any
+    order; what is left over has names of its own, because every word that a program writes must have one. The memories that a derived register reads stay as
+    they are. Some pieces are in cores where the program has no memory: only the host writes them. `without`: bit c, core c is built without memory. None: there
+    are not two pieces to put together"""
+    read = {d['memoria'] for d in doc.get('derivati', [])}
+    pool = [n for n, x in sorted(doc['memorie'].items()) if x['parole_per_voce'] == 1 and x['w'] == 16 and n not in read]
+    if not pool:
         return None
-    n = r.choice(some)
-    x = doc['memorie'][n]
-    bank = 1 << max(0, (x['profondita'] - 1).bit_length() - 1)
-    sizes = [min(bank, x['profondita'] - first) for first in range(0, x['profondita'], bank) for _word in range(x['parole_per_voce'])]
-    pieces = [dict(fpga=x['fpga'], core=x['core'], base=x['base'] + sum(sizes[:i])) for i in range(len(sizes))]
-    return dict(doc, memorie=dict(doc['memorie'], **{n: dict(w=x['w'], parole_per_voce=x['parole_per_voce'], profondita=x['profondita'], banco=bank, pezzi=pieces)}))
+    pool = r.sample(pool, r.randint(min(2, len(pool)), min(12, len(pool))))
+    least = min(doc['memorie'][n]['profondita'] for n in pool)
+    bank = 1 << r.randrange(least.bit_length())
+    memories, chunks, left = {n: x for n, x in doc['memorie'].items() if n not in pool}, [], []
+    for n in pool:
+        x = doc['memorie'][n]
+        where = lambda at, n, x=x: (dict(fpga=x['fpga'], core=x['core'], base=x['base'] + at), n)
+        whole = min(x['profondita'] // bank, 64)
+        chunks += [where(i * bank, bank) for i in range(whole)]
+        left += [where(whole * bank, x['profondita'] - whole * bank)] * (x['profondita'] > whole * bank)
+    used = {(x['fpga'], x['core']) for x in doc['memorie'].values()}
+    free = [k for k in doc['core'] if (k['fpga'], k['core']) not in used and not without >> k['core'] & 1]
+    chunks += [(dict(fpga=k['fpga'], core=k['core'], base=r.randrange(doc['W'] // bank) * bank), bank) for k in r.sample(free, min(len(free), r.choice([0, 1, 3])))]
+    r.shuffle(chunks)
+    slices = r.choice([k for k in (1, 2, 3, 5) if k <= len(chunks)])
+    banks = r.randint(1, len(chunks) // slices)
+    if slices * banks < 2:
+        return None
+    pieces, last = chunks[:slices * banks], r.randint(1, bank)
+    left += chunks[slices * banks:] + [(dict(p, base=p['base'] + last), bank - last) for p, _n in pieces[-slices:] if last < bank]
+    memories['cut'] = dict(w=16 * slices, parole_per_voce=slices, profondita=(banks - 1) * bank + last, banco=bank, pezzi=[p for p, _n in pieces])
+    memories.update({f'left{i}': dict(p, w=16, parole_per_voce=1, profondita=n) for i, (p, n) in enumerate(left)})
+    names = list(memories)
+    r.shuffle(names)
+    loadable = [n for n in names if (n in doc.get('loadable', []) if n in doc['memorie'] else r.random() < .8)]
+    return dict(doc, memorie={n: memories[n] for n in names}, loadable=loadable)
 
 
 def storm(r):

@@ -512,15 +512,16 @@ def machine(first):
             says(f'the lane of FPGA {f} is different', lib.EUNSUITABLE, 'different sizes', odd_one=17 + f)
         says('the lane of FPGA 3 is different, but nobody uses it', 'good', '', odd_one=19)
         says('another lane after opening', lib.EBACKEND, 'the core is not the one of when the program was opened', later=dict(s, lane=s['lane'] + 256))
-        for isa, code, text in ((6, lib.EPROGRAM, 'isa 6'), (106, lib.EPROGRAM, 'isa 106'), (105, lib.EUNSUITABLE, 'isa 105'), (104, lib.EUNSUITABLE, 'isa 104')):
-            x = os.path.join(d, f'isa{isa}')
-            more = dict(immagini=dict(m0=dict(path=None, words=[[0, '1']])), loadable=[], derivati=[], memorie=dict(m0=dict(fpga=0, core=0, base=0, w=16, parole_per_voce=1, profondita=2))) \
-                if isa == 104 else {}
+        more = dict(immagini=dict(m0=dict(path=None, words=[[1, '5a5a']])), loadable=[], derivati=[], memorie=dict(m0=dict(fpga=0, core=0, base=8, w=16, parole_per_voce=1, profondita=2)))
+        for isa, code, text in ((6, lib.EPROGRAM, 'isa 6'), (106, lib.EPROGRAM, 'isa 106'), (105, 'good', ''), (104, 'good', '')):      # those two in full: `host-v4/tests/filled.py`
+            x, order = os.path.join(d, f'isa{isa}'), []
             if isa == 104:
                 Q.write(x, dict(old[0][1], isa=isa, W=2048, **more), old[0][2], None)
             else:
-                Q.write(x, dict(doc5, isa=isa), *lanes[0][2:4])
-            says(f'isa {isa}', code, text, path=x)
+                Q.write(x, dict(doc5, isa=isa, **(more if isa == 105 else {})), *lanes[0][2:4])
+            says(f'isa {isa}', code, text, path=x, order=order)
+            if code == 'good' and (not order or order[0][-2:] != [(1 << 18 | 8, 0), (1 << 18 | 9, 0x5a5a)]):
+                fail(f'isa {isa}: the last words are not those of the image: {order and order[0][-2:]}')
         # a backend from before: without the function for the lane
         r, port, v, z = loader.Recorder(sizes=loader.packed(s), lane=s['lane']), loader.Port(), C.c_void_p(), lib.Backend()
         L.recorder_port(C.byref(r), 8, C.byref(port))
