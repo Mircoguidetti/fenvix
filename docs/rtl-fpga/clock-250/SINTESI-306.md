@@ -54,7 +54,7 @@ export FNX_SHA=7519c881df55578687f848a64a2bea074b5b1c49; curl -fsSL https://raw.
 - il clock dei 324 core senza corsia.
 
 ## Come si legge, deciso prima di pagare
-**Prima Claude passa il file a `python3 regola.py --corsa FILE`** (`lab/rtl-fpga/core-v4-shell/`). Con 306 core il programma finisce sempre con "NON SI DECIDE NIENTE CON LA TABELLA", anche se è andato tutto bene: la sua tabella è per 64 core. Al suo posto vale quella qui sotto, che chiede più dei 140 MHz di `CONFRONTO-D4.md`. Vale solo se il circuito è collegato tutto, `errori=0`, `aws=250`, `passaggio=ok` e nessun percorso arriva troppo presto (hold non negativo).
+**Prima Claude passa il file a `python3 regola.py --corsa FILE`** (`lab/rtl-fpga/core-v4-shell/`). Con 306 core, quando i numeri ci sono, il programma finisce con "NON SI DECIDE NIENTE CON LA TABELLA", anche se è andato tutto bene: la sua tabella è per 64 core. Al suo posto vale quella qui sotto, che chiede più dei 140 MHz di `CONFRONTO-D4.md`. Vale solo se il circuito è collegato tutto, `errori=0`, `aws=250`, `passaggio=ok` e nessun percorso arriva troppo presto (hold non negativo).
 
 Conta il clock più basso fra i pezzi che girano con i core. Volte Verilator = clock ÷ (cicli × 19,96 kHz), dal programma di lr10 da **2.152 cicli**, che ha girato sul circuito in simulazione e regge uno scambio di 2.600. Conti: `lab/rtl-fpga/clock-250/synthesis_306.py`. Le soglie di 236 e 227 sono quelle della tabella di marcia (tappa 4), quella di 170 è della sintesi proposta il 25/12.
 
@@ -66,7 +66,12 @@ Conta il clock più basso fra i pezzi che girano con i core. Volte Verilator = c
 | da 170 a 227 | da 4,0 a 5,3 volte: sopra il 3×, sotto il 5,5× | prima di spendere ancora si accorciano i percorsi che la sintesi ha indicato, 0 €. La tabella di marcia qui non dà una data |
 | sotto 170 | manca di più | si guarda il pezzo lento e si decide con gstack |
 
-**Se quelle condizioni non ci sono, vale quello che risponde `regola.py`, caso per caso**, e non una seconda tabella qui: conosce già i casi del circuito non collegato, della FPGA troppo piena, del tempo o della memoria finiti, del generatore del clock, della forma sbagliata e dei numeri a metà, e per ognuno dice se rilanciare serve o finirebbe uguale. Claude legge anche i numeri che ci sono e decide con gstack. **Mirco non rilancia niente da solo:** ogni altra sintesi vuole un altro suo sì.
+**Se quelle condizioni non ci sono, la tabella non vale**, e la stessa corsa non si rilancia uguale:
+- **non entra, non si collega, o tempo finito:** il programma dice solo "NON RIESCE". Si guarda che cosa è finito (Block RAM, LUT, fili o tempo) e si decide con gstack;
+- **memoria finita:** serve una macchina più grande, o un circuito più piccolo;
+- **tutti gli altri casi** (hold, clock di AWS, generatore del clock, forma sbagliata, numeri a metà): vale quello che risponde `regola.py`, che li conosce uno per uno.
+
+**Mirco non rilancia niente da solo:** ogni altra sintesi vuole un altro suo sì.
 
 Nessun esito chiude l'idea.
 
@@ -88,5 +93,6 @@ Il 26/12 Mirco ha scritto "lanciamola anche con l'idea 4 dentro". La sessione gs
 | 1 | gstack `plan-eng-review` completa | 0 | 0 | 3 | 6 | pulito |
 | 1 | revisore esterno | 0 | 0 | 5 | 3 | pulito |
 | 2 | revisore esterno nuovo, le correzioni | 0 | 0 | 4 | 4 | pulito |
+| 3 | revisore esterno nuovo, le correzioni | 0 | 0 | 1 | 2 | pulito |
 
-**Cambio di metodo dopo il giro 2:** due giri hanno trovato lo stesso tipo di difetto, cioè casi strani scritti nel foglio in modo diverso da `regola.py`. La seconda tabella è stata tolta: decide il programma, che ha le sue prove. Tutti i rilievi erano nel foglio, nessuno nei comandi. Corretti tutti tranne uno, con il motivo: far scrivere al rapporto anche lo spazio della corsia vuole un altro commit di lancio e tocca i comandi di `small-cl`, che un altro thread sta provando adesso. Non cambia la decisione, quindi il foglio dice che cosa manca.
+**Cambio di metodo dopo il giro 2:** due giri hanno trovato lo stesso tipo di difetto, cioè casi strani scritti nel foglio in modo diverso da `regola.py`. La seconda tabella è stata tolta: decide il programma, che ha le sue prove, tranne dove non dice abbastanza (giro 3). Le frasi corrette dopo il giro 3 sono quelle proposte dal revisore, e nessun altro le ha rilette. Tutti i rilievi erano nel foglio, nessuno nei comandi. Corretti tutti tranne uno, con il motivo: far scrivere al rapporto anche lo spazio della corsia vuole un altro commit di lancio e tocca i comandi di `small-cl`, che un altro thread sta provando adesso. Non cambia la decisione, quindi il foglio dice che cosa manca.
