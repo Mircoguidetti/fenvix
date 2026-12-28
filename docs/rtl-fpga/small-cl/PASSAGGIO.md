@@ -43,7 +43,7 @@ Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` 
 | `python3 cost.py CARTELLA`, e `cost.py --counted <uscita di good>` | secondi | dentro i tetti |
 | `python3 aws/pack.py --check CARTELLA` | secondi | archivi uguali ai file |
 | `python3 tests/on_the_circuit.py stop CARTELLA` | 2 minuti | passa |
-| `python3 tests/test_commands.py` | 15-35 minuti | 36 gruppi su 36 il 28/12, con la forma 512, `bram` e 14 stadi; vedi sotto |
+| `python3 tests/test_commands.py` | 10-35 minuti | 36 gruppi su 36 il 28/12, anche con il nome nuovo del clock, con la forma 512, `bram` e 14 stadi; vedi sotto |
 | `python3 ../core-v4-shell/aws/prova_design.py --taglia "4 3 32768 fff 512 bram 14 0"` | 1-2 minuti | passa |
 
 Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule update --init hdk/common/ip hdk/common/shell_stable/hlx`, con `GIT_LFS_SKIP_SMUDGE=1`). Senza, `test_macchina_rapporti_tempo` non passa nel caso `ip_assenti`, anche con i comandi originali: era questo il gruppo che il 25/12 mattina non passava.
@@ -79,7 +79,8 @@ Nota per `f2-exchange-prep`: il suo `l-agenda` ha lo stesso periodo di 5.000 cic
 - **Cifrare un circuito finito:** `write_checkpoint [-key <file>] -encrypt <file>`; senza `-key` usa la chiave pubblica di AMD; vale solo per il progetto intero ([UG835](https://docs.amd.com/r/2024.1-English/ug835-vivado-tcl-commands/write_checkpoint), [UG1118](https://docs.amd.com/r/2025.2-English/ug1118-vivado-creating-packaging-custom-ip/Encrypting-a-Checkpoint-with-Vivado)).
 - **La chiave del kit AWS** non contiene il diritto `xilinx_schematic_visibility`: con i sorgenti cifrati così com'è, i nostri controlli non leggerebbero i nomi. `afi_on_machine.sh` lo aggiunge sulla macchina.
 - **Il deposito** cancella da solo quello che sta in `dcp/` dopo 30 giorni.
-- **Il conto alla rovescia:** con l'opzione il tetto della macchina è 1.160 minuti invece di 1.100, massimo 18,34 € invece di 17,40 €.
+- **Il conto alla rovescia:** con l'opzione il tetto della macchina è 1.160 minuti invece di 1.100, massimo 18,61 € invece di 17,66 € (cambio del 24/12/2026).
+- **Il clock dei core si chiama `fnx_core_clk` dal 28/12:** `clk_core` è già un clock della shell di Amazon, e la sintesi dei 306 core si è fermata per quello (`../clock-250/GUASTO-28-12.md`). Il nome sta in `core-v4-shell/aws/make_clock.py`; `make_commands.py` lo porta qui, tranne che in `afi_on_machine.sh`, scritto a mano: `test_commands.py` controlla che sia lo stesso.
 - Una DMA perde il bit 1 di 0x34 se l'orologio dei core cade: va riletto dopo ogni DMA.
 - L'errore 6 dello scambio (computer fermo) scatta dopo 2,1-3,1 ms.
 - `random 2` non entra in questa forma: chiede 512 registri di rete, ce ne sono 256. Si usano i semi 1, 3 e 8.

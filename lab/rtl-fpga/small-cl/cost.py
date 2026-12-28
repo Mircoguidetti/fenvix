@@ -4,7 +4,7 @@ Usage: cost.py RECORDINGS          first way: from the files of record.py and th
        cost.py --counted LOG       second way: from what small_run has really asked of the simulated card (LOG: on_the_circuit.py good)
 What is counted: calls of the DMA and reads of registers of a round, one after the other, each with the median measured on F2 (lab/rtl-fpga/fase3a/risultati/corsa-21-12.txt, M7 and M6,
 MISURATO); the time of the circuit; for one round out of 64, the waits of a trial. Not counted: the computer, that prepares the lots in the meantime.
-The euros are those of f2-exchange-prep/aws/cost.py and core-v4-shell/aws/costo.py, which this program runs: no price is written here."""
+The euros are those of f2-exchange-prep/aws/cost.py and core-v4-shell/aws/costo.py, which this program runs: no price is written here, only the exchange rate of the day of the decision."""
 import os
 import re
 import struct
@@ -20,6 +20,7 @@ DMA, READ, WRITE = 26.9e-6, 0.97e-6, 0.1e-6                                   # 
 MOST = 1024                                                                   # words in one call of the DMA (V4_DMA_MOST)
 TRIAL, EVERY = 3 * 1.25e-3 + 1e-3, 64                                         # the waits of a trial, at most (replay.h: REPLAY_KEEP_US, REPLAY_WRONG_US); one round of every 64
 WANTED = 1 << 24
+USD_PER_EUR = 1.0695                                                          # ECB, 24/12/2026: the two programs still use an older one
 CAPS = {'ore di FPGA': 68, 'sintesi': 20}                                     # EUR, docs/rtl-fpga/tabella-di-marcia/QUOTA-AWS.md
 
 
@@ -79,7 +80,8 @@ def hours():
 
 def euros(script, folder, line):
     text = subprocess.run([sys.executable, os.path.join(shape.LAB, folder, script)], capture_output=True, text=True, check=True).stdout
-    return float(re.search(line + r':.* = ([\d.]+) EUR', text)[1])
+    old = float(re.search(r'^(?:USD_PER_EUR, VAT|CAMBIO, IVA) = ([\d.]+)', open(os.path.join(shape.LAB, folder, script)).read(), re.M)[1])
+    return float(re.search(line + r':.* = ([\d.]+) EUR', text)[1]) * old / USD_PER_EUR
 
 
 def main():

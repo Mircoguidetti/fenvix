@@ -12,18 +12,18 @@ Il conto è `lab/rtl-fpga/small-cl/cost.py`, in due modi: dai file delle registr
 
 | | Previsto | Massimo | Tetto approvato |
 | --- | --- | --- | --- |
-| Sintesi | 8,43 € | 18,34 € | 20 € |
-| Ore di FPGA | 48,00 € | 50,84 € | 68 € |
+| Sintesi | 8,56 € | 18,61 € | 20 € |
+| Ore di FPGA | 48,72 € | 51,60 € | 68 € |
 
-Previsti insieme 56,43 €, massimo 69,18 €, IVA compresa. Gli euro escono uguali anche dai conti scritti da capo in `cost.awk` e `costo.awk` (a parte l'ora in più della sintesi per l'immagine, che là non c'è).
+Previsti insieme **57,27 €**, massimo **70,21 €**, IVA compresa, con il cambio della BCE del 24/12/2026 (1,0695 dollari per euro; prima il conto usava 1,0855 e dava 56,43 e 69,18). Prezzi letti il 28/12: f2.6xlarge 1,98 $ l'ora ([Vantage](https://instances.vantage.sh/aws/ec2/f2.6xlarge)); m7i.4xlarge 0,8064 $ (`../clock-250/SINTESI-306.md`). Con il cambio vecchio gli euro escono uguali anche dai conti scritti da capo in `cost.awk` e `costo.awk` (a parte l'ora in più della sintesi per l'immagine, che là non c'è).
 
 | Che cosa fa in 19 ore e 50 minuti (STIMATO) | Dai file | Dalle richieste contate |
 | --- | --- | --- |
 | Un giro della registrazione più veloce per i 24 bit | 7,83 ms | 8,40 ms |
 | Un giro della più lenta | 94 ms | 96 ms |
 | Minuti per passare 16.777.216 righe | 2 | 1 |
-| Primo passaggio di tutte e 72 le combinazioni | 134 s | 137 s |
-| Giri in tutto | 8,3 milioni | 7,5 milioni |
+| Primo passaggio di tutte e 74 le combinazioni | 139 s | 142 s |
+| Giri in tutto | 8,2 milioni | 7,4 milioni |
 
 Non è contato il tempo del computer per preparare i messaggi: i giri veri saranno di meno.
 
@@ -34,7 +34,7 @@ Passa **solo** se `summary.txt` dice tutte queste cose insieme:
 1. `SMALL|long|OK`, e `SMALL|short|OK`, `SMALL|memory|OK` nella preparazione;
 2. `failures|0`, e `images loaded again|0`;
 3. `positions` sopra 16.777.216 (`more than 24 bits`);
-4. le 72 combinazioni di registrazione e posto ci sono tutte in `results.jsonl`, dalle due partenze.
+4. le 74 combinazioni di registrazione e posto ci sono tutte in `results.jsonl`, dalle due partenze.
 
 **Che cosa si saprà:** su una FPGA vera, a 210 MHz, il nostro core e il nostro scambio danno le stesse parole della simulazione, che a sua volta è uguale al modello. **Che cosa non si saprà:** quanto va veloce il motore, il traffico fra due schede vere, 324 core, i programmi interi nella memoria oltre le prime 64 parole.
 

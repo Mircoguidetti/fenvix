@@ -133,7 +133,7 @@ bad += [f'fnx_cl_f2.sv non prende {n} da fnxk_clock_cfg.vh' for n in ('CROSSING'
 print('\n'.join('ERRORE: ' + x for x in bad) or 'circuito: lo scambio vero c\'è, l\'anello no, e i core hanno il loro clock')
 sys.exit(bool(bad))
 EOP
-mkdir -p clock; python3 carico/make_clock.py --mhz $FNX_MHZ --out clock && python3 carico/make_clock.py --check --out clock && grep -q '^create_generated_clock -name clk_core ' clock/cl_timing_user.xdc \
+mkdir -p clock; python3 carico/make_clock.py --mhz $FNX_MHZ --out clock && python3 carico/make_clock.py --check --out clock && grep -q '^create_generated_clock -name fnx_core_clk ' clock/cl_timing_user.xdc \
   || { echo "ERRORE: il generatore del clock non sa fare $FNX_MHZ MHz, o mancano i vincoli per Vivado: non accendo niente"; exit 1; }
 for v in TETTO_MIN AVVIO_MIN PRESTO_MIN LIMITE_MIN AFI_MIN; do
   grep -qE "^$v=[0-9]+$" carico/tetto.sh || { echo "ERRORE: tetto.sh illeggibile ($v)"; exit 1; }
@@ -267,7 +267,7 @@ for i in $(seq 1 $((AVVIO_MIN*2))); do
     echo "CORSA PARTITA dopo $((i/2)) min."
     echo "Se va tutto bene la corsa finisce dal $(ora $PRESTO_MIN) in poi: lancia raccogli.sh (stesso FNX_SHA, con export) da quell'ora."
     echo "Se qualcosa si ferma presto (la sintesi che non legge il codice) la corsa finisce prima e la macchina resta accesa"
-    echo "senza lavoro (0,94 euro l'ora): per non pagarle, lancia raccogli.sh anche fra circa 2 ore ($(ora 120)); se la corsa"
+    echo "senza lavoro (0,94 euro l'ora): per non pagarle, lancia raccogli.sh anche fra circa un'ora ($(ora 60)); se la corsa"
     echo "non è finita non tocca niente."
     echo "Se raccogli.sh dice 'non ancora finita', dice anche a che ora rilanciarlo. Ora limite: $(ora $LIMITE_MIN)."
     echo "Il $(ora $TETTO_MIN) la macchina si cancella da sola e le righe si perdono. Tutte le ore sono italiane."

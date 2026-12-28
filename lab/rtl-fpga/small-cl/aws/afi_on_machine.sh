@@ -85,7 +85,7 @@ afi_prove() { # after the reports. Every reason is written; one is enough to lea
   n=$(sed -nE 's/^FNX\|corsia_costruita\|chiesta: ([01])\|contati: ([0-9]+) URAM, ([0-9]+) registri.*/\1 \2 \3/p' $D/rapporti.out 2>/dev/null | tail -1)
   [ -n "$n" ] || why+="la corsia del circuito finito non è stata contata; "
   [ -z "$n" ] || { [ $FNX_CORSIA = 1 ] && [[ "$n" == "1 8 "* ]]; } || { [ $FNX_CORSIA = 0 ] && [ "$n" = "0 0 0" ]; } || why+="la corsia non è quella chiesta ($FNX_CORSIA): contate ${n#* } URAM e registri; "
-  bad=$(grep -E '^FNX\|rapporti_errore\|(taglia|corsia|passaggio|instradamento|clk_core|clk_main_a0)\|' $LOG | cut -d'|' -f3- | cut -c1-120 | tr '\n' ' ')
+  bad=$(grep -E '^FNX\|rapporti_errore\|(taglia|corsia|passaggio|instradamento|fnx_core_clk|clk_main_a0)\|' $LOG | cut -d'|' -f3- | cut -c1-120 | tr '\n' ' ')
   [ -z "$bad" ] || why+="errore nei rapporti: $bad; "
   [ -z "$why" ] || { dice "ERRORE|afi|FILE NON PROVATO, non se ne fa un'immagine: $why"; return; }
   if afi_keep "$FNX_BUCKET" "$CL" fnx proved $AFI_ENC; then AFI_PROVED=yes; dice "afi_pronto|file provato e salvato|$(minuti)min"; fi; }
