@@ -1,4 +1,4 @@
-"""The programs with the lane (isa 5) and their neighbours of isa 4: the same words in the same order as the library of another tree. `host-lane/same.py` does it for the
+"""The programs with the lane (isa 5) and their neighbours of isa 4: the same words, in the same order for each FPGA, as the library of another tree. `host-lane/same.py` does it for the
 programs without the lane; here too the programs are good, or with one thing of the document changed at random, and only the text that refuses an `isa` may be another.
 
 Usage: python3 same5.py OLD_TREE [--programs 400] [--changes 7] [--first 0] [--processes 4]        OLD_TREE: a checkout of the starting commit, with its libraries built"""
@@ -69,7 +69,7 @@ def main():
         count[f'isa {x[2]}, {x[3]}'] += 1
         words[x[2]] += x[6] if x == y else 0
         if x != y:
-            if x[:3] == y[:3] and x[3] != 'good' != y[3] and 'isa ' in x[4] and 'isa ' in y[4] and x[6] == y[6] == 0:
+            if x[:4] == y[:4] and x[3] != 'good' and 'isa ' in x[4] and 'isa ' in y[4] and x[6] == y[6] == 0:
                 texts += 1
             else:
                 wrong.append((x, y))
