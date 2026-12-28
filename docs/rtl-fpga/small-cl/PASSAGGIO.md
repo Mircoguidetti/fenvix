@@ -14,7 +14,7 @@ Per chi riprende il lavoro e vede solo questo repository. **Il lavoro è riparti
 
 **NON verificato:**
 - niente su AWS vero e niente su una FPGA vera. Se AWS accetta un file in chiaro, e se la nostra licenza di Vivado sa cifrare un circuito finito (AMD chiede "an IEEE-1735 V2 encryption license"), si sa solo provando;
-- i 305 guasti e i bit bloccati a 0, tutti: da rifare sul circuito nuovo, vedi §3. Finiti solo gli 8 qui sopra;
+- i 307 guasti e i bit bloccati a 0: girano sul circuito nuovo dal 28/12, vedi §3; non sono finiti;
 - il driver XDMA: lo compila la macchina vera, con il suo kernel; in un contenitore non si può provare.
 
 ## 1. Dove sta
@@ -28,7 +28,7 @@ Codice in `lab/rtl-fpga/small-cl/`, documenti qui. Il disegno è in `PIANO.md`; 
 | D. Programma delle 20 ore | `host/run.c` (`small_run memory`, `short`, `long`) | scritto e provato, anche `long` fino alla sua fine; `aws/small_payload.sh`, e `aws/pack.py` che fa i due archivi da scaricare |
 | E. Sintesi per l'immagine FPGA | `aws/`, `tests/test_commands.py` | scritto e provato |
 
-Le registrazioni nel repo sono solo nell'archivio `aws/small-recordings.tar.xz`; si rifanno in circa 2 minuti con `record.py`. Quelle di oggi sono fatte su 507759ff: 99 file.
+Le registrazioni nel repo sono solo nell'archivio `aws/small-recordings.tar.xz`; si rifanno in circa 2 minuti con `record.py`. Quelle di oggi sono fatte sul circuito del 28/12 (a8486154, con i pezzi nuovi del core): 99 file, 27 programmi su 27 uguali al modello.
 
 ## 2. Come si rilancia
 Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` in un venv e un `tclsh` 8.6 (qui: il pacchetto `tk` 8.6.13 di conda-forge aperto in una cartella, senza installare niente). Variabili: `AWS_FPGA`, `FNX_KIT_BASE`, `FNX_AWSCLI`, `FNX_TCLSH`, `FNX_YOSYS`, `SMALL_BUILD`.
@@ -43,7 +43,7 @@ Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` 
 | `python3 cost.py CARTELLA`, e `cost.py --counted <uscita di good>` | secondi | dentro i tetti |
 | `python3 aws/pack.py --check CARTELLA` | secondi | archivi uguali ai file |
 | `python3 tests/on_the_circuit.py stop CARTELLA` | 2 minuti | passa |
-| `python3 tests/test_commands.py` | circa 15 minuti | 34 gruppi su 34, con la forma 512, `bram` e 14 stadi; vedi sotto |
+| `python3 tests/test_commands.py` | circa 15 minuti | 36 gruppi su 36 il 28/12, con la forma 512, `bram` e 14 stadi; vedi sotto |
 | `python3 ../core-v4-shell/aws/prova_design.py --taglia "4 3 32768 fff 512 bram 14 0"` | 1-2 minuti | passa |
 
 Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule update --init hdk/common/ip hdk/common/shell_stable/hlx`, con `GIT_LFS_SKIP_SMUDGE=1`). Senza, `test_macchina_rapporti_tempo` non passa nel caso `ip_assenti`, anche con i comandi originali: era questo il gruppo che il 25/12 mattina non passava.
@@ -55,13 +55,14 @@ Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule upd
 Nota per `f2-exchange-prep`: il suo `l-agenda` ha lo stesso periodo di 5.000 cicli. Il thread dello scambio lo ha confermato il 25/12: il suo `l-agenda` non vede quel guasto, ma lo vede il suo programma `code` (2 volte su 4).
 
 ## 3. Che cosa manca
-**Decisione del 26/12, notte: `DECISIONE-GUASTI-26-12.md`.** La corsa qui sotto provava un circuito superato: **annullata il 27/12 con il sì di Mirco.** Si rifà tutto una volta, dopo la parte B di `clock-250`. 2 parti di `stuck` su 8 sono state fermate dal limite di 350 minuti.
+**Il circuito nuovo è dentro dal 28/12** (a8486154) e le prove lunghe annullate il 27/12 si rifanno su quello, una volta sola, come deciso in `DECISIONE-GUASTI-26-12.md`. I log vecchi non ci sono più.
 
-1. **Da rifare sul circuito nuovo (annullata il 27/12, 12 parti di `stuck` finite):** corsa 51953681777, `small-cl-faults.yml`. 24 parti di `stuck` (ogni bit di ogni registro tenuto a 0) e 102 di `circuit_faults` (305 guasti). Stima: più di un giorno. Come si legge:
-   - le parti `stuck` finiscono **rosse anche se vanno bene**, perché l'elenco `tests/not_seen.txt` non c'è ancora: conta la riga `part i/24 done`. Con i 24 log: `python3 tests/shaped.py stuck --merge <log> --write`, poi `--merge` senza `--write`;
+1. **In corso, `small-cl-faults.yml`:** corsa 52306058229, 102 parti di `circuit_faults` (307 guasti); corsa 52317342905, le prime parti di `stuck` (24 in tutto, ogni bit di ogni registro tenuto a 0). I log si salvano con `python3 tests/collect.py CORSA CARTELLA`. Come si legge:
+   - le parti `stuck` finiscono **rosse anche se vanno bene**, finché l'elenco `tests/not_seen.txt` non c'è: conta la riga `part i/24 done`. Con i 24 log: `python3 tests/shaped.py stuck --merge <log> --write`, poi `--merge` senza `--write`;
    - nelle parti `circuit_faults`: `HOLE` è un difetto vero; `UNDECLARED` e `STALE` dicono quali nomi entrano o escono da `tests/not_shown.txt`, che oggi è la copia di quello di `f2-exchange-prep`;
-   - una parte da rifare: `tests/run_on_github.txt`, per esempio `circuit_faults 102: 5 17`, e push. Il codice della corsa è quello di 202f3e6e: se una parte si ferma con "it does not say the shape", va rifatta con quello di adesso (rilievo del revisore, corretto dopo).
-2. **Il core cambierà:** la corsia e i 5 stadi arrivano dall'altro account e da `clock-250/` (`../lavori-lanciabili/CONTROLLO-26-12.md`). Dopo il loro innesto registrazioni, archivi e prove vanno rifatti; un comando nuovo in `lancia.sh` farà fermare `make_commands.py --check`.
+   - una parte da rifare: `tests/run_on_github.txt`, per esempio `circuit_faults 102: 5 17`, e push. Due corse di commit diversi vanno insieme, 4 macchine ciascuna;
+   - `tests/given_a_one.json.xz` tiene le risposte lente e uguali per ogni parte di `stuck`. Se cambiano circuito, programmi o banco la chiave non torna più e ogni parte le ricalcola: per rifarle, `python3 tests/shaped.py stuck --ones`, circa 80 minuti su 4 processori (STIMATO dai 312 minuti di processore misurati).
+2. **Se il core cambia ancora,** registrazioni, archivi e prove vanno rifatti; un comando nuovo in `lancia.sh` fa fermare `make_commands.py --check`.
 3. L'innesto (prova 9), quando il coordinatore conferma le tre condizioni; prima le prove da 1 a 7 sui file di quel giorno.
 
 ## 4. Se il motore cambia forma

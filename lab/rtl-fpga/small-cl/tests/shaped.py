@@ -6,7 +6,8 @@ not_shown.txt, that are here; and their child processes, which are started throu
 every child says the shape of the circuits it has built (shape.line), and who has started it refuses an answer without that line or with another one.
 
 Usage: shaped.py circuit_faults|stuck [their arguments]
-       shaped.py stuck --ones        writes given_a_one.json.xz again: half an hour; without it, or with another circuit, every part of stuck asks for itself
+       shaped.py stuck --new LOG...  writes not_seen.txt from the logs of all the parts, less what the programs of shape_programs.NEW see
+       shaped.py stuck --ones        writes what is missing in given_a_one.json.xz: more than an hour if the circuit is another one; without it every part of stuck asks for itself
 F2X_TESTS: another folder instead of ../../f2-exchange-prep/tests. SHAPED_FAULT, only for the test: old-child, the children are started as before; bad-questions, the circuit of the questions is wrong.
 With circuit_faults, --processes says how many faults at the same time, each with a program on every processor: 1, if there is nothing else to do."""
 import collections
@@ -154,7 +155,7 @@ def key_of(stuck, circuit_faults, rr, i):
     for name, text in sorted(stuck.names.texts.items()):
         h.update(f'{name}\n{text}\n'.encode())
     f2x, cores = os.path.dirname(TESTS), rr.real_cores
-    # whole folders, more than record_replay.library() builds with: what changes there and does not matter costs only half an hour
+    # whole folders, more than record_replay.library() builds with: what changes there and does not matter costs only the time to ask again
     folders = [os.path.join(f2x, 'host'), os.path.join(f2x, 'bench'), os.path.dirname(rr.rtl4.__file__), rr.SHELL_TESTS, rr.cores.HOST, rr.cores.RTL, cores.RTL, os.path.join(cores.ROOT, 'bench'), os.path.join(cores.ROOT, 'host'), rr.rtl4.RTL]
     files = sorted(x for d in folders for x in glob.glob(os.path.join(d, '*')) if x.endswith(('.c', '.cpp', '.h', '.sv', '.svh', '.v', '.vh', '.vlt', '.py')))
     for x in [*files, *(os.path.join(TESTS, m + '.py') for m in ('stuck', 'record_replay', 'programs', 'circuit_faults'))]:
@@ -195,13 +196,13 @@ def fewer_questions(stuck, circuit_faults, rr):
             raise SystemExit(f'program {i}: {(r.stdout[-300:] + r.stderr)[-2500:]}')
         key = re.search(r'^KEY\|(\w{64})$', r.stdout, re.M)[1]
         kept = json.loads(lzma.open(ONES).read()) if os.path.exists(ONES) else {}
-        if kept.get(str(i), {}).get('key') == key and not right.again:
+        if kept.get(str(i), {}).get('key') == key:
             wide, ones = kept[str(i)]['wide'], kept[str(i)]['ones']
             return collections.Counter({int(k): w for k, w in wide.items()}), [{(int(k), b) for k, bits in x.items() for b in next(iter(stuck.parsed([f'x: {bits}']).values()))} for x in ones]
-        print(f'program {i}: ' + ('asked again' if right.again else 'the answers kept are of another circuit or program') + ', and this takes minutes', flush=True)
+        print(f'program {i}: there are no answers kept for this circuit and program, and to ask takes minutes', flush=True)
         right.keys[i] = key
         return plain_right(i)
-    right.again, right.keys = False, {}
+    right.keys = {}
 
     def search(pool, processes, i, real, rounds, bits, _size):
         if state['listed'] is None:
@@ -227,19 +228,56 @@ def fewer_questions(stuck, circuit_faults, rr):
 
 
 def write_ones(stuck, circuit_faults, processes=4):
-    """asks right() of every program again, and keeps the answers"""
-    stuck.right.again = True
+    """keeps the answers of right() of every program: those kept already, if their key is right, and the others asked now"""
     with concurrent.futures.ThreadPoolExecutor(processes) as pool:
         answers = list(pool.map(stuck.right, range(len(circuit_faults.PROGRAMS))))
-    out = {}
-    for i, (wide, ones) in enumerate(answers):
+    out = json.loads(lzma.open(ONES).read()) if os.path.exists(ONES) else {}
+    for i, key in stuck.right.keys.items():
+        wide, ones = answers[i]
         by = [collections.defaultdict(list) for _ in ones]
         for x, y in zip(ones, by):
             for k, b in x:
                 y[k].append(b)
-        out[i] = dict(program=circuit_faults.PROGRAMS[i], key=stuck.right.keys[i], wide=wide, ones=[{k: stuck.runs(y[k]) for k in sorted(y)} for y in by])
+        out[str(i)] = dict(program=circuit_faults.PROGRAMS[i], key=key, wide=wide, ones=[{k: stuck.runs(y[k]) for k in sorted(y)} for y in by])
     with open(ONES, 'wb') as f:
         f.write(lzma.compress(json.dumps(out, sort_keys=True).encode(), preset=9))
+    return 0
+
+
+def new_programs(stuck, circuit_faults, paths, processes=4):
+    """not_seen.txt from the logs of all the parts of stuck, done with or without the programs of shape_programs.NEW, less the bits that those see: a new program can only take bits off the list, so nothing
+    else is asked again. Not if it writes more of the circuit than the others: then the parts must be done with it"""
+    lines, count, total = stuck.together(paths)
+    known, number = stuck.parsed(lines), {name: i for i, name in stuck.names()[0].items()}
+    left = [(number[name], b) for name, bits in sorted(known.items()) if name in number for b in sorted(bits, key=str) if isinstance(b, int)]
+    if len(left) != count:
+        raise SystemExit(f'{count} bits not seen, {len(left)} of them in this circuit')
+    kept, wide = json.loads(lzma.open(ONES).read()), collections.Counter()
+    for i, _ in enumerate(circuit_faults.PROGRAMS[:-len(shape_programs.NEW)]):
+        wide.update({int(k): w - wide[int(k)] for k, w in kept[str(i)]['wide'].items() if w > wide[int(k)]})
+    if sum(wide.values()) != total:
+        raise SystemExit(f'the parts are of {total} bits, the answers kept of {sum(wide.values())}')
+    with concurrent.futures.ThreadPoolExecutor(processes) as pool:
+        for i, (kind, seed, _n) in list(enumerate(circuit_faults.PROGRAMS))[-len(shape_programs.NEW):]:
+            its, ones = stuck.right(i)
+            more = [k for k, w in its.items() if w > wide[k]]
+            if more:
+                raise SystemExit(f'{kind} writes more than the other programs: {[stuck.names()[0][k] for k in more]}. Do the parts of stuck again')
+            for rounds in stuck.ROUNDS:
+                for real, given in enumerate(ones):
+                    seen = stuck.search(pool, processes, i, real, rounds, [q for q in left if q in given], 64)
+                    left = [q for q in left if q not in seen]
+                    print(f'{kind} {seed} real {real}, {rounds} rounds: {len(seen)} seen, {len(left)} not seen yet', flush=True)
+                    for k in sorted({k for k, _ in seen}):
+                        print(f'  now seen: {stuck.names()[0][k]}: {stuck.runs(b for x, b in seen if x == k)}', flush=True)
+    bits = collections.defaultdict(list)
+    for k, b in left:
+        bits[stuck.names()[0][k]].append(b)
+    words = {k: next(iter(v)) for k, v in known.items() if isinstance(next(iter(v)), str)}
+    text = [f'{k}: {words.get(k) or stuck.runs(bits[k])}' for k in sorted({*words, *bits})]
+    open(stuck.LIST, 'w', encoding='utf-8').write(f'# Written by shaped.py: {len(left)} of the {total} bits of the registers of the circuit can stay at 0, in all their copies together, and every replay is right. What acts only\n'
+                                                  '# through them is not tested by the replays. What the list does not say is at the top of f2-exchange-prep/tests/stuck.py.\n' + '\n'.join(text) + '\n')
+    print(f'not_seen.txt: {len(left)} bits, {count} before the new programs')
     return 0
 
 
@@ -256,6 +294,8 @@ def load():
         if name in shape_programs.AGAIN:
             program = (lambda f: lambda c: f(programs, c))(shape_programs.AGAIN[name])
         programs.OURS[name] = (program, vcycles, dict(shape.CONF))
+    for name, (program, vcycles) in shape_programs.NEW.items():
+        programs.OURS[name] = ((lambda f: lambda c: f(programs, c))(program), vcycles, dict(shape.CONF))
     plain_init, plain_library, plain_machine, plain_write = rr.Recorded.__init__, rr.library, rr.real_cores.machine, rr.patches.write
 
     def init(self, folder, kind, seed, n, vcycles, conf=None, bus=None):
@@ -281,6 +321,7 @@ def load():
     rr.Recorded.__init__, rr.library, rr.real_cores.machine, rr.patches.write = init, library, machine, write
     import circuit_faults
     import stuck
+    circuit_faults.PROGRAMS += [(name, 0, 2) for name in shape_programs.NEW]
     circuit_faults.subprocess = stuck.subprocess = _Subprocess('subprocess')
     side_by_side(circuit_faults)
     fewer_questions(stuck, circuit_faults, rr)
@@ -298,6 +339,8 @@ if __name__ == '__main__':
         stuck.names()
         print('KEY|' + key_of(stuck, circuit_faults, sys.modules['record_replay'], int(sys.argv[3])))
         raise SystemExit
+    if sys.argv[1:3] == ['stuck', '--new']:
+        raise SystemExit(new_programs(sys.modules['stuck'], sys.modules['circuit_faults'], sys.argv[3:]))
     if sys.argv[1:] == ['stuck', '--ones']:
         raise SystemExit(write_ones(sys.modules['stuck'], sys.modules['circuit_faults']))
     module = sys.modules[sys.argv.pop(1)]
