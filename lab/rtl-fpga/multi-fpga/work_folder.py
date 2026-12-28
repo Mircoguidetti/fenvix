@@ -1,8 +1,9 @@
 """What takes long and does not depend on the exchange, kept in files: the FPGAs after the front end, and their splits between the cores.
 
 `front.pkl` says from what it was made (the chip, the partition, the options, every source file that can be used, KaHyPar) and the hash of the file of every FPGA.
-It goes away before those files change and comes back when they are all there: a compilation that is stopped leaves nothing that looks good. A file that is not
-the one written is an error, not another chip.
+Every file is written whole or not at all, and has the hash of what it holds or of what it was made from in its name, so compilations that use the folder together,
+or that are stopped, leave the others' files as they were; `front.pkl` is of the last one. A file that is not the one written is an error, not another chip.
+Nothing is taken away: a folder used for many chips grows.
 """
 import concurrent.futures as cf
 import hashlib
@@ -10,6 +11,7 @@ import multiprocessing
 import os
 import pickle
 import sys
+import tempfile
 
 import lane
 import dividi
@@ -49,7 +51,7 @@ def read_part(part):
     with open(name, 'rb') as f:
         data = f.read()
     if _digest(data) != digest:
-        raise CompileError(f'{name} has changed: another compilation is using the same folder')
+        raise CompileError(f'{name} has changed: remove it')
     return pickle.loads(data)
 
 
@@ -106,16 +108,25 @@ def front_end(f, F, o, keep_dead_state=False, partition=None, folder=None, proce
         if not keep_dead_state:
             f, out.removed = morti.togli(f)
         images = {n: x for n, x in images.items() if n not in set(out.removed)}
-        fr = fronte.prepara(f.with_images(images) if images else f, F, partition, cartella=folder, processi=processes, detto=tell, images=True,
-                            fits=lambda words, limit=None: dividi4.memories_fit(words, o.NX * o.NY, o.every, limit))
+        with tempfile.TemporaryDirectory(dir=folder) as own:            # its files are only for a moment, and always have the same names
+            fr = fronte.prepara(f.with_images(images) if images else f, F, partition, cartella=own if folder else None, processi=processes, detto=tell, images=True,
+                                fits=lambda words, limit=None: dividi4.memories_fit(words, o.NX * o.NY, o.every, limit))
     except morti.ErroreMorti:
         raise CompileError('no output depends on a register or a memory: use --keep-dead-state') from None
     except (ErroreLegalizza, fronte.ErroreFronte) as e:
         raise CompileError(str(e)) from None
     out.first, out.exchanged = {n: init for n, (_w, init, _p) in fr.stati.items()}, fr.info['lette']
     out.images, out.derived, out.reads, out.chip = fr.images, fr.derivati, fr.letture, fr.di if fr.images else None
-    out.parts = Parts([q and (f'part{q.p}.pkl', _write(os.path.join(folder, f'part{q.p}.pkl'), q)) for q in fr.fpga] if folder else fr.fpga)
+    out.parts = Parts([q and _write_part(folder, q) for q in fr.fpga] if folder else fr.fpga)
     return out
+
+
+def _write_part(folder, q):
+    """-> (name, hash): the hash is in the name too, so two compilations in the same folder do not write one over the other"""
+    new = os.path.join(folder, f'part{q.p}.{os.getpid()}.tmp')
+    digest = _write(new, q)
+    os.replace(new, os.path.join(folder, f'part{q.p}-{digest}.pkl'))
+    return f'part{q.p}-{digest}.pkl', digest
 
 
 def read_partition(name, F):
@@ -135,9 +146,8 @@ def saved_front(chip, F, o, keep_dead_state, partition, folder, processes):
             old, front = read(name)
         except Exception:                                   # cut short, or of another version of these classes
             old = None
-        if old != key:
+        if old != key or not all(os.path.exists(os.path.join(folder, q[0])) for q in front.parts.parts if q):
             front = None
-            os.remove(name)
     if front is None:
         with cf.ProcessPoolExecutor(1, mp_context=multiprocessing.get_context('spawn')) as pool:
             front = pool.submit(front_end, chip, F, o, keep_dead_state, partition, folder, processes).result()

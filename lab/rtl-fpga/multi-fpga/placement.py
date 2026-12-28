@@ -52,11 +52,11 @@ class Placed:
         self.seed, self.div, self.fast, self.computation, self.behind = seed, div, fast, computation, behind
 
 
-def place(part, o, seed):
-    """-> Placed; the choice of the lane looks only at the computation, as if the exchange took no time"""
+def place(part, o, seed, level=False):
+    """-> Placed; the choice of the lane looks only at the computation, as if the exchange took no time. `level`: as in `dividi4.dividi`"""
     W = compila4.senza_non_lette(part)
     try:
-        div = dividi4.dividi(W, part.esporta, o.NX, o.NY, o.every, seed, 2)
+        div = dividi4.dividi(W, part.esporta, o.NX, o.NY, o.every, seed, 2, level=level)
         s = Search(part, W, div, o, 0, {})
         best = s.without_lane()
         if o.lane:

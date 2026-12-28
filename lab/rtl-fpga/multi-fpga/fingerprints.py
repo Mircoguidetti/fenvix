@@ -1,8 +1,8 @@
 """Fixed fingerprints of what this compiler makes today, on hundreds of small chips: a program that comes out must come out the same, byte for byte.
 
-    python golden.py [--write] [--processes 4] [--only SEED ...]           five minutes with 4 processes; exit code 1 when anything differs
+    python fingerprints.py [--write] [--processes 4] [--only SEED ...]           five minutes with 4 processes; exit code 1 when anything differs
 
-Every line of golden.txt is a case: its number, `program` or `refused`, the fingerprint of the program (document, instruction words, lane file, state
+Every line of fingerprints.txt is a case: its number, `program` or `refused`, the fingerprint of the program (document, instruction words, lane file, state
 removed), the one of the report (without the seconds), and whether it goes down in levels because of the registers. Who is right is said by `tests.py`; this says that
 nothing has changed. lr10 is too big for here: `github/golden_lr10.txt` holds the fingerprints of its files, `github/lr10.sh` prints them.
 After a change made on purpose: `--write`, and say in the commit which lines changed and why. A line that goes from `refused` to `program` is a chip that is
@@ -27,7 +27,7 @@ import compile_multi as C
 import images
 import lane_choice
 
-FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'golden.txt')
+FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fingerprints.txt')
 CASES = 2000
 SEARCHES = (types.SimpleNamespace(rounds=3, step_rounds=1, steps=6, patience=3, native=None),
             types.SimpleNamespace(rounds=3, step_rounds=1, steps=2, patience=2, native=lane_choice.Options(5, 20, 2, 5, 2)))
@@ -47,7 +47,7 @@ def case(seed):
 
 
 def fingerprint(seed):
-    """-> the line of golden.txt"""
+    """-> the line of fingerprints.txt"""
     f, F, o, keep = case(seed)
     said, h = [], hashlib.sha256()
     short = lambda text: hashlib.sha256(text.encode()).hexdigest()[:16]

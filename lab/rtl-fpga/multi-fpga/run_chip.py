@@ -33,6 +33,8 @@ def hold(held):
 def program(name, out, cycles, seed, every, held):
     hold(held)
     m = fast_multi.Machine.from_files(name)
+    if m.doc['isa'] > 100:
+        sys.exit('memories with a first content in the program: this comparison cannot be made')
     early = [n for n in m.doc['registri'] if n.startswith(anticipa.PREFISSO)]
     if early:                                               # random registers would not agree with them
         sys.exit(f'{len(early)} early reads of memories are registers that the chip does not have: this comparison cannot be made')

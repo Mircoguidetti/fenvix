@@ -2,7 +2,7 @@
 
 Each fault is one change in a copy of this folder; the copy without changes goes first and has to pass. A fault that nothing sees ends with exit code 1.
 
-    python faults.py [--processes 2] [--only WORDS OF ONE FAULT]
+    python faults.py [--processes 2] [--only WORDS OF ONE FAULT] [--part I N]
 """
 import argparse
 import concurrent.futures as cf
@@ -15,14 +15,13 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(LAB))
-PROOFS = (('rules', 0, 150), ('same', 0, 20), ('spoiled', 0, 14), ('random', 0, 24), ('circuit', 0, 12), ('random', 24, 60), ('random', 84, 120), ('files', 0, 2))     # until the first that does not pass
+PROOFS = (('rules', 0, 150), ('same', 0, 20), ('spoiled', 0, 14), ('random', 0, 24), ('circuit', 0, 12), ('random', 24, 60), ('random', 84, 120), ('files', 0, 2), ('remedies', 0, 21))     # until the first that does not pass
 M, C, D, E, V, H, W = 'multi_graph.py', 'compile_multi.py', 'deadlines.py', 'emit_multi.py', 'verify_multi.py', 'lane.py', 'work_folder.py'
-N, P, T = 'lane_choice.py', 'placement.py', 'github/table.py'
+N, P, T, R, X = 'lane_choice.py', 'placement.py', 'github/table.py', 'remedies.py', 'fast_multi.py'
 FAULTS = (                                                  # (what is wrong, file, text, its replacement)
     ('the XRCV does not wait for its batch', M, "self.deadline.get(where[z.scrive], 0) if self.arrives(z) else 0", "0"),
     ('the XSEND does not know the exchange', M, "return d + max(0, self.X - self.deadline.get(self.state_slots[z.dest], 0)) if self.leaves(z) else d", "return d"),
-    ('one cycle of the exchange is lost', M, "return d + max(0, self.X -", "return d + max(0, self.X - 1 -"),
-    ('one cycle too many for the deadline', M, "return d + max(0, self.X - self.deadline.get(", "return d + max(0, self.X - 1 - self.deadline.get("),
+    ('one cycle of the exchange is lost', M, "return d + max(0, self.X - self.deadline.get(", "return d + max(0, self.X - 1 - self.deadline.get("),
     ('state slots that start from 0, on the ones of the outputs', M, "first = len(self.slots)", "first = 0"),
     ('the instruction has the old slot', M, "            z.dest += first\n", "            pass\n"),
     ('words sent with the name of another', M, "at = {x: (s['nome'], j) for", "at = {x: (s['nome'], max(0, j - 1)) for"),
@@ -57,7 +56,22 @@ FAULTS = (                                                  # (what is wrong, fi
     ('the table: another Verilator', T, "VERILATOR = 19.96", "VERILATOR = 9.27"),
     ('the table: one seed may be worse', T, "min(gain.values()) > 1", "True"),
     ('the C++ does not wait for the head', H, "'ready_at(HEAD, HEAD + n), missing(n, 0);'", "'ready_at(n, 0), missing(n, 0);'"),
-    ('the registers of the network are never too many', C, "            graph.later = {z.n:", "            graph.later = {} and {z.n:"),
+    ('the registers of the network are never too many', R, "        graph.later = {z.n:", "        graph.later = {} and {z.n:"),
+    ('no instruction is moved', R, "        yield from self._moved('')\n", ""),
+    ('the lane stays', R, "if any(x.fast for x in self.placed):", "if False:"),
+    ('the memories are arranged as before', R, "place(part, o, seed, level=True)", "place(part, o, seed)"),
+    ('nothing is moved after the first other placement', R, "            yield from self._moved(name + ', ')\n", ""),
+    ('an instruction that leaves the lane is counted there', R, "fast = {k for k in fast if new.core[k] == lane_core}", "fast = set(fast)"),
+    ('the other FPGA keeps the placements refused', C, "ways[p].full.append((left[p][0], deadline, x))", "ways[0].full.append((left[p][0], deadline, x))"),
+    ('the report does not say what was tried', C, "    if remedied:\n", "    if False:\n"),
+    ('an answer for other deadlines', C, "tuple(deadline.get(w, 0) for _i, w in (*x.behind.arriving, *x.behind.leaving))", "None"),
+    ('an answer for other placements', C, "key = f.__name__, id(x), tuple(", "key = f.__name__, p, tuple("),
+    ('inputs that do not have the time to go in', C, "bound <= o.exchange and fits and", "bound <= o.exchange and"),
+    ('what the check finds is not looked at', C, "    if errors:\n        raise CheckFailed(f'the program", "    if False:\n        raise CheckFailed(f'the program"),
+    ('the files of the program of before stay', C, "        remove_old(x.out)\n", "        pass\n"),
+    ('a file of another program is good', X, "if hashlib.sha256(content).hexdigest() != digest:", "if False:"),
+    ('first contents of the memories in run_chip.py', 'run_chip.py', "if m.doc['isa'] > 100:", "if False:"),
+    ('the table: the lane is worth as little as the split', T, "LANE, SPLIT = 1.05,", "LANE, SPLIT = 1.03,"),
     ('the deadlines are never tried', C, "for part in o.parts:", "for part in ():"),
     ('the Vcycle is as long as the shortest FPGA', C, "max([q.cycles for q in parts] + [o.L])", "min([q.cycles for q in parts])"),
     ('the credit is not looked at', C, "max(shortest, -(-held // Q))", "shortest"),
@@ -73,10 +87,9 @@ FAULTS = (                                                  # (what is wrong, fi
     ('a full queue is refused', C, "                cycles = short + short // 16 + 1\n", "                raise CompileError(why)\n"),
     ('the computation is longer than the program', C, "min(x.computation, facts['cycles'])", "x.computation"),
     ('a Vcycle longer than the batches need', C, "or found[0]['vcpl'] - short > 1:", "or found[0]['vcpl'] - short > 8:"),
-    ('fewer deadlines, and the first program is kept', C, "new[-1]['cycles'] < best[-1]['cycles']", "False"),
+    ('fewer deadlines, and the first program is kept', C, "last[-1]['cycles'] < best[-1]['cycles']", "False"),
     ('nothing says that the host has more to write', C, "if fr.reads and not fr.images:", "if False:"),
-    ('the folder is good for any chip', W, "if old != key:", "if False:"),
-    ('the folder of a compilation that was stopped is good', W, "            os.remove(name)\n", "            pass\n"),
+    ('the folder is good for any chip', W, "if old != key or", "if"),
     ('the folder does not look at the sources', W, "_sha(source_files()), F,", "F,"),
     ('a file of the folder can be another one', W, "if _digest(data) != digest:", "if False:"),
     ('the folder does not look at the partition', W, "partition and _sha([partition])", "None"),
@@ -84,7 +97,7 @@ FAULTS = (                                                  # (what is wrong, fi
     ('the folder does not look at the cores', W, "own = [] if partition else [o.NX * o.NY, o.every]", "own = []"),
     ('the splits for other stages are good', W, "(o.NX, o.NY, o.every, o.L,", "(o.NX, o.NY, o.every,"),
     ('the native scheduler stops, and nobody knows', N, "if run.returncode:", "if False:"),
-    ('a program with the lane is guaranteed', C, "bound <= o.exchange and doc['isa'] % 100 == 4", "bound <= o.exchange"),
+    ('a program with the lane is guaranteed', C, "bound <= o.exchange and fits and doc['isa'] % 100 == 4", "bound <= o.exchange and fits"),
     ('the splits of another chip are good', W, "sources, part[1])", "sources)"),
     ('the native scheduler never chooses', P, "if not self.o.native:", "if True:"),
     ('the lane chosen by the lane compiler is not tried', P, "len(W.istr) < SMALL", "False"),
@@ -156,8 +169,13 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--processes', type=int, default=2)
     a.add_argument('--only', default='')
+    a.add_argument('--part', nargs=2, type=int, default=(0, 1), metavar=('I', 'N'), help='only the I-th of N parts, from 0')
     x = a.parse_args()
-    todo = [f for f in FAULTS if x.only in f[0]]
+    if not 0 <= x.part[0] < x.part[1]:
+        a.error('--part I N: I from 0 to N - 1')
+    todo = [f for f in FAULTS if x.only in f[0]][x.part[0]::x.part[1]]
+    if not todo:
+        a.error(f'no fault with "{x.only}" in its name')
     wrong = attempt(None)
     if wrong:
         sys.exit(f'the copy without faults does not pass: {wrong}')

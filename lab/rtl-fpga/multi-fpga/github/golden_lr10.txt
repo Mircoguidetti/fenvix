@@ -1,1 +1,7 @@
 # Fingerprints of the programs of lr10 (sha256): split, seed, kind, torus, exchange, file. `lr10.sh SPLIT SEED KIND golden` compares its own with these.
+words-1 1 none 18x18 1919 .fnxp.json badff08e80acb2f436c2e321c70b2fe1bc4b9ee9681c54881a1e75cae84e4959
+words-1 1 none 18x18 1919 .fnxp.bin bb972727a76591cd6eecc39256b6de9c935e43f030309625150f746bb4ce5ef5
+words-1 1 none 18x18 1919 .removed.txt cea244c843db1a35c34ddbac4eec6a9ada9cf61e3931023de9e0728b34420b14
+ops-1 2 none 18x18 1919 .fnxp.json e5cb6bc5e2149d6b68fa1e0089441d61c4cc5b05fafd8ce5fd29c7bbf1181480
+ops-1 2 none 18x18 1919 .fnxp.bin 245e9c204392938bf0535dff0381039d1acd8cb2dc12ab24271eb8e732f1a789
+ops-1 2 none 18x18 1919 .removed.txt cea244c843db1a35c34ddbac4eec6a9ada9cf61e3931023de9e0728b34420b14

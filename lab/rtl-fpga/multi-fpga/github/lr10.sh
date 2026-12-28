@@ -1,9 +1,9 @@
 #!/bin/bash
 # lr10 from its Verilog to a program for 8 FPGAs, on a free standard machine: 5 stages, every FPGA with the same seed.
 # The chip has no license: every machine downloads it and builds it; only numbers and fingerprints come out.
-# Usage: bash lr10.sh SPLIT SEED lane|none|keep [golden]      SPLIT: ops-1 (the one of the compiler), words-1, ops-2 ...        lane: 306 cores; none: 324, then 330;
+# Usage: bash lr10.sh SPLIT SEED lane|none|keep [golden|record]      SPLIT: ops-1 (the one of the compiler), words-1, ops-2 ...        lane: 306 cores; none: 324, then 330;
 #        keep: 324, with --keep-dead-state and the split that the compiler makes by itself (SPLIT does not count)
-#        golden: only the first torus and the exchange expected; the fingerprints of the files have to be those of golden_lr10.txt, if they are there
+#        golden: only the first torus and the exchange expected; the fingerprints of the files have to be those of golden_lr10.txt; record: the same, and they are only printed
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); M=$HERE/..; LAB=$HERE/../..; split=$1 seed=$2 kind=$3 golden=${4:-}
 export FNX_STRUMENTI=${FNX_STRUMENTI:?} DEMO=${DEMO:?} W=${W:?}; export FERMO=$W/pinned
@@ -32,7 +32,7 @@ for torus in $toruses; do for X in $exchanges; do             # the exchange exp
   for suffix in .fnxp.json .fnxp.bin .fnxc.bin .removed.txt; do
     [ -f "$out$suffix" ] || continue
     line="$split $seed $kind $torus $X $suffix $(sha256sum < "$out$suffix" | cut -c1-64)"; echo "FINGERPRINT $line"
-    [ -z "$golden" ] || ! grep -q "^${line% *} " "$HERE/golden_lr10.txt" || grep -qxF "$line" "$HERE/golden_lr10.txt" || { echo "ANOTHER PROGRAM: golden_lr10.txt says $(grep "^${line% *} " "$HERE/golden_lr10.txt")"; wrong=1; }
+    [ "$golden" != golden ] || grep -qxF "$line" "$HERE/golden_lr10.txt" || { echo "ANOTHER PROGRAM: golden_lr10.txt says $(grep "^${line% *} " "$HERE/golden_lr10.txt")"; wrong=1; }
   done
   early=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['early_reads'])" "$out.report.json")
   if [ "$kind" = keep ] && [ "$early" != 0 ]; then echo "$early early reads: run_chip.py cannot compare it"; continue; fi

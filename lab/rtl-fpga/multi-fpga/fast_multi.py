@@ -9,6 +9,7 @@ when it is read. So the FPGAs run one after the other, each for a whole Vcycle, 
 go from the slots to the cassettes between two Vcycles. Inside a cycle, first every read, then every write.
 """
 import ctypes
+import hashlib
 import json
 import os
 import subprocess
@@ -105,9 +106,10 @@ class Machine:
         for at in sorted(cores):
             base[at] = base.get('end', 0)
             base['end'] = base[at] + (LANE if at[1] == self.lane else NORMAL)
+        end = base.get('end', 0)                            # no core: a chip of which only the names of the inputs are left
         self.at = lambda f, c, r: base[f, c] + r
         self.memory_at = {at: i * W for i, at in enumerate(sorted({(x['fpga'], x['core']) for x in doc['memorie'].values()}))}
-        self.V, self.C = np.zeros(base['end'], np.uint16), np.zeros(base['end'], np.uint8)
+        self.V, self.C = np.zeros(end, np.uint16), np.zeros(end, np.uint8)
         self.M, tables, table_at = np.zeros(max(1, len(self.memory_at)) * W, np.uint16), [], {}
         for at, k in cores.items():
             table_at[at] = len(tables)
@@ -178,13 +180,16 @@ class Machine:
     def from_files(cls, name):
         with open(name + '.fnxp.json', encoding='utf-8') as f:
             doc = json.load(f)
-        flat = np.fromfile(name + '.fnxp.bin', '<u8')
+
+        def file(suffix, digest):
+            with open(name + suffix, 'rb') as f:
+                content = f.read()
+            if hashlib.sha256(content).hexdigest() != digest:
+                raise ValueError(f'{name}{suffix} is not the file that {name}.fnxp.json was written with')
+            return content
+        flat = np.frombuffer(file('.fnxp.bin', doc['bin_sha256']), '<u8')
         words = {(k['fpga'], k['core']): flat[k['inizio']:k['inizio'] + k['lunghezza']].tolist() for k in doc['core']}
-        data = b''
-        if doc['isa'] % 100 == 5:
-            with open(name + '.fnxc.bin', 'rb') as f:
-                data = f.read()
-        return cls(doc, words, data)
+        return cls(doc, words, file('.fnxc.bin', doc['corsia_sha256']) if doc['isa'] % 100 == 5 else b'')
 
     def vcycle(self, inputs):
         for name, j, q in self.inputs:

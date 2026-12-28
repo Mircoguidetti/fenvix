@@ -37,8 +37,8 @@ HEADS = (
 
 def built_folder():
     """where the C++ programs go once they are built; nobody else may write there"""
-    folder = _schedule.BUILT
-    os.makedirs(folder, mode=0o700, exist_ok=True)
+    os.makedirs(_schedule.BUILT, mode=0o700, exist_ok=True)
+    folder = os.path.realpath(_schedule.BUILT)              # the folder that is looked at is the one that is used, whatever a link says later
     if os.stat(folder).st_uid != os.getuid() or os.stat(folder).st_mode & 0o022:
         raise PermissionError(f'{folder}: other users can write here, so nothing is used from it')
     return folder

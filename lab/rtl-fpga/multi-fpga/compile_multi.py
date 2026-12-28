@@ -32,15 +32,15 @@ import lane_choice
 import modello_v5
 import placement
 import program_images
-import registri4
+import remedies
 import verify_multi
 from lane import compile_lane, emit_v5, lane_registers, paths
 from placement import DOES_NOT_FIT, Search, place
+from remedies import MARGINS  # noqa: F401
 from work_folder import front_end, place_jobs, read_part, saved_front, saved_place
 
 CompileError, CheckFailed = compile_lane.CompileError, compile_lane.CheckFailed
 PARTS = (0.25, 0.15, 0.35, 0.5, 0.75)   # where a word arrives, from the earliest that its sender can to the latest that its readers can: each one is tried
-MARGINS = (200, 60, 15, 0)              # how many cycles before its first reader a delayed SEND may arrive, at most (as in registri4.py)
 HOST = 1                                # cycles in which a test bench makes the inputs from the outputs, at least
 QUEUES = (2, 3, 4)                      # copies of a batch on their way (Q); the loader of the built core stops at 4
 SEARCH = types.SimpleNamespace(**vars(lane.search.DEFAULTS), native=lane_choice.Options())          # how the instructions of the lane are looked for
@@ -78,20 +78,11 @@ def finish(part, o, placed, deadline, first):
     """-> `emit_multi.Part`, or why the FPGA does not fit. When the registers of the network of a core are not enough, the SENDs towards it leave later,
     and the schedule is made again"""
     W = compila4.senza_non_lette(part)
-    graph, margin, R, RN = Search(part, W, placed.div, o, o.exchange, deadline).graph(placed.fast), {}, emit_v5.R, o.network
+    graph = Search(part, W, placed.div, o, o.exchange, deadline).graph(placed.fast)
     try:
-        while True:
-            result, plan = lane.schedule(graph, o.rounds, o.depth), graph.plan
-            outside = [c for c in registri4.scegli(plan, W, R, RN) if c != graph.lane]       # the lane has its own registers
-            if not outside:
-                break
-            for c in outside:
-                pipe, network, constants = plan.parti[c]
-                margin[c] = margin.get(c, -1) + 1
-                if network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or margin[c] == len(MARGINS):
-                    raise CompileError(f'registers: core {c} needs {plan.parti[c]} (pipeline, network, constants)')
-            graph.later = {z.n: max(0, plan.prima[z.dest, z.x] - lane.Graph.duration(graph, z) - MARGINS[margin[z.dest]])
-                           for z in graph.nodes if z.tipo == 'invio' and z.dest in margin}
+        result, margin, stuck = remedies.settle(graph, W, o)
+        if stuck:
+            raise CompileError(f'registers: core {stuck[0]} needs {graph.plan.parti[stuck[0]]} (pipeline, network, constants)')
         if result.vcpl > compile_lane.LONGEST:
             raise CompileError(f'{result.vcpl} cycles, more than the {compile_lane.LONGEST} of a program')
         values = lane_registers.allocate(graph, result, o.depth)
@@ -132,7 +123,23 @@ class Team:
     """runs a function on several FPGAs: here, or each one in a process of its own (the graph of an FPGA of a big chip takes gigabytes)"""
 
     def __init__(self, parts, processes):
-        self.parts, self.processes = parts.parts, processes
+        self.parts, self.processes, self.known = parts.parts, processes, {}
+
+    def ask(self, f, o, placed, deadline, *rest):
+        """`f` for every `Placed`, with these deadlines -> {FPGA: answer}. What it said before for the same deadlines of the words of an FPGA is not made again,
+        when it is small: a number, or why not"""
+        out, new = {}, {}
+        for p, x in placed.items():
+            key = f.__name__, id(x), tuple(deadline.get(w, 0) for _i, w in (*x.behind.arriving, *x.behind.leaving))
+            if key in self.known:
+                out[p] = self.known[key][0]
+            else:
+                new[p] = key
+        for (p, key), answer in zip(new.items(), self.run(f, [(p, (o, placed[p], deadline, *rest)) for p in new])):
+            out[p] = answer
+            if answer is None or isinstance(answer, (int, str)):
+                self.known[key] = answer, placed[p]         # `Placed` stays alive, so nobody else has its `id`
+        return {p: out[p] for p in placed}
 
     def run(self, f, jobs):
         """jobs: [(FPGA, arguments)] -> the answers, in order, as they come"""
@@ -156,7 +163,7 @@ def choose_deadlines(team, o, placed, count):
         nonlocal best
         if any(deadline == d for d, _what in tried):
             return
-        cycles = list(team.run(length, [(p, (o, placed[p], deadline)) for p in live]))
+        cycles = list(team.ask(length, o, {p: placed[p] for p in live}, deadline).values())
         worst = None if None in cycles else max(cycles)
         tried.append((deadline, dict(what, cycles=worst, per_fpga=cycles)))
         if worst is not None and (best is None or worst < best[1]):
@@ -184,7 +191,7 @@ def fit(doc, words, data):
     """-> (document, contract program, loader), with a longer Vcycle when the batches need it: the shortest one that is enough"""
     longest, short, found = None, doc['vcpl'] - 1, None     # `short`: cycles that are not enough
     while found is None or found[0]['vcpl'] - short > 1:
-        loader = None
+        p = loader = None                                   # a program in memory takes gigabytes: not one more than needed
         try:
             p, loader = compile_lane.load(doc, words, data)
             why = loader.lavoro_di_troppo
@@ -235,30 +242,80 @@ def assemble(parts, F, deadline, o):
     reactive = cycles if None in (last_output, first_input) else last_output + o.L + 2 * o.exchange + HOST - first_input
     step = max(p.pausa_minima.values()) if doc['isa'] % 100 == 5 else max(p.hmax, 1)
     reactive = cycles if reactive <= cycles else reactive + step - 1        # the engine waits in steps (ISA-v4.md §5.3): one is not full, in each Vcycle
+    # all the batches of a Vcycle, those of the host too, and each one looked at too early once: when they do not fit there may be pauses, whatever the exchange (carica4.py)
+    fits = all(sum(2 * paths.LOADER4.CICLI_LOTTO + max(1, x.passi) for x in some) <= cycles for some in loader.arrivi.values())
     facts = dict(cycles=cycles, longer_for_the_batches=cycles - shortest, exchange=o.exchange, exchange_tolerated=min(late, default=None), exchange_bound=bound,
-                 guaranteed=bound is not None and bound <= o.exchange and doc['isa'] % 100 == 4, cycles_reactive=reactive,
+                 guaranteed=bound is not None and bound <= o.exchange and fits and doc['isa'] % 100 == 4, cycles_reactive=reactive,
                  queue_copies=doc['Q'], credit=dict(held=held, room=room), warnings=list(loader.avvisi),
                  batches=sum(b['tipo'] == 'stato' for b in doc['lotti']), deadlines=sorted({b['scadenza'] for b in doc['lotti'] if b['tipo'] == 'stato'}))
     return doc, words, data, p, facts
 
 
-def build(team, F, o, count, made, first, refused, tell):
-    """with at most `count` deadlines for each FPGA that sends, 0: no deadline -> ({FPGA: Placed}, deadlines, what was tried, parts, *what `assemble` gives)"""
+class NoSeed(CompileError):
+    """every placement of FPGA `p` was refused"""
+
+    def __init__(self, p, refused):
+        super().__init__(f'FPGA {p}: no seed fits: {refused}')
+        self.p = p
+
+
+def build(team, F, o, count, made, first, refused, tell, ways=None, same=None):
+    """with at most `count` deadlines for each FPGA that sends, 0: no deadline -> ({FPGA: Placed}, deadlines, what was tried, parts, *what `assemble` gives).
+    `ways`: {FPGA: remedies.Ways}, to be told of the refusals. `same`: an answer of before, which comes back when the placements and the deadlines are those"""
     left = {p: list(x) for p, x in made.items()}
     while True:
         placed = {p: x[0] for p, x in left.items()}
         deadline, _cycles, tried = choose_deadlines(team, o, placed, count)
         tell(f'{count} levels, deadlines: {[(t["part"], t["cycles"]) for t in tried]}')
-        parts = list(team.run(finish, [(p, (o, placed[p], deadline, first)) for p in placed]))
-        bad = {p: x for p, x in zip(placed, parts) if isinstance(x, str)}
+        if same and same[:2] == (placed, deadline):
+            return same
+        parts = team.ask(finish, o, placed, deadline, first)
+        bad = {p: x for p, x in parts.items() if isinstance(x, str)}
         if not bad:
-            return placed, deadline, tried, parts, *assemble(parts, F, deadline, o)
+            return placed, deadline, tried, list(parts.values()), *assemble(list(parts.values()), F, deadline, o)
         for p, x in bad.items():
             refused.append(f'FPGA {p}, {x}')
             tell(f'FPGA {p}: {x}')
+            if ways:
+                ways[p].full.append((left[p][0], deadline, x))
             left[p].pop(0)
             if not left[p]:
-                raise CompileError(f'FPGA {p}: no seed fits: {refused}')
+                raise NoSeed(p, refused)
+
+
+def levels(team, F, o, made, first, refused, tell, ways=None):
+    """-> (the shortest of the programs of `build`, or None; why not the first time; the FPGA whose placements were all refused, or None)"""
+    best = last = why = stuck = None
+    for count in range(o.levels, -1, -1):      # fewer batches when the many do not fit in the Vcycle, or the registers
+        try:
+            last = build(team, F, o, count, made, first, refused, tell, ways, last)
+        except CompileError as e:
+            tell(f'{count} levels: {e}')
+            why = why or e
+            stuck = e.p if stuck is None and isinstance(e, NoSeed) else stuck
+            continue
+        if best is None or last[-1]['cycles'] < best[-1]['cycles']:
+            best = last
+        if not last[-1]['longer_for_the_batches']:
+            break
+    return best, why, stuck
+
+
+def other_ways(team, F, o, made, first, refused, tell):
+    """`levels`; when it finds nothing because all the placements of an FPGA are refused, with the other placements of `remedies` in their place -> (what `build` gives, {FPGA: how})"""
+    ways = {p: remedies.Ways(team, o, p, x, tell) for p, x in made.items()}
+    lists, made = {p: iter(x) for p, x in ways.items()}, dict(made)
+    best, why, stuck = levels(team, F, o, made, first, refused, tell, ways)
+    while best is None and stuck is not None:
+        new = next(lists[stuck], None)
+        if new is None:
+            break
+        made[stuck] = new
+        tell(f'FPGA {stuck}: {len(new)} placements {ways[stuck].name}')
+        best, _why, stuck = levels(team, F, o, made, first, refused, tell, ways)
+    if best is None:
+        raise why
+    return best, {p: x.name for p, x in ways.items() if x.name}
 
 
 class Program:
@@ -270,6 +327,8 @@ def compile_chip(f, F, o, keep_dead_state=False, partition=None, processes=1, fo
     t0 = time.time()
     fr = saved_front(f, F, o, keep_dead_state, partition, folder, processes) if folder else front_end(f, F, o, keep_dead_state, partition, tell=tell)
     first, live, team = First(fr.first), fr.parts.live(), Team(fr.parts, processes)
+    if not live:
+        raise CompileError('the chip is empty: no register, no memory, no input, no output')
     tell(f'front end: words between the FPGAs {fr.exchanged}; {time.time() - t0:.0f} s')
     jobs = place_jobs(fr.parts, live, o, folder) if folder else [(p, (o, s)) for s in o.seeds for p in live]
     made, refused = {p: [] for p in live}, []
@@ -281,20 +340,7 @@ def compile_chip(f, F, o, keep_dead_state=False, partition=None, processes=1, fo
         if not made[p]:
             raise CompileError(f'FPGA {p}: no seed fits: {refused}')
         made[p].sort(key=lambda x: (x.computation, x.seed))
-    best, why = None, None
-    for count in range(o.levels, -1, -1):      # fewer batches when the many do not fit in the Vcycle, or the registers
-        try:
-            new = build(team, F, o, count, made, first, refused, tell)
-        except CompileError as e:
-            tell(f'{count} levels: {e}')
-            why = why or e
-            continue
-        if best is None or new[-1]['cycles'] < best[-1]['cycles']:
-            best = new
-        if not new[-1]['longer_for_the_batches']:
-            break
-    if best is None:
-        raise why
+    best, remedied = other_ways(team, F, o, made, first, refused, tell)
     placed, deadline, tried, parts, *program, facts = best
     out = Program()
     out.front, out.removed, out.first = fr, fr.removed, fr.first
@@ -316,11 +362,33 @@ def compile_chip(f, F, o, keep_dead_state=False, partition=None, processes=1, fo
     if fr.reads and not fr.images:                          # the contract has a list for them (`derivati`) only with first contents
         facts['warnings'].append(f'{len(fr.reads)} registers hold a read of a memory made one cycle early: a host that writes the registers or the memories of this program while it stands still '
                                  'has to write those too (ISA-v4.md §6.3), and the program does not say how')
+    if remedied:
+        facts['placed_again'] = remedied
     out.report = dict(isa=out.doc['isa'], fpgas=F, **facts, seeds={p: x.seed for p, x in placed.items()}, computation={p: min(x.computation, facts['cycles']) for p, x in placed.items()},
                       tried=tried, refused=refused, counts=counts, words_between_fpgas=fr.exchanged, early_reads=len(fr.reads),
                       dead_state_removed=len(fr.removed), torus=[o.NX, o.NY], memories_every=o.every, latencies=dict(L=o.L, Lf=o.Lf, Sc=o.Sc), stop_word=False,
                       seconds=round(time.time() - t0, 1))
     return out
+
+
+def remove_old(name):
+    compile_lane.remove_old(name)
+    for x in ('.removed.txt', '.removed.txt.tmp'):
+        if os.path.exists(name + x):
+            os.remove(name + x)
+
+
+def write_files(name, p):
+    """all or nothing. First the state that no output depends on (`run_chip.py` wants its names): when the document is there, everything is"""
+    new = name + '.removed.txt.tmp'
+    try:
+        with open(new, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(p.removed))
+        os.replace(new, name + '.removed.txt')
+        compile_lane.write_files(name, p)
+    except OSError:
+        remove_old(name)
+        raise
 
 
 def main(argv=None):
@@ -346,7 +414,7 @@ def main(argv=None):
     except ValueError:
         a.error('--torus wants two numbers, for example 18x18')
     try:
-        compile_lane.remove_old(x.out)
+        remove_old(x.out)
         if not 1 <= x.fpgas <= 8:
             raise CompileError(f'{x.fpgas} FPGAs: from 1 to 8')
         if x.processes < 1:
@@ -356,9 +424,10 @@ def main(argv=None):
             if x.work:
                 os.makedirs(x.work, exist_ok=True)
             p = compile_chip(x.chip, x.fpgas, o, x.keep_dead_state, x.partition, x.processes, x.work or own, lambda s: print(s, flush=True))
-        compile_lane.write_files(x.out, p)
-        with open(x.out + '.removed.txt', 'w', encoding='utf-8') as f:            # the state that no output depends on: `run_chip.py` wants its names
-            f.write('\n'.join(p.removed))
+        write_files(x.out, p)
+    except cf.process.BrokenProcessPool:
+        print('a process of the compiler was stopped, perhaps because the memory was not enough: fewer --processes', file=sys.stderr)
+        return 1
     except (CompileError, CheckFailed, lane.search.BrokenCarry, fnx.ErroreFnx, fronte.ErroreFronte, OSError, UnicodeDecodeError) as e:
         print(f'{type(e).__name__}: {e}', file=sys.stderr)
         return 1
