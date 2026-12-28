@@ -1,6 +1,6 @@
 # Core a 5 stadi, verso 250 MHz: risultati (26/12/2026)
 
-Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-26-12.md`. Costo: 0 €. Nessuna sintesi è partita.
+Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-26-12.md`. Costo del lavoro: 0 €. La sintesi del 28/12 si è fermata dopo 39 minuti, prima del piazzamento: il clock ancora non lo sappiamo, lo spazio sì (`GUASTO-28-12.md`).
 
 **In breve.** I comandi della sintesi ora chiedono il numero di stadi e lo controllano nel circuito finito. I quattro pezzi lenti fuori dal core sono stati accorciati e sono **nel circuito**, insieme alla corsia. Anche il core è diviso nel file vero: restano 5 stadi, i risultati sono gli stessi ciclo per ciclo, e il suo percorso più lungo scende da 5,42 a 4,08 ns (STIMATO, filo da 0,3 ns). La corsia ora si accende dai comandi, con `FNX_CORSIA`, e il rapporto la conta nel circuito finito: le forme da 324 core e da 306 con la corsia passano il controllo prima di pagare. **Non è una promessa di 250 MHz:** il pezzo più lento adesso è `lv` in `fnx4_passo.sv`, restano i fili fra macchina e core, e il clock vero lo dirà solo la sintesi.
 

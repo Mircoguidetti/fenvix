@@ -21,7 +21,7 @@ if __name__ == '__main__':
     for name, m in (('early', T['PRESTO_MIN']), ('typical', T['TIPICO_MIN']), ('collected after 14 hours', 840), ('ceiling', T['TETTO_MIN'] + T['AVVIO_MIN'])):
         print(f'{name}: {m} min, {euros(m):.2f} EUR with VAT')
     print(f'one hour more: {euros(60):.2f} EUR')
-    # second way for the time: 64 cores took 56 minutes of Vivado with 126,995 LUTs; here lancia.sh counts 863,780
-    print(f'the time of 24/12 in proportion to the LUTs: {56 * 863780 / 126995 / 60:.1f} hours')
+    # second way for the time: 64 cores took 56 minutes of Vivado with 126,995 LUTs; the 306 cores have 704,017 after the synthesis (28/12)
+    print(f'the time of 24/12 in proportion to the LUTs: {56 * 704017 / 126995 / 60:.1f} hours')
     for name, cycles in PROGRAMS.items():
         print(f'{name}: 5.5 times wants {5.5 * cycles * VERILATOR:.1f} MHz, 3 times {3 * cycles * VERILATOR:.1f}; ' + ', '.join(f'{f} MHz {f / cycles / VERILATOR:.2f}' for f in (250, 236.2, 229.9, 224.6, 200, 170)))

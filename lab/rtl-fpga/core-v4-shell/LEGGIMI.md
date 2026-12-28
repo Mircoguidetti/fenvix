@@ -59,7 +59,7 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
    La taglia sta nel messaggio a Mirco insieme al commit, e non ha valori di riserva: se manca, `lancia.sh` si ferma prima di accendere. Le parole sono 1.024, 2.048, 4.096, 8.192, 16.384 o 32.768. La maschera è la riga che stampa `memory_mask.py`, per esempio
    `2048'h4411441144114411` per 8 × 8 core con la memoria in 1 su 4: deve essere quella con cui si è compilato il programma.
    Alla fine deve dire "CORSA PARTITA". Stampa anche gli orari e il comando per raccogliere, già pronto. Se la pagina si chiude dopo "macchina: i-…", la corsa va avanti da sola e si usa il comando qui sotto. Se si chiude prima, non è partito niente: si rifà il lancio (se una macchina c'è già lo dice, e non ne accende un'altra).
-2. **Controllo dopo 2 ore.** Nella stessa regione del lancio.
+2. **Controllo dopo un'ora.** Nella stessa regione del lancio.
    ```
    export FNX_SHA=<commit>; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash
    ```

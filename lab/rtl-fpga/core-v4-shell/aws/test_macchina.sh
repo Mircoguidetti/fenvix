@@ -45,7 +45,7 @@ echo "dnf \$*" >> $T/dnf.log
 case "\$*" in *python3.11*) ln -sf /usr/bin/python3.11 $T/vecchio/python3.11;;
   *wget*) printf '#!/bin/sh\nexec $T/wgetbin/wget "\$@"\n' > $T/sistema/wget; chmod +x $T/sistema/wget;; esac
 EOS
-python3 - "$QUI/shell_clocks.txt" $T/shell.dcp <<'EOP'
+python3 - "$QUI/../../core-v4-shell/aws/shell_clocks.txt" $T/shell.dcp <<'EOP'
 import sys, zipfile
 names = [x for x in open(sys.argv[1], encoding='utf-8').read().split('\n') if x and x[0] != '#']
 with zipfile.ZipFile(sys.argv[2], 'w') as z:

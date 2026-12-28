@@ -407,7 +407,7 @@ grep -qxF "export FNX_CORE_X=4 FNX_CORE_Y=2 FNX_PAROLE=32768 FNX_MASCHERA=\"2048
         (CARTELLE10, CARTELLE, None),
         ('lab/rtl-fpga/fase3/aws/', f'{MIO}/aws/', None),
         # the shell of AWS: a checkpoint is a zip, and kit_clock.py reads in it the names of the clocks. Here they are the real ones, shell_clocks.txt
-        ('cat > $T/wgetbin/wget <<EOS\n', '''python3 - "$QUI/shell_clocks.txt" $T/shell.dcp <<'EOP'
+        ('cat > $T/wgetbin/wget <<EOS\n', '''python3 - "$QUI/../../core-v4-shell/aws/shell_clocks.txt" $T/shell.dcp <<'EOP'
 import sys, zipfile
 names = [x for x in open(sys.argv[1], encoding='utf-8').read().split('\\n') if x and x[0] != '#']
 with zipfile.ZipFile(sys.argv[2], 'w') as z:
