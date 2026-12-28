@@ -45,6 +45,7 @@ import images
 import interprete
 import lane_choice
 import modello_v5 as V5
+import remedies
 import verify_multi
 import work_folder
 
@@ -686,10 +687,32 @@ SMALL_REFUSED = {77: {0: f'{NO_LANE}, {MOVED}'}, 113: {0: NO_LANE}, 148: {3: MOV
                  1069: {0: MOVED}, 1118: {2: MOVED, 3: MOVED}, 1129: {4: MOVED}, 1401: {0: f'{NO_LANE}, {MOVED}', 1: NO_LANE}, 1533: {0: MOVED}, 1687: {0: MOVED},
                  1876: {0: f'{LEVEL}, {MOVED}'}, 1880: {0: MOVED}, 1925: {1: NO_LANE},
                  4181: {0: LEVEL}, 4765: {0: LEVEL_NO_LANE}}
+FAILING = ((840, MOVED, lane.search.BrokenCarry), (840, MOVED, lane.ScheduleStuck), (113, NO_LANE, lane.ScheduleStuck))      # (case, how it is placed, what the new schedule stops with)
+
+
+def failing_remedy(case, how, error):
+    """a remedy that finds no schedule is told, with its reason, and what comes after it is tried: no error goes out"""
+    f, F, o, keep = fingerprints.case(case)
+    told, again = [], remedies.again
+
+    def stops(*_):
+        raise error('stopped by the proof')
+    remedies.again = stops
+    try:
+        C.compile_chip(f, F, o, keep_dead_state=keep, tell=told.append)
+    except C.CompileError:
+        pass
+    finally:
+        remedies.again = again
+    if not any(re.fullmatch(rf'FPGA \d, {how}: seed \d+: {error.__name__}: stopped by the proof', x) for x in told):
+        raise Different(f'{how} stopped by {error.__name__}, and this is what was told: {told}')
+    return {'remedies that find no schedule': 1}
 
 
 def remedies_case(n):
     """a chip that today's placements do not fit: accepted with other ones, said in the report, with the right values"""
+    if n >= len(REFUSED) + len(SMALL_REFUSED):
+        return failing_remedy(*FAILING[n - len(REFUSED) - len(SMALL_REFUSED)])
     seen = collections.Counter()
     if n < len(REFUSED):
         (make, *args), F, some, how = REFUSED[n]
@@ -1026,8 +1049,8 @@ def files_case(seed):
     return seen
 
 
-CASES = {'remedies': (remedies_case, len(REFUSED) + len(SMALL_REFUSED)), 'files': (files_case, 12), 'random': (random_case, 2000), 'spoiled': (spoiled_case, 400), 'rules': (rules_case, 3000), 'same': (same_case, 300), 'circuit': (circuit_case, 200)}
-NEEDS = {'remedies': (MOVED, NO_LANE, LEVEL, LEVEL_NO_LANE, f'{NO_LANE}, {MOVED}', f'{LEVEL}, {MOVED}'),
+CASES = {'remedies': (remedies_case, len(REFUSED) + len(SMALL_REFUSED) + len(FAILING)), 'files': (files_case, 12), 'random': (random_case, 2000), 'spoiled': (spoiled_case, 400), 'rules': (rules_case, 3000), 'same': (same_case, 300), 'circuit': (circuit_case, 200)}
+NEEDS = {'remedies': (MOVED, NO_LANE, LEVEL, LEVEL_NO_LANE, f'{NO_LANE}, {MOVED}', f'{LEVEL}, {MOVED}', 'remedies that find no schedule'),
          'random': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
                     'the lane sends to another FPGA', 'a word of another FPGA enters the lane', 'programs with the lane', 'programs without the lane',
                     'pauses with a slower transport', '8 FPGAs', 'one cycle more than the latest makes a pause',

@@ -1,7 +1,13 @@
-# run 3: lr10 with the state that no output needs, for the fingerprints: the compiler before any change
+# run 3: the programs of lr10 without the lane are the ones of before; and with the state that no output needs, made by the compiler before any change, for the fingerprints
+lr10 words-1 1 none
+lr10 ops-1 2 none
 lr10-record cb017864 words-1 1 keep
 # and every statement changed by machine, once
-python coverage_check.py --processes 4 --part 0 4
-python coverage_check.py --processes 4 --part 1 4
-python coverage_check.py --processes 4 --part 2 4
-python coverage_check.py --processes 4 --part 3 4
+python coverage_check.py --processes 4 --part 0 8
+python coverage_check.py --processes 4 --part 1 8
+python coverage_check.py --processes 4 --part 2 8
+python coverage_check.py --processes 4 --part 3 8
+python coverage_check.py --processes 4 --part 4 8
+python coverage_check.py --processes 4 --part 5 8
+python coverage_check.py --processes 4 --part 6 8
+python coverage_check.py --processes 4 --part 7 8

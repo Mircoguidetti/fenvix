@@ -47,7 +47,7 @@ def suite(files_first=False):
                 return f'{name} {s}: {wrong[:150]}'
     refused = [s for s, x in known.items() if ' refused ' in x]
     down = [s for s, x in known.items() if ' levels ' in x or ' other seeds' in x]
-    steps = ((same, range(12)), (proof, 'remedies', range(5, 23)), (proof, 'rules', range(20)), (same, down[:40]), (same, refused[:20]), (proof, 'spoiled', range(6)), (proof, 'files', range(1)),
+    steps = ((same, range(12)), (proof, 'remedies', range(5, 26)), (proof, 'rules', range(20)), (same, down[:40]), (same, refused[:20]), (proof, 'spoiled', range(6)), (proof, 'files', range(1)),
              (proof, 'random', range(12)), (proof, 'remedies', range(5)), (same, range(12, 200)), (proof, 'circuit', range(6)), (proof, 'same', range(6)), (same, down[40:]),
              (proof, 'rules', range(20, 100)), (proof, 'spoiled', range(6, 20)), (proof, 'random', range(12, 40)), (proof, 'files', range(1, 2)), (same, range(200, 300)))
     for f, *a in sorted(steps, key=lambda x: 'files' not in x) if files_first else steps:
