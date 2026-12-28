@@ -83,7 +83,7 @@ A 5 stadi, dopo la scelta del valore c'erano due cicli che aspettavano e basta (
 | Che cosa | Esito |
 | --- | --- |
 | Core nuovo accanto a quello di prima, a ogni ciclo (`tests/core_beside.py`): 5, 6, 7 e 14 stadi; a 5 e a 7 anche senza memoria e senza corsia | uguale: 844 milioni di cicli di programmi a caso, 320 semi, 0 differenze (corse 11 e 13). 11 guasti su 11 visti |
-| Core nuovo accanto ai tre core congelati, e tutte le altre prove sul circuito finale | le 87 righe della lista intera, una macchina ciascuna, sono passate (corse 11, 12 e 13), con gli stadi di oggi e con 5, con la corsia e i pezzi della parte B insieme; dopo di loro il circuito non è più cambiato. Le 32 lunghe, sullo scambio registrato: finite tutte (corse 12 e da 14 a 17). Con la registrazione ripetuta su una FPGA, 109 guasti su 307 non si vedono (prima 106 su 305) e 7.121 bit su 21.525 (prima 6.693 su 20.191): `../f2-exchange-prep/RISULTATI.md`, punto 7 |
+| Core nuovo accanto ai tre core congelati, e tutte le altre prove sul circuito finale | le 87 righe della lista intera, una macchina ciascuna, sono passate (corse 11, 12 e 13), con gli stadi di oggi e con 5, con la corsia e i pezzi della parte B insieme; dopo di loro il circuito non è più cambiato. Le 32 lunghe, sullo scambio registrato: tutti i bit e tutti i 307 guasti hanno il loro esito (corse 12, 14, 15 e 17, più 10 guasti provati qui). Con la registrazione ripetuta su una FPGA, 109 guasti su 307 non si vedono (prima 106 su 305) e 7.121 bit su 21.525 (prima 6.693 su 20.191): `../f2-exchange-prep/RISULTATI.md`, punto 7 |
 | Percorso più lungo, STIMATO, filo da 0,2 / 0,3 / 0,4 ns: core da solo | da 4,72 / 5,42 / 6,12 a **3,48 / 4,08 / 4,68**, con e senza corsia (limite scritto prima: 3,80 / 4,50 / 5,20) |
 | Corsia da sola, e corsia dentro la macchina | 3,78 / 4,48 / 5,18 e 4,08 / 4,88 / 5,68 |
 | Circuito intero da 4 core | 4,53 / 5,73 / 6,93: è `lv` in `fnx4_passo.sv`, poi la consegna |
@@ -125,4 +125,4 @@ Gli esiti di ogni prova su GitHub sono in `lab/rtl-fpga/clock-250/results/github
 Il 28/12 GitHub non aveva più nessuna delle corse da 1 a 15 (non so perché): restano le righe salvate in `github-runs.txt`.
 
 ## 7. Revisioni
-13 giri con revisori esterni, sempre nuovi; la skill gstack nei giri 1, 2, 7, 9, 11 e 12 (dal 7 in poi su tutto quello che era cambiato). **Ultimo esito: pulito, 0 critici, 0 alti.** Nei quattro circuiti nuovi e nel core diviso nessun giro ha trovato un errore. I rilievi, giro per giro, sono in `gstack/03-revisioni.md`; quelli sul piano in `gstack/02-revisore-esterno.md`.
+13 giri con revisori esterni, sempre nuovi; la skill gstack nei giri 1, 2, 7, 9, 11, 12 e 13 (dal 7 in poi su tutto quello che era cambiato). **Ultimo esito: pulito, 0 critici, 0 alti.** Nei quattro circuiti nuovi e nel core diviso nessun giro ha trovato un errore. I rilievi, giro per giro, sono in `gstack/03-revisioni.md`; quelli sul piano in `gstack/02-revisore-esterno.md`.
