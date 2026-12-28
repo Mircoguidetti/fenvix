@@ -35,8 +35,8 @@ Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` 
 
 | Comando, da `lab/rtl-fpga/small-cl/` | Durata, 4 processi | Esito |
 | --- | --- | --- |
-| `python3 tests/record.py CARTELLA` | 2 minuti | 28 su 28 uguali al modello |
-| `python3 tests/on_the_circuit.py good CARTELLA` | 12 minuti | 74 su 74 (72, poi `lanes` da solo) |
+| `python3 tests/record.py CARTELLA` | 2-3 minuti | 28 su 28 uguali al modello |
+| `python3 tests/on_the_circuit.py good CARTELLA` | 12-35 minuti | 74 su 74 (72, poi `lanes` da solo) |
 | `python3 tests/test_recordings.py` | 1-2 ore | 148 su 148 (144, poi `lanes` da solo) |
 | `python3 tests/on_the_circuit.py faults CARTELLA` | 8 minuti | 48 su 48 |
 | `python3 tests/test_payload.py` | 12 minuti | 11 su 11 |
@@ -62,7 +62,7 @@ Nota per `f2-exchange-prep`: il suo `l-agenda` ha lo stesso periodo di 5.000 cic
    - nelle parti `circuit_faults`: `HOLE` è un difetto vero; `UNDECLARED` e `STALE` dicono quali nomi entrano o escono da `tests/not_shown.txt`, che oggi è la copia di quello di `f2-exchange-prep`;
    - una parte da rifare: `tests/run_on_github.txt`, per esempio `circuit_faults 102: 5 17`, e push. Due corse di commit diversi vanno insieme, 4 macchine ciascuna;
    - `tests/given_a_one.json.xz` tiene le risposte lente e uguali per ogni parte di `stuck`. Se cambiano circuito, programmi o banco la chiave non torna più e ogni parte le ricalcola: per rifarle, `python3 tests/shaped.py stuck --ones`, fra 80 e 145 minuti su 4 processori (312 minuti di processore e 144 di orologio MISURATI, con altre prove accanto);
-   - `python3 tests/core_sees.py`: due bit che nessuna registrazione vede (il 2 della maschera di fermata e il 2 di `cf[]`) li vedono le prove del core; il bit 86 di `passo[]` lo vede `lanes`.
+   - `python3 tests/core_sees.py`: due bit che le prime 24 registrazioni e `lanes` non vedono (il 2 della maschera di fermata e il 2 di `cf[]`) li vedono le prove del core; il bit 86 di `passo[]` lo vede `lanes`.
 2. **Se il core cambia ancora,** registrazioni, archivi e prove vanno rifatti; un comando nuovo in `lancia.sh` fa fermare `make_commands.py --check`.
 3. L'innesto (prova 9), quando il coordinatore conferma le tre condizioni; prima le prove da 1 a 7 sui file di quel giorno.
 

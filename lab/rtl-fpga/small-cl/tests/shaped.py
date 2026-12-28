@@ -199,10 +199,12 @@ def fewer_questions(stuck, circuit_faults, rr):
         if kept.get(str(i), {}).get('key') == key:
             wide, ones = kept[str(i)]['wide'], kept[str(i)]['ones']
             return collections.Counter({int(k): w for k, w in wide.items()}), [{(int(k), b) for k, bits in x.items() for b in next(iter(stuck.parsed([f'x: {bits}']).values()))} for x in ones]
+        if right.only_kept:
+            raise SystemExit(f'program {i}: given_a_one.json.xz is not of this circuit and program: --ones first')
         print(f'program {i}: there are no answers kept for this circuit and program, and to ask takes minutes', flush=True)
         right.keys[i] = key
         return plain_right(i)
-    right.keys = {}
+    right.keys, right.only_kept = {}, False
 
     def search(pool, processes, i, real, rounds, bits, _size):
         if state['listed'] is None:
@@ -248,14 +250,20 @@ def new_programs(stuck, circuit_faults, paths, processes=4):
     """not_seen.txt from the logs of all the parts of stuck, done with or without the programs of shape_programs.NEW, less the bits that those see: a new program can only take bits off the list, so nothing
     else is asked again. Not if it writes more of the circuit than the others: then the parts must be done with it"""
     lines, count, total = stuck.together(paths)
+    for path in paths:                                                         # the lines of a part do not say of which circuit: the first line that collect.py writes says of which commit
+        commit = re.match(r'# run \d+, commit (\w{40}), ', open(path, encoding='utf-8').read())
+        if not commit:
+            raise SystemExit(f'{path}: not a log saved by collect.py, it does not say its commit')
+        changed = subprocess.run(['git', 'diff', '--name-only', commit[1], '--', '.', ':!small-cl/tests', ':!small-cl/aws', ':!small-cl/cost.py'], capture_output=True, text=True, cwd=shape.LAB)
+        if changed.returncode or changed.stdout:
+            raise SystemExit(f'{path}: the circuit or the replays are not those of commit {commit[1]}: {changed.stdout.split() or changed.stderr}')
+    stuck.right.only_kept = True
     (name, free), known, wide = stuck.names(), stuck.parsed(lines), collections.Counter()
     number, words = {v: k for k, v in name.items()}, {k: next(iter(v)) for k, v in known.items() if isinstance(next(iter(v)), str)}
     first = len(circuit_faults.PROGRAMS) - len(shape_programs.NEW)
     with concurrent.futures.ThreadPoolExecutor(processes) as pool:
         for its, _ in pool.map(stuck.right, range(first)):
             wide.update({k: w - wide[k] for k, w in its.items() if w > wide[k]})
-    if any(i < first for i in stuck.right.keys):
-        raise SystemExit('given_a_one.json.xz is not of this circuit: are the parts of stuck? Then --ones, and this again')
     if sum(wide.values()) != total:
         raise SystemExit(f'the parts are of {total} bits, this circuit has {sum(wide.values())}')
     never, held_not = ({k for k, w in words.items() if w == x} for x in ('never written', 'not held'))
@@ -265,6 +273,7 @@ def new_programs(stuck, circuit_faults, paths, processes=4):
     if any(b >= wide[k] for k, b in left):
         raise SystemExit(f'bits that this circuit does not have: {[(name[k], b) for k, b in left if b >= wide[k]]}')
     with concurrent.futures.ThreadPoolExecutor(processes) as pool:
+        stuck.right.only_kept = False
         for i, (kind, seed, _n) in list(enumerate(circuit_faults.PROGRAMS))[first:]:
             its, ones = stuck.right(i)
             more = [k for k, w in its.items() if w > wide[k]]
