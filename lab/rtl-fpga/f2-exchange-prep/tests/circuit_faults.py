@@ -191,7 +191,8 @@ def main():
     p.add_argument('words', nargs='*')
     a = p.parse_args()
     i, n = map(int, a.part.split('/'))
-    names = [x for x in all_faults() if not a.words or any(w in x for w in a.words)][i::n]
+    every = [x for x in all_faults() if not a.words or any(w in x for w in a.words)]
+    names = every[i::n]
     if not names:
         raise SystemExit(f'no fault has these words in its name: {a.words}' if a.words else f'nothing in part {a.part}')
     count, missed = {}, 0
@@ -200,7 +201,8 @@ def main():
             count[word.strip()] = count.get(word.strip(), 0) + 1
             missed += 'MISSED' in line
             print(line, flush=True)
-    print(f'{len(names)} faults, part {a.part}: ' + ', '.join(f'{v} {k}' for k, v in sorted(count.items())) + f'; missed by some program: {missed}')
+    # parts of lists that are not equally long are not parts of one list: a fault put in the middle moves all those after it
+    print(f'{len(names)} faults of {len(every)}, part {a.part}: ' + ', '.join(f'{v} {k}' for k, v in sorted(count.items())) + f'; missed by some program: {missed}')
     return bool({'HOLE', 'UNDECLARED', 'STALE'} & set(count))
 
 

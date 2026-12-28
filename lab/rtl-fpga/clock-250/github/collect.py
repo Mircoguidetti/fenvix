@@ -25,7 +25,11 @@ def main(runs):
     for run in runs:
         out = []
         head = json.loads(api(f'{REPO}/runs/{run}'))
-        jobs = [j for j in json.loads(api(f'{REPO}/runs/{run}/jobs?per_page=100'))['jobs'] if j['name'] != 'tools']
+        pages = [json.loads(api(f'{REPO}/runs/{run}/jobs?per_page=100&page={n}')) for n in (1, 2, 3)]
+        jobs = [j for x in pages for j in x['jobs']]
+        if not jobs or len(jobs) != pages[0]['total_count']:
+            raise SystemExit(f'run {run}: {len(jobs)} jobs read of {pages[0]["total_count"]}. Nothing is written')
+        jobs = [j for j in jobs if j['name'] != 'tools']
         ended = [j['conclusion'] or j['status'] for j in jobs]
         out.append(f'\n== run {run}, commit {head["head_sha"][:9]}: ' + ', '.join(f'{ended.count(x)} {x}' for x in sorted(set(ended), reverse=True)))
         for j in sorted(jobs, key=lambda j: j['name']):
