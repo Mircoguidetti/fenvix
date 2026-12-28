@@ -149,17 +149,28 @@ def without_tell(text):
     return out.replace('& ~(f2x_stuck::held[', '& (f2x_stuck::held[') if os.environ.get('SHAPED_FAULT') == 'bad-questions' else out
 
 
+def folders(rr):
+    """what the circuit, the bench and the recordings are made of: whole folders, more than record_replay.library() builds with. What changes there and does not matter costs only the time to ask again"""
+    f2x, cores = os.path.dirname(TESTS), rr.real_cores
+    return [os.path.join(f2x, 'host'), os.path.join(f2x, 'bench'), os.path.dirname(rr.rtl4.__file__), rr.SHELL_TESTS, rr.cores.HOST, rr.cores.RTL, cores.RTL, os.path.join(cores.ROOT, 'bench'), os.path.join(cores.ROOT, 'host'), rr.rtl4.RTL]
+
+
+def questions(text):
+    """of stuck.py, what asks: main() and all that is after it only divide the bits, print, and put the lists together"""
+    if text.count('\ndef main(') != 1 or text.index('\ndef main(') < max(text.index(f'\ndef {x}(') for x in ('instrumented', 'worker', 'run', 'ask', 'search', 'names', 'right', 'runs')):
+        raise SystemExit('stuck.py has another order: what is after main() is not only what does not ask')
+    return text[:text.index('\ndef main(')]
+
+
 def key_of(stuck, circuit_faults, rr, i):
     """of what stuck.right(i) is asked: the circuit, the program that replays, the recording and the words that are loaded"""
     h = hashlib.sha256()
     for name, text in sorted(stuck.names.texts.items()):
         h.update(f'{name}\n{text}\n'.encode())
-    f2x, cores = os.path.dirname(TESTS), rr.real_cores
-    # whole folders, more than record_replay.library() builds with: what changes there and does not matter costs only the time to ask again
-    folders = [os.path.join(f2x, 'host'), os.path.join(f2x, 'bench'), os.path.dirname(rr.rtl4.__file__), rr.SHELL_TESTS, rr.cores.HOST, rr.cores.RTL, cores.RTL, os.path.join(cores.ROOT, 'bench'), os.path.join(cores.ROOT, 'host'), rr.rtl4.RTL]
-    files = sorted(x for d in folders for x in glob.glob(os.path.join(d, '*')) if x.endswith(('.c', '.cpp', '.h', '.sv', '.svh', '.v', '.vh', '.vlt', '.py')))
-    for x in [*files, *(os.path.join(TESTS, m + '.py') for m in ('stuck', 'record_replay', 'programs', 'circuit_faults'))]:
+    files = sorted(x for d in folders(rr) for x in glob.glob(os.path.join(d, '*')) if x.endswith(('.c', '.cpp', '.h', '.sv', '.svh', '.v', '.vh', '.vlt', '.py')))
+    for x in [*files, *(os.path.join(TESTS, m + '.py') for m in ('record_replay', 'programs', 'circuit_faults'))]:
         h.update(open(x, 'rb').read())
+    h.update(questions(open(os.path.join(TESTS, 'stuck.py'), encoding='utf-8').read()).encode())
     h.update(subprocess.run(['verilator', '--version'], capture_output=True, check=True).stdout)
     kind, seed, n = circuit_faults.PROGRAMS[i]
     h.update(repr((kind, seed, n, circuit_faults.ROUNDS.get(kind), circuit_faults.VCYCLES, shape.CONF)).encode())
@@ -200,7 +211,7 @@ def fewer_questions(stuck, circuit_faults, rr):
             wide, ones = kept[str(i)]['wide'], kept[str(i)]['ones']
             return collections.Counter({int(k): w for k, w in wide.items()}), [{(int(k), b) for k, bits in x.items() for b in next(iter(stuck.parsed([f'x: {bits}']).values()))} for x in ones]
         if right.only_kept:
-            raise SystemExit(f'program {i}: given_a_one.json.xz is not of this circuit and program: --ones first')
+            raise SystemExit(f'program {i}: given_a_one.json.xz is not of this circuit and program: --ones first, if the parts of stuck are of this one')
         print(f'program {i}: there are no answers kept for this circuit and program, and to ask takes minutes', flush=True)
         right.keys[i] = key
         return plain_right(i)
@@ -250,13 +261,16 @@ def new_programs(stuck, circuit_faults, paths, processes=4):
     """not_seen.txt from the logs of all the parts of stuck, done with or without the programs of shape_programs.NEW, less the bits that those see: a new program can only take bits off the list, so nothing
     else is asked again. Not if it writes more of the circuit than the others: then the parts must be done with it"""
     lines, count, total = stuck.together(paths)
+    looked = [*folders(sys.modules['record_replay']), *(os.path.join(TESTS, m + '.py') for m in ('record_replay', 'programs', 'circuit_faults')), os.path.join(shape.LAB, 'small-cl', 'shape.json'), os.path.join(shape.LAB, 'small-cl', 'shape.py')]
+    git = lambda *a: subprocess.run(['git', *a], capture_output=True, text=True, cwd=TESTS)            # noqa: E731
+    asks = questions(open(os.path.join(TESTS, 'stuck.py'), encoding='utf-8').read())
     for path in paths:                                                         # the lines of a part do not say of which circuit: the first line that collect.py writes says of which commit
         commit = re.match(r'# run \d+, commit (\w{40}), ', open(path, encoding='utf-8').read())
         if not commit:
             raise SystemExit(f'{path}: not a log saved by collect.py, it does not say its commit')
-        changed = subprocess.run(['git', 'diff', '--name-only', commit[1], '--', '.', ':!small-cl/tests', ':!small-cl/aws', ':!small-cl/cost.py'], capture_output=True, text=True, cwd=shape.LAB)
-        if changed.returncode or changed.stdout:
-            raise SystemExit(f'{path}: the circuit or the replays are not those of commit {commit[1]}: {changed.stdout.split() or changed.stderr}')
+        changed, then = git('diff', '--name-only', commit[1], '--', *looked), git('show', f'{commit[1]}:./stuck.py')
+        if changed.returncode or changed.stdout or then.returncode or questions(then.stdout) != asks:
+            raise SystemExit(f'{path}: the circuit, the bench or the questions are not those of commit {commit[1]}: {changed.stdout.split() or changed.stderr or "stuck.py"}')
     stuck.right.only_kept = True
     (name, free), known, wide = stuck.names(), stuck.parsed(lines), collections.Counter()
     number, words = {v: k for k, v in name.items()}, {k: next(iter(v)) for k, v in known.items() if isinstance(next(iter(v)), str)}
