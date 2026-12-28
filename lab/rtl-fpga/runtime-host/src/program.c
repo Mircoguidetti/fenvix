@@ -810,7 +810,7 @@ static int open_program(fnxrt *rt, const char *program) {
   free(m.lane);
   free(m.state.x);
   if (e) return rt->code;
-  if (rt->lane && !rt->s.lane) return fnx_error(rt, FNXRT_EUNSUITABLE, "isa 5: this backend does not take a program with the lane");
+  if (rt->lane && !rt->s.lane) return fnx_error(rt, FNXRT_EUNSUITABLE, "isa 5 or 105: this backend does not take a program with the lane");
   if (rt->lane && (e = rt->s.lane(rt->s.x, rt->lane, rt->nlane, err_text))) return fnx_backend_failed(rt, e, "the backend does not accept the lane", err_text);
   if ((e = rt->s.program(rt->s.x, D, rt->instr, nbin / 8, err_text))) return fnx_backend_failed(rt, e, "the backend does not accept the program", err_text);
   for (i = 0; i < rt->nouts; i++) {

@@ -1,34 +1,13 @@
-# one line for each machine: what the kinds are is in memories.sh. The machines start when this file changes
-pieces
-pieces-faults
+# one line for each machine: what the kinds are is in memories.sh. The machines start when this file changes. The whole list, 33 lines, is in this file at commit f131ec4b;
+# here the ones that were red there, or that look at something changed since then
 opening
-same --programs 400 --first 1000
-v4 faults.py --part 0 5
-v4 faults.py --part 1 5
-v4 faults.py --part 2 5
-v4 faults.py --part 3 5
-v4 faults.py --part 4 5
-lane faults.py --part 0 2
-lane faults.py --part 1 2
-v4 filled.py cl --sequences 100 --first 100
-v4 filled.py cl5 --sequences 60 --first 100
-v4 filled.py cl --sequences 60 --first 300 --often lost_access
-v4 filled.py cl5 --sequences 40 --first 300 --often lost_access
-v4 filled.py cl --sequences 60 --first 500 --often dead_state
-v4 cl.py --sequences 100 --first 400000
-lane cl_lane.py
-v4 filled.py runs --sequences 4000 --first 1000
-v4 filled.py runs5 --sequences 4000 --first 1000
 v4 loader.py
-v4 loader.py --only images pieces both --programs 1500
-v4 filled.py words --programs 3000 --first 1000
-v4 runs.py --sequences 3000 --first 400000
-lane words.py
-lane runs5.py
-asan loader.py --only images pieces both --programs 25
-asan filled.py runs --sequences 150
-asan filled.py runs5 --sequences 150
-asan filled.py words --programs 60
-big --cycles 3000 --jobs 2
-core
+before faults.py --only dead --processes 4
+v4 faults.py --only dead --processes 4
 lines 1/1
+v4 filled.py runs8 --sequences 4000
+big --cycles 300 --jobs 2
+v4 filled.py cl --sequences 60 --first 600 --often dead_state
+v4 cl.py --sequences 60 --first 500000 --often dead_state
+lane faults.py --only K1
+core

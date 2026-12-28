@@ -30,7 +30,7 @@ faults.FAULTS = [
     ('K1 the crossing of the machine', 'words', 'image.c', 'FITS(p->Lf == s->LF && p->Sc == s->SC,', 'FITS(p->Lf == s->LF,'),
     ('K1 the room of the machine', 'words', 'image.c', 'FITS(!used || p->Pc == s->LPC,', 'FITS(1,'),
     ('K1 the room, also without a lane', 'words', 'image.c', 'FITS(!used || p->Pc == s->LPC,', 'FITS(p->Pc == s->LPC,'),
-    ('K1 a machine without the lane', 'words', 'image.c', '    FITS(s->LF, "isa 5: the machine has no lane");\n', '    if (!s->LF) return 0;\n'),
+    ('K1 a machine without the lane', 'words', 'image.c', '    FITS(s->LF, "isa 5 or 105: the machine has no lane");\n', '    if (!s->LF) return 0;\n'),
     ('K1 the sizes of the first FPGA only', 'words', 'image.c', '.LF = lane & 0xff,', '.LF = f ? v->size.LF : (uint32_t)(lane & 0xff),'),
     ('K2 bits outside the fields', 'rules', 'isa.c', '  if (word[0] & ~lane_ops[n].used[0] || word[1] & ~lane_ops[n].used[1]) return "bits set outside the fields";\n', ''),
     ('K2 bits outside the fields, the high half', 'rules', 'isa.c', ' || word[1] & ~lane_ops[n].used[1])', ')'),

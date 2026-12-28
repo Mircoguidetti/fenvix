@@ -502,8 +502,19 @@ def filled(name, doc, istr, lim, r, kind):
     if kind != 'pieces':
         new = narrow(new, r)
         new, contents = programs.with_images(new, r)
-        MV.Programma(new, istr, images=True)
+        p = MV.Programma(new, istr, images=True)
         refused(name, new, istr, lim, MV.ErroreV4, 'immagin')
+        good = carica4.Caricatore(doc, istr, dict(carica4.LIMITI, **lim))
+        opened = copy.copy(good)
+        opened.p = p                                            # opened by somebody who knows of images
+        for what, f in (('the memories', lambda: p.memorie), ('the words', lambda: opened.scritture(0)), ('the block for the C++ model', lambda: opened.blocco()),
+                        ('another image in a program without', lambda: good.p.load_image(min(doc['memorie']), 'none'))):
+            try:
+                f()
+            except (MV.ErroreV4, carica4.NonAdatto) as e:
+                assert 'immagin' in str(e), f'{name}, {what}: {e}'
+            else:
+                raise AssertionError(f'{name}, with images: Python goes on, {what}')
     filled_words(name, new, contents, plain[1], s, lambda path, d: programs.write(path, d, istr))
     cores = lambda memories: {y['core'] for x in memories.values() for y in x.get('pezzi', [x])}
     without = max(cores(new['memorie']) - cores(doc['memorie']) or cores(new['memorie']))       # better one that only the host uses

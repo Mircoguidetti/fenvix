@@ -39,7 +39,7 @@ Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`; results: `RISULTATI.md` ther
     python3 tests/map.py                        # test 6: every number of fnx_v4_map.h tried on the circuit
     python3 tests/map.py --change               # ... and changed one at a time: the tests must see it
     python3 tests/filled.py words               # test 8: images and memories in pieces, with the lane: the words (without it: loader.py)
-    python3 tests/filled.py runs                # ... random sequences on the model, as runs.py; runs5 with the lane; cl and cl5 on the whole CL, as cl.py
+    python3 tests/filled.py runs                # ... random sequences on the model, as runs.py; runs5 with the lane, runs8 on 4-8 FPGAs; cl and cl5 on the whole CL, as cl.py
     python3 tests/big.py TREE WORK              # ... a memory cut in 20 banks, equal to Verilator from cycle 0, on 1 and 2 FPGAs; TREE: ../memory-images/build_tree.py
     python3 tests/credits.py                    # what waiting for the credits costs
     python3 tests/faults.py                     # test 7: errors put in a copy of our sources, one at a time: all must be seen

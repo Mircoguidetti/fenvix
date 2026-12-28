@@ -120,7 +120,7 @@ def life(seed, r):
     return chip.Program(*chip.life(seed, r))
 
 
-def sequence(seed, steps, life=life):
+def sequence(seed, steps, life=life, most=3):
     r, tally, machine, before = random.Random(f'runs {seed}'), collections.Counter(), None, lib.live.value
     title, i = '', None
     with tempfile.TemporaryDirectory(prefix='host-v4-') as folder:
@@ -130,7 +130,7 @@ def sequence(seed, steps, life=life):
                 p = life(seed * 10 + n, r)
                 title = name = p.title
                 if machine is None:
-                    machine = Machine(r, r.randint(p.p.F, 3) if programs == 1 else 3, p.sizes())
+                    machine = Machine(r, r.randint(p.p.F, most) if programs == 1 else most, p.sizes())
                 else:
                     SO.model_sizes(machine.m, p.sizes())
                 SO.model_lane(machine.m, p.lane)
@@ -176,14 +176,14 @@ def sequence(seed, steps, life=life):
     return tally
 
 
-def many(x, life=life):
+def many(x, life=life, most=3):
     first, n, steps = x
     out, bad = collections.Counter(), []
     for i in range(first, first + n):
         with open(f'{NOW}{os.getpid()}', 'w') as f:             # if the library kills the process, this says with what
             f.write(f'sequence {i}')
         try:
-            out += sequence(i, steps, life)
+            out += sequence(i, steps, life, most)
         except AssertionError as e:
             bad.append(str(e))
     return out, bad

@@ -8,6 +8,7 @@ circuits that keep their memories their interpreter, which knows nothing of the 
 
 Usage: python3 filled.py words [--programs 200] [--first 0] [--processes 4]          the words of the programs with the lane; for the others: `loader.py`
        python3 filled.py runs|runs5 ARGUMENTS OF runs.py                             random sequences on the model of the core, without and with the lane
+       python3 filled.py runs8 ARGUMENTS OF runs.py                                  the same on 4-8 FPGAs, with and without the lane
        python3 filled.py cl|cl5 ARGUMENTS OF cl.py                                   random sequences on the whole CL in Verilator"""
 import argparse
 import collections
@@ -123,6 +124,29 @@ def many5(x):
     return runs.many(x, life5)
 
 
+def life8(seed, r):
+    """on 4-8 FPGAs, where `chip.py` and `chip5.py` never go; one sequence in two with the lane"""
+    lane = seed // 10 % 2
+    while True:
+        F, conf = r.choice([4, 5, 6, 8]), r.choice(programs.CONF)
+        try:
+            if lane:
+                circuit = programs5.G5.Circuito(seed)
+                doc, (code, data) = programs5.G5.compila(programs5.G5.anticipa(circuit) if r.random() < .5 else circuit, seed, F=F)
+                x = chip5.Program(f'far {seed}', doc, (code, data), {}, circuit)
+            else:
+                x = chip.Program(f'far dense {seed}', *programs.dense(seed, conf, F=F), programs.prove4.limiti(conf))
+            if y := filled(x, r):
+                return y
+        except (programs.denso4.NonSta, programs5.G5.NonSta):
+            pass
+        seed += 1000000
+
+
+def many8(x):
+    return runs.many(x, life8, 8)
+
+
 def cl_sequence(seed, steps):
     import cl
     return cl.sequence(seed, steps, lambda s, r, conf: cl.with_sizes(life(s, r, conf), conf), cl.CONFS)
@@ -181,7 +205,7 @@ def main_words(argv):
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else ''
     del sys.argv[1:2]
-    if what in ('words', 'runs5', 'cl5'):
+    if what in ('words', 'runs5', 'runs8', 'cl5'):
         lane_programs()
     number = '5' if what.endswith('5') else '4'
     wanted = [f'isa {number}, images, derived', f'isa {number}, images, pieces', f'isa {number}, pieces', f'isa {number}, images, pieces across FPGAs', '^images$']
@@ -190,6 +214,9 @@ def main():
     if what in ('runs', 'runs5'):
         few = '--sequences' in sys.argv and int(sys.argv[sys.argv.index('--sequences') + 1]) < 300
         return runs.main(many5 if what == 'runs5' else many, () if few else wanted)
+    if what == 'runs8':
+        few = '--sequences' in sys.argv and int(sys.argv[sys.argv.index('--sequences') + 1]) < 300
+        return runs.main(many8, () if few else [f'isa {n}, images, pieces across FPGAs' for n in (4, 5)] + [f'programs with {n} FPGAs' for n in (4, 5, 6, 8)])
     if what == 'cl':
         import cl
         return cl.main(cl_sequence)

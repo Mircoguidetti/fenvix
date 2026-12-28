@@ -44,7 +44,7 @@ static int suitable(fnx_v4 *v) {
        p->NX, p->NY, s->L, s->NX, s->NY);
   if (p->fast) {
     int used = 0;
-    FITS(s->LF, "isa 5: the machine has no lane");
+    FITS(s->LF, "isa 5 or 105: the machine has no lane");
     FITS(p->Lf == s->LF && p->Sc == s->SC, "the program is for a lane with Lf %lld and Sc %lld, the machine has %u and %u", (long long)p->Lf, (long long)p->Sc, s->LF, s->SC);
     for (uint32_t f = 0; f < p->F; f++) used |= p->lane[f].core.exists;
     FITS(!used || p->Pc == s->LPC, "the program is for a lane with %lld words for each slot, the machine has %u", (long long)p->Pc, s->LPC);
