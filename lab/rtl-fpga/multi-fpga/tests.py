@@ -16,6 +16,7 @@ import collections
 import concurrent.futures as cf
 import contextlib
 import copy
+import gc
 import io
 import itertools
 import json
@@ -46,6 +47,7 @@ import interprete
 import lane_choice
 import modello_v5 as V5
 import remedies
+import run_chip
 import verify_multi
 import work_folder
 
@@ -143,6 +145,14 @@ def time_to_deliver(p, twice=False):
     return max(at.values(), default=0)
 
 
+def with_answers(p):
+    """cycles of a Vcycle when the test bench makes the inputs from the outputs of the one before: the engine waits in steps, and one of them may be not full"""
+    outputs, inputs = {(b['da'], v['casella']) for b in p.doc['lotti'] if b['tipo'] == 'uscita' for v in b['voci']}, [b['scadenza'] for b in p.doc['lotti'] if b['tipo'] == 'ingresso']
+    sent = [t for (f, _c), at in p.machine.prog.items() for t, (op, v) in at.items() if op == 'XSEND' and (f, v['slot']) in outputs]
+    n = max(sent) + p.doc['L'] + 2 * p.doc['X'] + C.HOST - min(inputs) if sent and inputs else 0
+    return n + max(p.machine.pausa_minima.values() if p.doc.get('corsie') else (p.machine.hmax, 1)) - 1 if n > p.doc['vcpl'] else p.doc['vcpl']
+
+
 def six_more(p, seed, transport, reactive=False):
     """(cycles, pauses) of 6 Vcycles with this transport, without the start and the end of a run. `reactive`: the inputs of a Vcycle wait for the outputs of the one before"""
     m, zero, counts = machine_of(p, seed, ritardo=(transport, transport)), dict.fromkeys(p.doc['ingressi'], 0), []
@@ -173,9 +183,9 @@ def fast(f, p, seed, r):
         same(f'fast machine, Vcycle {k}: outputs', m.vcycle(v), want)
         got = m.registers()
         same(f'fast machine, Vcycle {k}: registers', {n: x for n, x in got.items() if n not in early},
-             {d['nome']: rif.R[i] for i, d in f.regs.items() if d['nome'] in got})
+             {d['nome']: rif.R[i] for i, d in f.regs.items() if d['nome'] in p.doc['registri']})
         got = m.memories()
-        same(f'fast machine, Vcycle {k}: memories', got, {d['nome']: list(rif.M[i]) for i, d in f.mems.items() if d['nome'] in got})
+        same(f'fast machine, Vcycle {k}: memories', got, {d['nome']: list(rif.M[i]) for i, d in f.mems.items() if d['nome'] in p.doc['memorie']})
 
 
 def refusal(e, o):
@@ -205,6 +215,7 @@ def random_case(seed):
     X, facts = p.doc['X'], p.report
     same('X', X, o.exchange)
     same('is the Vcycle guaranteed', facts['guaranteed'], p.doc['isa'] % 100 == 4 and facts['exchange_bound'] <= X and time_to_deliver(p, True) <= p.doc['vcpl'])       # with the lane the bound is not proved
+    same('cycles with a test bench that answers', facts['cycles_reactive'], with_answers(p))
     same('is it said that the host has more to write', any('one cycle early' in w for w in facts['warnings']), facts['early_reads'] > 0 and p.doc['isa'] < 100)
     compare(f, p, seed, machine_of(p, seed, ritardo=(X, X)), (3, 1, 4))
     work = p.doc['isa'] < 100 and C.compile_lane.load(p.doc, p.words, p.data)[1].lavoro_di_troppo
@@ -313,9 +324,32 @@ def spoil(kind, doc, streams, r):
     elif kind == 'early XRCV':
         at, x = r.choice([(at, x) for at, rows in streams.items() for x in rows if x[1] == 'XRCV'])
         x[0] = r.choice([t for t in range(x[0]) if t not in {y[0] for y in streams[at]}])
+    elif kind == 'inside':                                  # an instruction that reads another register, in a program where the words between the FPGAs are all right
+        at, x = r.choice([(at, x) for at, rows in streams.items() for x in rows if 'a' in x[2] and x[1] != 'XSEND'])
+        x[2]['a'] = r.choice([y[2]['rd'] for y in streams[at] if 'rd' in y[2] and y[2]['rd'] != x[2]['a']])
+    elif kind == 'copy elsewhere':                          # the last copy of a register is said to be in another FPGA
+        for q in r.choice([x['copie'][-1] for x in doc['registri'].values() if x['copie']]):
+            q[0] = (q[0] + 1) % doc['F']
+    elif kind == 'first value of nobody':                   # in a place that no batch fills
+        c = doc['core'][-1]
+        c['cassetta'] = sorted([*c['cassetta'], [max([q for q, _v in c['cassetta']], default=-1) + 100, 0]])
 
 
-KINDS = ('deadline', 'slot', 'word', 'place', 'missing place', 'sender', 'receiver', 'first value', 'no first value', 'old value', 'another value', 'late word', 'early XRCV', 'word twice', 'slot twice')
+KINDS = ('deadline', 'slot', 'word', 'place', 'missing place', 'sender', 'receiver', 'first value', 'no first value', 'old value', 'another value', 'late word', 'early XRCV', 'word twice', 'slot twice', 'inside', 'copy elsewhere', 'first value of nobody')
+WORDS_FOR = {'slot twice': 'a slot for two words of state', 'copy elsewhere': 'one name with places in two FPGAs', 'first value of nobody': 'first value in a cassette place without state'}
+
+
+def two_owners(p):
+    """an FPGA that is there twice, and one more that has only the last output of the chip: the check says whose names have two owners"""
+    parts = [q for q in p.front.parts if q]
+    twice, last = next(q for q in parts if q.W.stato), copy.copy(next(q for q in reversed(parts) if q.W.uscite))
+    last.W = copy.copy(last.W)
+    last.W.uscite = last.W.uscite[-1:]
+    said = verify_multi.check(p.doc, p.words, p.data, [*parts, twice], p.first, p.every)[0].get('registers without one owner', [])
+    if not said or not set(said) <= {x['nome'] for x in twice.W.stato.values()}:
+        raise Different(f'an FPGA is there twice, and the registers with two owners are {said}')
+    if 'outputs without one owner' not in verify_multi.check(p.doc, p.words, p.data, [*parts, last], p.first, p.every)[0]:
+        raise Different('an output with two owners is accepted')
 
 
 def spoiled_case(seed):
@@ -332,6 +366,10 @@ def spoiled_case(seed):
     for part, said in (('registri', 'registers without one owner'), ('uscite', 'outputs without one owner')):
         doc = dict(p.doc, **{part: dict(p.doc[part], nobody=next(iter(p.doc[part].values()), {}))})
         same(f'a name that no FPGA has, in {part}', verify_multi.check(doc, p.words, p.data, p.front.parts, p.first, p.every)[0].get(said), ['nobody'])
+    n = next(v['stato'][0] for b in p.doc['lotti'] if b['tipo'] == 'stato' for v in b['voci'])
+    doc = dict(p.doc, registri={x: y for x, y in p.doc['registri'].items() if x != n})
+    same('a register of the chip that is not in the program', verify_multi.check(doc, p.words, p.data, p.front.parts, p.first, p.every)[0].get('registers without one owner'), [n])
+    two_owners(p)
     for kind in KINDS * 2:
         doc, s = copy.deepcopy(p.doc), copy.deepcopy(streams)
         try:
@@ -352,8 +390,8 @@ def spoiled_case(seed):
                 raise Different(f'spoiled ({kind}): the contract sees a word that leaves too late, the check does not')
         if kind == 'word twice' and not errors:
             raise Different('a word twice for the same FPGA is accepted')
-        if kind == 'slot twice' and 'a slot for two words of state' not in str(errors):
-            raise Different('two words in the same slot, and the check does not say so')
+        if WORDS_FOR.get(kind, '') not in str(errors):
+            raise Different(f'spoiled ({kind}), and the check does not say "{WORDS_FOR[kind]}": {errors}')
         if errors:
             seen[f'{kind}: seen by the check'] += 1
         elif q:                                             # nobody complains: then it must work
@@ -502,6 +540,7 @@ def rules_case(seed):
     if seed == 0:
         options_case(seen)
         failing_deadlines(seen)
+        failing_batches(seen)
     cycles, X, count = r.randint(1, 9), r.randint(1, 12), r.randint(1, 3)
     end = [r.randint(1, 8) for _ in range(count)]                                                      # from the arrival of w to the end
     to = {(w, v): r.randint(1, 6) for w in range(count) for v in range(count) if r.random() < .4}     # from the arrival of w to the end of the XSEND of v
@@ -525,6 +564,10 @@ def rules_case(seed):
     want = best(cycles)
     late, fits = deadlines.latest([Fake()], cycles)
     same('do the deadlines fit', fits, want is not None)
+    once, sure = deadlines.latest([Fake()], cycles, 1)      # stopped after one round: it says that they fit only when nothing was left to do
+    if sure:
+        same('the deadlines after one round', (once, sure), (late, fits))
+    seen['deadlines that need more than one round'] += once != late
     if fits:
         same('the latest deadlines', tuple(late[w] for w in range(count)), want)
         early = deadlines.earliest([Fake()], cycles, late)
@@ -834,13 +877,18 @@ def same_case(seed):
     return seen | {'schedules with a first cycle': 1}
 
 
+def other_operations(text):
+    """the FNX-IR of a chip with the same names that computes something else"""
+    return re.sub(r'\b(add|and|or|xor|sub)\b', lambda m: dict(add='sub', sub='add', xor='or', **{'and': 'xor', 'or': 'and'})[m[1]], text)
+
+
 def folder_again(f, F, d, chip, seen):
     """a work folder that is not good any more: another chip with the same names, a compilation that stops half way, a folder that moved, other sources"""
     work, o = os.path.join(d, 'work2'), C.Options(2, 2, 1, (1,), 30, 6)
     os.makedirs(work)
     with open(chip, encoding='utf-8') as h:
         text = h.read()
-    other = re.sub(r'\b(add|and|or|xor|sub)\b', lambda m: dict(add='sub', sub='add', xor='or', **{'and': 'xor', 'or': 'and'})[m[1]], text)
+    other = other_operations(text)
     name = os.path.join(d, 'other.fnx')
     with open(name, 'w', encoding='utf-8') as h:
         h.write(other)
@@ -912,6 +960,13 @@ def folder_again(f, F, d, chip, seen):
     finally:
         work_folder.source_files = sources
 
+    os.remove(os.path.join(work, part[0]))                  # or that somebody removed
+    work_folder.source_files = lambda: sources() + files
+    try:
+        same('a folder without one of its files', program(name, work), fresh[name])
+    finally:
+        work_folder.source_files = sources
+
     def changed(*a):                                        # changed while this one was using it: an error, not another program
         front = saved(*a)
         with open(os.path.join(work, part[0]), 'r+b') as h:
@@ -934,18 +989,25 @@ def other_options(chip, F, d, seen, with_lane):
     for seed in (1, 2, 3):
         given.append(os.path.join(d, f'partition{seed}.json'))
         fronte.salva_divisione(dividi_fpga.dividi_fpga(g, F, seme=seed, a_caso=random.Random(seed) if seed == 3 else None), given[-1])
+
+    def program(L, keep, partition, folder):
+        try:
+            p = C.compile_chip(chip, F, C.Options(2, 2, 1, (1,), 30, L, 3, lane=with_lane, search=SHORT), keep_dead_state=keep, partition=partition, folder=folder)
+        except C.CompileError as e:
+            return str(e)
+        return json.dumps(p.doc), p.words, p.data, p.removed
     want = {}
     ways = [(5, True, None), (9, True, None), (5, False, None), *((5, True, x) for x in given), (5, True, None)]
     for L, keep, partition in ways:
         folders = [os.path.join(d, 'work3')] + [tempfile_in(d)] * ((L, keep, partition) not in want)
         for folder in folders[::-1]:
             os.makedirs(folder, exist_ok=True)
-            try:
-                p = C.compile_chip(chip, F, C.Options(2, 2, 1, (1,), 30, L, 3, lane=with_lane, search=SHORT), keep_dead_state=keep, partition=partition, folder=folder)
-                got = json.dumps(p.doc), p.words, p.data, p.removed
-            except C.CompileError as e:
-                got = str(e)
+            got = program(L, keep, partition, folder)
             same(f'a folder used again with L {L}, state to keep {keep}, partition {partition}', got, want.setdefault((L, keep, partition), got))
+    moving = os.path.join(d, 'partition.json')
+    for x in given:                                         # another partition in a file with the same name
+        shutil.copyfile(x, moving)
+        same('a folder used again with another partition in the same file', program(5, True, moving, os.path.join(d, 'work3')), want[5, True, x])
     seen['programs that change with the partition given'] += len({str(want[5, True, x]) for x in given}) > 1
     seen['programs that change with the state to keep'] += want[5, True, None] != want[5, False, None]
 
@@ -970,11 +1032,12 @@ def more_cores(d, seen):
     with open(chip, 'w', encoding='utf-8') as h:
         h.write(f.testo())
     os.makedirs(work := os.path.join(d, 'work4'))
-    for side in (2, 1, 2):
-        o = C.Options(side, side, 1, (1,), 30, 6)
+    for NX, NY in ((2, 2), (1, 1), (1, 2), (1, 1), (2, 1)):
+        o = C.Options(NX, NY, 1, (1,), 30, 6)
         split.append([C.compile_chip(chip, 2, o, folder=folder).doc['memorie'][f'm{i}']['fpga'] for folder in (work, tempfile_in(d)) for i in range(2)])
-        same(f'where the memories are with {side * side} cores', split[-1][:2], split[-1][2:])
+        same(f'where the memories are with {NX}x{NY} cores', split[-1][:2], split[-1][2:])
     seen['a partition that changes with the cores'] += split[0] != split[1]
+    same('where the memories are with two cores, side by side or one over the other', [split[i][:2] for i in (2, 4)], [split[0][:2]] * 2)
 
 
 def tempfile_in(d):
@@ -1012,10 +1075,73 @@ def spoiled_files(name, chip, d, seen):
     same('files of the program of before', [x for x in os.listdir(d) if x.startswith('spoiled')], [])
 
 
+def run_chip_case(name, chip, d, seen):
+    """what `run_chip.py` compares: the options that it was given, the values that are held, another chip and one that it cannot run"""
+    def differs(*_a):
+        raise run_chip.esegui.Diverso('one value')
+
+    def main(*args, code=0, compared=lambda *a: f'{a[2:]}'):
+        """-> the arguments of its two processes, and what it said at the end"""
+        calls, exits, was = [], None, (run_chip.multiprocessing, run_chip.big.confronta, sys.argv)
+
+        def process(target, args):
+            calls.append((target.__name__, *args))
+            return types.SimpleNamespace(start=lambda: None, join=lambda: None, exitcode=code)
+        run_chip.multiprocessing = types.SimpleNamespace(get_context=lambda _how: types.SimpleNamespace(Process=process))
+        run_chip.big.confronta, sys.argv = compared, ['run_chip.py', chip, name, *args]
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                run_chip.main()
+        except SystemExit as e:
+            exits = e.code
+        finally:
+            run_chip.multiprocessing, run_chip.big.confronta, sys.argv = was
+        return calls, exits
+    held = os.path.join(d, 'held.json')
+    with open(held, 'w', encoding='utf-8') as h:
+        json.dump({'a': 5}, h)
+    for args, wanted in (((), [100, 1, 10, {}]), (('--cycles', '7', '--seed', '3', '--every', '2', '--held', held), [7, 3, 2, {'a': 5}])):
+        calls, exits = main(*args)
+        same(f'what run_chip.py runs with {args}', ([(x[0], x[1], [*x[3:]]) for x in calls], exits), ([('program', name, wanted), ('chip', chip, wanted)], None))
+        same('where its files go', {os.path.dirname(os.path.dirname(x[2])) for x in calls}, {d})
+    same('a run that stops', main(code=3)[1], 'program: exit code 3')
+    same('two runs that differ', main(compared=differs)[1], 'DIFFERENT: one value')
+    was = run_chip.big.a_caso
+    try:
+        run_chip.hold({})
+        same('nothing held', run_chip.big.a_caso, was)
+        run_chip.hold({'a': 5})
+        same('a value held, and another one', [run_chip.big.a_caso(1, 2, n, 16) for n in 'ab'], [5, was(1, 2, 'b', 16)])
+    finally:
+        run_chip.big.a_caso = was
+
+    def run(file):
+        x = subprocess.run([sys.executable, '-B', os.path.join(lane.HERE, 'run_chip.py'), file, name, '--cycles', '12', '--every', '5'], capture_output=True, text=True)
+        return x.returncode, x.stderr, 'EQUAL' in x.stdout
+    with open(chip, encoding='utf-8') as h:
+        text = h.read()
+    with open(other := os.path.join(d, 'changed.fnx'), 'w', encoding='utf-8') as h:
+        h.write(other_operations(text))
+    code, said, equal = run(other)
+    different = bool(code) and said.startswith('DIFFERENT: ')
+    if not different and not (equal and not code) and 'early reads' not in said:
+        raise Different(f'another chip, and run_chip.py says {code}: {said[-300:]}')
+    seen['programs of another chip that run_chip.py says different'] += different
+    f = next(f for f in map(circuits.circuit, itertools.count(1)) if f.mems)
+    f = f.with_images({x['nome']: images.Image({i: i + 1 for i in range(x['profondita'])}, True) for x in f.mems.values()})
+    with open(full := os.path.join(d, 'full.fnx'), 'w', encoding='utf-8') as h:
+        h.write(f.testo())
+    same('run_chip.py with a chip with first contents', run(full), (1, 'memories with a first content: this comparison cannot be made\n', False))
+    p, q = (C.compile_chip(x, 2, C.Options(2, 2, 1, (1,), 30, 6), keep_dead_state=True) for x in (f, full))
+    same('a chip with first contents, from its file', (p.doc, p.words, p.data), (q.doc, q.words, q.data))
+    seen['chips with first contents, from their file'] += p.doc['isa'] > 100
+
+
 DEFAULTS = dict(every=1, seeds=(1,), exchange=1, L=14, Lf=4, Sc=4, lane=False, rounds=10, levels=7, parts=(0.25, 0.15, 0.35, 0.5, 0.75), transport=None, back=1, back_is_given=False,
                 network=256, ports=2)
-IMPOSSIBLE = (dict(NX=0), dict(NY=0), dict(NX=1, NY=C.compile_lane.CORES + 1), dict(every=0), dict(seeds=()), dict(exchange=0), dict(L=2), dict(lane=True, Lf=1), dict(lane=True, L=4, Lf=4), dict(transport=-1),
+IMPOSSIBLE = (dict(NX=0), dict(NY=0), dict(NX=1, NY=C.compile_lane.CORES + 1), dict(NX=C.compile_lane.CORES + 1, NY=1), dict(every=0), dict(seeds=()), dict(exchange=0), dict(L=2), dict(lane=True, Lf=1), dict(lane=True, L=4, Lf=4), dict(transport=-1),
               dict(back=-1), dict(ports=-1), dict(levels=0), dict(levels=8), dict(network=0), dict(network=257))
+POSSIBLE = (dict(NX=1, NY=C.compile_lane.CORES), dict(L=3), dict(lane=True, Lf=2), dict(lane=True, L=5, Lf=4), dict(transport=0), dict(back=0), dict(ports=0), dict(levels=1), dict(network=1))      # at the limits
 
 
 def options_case(seen):
@@ -1032,19 +1158,33 @@ def options_case(seen):
     got, was = [], C.compile_chip
     C.compile_chip = lambda *a: got.append(a) or was(f, 1, C.Options(1, 1), True)
     try:
-        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(said := io.StringIO()), contextlib.redirect_stderr(wrong := io.StringIO()):
             C.main(['CHIP', '--fpgas', '3', '--torus', '5x6', '--memories-every', '7', '--seeds', '9', '8', '--exchange', '55', '--transport', '44', '--levels', '2', '--L', '6', '--lane',
                     '--keep-dead-state', '--partition', 'PARTITION', '--processes', '4', '--work', os.path.join(d, 'WORK'), '--out', os.path.join(d, 'out')])
-            C.main(['CHIP', '--torus', '5x6', '--exchange', '55', '--out', os.path.join(d, 'out')])
+            C.main(short := ['CHIP', '--torus', '5x6', '--exchange', '55', '--out', os.path.join(d, 'out')])
+            with open(os.path.join(d, 'out.report.json'), encoding='utf-8') as h:
+                report = json.load(h)
+            same('no process', (C.main([*short, '--processes', '0']), wrong.getvalue()), (1, 'CompileError: 0 processes\n'))
+
+            def stopped(*_a):
+                raise C.BrokenProcessPool
+            C.compile_chip = stopped
+            same('a process that the system stops', (C.main(short), wrong.getvalue().splitlines()[1][:36]), (1, 'a process of the compiler was stopped'[:36]))
     finally:
         C.compile_chip = was
     options = lambda o: {k: v for k, v in vars(o).items() if k not in ('search', 'depth')}
-    (chip, F, o, keep, partition, processes, work, _tell), (_chip, F2, o2, keep2, partition2, processes2, _work, _tell2) = got
+    (chip, F, o, keep, partition, processes, work, _tell), (_chip, F2, o2, keep2, partition2, processes2, work2, _tell2) = got
     same('the command line', (chip, F, keep, partition, processes, os.path.basename(work)), ('CHIP', 3, True, 'PARTITION', 4, 'WORK'))
     same('its options', options(o), dict(DEFAULTS, NX=5, NY=6, every=7, seeds=(8, 9), exchange=55, back=55, transport=44, levels=2, L=6, lane=True))
-    same('the command line with nothing more than it needs', (F2, keep2, partition2, processes2), (8, False, None, 1))
+    same('the command line with nothing more than it needs', (F2, keep2, partition2, processes2, os.path.dirname(work2 or ''), os.path.exists(work2 or '')), (8, False, None, 1, d, False))
     same('and its options', options(o2), dict(DEFAULTS, NX=5, NY=6, every=4, seeds=(1, 2, 3), exchange=55, back=55))
     same('options left out', options(C.Options(2, 3)), dict(DEFAULTS, NX=2, NY=3))
+    same('the report says how long it took', report['seconds'] >= 0, True)
+    same('the collector of garbage works again', gc.isenabled(), True)
+    same('the report on the screen', json.loads(said.getvalue().splitlines()[-1]), {k: v for k, v in report.items() if k not in ('tried', 'computation')})
+    for some in POSSIBLE:
+        C.Options(**dict(dict(NX=2, NY=2), **some))
+    same('how long until the sender knows', [(x.back, x.back_is_given) for x in (C.Options(1, 1, exchange=9), C.Options(1, 1, exchange=9, back=4))], [(9, False), (4, True)])
     for some in IMPOSSIBLE:
         try:
             C.Options(**dict(dict(NX=2, NY=2), **some))
@@ -1076,8 +1216,43 @@ def failing_deadlines(seen):
         compare(f, p, 0, machine_of(p, 0, ritardo=(1, 60)), (3, 2))
 
 
+def failing_batches(seen):
+    """batches that fit in no Vcycle are a refusal with its reason, and nothing else is tried; and when the sender knows late that a batch was taken, that is how long the exchange can be"""
+    f, was = circuits.circuit(8), C.fit
+
+    def fit(*_a):
+        raise C.CompileError('stopped by the proof')
+    C.fit = fit
+    try:
+        C.compile_chip(f, 2, C.Options(2, 2, exchange=60, L=5), keep_dead_state=True)
+    except C.CompileError as e:
+        same('why', str(e), 'stopped by the proof')
+    else:
+        raise Different('batches that do not fit are accepted')
+    finally:
+        C.fit = was
+    p = C.compile_chip(circuits.circuit(0), 2, C.Options(2, 2, exchange=20, L=5, back=300), keep_dead_state=True)
+    sent = {(at, v['slot']): t for (at, _c), x in p.machine.prog.items() for t, (op, v) in x.items() if op == 'XSEND'}
+    times = [([sent[b['da'], v['casella']] for v in b['voci']], b) for b in p.doc['lotti'] if b['a'] == 'host' or b['tipo'] == 'stato']
+    late = min(p.doc['vcpl'] + b['scadenza'] - 5 - max(ts) for ts, b in times if b['tipo'] == 'stato')
+    credit = p.doc['Q'] * p.doc['vcpl'] - max(5 + max(ts) - min(ts) for ts, _b in times) - 300
+    same('the longest exchange with a sender that knows late', p.report['exchange_tolerated'], min(late, credit))
+    seen['programs with the exchange limited by the copies'] += credit < late
+
+
 def built_again():
-    """the program that chooses the lane, built in a folder where it is not yet"""
+    """the programs in C++: the one that chooses the lane is built in a folder where it is not yet; when the text that they come from has changed, both stop"""
+    for module, name, make in ((lane, 'HEADS', lane._source), (lane_choice, 'CHANGES', lambda: lane_choice.program(5))):
+        was = getattr(module, name)
+        setattr(module, name, (('text that is not there', ''), *was))
+        try:
+            os.remove(make())
+        except RuntimeError as e:
+            same('why', 'has changed' in str(e), True)
+        else:
+            raise Different(f'{name}: the text to change is not there, and nobody says so')
+        finally:
+            setattr(module, name, was)
     with tempfile.TemporaryDirectory() as d:
         was, lane.built_folder = lane.built_folder, lambda: d
         try:
@@ -1128,6 +1303,7 @@ def files_case(seed):
             raise Different(f'run_chip.py: {(run.stdout + run.stderr)[-300:]}')
         seen['programs that run_chip.py says equal'] += not run.returncode
         spoiled_files(name, chip, d, seen)
+        run_chip_case(name, chip, d, seen)
         folder_again(f, F, d, chip, seen)
         other_options(chip, F, d, seen, with_lane)
         more_cores(d, seen)
@@ -1144,12 +1320,14 @@ NEEDS = {'remedies': (MOVED, NO_LANE, LEVEL, LEVEL_NO_LANE, f'{NO_LANE}, {MOVED}
                     'a Vcycle longer for the batches', 'memories with a first content, the lane and early reads'),
          'spoiled': ('spoiled programs', *(f'{k}: seen by the check' for k in KINDS)),
          'files': ('programs that run_chip.py says equal', 'programs with a file of another', 'compilations with files', 'folders used again after a change',
-                   'programs that change with the partition given', 'programs that change with the state to keep', 'a partition that changes with the cores'),
+                   'programs that change with the partition given', 'programs that change with the state to keep', 'a partition that changes with the cores',
+                   'programs of another chip that run_chip.py says different', 'chips with first contents, from their file'),
          'same': ('the same', 'schedules with a first cycle'),
          'rules': ('deadlines that fit', 'deadlines that do not fit', 'words that arrive', 'words that leave',
                    'few values, some words far from their place', 'too few values, some words before the earliest', 'deadlines make the program shorter', 'cores with SENDs that wait for a register',
                    'programs of a known length', 'lanes chosen by the native scheduler', 'a full queue makes the Vcycle longer',
-                   'the table of the test on lr10', 'a program that the check refuses', 'inputs that do not have the time to go in', 'impossible options', 'deadlines without a schedule'),
+                   'the table of the test on lr10', 'a program that the check refuses', 'inputs that do not have the time to go in', 'impossible options', 'deadlines without a schedule',
+                   'deadlines that need more than one round', 'programs with the exchange limited by the copies'),
          'circuit': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
                      'no pause after the first Vcycle', 'guaranteed', 'not guaranteed')}
 

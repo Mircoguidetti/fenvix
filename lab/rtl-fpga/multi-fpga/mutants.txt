@@ -34,3 +34,107 @@ remedies | moved | constant + 1 | 0 | grouped, total, lane_core = (dividi.Grafo(
 
 # with nothing to move, `_run` does nothing and gives nothing
 remedies | Ways._moved | without term 1 | first and self._run(name + 'with instructions moved to cores near', moved, list(first.values())) | new = first and self._run(name + 'with instructions moved to cores near', moved, list(first.values()))
+
+# only memory and time: what was asked before, or built before, is made again, a process does more than one thing, or a search starts from another point and ends in the same one
+compile_multi | Team.ask | always the first | answer if small else FITS | self.known[placed[p]][keys[p]] = answer if small else FITS
+compile_multi | Team.ask | if never | again and any((isinstance(x, str) for x in out.values())) | if again and any((isinstance(x, str) for x in out.values())):
+compile_multi | Team.ask | without term 1 | answer is None or isinstance(answer, (int, str)) | out[p], small = (answer, answer is None or isinstance(answer, (int, str)))
+compile_multi | Team.run | constant + 1 | 1 | with cf.ProcessPoolExecutor(self.processes, mp_context=multiprocessing.get_context('spawn'), max_tasks_per_child=1) as pool:
+compile_multi | Team.run | without argument max_tasks_per_child | cf.ProcessPoolExecutor(self.processes, mp_context=multiprocessing.get_context('spawn'), max_tasks_per_child=1) | with cf.ProcessPoolExecutor(self.processes, mp_context=multiprocessing.get_context('spawn'), max_tasks_per_child=1) as pool:
+compile_multi | build | slice without upper | same[:2] | if same and same[:2] == (placed, deadline):
+compile_multi | choose_deadlines | without term 2 | count and (best is None or best[1] > low) | if count and (best is None or best[1] > low):
+compile_multi | fit | FloorDiv: only the left side | short // 16 | cycles = short + short // 16 + 1
+compile_multi | fit | constant + 1 | 16 | cycles = short + short // 16 + 1
+compile_multi | fit | without term 1 | longest or compile_lane.load(dict(doc, vcpl=compile_lane.LONGEST), words, data)[1] | longest = longest or compile_lane.load(dict(doc, vcpl=compile_lane.LONGEST), words, data)[1]
+compile_multi | needed | min <-> max | max((max(len(loader.raccolta[f]), len(loader.agenda[f]), deliver(f)) for f in range(loader.p.F))) | return max((max(len(loader.raccolta[f]), len(loader.agenda[f]), deliver(f)) for f in range(loader.p.F)))
+compile_multi | needed | min <-> max | max(len(loader.raccolta[f]), len(loader.agenda[f]), deliver(f)) | return max((max(len(loader.raccolta[f]), len(loader.agenda[f]), deliver(f)) for f in range(loader.p.F)))
+compile_multi | needed | without the last | loader.arrivi[f] | deliver = lambda f: sum((paths.LOADER4.CICLI_LOTTO + max(1, x.passi) for x in loader.arrivi[f] if x.tipo != 'ingresso'))
+fast_multi | Machine._cassettes | if always | not hasattr(self, 'cassettes') | if not hasattr(self, 'cassettes'):
+work_folder | front_end | constant + 1 | 1 | def front_end(f, F, o, keep_dead_state=False, partition=None, folder=None, processes=1, tell=lambda *_: None):
+work_folder | place_name | sorted -> list | sorted(vars(o.search).items()) | options = (o.NX, o.NY, o.every, o.L, o.Lf, o.Sc, o.rounds, o.depth, sorted(vars(o.search).items()), sources, part[1])
+work_folder | saved_front | always the second | [] if partition else [o.NX * o.NY, o.every] | own = [] if partition else [o.NX * o.NY, o.every]
+work_folder | saved_front | constant + 1 | 1 | with cf.ProcessPoolExecutor(1, mp_context=multiprocessing.get_context('spawn')) as pool:
+work_folder | saved_front | if always | os.path.exists(name) | if os.path.exists(name):
+work_folder | saved_front | without argument mp_context | cf.ProcessPoolExecutor(1, mp_context=multiprocessing.get_context('spawn')) | with cf.ProcessPoolExecutor(1, mp_context=multiprocessing.get_context('spawn')) as pool:
+work_folder | saved_front | without the last argument | pool.submit(front_end, chip, F, o, keep_dead_state, partition, folder, processes) | front = pool.submit(front_end, chip, F, o, keep_dead_state, partition, folder, processes).result()
+work_folder | source_files | sorted -> list | sorted(folders) | out += [os.path.join(d, x) for d in sorted(folders) if os.path.isdir(d) for x in sorted(os.listdir(d)) if x.endswith(('.py', '.cpp', '.h', '.csv'))]
+work_folder | source_files | sorted -> list | sorted(os.listdir(d)) | out += [os.path.join(d, x) for d in sorted(folders) if os.path.isdir(d) for x in sorted(os.listdir(d)) if x.endswith(('.py', '.cpp', '.h', '.csv'))]
+
+# every word that goes from an FPGA to another has its deadline, so the value for the ones that have none is not used; and a Vcycle has more than one cycle
+compile_multi | Team.ask | constant + 1 | 0 | keys = {p: (f.__name__, tuple((deadline.get(w, 0) for _i, w in (*x.behind.arriving, *x.behind.leaving)))) for p, x in placed.items()}
+compile_multi | Team.ask | without the last argument | deadline.get(w, 0) | keys = {p: (f.__name__, tuple((deadline.get(w, 0) for _i, w in (*x.behind.arriving, *x.behind.leaving)))) for p, x in placed.items()}
+deadlines | latest | constant + 1 | 0 | out, fits = ({w: max(0, cycles - 1) for b in behinds for _i, w in b.arriving}, True)
+multi_graph | Behind.__call__ | constant + 1 | 0 | end[i] += max(0, self.X - deadline.get(w, 0)) #2
+multi_graph | Behind.before | constant + 1 | 0 | begin[i] = deadline.get(w, 0)
+multi_graph | Behind.before | without the last argument | deadline.get(w, 0) | begin[i] = deadline.get(w, 0)
+
+# the same value: the other one is never there, or it is there already
+compile_multi | assemble | Mod: only the left side | doc['isa'] % 100 | step = max(p.pausa_minima.values()) if doc['isa'] % 100 == 5 else max(p.hmax, 1)
+compile_multi | assemble | constant + 1 | 0 | spread = max((o.L + max(ts) - min(ts) if ts else 0 for ts in sends), default=0) #2
+compile_multi | assemble | constant + 1 | 100 | step = max(p.pausa_minima.values()) if doc['isa'] % 100 == 5 else max(p.hmax, 1)
+compile_multi | assemble | without the last | doc['lotti'] | first_input = min((b['scadenza'] for b in doc['lotti'] if b['tipo'] == 'ingresso'), default=None)
+compile_multi | build | if always | ways | if ways:
+compile_multi | choose_deadlines | sorted -> list | sorted(placed) | live = sorted(placed)
+compile_multi | finish | without the last argument | lane_registers.allocate(graph, result, o.depth) | values = lane_registers.allocate(graph, result, o.depth)
+emit_multi | Part.__init__ | sorted -> list | sorted(cassette[core['core']]) | core.update(fpga=p, cassetta=sorted(cassette[core['core']]))
+emit_multi | Part.__init__ | without the filter | graph.is_xrcv(z) | first = {(z.core, z.scrive): z.t for z in graph.nodes if graph.is_xrcv(z)}
+emit_multi | host_inputs | without term 1 | part.esterni and d['nome'].startswith(COPIA) | return {d['nome']: d for d in part.W.ingressi.values() if not (part.esterni and d['nome'].startswith(COPIA))}
+emit_multi | join | without argument isa | dict(parts[0].doc, F=F, vcpl=cycles, X=X, Q=Q, isa=4) | doc = dict(parts[0].doc, F=F, vcpl=cycles, X=X, Q=Q, isa=4)
+emit_multi | join | without term 2 | w in to.received and to is not q | if w in to.received and to is not q:
+fast_multi | Machine.__init__ | constant + 1 | 0 | self.tables = np.array(tables or [0], np.uint16)
+fast_multi | Machine.__init__ | without term 2 | tables or [0] | self.tables = np.array(tables or [0], np.uint16)
+lane_choice | choose | without term 1 | deadline or {} | a, ks = numbers(part, W, div, X, deadline or {})
+multi_graph | Behind.__call__ | constant + 1 | 0 | out[[i for i, _w in self.arriving]] = 0
+placement | Search.attempt | without the last argument | lane.schedule(graph, rounds, self.depth) | made = lane.search.Candidate(graph, lane.schedule(graph, rounds, self.depth), set(instructions))
+placement | place | without term 1 | o.search.native and len(W.istr) < SMALL | if o.search.native and len(W.istr) < SMALL:
+verify_multi | OneFpga.batches | without term 1 | b['tipo'] in ('ingresso', 'uscita') and p in (b['da'], b['a']) | if b['tipo'] in ('ingresso', 'uscita') and p in (b['da'], b['a']):
+work_folder | front_end | always the first | f.with_images(images) if images else f | fr = fronte.prepara(f.with_images(images) if images else f, F, partition, cartella=own if folder else None, processi=processes, detto=tell, images=True, fits=lambda words, limit=None: dividi4.memories
+work_folder | source_files | without the filter | os.path.isdir(d) | out += [os.path.join(d, x) for d in sorted(folders) if os.path.isdir(d) for x in sorted(os.listdir(d)) if x.endswith(('.py', '.cpp', '.h', '.csv'))]
+
+# numpy: any number below 0 stands for the length that is not known, and `stream` looks only at the sign; the order of what has the same cycle, or the same end, does not count
+fast_multi | Machine._table | constant + 1 | 1 | rows = np.array(out, np.int32).reshape(-1, ROW)
+fast_multi | Machine._table | without argument kind | np.argsort(rows[:, 0], kind='stable') | return np.ascontiguousarray(rows[np.argsort(rows[:, 0], kind='stable')])
+fast_multi | Machine._table.stream | constant + 1 | 0 | k, more = (v.get('k', v.get('lo', v.get('v', 0))), v.get('w', 0))
+fast_multi | Machine._table.stream | constant + 1 | 0 | t, first = (0, base[f, c])
+fast_multi | Machine._table.stream | constant + 1 | 1 | a, b, carry, d = (first + v[x] if x in v else -1 for x in 'abcd')
+fast_multi | Machine._table.stream | constant + 1 | 1 | to = first + v['rd'] if 'rd' in v else -1
+
+# the order among the edges with the same end does not change the longest path
+multi_graph | Behind.before | without argument kind | np.argsort(self.to, kind='stable') | order, start = (np.argsort(self.to, kind='stable'), np.zeros(self.n + 1, dtype=np.int32))
+
+# only the words of a refusal, which of two comes first, or when a line reaches the screen
+compile_multi | Options.__init__ | the first two swapped | ((NX >= 1 and NY >= 1 and (NX * NY <= compile_lane.CORES), f'torus {NX}x{NY}'), (every >= 1, f'memories in one core out of {every}'), (seeds, 'no seeds'), (exch | for good, what in ((NX >= 1 and NY >= 1 and (NX * NY <= compile_lane.CORES), f'torus {NX}x{NY}'), (every >= 1, f'memories in one core out of {every}'), (seeds, 'no seeds'), (exchange >= 1, f'exchange 
+compile_multi | other_ways | call removed | tell(f'FPGA {stuck}: {len(new)} placements {ways[stuck].name}')
+run_chip | chip | negated | True | print('chip: ' + big.verita((name, out, cycles, seed, every)), flush=True)
+run_chip | program | negated | True | print(f"program: {m.doc['vcpl']} cycles, {m.doc['F']} FPGAs, {sum(map(len, m.programs))} instructions, isa {m.doc['isa']}", flush=True)
+verify_multi | OneFpga.batches | without the last argument | self.wrong('a word twice for the same FPGA', n, j, b['a'])
+verify_multi | OneFpga.places_at_start | without the last argument | self.wrong('one name with places in two FPGAs', n)
+
+# where a file stays for a moment, its name, its form, or who else can read it
+lane | built_folder | constant + 1 | 448 | os.makedirs(_schedule.BUILT, mode=448, exist_ok=True)
+lane | library | call removed | os.remove(source)
+work_folder | _as_written | returns None | return False
+work_folder | _digest | slice without upper | hashlib.sha256(data).hexdigest()[:16] | return hashlib.sha256(data).hexdigest()[:16]
+work_folder | _write | constant + 1 | 4 | data, new = (pickle.dumps(x, protocol=4), f'{name}.{os.getpid()}.tmp')
+work_folder | front_end | without argument cartella | fronte.prepara(f.with_images(images) if images else f, F, partition, cartella=own if folder else None, processi=processes, detto=tell, images=True, fits=lambda  | fr = fronte.prepara(f.with_images(images) if images else f, F, partition, cartella=own if folder else None, processi=processes, detto=tell, images=True, fits=lambda words, limit=None: dividi4.memories
+work_folder | front_end | without argument dir | tempfile.TemporaryDirectory(dir=folder) | with tempfile.TemporaryDirectory(dir=folder) as own:
+
+# the lane chosen by the native scheduler is advice: the program is made and checked by the compiler, whatever the choice; how much it tries, and numbers that nobody reads
+lane_choice | Options | constant + 1 | 3 | rounds: int = 3
+lane_choice | Options | constant + 1 | 8 | chains: int = 8
+lane_choice | choose | constant + 1 | 0 | return (set(), 0, 0) #2
+lane_choice | choose | without argument text | subprocess.run([program(o.L), name, out, '--giri', str(native.first), '--passi', str(native.steps), '--giri-passo', str(native.rounds), '--pazienza', str(native | run = subprocess.run([program(o.L), name, out, '--giri', str(native.first), '--passi', str(native.steps), '--giri-passo', str(native.rounds), '--pazienza', str(native.patience), '--catene', str(native
+lane_choice | choose | without element 3 | (set(), 0, 0) | return (set(), 0, 0)
+lane_choice | numbers | constant + 1 | 1 | a.extend([div.core[k], -1 if d['rd'] is None else d['rd'], {'LLD': 1, 'LST': 2}.get(d['nome'], 0), memory[d['mem']] if 'mem' in d else -1, carry, len(reads), *reads, *[-1] * (4 - len(reads))])
+lane_choice | numbers | without the last | W.uscite | size, out = (len(W.origine), {x for _name, _w, words in W.uscite for x in words})
+
+# a build that fails stops all the same, one line later
+fast_multi | _library | without argument check | subprocess.run(['gcc', '-O2', '-shared', '-fPIC', '-o', os.path.join(d, 'run.so'), os.path.join(d, 'run.c')], check=True)
+lane_choice | program | negated | True | subprocess.run([os.environ.get('CXX', 'g++'), '-O3', '-std=c++17', f'-DSTAGES={L}', '-o', part, part + '.cpp'], check=True)
+
+# the schedules made during a search are counted for the report of the lane compiler, which is not used here
+placement | Search.attempt | call removed | self.found.append((made.vcpl, frozenset(instructions), rounds))
+placement | Search.attempt | line removed | self.links_checked += len(self.chains.links)
+
+# one round less out of a thousand
+deadlines | latest | without the last | range(rounds) | for _ in range(rounds):

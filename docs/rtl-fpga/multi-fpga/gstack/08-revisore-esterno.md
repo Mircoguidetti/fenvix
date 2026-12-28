@@ -4,4 +4,4 @@ Un'altra istanza di Claude, nuova (Codex non è installato): solo i file e la do
 
 | Voto | Rilievo | Che cosa ho fatto |
 | --- | --- | --- |
-| MEDIO | il README dice che ogni modifica fatta a macchina è vista da una prova o elencata con il motivo, ma `mutants.txt` è vuoto e in `remedies.py` tre modifiche non le vede nessuno: due `except` tolti (in `moved` e in `without_lane`) e la riga di avviso in `Ways._run` | la corsa intera delle modifiche a macchina: vedi `RISULTATI.md` |
+| MEDIO | il README dice che ogni modifica fatta a macchina è vista da una prova o elencata con il motivo, ma `mutants.txt` è vuoto e in `remedies.py` tre modifiche non le vede nessuno: due `except` tolti (in `moved` e in `without_lane`) e la riga di avviso in `Ways._run` | la corsa intera delle modifiche a macchina: vedi `RISULTATI.md`. I due `except` ora li vede la prova `failing_remedy` di `tests.py`, e così la riga di avviso |
