@@ -33,13 +33,13 @@ In AWS CloudShell, regione us-east-1, con nessun'altra macchina grande accesa.
 ```
 export FNX_SHA=7519c881df55578687f848a64a2bea074b5b1c49 FNX_CORE_X=18 FNX_CORE_Y=17 FNX_PAROLE=32768 FNX_MASCHERA="2048'h1111111111111111111111111111111111111111111111111111111111111111111111111111" FNX_MHZ=250 FNX_CODA=256 FNX_CASSETTA=lut FNX_STADI=5 FNX_CORSIA=1; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/lancia.sh | bash
 ```
-Alla fine deve dire "CORSA PARTITA", con gli orari. Se dice "ERRORE", si copia quello che ha scritto e non si rilancia; **se prima è comparsa la riga `macchina: i-…` si lancia subito il comando 2**, perché la macchina può essere ancora accesa.
+Alla fine deve dire "CORSA PARTITA", con gli orari. Se dice "ERRORE", si copia quello che ha scritto e non si rilancia; **se è comparsa la riga `macchina: i-…` si lancia subito il comando 2**, perché la macchina può essere ancora accesa; se l'errore dice di terminarla a mano, si fa quello che dice.
 
 **2. Controllo dopo 2 ore, e raccolta all'ora che dice** (sempre lo stesso comando)
 ```
 export FNX_SHA=7519c881df55578687f848a64a2bea074b5b1c49; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash
 ```
-"NON ANCORA FINITA" va bene: non tocca niente e dice quando rifarlo. Quando è finita salva le righe e spegne la macchina. **Il file `righe-i-….txt` va scaricato e mandato intero** (Actions, Download file). Oltre l'ora limite le righe si perdono.
+"NON ANCORA FINITA" va bene: non tocca niente e dice quando rifarlo. Quando è finita salva le righe e spegne la macchina. **Il file `righe-i-….txt` va scaricato e mandato intero** (Actions, Download file). Dopo l'ora limite si rilancia subito, finché non finisce: 45 minuti più tardi le righe si perdono. Con il lancio delle 18 le ore di notte che scrive si possono saltare: basta rifarlo alle 8, prima delle 11:35.
 
 ## Che cosa sapremo
 - se 306 core e la corsia **entrano** nella FPGA e si collegano;
@@ -54,29 +54,21 @@ export FNX_SHA=7519c881df55578687f848a64a2bea074b5b1c49; curl -fsSL https://raw.
 - il clock dei 324 core senza corsia.
 
 ## Come si legge, deciso prima di pagare
-**Prima il file passa da `python3 regola.py --corsa FILE`** (`lab/rtl-fpga/core-v4-shell/`). La prima tabella vale solo se il circuito è collegato tutto, `errori=0`, `aws=250`, `passaggio=ok` e nessun percorso arriva troppo presto (hold non negativo).
+**Prima Claude passa il file a `python3 regola.py --corsa FILE`** (`lab/rtl-fpga/core-v4-shell/`). Con 306 core il programma finisce sempre con "NON SI DECIDE NIENTE CON LA TABELLA", anche se è andato tutto bene: la sua tabella è per 64 core. Al suo posto vale quella qui sotto, che chiede più dei 140 MHz di `CONFRONTO-D4.md`. Vale solo se il circuito è collegato tutto, `errori=0`, `aws=250`, `passaggio=ok` e nessun percorso arriva troppo presto (hold non negativo).
 
-Conta il clock più basso fra i pezzi che girano con i core. Volte Verilator = clock ÷ (cicli × 19,96 kHz), dal programma di lr10 da **2.152 cicli**, che ha girato sul circuito in simulazione e regge uno scambio di 2.600. Conti: `lab/rtl-fpga/clock-250/synthesis_306.py`. Le soglie sono quelle della tabella di marcia (tappa 4).
+Conta il clock più basso fra i pezzi che girano con i core. Volte Verilator = clock ÷ (cicli × 19,96 kHz), dal programma di lr10 da **2.152 cicli**, che ha girato sul circuito in simulazione e regge uno scambio di 2.600. Conti: `lab/rtl-fpga/clock-250/synthesis_306.py`. Le soglie di 236 e 227 sono quelle della tabella di marcia (tappa 4), quella di 170 è della sintesi proposta il 25/12.
 
 | Clock dei core | Che cosa vuol dire | Che cosa si fa |
 | --- | --- | --- |
 | 250 MHz | 5,8 volte | si va avanti, le date restano |
 | da 236 a 250 | il 5,5× c'è, sulla carta. Il generatore fa 236 o 237,5, non i valori in mezzo: a 236 è 5,49 | si va avanti; il percorso più lento si accorcia a 0 € |
-| da 227 a 236 | il 5,5× c'è solo con un programma più corto (2.046-2.064 cicli) e uno scambio più veloce dei 2.240 cicli visti in simulazione | vicino: si accorcia il percorso più lento e si guarda l'idea 4, 0 €. Per la tabella di marcia si fanno solo le prime 10 delle 30 sintesi, e **il prodotto slitta** |
+| da 227 a 236 | il 5,5× c'è solo con un programma più corto (2.046-2.064 cicli) e uno scambio più veloce dei 2.240 cicli visti in simulazione | vicino: si accorcia il percorso più lento e si guarda l'idea 4, 0 €. Per la tabella di marcia si fanno solo le prime 10 delle 30 sintesi e si aspetta lo scambio misurato su 8 FPGA: **il prodotto slitta** |
 | da 170 a 227 | da 4,0 a 5,3 volte: sopra il 3×, sotto il 5,5× | prima di spendere ancora si accorciano i percorsi che la sintesi ha indicato, 0 €. La tabella di marcia qui non dà una data |
 | sotto 170 | manca di più | si guarda il pezzo lento e si decide con gstack |
 
-| Se la prima tabella non vale | Che cosa vuol dire | Che cosa si fa |
-| --- | --- | --- |
-| hold negativo, `aws=` sotto 250, o `passaggio=lento` | così il circuito non si può usare, ma il clock dei core si legge lo stesso | si corregge lì, 0 €. Serve un'altra sintesi per usarlo |
-| taglia, stadi, corsia, coda o cassetta diversi da quelli chiesti (`errori` non è 0) | i numeri sono di un altro circuito | non si decide niente: si guarda perché, 0 € |
-| Vivado non riesce a piazzare il generatore del clock | non dice niente sui core | si rilancia con `FNX_MMCM_CASCADE=1`, solo con un altro sì |
-| non entra o non si collega | la FPGA è troppo piena | si guarda che cosa è finito. Con gstack |
-| tempo finito (16 ore) | "NON RIESCE": per Vivado così è troppo difficile. Restano spazio e clock dell'ultimo passo finito | come sopra |
-| memoria finita | non dice niente sul circuito | rifatta uguale finirebbe uguale: serve una macchina più grande, con un altro sì |
-| numeri mancanti | non dice niente sul circuito | si guarda perché; si rilancia solo con un altro sì |
+**Se quelle condizioni non ci sono, vale quello che risponde `regola.py`, caso per caso**, e non una seconda tabella qui: conosce già i casi del circuito non collegato, della FPGA troppo piena, del tempo o della memoria finiti, del generatore del clock, della forma sbagliata e dei numeri a metà, e per ognuno dice se rilanciare serve o finirebbe uguale. Claude legge anche i numeri che ci sono e decide con gstack. **Mirco non rilancia niente da solo:** ogni altra sintesi vuole un altro suo sì.
 
-Nessuna riga chiude l'idea.
+Nessun esito chiude l'idea.
 
 ## La scelta di Mirco: adesso, o con l'idea 4 dentro
 Il 26/12 Mirco ha scritto "lanciamola anche con l'idea 4 dentro". La sessione gstack del 28/12 consiglia di non aspettarla.
@@ -95,5 +87,6 @@ Il 26/12 Mirco ha scritto "lanciamola anche con l'idea 4 dentro". La sessione gs
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | gstack `plan-eng-review` completa | 0 | 0 | 3 | 6 | pulito |
 | 1 | revisore esterno | 0 | 0 | 5 | 3 | pulito |
+| 2 | revisore esterno nuovo, le correzioni | 0 | 0 | 4 | 4 | pulito |
 
-Tutti nel foglio, nessuno nei comandi. Corretti tutti tranne uno, con il motivo: far scrivere al rapporto anche lo spazio della corsia vuole un altro commit di lancio e tocca i comandi di `small-cl`, che un altro thread sta provando adesso. Non cambia la decisione, quindi il foglio dice che cosa manca.
+**Cambio di metodo dopo il giro 2:** due giri hanno trovato lo stesso tipo di difetto, cioè casi strani scritti nel foglio in modo diverso da `regola.py`. La seconda tabella è stata tolta: decide il programma, che ha le sue prove. Tutti i rilievi erano nel foglio, nessuno nei comandi. Corretti tutti tranne uno, con il motivo: far scrivere al rapporto anche lo spazio della corsia vuole un altro commit di lancio e tocca i comandi di `small-cl`, che un altro thread sta provando adesso. Non cambia la decisione, quindi il foglio dice che cosa manca.
