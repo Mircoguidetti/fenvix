@@ -312,12 +312,19 @@ class Aims:
             if (x := self.constant(a)) is not None and self.constant(b) is None:
                 for d in near: self.together(b, w, x + d & all_)
         if self.constant(args[0]) is not None or self.constant(args[1]) is not None or w < 5: return
+        easy, met, kept = self.easy(args), False, self.steps // 4; self.steps -= kept   # kept: for the last tries
         for k in range(2):   # two things that change: by chance they would never be equal. One is worth what comes, and the other follows. `count == width * height - 1`
             for d in near:
-                for side, again in itertools.product(self.easy(args)[::-1 if k else 1], range(6)):   # again: the other side may be worth only some numbers (`10 * n`)
+                for side, again in itertools.product(easy[::-1 if k else 1], range(6)):   # again: the other side may be worth only some numbers (`10 * n`)
                     found = {}; x = self.worth(args[side], found, random.Random(f"{n} {k} {side} {again}" if again else f"{n} {k} {side}"))
                     if x is None: x = random.Random(f"{n} {k}").getrandbits(w); self.ask((args[side], 0, w, x), found=found)
-                    if self.together(args[1 - side], w, x + d & all_, found): break
+                    if self.together(args[1 - side], w, x + d & all_, found): met |= not d; break
+        self.steps = max(self.steps, 0) + kept
+        for value in (0, all_) if not met else ():   # they may be equal only at the ends (`a & 32'hffff_f000` and `c * d - 1`)
+            met = met or self.ask((args[easy[1]], 0, w, value), found=(found := {})) and self.together(args[easy[0]], w, value, found)
+        for fill in (0, -1) if not met and None not in map(self.cone, args) else ():   # or where the leaves are all 0, or all 1 (`a & 32'hffff_f000` and `$countones(b)`)
+            found = {self.leaf(x): ((m := (1 << self.fnx.larghezze[x]) - 1), fill & m) for a in args for x in self.cone(a)[1]}
+            if len({self.worth(a, found, random.Random(0)) for a in args}) == 1 and len(self.scenes) < self.limit: self.scenes.append(found)
 
     def together(self, i, w, value, given=None):
         """tries to make node i worth `value`, with what is `given` already. True if it is so"""

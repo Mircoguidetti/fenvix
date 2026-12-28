@@ -1,8 +1,10 @@
 # one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | past COUNT SEED | variants | other known | other COUNT SEED GENERATOR | standard KIND SEED FILES | typed KIND SEED COUNT | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# thirty-fifth run (27/12/2026), quick: the corrections of the thirty-first reading. The whole one is corsa_intera.txt
+# thirty-sixth run (28/12/2026), quick: the corrections of the thirty-second reading. The whole one is corsa_intera.txt
 plain all
 known
 scale
+blind
+starts
 past 480 400000000
 variants
 other known

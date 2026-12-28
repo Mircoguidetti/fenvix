@@ -22,8 +22,7 @@ SHAPES = {"input": "{0}", "register": "r{0}", "number": "32'd20", "wider": "32'(
           "mask": "{0} & 32'hffff_f000", "mask that changes": "{0} & {1}", "bytes": "{{{0}[7:0], {0}[15:8], {0}[23:16], {0}[31:24]}}", "how many ones": "32'($countones({0}))", "smaller": "({0} < {1} ? {0} : {1})", "without sign": "({0}[31] ? -{0} : {0})", "gray": "{0} ^ ({0} >> 1)"}
 WAYS = {"==": "({0}) == ({1})", "<": "({0}) < ({1})", "<=": "({0}) <= ({1})", "signed <": "$signed({0}) < $signed({1})"}
 APART = "the two sides are never equal: at the limit there is nothing to see"
-KNOWN = {**{(*sides, way, "limit"): APART for sides in (("number", "mask"), ("mask", "number")) for way in WAYS},
-         **{(*sides, way, "limit"): "to be equal a product has to end with twelve zeros less one: an equation that the bench does not solve" for sides in (("product minus one", "mask"), ("mask", "product minus one")) for way in WAYS}}   # {(left, right, way, mistake): why it is not seen}
+KNOWN = {**{(*sides, way, "lost" if way == "==" else "limit"): APART for sides in (("number", "mask"), ("mask", "number")) for way in WAYS}}   # {(left, right, way, mistake): why it is not seen}
 
 
 def circuit(left, right, way):
