@@ -682,3 +682,41 @@ failure  real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 0/24
            fnx4_raccolta.sv testa[1]: no such register
 failure  real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 12/24
            fnx4_consegna.sv sf: 58 is not seen
+
+== run 52065210872, commit 403c8cae9: 15 success, 3 failure, and 2 not read (from the logs read on 27/12: on 28/12 GitHub did not have them any more; parts 18 and 19 are done again in the run after)
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 0/20
+           16 faults, part 0/20: 1 harmless (a coincidence), 2 harmless (halfway), 1 harmless (only slower), 3 harmless (wrong partner), 9 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 1/20
+           16 faults, part 1/20: 1 harmless (never so full), 2 harmless (not used), 1 harmless (only slower), 2 harmless (wrong partner), 10 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 2/20
+           16 faults, part 2/20: 1 harmless (halfway), 2 harmless (never so full), 1 harmless (not used), 3 harmless (wrong partner), 9 seen; missed by some program: 0
+failure  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 3/20
+           16 faults, part 3/20: 1 UNDECLARED, 1 harmless (halfway), 1 harmless (never so full), 1 harmless (not used), 1 harmless (only slower), 3 harmless (wrong partner), 8 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 4/20
+           16 faults, part 4/20: 1 harmless (halfway), 1 harmless (many rounds), 1 harmless (only slower), 3 harmless (wrong partner), 10 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 5/20
+           15 faults, part 5/20: 2 harmless (halfway), 3 harmless (only slower), 1 harmless (outside our pages), 2 harmless (wrong partner), 7 seen; missed by some program: 0
+failure  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 6/20
+           15 faults, part 6/20: 1 UNDECLARED, 2 harmless (only slower), 1 harmless (too long), 1 harmless (wrong partner), 10 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 7/20
+           15 faults, part 7/20: 1 harmless (a coincidence), 2 harmless (only slower), 1 harmless (wrong partner), 11 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 8/20
+           15 faults, part 8/20: 1 harmless (a coincidence), 1 harmless (never so full), 1 harmless (not used), 1 harmless (only slower), 1 harmless (the bus), 10 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 9/20
+           15 faults, part 9/20: 1 harmless (halfway), 1 harmless (wrong partner), 13 seen; missed by some program: 0
+failure  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 10/20
+           15 faults, part 10/20: 1 UNDECLARED, 1 harmless (not used), 1 harmless (only slower), 1 harmless (wrong partner), 11 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 11/20
+           15 faults, part 11/20: 1 harmless (halfway), 2 harmless (wrong partner), 12 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 12/20
+           15 faults, part 12/20: 1 harmless (error 6), 1 harmless (never so full), 1 harmless (not used), 1 harmless (wrong partner), 11 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 13/20
+           15 faults, part 13/20: 1 harmless (a coincidence), 1 harmless (never so full), 1 harmless (wrong partner), 12 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 14/20
+           15 faults, part 14/20: 2 harmless (halfway), 1 harmless (never so full), 3 harmless (not used), 1 harmless (wrong partner), 8 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 15/20
+           15 faults, part 15/20: 1 harmless (halfway), 1 harmless (not used), 1 harmless (only slower), 1 harmless (the bus), 1 harmless (wrong partner), 10 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 16/20
+           15 faults, part 16/20: 3 harmless (halfway), 1 harmless (too long), 4 harmless (wrong partner), 7 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 17/20
+           15 faults, part 17/20: 2 harmless (halfway), 1 harmless (never so full), 2 harmless (not used), 2 harmless (wrong partner), 8 seen; missed by some program: 0

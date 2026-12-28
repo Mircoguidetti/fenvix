@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The outcome of every line of the runs on GitHub, read from their logs, in results/github-runs.txt: the logs go away after some months.   collect.py RUN [RUN ...]
+"""The outcome of every line of the runs on GitHub, read from their logs, in results/github-runs.txt: the logs go away after some months, or sooner
+(on 28/12/2026 GitHub had none of the runs of before). The runs asked for are added to the file, or take the place of what it says of them; the others stay.   collect.py RUN [RUN ...]
 For each job: how it ended, and the last lines of its test that tell the result. Needs `gh`; reads only."""
 import json
 import os
@@ -8,6 +9,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+LIST = os.path.join(HERE, '..', 'results', 'github-runs.txt')
 REPO = 'repos/mircoguidetti/fenvix/actions'
 TELLS = re.compile(r'^(ALL |NOT PASSED|NOT SEEN|WRONG|MISSED|MALE|TUTT|FALLITE|NON PRES|ESCAPED|\d+ (of|su) \d+|.*\b(AS THEY MUST BE|AS IT SHOULD BE|casi|presi|caught|guasti)\b)')
 
@@ -17,8 +19,11 @@ def api(path):
 
 
 def main(runs):
-    out = ['# github/collect.py: the lines of github/run.txt as they ended on GitHub. A failure is explained in docs/rtl-fpga/clock-250/RISULTATI.md, point 6.']
+    with open(LIST, encoding='utf-8') as f:
+        top, *old = re.split(r'\n(?=\n== run )', f.read().rstrip('\n'))
+    known = {re.match(r'\n== run (\d+)', x)[1]: x for x in old}
     for run in runs:
+        out = []
         head = json.loads(api(f'{REPO}/runs/{run}'))
         jobs = [j for j in json.loads(api(f'{REPO}/runs/{run}/jobs?per_page=100'))['jobs'] if j['name'] != 'tools']
         ended = [j['conclusion'] or j['status'] for j in jobs]
@@ -34,8 +39,9 @@ def main(runs):
             told = [x for x in body if TELLS.match(x)]
             wrong = [x for x in told if x.startswith(('WRONG', 'MISSED', 'MALE', 'NOT SEEN', 'NON PRES'))][:4]
             out += [f'           {x[:230]}' for x in [*wrong, *[x for x in told[-2:] if x not in wrong]] or body[-1:]]
-    with open(os.path.join(HERE, '..', 'results', 'github-runs.txt'), 'w', encoding='utf-8') as f:
-        f.write('\n'.join(out) + '\n')
+        known[run] = '\n'.join(out)
+    with open(LIST, 'w', encoding='utf-8') as f:
+        f.write('\n'.join([top, *known.values()]) + '\n')
 
 
 if __name__ == '__main__':
