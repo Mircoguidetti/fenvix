@@ -1,0 +1,5 @@
+# jobs of .github/workflows/uvm-lr10.yml, one for each line (see job.sh)
+cycles 8 lane 1 2 3
+cycles 8 none 1 2 3
+cycles 1 lane 1 2 3
+cycles 1 none 1 2 3

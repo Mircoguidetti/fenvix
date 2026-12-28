@@ -5,3 +5,5 @@ agents,kind,seed,cycles,state,early_reads,computation,exchange_tolerated,seconds
 22,none,1,2360,trim,52,2320,1919,1172,2715,no
 22,lane,2,2286,trim,52,2161,1919,2418,2739,no
 22,none,2,2338,trim,52,2315,1919,819,2703,no
+22,lane,3,2262,trim,52,2165,1919,2430,2711,no
+22,none,3,2718,trim,52,2668,2207,1190,2751,no
