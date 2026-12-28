@@ -6,6 +6,11 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); R=$HERE/..; LAB=$HERE/../..; seed=$1 kind=$2; [ "$kind" = rich ] && more= || { [ "$kind" = today ] && more=--today; }
 export W=${W:-$HOME/lr10} DEMO=${DEMO:-$HOME/demo}; export FERMO=$W/pinned; mkdir -p "$W"
+if [ -n "${GITHUB_ACTIONS:-}" ]; then                         # as in multi-fpga-lr10.yml: disk, swap, and the path of the Python that convert.sh uses
+  sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; sudo apt-get install -y -q clang lld llvm make g++ perl numactl > "$W/apt.log" 2>&1
+  [ -x /usr/bin/python3.11 ] || sudo ln -s "$(ls -d /opt/hostedtoolcache/Python/3.11.*/x64/bin/python3.11 | tail -1)" /usr/bin/python3.11; /usr/bin/python3.11 --version
+  sudo fallocate -l 24G /swap-fnx && sudo chmod 600 /swap-fnx && sudo mkswap -q /swap-fnx && sudo swapon /swap-fnx
+fi
 [ -d "$DEMO" ] || { git clone -q https://github.com/epfl-vlsc/parendi-paperspace-demo "$DEMO"; git -C "$DEMO" checkout -q 46cb8a77c078a2ff19369894f2f8b80c55cd0037; }
 LIMIT=14 bash "$LAB/lr10-program/convert.sh" BigRocket10x10CoreMeshConfig "$W/10x10" | grep -v AVVISO | cut -c1-300
 sha256sum "$W/10x10/chip.fnx" | grep -q ^219896a3 || { echo "another chip"; exit 1; }
