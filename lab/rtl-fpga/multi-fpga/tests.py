@@ -676,12 +676,13 @@ def many_memories(*a):
 
 
 MOVED, NO_LANE, LEVEL, LEVEL_NO_LANE = 'with instructions moved to cores near', 'without the lane', 'with the memories level', 'with the memories level and without the lane'
-# chips that were refused before the remedies, with the registers of the real core: circuit, FPGAs, options, how the first FPGA is accepted
-REFUSED = (((dense, 1344, 1340, 4), 1, dict(seeds=(1, 2, 3), exchange=200, L=5), MOVED),
-           ((chain, 700), 1, dict(exchange=1, lane=True), MOVED),
-           ((many_memories, [13458, 10068], [], 508), 1, dict(exchange=1, L=5), LEVEL),                             # a program too long
-           ((many_memories, [13458, 10068] * 2, [], 1016), 2, dict(exchange=1, L=5), LEVEL),
-           ((many_memories, [20856, 8616, 1138, 21732], [], 174, True), 1, dict(NX=8, every=4, exchange=1, L=5), f'{LEVEL}, {MOVED}'))
+# chips that were refused before the remedies, with the registers of the real core: circuit, FPGAs, options, how the first FPGA is accepted, and the cycles of its program
+REFUSED = (((dense, 1344, 1340, 4), 1, dict(seeds=(1, 2, 3), exchange=200, L=5), MOVED, 2715),
+           ((chain, 700), 1, dict(exchange=1, lane=True), MOVED, 4921),
+           ((chain, 1200), 1, dict(NY=2, exchange=1, lane=True), MOVED, 7017),                                     # the lane keeps its instructions when the others move
+           ((many_memories, [13458, 10068], [], 508), 1, dict(exchange=1, L=5), LEVEL, 3629),                             # a program too long
+           ((many_memories, [13458, 10068] * 2, [], 1016), 2, dict(exchange=1, L=5), LEVEL, 3498),
+           ((many_memories, [20856, 8616, 1138, 21732], [], 174, True), 1, dict(NX=8, every=4, exchange=1, L=5), f'{LEVEL}, {MOVED}', 1846))
 # cases of fingerprints.py, with fewer registers: {case: {FPGA: how}}
 SMALL_REFUSED = {77: {0: f'{NO_LANE}, {MOVED}'}, 113: {0: NO_LANE}, 148: {3: MOVED}, 289: {0: f'{NO_LANE}, {MOVED}'}, 494: {2: MOVED, 4: MOVED}, 573: {3: NO_LANE}, 840: {0: MOVED},
                  1069: {0: MOVED}, 1118: {2: MOVED, 3: MOVED}, 1129: {4: MOVED}, 1401: {0: f'{NO_LANE}, {MOVED}', 1: NO_LANE}, 1533: {0: MOVED}, 1687: {0: MOVED},
@@ -715,7 +716,7 @@ def remedies_case(n):
         return failing_remedy(*FAILING[n - len(REFUSED) - len(SMALL_REFUSED)])
     seen = collections.Counter()
     if n < len(REFUSED):
-        (make, *args), F, some, how = REFUSED[n]
+        (make, *args), F, some, how, cycles = REFUSED[n]
         f, how, keep = make(*args), {0: how}, True
         o = C.Options(**dict(dict(NX=2, NY=1), **some))
     else:
@@ -723,6 +724,8 @@ def remedies_case(n):
         f, F, o, keep = fingerprints.case(case)
     p = C.compile_chip(f, F, o, keep_dead_state=keep)
     same('what was tried', p.report['placed_again'], how)
+    if n < len(REFUSED):
+        same('cycles', p.report['cycles'], cycles)
     compare(f, p, n, machine_of(p, n, ritardo=(1, o.exchange)), (2, 3) if n < len(REFUSED) else (3, 5))
     fast(f, p, n, random.Random(n))
     for x in how.values():

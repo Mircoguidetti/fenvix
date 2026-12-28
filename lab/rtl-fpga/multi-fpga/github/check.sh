@@ -8,7 +8,7 @@ HERE=$(cd "$(dirname "$0")" && pwd); what=$1; shift
 echo "COMPILER $(git -C "$HERE" rev-parse HEAD)"
 [ "$what" != lr10 ] || exec bash "$HERE/lr10.sh" "$@" golden
 if [ "$what" = lr10-record ]; then
-  before=$HERE/../../multi-fpga-before; mkdir "$before"; git -C "$HERE" archive "$1:lab/rtl-fpga/multi-fpga" | tar x -C "$before"; shift
+  before=$HERE/../../multi-fpga-before; mkdir "$before"; git -C "$HERE/../../../.." archive "$1:lab/rtl-fpga/multi-fpga" | tar x -C "$before"; shift
   M=$before exec bash "$HERE/lr10.sh" "$@" record
 fi
 [ "$what" = python ] || { echo "lr10, lr10-record or python, not $what"; exit 1; }

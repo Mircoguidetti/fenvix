@@ -1,6 +1,6 @@
-# Consegna: compilatore v4 (25/12/2026)
+# Consegna: compilatore v4 (25/12/2026, aggiornata il 28/12)
 
-**In breve.** La prima parte è chiusa: pulita per tutti e due i revisori ai giri 19 e 20. I lotti e l'ordine degli invii sono nello stesso codice, provati e misurati; puliti per tutti e due i revisori ai giri 22 e 23. La corsa intera delle prove su GitHub Actions è finita e letta. Di qui non resta niente da fare: il lavoro dopo è A3.
+**In breve.** La prima parte è chiusa: pulita per tutti e due i revisori ai giri 19 e 20. I lotti e l'ordine degli invii sono nello stesso codice, provati e misurati; puliti per tutti e due i revisori ai giri 22 e 23. La corsa intera delle prove su GitHub Actions è finita e letta. Di qui non resta niente da fare. **Il lavoro dopo, A3 (il programma vero del core v4 per più FPGA), è fatto** in `lab/rtl-fpga/multi-fpga/`, che usa questa cartella senza cambiarla.
 Tutto sta in `lab/rtl-fpga/compilatore-v4/`: non c'è più codice da ricostruire.
 
 ## Cosa ha verificato / cosa NON ha verificato
@@ -17,7 +17,7 @@ Tutto sta in `lab/rtl-fpga/compilatore-v4/`: non c'è più codice da ricostruire
 ## Il prossimo passo, in ordine
 1. Chi ha la CL mette la maschera di `memory_mask.py` nei comandi della sintesi: oggi è tutta a 1.
 
-`XRCV`, scadenze e formato v4 (A3) li fa un'altra sessione, **quando Mirco riapre**; l'innesto A delle memorie da file, che doveva venire prima, è entrato il 25/12. Tutto in [`../PASSAGGIO.md`](../PASSAGGIO.md).
+`XRCV`, scadenze e formato v4 (A3) sono fatti: `lab/rtl-fpga/multi-fpga/`, risultati in `docs/rtl-fpga/multi-fpga/RISULTATI.md`. Che cosa sapere prima di toccarli: [`../PASSAGGIO.md`](../PASSAGGIO.md).
 
 ## La cartella `unfinished/`
 `lab/rtl-fpga/compilatore-v4/unfinished/` è il lavoro com'era il 24/12/2026: le correzioni del giro 9 e i lotti prima dell'unione. **Non serve più**: tutto è nel codice. Resta perché niente si cancella senza il sì di Mirco. Lo stesso vale per `RISULTATI-lotti-invii.md` in questa cartella: è la bozza del 24/12, quella buona è una cartella più su.

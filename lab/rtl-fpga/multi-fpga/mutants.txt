@@ -1,0 +1,36 @@
+# only stops sooner or later: a core with too many registers of its own keeps them whatever the margin, and is refused in the end
+remedies | settle | without term 2 | network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or (margin[c] == len(MARGINS)) | if network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or (margin[c] == len(MARGINS)):
+remedies | settle | Sub -> Add | R - emit_v5.RN | if network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or (margin[c] == len(MARGINS)):
+remedies | settle | LtE -> Lt | network <= RN | if network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or (margin[c] == len(MARGINS)):
+remedies | settle | without term 1 | network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or (margin[c] == len(MARGINS)) | if network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or (margin[c] == len(MARGINS)):
+remedies | settle | Gt -> GtE | pipe > R - emit_v5.RN | if network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or (margin[c] == len(MARGINS)):
+
+# how much to try, not what is right: one attempt, one seed or one cycle of margin more or less, or once more what cannot help
+remedies | Ways._moved | without the filter | 'registers: core' in why | first = {id(x): (x, deadline) for x, deadline, why in reversed(self.full) if 'registers: core' in why}
+remedies | - | constant + 1 | 3 | AGAIN = 3
+remedies | Ways._moved | without the last | range(AGAIN) | for _ in range(AGAIN):
+remedies | - | constant + 1 | 8 | ROUNDS = 8
+remedies | - | constant + 1 | 200 | MARGINS = (200, 60, 15, 0)
+remedies | moved | without the last | range(ROUNDS) | for _ in range(ROUNDS):
+remedies | Ways.__iter__ | without the last | self.o.seeds | yield from self._then('with the memories level and without the lane', level, [(s,) for s in self.o.seeds], o)
+remedies | moved | if never | not count | if not count:
+remedies | Ways.__iter__ | if always | self.o.lane | if self.o.lane:
+
+# one SEND, or one instruction of the lane, in another place that is good too: the program is as long
+remedies | settle | constant + 1 | 0 | graph.later = {z.n: max(0, plan.prima[z.dest, z.x] - lane.Graph.duration(graph, z) - MARGINS[margin[z.dest]]) for z in graph.nodes if z.tipo == 'invio' and z.dest in margin}
+remedies | settle | without the last | graph.nodes | graph.later = {z.n: max(0, plan.prima[z.dest, z.x] - lane.Graph.duration(graph, z) - MARGINS[margin[z.dest]]) for z in graph.nodes if z.tipo == 'invio' and z.dest in margin}
+remedies | moved | without the last | fast | fast = {k for k in fast if new.core[k] == lane_core}
+remedies | moved | without the last | graph.nodes | plan.nodi = [z for z in graph.nodes if not graph.is_xrcv(z)]
+
+# the core written for an instruction of the lane is not used while it is there
+remedies | moved | always the second | div.core[k] if k in fast else c | div = dividi.Divisione({k: div.core[k] if k in fast else c for k, c in new.core.items()}, div.mem_core, div.NX, div.NY, div.k, div.km1, div.secondi)
+
+# every caller leaves the depth at its default
+remedies | settle | without the last argument | lane.schedule(graph, o.rounds, o.depth) | result, plan = (lane.schedule(graph, o.rounds, o.depth), graph.plan)
+
+# only a number in the words of a refusal
+remedies | moved | line removed | total += count
+remedies | moved | constant + 1 | 0 | grouped, total, lane_core = (dividi.Grafo(W), 0, div.NX * div.NY)
+
+# with nothing to move, `_run` does nothing and gives nothing
+remedies | Ways._moved | without term 1 | first and self._run(name + 'with instructions moved to cores near', moved, list(first.values())) | new = first and self._run(name + 'with instructions moved to cores near', moved, list(first.values()))

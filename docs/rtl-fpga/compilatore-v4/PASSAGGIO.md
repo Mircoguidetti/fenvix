@@ -1,12 +1,19 @@
-# Passaggio: il formato v4 del compilatore (A3), per chi vede solo il repository (25/12/2026)
+# Passaggio: il formato v4 del compilatore (A3), per chi vede solo il repository (25/12/2026, aggiornato il 28/12)
 
-**In breve.** La prima parte del compilatore e i lotti sono chiusi e revisionati. Il lavoro che resta, A3, è far scrivere al compilatore il programma vero del core v4: `XRCV`, scadenze, formato v4, e le prove sul circuito. **A3 non parte da solo:** aspetta il via di Mirco. L'innesto A delle memorie da file, che doveva venire prima, è entrato il 25/12.
+**In breve. A3 è fatto.** Il compilatore scrive il programma vero del core v4 per 1-8 FPGA, con `XRCV`, scadenze e corsia. Sta in un'altra cartella, `lab/rtl-fpga/multi-fpga/`, che usa questa da fuori: qui non è cambiata nessuna riga. Per lavorarci si parte dal suo `README.md` e da `../multi-fpga/PIANO.md`; i numeri sono in `../multi-fpga/RISULTATI.md`.
+**I §2, §4 e §5 qui sotto sono il foglio com'era prima di A3:** restano per capire le scelte, non sono lavoro da fare. Servono ancora il §3 (che cosa leggere) e il §6 (le trappole).
+
+**Che cosa sapere prima di toccare `multi-fpga/`** (28/12):
+- **Le impronte.** `python fingerprints.py` ricompila 2.000 chip piccoli e confronta programma e rapporto, byte per byte; quelle di lr10 sono in `github/golden_lr10.txt`. Un programma che cambia si dichiara, non si rigenera il file per farlo passare.
+- **Nomi e parametri delle funzioni li usano altri:** `rich-instructions/`, `lane-circuit/`, `host-lane/` e il ramo di UVM. Dopo un cambio si rilanciano `rich_tests.py`, `compiled5.py`, `words.py` e `run_early.py`.
+- **Prima di dire no**, `remedies.py` prova altre disposizioni: istruzioni spostate in core vicini, niente corsia, memorie pareggiate. Parte solo quando tutti i semi sono stati rifiutati, quindi non tocca i programmi che escono già.
+- **Le prove lunghe** (guasti, modifiche fatte a macchina, lr10) si scrivono in `github/checks.txt` e girano su macchine gratuite.
 
 Parole usate: **core v4** è il nostro processore dentro la FPGA; **lotto** è un gruppo di parole mandato insieme a un'altra FPGA; **scadenza** è di quanti cicli un lotto può arrivare dopo l'inizio del ciclo del chip che lo usa; **cassetta** è la piccola memoria di ogni core dove arrivano le parole da fuori: dalle altre FPGA e dall'host, cioè gli ingressi del chip; **`XSEND`** e **`XRCV`** sono le istruzioni che mandano e leggono quelle parole; **X** è quanto dura lo scambio; **periodo** è quanti cicli di clock servono per un ciclo del chip.
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** quello che è chiuso (revisioni in `gstack/`, fino a 41b; numeri in `RISULTATI-compilatore-v4.md` e `RISULTATI-lotti-invii.md`). Limiti, formato e file citati qui sono stati letti nel codice e nei documenti del ramo il 25/12/2026.
-- **NON verificato:** i giorni di A3 sono STIMATI. X fra FPGA vere è STIMATO: nessuna prova con più FPGA su AWS. Nessun programma di questo compilatore è mai girato in formato v4 con più FPGA: è proprio A3. Lo stato degli altri lavori cambia ogni giorno: va riletto prima di partire.
+- **NON verificato:** i giorni di A3 sono STIMATI. X fra FPGA vere è STIMATO: nessuna prova con più FPGA su AWS. I programmi in formato v4 con più FPGA li fa `multi-fpga/`, e girano solo in simulazione. Lo stato degli altri lavori cambia ogni giorno: va riletto prima di partire.
 
 ## 1. Che cosa è chiuso
 | Pezzo | File | Chiusura |
