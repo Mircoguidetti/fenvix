@@ -56,3 +56,32 @@
   2930 s   6.4 GB  before Vcycle 12: 172243 registers and 9773 memories equal to the chip
   2930 s   6.4 GB  inputs that do not change: 2010.0 cycles for one more Vcycle, VCPL 2010; pauses 0 in a run of 1 Vcycle, 0 in one of 10
   2941 s   6.4 GB  EQUAL; changed, summed over the runs: {'registers': 83186, 'memories': 3415}; {'cicli': 34339, 'effetti': 42448853, 'pause': 1, 'cicli_pausa': 1422, 'lotti': 1753, 'letture_n1': 0, 'vcycle': 12, 'scambio_max': 2224, 'pausa_max': 1422}
+
+# the same, NAME made with --more-aims --exchange 2300 (tolerated 2300; the longest that the loader computes: 2619)
+#   4f29466ebb7cc3e1f6c5b9808495a3b5276874cd74215bac4a9b0750804efcb8 NAME.fnxr.bin
+   152 s   2.5 GB  the program: 8 FPGAs of 18 x 17 cores, 8 lanes, VCPL 1892
+  1422 s   5.1 GB  FPGA 3: 1678214 writes through the host port
+  1450 s   5.1 GB  FPGA 2: 1708702 writes through the host port
+  1456 s   5.1 GB  FPGA 1: 1720256 writes through the host port
+  1463 s   5.1 GB  FPGA 0: 1707285 writes through the host port
+  2406 s   5.1 GB  FPGA 4: 1636074 writes through the host port
+  2489 s   5.1 GB  FPGA 5: 1713690 writes through the host port
+  2506 s   5.1 GB  FPGA 7: 1683188 writes through the host port
+  2506 s   5.1 GB  FPGA 6: 1708793 writes through the host port
+  2507 s   5.1 GB  loaded in the circuit, and its state is that of the model
+  2589 s   6.4 GB  FPGA 0: 73605 writes through the host port
+  2642 s   6.4 GB  FPGA 1: 72485 writes through the host port
+  2694 s   6.4 GB  FPGA 2: 75828 writes through the host port
+  2736 s   6.4 GB  FPGA 7: 68195 writes through the host port
+  2783 s   6.4 GB  FPGA 3: 65573 writes through the host port
+  2827 s   6.4 GB  FPGA 6: 71439 writes through the host port
+  2870 s   6.4 GB  FPGA 4: 67924 writes through the host port
+  2911 s   6.4 GB  FPGA 5: 73916 writes through the host port
+  2911 s   6.4 GB  the interpreter of the chip: 2456120 operations; 172243 random registers deposited
+  2938 s   6.4 GB  Vcycles 0-0: the circuit is equal to the model at every cycle; 5032 cycles of the board, pauses 1, longest exchange 2250, batches 140
+  2943 s   6.4 GB  before Vcycle 1: 172243 registers and 9773 memories equal to the chip
+  2987 s   6.4 GB  Vcycles 1-1: the circuit is equal to the model at every cycle; 3610 cycles of the board, pauses 0, longest exchange 2250, batches 139
+  3092 s   6.4 GB  Vcycles 2-11: the circuit is equal to the model at every cycle; 20638 cycles of the board, pauses 0, longest exchange 2250, batches 1390
+  3097 s   6.4 GB  before Vcycle 12: 172243 registers and 9773 memories equal to the chip
+  3097 s   6.4 GB  inputs that do not change: 1892.0 cycles for one more Vcycle, VCPL 1892; pauses 0 in a run of 1 Vcycle, 0 in one of 10
+  3106 s   6.4 GB  EQUAL; changed, summed over the runs: {'registers': 83186, 'memories': 3415}; {'cicli': 33352, 'effetti': 42448853, 'pause': 1, 'cicli_pausa': 1422, 'lotti': 1669, 'letture_n1': 0, 'vcycle': 12, 'scambio_max': 2250, 'pausa_max': 1422}
