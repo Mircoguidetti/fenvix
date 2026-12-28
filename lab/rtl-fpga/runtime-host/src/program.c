@@ -104,7 +104,7 @@ static int inside(struct set *s, fnx_place p, int put) {
 struct map {                    /* what is needed only while opening */
   uint32_t F, core, R, W;
   uint8_t *present;             /* present[f * core + c]: the core exists */
-  uint8_t *lane;                /* lane[f]: FPGA f has a lane, which is core number `core`. NULL if the program is not isa 5 */
+  uint8_t *lane;                /* lane[f]: FPGA f has a lane, which is core number `core`. NULL if the program is not isa 5 or 105 */
   struct set state;
 };
 
@@ -327,15 +327,15 @@ static int one_image(fnxrt *rt, uint32_t o) {
   }
   return 0;
 }
-/* `loadable` and `immagini`. Before isa 104 there are no images, and a missing `loadable` says that no memory may be written from outside */
+/* `loadable` and `immagini`. Under isa 100 there are no images, and a missing `loadable` says that no memory may be written from outside */
 static int images(fnxrt *rt) {
   uint32_t o = fnx_json_find(D, 0, "immagini"), l = fnx_json_find(D, 0, "loadable"), der;
   const char *s;
   int h;
-  if (!rt->with_images && o) return INVALID("immagini: only with isa 104");
+  if (!rt->with_images && o) return INVALID("immagini: only with isa 104 or 105");
   if (rt->with_images && (find_typed(rt, 0, "program", "immagini", J_OBJECT, &o) || find_typed(rt, 0, "program", "loadable", J_LIST, &l) ||
                           find_typed(rt, 0, "program", "derivati", J_LIST, &der))) return -1;
-  if (rt->with_images && !X(o).n) return INVALID("immagini: isa 104 without images");
+  if (rt->with_images && !X(o).n) return INVALID("immagini: isa 104 or 105 without images");
   if (l && X(l).type != J_LIST) return INVALID("loadable: a list is needed");
   for (uint32_t k = l ? fnx_json_child(D, l) : 0; k; k = X(k).next) {
     if (text(rt, k, "loadable", &s)) return -1;
@@ -706,7 +706,7 @@ static int core(fnxrt *rt, struct map *m, uint32_t o, size_t ninstr) {
   return 0;
 }
 
-/* the lanes of isa 5 (corsia-v4/CORSIA-v4.md §7): their words are in a third file, eight programs for each lane, one after the other */
+/* the lanes of isa 5 and 105 (corsia-v4/CORSIA-v4.md §7): their words are in a third file, eight programs for each lane, one after the other */
 static int lanes(fnxrt *rt, struct map *m, const char *program) {
   uint32_t list, slots, x, f, i, k;
   size_t n, expected = 0;
@@ -746,9 +746,9 @@ static int document(fnxrt *rt, struct map *m, const char *program, size_t ninstr
   size_t nplaces = 0, mt = 16, ms = 16;
   if (X(0).type != J_OBJECT) return INVALID("the document is not an object");
   if (field(rt, 0, "program", "isa", 0, INT32_MAX, &isa)) return -1;
-  if (isa == 105) return fnx_error(rt, FNXRT_EUNSUITABLE, "isa 105: the lane together with first contents of the memories (images), not handled here"), -1;
-  if (isa != 4 && isa != 5 && isa != 104) return INVALID("isa %u: 4 is needed, or 5, or 104", isa);
-  rt->with_images = isa == 104;
+  if (isa != 4 && isa != 5 && isa != 104 && isa != 105) return INVALID("isa %u: 4 is needed, or 5, or one of them + 100", isa);
+  rt->with_images = isa >= 100;
+  isa %= 100;
   if (field(rt, 0, "program", "voli", 1, 2, &v)) return -1;
   if (v != 1) return fnx_error(rt, FNXRT_EUNSUITABLE, "voli = %u: this library only handles 1", v), -1;
   if (field(rt, 0, "program", "F", 1, 8, &m->F) || field(rt, 0, "program", "NX", 1, 2048, &nx) || field(rt, 0, "program", "NY", 1, 2048, &ny) ||
@@ -810,7 +810,7 @@ static int open_program(fnxrt *rt, const char *program) {
   free(m.lane);
   free(m.state.x);
   if (e) return rt->code;
-  if (rt->lane && !rt->s.lane) return fnx_error(rt, FNXRT_EUNSUITABLE, "isa 5: this backend does not take a program with the lane");
+  if (rt->lane && !rt->s.lane) return fnx_error(rt, FNXRT_EUNSUITABLE, "isa 5 or 105: this backend does not take a program with the lane");
   if (rt->lane && (e = rt->s.lane(rt->s.x, rt->lane, rt->nlane, err_text))) return fnx_backend_failed(rt, e, "the backend does not accept the lane", err_text);
   if ((e = rt->s.program(rt->s.x, D, rt->instr, nbin / 8, err_text))) return fnx_backend_failed(rt, e, "the backend does not accept the program", err_text);
   for (i = 0; i < rt->nouts; i++) {

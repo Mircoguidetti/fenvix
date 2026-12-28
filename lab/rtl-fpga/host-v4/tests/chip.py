@@ -144,7 +144,7 @@ class Program:
         self.p = p = self.car.p
         self.registers, self.packs, self.outputs = doc['registri'], doc.get('pacchi', {}), doc['uscite']
         self.memories, self.loadable = doc['memorie'], doc.get('loadable', [])
-        self.images = {}                                        # with images the library refuses the program: `loader.py`
+        self.images = {}                                        # programs with images, or with memories cut in pieces: `filled.py`
         self.inputs = {n: x['w'] for n, x in doc['ingressi'].items()}
         self.conditions = doc.get('condizioni', [])            # with no batch that carries them a run can only ask for none
         self.derived_names = {i: d['registro'] for i, d in enumerate(p.derivati)}
@@ -159,6 +159,9 @@ class Program:
 
     def write(self, name):
         programs.write(name, self.doc, self.instructions)
+
+    def reference(self, so):
+        return Reference(self, so)
 
     def sizes(self):
         d, m = self.doc, self.car.lim
@@ -277,7 +280,7 @@ class Scenario(sequences.Scenario):
         self.rt = lib.Rt(self.name, machine.backend)
         machine.program(program)
         try:
-            self.ref = Reference(program, machine.so)
+            self.ref = program.reference(machine.so)
             self.b = Bench(program, seed + 2)
             self.ref.mode = lambda: self.b.mode
             self.check_places()

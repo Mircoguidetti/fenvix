@@ -11,6 +11,7 @@ import glob
 import multiprocessing
 import os
 import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -119,7 +120,7 @@ def life(seed, r):
     return chip.Program(*chip.life(seed, r))
 
 
-def sequence(seed, steps, life=life):
+def sequence(seed, steps, life=life, most=3):
     r, tally, machine, before = random.Random(f'runs {seed}'), collections.Counter(), None, lib.live.value
     title, i = '', None
     with tempfile.TemporaryDirectory(prefix='host-v4-') as folder:
@@ -129,7 +130,7 @@ def sequence(seed, steps, life=life):
                 p = life(seed * 10 + n, r)
                 title = name = p.title
                 if machine is None:
-                    machine = Machine(r, r.randint(p.p.F, 3) if programs == 1 else 3, p.sizes())
+                    machine = Machine(r, r.randint(p.p.F, most) if programs == 1 else most, p.sizes())
                 else:
                     SO.model_sizes(machine.m, p.sizes())
                 SO.model_lane(machine.m, p.lane)
@@ -139,7 +140,7 @@ def sequence(seed, steps, life=life):
                     s.check_same()
                     tally['programs'] += 1
                     tally[f'programs with {p.p.F} FPGAs'] += 1
-                    tally['programs ' + name.split()[0]] += 1
+                    tally['programs ' + name.split(':' if ':' in name else None)[0]] += 1
                     if r.random() < .25:
                         s.run()
                         if not s.broken:
@@ -175,20 +176,21 @@ def sequence(seed, steps, life=life):
     return tally
 
 
-def many(x, life=life):
+def many(x, life=life, most=3):
     first, n, steps = x
     out, bad = collections.Counter(), []
     for i in range(first, first + n):
         with open(f'{NOW}{os.getpid()}', 'w') as f:             # if the library kills the process, this says with what
             f.write(f'sequence {i}')
         try:
-            out += sequence(i, steps, life)
+            out += sequence(i, steps, life, most)
         except AssertionError as e:
             bad.append(str(e))
     return out, bad
 
 
-def main(many=many):
+def main(many=many, wanted=()):
+    """`wanted`: pieces of the lines of the tally that must be there, or the test has not seen what it is for"""
     a = argparse.ArgumentParser()
     a.add_argument('--sequences', type=int, default=1000)
     a.add_argument('--first', type=int, default=0)
@@ -212,6 +214,7 @@ def main(many=many):
             bad.append('a process has died; they were at: ' + '; '.join(open(x).read() for x in glob.glob(NOW + '*')))
     for x in glob.glob(NOW + '*'):
         os.remove(x)
+    bad += [f'never seen: {x}' for x in wanted if not any(re.search(x, str(k)) for k in tally)]
     for k in sorted(tally, key=str):
         print(f'{tally[k]:8} {k}')
     print(f'{time.time() - t0:.0f} s')

@@ -52,7 +52,7 @@ struct names { struct one_name { const char *s; uint32_t i, w, words; size_t off
 struct program {
   uint32_t F, NX, NY, cores, R, Rn, Rnd, net, W, P, Cp;
   int64_t L, X, Q, vcpl;
-  int fast;                     /* isa 5: the program is for a machine with the lane, and the three below hold */
+  int fast;                     /* isa 5 or 105: the program is for a machine with the lane, and the three below hold */
   int64_t Lf, Sc, Pc;
   struct core *core;            /* [f * cores + c]: only through v4_core() */
   struct fast_lane *lane;       /* [f]; it exists if lane[f].core.exists */

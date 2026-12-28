@@ -63,8 +63,8 @@ struct fnxrt {
   struct chip_reg *reg; uint32_t nreg;
   struct part *parts; uint32_t nparts;
   struct memory *mem; uint32_t nmem;
-  uint64_t *lane; size_t nlane;                                 /* isa 5: the words of the lane, two numbers each; otherwise NULL */
-  int with_images;                                              /* 1: isa 104 */
+  uint64_t *lane; size_t nlane;                                 /* isa 5 and 105: the words of the lane, two numbers each; otherwise NULL */
+  int with_images;                                              /* 1: isa 104 or 105 */
   struct output *outs; uint32_t nouts;
   struct input *ins; uint32_t nins;
   const char *cnd[16]; int ncnd;

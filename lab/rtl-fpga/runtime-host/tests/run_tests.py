@@ -1169,7 +1169,7 @@ def check_programs():
         change('loadable: m appears twice', (['loadable'], ['m', 'm']))
         for n in 'b', 'x', 'p':
             change(f'loadable: {n} is not a memory', (['loadable'], [n]))
-        change('only with isa 104', (['immagini'], {}))
+        change('only with isa 104 or 105', (['immagini'], {}))
         image = lambda *words, n='m': (['immagini'], {n: dict(words=[list(w) for w in words])})
         with_images = lambda text, *where, **code: change(text, (['isa'], 104), (['loadable'], ['m']), *where, **code)
         for k, text in ('loadable', 'has the wrong shape'), ('derivati', 'a list is needed'):
@@ -1177,7 +1177,7 @@ def check_programs():
             with_images(text, image(), ([k], {}))
         with_images('immagini is missing')
         with_images('immagini has the wrong shape', (['immagini'], []))
-        with_images('isa 104 without images', (['immagini'], {}))
+        with_images('isa 104 or 105 without images', (['immagini'], {}))
         for w in (), ([0, '1'],), ([0, 'ff'], [15, '80']):
             with_images('', image(*w), code=0)
         with_images('', image([0, '1'], [3, 'fffff'], n='n'), code=0)
@@ -1607,7 +1607,25 @@ def check_lane():
         refused(EPROGRAM, 'corsia_sha256', dict(good(), corsia_sha256=hashlib.sha256(x).hexdigest()), third=x)
         x = data + bytes(16)
         refused(EPROGRAM, '1 extra words', dict(good(), corsia_sha256=hashlib.sha256(x).hexdigest()), third=x)
-        refused(EUNSUITABLE, 'isa 105', dict(good(), isa=105))
+        # isa 105: all that is asked of isa 5 and all that is asked of isa 104. The register `d` of the lane holds what the memory has at the address `b`
+        filled = dict(good(), isa=105, immagini={'m': dict(path=None, words=[[0, 'a5'], [3, '7e']])}, derivati=[dict(registro='d', memoria='m', nodi=[], indirizzo=['r', 'b'])],
+                      registri=dict(good()['registri'], b=dict(w=2, padrone=[[1, 1, 2047]], copie=[]), d=dict(w=8, padrone=[[2, 2, 4000]], copie=[])))
+        m, rt = opens(filled)
+        assert m.calls == [('lane', words), ('program', 0)], m.calls
+        rt.load()
+        assert m.places == {(0, 1 << 18): 0xa5, (0, 1 << 18 | 1): 0, (0, 1 << 18 | 2): 0, (0, 1 << 18 | 3): 0x7e, (2, 2 << 20 | 4000): 0xa5}, m.places
+        rt.deposit([('b', 0, [3])])
+        assert m.places[2, 2 << 20 | 4000] == rt.read(lib.STATE, 'd') == 0x7e
+        rt.image('m', [1, 2, 3, 4])
+        rt.load()
+        assert [m.places[0, 1 << 18 | i] for i in range(4)] == [1, 2, 3, 4] and m.places[2, 2 << 20 | 4000] == 4, m.places          # this machine keeps `b` through a load
+        rt.close()
+        refused(EPROGRAM, 'immagini is missing', dict(good(), isa=105))
+        refused(EPROGRAM, 'isa 104 or 105 without images', dict(filled, immagini={}))
+        refused(EPROGRAM, 'only with isa 104 or 105', dict(filled, isa=5))
+        refused(EPROGRAM, 'at most 2047 cores', dict(filled, NX=2, NY=1024))
+        refused(EFILE, '.fnxc.bin', filled, third=None)
+        refused(EUNSUITABLE, 'does not take a program with the lane', filled, lane=False)
         for v in (0, 3, 6, 7, 103, 106):
             refused(EPROGRAM, f'isa {v}', dict(good(), isa=v))
         for k in ('Lf', 'Sc', 'Pc', 'corsie', 'corsia_sha256'):

@@ -20,6 +20,8 @@ Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`; results: `RISULTATI.md` ther
 | `machines/model.cpp` | test machine: the C++ model of the core behind the port, with journeys at random and things that go wrong |
 | `machines/cl.cpp`, `tests/circuit.py` | test machine: the whole CL in Verilator under `cl.c` and `aws.c` as they are |
 | `tests/chip.py` | names, reference and actions for the random sequences |
+| `tests/filled.py` | programs with images and with memories in pieces, for the other tests |
+| `tests/big.py`, `tests/circuits/` | a memory of 131,072 x 76 bits with an image, from the SystemVerilog to the model of the core, against Verilator |
 
 ## Tests
 
@@ -36,6 +38,10 @@ Plan and choices: `docs/rtl-fpga/host-v4/PIANO.md`; results: `RISULTATI.md` ther
     python3 tests/pico.py --cl                  # ... and a piece of it on the whole CL
     python3 tests/map.py                        # test 6: every number of fnx_v4_map.h tried on the circuit
     python3 tests/map.py --change               # ... and changed one at a time: the tests must see it
+    python3 tests/filled.py words               # test 8: images and memories in pieces, with the lane: the words (without it: loader.py)
+    python3 tests/filled.py runs                # ... random sequences on the model, as runs.py; runs5 with the lane, runs8 on 4-8 FPGAs; cl and cl5 on the whole CL, as cl.py
+    python3 tests/big.py TREE WORK              # ... a memory cut in 20 banks, equal to Verilator from cycle 0, on 1 and 2 FPGAs; TREE: ../memory-images/build_tree.py
+    python3 tests/same5.py OLD_TREE             # ... programs with the lane and without images: the words of the library of another tree (isa 4: ../host-lane/same.py)
     python3 tests/credits.py                    # what waiting for the credits costs
     python3 tests/faults.py                     # test 7: errors put in a copy of our sources, one at a time: all must be seen
 
@@ -49,10 +55,13 @@ checkout: the circuit of E2, with one clock, is the one of commit b1b6b9a1.
 For `runs.py` also `HOST_V4_MODEL=$PWD/build/model-asan.so`. Before `pico.py`: `source /home/claude/strumenti/ambiente.sh` (`installa.sh`).
 Nothing is written in the folders of the others: what the tests build goes to `/tmp/host-v4` (`HOST_V4_BUILD`).
 
+## Memories filled from files, and bigger than a core
+Programs with first contents for their memories (`isa` 104, and 105 with the lane: ISA §8.1) and with memories cut in pieces (`pezzi`, ISA §6) are loaded; the Python
+loaders still refuse both. Of an image the library reads the words and nothing else: a document with a missing or odd `format`, `lsb`, `start`, `end` or `sha256`, or with
+a key that nobody knows, is loaded, and the Python model refuses it. First the words of the program, with every memory at 0, then the images, then the derived registers computed again: the last two are done by
+`../runtime-host`, with the functions that read and write a memory by name. Results: `docs/rtl-fpga/host-memories/RISULTATI.md`.
+
 ## Where our loader is stricter than the Python one
-- `isa` 105, the lane with first contents for the memories, is refused as `isa` 104 is.
-- A program with first contents for its memories (`isa` 104, ISA §8) is refused with a text that says so: "not suitable" for us, "wrong" for Python.
-- A program with a memory cut in pieces, bigger than a core (`pezzi`, ISA §6), is refused too, with its own text, here and in Python.
 - With `voli` = 2 it says at once that it only handles one Vcycle in flight.
 - The names of `condizioni` must be a list of texts; the width of an input goes from 1 to 2^24 bits (rules of `../runtime-host`).
 - An output that is always the same (a constant) must fit in its width.

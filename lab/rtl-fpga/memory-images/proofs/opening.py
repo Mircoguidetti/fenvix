@@ -49,8 +49,9 @@ PROOFS = {
     'uvm1': (['uvm.py', '{tree}', '{work}', '1'], '"errors": []'),
     'uvm2': (['uvm.py', '{tree}', '{work}', '2'], '"errors": []'),
     'host': (['host.py', '{tree}', '{work}'], '"errors": {}'),
-    'host4': (['-c', "import subprocess, sys; d = '{tree}/lab/rtl-fpga/host-v4'; subprocess.run(['make', '-s', '-C', d, 'build/tests.so'], check=True); "
-               "sys.exit(subprocess.run([sys.executable, d + '/tests/loader.py', '--only', 'images', '--programs', '3']).returncode)"], 'images   refused: '),
+    'host4': (['-c', "import subprocess, sys; d = '{tree}/lab/rtl-fpga/host-v4'; subprocess.run(['make', '-s', '-C', d, 'build/tests.so', 'build/model.so'], check=True); "
+               "sys.exit(any([subprocess.run([sys.executable, d + '/tests/' + x[0], *x[1:]]).returncode for x in (['loader.py', '--only', 'images', 'pieces', 'both', '--programs', '3'], "
+               "['filled.py', 'words', '--programs', '3'], ['big.py', '{tree}', '{mine}/big', '--circuits', 'opening', '--fpgas', '1', '--cycles', '100', '--jobs', '1'])]))"], 'images   loaded, '),
     'stops': (['stops.py', '{tree}', '{base}', '{work}'], '"errors": []'),
 }
 

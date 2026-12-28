@@ -30,7 +30,7 @@ faults.FAULTS = [
     ('K1 the crossing of the machine', 'words', 'image.c', 'FITS(p->Lf == s->LF && p->Sc == s->SC,', 'FITS(p->Lf == s->LF,'),
     ('K1 the room of the machine', 'words', 'image.c', 'FITS(!used || p->Pc == s->LPC,', 'FITS(1,'),
     ('K1 the room, also without a lane', 'words', 'image.c', 'FITS(!used || p->Pc == s->LPC,', 'FITS(p->Pc == s->LPC,'),
-    ('K1 a machine without the lane', 'words', 'image.c', '    FITS(s->LF, "isa 5: the machine has no lane");\n', '    if (!s->LF) return 0;\n'),
+    ('K1 a machine without the lane', 'words', 'image.c', '    FITS(s->LF, "isa 5 or 105: the machine has no lane");\n', '    if (!s->LF) return 0;\n'),
     ('K1 the sizes of the first FPGA only', 'words', 'image.c', '.LF = lane & 0xff,', '.LF = f ? v->size.LF : (uint32_t)(lane & 0xff),'),
     ('K2 bits outside the fields', 'rules', 'isa.c', '  if (word[0] & ~lane_ops[n].used[0] || word[1] & ~lane_ops[n].used[1]) return "bits set outside the fields";\n', ''),
     ('K2 bits outside the fields, the high half', 'rules', 'isa.c', ' || word[1] & ~lane_ops[n].used[1])', ')'),
@@ -88,8 +88,8 @@ faults.FAULTS = [
     ('the collection: without the values of the lane', 'words', 'image.c', '  for (uint32_t c = 0; c <= p->cores; c++) {\n    const struct core *q', '  for (uint32_t c = 0; c < p->cores; c++) {\n    const struct core *q'),
 ]
 # Not in the list, because the tests of this folder cannot see them: each is looked at twice, by the core of the host program and by check.c, and the outcome is the
-# same: NX x NY over 2,047; the number of slots; a program past the end of the file; a name over register 2,047 of a core, or in a lane that is not there; `isa` 6; the text
-# of `isa` 105. The tests of the core, `run_tests.py lane`, see all seven.
+# same: NX x NY over 2,047; the number of slots; a program past the end of the file; a name over register 2,047 of a core, or in a lane that is not there; `isa` 6.
+# The tests of the core, `run_tests.py lane`, see all six. The faults of `isa` 105 are in `host-v4/tests/faults.py`.
 # Nobody can see two more:
 # `v->lane = NULL` at the end of program(): the core gives the lane again before every program of isa 5; it is there for who would forget.
 # the bank of the ports for a SEND of a core to the lane (K7): in an instruction of a core `rd` has 11 bits, so it cannot say another one.

@@ -16,7 +16,11 @@ import circuit  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOST = os.path.dirname(HERE)
 WORK = os.path.join(os.environ.get('HOST_V4_BUILD', '/tmp/host-v4'), 'faults')
-TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'images', 'pieces', 'machine', '--programs', '4', '--processes', '1'],
+TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'machine', '--programs', '4', '--processes', '1'],
+         'filled': ['loader.py', '--only', 'images', 'pieces', 'both', '--programs', '20', '--processes', '1'],
+         'words5': ['filled.py', 'words', '--programs', '30', '--processes', '1'],
+         'mixed': ['filled.py', 'runs', '--sequences', '40', '--processes', '1', '--one'],
+         'mixed5': ['filled.py', 'runs5', '--sequences', '40', '--processes', '1', '--one'],
          'runs': ['runs.py', '--sequences', '160', '--first', '20000', '--processes', '1', '--one'],
          'cl': ['cl.py', '--sequences', '16', '--first', '30000', '--processes', '1', '--one'],
          'reset': ['reset.py', '--cases', '6', '--processes', '1', '--one'],
@@ -34,6 +38,7 @@ TESTS = {'loader': ['loader.py', '--only', 'edges', 'storms', 'images', 'pieces'
          'clock': ['map.py', '--groups', 'clock'],
          'loses': ['cl.py', '--sequences', '16', '--first', '100', '--steps', '1', '--often', 'lost_clock', '--processes', '1', '--one'],
          'bell': ['cl.py', '--sequences', '8', '--first', '30000', '--processes', '1', '--one', '--trouble', '8']}
+CORE = os.path.join('..', '..', 'runtime-host', 'src', '')          # the core of the host program
 OTHERS = 'fnxs_host.h'                                              # of scambio-pcim: not ours, but the clearing of the rings is there
 # name, test, file, text, instead (the text must be there exactly once)
 FAULTS = [
@@ -46,8 +51,24 @@ FAULTS = [
     ('conditions seen badly', 'loader', 'check.c', 'seen |= 1u <<', 'seen = 1u <<'),
     ('warning of the most', 'loader', 'image.c', 'else if (most > V)', 'else if (most >= V)'),
     ('warning of the least', 'loader', 'image.c', 'if (least > V)', 'if (least >= V)'),
-    ('a program with images is loaded', 'loader', 'check.c', 'if (isa == 104) return', 'if (isa == 104) isa = 4;\n  if (0) return'),
-    ('a memory in pieces is taken for one', 'loader', 'check.c', 'if (fnx_json_find(D, l, "pezzi")) return', 'if (fnx_json_find(D, l, "pezzi")) continue;\n    if (0) return'),
+    # images and memories cut in pieces
+    ('isa 105 is out of range', 'words5', 'check.c', 'FIELD("isa", 4, 105,', 'FIELD("isa", 4, 104,'),
+    ('isa 105 without the rules of the lane', 'words5', 'check.c', 'p->fast = isa % 100 == 5;', 'p->fast = isa == 5;'),
+    ('isa 104 with the rules of the lane', 'filled', 'check.c', 'p->fast = isa % 100 == 5;', 'p->fast = isa != 4;'),
+    ('isa 105 without the file of the lane', 'words5', CORE + 'program.c', '  isa %= 100;\n', '  if (isa == 104) isa = 4;\n'),
+    ('the images of isa 105 are not read', 'words5', CORE + 'program.c', 'rt->with_images = isa >= 100;', 'rt->with_images = isa == 104;'),
+    ('the core of a piece may have no memory', 'filled', 'check.c', '    else for (uint32_t k = fnx_json_child(D, pieces); k; k = N(k).next) TRY(memory_in(v, k));\n', ''),
+    ('only the core of the first piece is looked at', 'filled', 'check.c', 'k; k = N(k).next) TRY(memory_in(v, k));', 'k; k = 0) TRY(memory_in(v, k));'),
+    ('the memories start from 0', 'filled', CORE + 'run.c', '!(e = fnx_write_images(rt))', '1'),
+    ('only the first image is written', 'filled', CORE + 'state.c', 'for (uint32_t i = 0; i < rt->nmem && !e; i++)\n    if (rt->mem[i].image)', 'for (uint32_t i = 0; i < rt->nmem && i < 1 && !e; i++)\n    if (rt->mem[i].image)'),
+    ('derived registers of empty memories', 'mixed', CORE + 'run.c', 'e = fnx_recompute(rt, &read, &write);\n  free', 'e = 0;\n  free'),
+    ('derived registers of empty memories, with the lane', 'mixed5', CORE + 'run.c', 'e = fnx_recompute(rt, &read, &write);\n  free', 'e = rt->lane ? 0 : fnx_recompute(rt, &read, &write);\n  free'),
+    ('every entry of a bank in the first place', 'mixed', CORE + 'state.c', '  p.a += entry % m->bank;\n', ''),
+    ('slices and banks exchanged', 'mixed', CORE + 'state.c', 'entry / m->bank * m->wpe + k]', 'k * ((m->entries - 1) / m->bank + 1) + entry / m->bank]'),
+    ('every piece in the first FPGA', 'filled', CORE + 'state.c', 'e = write_port(rt, x.f, x.a, rt->group, many);', 'e = write_port(rt, 0, x.a, rt->group, many);'),
+    ('every bank with the entries of the first', 'filled', CORE + 'state.c', 'entry += many; n -= many; done += many;', 'entry += many; n -= many;'),
+    ('the high half of a cut entry', 'filled', CORE + 'state.c', 'rt->group[z] = out[(done + z) * p + k / 2] >> 16 * (k % 2) & 0xffff;', 'rt->group[z] = out[(done + z) * p + k / 2] & 0xffff;'),
+    ('the pieces read from the first FPGA', 'mixed', CORE + 'state.c', 'read_port(rt, x.f, x.a, rt->group, many)', 'read_port(rt, 0, x.a, rt->group, many)'),
     ('one attempt', 'loader', 'backend.c', '#define ATTEMPTS 3', '#define ATTEMPTS 1'),
     ('no reset before loading', 'loader', 'backend.c', 'if (!v->clean) TRY(v->port.reset(v->port.x, v->err));', ''),
     ('sizes not compared', 'loader', 'backend.c', 'if (memcmp(&s, &v->size, sizeof s))', 'if (0)'),
