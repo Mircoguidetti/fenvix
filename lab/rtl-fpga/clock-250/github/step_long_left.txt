@@ -1,4 +1,4 @@
-# What is left of step_long.txt, stopped on 28/12/2026, about 3 hours each. Part 0 of 12 of stuck.py is in two halves: alone it goes over the time of a machine. Starts nothing: to go on, copy the lines into step_long.txt and push.
+# What is left of step_long.txt, stopped on 28/12/2026, 2 to more than 5 hours each. Part 0 of 12 of stuck.py is in two halves: alone it goes over the time of a machine. Starts nothing: to go on, put these lines in place of those of step_long.txt and push.
 real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 2/20
 real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 4/20
 real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 5/20
