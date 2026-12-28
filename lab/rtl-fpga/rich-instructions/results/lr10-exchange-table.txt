@@ -1,0 +1,8 @@
+seed  today: old, new search   with the step: old, new search   the step alone: old, new search   all, against the search as it was
+1     2139 2122                    2134 1989                       -0.2 % -6.3 %                        -7.0 %
+2     2157 2157                    2151 1984                       -0.3 % -8.0 %                        -8.0 %
+3     2152 2129                    2201 2010                       +2.3 % -5.6 %                        -6.6 %
+median, everything: -7.0 %
+median, the step alone, old search: -0.2 %
+median, the step alone, new search: -6.3 %
+median, the search alone, instructions of today: -0.8 %
