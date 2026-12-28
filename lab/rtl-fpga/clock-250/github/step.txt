@@ -1,0 +1,5 @@
+# One machine for each line, at most 4 together (clock-step.yml). The lines of the runs before are in the history of this file.
+real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form 0, lane 1$'
+real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form 1, lane 1$'
+real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form ., lane 0$'
+real clock-250 python3 space_step.py --processes 3 --pieces '^(?!CL )'

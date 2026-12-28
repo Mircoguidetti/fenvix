@@ -82,6 +82,9 @@ module fnx4_core #(
   localparam bit SPLIT = L >= 5;
   localparam int F = SPLIT ? 3 : 2;        // first stage of the chain st_*: the result of the ALU
   localparam int M = SPLIT ? 4 : 2;        // the stage where the word of the memory comes in
+  // The step on a source (docs/rtl-fpga/rich-instructions/CONTRATTO.md): with 5 stages or more a word of program has 72 bits, a row of a URAM. Without a step the 8 more are 0,
+  // and the word is the one of before. With 3 or 4 stages there is no step, and a word has 64
+  localparam int WB = SPLIT ? 72 : 64;
 
   // ---------------------------------------------------------------- codici (isa-v4.csv)
   localparam logic [4:0] NOP = 0, SET = 1, ADDC = 3, SUBB = 5, GETC = 6, SHL = 12, SHR = 13, SRA = 14, SLICE = 16,
@@ -109,17 +112,18 @@ module fnx4_core #(
     logic        primo;                   // prima parola del periodo
     logic        ultimo;                  // ultima parola del periodo
     logic [4:0]  gira;                    // campi {rd, a, b, c, d} in una zona doppia
-    logic [63:0] w;
+    logic [WB-1:0] w;
   } voce_t;
-  (* ram_style = "ultra" *) logic [63:0] im [0:P-1];
+  (* ram_style = "ultra" *) logic [WB-1:0] im [0:P-1];
   logic [PB:0] plen;                      // parole di programma (0 .. P)
   logic [PB:0] pc;
-  logic [63:0] im_q;
+  logic [WB-1:0] im_q;
+  logic [7:0]  high = 8'd0;               // bits 71:64 of the next word that the host writes: only if they came just before it
   logic        im_vq, im_primo, im_ultimo;
   voce_t       coda [0:3];
   logic [1:0]  c_testa, c_coda;
   logic [2:0]  c_n;
-  logic [63:0] testa;
+  logic [WB-1:0] testa;
   logic        testa_v;                   // testa porta un'istruzione del programma
   logic        par;                       // parità del periodo dell'istruzione in testa
   logic        finito;                    // tutte le parole di questo periodo sono già passate in testa
@@ -136,11 +140,12 @@ module fnx4_core #(
   wire        leggi_pr = attivo && !prep_inizio && (plen != 0) && (credito < 3'd4);
 
   always_ff @(posedge clk) begin
-    if (h_v && h_we && h_sp == 2'd2) im[h_off[PB-1:0]] <= h_wd;
+    if (h_v && h_we && h_sp == 2'd2 && !(SPLIT && h_off[17])) im[h_off[PB-1:0]] <= WB'({high, h_wd});
+    if (h_v) high <= (SPLIT && h_we && h_sp == 2'd2 && h_off[17]) ? h_wd[7:0] : 8'd0;
     im_q <= im[(h_v && h_sp == 2'd2) ? h_off[PB-1:0] : pc[PB-1:0]];
   end
 
-  wire [4:0] im_reg = registri(im_q);
+  wire [4:0] im_reg = registri(im_q[63:0]) & {4'b1111, !SPLIT || im_q[WB-1 -: 2] == 2'd0};      // a LUT with a step has no source d
   voce_t     nuova;
   always_comb begin
     nuova.primo = im_primo;
@@ -166,7 +171,7 @@ module fnx4_core #(
       c_n <= c_n + {2'b0, im_vq} - {2'b0, togli};
       par <= par_n;
       if (togli) begin
-        testa <= prossima.w ^ {15'b0, giro[4], 10'b0, giro[3], 10'b0, giro[2], 10'b0, giro[1], 10'b0, giro[0], 4'b0};
+        testa <= prossima.w ^ WB'({15'b0, giro[4], 10'b0, giro[3], 10'b0, giro[2], 10'b0, giro[1], 10'b0, giro[0], 4'b0});
         testa_v <= 1'b1;
         finito <= prossima.ultimo;
         resto <= (prossima.w[63:59] == NOP) ? prossima.w[47:32] : 16'd1;
@@ -223,10 +228,25 @@ module fnx4_core #(
   wire         s2_lane = LANE != 0 && s2_to_lane;                       // the message is for the lane
   generate
     if (SPLIT) begin : g_split
+      // the step, in the cycle in which the registers are read: ((x >> lo) & (2^w - 1)) << pos of one source is x turned right by lo - pos places, and a mask that is ready
+      // before the value is. A MUX looks at any bit of c
+      logic [1:0]  s1_which;                                            // 0 none, 1 a, 2 b, 3 c
+      logic [3:0]  s1_rot, s1_bit;
+      logic [15:0] s1_mask;
+      always_ff @(posedge clk) begin
+        s1_which <= testa[71:70]; s1_rot <= testa[69:66];
+        s1_mask <= (16'hFFFF >> (4'd15 - {testa[65:64], testa[14:13]})) << testa[12:9];
+        s1_bit <= (op_t == MUX) ? testa[8:5] : 4'd0;
+      end
+      wire [15:0] from = (s1_which == 2'd1) ? rd0[15:0] : (s1_which == 2'd2) ? rd1[15:0] : rd2[15:0];
+      wire [16:0] step = {1'b0, 16'({from, from} >> s1_rot) & s1_mask};
       always_ff @(posedge clk) begin
         s2_v <= s1_v; s2_to_lane <= s1_to_lane; s2_op <= s1_op; s2_lo <= s1_lo; s2_w <= s1_w; s2_f <= s1_f; s2_rd <= s1_rd; s2_core <= s1_core;
         s2_imm <= s1_imm; s2_k <= s1_k; s2_k2 <= s1_k2; s2_base <= s1_base;
-        v0 <= rd0; v1 <= rd1; v2 <= rd2; v3 <= rd3;
+        v0 <= (s1_which == 2'd1) ? step : rd0;
+        v1 <= (s1_which == 2'd2) ? step : rd1;
+        v2 <= (s1_which == 2'd3) ? step : {rd2[16:1], rd2[s1_bit]};
+        v3 <= rd3;
       end
     end else begin : g_whole
       assign {s2_v, s2_to_lane, s2_op, s2_lo, s2_w, s2_f, s2_rd, s2_core} = {s1_v, s1_to_lane, s1_op, s1_lo, s1_w, s1_f, s1_rd, s1_core};
@@ -381,11 +401,12 @@ module fnx4_core #(
     end
   end
   logic [1:0]  q_sp;
-  logic        q_cas;
+  logic        q_cas, q_high;
   logic [63:0] q_ctl;
   always_ff @(posedge clk) begin
     q_sp <= h_sp;
     q_cas <= h_cas;
+    q_high <= SPLIT && h_off[17];
     if (h_off[17:5] == 0) q_ctl <= {48'b0, tab_rd};
     else if (h_off == 18'd32) q_ctl <= 64'(plen);
     else if (h_off == 18'd33) q_ctl <= 64'(rd_doppi);
@@ -396,7 +417,7 @@ module fnx4_core #(
     unique case (q_sp)
       2'd0: h_rd = {47'b0, rd0};
       2'd1: h_rd = {48'b0, mem_q};
-      2'd2: h_rd = im_q;
+      2'd2: h_rd = q_high ? 64'(im_q >> 64) : im_q[63:0];
       default: h_rd = q_cas ? {48'b0, cas_q} : q_ctl;
     endcase
   end

@@ -44,7 +44,7 @@ module fnx5_lane #(
   output logic        e_vuota, e_piena, e_secca, e_two      // e_two: two XSENDs in one cycle
 );
   localparam int S = 8, NB = 16, PB = 8, NP = S * 4;
-  localparam int K = LF - 2;                                // stages after the ALU; the last one writes
+  localparam int K = LF - 3;                                // stages after the ALU; the last one writes
   localparam int AB = $clog2(PC), XB = $clog2(XF);
   localparam logic [4:0] NOP = 0, SEND = 23, XSEND = 24, LLD = 21, LST = 22;
 
@@ -55,7 +55,7 @@ module fnx5_lane #(
   function automatic logic [3:0] fields(input logic [4:0] o);
     unique case (o)
       5'd2, 5'd4, 5'd7, 5'd8, 5'd9, 5'd10, 5'd11, 5'd15, 5'd17, 5'd18, 5'd19: fields = 4'b0011;
-      5'd3, 5'd5, 5'd20: fields = 4'b0111;
+      5'd3, 5'd5, 5'd20, 5'd25, 5'd26, 5'd27: fields = 4'b0111;
       5'd6, 5'd12, 5'd13, 5'd14, 5'd16, 5'd23, 5'd24: fields = 4'b0001;
       5'd30: fields = 4'b1111;
       default: fields = 4'b0000;
@@ -165,7 +165,7 @@ module fnx5_lane #(
   always_ff @(posedge clk) begin
     v0 <= v; v1 <= v0;
     for (int s = 0; s < S; s++) begin
-      op0[s] <= head[s][71:67]; rd0[s] <= head[s][66:55]; a0[s] <= head[s][54:43]; b0[s] <= head[s][42:31]; c0[s] <= head[s][30:19]; f0[s] <= head[s][6:2];
+      op0[s] <= (head[s][71:67] inside {5'd25, 5'd26, 5'd27}) ? 5'd30 : head[s][71:67]; rd0[s] <= head[s][66:55]; a0[s] <= head[s][54:43]; b0[s] <= head[s][42:31]; c0[s] <= head[s][30:19]; f0[s] <= head[s][6:2];
       op1[s] <= op0[s]; rd1[s] <= rd0[s]; a1[s] <= a0[s]; b1[s] <= b0[s]; c1[s] <= c0[s];
       fn1[s] <= tab[f0[s]];
     end
@@ -248,6 +248,39 @@ module fnx5_lane #(
       opnd[p] <= x;
     end
 
+  // ---------------------------------------------------------------- the field step, cycle t+2. Word: 18:15 rot, 14:11 w - 1, 10:7 pos; which source: 6:5, or for a
+  // LUT its code, 25 a, 26 b, 27 c; 4:1 the bit of c that a MUX looks at. A LUT with a step has no source d, and keeps 6:2 for its function
+  logic [1:0]  w0 [S], w1 [S];
+  logic [3:0]  r0 [S], r1 [S], n0 [S], z0 [S], t0 [S], t1 [S];
+  logic [15:0] m1 [S];
+  logic [16:0] opnd_f [NP], opnd_s [NP];
+  logic [4:0]  op1_s [S];
+  logic [11:0] rd1_s [S], a1_s [S], b1_s [S], c1_s [S];
+  logic [15:0] fn1_s [S];
+  logic [S-1:0] v1_s;
+  always_ff @(posedge clk) begin
+    for (int s = 0; s < S; s++) begin
+      w0[s] <= (head[s][71:67] == 5'd25) ? 2'd1 : (head[s][71:67] == 5'd26) ? 2'd2 : (head[s][71:67] == 5'd27) ? 2'd3 : (head[s][71:67] == 5'd30) ? 2'd0 : head[s][6:5];
+      {r0[s], n0[s], z0[s]} <= head[s][18:7]; t0[s] <= head[s][4:1];
+      w1[s] <= w0[s]; r1[s] <= r0[s]; m1[s] <= (16'hFFFF >> (4'd15 - n0[s])) << z0[s]; t1[s] <= (op0[s] == 5'd20) ? t0[s] : 4'd0;
+      op1_s[s] <= op1[s]; rd1_s[s] <= rd1[s]; a1_s[s] <= a1[s]; b1_s[s] <= b1[s]; c1_s[s] <= c1[s]; fn1_s[s] <= fn1[s];
+    end
+    v1_s <= v1;
+    for (int p = 0; p < NP; p++) opnd_s[p] <= opnd_f[p];
+  end
+  always_comb
+    for (int s = 0; s < S; s++) begin : step
+      logic [15:0] fx, ft, cb;
+      for (int e = 0; e < 4; e++) opnd_f[s*4+e] = opnd[s*4+e];
+      fx = (w1[s] == 2'd1) ? opnd[s*4][15:0] : (w1[s] == 2'd2) ? opnd[s*4+1][15:0] : opnd[s*4+2][15:0];
+      ft = 16'({fx, fx} >> r1[s]) & m1[s];
+      cb = opnd[s*4+2][15:0] >> t1[s];
+      if (op1[s] == 5'd20) opnd_f[s*4+2][0] = cb[0];
+      if (w1[s] == 2'd1) opnd_f[s*4] = {1'b0, ft};
+      if (w1[s] == 2'd2) opnd_f[s*4+1] = {1'b0, ft};
+      if (w1[s] == 2'd3) opnd_f[s*4+2] = {1'b0, ft};
+    end
+
   // ---------------------------------------------------------------- ALU, cycle t+2: the operations of corsia-v4.csv
   logic [16:0] res [S];
   always_comb
@@ -255,30 +288,30 @@ module fnx5_lane #(
       logic [15:0] a, b, t;
       logic [16:0] c, z;
       logic [31:0] m;
-      a = opnd[s*4][15:0]; b = opnd[s*4+1][15:0]; c = opnd[s*4+2];
+      a = opnd_s[s*4][15:0]; b = opnd_s[s*4+1][15:0]; c = opnd_s[s*4+2];
       m = a * b; t = '0; z = '0;
-      unique case (op1[s])
-        5'd1:  z = {1'b0, a1[s][7:0], b1[s][7:0]};
+      unique case (op1_s[s])
+        5'd1:  z = {1'b0, a1_s[s][7:0], b1_s[s][7:0]};
         5'd2:  z = {1'b0, a} + {1'b0, b};
         5'd3:  z = {1'b0, a} + {1'b0, b} + 17'(c[16]);
         5'd4:  z = {a < b, a - b};
         5'd5:  z = {{1'b0, a} < ({1'b0, b} + 17'(c[16])), a - b - 16'(c[16])};
-        5'd6:  z = {16'd0, opnd[s*4][16]};
+        5'd6:  z = {16'd0, opnd_s[s*4][16]};
         5'd7:  z = {1'b0, m[15:0]};
         5'd8:  z = {1'b0, m[31:16]};
         5'd9:  z = {1'b0, a & b};
         5'd10: z = {1'b0, a | b};
         5'd11: z = {1'b0, a ^ b};
-        5'd12: z = {1'b0, a << b1[s][3:0]};
-        5'd13: z = {1'b0, a >> b1[s][3:0]};
-        5'd14: z = {1'b0, 16'($signed(a) >>> b1[s][3:0])};
-        5'd15: z = {1'b0, 16'({b, a} >> c1[s][3:0])};
-        5'd16: begin t = a >> b1[s][3:0]; z = {1'b0, t & (c1[s][4] ? 16'hFFFF : (16'd1 << c1[s][3:0]) - 16'd1)}; end
+        5'd12: z = {1'b0, a << b1_s[s][3:0]};
+        5'd13: z = {1'b0, a >> b1_s[s][3:0]};
+        5'd14: z = {1'b0, 16'($signed(a) >>> b1_s[s][3:0])};
+        5'd15: z = {1'b0, 16'({b, a} >> c1_s[s][3:0])};
+        5'd16: begin t = a >> b1_s[s][3:0]; z = {1'b0, t & (c1_s[s][4] ? 16'hFFFF : (16'd1 << c1_s[s][3:0]) - 16'd1)}; end
         5'd17: z = {16'd0, a == b};
         5'd18: z = {16'd0, a < b};
         5'd19: z = {16'd0, $signed(a) < $signed(b)};
         5'd20: z = {1'b0, c[0] ? a : b};
-        5'd30: for (int i = 0; i < 16; i++) z[i] = fn1[s][{opnd[s*4+3][i], c[i], b[i], a[i]}];
+        5'd30: for (int i = 0; i < 16; i++) z[i] = fn1_s[s][{opnd_s[s*4+3][i], c[i], b[i], a[i]}];
         SEND, XSEND: z = {1'b0, a};                         // the carry does not travel
         default: z = '0;
       endcase
@@ -286,10 +319,10 @@ module fnx5_lane #(
     end
   always_ff @(posedge clk) begin
     for (int s = 0; s < S; s++) begin
-      pv[1][s] <= v1[s] && op1[s] != SEND && op1[s] != XSEND && op1[s] != LLD && op1[s] != LST;
-      ps[1][s] <= v1[s] && op1[s] == SEND;
-      px[1][s] <= v1[s] && op1[s] == XSEND;
-      prd[1][s] <= rd1[s]; pr[1][s] <= res[s];
+      pv[1][s] <= v1_s[s] && op1_s[s] != SEND && op1_s[s] != XSEND && op1_s[s] != LLD && op1_s[s] != LST;
+      ps[1][s] <= v1_s[s] && op1_s[s] == SEND;
+      px[1][s] <= v1_s[s] && op1_s[s] == XSEND;
+      prd[1][s] <= rd1_s[s]; pr[1][s] <= res[s];
     end
     for (int e = 2; e <= K; e++) begin
       pv[e] <= pv[e-1]; ps[e] <= ps[e-1]; px[e] <= px[e-1]; prd[e] <= prd[e-1]; pr[e] <= pr[e-1];

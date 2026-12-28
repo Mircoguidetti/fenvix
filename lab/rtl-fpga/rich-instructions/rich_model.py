@@ -29,15 +29,16 @@ from lane import compile_lane, modello_v5, paths
 
 rich_isa.install()
 RICH, QUEUE = 6, 256                                        # SPAZIO.md: 512 places in the queue of every core are 4 % of the LUTs, and the machines are close to 90 %
-SHORTEST = 4                                                # stages of a core, and of the lane: the ALU works two cycles after the issue (`circuit.write_machine`)
+SHORTEST = 4                                                # stages of the lane: one before the ALU, one for the step
+CORE = 5                                                    # stages of a core: with 3 and 4 the circuit has no step (`SPLIT` in fnx4_core.sv)
 for limits in (modello_v5.CARICA.LIMITI, paths.LOADER4.LIMITI):
     limits['XF'] = QUEUE
 CheckFailed, CompileError = compile_lane.CheckFailed, compile_lane.CompileError
 
 
 def _long_enough(doc):
-    if doc['L'] < SHORTEST or doc.get('Lf', SHORTEST) < SHORTEST:
-        raise CheckFailed(f'L {doc["L"]}, Lf {doc.get("Lf")}: a machine with steps has at least {SHORTEST} stages')
+    if doc['L'] < CORE or doc.get('Lf', SHORTEST) < SHORTEST:
+        raise CheckFailed(f'L {doc["L"]}, Lf {doc.get("Lf")}: a machine with steps has at least {CORE} stages in a core and {SHORTEST} in the lane')
 
 
 def _luts_with_a_step(doc, words, data):

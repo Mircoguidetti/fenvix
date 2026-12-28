@@ -114,9 +114,9 @@ def main(argv):
     a = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
     a.add_argument('--today', action='store_true')
     x, rest = a.parse_known_args(argv)
-    a.add_argument('--L', type=int, default=rich_model.SHORTEST)
-    if a.parse_known_args(argv)[0].L < rich_model.SHORTEST:
-        a.error(f'--L: a machine with steps has at least {rich_model.SHORTEST} stages')
+    a.add_argument('--L', type=int, default=rich_model.CORE)
+    if a.parse_known_args(argv)[0].L < rich_model.CORE:
+        a.error(f'--L: a machine with steps has at least {rich_model.CORE} stages')
     CM.__doc__ = __doc__                                    # what --help says
     steps(not x.today)
     return CM.main(rest)

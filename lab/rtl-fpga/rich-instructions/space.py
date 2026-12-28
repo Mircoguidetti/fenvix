@@ -4,8 +4,8 @@
    space.py REPO --lr10 SPACE.txt [--save FILE]           from what the first command saved: the same machines with the memories that lr10 wants, 32,768 words in one core
                                                           out of 4 and none in the others (the first command has 16,384 words in every core), and with a queue of 512 places
 REPO: the repository with the circuit of the lane, this one: it is only read.
-Pieces and the two ways of counting are those of lane-circuit/space.py. Here the core and the lane are the ones made by `circuit.write_machine`: field step, ALU one cycle later,
-program word of 72 bits. Everything else is as in REPO."""
+Pieces and the two ways of counting are those of lane-circuit/space.py. The numbers of 26/12 are of the core and the lane that `circuit.write_machine` made then; since
+28/12 the step is in the circuit of REPO (clock-250/space_step.py)."""
 import argparse
 import multiprocessing
 import os
@@ -60,7 +60,8 @@ def with_the_memories_of_lr10(r, saved, CHIP, S, say):
                     over |= {k for k in CHIP if v[k] > S.ROOM * CHIP[k]}
                     lines.append(f'  {name} way: ' + ', '.join(f'{k} {v[k]:.0f} = {100 * v[k] / CHIP[k]:.1f} %' for k in CHIP))
                 lines.append(f'  above 90 % of {", ".join(sorted(over))}' if over else '  below 90 % of everything')
-                fits.append(not over)
+                if lane and queue == 256:                     # the rule: 306 cores and the lane, the queue that the contract asks
+                    fits.append(not over)
     say(lines)
     return not any(fits)
 

@@ -98,6 +98,7 @@ module fnx4_macchina #(
   logic [31:0] m_addr;
   logic [63:0] m_wd;
   // con HR = 1, prima, un registro vicino a chi chiede: sceglie il core, così il filo lungo fino ai core non porta logica
+  // During the reset every core gets a read, that nobody listens to: it clears the bits 71:64 of a word of program whose other half never came (`high` in fnx4_core.sv)
   logic         d_req, d_we, d_avvio;
   logic [N-1:0] d_core;
   logic [31:0]  d_addr;
@@ -107,8 +108,8 @@ module fnx4_macchina #(
   always_comb for (int n = 0; n < N; n++) va_core[n] = h_req && !h_addr[31] && h_addr[30:20] == 11'(n);
   if (HR != 0) begin : g_porta
     always_ff @(posedge clk) begin
-      d_req <= h_req && !rst; d_avvio <= va_avvio && !rst; d_core <= rst ? '0 : va_core;
-      d_we <= h_we; d_addr <= h_addr; d_wd <= h_wd;
+      d_req <= h_req && !rst; d_avvio <= va_avvio && !rst; d_core <= rst ? '1 : va_core;
+      d_we <= h_we && !rst; d_addr <= h_addr; d_wd <= h_wd;
     end
     (* keep = "true" *) logic r_req, r_we, r_avvio;
     (* keep = "true" *) logic [31:0] r_addr;
@@ -119,7 +120,7 @@ module fnx4_macchina #(
     end
     assign {m_req, m_we, e_avvio, m_addr, m_wd} = {r_req, r_we, r_avvio, r_addr, r_wd};
   end else begin : g_porta
-    assign {d_req, d_we, d_avvio, d_core, d_addr, d_wd} = {h_req, h_we, va_avvio, va_core, h_addr, h_wd};
+    assign {d_req, d_we, d_avvio, d_core, d_addr, d_wd} = {h_req, h_we && !rst, va_avvio, va_core | {N{rst}}, h_addr, h_wd};
     assign {m_req, m_we, e_avvio, m_addr, m_wd} = {d_req, d_we, d_avvio, d_addr, d_wd};
   end
   wire        macch = m_addr[31];
