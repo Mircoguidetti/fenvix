@@ -5,7 +5,7 @@ stima_yosys.py prints only the worst path of each piece. To shorten a piece all 
 
 Usage: python3 paths.py PIECE [--cores N] [--stages L] [--dir FOLDER] [--rows R] [--columns C] [--lane]
     PIECE   collection, delivery, bridge (the whole 2 x 2 CL, the paths that start or end in fnx4_cl.sv), cl (the whole 2 x 2 CL, every class),
-            node (tests/node_top.sv: one node of the torus between two rows of registers, with --columns)
+            node (tests/node_top.sv: one node of the torus between two rows of registers, with --columns), core and lane (one alone, as in the machine with 306 cores)
     --dir   take the files with the same name from FOLDER instead of the common ones (clock-250/rtl)
 After the paths: the worst one with each of the three wire delays, and, for collection and delivery, how many cores one register reaches or gathers without another
 register between: counted on the netlist, from the ports of each core (`cores_touched`).
@@ -24,7 +24,8 @@ import stima_yosys as S  # noqa: E402
 import tempi_yosys as T  # noqa: E402
 
 PIECES = {'collection': ('fnx4_raccolta', '-GN={n} -GDT=2'), 'delivery': ('fnx4_consegna', '-GN={n} -GDT=2'),
-          'node': ('node_top', '-GNX={c} -GX=5 -GY=3'), 'cl': ('fnx_cl', '-GNX=2 -GNY=2 -GL={l}'), 'bridge': ('fnx_cl', '-GNX=2 -GNY=2 -GL={l}')}
+          'node': ('node_top', '-GNX={c} -GX=5 -GY=3'), 'cl': ('fnx_cl', '-GNX=2 -GNY=2 -GL={l}'), 'bridge': ('fnx_cl', '-GNX=2 -GNY=2 -GL={l}'),
+          'core': ('fnx4_core', '-GL={l} -GLANE=306 -GXF=256'), 'lane': ('fnx5_lane', '-GLF=4')}
 
 
 def base(reg):
@@ -151,7 +152,8 @@ if __name__ == '__main__':
     a = p.parse_args()
     check_count()
     net, count, m = netlist(a.piece, a.cores, a.stages, a.dir, a.columns, ' -GLANE=1' * a.lane)
-    print(a.piece, f'{a.columns} columns' if a.piece == 'node' else f'{4 if a.piece in ("bridge", "cl") else a.cores} cores', count)
+    size = f'{a.columns} columns' if a.piece == 'node' else 'alone' if a.piece in ('core', 'lane') else f'{4 if a.piece in ("bridge", "cl") else a.cores} cores'
+    print(a.piece, size, count)
     file = 'fnx4_cl.sv' if a.piece == 'bridge' else ''
     for ns, lv, x, y in rows(net, file=file)[:a.rows]:
         print(f'{ns:5.2f} ns {lv:3d} levels  {x} -> {y}')

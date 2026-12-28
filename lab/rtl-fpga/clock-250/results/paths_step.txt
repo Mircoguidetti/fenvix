@@ -1,0 +1,41 @@
+# paths.py core | lane | cl | cl --lane, --rows 6, 28/12/2026, with the step on a source. ESTIMATED with Yosys: which path is longest, not the clock.
+
+== core
+core alone {'LUT': 1535, 'LUTRAM': 544, 'SRL': 8, 'FF': 624, 'BRAM36': 4.5, 'URAM': 2, 'DSP': 1}
+ 4.08 ns   5 levels  u_alu.B -> st_val
+ 4.08 ns   5 levels  u_alu.A -> st_val
+ 3.99 ns   9 levels  pc -> pc
+ 3.91 ns   4 levels  im_q -> prossima
+ 3.77 ns   6 levels  u_rf.cp2.rd -> u_alu.Cv
+ 3.77 ns   6 levels  u_rf.cp2.rd -> u_alu.B
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 3.48 / 4.08 / 4.99 ns
+
+== lane
+lane alone {'LUT': 20378, 'LUTRAM': 6864, 'SRL': 176, 'FF': 6071, 'BRAM36': 0, 'URAM': 8, 'DSP': 8}
+ 4.48 ns   6 levels  opnd_s -> pr
+ 4.15 ns   8 levels  c1_s -> pr
+ 3.99 ns   9 levels  g_slot[].pc -> g_slot[].pc
+ 3.95 ns   4 levels  g_slot[].word -> r2_other
+ 3.63 ns   8 levels  qr -> opnd
+ 3.63 ns   8 levels  plen -> g_slot[].pc
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 3.78 / 4.48 / 5.18 ns
+
+== cl
+cl 4 cores {'LUT': 18382, 'LUTRAM': 3056, 'SRL': 275, 'FF': 12294, 'BRAM36': 103.0, 'URAM': 8, 'DSP': 4}
+ 4.57 ns   8 levels  u_m.u_m4.g_core[].u_core.u_rf.cp2.rd -> u_m.u_m4.g_core[].u_core.u_alu.Cv
+ 4.57 ns   8 levels  u_m.u_m4.g_core[].u_core.u_rf.cp2.rd -> u_m.u_m4.g_core[].u_core.u_alu.B
+ 4.57 ns   8 levels  u_m.u_m4.g_core[].u_core.u_rf.cp2.rd -> u_m.u_m4.g_core[].u_core.u_alu.A
+ 4.57 ns   8 levels  u_m.u_m4.g_core[].u_core.u_rf.cp0.rd -> u_m.u_m4.g_core[].u_core.u_alu.Cv
+ 4.57 ns   8 levels  u_m.u_m4.g_core[].u_core.u_rf.cp0.rd -> u_m.u_m4.g_core[].u_core.u_alu.B
+ 4.57 ns   8 levels  u_m.u_m4.g_core[].u_core.u_rf.cp0.rd -> u_m.u_m4.g_core[].u_core.u_alu.A
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 3.78 / 4.57 / 5.53 ns
+
+== cl --lane
+cl 4 cores {'LUT': 39201, 'LUTRAM': 9920, 'SRL': 595, 'FF': 19041, 'BRAM36': 103.0, 'URAM': 16, 'DSP': 12}
+ 4.88 ns   7 levels  u_m.u_m4.g_core[].u_core.u_alu.B -> u_m.u_m4.g_core[].u_core.st_val
+ 4.88 ns   7 levels  u_m.u_m4.g_core[].u_core.u_alu.A -> u_m.u_m4.g_core[].u_core.st_val
+ 4.57 ns   8 levels  u_m.u_m4.g_core[].u_core.u_rf.cp2.rd -> u_m.u_m4.g_core[].u_core.u_alu.Cv
+ 4.57 ns   8 levels  u_m.u_m4.g_core[].u_core.u_rf.cp2.rd -> u_m.u_m4.g_core[].u_core.u_alu.B
+ 4.57 ns   8 levels  u_m.u_m4.g_core[].u_core.u_rf.cp2.rd -> u_m.u_m4.g_core[].u_core.u_alu.A
+ 4.55 ns   9 levels  u_m.u_m4.g_lane.u_lane.c1_s -> u_m.u_m4.g_lane.u_lane.pr
+worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 4.08 / 4.88 / 5.68 ns

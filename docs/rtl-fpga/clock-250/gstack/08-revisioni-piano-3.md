@@ -1,0 +1,13 @@
+# Revisioni del codice e dei risultati del piano 3 (28/12/2026)
+
+gstack `review` completa e, in ogni giro, un revisore esterno nuovo: un'altra istanza di Claude che riceve solo i file e la domanda. Codex non è installato. Le scelte sono "decise da Claude, da rivedere".
+
+| Giro | Chi | Critici | Alti | Medi | Bassi | Esito |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | gstack, core, corsia, passo, prove | 0 | 0 | 3 minori | | pulito |
+| 1 | esterno, lo stesso | 0 | 0 | 2 | 1 | pulito |
+
+- **Giro 1, i difetti: nessuno nel circuito, tutti nelle prove e nei testi.** Il circuito apposta lento di `stima_yosys.py --prova-lenti` non era più abbastanza lento; `mailbox_net.py` e `core_alone.py` cercavano righe o parole di prima; una frase del piano sui bit alti lasciati a metà valeva solo con un reset in mezzo. Corretti.
+- **Che cosa ha fatto il revisore esterno del giro 1 per conto suo:** ha dimostrato con un risolutore (induzione) che il passo nuovo dei lotti è uguale a quello di prima, e che 12 guasti su 13 rompono la dimostrazione; con banchi suoi, 120.000 istruzioni del core a 5, 6, 7 e 14 stadi e la corsia: 0 differenze. Non ha guardato le liste lunghe dei guasti, lr10 e lo spazio.
+- **Regola allargata, da rivedere:** `cl-v4-exchange/space.py` chiedeva che i livelli fino alle copie della cassetta fossero uguali a quelli della forma E2; ora chiede al più 3. Yosys sceglie un livello in più o in meno senza che il percorso si allunghi.
+- **Regola allargata, da rivedere:** `lane-circuit/space.py` chiedeva che tutte e due le forme stessero sotto il 90%; ora, come il punto 1 del piano, ne basta una. Con il passo la forma con la cassetta nelle LUT arriva al 90,9% di LUT in uno dei due conti (88,9% nell'altro); quella con la cassetta in Block RAM è all'87,1 e 85,3%.
