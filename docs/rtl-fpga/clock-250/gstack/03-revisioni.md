@@ -1,4 +1,4 @@
-# Revisioni di codice e risultati (gstack `review` completa nei giri 1, 2 e 7; un revisore esterno nuovo in tutti), 26/12/2026
+# Revisioni di codice e risultati (gstack `review` completa nei giri 1, 2, 7, 9, 11 e 12; un revisore esterno nuovo in tutti), 26-28/12/2026
 
 I revisori sono altre istanze di Claude: ricevono solo i file e la domanda. Codex non è installato. Le scelte ai punti di approvazione sono "decise da Claude, da rivedere".
 
@@ -23,6 +23,8 @@ I revisori sono altre istanze di Claude: ricevono solo i file e la domanda. Code
 | 10 | esterno, le correzioni del giro 9 e il conto delle LUT | 0 | 0 | 1 | 5 | pulito |
 | 11 | gstack completa, le correzioni del giro 10, le liste e le corse 12-14 | 0 | 0 | 2 | 4 | pulito |
 | 11 | esterno, lo stesso | 0 | 0 | 3 | 4 | pulito |
+| 12 | gstack completa, le correzioni del giro 11 e la corsa dei 305 guasti | 0 | 1 | 0 | 4 | non pulito |
+| 12 | esterno, lo stesso | 0 | 1 | 2 | 2 | non pulito |
 
 - **Critico del giro 1:** con la parte A sul ramo comune e `small-cl` non aggiornato, una sua sintesi si pagava e il file finale veniva rifiutato. Risolto: `small-cl` è cambiato insieme, con il sì di Mirco.
 - **Alti del giro 2:** un gruppo di prove a 5 stadi non partiva per un conteggio, e il documento lo dava per passato; l'elenco delle prove dopo l'innesto era incompleto. Corretti.
@@ -36,3 +38,5 @@ I revisori sono altre istanze di Claude: ricevono solo i file e la domanda. Code
 - **Trovato dalla corsa 11, non dai revisori:** `lancia.sh` contava circa il 5% di LUT in più di quelle che il circuito nuovo usa. Numeri rifatti in tutte le forme.
 - **Medio del giro 10:** la ricerca dei fili larghi non mostra che il reset `m_rst` arriva agli ultimi registri di raccolta e consegna, due per core. Era così anche nel circuito di prima, e anche prima non lo mostrava. Il circuito non cambia adesso: il reset è già fra i fili da accorciare. Ora è scritto nel programma e in `RISULTATI.md`. Bassi: quattro frasi vecchie o sbagliate nei fogli, corrette. Il quinto, non corretto con il motivo: con la corsia, 14 stadi e 352, 353 o 370 core il comando accetta forme che per Yosys stanno fra il 100,01% e il 100,3% delle LUT. È dentro la tolleranza dichiarata del 2%, e nessuno userebbe una forma sopra il 90%.
 - **Giro 11.** Medi: `stuck.py --merge` non si accorgeva se in un pezzo mancavano delle righe (ora confronta con il conto scritto da ogni pezzo, e `--check` lo prova); le corse 10-14 non erano in `results/github-runs.txt` (ci sono); `f2-exchange-prep/RISULTATI.md` dava per rifatti anche i 305 guasti, che erano ancora in corso, e diceva che il core non era cambiato. Bassi: numeri e nomi vecchi in tre frasi, l'etichetta del limite in `space.py`, i conti delle 13 parti non salvati (`f2-exchange-prep/results/stuck.txt`), il ramo da cui partono le corse. Tutti corretti. I due allentamenti di quel giro, il limite della cassetta in `space.py` e i 24 giri del primo taglio di `stuck.py`, li hanno rimisurati tutti e due i revisori: sono giusti.
+- **Alto del giro 12, trovato da tutti e due:** la corsa 16 doveva rifare le parti 18 e 19 della 15, ma due guasti aggiunti in mezzo alla lista avevano spostato tutte le parti: 22 guasti su 307 non li provava nessuno, e i conti sembravano interi. Rifatti per nome (corsa 17). **Perché non succeda più:** `circuit_faults.py` scrive anche quanti guasti ha la lista intera, quindi parti di liste diverse si riconoscono.
+- **Medi e bassi del giro 12:** `stuck.py --merge` contava i bit ma non le voci "mai scritto" e "non tenuto" (ora sì, e `--check` lo prova); `collect.py` perdeva i lavori dopo il centesimo e poteva svuotare una corsa senza più dati (ora legge tutte le pagine, e se i conti non tornano si ferma senza scrivere); due rimandi al file sbagliato e un elenco di giri vecchio. Tutti corretti.

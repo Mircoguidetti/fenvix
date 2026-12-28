@@ -1,14 +1,12 @@
-# Da dove riprendere (27/12/2026, 14:30)
+# Che cosa manca (28/12/2026)
 
-Fermato da Mirco per oggi. Il lavoro è salvato sul ramo `claude/project-thread-2mzare`, **non ancora su `claude/agenti`**. Nessuna sintesi, nessuna spesa.
+Il lavoro è sul ramo `claude/project-thread-2mzare`, **non su `claude/agenti`**. Nessuna sintesi, nessuna spesa. I risultati sono in `RISULTATI.md`.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato:** quello che dice `RISULTATI.md`. Il circuito non cambia più dalla corsa 11; dopo sono cambiati solo prove, liste e fogli.
-- **NON verificato:** le parti 18 e 19 su 20 di `circuit_faults.py` (corsa GitHub 52065210872); le ultime correzioni non sono ancora state rilette da un revisore.
+- **Verificato:** quello che dice `RISULTATI.md`. Il circuito non cambia dalla corsa 11 (commit 5de344257).
+- **NON verificato:** che questo ramo e il lavoro sui 106 guasti dello scambio (`exchange-hidden-faults`) vadano insieme. Oggi no: il loro controllo si ferma, perché la nostra lista dei guasti che la ripetizione non vede ne ha 3 in più (`f2-exchange-prep/tests/not_shown.txt`).
 
-## Resta da fare, in ordine
-1. Leggere le parti 18 e 19. Se non c'è nessun `UNDECLARED` o `STALE` nuovo, i conti sono 198 visti e 109 non visti su 307: togliere i due "da ricontrollare" e il "da completare" dai fogli (`RISULTATI.md` qui e in `../f2-exchange-prep/`), e scrivere le 20 parti in `lab/rtl-fpga/f2-exchange-prep/results/circuit_faults.txt`.
-2. Rifare `clock-250/github/collect.py` con tutte le corse, compresa 52065210872.
-3. Giro 12: gstack e un revisore esterno nuovo, su quello che è cambiato dopo il commit `6ebe83e57`.
-4. Riempire `@COMUNE@` e `@GIRI@` in `RISULTATI.md`, unire `claude/agenti`, controllare che non ci siano segreti, salvare su `claude/agenti`.
-5. Dire al coordinatore il commit e le note per l'idea 4 (`RISULTATI.md`, punto 5; bozza in `/mnt/project-files/clock-250/idea-4-draft.patch`), poi il risultato a Mirco.
+## Resta da fare
+1. Aspettare che quel lavoro sia chiuso e salvato su `claude/agenti`.
+2. Unire `claude/agenti` in questo ramo. Per i 3 guasti nuovi serve una prova o un motivo anche nella loro lista: un credito perso se la porta non è pronta, e due che cadono nel ramo del codice per `DT` = 1, che il circuito vero non usa (il motivo è in `not_shown.txt`).
+3. Rifare i controlli corti (`make_rtl.py --check`, `clock-250/tests/fault_texts.py`, `stuck.py --check`), cercare segreti nel diff, salvare su `claude/agenti`.
