@@ -1,9 +1,7 @@
 """What takes long and does not depend on the exchange, kept in files: the FPGAs after the front end, and their splits between the cores.
 
 `front.pkl` says from what it was made (the chip, the partition, the options, every source file that can be used, KaHyPar) and the hash of the file of every FPGA.
-Every file is written whole or not at all, and has the hash of what it holds or of what it was made from in its name, so compilations that use the folder together,
-or that are stopped, leave the others' files as they were; `front.pkl` is of the last one. A file that is not the one written is an error, not another chip.
-Nothing is taken away: a folder used for many chips grows.
+When one of those files is not the one written (another compilation used the folder together with this one, or was stopped half way), they are all made again.
 """
 import concurrent.futures as cf
 import hashlib
@@ -51,7 +49,7 @@ def read_part(part):
     with open(name, 'rb') as f:
         data = f.read()
     if _digest(data) != digest:
-        raise CompileError(f'{name} has changed: remove it')
+        raise CompileError(f'{name} has changed: another compilation is using the same folder')
     return pickle.loads(data)
 
 
@@ -117,16 +115,16 @@ def front_end(f, F, o, keep_dead_state=False, partition=None, folder=None, proce
         raise CompileError(str(e)) from None
     out.first, out.exchanged = {n: init for n, (_w, init, _p) in fr.stati.items()}, fr.info['lette']
     out.images, out.derived, out.reads, out.chip = fr.images, fr.derivati, fr.letture, fr.di if fr.images else None
-    out.parts = Parts([q and _write_part(folder, q) for q in fr.fpga] if folder else fr.fpga)
+    out.parts = Parts([q and (f'part{q.p}.pkl', _write(os.path.join(folder, f'part{q.p}.pkl'), q)) for q in fr.fpga] if folder else fr.fpga)
     return out
 
 
-def _write_part(folder, q):
-    """-> (name, hash): the hash is in the name too, so two compilations in the same folder do not write one over the other"""
-    new = os.path.join(folder, f'part{q.p}.{os.getpid()}.tmp')
-    digest = _write(new, q)
-    os.replace(new, os.path.join(folder, f'part{q.p}-{digest}.pkl'))
-    return f'part{q.p}-{digest}.pkl', digest
+def _as_written(folder, part):
+    try:
+        with open(os.path.join(folder, part[0]), 'rb') as f:
+            return _digest(f.read()) == part[1]
+    except FileNotFoundError:
+        return False
 
 
 def read_partition(name, F):
@@ -146,7 +144,7 @@ def saved_front(chip, F, o, keep_dead_state, partition, folder, processes):
             old, front = read(name)
         except Exception:                                   # cut short, or of another version of these classes
             old = None
-        if old != key or not all(os.path.exists(os.path.join(folder, q[0])) for q in front.parts.parts if q):
+        if old != key or not all(_as_written(folder, q) for q in front.parts.parts if q):
             front = None
     if front is None:
         with cf.ProcessPoolExecutor(1, mp_context=multiprocessing.get_context('spawn')) as pool:

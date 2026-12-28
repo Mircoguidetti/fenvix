@@ -674,7 +674,7 @@ def many_memories(*a):
     return V5.copia_privata(os.path.join(lane.LAB, 'compilatore-v4', 'prove.py'), 'proofs_v4').many_memories(*a)
 
 
-MOVED, NO_LANE, LEVEL = 'with instructions moved to cores near', 'without the lane', 'with the memories level'
+MOVED, NO_LANE, LEVEL, LEVEL_NO_LANE = 'with instructions moved to cores near', 'without the lane', 'with the memories level', 'with the memories level and without the lane'
 # chips that were refused before the remedies, with the registers of the real core: circuit, FPGAs, options, how the first FPGA is accepted
 REFUSED = (((dense, 1344, 1340, 4), 1, dict(seeds=(1, 2, 3), exchange=200, L=5), MOVED),
            ((chain, 700), 1, dict(exchange=1, lane=True), MOVED),
@@ -684,7 +684,8 @@ REFUSED = (((dense, 1344, 1340, 4), 1, dict(seeds=(1, 2, 3), exchange=200, L=5),
 # cases of fingerprints.py, with fewer registers: {case: {FPGA: how}}
 SMALL_REFUSED = {77: {0: f'{NO_LANE}, {MOVED}'}, 113: {0: NO_LANE}, 148: {3: MOVED}, 289: {0: f'{NO_LANE}, {MOVED}'}, 494: {2: MOVED, 4: MOVED}, 573: {3: NO_LANE}, 840: {0: MOVED},
                  1069: {0: MOVED}, 1118: {2: MOVED, 3: MOVED}, 1129: {4: MOVED}, 1401: {0: f'{NO_LANE}, {MOVED}', 1: NO_LANE}, 1533: {0: MOVED}, 1687: {0: MOVED},
-                 1876: {0: f'{LEVEL}, {MOVED}'}, 1880: {0: MOVED}, 1925: {1: NO_LANE}}
+                 1876: {0: f'{LEVEL}, {MOVED}'}, 1880: {0: MOVED}, 1925: {1: NO_LANE},
+                 4181: {0: LEVEL}, 4765: {0: LEVEL_NO_LANE}}
 
 
 def remedies_case(n):
@@ -870,15 +871,26 @@ def folder_again(f, F, d, chip, seen):
             raise Different('the sources changed and the folder was used as it was')
     finally:
         work_folder.source_files = sources
-    part = next(q[0] for q in work_folder.read(os.path.join(work, 'front.pkl'))[1].parts.parts if q)
-    with open(os.path.join(work, part), 'r+b') as h:        # and a file that somebody else changed: an error, not another program
+    part, saved = next(q for q in work_folder.read(os.path.join(work, 'front.pkl'))[1].parts.parts if q), work_folder.saved_front
+    with open(os.path.join(work, part[0]), 'r+b') as h:     # and a file that another compilation changed: made again
         h.write(b'x')
     work_folder.source_files = lambda: sources() + files
+    try:
+        same('a folder with a file of another chip', program(name, work), fresh[name])
+    finally:
+        work_folder.source_files = sources
+
+    def changed(*a):                                        # changed while this one was using it: an error, not another program
+        front = saved(*a)
+        with open(os.path.join(work, part[0]), 'r+b') as h:
+            h.write(b'x')
+        return front
+    C.saved_front = changed
     try:
         if 'has changed' not in program(name, work):
             raise Different('a file of the folder was changed and nobody noticed')
     finally:
-        work_folder.source_files = sources
+        C.saved_front = saved
     seen['folders used again after a change'] += 1
 
 
@@ -963,8 +975,8 @@ def spoiled_files(name, chip, d, seen):
     code, said = run()
     if not code or 'memories with a first content in the program' not in said:
         raise Different(f'a program with first contents, and run_chip.py says {said[-300:]}')
-    with contextlib.redirect_stderr(io.StringIO()):
-        same('a compilation that says no', C.main([chip, '--fpgas', '9', '--torus', '1x1', '--exchange', '1', '--out', new]), 1)
+    x = subprocess.run([sys.executable, '-B', os.path.join(lane.HERE, 'compile_multi.py'), chip, '--fpgas', '9', '--torus', '1x1', '--exchange', '1', '--out', new], capture_output=True, text=True)
+    same('a compilation that says no', (x.returncode, x.stderr), (1, 'CompileError: 9 FPGAs: from 1 to 8\n'))
     same('files of the program of before', [x for x in os.listdir(d) if x.startswith('spoiled')], [])
 
 
@@ -1015,7 +1027,7 @@ def files_case(seed):
 
 
 CASES = {'remedies': (remedies_case, len(REFUSED) + len(SMALL_REFUSED)), 'files': (files_case, 12), 'random': (random_case, 2000), 'spoiled': (spoiled_case, 400), 'rules': (rules_case, 3000), 'same': (same_case, 300), 'circuit': (circuit_case, 200)}
-NEEDS = {'remedies': (MOVED, NO_LANE, LEVEL, f'{NO_LANE}, {MOVED}', f'{LEVEL}, {MOVED}'),
+NEEDS = {'remedies': (MOVED, NO_LANE, LEVEL, LEVEL_NO_LANE, f'{NO_LANE}, {MOVED}', f'{LEVEL}, {MOVED}'),
          'random': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
                     'the lane sends to another FPGA', 'a word of another FPGA enters the lane', 'programs with the lane', 'programs without the lane',
                     'pauses with a slower transport', '8 FPGAs', 'one cycle more than the latest makes a pause',

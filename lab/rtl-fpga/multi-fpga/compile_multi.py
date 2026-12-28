@@ -21,6 +21,8 @@ import sys
 import tempfile
 import time
 import types
+import weakref
+from concurrent.futures.process import BrokenProcessPool
 
 import lane
 import compila4
@@ -119,27 +121,28 @@ def _call(a):
             gc.enable()
 
 
+FITS = object()
+
+
 class Team:
     """runs a function on several FPGAs: here, or each one in a process of its own (the graph of an FPGA of a big chip takes gigabytes)"""
 
     def __init__(self, parts, processes):
-        self.parts, self.processes, self.known = parts.parts, processes, {}
+        self.parts, self.processes, self.known = parts.parts, processes, weakref.WeakKeyDictionary()          # {Placed: {question: answer}}
 
     def ask(self, f, o, placed, deadline, *rest):
-        """`f` for every `Placed`, with these deadlines -> {FPGA: answer}. What it said before for the same deadlines of the words of an FPGA is not made again,
-        when it is small: a number, or why not"""
-        out, new = {}, {}
-        for p, x in placed.items():
-            key = f.__name__, id(x), tuple(deadline.get(w, 0) for _i, w in (*x.behind.arriving, *x.behind.leaving))
-            if key in self.known:
-                out[p] = self.known[key][0]
-            else:
-                new[p] = key
-        for (p, key), answer in zip(new.items(), self.run(f, [(p, (o, placed[p], deadline, *rest)) for p in new])):
-            out[p] = answer
-            if answer is None or isinstance(answer, (int, str)):
-                self.known[key] = answer, placed[p]         # `Placed` stays alive, so nobody else has its `id`
-        return {p: out[p] for p in placed}
+        """`f` for every `Placed`, with these deadlines -> {FPGA: answer}. What it said before for the same deadlines of the words of an FPGA is not made again: a number,
+        or why not. Of a finished FPGA, too big to be kept, only that it fits: it is made again when nobody is refused, and is not in the answer otherwise"""
+        keys = {p: (f.__name__, tuple(deadline.get(w, 0) for _i, w in (*x.behind.arriving, *x.behind.leaving))) for p, x in placed.items()}
+        out = {p: self.known[x][keys[p]] for p, x in placed.items() if keys[p] in self.known.setdefault(x, {})}
+        for again in (False, True):
+            if again and any(isinstance(x, str) for x in out.values()):
+                break
+            new = [p for p in placed if (out.get(p) is FITS if again else p not in out)]
+            for p, answer in zip(new, self.run(f, [(p, (o, placed[p], deadline, *rest)) for p in new])):
+                out[p], small = answer, answer is None or isinstance(answer, (int, str))
+                self.known[placed[p]][keys[p]] = answer if small else FITS
+        return {p: out[p] for p in placed if out[p] is not FITS}
 
     def run(self, f, jobs):
         """jobs: [(FPGA, arguments)] -> the answers, in order, as they come"""
@@ -291,7 +294,7 @@ def levels(team, F, o, made, first, refused, tell, ways=None):
             last = build(team, F, o, count, made, first, refused, tell, ways, last)
         except CompileError as e:
             tell(f'{count} levels: {e}')
-            why = why or e
+            why = why or e.with_traceback(None)             # it would keep alive the FPGAs that were finished
             stuck = e.p if stuck is None and isinstance(e, NoSeed) else stuck
             continue
         if best is None or last[-1]['cycles'] < best[-1]['cycles']:
@@ -425,7 +428,7 @@ def main(argv=None):
                 os.makedirs(x.work, exist_ok=True)
             p = compile_chip(x.chip, x.fpgas, o, x.keep_dead_state, x.partition, x.processes, x.work or own, lambda s: print(s, flush=True))
         write_files(x.out, p)
-    except cf.process.BrokenProcessPool:
+    except BrokenProcessPool:
         print('a process of the compiler was stopped, perhaps because the memory was not enough: fewer --processes', file=sys.stderr)
         return 1
     except (CompileError, CheckFailed, lane.search.BrokenCarry, fnx.ErroreFnx, fronte.ErroreFronte, OSError, UnicodeDecodeError) as e:

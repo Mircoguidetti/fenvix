@@ -46,7 +46,7 @@ def suite():
                 return f'{name} {s}: {wrong[:150]}'
     refused = [s for s, x in known.items() if ' refused ' in x]
     down = [s for s, x in known.items() if ' levels ' in x or ' other seeds' in x]
-    for f, *a in ((same, range(12)), (proof, 'remedies', range(5, 21)), (proof, 'rules', range(20)), (same, down[:40]), (same, refused[:20]), (proof, 'spoiled', range(6)), (proof, 'files', range(1)),
+    for f, *a in ((same, range(12)), (proof, 'remedies', range(5, 23)), (proof, 'rules', range(20)), (same, down[:40]), (same, refused[:20]), (proof, 'spoiled', range(6)), (proof, 'files', range(1)),
                   (proof, 'random', range(12)), (proof, 'remedies', range(5)), (same, range(12, 200)), (proof, 'circuit', range(6)), (proof, 'same', range(6)), (same, down[40:]),
                   (proof, 'rules', range(20, 100)), (proof, 'spoiled', range(6, 20)), (proof, 'random', range(12, 50)), (proof, 'files', range(1, 4)), (same, range(200, 500))):
         said = f(*a)
@@ -73,6 +73,8 @@ def attempt(module=None, k=-1):
             return 'never ends'
     if not run.returncode:
         return None
+    if run.returncode < 0:                                  # stopped by the system, not by a proof
+        raise RuntimeError(f'the proofs were stopped by signal {-run.returncode}: is the memory enough?')
     return next((x[8:] for x in run.stdout.splitlines() if x.startswith('NOTICED ')), None) or 'stops: ' + (run.stderr.strip().splitlines() or ['?'])[-1][:150]
 
 
@@ -111,6 +113,9 @@ def main():
         every.update({f'{module} | {n}': (module, k) for k, n in enumerate(m.names)})
     wrong = [f'listed but not in the code: {n}' for n in known if n.split(' | ')[0] in x.modules and n not in every] + [f'without a reason: {n}' for n, why in known.items() if not why]
     todo = [n for n in every if (x.include_listed or n not in known) and (not x.functions or n.split(' | ')[1] in x.functions)]
+    strange = set(x.functions) - {n.split(' | ')[1] for n in every}
+    if strange or not todo[x.part[0]::x.part[1]]:
+        a.error(f'not in these modules: {sorted(strange)}' if strange else 'nothing to try')
     said = attempt()
     if said:
         sys.exit(f'the proofs fail without any change: {said}')

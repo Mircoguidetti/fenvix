@@ -1,4 +1,4 @@
-# The programs of the compiler for more FPGAs do not change (lab/rtl-fpga/multi-fpga/golden.py and github/golden_lr10.txt), and its proofs: free standard machines, at most 4 together.
+# The programs of the compiler for more FPGAs do not change (lab/rtl-fpga/multi-fpga/fingerprints.py and github/golden_lr10.txt), and its proofs: free standard machines, at most 4 together.
 # Starts only when lab/rtl-fpga/multi-fpga/github/checks.txt changes. The chip Verilog has no license: every machine downloads it, only numbers come out.
 name: multi-fpga-checks
 on:

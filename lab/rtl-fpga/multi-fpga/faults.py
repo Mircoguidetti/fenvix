@@ -15,7 +15,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(LAB))
-PROOFS = (('rules', 0, 150), ('same', 0, 20), ('spoiled', 0, 14), ('random', 0, 24), ('circuit', 0, 12), ('random', 24, 60), ('random', 84, 120), ('files', 0, 2), ('remedies', 0, 21))     # until the first that does not pass
+PROOFS = (('rules', 0, 150), ('same', 0, 20), ('spoiled', 0, 14), ('random', 0, 24), ('circuit', 0, 12), ('random', 24, 60), ('random', 84, 120), ('files', 0, 2), ('remedies', 0, 23))     # until the first that does not pass
 M, C, D, E, V, H, W = 'multi_graph.py', 'compile_multi.py', 'deadlines.py', 'emit_multi.py', 'verify_multi.py', 'lane.py', 'work_folder.py'
 N, P, T, R, X = 'lane_choice.py', 'placement.py', 'github/table.py', 'remedies.py', 'fast_multi.py'
 FAULTS = (                                                  # (what is wrong, file, text, its replacement)
@@ -60,12 +60,13 @@ FAULTS = (                                                  # (what is wrong, fi
     ('no instruction is moved', R, "        yield from self._moved('')\n", ""),
     ('the lane stays', R, "if any(x.fast for x in self.placed):", "if False:"),
     ('the memories are arranged as before', R, "place(part, o, seed, level=True)", "place(part, o, seed)"),
+    ('the memories and the lane together', R, "        if self.o.lane:\n", "        if False:\n"),
     ('nothing is moved after the first other placement', R, "            yield from self._moved(name + ', ')\n", ""),
     ('an instruction that leaves the lane is counted there', R, "fast = {k for k in fast if new.core[k] == lane_core}", "fast = set(fast)"),
     ('the other FPGA keeps the placements refused', C, "ways[p].full.append((left[p][0], deadline, x))", "ways[0].full.append((left[p][0], deadline, x))"),
     ('the report does not say what was tried', C, "    if remedied:\n", "    if False:\n"),
     ('an answer for other deadlines', C, "tuple(deadline.get(w, 0) for _i, w in (*x.behind.arriving, *x.behind.leaving))", "None"),
-    ('an answer for other placements', C, "key = f.__name__, id(x), tuple(", "key = f.__name__, p, tuple("),
+    ('an answer to another question', C, "p: (f.__name__, tuple(", "p: (None, tuple("),
     ('inputs that do not have the time to go in', C, "bound <= o.exchange and fits and", "bound <= o.exchange and"),
     ('what the check finds is not looked at', C, "    if errors:\n        raise CheckFailed(f'the program", "    if False:\n        raise CheckFailed(f'the program"),
     ('the files of the program of before stay', C, "        remove_old(x.out)\n", "        pass\n"),
@@ -89,9 +90,10 @@ FAULTS = (                                                  # (what is wrong, fi
     ('a Vcycle longer than the batches need', C, "or found[0]['vcpl'] - short > 1:", "or found[0]['vcpl'] - short > 8:"),
     ('fewer deadlines, and the first program is kept', C, "last[-1]['cycles'] < best[-1]['cycles']", "False"),
     ('nothing says that the host has more to write', C, "if fr.reads and not fr.images:", "if False:"),
-    ('the folder is good for any chip', W, "if old != key or", "if"),
+    ('the folder is good for any chip', W, "if old != key or not", "if not"),
     ('the folder does not look at the sources', W, "_sha(source_files()), F,", "F,"),
     ('a file of the folder can be another one', W, "if _digest(data) != digest:", "if False:"),
+    ('the files of a compilation that was stopped are good', W, "return _digest(f.read()) == part[1]", "return True"),
     ('the folder does not look at the partition', W, "partition and _sha([partition])", "None"),
     ('the folder does not look at the state to keep', W, "F, keep_dead_state, *own]", "F, *own]"),
     ('the folder does not look at the cores', W, "own = [] if partition else [o.NX * o.NY, o.every]", "own = []"),
