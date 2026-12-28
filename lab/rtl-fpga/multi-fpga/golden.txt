@@ -1,0 +1,2000 @@
+0 program 0b8501d54e2b5295 252 cycles
+1 program 9e766e7315f6ad2e 348 cycles
+2 program 4032c2caeda140a0 73 cycles
+3 program 9d6bf75df51726ad 255 cycles
+4 program 5fa87c5fe338fdf8 127 cycles
+5 program 89b316a20318ee06 46 cycles
+6 program c96f837fe5dd60f9 162 cycles
+7 refused cf427f68da711225 FPGA 0: no seed fits: ['FPGA 0, seed 5: CompileError: registers: core 0 needs (43, 17, 0) 
+8 program 1917f1170cc54c9f 46 cycles
+9 program 49061c2898f780bd 90 cycles
+10 program d0d10d26845e8385 67 cycles
+11 program c74a8cfbc8ccc6a2 26 cycles
+12 program 97569e5c1703cb90 65 cycles
+13 program 7f4833417b51722e 69 cycles
+14 program fa4d70e03ef21d9a 188 cycles
+15 program 39a77192a13113d5 82 cycles
+16 refused 8386186645a24874 FPGA 1: no seed fits: ['FPGA 1, seed 3: CompileError: registers: core 0 needs (2, 6, 1) (p
+17 program 774d9c0d1df155a6 84 cycles
+18 program 42d5b4c09ffc27f5 283 cycles
+19 program dbe259a1f2db7c14 30 cycles
+20 program 4f02fc3b778c45c4 214 cycles
+21 program 951ec6c8e121695e 101 cycles
+22 program 75530cbf53786634 78 cycles
+23 program cb0ceeaf16eea803 25 cycles
+24 program ea001d3775c27b5c 42 cycles
+25 program c534b730fcea65bc 46 cycles
+26 program 3be94a694970aeed 319 cycles
+27 program 7fd625417c2dc6f5 41 cycles
+28 refused 0ac84124e47f3d24 FPGA 0: no seed fits: ['FPGA 0, seed 5: CompileError: registers: core 0 needs (6, 9, 1) (p
+29 program e0feb3c80587984d 80 cycles
+30 program a849fc5aa50e3974 116 cycles
+31 program 94b16987d89dc8f6 73 cycles
+32 program 6736fb70378f8a37 53 cycles
+33 program d84898f7e13c0502 301 cycles
+34 program 7f1436689ff98dd7 219 cycles
+35 program 87b83e1bd728edc5 46 cycles
+36 program 337cb489cb7fc350 101 cycles
+37 program f86d63478147ffc3 95 cycles
+38 program 5e2cd01c74f9f4ab 64 cycles
+39 program 4db94dacf08526cb 26 cycles
+40 program 3d85e047238c0536 212 cycles
+41 program da63b620af808aa4 205 cycles
+42 program 75962928817197c4 126 cycles
+43 program 7616515c774ae6d6 87 cycles
+44 program 6228f3d88ec10491 77 cycles
+45 program 433e23e0cd7f69dc 29 cycles
+46 refused bc48e5d9f30b6a09 FPGA 0: no seed fits: ['FPGA 0, seed 5: CompileError: registers: core 0 needs (6, 4, 4) (p
+47 refused 1dc514647df737eb FPGA 1: no seed fits: ['seed 1: GraphError: 375 input words are needed, and the cores have
+48 program 3a481fe343b7bde7 451 cycles
+49 program 556753c63317b38c 77 cycles
+50 program b025904201f70eb3 297 cycles
+51 program a8724f3f263a4bec 254 cycles
+52 refused 38dd1f1732214d7b FPGA 3: no seed fits: ['FPGA 3, seed 3: CompileError: registers: core 2 needs (5, 8, 2) (p
+53 program 3f1cd152dc91f4c7 45 cycles
+54 program 1e8afc7b99b9272f 206 cycles
+55 program e1de8d3b6c4fd1a9 287 cycles
+56 program 3c3c091f7d7b4423 547 cycles
+57 program 48be452bc5be9de1 84 cycles
+58 program 095b6f8432ad5a4c 92 cycles
+59 program 4f2cd0658a05ec0b 67 cycles
+60 program 4b6f5a103caac16b 162 cycles
+61 program 148b6bec206d5f00 334 cycles
+62 program 6ad6928e373b4cb6 20 cycles
+63 program 97aa7c9bd4c6cfaf 28 cycles
+64 program 8cdfc46d11438ad0 86 cycles
+65 program 5ed95307cfa36bde 213 cycles
+66 program d9d1c45804f81661 246 cycles
+67 program c9715a66968e08d3 63 cycles
+68 program 2c01444f1b9da5c0 227 cycles
+69 program e0d1b20b35d7e23e 29 cycles
+70 program 0c97a8120a1a0870 130 cycles
+71 program 335bf7b7697a2cd4 59 cycles
+72 refused 3f6e15d7e061390e FPGA 1: no seed fits: ['FPGA 1, seed 5: CompileError: registers: core 0 needs (4, 8, 2) (p
+73 program 0dec50f471863418 473 cycles
+74 program bac53652a747cfab 229 cycles
+75 program b9e9f5cce2f3b3d5 23 cycles
+76 program e88e37a95784494a 81 cycles
+77 refused 36c1a08b1bbe1180 FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 0 needs (5, 4, 1) (p
+78 program 3b90243182dc547b 88 cycles
+79 program 81bd2b248a1582d4 265 cycles
+80 program ebcf634263a92b4d 96 cycles
+81 program 6f1e2f38c292b519 37 cycles
+82 program 19ab32f1ff2bdcaa 92 cycles
+83 program ffa8bb5cfd8cd0e0 79 cycles
+84 program e7de3a2f7a63c39e 350 cycles
+85 program 5312712ba9833c32 115 cycles
+86 program 4a75729f331aef27 74 cycles
+87 refused 54b1ae533136d33b FPGA 0: no seed fits: ['seed 3: GraphError: 394 input words are needed, and the cores have
+88 program 9bf6764776af7010 568 cycles
+89 program c30d89561c6787a6 66 cycles
+90 program a87529d72d6d994a 113 cycles
+91 program e7dbdb45626ab108 53 cycles
+92 refused d8c2d4afc6311059 FPGA 5: no seed fits: ['FPGA 5, seed 1: CompileError: registers: core 8 needs (0, 7, 1) (p
+93 program 71f1b830b0e50c3a 33 cycles
+94 program 81fcc9da7ce23691 75 cycles
+95 program 4206369a9ed3a6ce 89 cycles
+96 refused 7e19bf3f8b238f1d FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (2, 5, 2) (p
+97 program 4e3c4a6c36449277 57 cycles
+98 program 7829357dc4d0e851 447 cycles
+99 program 3ee2e76defa28b54 51 cycles
+100 program e0dda3aa85987769 190 cycles, other seeds
+101 program 52a1ba6290523afd 446 cycles
+102 program 666ac8cc60d83b0f 191 cycles
+103 program 3ded20a2b9c76d1a 50 cycles
+104 program 49d90c4c831a3749 133 cycles
+105 program 96e9ca1050793d5d 125 cycles
+106 program 5b02222714da2360 123 cycles
+107 program bd46fb4536b37eac 296 cycles
+108 program e0db52c03464515e 132 cycles
+109 program 82d107c6990a3713 78 cycles
+110 program b1b9f8585de45dd1 359 cycles
+111 program 827d7941f84654ca 250 cycles
+112 program 078d25bfe4858527 273 cycles
+113 refused 9fc2a35446d89c70 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 0 needs (4, 4, 2) (p
+114 program 2dd76f95918ef17f 230 cycles
+115 program c8f6a59437c43a91 254 cycles
+116 program 71ec0c920f76962f 124 cycles
+117 program 944dcfdfefd14b90 41 cycles
+118 program d8a1846e7bb73ba0 243 cycles
+119 program 8af3ef2169b1db39 82 cycles
+120 program ffdd1b84f38b6470 82 cycles
+121 program 0170e051a484455f 105 cycles
+122 program a28332dd1e8bbc86 216 cycles
+123 program c8c271a3dfaf8e2c 49 cycles
+124 program b1085b9c25fecfda 124 cycles
+125 program 67fe190f21e1b59b 57 cycles
+126 program 053eca1f6a7734d3 90 cycles
+127 program 0321bd8557e8eb6d 1191 cycles
+128 program 2f55fc3d4b51e229 203 cycles
+129 program 48dfdf62053b5c9b 203 cycles
+130 program 32177375279bdaf0 120 cycles
+131 program d91dc9ff3cca84af 33 cycles
+132 program 657709e2d49c85dd 545 cycles
+133 program 4243010c49e83a6f 84 cycles
+134 program d7128c218b60c4b4 75 cycles
+135 program 576a540262820b77 75 cycles
+136 program 7abf763c654d4a9c 176 cycles
+137 program 12fb4c7a04714a7d 91 cycles
+138 program 4f7a89ad82ea2674 100 cycles
+139 program 90f0e42e67686f10 60 cycles
+140 program 4b180b97b317307c 128 cycles
+141 program 517e49ad776e4028 57 cycles
+142 program bec6f1521e77a3b5 287 cycles
+143 program f76ade0e5a64869f 51 cycles
+144 program 8b80f5fe4fc4f725 213 cycles
+145 program fa43c2c4fcb804f4 48 cycles
+146 program 3c281163c04e3d64 141 cycles
+147 program fb99d3e8f40918c2 37 cycles
+148 refused 9ba9be0b906c21f5 FPGA 3: no seed fits: ['FPGA 3, seed 1: CompileError: registers: core 0 needs (4, 5, 2) (p
+149 program 1a71fc9da4e252b8 339 cycles
+150 program 7b5b42bf5e5984c4 183 cycles
+151 program c434ce040e19b018 48 cycles
+152 program 5efd181a1aa2d5fe 142 cycles
+153 program 1d6b6dfa27cea713 88 cycles
+154 program da8b93307176253e 197 cycles
+155 program e0409aca24cad433 16 cycles
+156 program 8a233cb5a5fce522 193 cycles, other seeds, fewer levels for the registers
+157 program 5fd5516498ae9b65 210 cycles
+158 program 7922e3cb6b92ca8a 56 cycles
+159 program 17822c53d0352bd9 20 cycles
+160 program c42717ffaf5e3392 141 cycles
+161 program 95abc23be476ae2c 56 cycles
+162 program 7ba1094294ee3a8f 121 cycles
+163 program f840586b63089aee 113 cycles
+164 program 8b539fd6698f85d0 425 cycles
+165 program 4d1e67f1deae5c86 59 cycles
+166 program 24f03d8a9f5eaabd 233 cycles
+167 program cd85d9c89892ff7e 427 cycles
+168 program f2f80c499169abf6 34 cycles
+169 program e8ad59156a535451 52 cycles
+170 program e20d5c0612b64f67 191 cycles
+171 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+172 refused 1e79e3618ce74a66 FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 4 needs (6, 6, 0) (p
+173 program a51362a73fb20f48 215 cycles
+174 program ac796c564378036d 83 cycles
+175 program fabc1d2f37922b9b 26 cycles
+176 program e277096fcefd688f 149 cycles
+177 program 6a5f047d877dd27f 438 cycles
+178 program 44eaa72e83b732b0 157 cycles
+179 program 2339e72a07b5c612 33 cycles
+180 refused 98427a9a21bf9bd4 FPGA 1: no seed fits: ['FPGA 1, seed 2: CompileError: registers: core 0 needs (6, 4, 1) (p
+181 program 71b11af612f815d8 246 cycles
+182 program abad1dddf5bc8ec7 133 cycles
+183 program 690a3e38710d972c 54 cycles
+184 program 4f4c80771891b6fb 100 cycles
+185 program 014874102467c41a 43 cycles
+186 program 76649979a2ad3891 283 cycles
+187 program 189361f867c3d265 37 cycles
+188 program e37670724bf3b7de 93 cycles
+189 program 499808e2e36f91ca 178 cycles
+190 program 202eaf927ff5ca1b 150 cycles
+191 program 1bd68f7be650a37c 203 cycles
+192 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+193 refused fb396708c797938a FPGA 1: no seed fits: ['FPGA 1, seed 1: CompileError: registers: core 1 needs (3, 4, 1) (p
+194 program 6d7c8363d32fc50c 268 cycles
+195 program a559aa053df22ed6 25 cycles
+196 program 2fb78065dca5c5a9 473 cycles
+197 program 000644e4705a2a99 198 cycles
+198 program babbe7450ff460a2 34 cycles
+199 program 719fa137892fb55c 48 cycles
+200 program 001726b058e35d7f 119 cycles
+201 program 3cc5afa71d7a95f0 108 cycles
+202 program bdd5695123149c04 164 cycles
+203 program 27386aa49f4c9269 41 cycles
+204 program aaf7a93e4e061f33 157 cycles
+205 program 3d9c736634ca6f1a 29 cycles
+206 program c24614a6826556f9 106 cycles
+207 program a8035aaf2e2ea2d5 329 cycles
+208 refused 9954e161e80e3cfd FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 0 needs (9, 7, 2) (p
+209 program 3e28a3ba5b1e362a 75 cycles
+210 program b5838652f9eff256 321 cycles
+211 program 310ae2cdd563d5ee 67 cycles
+212 program 6642bf5c822f5ac6 120 cycles
+213 program 6130065bfc4a1f42 181 cycles
+214 refused c4d850021414fad4 FPGA 4: no seed fits: ['FPGA 4, seed 4: CompileError: registers: core 0 needs (8, 5, 0) (p
+215 program c84309a3c054af39 48 cycles
+216 program 4f6d557f88bd7b6d 80 cycles
+217 program b966d961dec0ac6e 33 cycles
+218 program 782381aca4d0a246 497 cycles
+219 program 1e88289281c398ae 253 cycles
+220 program f8c3d07f8f545ea3 57 cycles
+221 program 22dc7c8f9c1540a6 332 cycles
+222 program 1fe6ed15575cee00 111 cycles
+223 program 6ab28ef9e2152cad 20 cycles
+224 program a4a256b97d6e560c 337 cycles
+225 program 4497db6fea45b49b 475 cycles
+226 program e975e98a793df02d 88 cycles
+227 program 53edf28d74dbe610 57 cycles
+228 program f72b021807a19c8f 32 cycles
+229 program c9c5b4472818bd1a 219 cycles
+230 program aaeb1239e55689e5 109 cycles
+231 program c663a1a7a41cffea 41 cycles
+232 refused 74efb237a579a6a5 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (3, 5, 0) (p
+233 program 3be9251289fed58d 126 cycles
+234 program 0adef6c1a05d34a2 130 cycles
+235 program cddfdac1becfad71 245 cycles
+236 program a6ffbcc49f172640 114 cycles
+237 program d058ae5fd4745242 117 cycles
+238 program dcb6b9380685b59e 52 cycles
+239 program d1184f231b54afbe 33 cycles
+240 refused 5bd20b097ab8ca8c FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 0 needs (4, 9, 1) (p
+241 program 3143f4fa291d6bc3 170 cycles
+242 program 9030f37696948138 102 cycles
+243 program e2b4e9e04b928164 61 cycles
+244 program a33722a01bb33581 293 cycles
+245 program b1884f8fb2cf68ca 77 cycles
+246 program 5702cde4d4dfd5aa 203 cycles
+247 refused 4eea826890359414 FPGA 0: no seed fits: ['FPGA 0, seed 5: CompileError: registers: core 0 needs (162, 9, 0) 
+248 program 109d9bd27872e4dd 242 cycles
+249 program 16e2a08f5672daea 55 cycles
+250 program ced531e848fc75f4 60 cycles
+251 program 5a41439e49d8147e 37 cycles
+252 program 33c6ede413acadfa 517 cycles
+253 refused 63897fc0a0d8aa72 FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 0 needs (9, 5, 5) (p
+254 program 269e68a383f9c66c 68 cycles
+255 program 80391384bfb87cb2 43 cycles
+256 refused e77e17741184adcf FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 0 needs (5, 5, 2) (p
+257 program d9c1ee9340060db0 68 cycles
+258 program d01ea00fc96a2847 87 cycles
+259 program acc020e7c3bfd40c 78 cycles
+260 program 9049807c4459fade 214 cycles
+261 program 822339100aad20af 71 cycles
+262 program 0cca5613390561a2 138 cycles
+263 program d96db29e8a7bdd26 55 cycles
+264 program ced9c2d420b861d6 169 cycles
+265 program 5e1230577b68be86 44 cycles
+266 program aba92376cc1244bc 61 cycles
+267 program 4e3d75bbe9bc7437 30 cycles
+268 refused 68ed0535070caec9 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (2, 7, 1) (p
+269 program 7a03c7109a11b6ba 68 cycles
+270 program 441b348315e0f03f 125 cycles
+271 program 2838ca4a23f41c25 41 cycles
+272 program 326a826a9f32cd05 473 cycles
+273 refused a847597a110fd485 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (5, 7, 2) (p
+274 program 57e1ad9f4964e8a3 253 cycles
+275 program 079a7102af01d52d 262 cycles
+276 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+277 program 6764d7c3d67b885b 205 cycles
+278 program 6fd798cdc686378e 216 cycles
+279 program 8930c7381a4347dc 70 cycles
+280 program 77ff7cf9e764c833 134 cycles
+281 program 69014099867a4179 43 cycles
+282 program 6f84a817868b19d9 187 cycles
+283 program 8f0e0cb396e33d09 29 cycles
+284 program 7a6d294cadfc173f 106 cycles
+285 program 211b5cf1d617c6f5 57 cycles
+286 program cb7fc9f8ea48f3f0 117 cycles
+287 program ce652e4e73b71065 217 cycles
+288 program 73a65604bcbf0890 305 cycles
+289 refused c0ffeb42a8489a91 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 1 needs (5, 6, 0) (p
+290 program 906a6b24672a8577 249 cycles
+291 program 752137012e80c5c3 89 cycles
+292 program 847ad18b8797cf8c 73 cycles
+293 program 5d07af03f88d1a0a 175 cycles
+294 program 858ca7c837c0c02a 113 cycles
+295 program a2dd99e2492d10c1 305 cycles
+296 program f6418e882f2eb118 577 cycles
+297 program 6543b5eb9d96dd58 80 cycles
+298 program d8668c68dc635f98 78 cycles
+299 program 50218438a7927eed 103 cycles
+300 program dc9c5104c316518e 125 cycles
+301 program 4216f7e24ae47b6a 91 cycles
+302 program d545135231de70b3 64 cycles
+303 program f9a3c28f3b88693d 99 cycles
+304 program 8e714f24019b92c6 203 cycles
+305 program ddabc7aac08c3970 157 cycles
+306 program d09966ff21bbc0dc 27 cycles
+307 program 65585ecc93010775 84 cycles
+308 program 2c779e48dc012109 598 cycles
+309 program 33eac8d29dce7a43 444 cycles
+310 program d9eac81437b03a5d 253 cycles
+311 program 5c379c748bd6da03 204 cycles
+312 program 6306bdbf544d5f36 82 cycles
+313 refused 6044ebb8076628ae FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 4 needs (6, 5, 3) (p
+314 program f0b9daa6078522eb 390 cycles
+315 program a678aebc4916da85 60 cycles
+316 program a4a6421596db4ae0 261 cycles
+317 program ef784ea712fd039e 40 cycles
+318 program 43408ab6abbf31f5 158 cycles
+319 program f28a9630f521053c 258 cycles
+320 program 64e653bcdf2e0fac 253 cycles
+321 program 5c340933549dd6b3 178 cycles
+322 program 86b435700825774f 92 cycles
+323 program c3a21c70ae3207c9 38 cycles
+324 program a1499967ffa73a20 358 cycles
+325 program 429d7d9b89dc4ce7 91 cycles
+326 program cfc6c373cd965161 124 cycles
+327 program 33e317c2de813d23 270 cycles
+328 program c066a898f1cd36f2 202 cycles
+329 program 1f541e341728d9f5 128 cycles
+330 program 71fc356a5568a27d 203 cycles
+331 program 7f52c3ab3e24da2e 52 cycles
+332 program 27c80bd873e09c45 286 cycles
+333 refused 2869ec5845120040 FPGA 1: no seed fits: ['FPGA 1, seed 1: CompileError: registers: core 1 needs (3, 5, 1) (p
+334 program 1f53c61e2415fc27 170 cycles
+335 program 3ec420c88593d9f5 29 cycles
+336 program ddbf9371b1ef9eab 423 cycles
+337 program 06d8cd6f69914011 49 cycles
+338 program 5b8655d13725d094 203 cycles
+339 program f99d25a61d9622a3 97 cycles
+340 program 0eb7bd27b88c255a 106 cycles
+341 program a34b2d75982b7ee1 46 cycles
+342 program 3289be806f5efd09 190 cycles
+343 program 28e132d44d5df87f 120 cycles
+344 program 345e36c02d3f19b9 118 cycles
+345 program e8f09050c2f7ac24 192 cycles
+346 program 58d25266c6dae26d 58 cycles
+347 program b1baa0fa8991fe79 84 cycles
+348 program a6d994fa70bac930 144 cycles
+349 program b0aaf971e86ecb61 74 cycles
+350 program 0768f5fe2fa57cab 212 cycles
+351 program 55dad677acd66ab5 43 cycles
+352 program b8c0a81b6e77997d 216 cycles
+353 program 2092e169dd843490 335 cycles
+354 program e9bf181fa5b9b22f 95 cycles
+355 program 3f1c947909c6dbb3 257 cycles
+356 program b514c5f8f1183ae2 155 cycles
+357 refused d29ea13639a28672 FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 0 needs (17, 6, 4) (
+358 program f6f798f1f3d41691 595 cycles
+359 program 9c473943ff8048c7 50 cycles
+360 program a7b55b3a35b66803 508 cycles
+361 program 3e96b5d771f14241 144 cycles
+362 program ee22d43e5f717770 72 cycles
+363 program 35230ed511653322 203 cycles
+364 program a45eb727dc03c4f7 311 cycles
+365 program ef44236416d09bed 87 cycles
+366 program 2c71622ff8935817 343 cycles
+367 program 220939384bac6c07 276 cycles
+368 program 5df8768b2f93c32e 232 cycles
+369 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+370 program 7dd4a7514b9285a7 243 cycles
+371 program faf08ee34583c9d7 204 cycles
+372 refused 9e67a4644d2a122e FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (15, 8, 2) (
+373 refused f7ff60b79dc4ec5a FPGA 1: no seed fits: ['FPGA 1, seed 4: CompileError: registers: core 1 needs (8, 10, 0) (
+374 program e186d7a053fc952f 438 cycles, other seeds
+375 program cac3438e3b2ad974 296 cycles
+376 program 53d06d34fb9f3b54 312 cycles
+377 program f0ebcb2b82fb1141 83 cycles
+378 program 7dd49dc566aaa99d 101 cycles
+379 program d08013b57598206a 45 cycles
+380 program 1279619788d9aeca 122 cycles
+381 program 5eb01a90bcda147a 210 cycles
+382 program f51495ef8dde5f87 149 cycles
+383 program 75b05923ad1a885b 130 cycles
+384 program 5a81ea957bda59aa 138 cycles
+385 program 10b3f7663f323f50 36 cycles
+386 refused f7c20c450ab25470 FPGA 6: no seed fits: ['FPGA 6, seed 4: CompileError: registers: core 0 needs (9, 6, 2) (p
+387 program 83fe2b841bdf111b 36 cycles
+388 program af5e48daed627ad0 194 cycles
+389 program 92a7ed9bf9d7a05e 145 cycles
+390 program 53314d2ecce2944a 79 cycles
+391 program c76b242b23d3ad4c 80 cycles
+392 program 6e364afc92568533 265 cycles
+393 program 4c1257851c54746b 203 cycles
+394 program 844acf54e6122198 90 cycles
+395 program 7c4db1c18dc83d72 43 cycles
+396 program 955e79dfbb05aa4b 120 cycles
+397 program b7604859dc863726 36 cycles
+398 program 73f4f254f3a0ba4a 348 cycles
+399 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+400 program 72c382d7966736c9 445 cycles
+401 program ad3f34c4dbc75ef2 213 cycles
+402 program ce2f7f803c379567 196 cycles
+403 program d9e7e19008575f91 105 cycles
+404 program 8932643d8d9348ce 100 cycles
+405 program 034f213c7523b795 203 cycles
+406 program 3e71d747cdfd74cf 209 cycles
+407 program b6abc329d247acff 293 cycles
+408 program 91a5c43520d54641 52 cycles
+409 program 9891403e71572a5d 466 cycles
+410 program c2c71e06526407d3 655 cycles
+411 program 88a51c8eff75f738 72 cycles
+412 program 67561c795d7e5e32 190 cycles
+413 program 0619e5ce05f99f49 458 cycles
+414 program 7be1d2159aa343ac 141 cycles
+415 program a43e9c787746c637 81 cycles
+416 program 2bd50076b89707bb 342 cycles
+417 refused 833f363890223a59 FPGA 1: no seed fits: ['FPGA 1, seed 4: CompileError: registers: core 0 needs (3, 7, 0) (p
+418 program 309b46e7352f474a 283 cycles
+419 program d315b4038ac311df 252 cycles
+420 program 85a4beda5cd3d1d5 278 cycles
+421 program c6caaa7bbe383430 486 cycles
+422 program e18ce09929a12024 89 cycles
+423 program a339c670fca94266 44 cycles
+424 program 547f242ec91126b0 170 cycles
+425 program 4cb244125828a940 354 cycles
+426 program 597eee6d3df56abb 432 cycles
+427 program 5dc316941da4652e 23 cycles
+428 program 5ddf8cd197719215 158 cycles
+429 program 4125b166221acbc7 80 cycles
+430 program c8f3145e853e5220 72 cycles
+431 program 3b76b521e27728e8 43 cycles
+432 program ce41894093627df2 44 cycles
+433 program 8962d89b1ff0ccc7 110 cycles
+434 program 877433d457ef4f25 86 cycles
+435 program 69441afb8c676e26 67 cycles
+436 refused 83acb268d43f0c81 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (3, 5, 1) (p
+437 program 29b2bf5e1662e4e9 186 cycles
+438 program 4db83a8bf6e52b49 204 cycles
+439 program f30ba7f30e595088 25 cycles
+440 program a1cb49c70dcd1e24 149 cycles
+441 program db54c61a38038fc3 30 cycles
+442 program 4205feb15d7ee6ce 89 cycles
+443 program e7b2b92137fb2bdb 323 cycles
+444 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+445 program a55c3be0ebddd702 114 cycles
+446 program 71feaf33c1ab9fe6 54 cycles
+447 program e130dfffb00fc8b4 356 cycles
+448 program 5244c5bc09e52fd8 116 cycles
+449 program f34e4ebed41c0637 87 cycles
+450 program 4c33511cc5f94edb 117 cycles
+451 program 9aa9c6446b6bee5d 97 cycles
+452 program 04a9ba630cfbf1b1 71 cycles
+453 program 322ae293eb689108 64 cycles
+454 program c9f57452ad2452d8 120 cycles
+455 program c08691e1a57cde62 232 cycles
+456 program f64cec69373e2e8a 79 cycles
+457 program cd0abf35b8046241 94 cycles
+458 program 5ae0ba26548767dd 196 cycles
+459 program b078e0ce14a7b633 56 cycles
+460 program 9e5ebaa8a00e8014 96 cycles
+461 program ad7487b5eae1088a 45 cycles
+462 program cb87b9a856576456 106 cycles
+463 program fda03cdbf39fc8be 65 cycles
+464 program 46a45c3084d6a3ee 169 cycles
+465 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+466 program 2e1c91ef617696a9 114 cycles
+467 program 50da77c0b40bd764 45 cycles
+468 program e913437b8d059376 405 cycles
+469 refused 589338f9d3c32a13 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (12, 7, 0) (
+470 program d097ca3b7ac4ae72 132 cycles
+471 program 64868f04e9f9c28c 81 cycles
+472 refused 31c7844341c04dfc FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 0 needs (2, 8, 0) (p
+473 program 83a38ad4a11a8cbb 431 cycles
+474 program 9ea7974c5b4d64f4 65 cycles
+475 program 7872aad86d5fa077 23 cycles
+476 refused 85e0ef517fa49ac1 FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 1 needs (5, 4, 1) (p
+477 program 0dddea9a53076625 441 cycles
+478 program 043d27ed2c568994 62 cycles
+479 program 401652e38d839771 27 cycles
+480 program 5fe2ed8f717e0bb5 93 cycles
+481 program 4440a5f39aa3473e 99 cycles
+482 program 691d8222c8b8ddcb 483 cycles
+483 program 0f9ab99ae5cce43a 431 cycles
+484 program b1a38dc2a7a10323 114 cycles
+485 program 7ebb26cd82a3591b 55 cycles
+486 program 7b59497c43272adc 139 cycles
+487 program a52310d71d55aece 318 cycles
+488 program d7294e926446d559 162 cycles
+489 program ea1e23e568f596af 107 cycles
+490 program cf9d2ca6c5e5aadf 356 cycles
+491 program 875819589660e089 54 cycles
+492 program be79bd6b5fcd54f6 390 cycles
+493 program 73d7e4ca672f0b13 70 cycles
+494 refused f5d1054858679618 FPGA 2: no seed fits: ['FPGA 2, seed 2: CompileError: registers: core 0 needs (6, 4, 3) (p
+495 program b27e013f9388b4ce 67 cycles
+496 refused d1e965120356694e FPGA 2: no seed fits: ['FPGA 2, seed 3: CompileError: registers: core 3 needs (2, 5, 2) (p
+497 program 637e34e96e8a1bcd 431 cycles
+498 program bab82770948ccbca 87 cycles
+499 program e976c44eda54df4d 224 cycles
+500 refused 1427620d7623a423 FPGA 0: no seed fits: ['FPGA 0, seed 5: CompileError: registers: core 0 needs (6, 5, 2) (p
+501 program 5a768e935769053f 33 cycles
+502 refused 4823cea695c9df46 FPGA 1: no seed fits: ['FPGA 1, seed 2: CompileError: registers: core 1 needs (3, 4, 1) (p
+503 program fb4af0e0b67fdcf7 258 cycles
+504 program 32e2651a57103e84 386 cycles
+505 program 1eb4bd31b1f78bad 368 cycles
+506 program c8ae68c6da62aa5e 177 cycles
+507 program 28b244c4f331df98 38 cycles
+508 program c5f6d46eb55ba03e 79 cycles
+509 program 2e235b5bd6c61f71 110 cycles
+510 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+511 program 7d7a5773ce9f7717 77 cycles
+512 program 33ab7eda49e386ab 205 cycles
+513 program 582d3c95a73607ed 303 cycles
+514 program 80af4c1f304a7175 320 cycles
+515 program a291134f2ae256c5 23 cycles
+516 program 7737836e83319e30 229 cycles
+517 program f12b2d68012b0732 76 cycles
+518 program 63c9e433b3d4acae 198 cycles
+519 program f49058f82e8d1590 29 cycles
+520 refused 76d8833f60dd714f FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 0 needs (4, 7, 2) (p
+521 program ca7264e0e3ce3e64 72 cycles
+522 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+523 program ccb60759e04a1874 59 cycles
+524 refused fb68c60df0015bee FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 0 needs (0, 5, 0) (p
+525 program 90bd4c9f71a7598c 72 cycles
+526 program 3b276780efac57d5 454 cycles
+527 refused 3241109f7c634f97 FPGA 0: no seed fits: ['FPGA 0, seed 5: CompileError: registers: core 1 needs (118, 10, 0)
+528 program b3c499c7e2abf3c5 229 cycles
+529 program b31fde7099ce3ea6 463 cycles
+530 program 1c0e45ce54e2ed85 118 cycles
+531 program e1a0f0521ac4fa66 205 cycles
+532 program 89fec6bcf09b691e 132 cycles
+533 program efc8840a30a51e5c 73 cycles
+534 program 2eff06ab312d5f6b 153 cycles
+535 program 59b02d3cdfb1e2fc 205 cycles
+536 program 673274b1c597ff5d 253 cycles
+537 program 12bdab76f4405311 63 cycles
+538 program f8b650e4dad01d30 142 cycles
+539 program 774f44d1589d0c67 53 cycles
+540 program 737991e15e44b75f 208 cycles
+541 program 34067fb763e02e7d 237 cycles
+542 program c15181aecd390a01 390 cycles
+543 program b6daea75cfdbc9e8 78 cycles
+544 program 4cd2b8c661009452 114 cycles
+545 program 70e5a88677c6ee49 97 cycles
+546 program e965914b5b50357e 224 cycles
+547 program 8134097e67c6d13c 32 cycles
+548 program 7232cf3ef5f1ebd6 199 cycles
+549 program 0952af8c9d7036c5 71 cycles
+550 program a64db0cd041f5e21 226 cycles
+551 program 167d82db3b87e0a5 55 cycles
+552 program 0803971a47a8da8e 357 cycles
+553 program b833e6bb99ab315a 58 cycles
+554 program 4c2e05bc23fc1a17 441 cycles
+555 program 3502d2a71d14a4dc 30 cycles
+556 program 1cb31364c3530011 131 cycles
+557 program 9d40b13645345e4e 63 cycles
+558 refused c3fdaa97a6ea03c3 FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 3 needs (2, 4, 0) (p
+559 program 5c27ec64afde3a5b 40 cycles
+560 program cc52971c9879ed03 211 cycles
+561 program 30809bfc93eb9cee 38 cycles
+562 program 36d3b414f4de5a82 245 cycles
+563 program 62c01c6e2fabb8a3 71 cycles
+564 program 8e6d2146b3820af3 211 cycles
+565 program a4cf4336ee0e178a 51 cycles
+566 program 1e17ce0f33ee7095 332 cycles
+567 program 584af0d87670664b 256 cycles
+568 program ec3ebea681ebd514 156 cycles
+569 program 2ce3aa3f75676e41 132 cycles
+570 program 412669ef5a0d22ec 138 cycles
+571 program 1ba90a1fd3e76369 52 cycles
+572 program 14c5b21b6e35383a 252 cycles
+573 refused d44f635faa0e8b2e FPGA 3: no seed fits: ['FPGA 3, seed 3: CompileError: registers: core 0 needs (9, 4, 2) (p
+574 program a0ad6f3685354005 166 cycles
+575 program 3b9a7813fbdd22f1 67 cycles
+576 program be786488ac1d1a24 471 cycles
+577 program b3dc8f7d14235ec9 237 cycles
+578 refused 4ce567157ce04e5e FPGA 3: no seed fits: ['FPGA 3, seed 5: CompileError: registers: core 1 needs (5, 4, 2) (p
+579 program 37f44c10b45344ef 27 cycles
+580 refused 5583d13193bcb33e FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (3, 4, 1) (p
+581 program 64272e05bc8fc4eb 55 cycles
+582 program eb86c7e7a2836d1d 83 cycles
+583 program 883f3ee5789a9e93 35 cycles
+584 program b651dc088e011339 241 cycles
+585 program 46c9b2f82c4753a1 42 cycles
+586 program 8af3f87572a8fab7 198 cycles
+587 program 19bf23699ac0a1a1 65 cycles
+588 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+589 program 3a785c73fb596e3f 188 cycles
+590 program b553404b99f35277 237 cycles
+591 program 030c2d1e7f261953 37 cycles
+592 program cd3a3cb622e2cb37 45 cycles
+593 program b20492c57816c9d9 208 cycles
+594 program cd9b094dbb2be32e 273 cycles
+595 program a6b316dfabbf8064 451 cycles
+596 refused 669ccbc57568f2bb FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 7 needs (2, 9, 1) (p
+597 program 4ecb4bc9716b0311 166 cycles
+598 program 458c658a0c24b1a8 88 cycles
+599 program 08e6f70f8a07f8a1 40 cycles
+600 program 488e403368264195 153 cycles
+601 program 5975701db98f4b88 44 cycles
+602 program 3334de5f23a60530 66 cycles
+603 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+604 program 002473c26b041873 178 cycles
+605 program cec388fc120f6434 193 cycles
+606 program 9d2f0d498c0e8b97 35 cycles
+607 refused b94cc3b533ec34a4 FPGA 1: no seed fits: ['FPGA 1, seed 3: CompileError: registers: core 1 needs (62, 11, 0) 
+608 program bd6df6f4af8939b8 339 cycles
+609 program 1d2fe5fbfe9e3307 72 cycles
+610 program 0cb9f47e95c6e107 594 cycles
+611 program 56ce662bae104673 102 cycles
+612 program 95a98d64db11d53c 86 cycles
+613 program 6acd526233b67b94 92 cycles
+614 program 857e5d1a52088ac0 128 cycles
+615 program a1a9c031905127a8 69 cycles
+616 program 38f7b2b629ccf366 434 cycles
+617 program ea24a5ebbd71b217 472 cycles
+618 program c95e32e822a6c985 218 cycles
+619 program bba6aa9f75b50279 53 cycles
+620 program eda66bdc2b2a5a2d 98 cycles
+621 program 5815d428ce0f121e 64 cycles
+622 program 0ee5d2c6380d961d 84 cycles
+623 program c1bb663424cc9cbe 55 cycles
+624 program d4d06a04670bbc4f 37 cycles
+625 program 7aee418947430e49 47 cycles
+626 program 7040ee46f3215542 123 cycles, other seeds
+627 program c56965b494101696 56 cycles
+628 program 497c1aa6ee1de9cb 172 cycles
+629 program a84596f899295dc3 102 cycles
+630 program ac8e465923231b99 160 cycles
+631 program 2b918818f5d381de 48 cycles
+632 program 73d17176ef4cc1b8 541 cycles
+633 program ff56882644269fe0 77 cycles
+634 program 005e90399c31ac91 126 cycles
+635 program 4a2cd0aa09fee1de 25 cycles
+636 program 554eae3f0983b40e 146 cycles
+637 program 33da4d54c131b615 178 cycles
+638 program 5403d0a65d0ae619 79 cycles
+639 program b5498bd5cb3e9cdc 263 cycles
+640 program ed223c054a00031c 213 cycles
+641 program 596c8f6fe19d1eec 202 cycles
+642 program 35184df79f5bd60a 121 cycles
+643 program 55f9d79bbbfe0a7b 88 cycles
+644 refused f77d2f4d8b20a1ac FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 3 needs (2, 5, 0) (p
+645 program 6977ca001d0dc1ff 450 cycles
+646 program be39514212da60c6 354 cycles
+647 program 664f7f0b4ddb0c8a 409 cycles
+648 program dc2c33605b0b3a61 65 cycles
+649 program 42070407cbb5eed1 84 cycles
+650 program 3e5f36a3cc198470 109 cycles
+651 program bcb2c76d6b17e625 40 cycles
+652 program bd9c93938da699a6 258 cycles
+653 program 2fd9f7c9e269ab19 220 cycles
+654 program c54ed338f1d29e83 133 cycles
+655 program cce70733ec3d42a6 38 cycles
+656 program a8ca919863b99ed2 173 cycles
+657 program 5a6a27280110391d 61 cycles
+658 program 085a4301ed2ad3c6 122 cycles
+659 program 561f03b9678c04e4 106 cycles
+660 program 2214ac05687c908e 135 cycles
+661 program 388f7adfd6de6397 71 cycles
+662 program 0140254dc11399de 175 cycles
+663 program 1f3a59b064ca5236 37 cycles
+664 program 93eddac0a2fe9574 137 cycles
+665 program 5f41ae50674d4c6d 70 cycles
+666 program 9a10bea864fd2510 142 cycles
+667 program ff2188e26b0d3bdf 122 cycles
+668 program 7f7dd1583643150c 102 cycles
+669 program b65b28701d92c6d5 49 cycles
+670 program d9600afb06236a89 133 cycles
+671 program dd3280e54b3c0a6a 35 cycles
+672 program 217151e0682b2b40 493 cycles
+673 program 34e2eee2ee243ed4 113 cycles
+674 program 850efe0891ccbb37 99 cycles
+675 program d213f66d2afa1658 39 cycles
+676 program 626df34eb736d6b5 173 cycles
+677 program 9e58641006e059b4 36 cycles
+678 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+679 program ebcd6bc520f27f7d 45 cycles
+680 program 0951c75408b46306 144 cycles
+681 program 9b9fb98da5a14c88 307 cycles
+682 program da3043e80388af5b 93 cycles
+683 program b6b2eb24855e6c0c 63 cycles
+684 program 3952ed9e1629e77b 128 cycles, other seeds, fewer levels for the registers
+685 program dcd02a589e0ff52b 181 cycles
+686 program 42feda2dbc93450f 352 cycles
+687 refused e8596636f465faa0 FPGA 0: no seed fits: ['FPGA 0, seed 5: CompileError: registers: core 0 needs (72, 12, 0) 
+688 program 6dd4f155fdfd6e08 480 cycles
+689 program 8f7f219580f2ecb6 67 cycles
+690 program 69d474f2322db219 158 cycles
+691 program 0ce508b227a1bc19 56 cycles
+692 program f20b5fda61d9702b 157 cycles
+693 program 5dd22545fc1c65fb 60 cycles
+694 program 017dd57f51a59d0a 438 cycles
+695 program 59d9cec5739bd8f4 50 cycles
+696 program 539abcc83898cbb9 87 cycles
+697 program 88c5010737683759 324 cycles
+698 program ce426304bde064ba 291 cycles
+699 program 1eeb44f3b51112bd 38 cycles
+700 program 76e20ba798804752 70 cycles
+701 program 45ccbc62b968b086 161 cycles
+702 program 652d4c1495512828 73 cycles
+703 program d0877b0150684a91 49 cycles
+704 program 5dcf443c552f2162 132 cycles
+705 program a1c83387a7fd3d81 118 cycles
+706 program d53ce3566776fab8 90 cycles
+707 program e64d9c9544f26258 239 cycles
+708 program 21e50d29f9194467 69 cycles
+709 program 45fb2a6d0ebd94a9 57 cycles
+710 program 68e03a93a7d90c4c 134 cycles
+711 program 63a724ae16dc0463 40 cycles
+712 program 7005f415d0b609c7 460 cycles
+713 program 5ed42b48254cca18 129 cycles
+714 refused a448e038aa1cc458 FPGA 1: no seed fits: ['FPGA 1, seed 3: CompileError: registers: core 0 needs (13, 7, 6) (
+715 program b47d87605b5d4037 57 cycles
+716 program 93afdc0e624377ed 215 cycles
+717 program 418d47cb9779e954 167 cycles
+718 refused 3f5b9ef2618d5f57 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (11, 5, 10) 
+719 program cc09047bfc4a9ec2 81 cycles
+720 program dd36c1226c8d17de 92 cycles
+721 program 8a364bedf49449e6 55 cycles
+722 program 8d47dc7be7e1fe89 118 cycles
+723 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+724 program cd0bae93c1266420 106 cycles
+725 program aed4038de539cd5e 66 cycles
+726 program a6493447eceddad4 59 cycles
+727 refused 5a68ea3dc15952d9 FPGA 0: no seed fits: ['seed 2: GraphError: 312 input words are needed, and the cores have
+728 program a40107f7f5ca7eea 129 cycles
+729 program 2c7dc7eca637b7e9 449 cycles
+730 program 5b0b32a06147c56c 441 cycles
+731 program 739a1ce45695b7f9 37 cycles
+732 program f35e7900fb7fc2d9 97 cycles
+733 program 35be409086e752b1 195 cycles
+734 program 15c520d6d09f3e64 178 cycles
+735 program 1a8a12ebb06e03b8 106 cycles
+736 program 3921af8bf6d1ec29 117 cycles
+737 program 2d4ddf95b92d3154 105 cycles
+738 program 4477ce60e55039c2 85 cycles
+739 program d22db97373b55e25 29 cycles
+740 program f8921e8075d348c3 129 cycles
+741 program d30571e1f8dbdb82 464 cycles
+742 program 747fc7c015dd2f1c 132 cycles
+743 program b65ee74ffc16f808 41 cycles
+744 refused cb780eb704e6f7cd FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 3 needs (5, 5, 2) (p
+745 program 5766af99bc41ca37 50 cycles
+746 program da1628eaab8fb107 334 cycles
+747 program a70492785d65daa8 60 cycles
+748 program bafac92b2d5182ae 144 cycles
+749 program 353c8dee72829294 88 cycles
+750 program d9a57aff157f99c0 102 cycles
+751 program 0a50f56be164b18f 258 cycles
+752 program 9066d00aba4f8982 247 cycles
+753 program 0ae49c6d51aa0346 29 cycles
+754 refused 03ed33eb6b318f45 FPGA 2: no seed fits: ['FPGA 2, seed 3: CompileError: registers: core 0 needs (14, 5, 1) (
+755 program 467e47152eb3cea8 82 cycles
+756 program fe374fa3a25f8f68 90 cycles
+757 program c77de427338121aa 63 cycles
+758 program ceb9f79971555844 115 cycles
+759 program 3a44d4cdc8c325d4 254 cycles
+760 program dcd8801ae15f007f 100 cycles
+761 refused adc03a52fcb0d344 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (16, 4, 4) (
+762 program 2f3a0afb78370966 130 cycles
+763 program 921dffb96493e097 29 cycles
+764 program f44e4ee07ba9613d 144 cycles
+765 program bce27e2bd1c6d8ba 336 cycles
+766 refused c6962eda703cd8af FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 3 needs (3, 4, 0) (p
+767 refused 5e90daa3ba323d48 FPGA 1: no seed fits: ['seed 2: GraphError: 370 input words are needed, and the cores have
+768 program 17c82cdee8c4a6fc 229 cycles
+769 program d48431afd599a5f1 82 cycles
+770 refused 7369bc68b0c8b025 FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 0 needs (7, 5, 5) (p
+771 program ecaa729204f8bdb4 123 cycles
+772 program 2a52b04605712cfd 52 cycles
+773 program a681f1767ed8c289 35 cycles
+774 refused a8c675afd85b6193 FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 0 needs (5, 5, 2) (p
+775 program 7666d92641da9a99 234 cycles
+776 program bc21865b054cce22 122 cycles
+777 program 55c854541404b16e 48 cycles
+778 refused f00a1cf910380a0a FPGA 1: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 3 needs (3, 4, 2) (p
+779 program e403c9800449eafa 89 cycles
+780 program ddb8368c4cee0503 86 cycles
+781 program 72c9fc8026f7835f 69 cycles
+782 program 6ad44e308b4172c9 101 cycles
+783 program 1eab4507f725e971 37 cycles
+784 program ebd9e6aa371fd39d 107 cycles
+785 program a5b72c096bc60ce7 38 cycles
+786 program 9005d1c788860a95 60 cycles
+787 program 4de459c52013bead 20 cycles
+788 program acf65897c3d827bb 133 cycles
+789 program caa10ab102feed1e 196 cycles
+790 program f98e6f4deea0826a 313 cycles
+791 program fa1e09ac78eea9ab 49 cycles
+792 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+793 program c8db211357315b25 113 cycles
+794 program 922b826608fa4b43 345 cycles
+795 program 43a47a5f3e6d53e5 28 cycles
+796 program a7551a35d735ba5a 150 cycles
+797 program e1e37cc41d30509d 135 cycles
+798 program 46de37b0ffb4c251 299 cycles
+799 program 3d2bf105f41f26a1 52 cycles
+800 program 49a2198e86a3ff01 203 cycles
+801 program e3238317dc84bdbb 90 cycles
+802 program 995af6aef279336c 233 cycles
+803 program 974ea3bd04e2cf2b 53 cycles
+804 program 50d169a8061d5e65 165 cycles
+805 program 855c6e12fb196108 37 cycles
+806 program 18d9c6ba32d2914a 124 cycles
+807 refused 4c00a78fe70d8f8f FPGA 0: no seed fits: ['seed 1: GraphError: 395 input words are needed, and the cores have
+808 program 6d81fd95a90eed78 15 cycles
+809 program f4fc11c8b584236b 206 cycles
+810 program 76e8ec95b241a379 144 cycles
+811 program a3624986c2d3d2bd 92 cycles
+812 program 0a6942f8d203f520 329 cycles
+813 program 5b95472edc70fca5 100 cycles
+814 program c80d7f3039b385ed 204 cycles
+815 program 46b8cf36ea9c3f86 80 cycles
+816 program f46310bfc8f0328a 516 cycles
+817 program 53ee287df6e71e3a 245 cycles
+818 program 0d3691729c23a1ab 115 cycles
+819 program 414d19054f742203 38 cycles
+820 refused 76c8be788fa7de48 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 4 needs (7, 7, 2) (p
+821 program 9a7f4abf1194acb7 81 cycles
+822 program fcb2ff83854540df 442 cycles
+823 program d97e41dfe7180fdb 44 cycles
+824 program 068d6d6246302a3f 31 cycles
+825 program 6f53af727c047ce3 153 cycles
+826 program 3c804bd293b40fea 268 cycles
+827 program b3681fd9620abb4b 110 cycles
+828 program 4d61988ddd7fc885 43 cycles
+829 program c42d63cc07ec8d4f 84 cycles
+830 program c61747143ab1ee55 45 cycles
+831 program 01518cbe51c73a9d 107 cycles
+832 program 4b410aaadde43686 89 cycles
+833 program f991aed31e705145 157 cycles
+834 program 1a903cd4775236d9 115 cycles
+835 program 42c1d1f2974a330e 101 cycles
+836 program 00ea9c660b4b796c 175 cycles
+837 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+838 program 9e66e4d0069a5751 66 cycles
+839 program 553844bb1f617d53 50 cycles
+840 refused 4eb7be40a4f49394 FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 2 needs (4, 8, 0) (p
+841 program 2b830a7854f0d9f8 137 cycles
+842 program ae0e1ae22ba3e42c 532 cycles
+843 program f0f4156447ec9546 86 cycles
+844 program 6139e815633d3d3b 175 cycles
+845 program 8288fb276c62a1e7 189 cycles
+846 program b6e624fc4e9bdf83 239 cycles
+847 refused 1a6f31983f78e2a3 FPGA 0: no seed fits: ['seed 1: GraphError: 368 input words are needed, and the cores have
+848 program 131f716cf6e640cb 138 cycles
+849 program 6e4877098390a609 76 cycles
+850 program 00da821a4284dfa0 79 cycles
+851 program c551a28494d75528 44 cycles
+852 program b311243eb5ee99f2 81 cycles
+853 program e6e500e44908d417 191 cycles
+854 program 5441b9ea4bb5c91d 265 cycles
+855 program 38dd03545177793b 45 cycles
+856 program 9c3602c9a318796b 107 cycles
+857 program fccc490e8e724c7d 103 cycles
+858 program a8893a7e49d41e41 89 cycles
+859 program 825764eb0c975ec7 35 cycles
+860 program 790b6ff58ffa6f5b 77 cycles
+861 program dd993f5f2a6a249d 122 cycles
+862 program 52a0abb9a5122ccd 190 cycles
+863 program 5b5ac9a111a10be5 82 cycles
+864 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+865 program dcfaa87cf208aa27 321 cycles
+866 program b628b8b93a0de382 166 cycles
+867 program ee53f7b20f3c906f 207 cycles
+868 program da7238b4792d6412 186 cycles
+869 program c2f5512d69cc5cff 76 cycles
+870 program 055e2a20376523a7 78 cycles
+871 program 59044a3618256ec9 21 cycles
+872 program 87b21602c8eb2937 127 cycles
+873 program e57629699ec4b8e3 49 cycles
+874 refused 4da5de85f97c9a37 FPGA 1: no seed fits: ['FPGA 1, seed 2: CompileError: registers: core 0 needs (5, 4, 2) (p
+875 program 95dddad66f43bc4f 103 cycles
+876 program 06dc384b11a108c8 329 cycles
+877 program 589bf95e945788e5 41 cycles
+878 program 21324dc6b1186f35 127 cycles
+879 program cfc95200f8d5780b 206 cycles
+880 program 9e40c9b534e6c906 145 cycles
+881 program 5bc5068e57d8d3a6 65 cycles
+882 program c10d9dd82c7579c6 72 cycles
+883 program 47be4a0d5adf9dc2 256 cycles
+884 program 5f6857ee43ad81d1 81 cycles
+885 program 66bd69e92573ac5a 95 cycles
+886 program f439813252e356b2 153 cycles
+887 refused 438a3b71a33cadb8 FPGA 0: no seed fits: ['seed 2: GraphError: 318 input words are needed, and the cores have
+888 program c19156712aad3af9 89 cycles
+889 refused 3e8f2bf5f7f669a6 FPGA 1: no seed fits: ['FPGA 1, seed 5: CompileError: registers: core 0 needs (3, 6, 0) (p
+890 program b38586e0dae5a00f 177 cycles
+891 program aab4415f9aa1c073 21 cycles
+892 program ae409776c16156b1 75 cycles
+893 program 87d182fff06702a8 75 cycles
+894 program 4e5e0cb400a8bf04 113 cycles
+895 program d8725672ebbdf584 87 cycles
+896 program 1307e414d74202ec 117 cycles
+897 program fdc02a81e10b26eb 100 cycles
+898 program 19f1445dd590bbb9 213 cycles
+899 program 17cde92ecdd11be9 170 cycles
+900 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+901 program 3b5504e9e3886dc1 68 cycles
+902 program 4e662379342d411a 270 cycles
+903 program bf131f2520ee863b 60 cycles
+904 program a040129d90b43a71 215 cycles
+905 program 8f13cae924049dba 191 cycles
+906 program 540cda5b61468a0a 146 cycles
+907 program 393cb92d379c0de2 50 cycles
+908 program 3b1e156e6fe2dec7 290 cycles
+909 program 01ef5d0c0914a254 93 cycles
+910 program d312129195773cfb 187 cycles
+911 program 9d058292300689a1 44 cycles
+912 program d7f5f1b56eac930e 56 cycles
+913 program 2c985b4642b3cac8 330 cycles
+914 program 2c1534a7bd4fc979 247 cycles
+915 program 0ecdf9a8376077fc 79 cycles
+916 program c30dcc34d47fca02 93 cycles
+917 program 710e13e0feef6c1e 84 cycles
+918 program 12b16d56e0c6bbbc 102 cycles
+919 program cf3de1fdd2709c30 260 cycles
+920 program 66290c55a8885cab 131 cycles
+921 program 5c11e9c3f8ddeddf 203 cycles
+922 refused 2818c43c509daab5 FPGA 1: no seed fits: ['FPGA 1, seed 1: CompileError: registers: core 3 needs (2, 4, 2) (p
+923 program e4c116721f894ea8 40 cycles
+924 refused 2b34dcf78bb7d390 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 3 needs (3, 8, 1) (p
+925 program 6819ac5f32f37e15 26 cycles
+926 program 91cd6aca7238a85e 306 cycles
+927 refused 010595746eed398e FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 0 needs (48, 14, 0) 
+928 program e10ccdb676115f0a 141 cycles
+929 program b3cf06a30708b10d 72 cycles
+930 program bce2f28b371f2d95 138 cycles
+931 program 5bf63acf52ec337d 30 cycles
+932 program ab743ced9446ae5f 472 cycles
+933 program 332ec456e58f34bc 38 cycles
+934 program 9107988f25152915 96 cycles
+935 program 524b417d5456cbda 72 cycles
+936 refused 3a6a6234cbd6e73c FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 0 needs (6, 9, 3) (p
+937 program ce64489f73f73372 105 cycles
+938 program 3a98f73cf6b28f77 496 cycles
+939 program 9e5d574cad8c9e90 62 cycles
+940 program e95b33c3c6fe522d 208 cycles
+941 program 43d27f63e9b040fb 65 cycles
+942 program 92da4b0fefda807e 102 cycles
+943 program 89863196ca809308 49 cycles
+944 program 99a2ab55930709aa 74 cycles
+945 program 62865f718f19e3c7 101 cycles
+946 program 88fe2f29e13affc3 430 cycles
+947 program 4f0f71f1094bbce1 97 cycles
+948 program b32f5e5d6abdd009 485 cycles, other seeds, fewer levels for the registers
+949 program afdecc408d5c1ef4 120 cycles
+950 program fee2d6a7b98acc9b 71 cycles
+951 program 024f0ff5db020c56 28 cycles
+952 program 00008958e1ca1af1 196 cycles
+953 program cc0a17c37bfe2e44 76 cycles
+954 refused 22b9c66982c0ca3f FPGA 4: no seed fits: ['FPGA 4, seed 1: CompileError: registers: core 0 needs (6, 5, 1) (p
+955 program c421643ae339e953 30 cycles
+956 program a8aad0bb5e7f4956 74 cycles
+957 program 6d08ac08fd2c17b1 39 cycles
+958 program e8594fb928d5d5b1 340 cycles
+959 program 652ec2e18d1b39d4 258 cycles
+960 program 522ce324d44a6395 54 cycles
+961 program 3e862d54ace556c1 55 cycles
+962 program c7969adac76b71b7 129 cycles
+963 program de63cb81ecb827ed 46 cycles
+964 program 52db0c5a64b4438a 199 cycles
+965 program 73c31a49924a86e5 59 cycles
+966 program ecb8bf33e8852d75 123 cycles
+967 refused 321f9746fd8d5b01 FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 0 needs (20, 14, 0) 
+968 program 73d2848ff4ef2e1c 164 cycles
+969 program ae43efc115632da9 35 cycles
+970 program 3a92ccb3472ffda4 76 cycles
+971 program 015adf5ef535ee0b 36 cycles
+972 refused 0b9f5e1e07a57c4d FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 1 needs (1, 4, 0) (p
+973 program b2ea02c10cb4b7ee 230 cycles
+974 program 4a86d90342d0cf89 357 cycles
+975 program ee8b5f540fe62094 30 cycles
+976 refused 98afa9832bc31ec2 FPGA 5: no seed fits: ['FPGA 5, seed 1: CompileError: registers: core 2 needs (4, 7, 1) (p
+977 program e22371be2895ec56 53 cycles
+978 program 4e96b881ab3609be 114 cycles
+979 program f7864a069abf8b7d 262 cycles
+980 program f0593ee465a446e0 257 cycles
+981 refused 772e00729eb1f0ea FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 8 needs (5, 5, 0) (p
+982 program ff06c856f7d515c0 72 cycles
+983 program ccf4a78a273832ec 24 cycles
+984 program 22bad97590b1f667 43 cycles
+985 program 30f62ad82dfdfac6 98 cycles
+986 program b55a075da085d7ac 145 cycles
+987 program a5451807a4647fd3 84 cycles
+988 program 23774c715fc141f5 97 cycles
+989 program 43dc018fe34ad450 121 cycles
+990 refused a165ed444373a7e1 FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 1 needs (14, 5, 10) 
+991 program 51c12dfe4e898951 28 cycles
+992 program d1298879a5bdccf8 162 cycles
+993 program 63fa1aa99be2058c 167 cycles
+994 program ab5ced43d7cdb6fc 313 cycles
+995 program 9b24669f55c1ffcc 13 cycles
+996 program 2bd143ddc49c6fca 51 cycles
+997 program f4250f333206b596 61 cycles
+998 program 416a5205578ce719 203 cycles
+999 program 1b6c1d3225abe631 86 cycles
+1000 program adcfd753265a1230 307 cycles
+1001 program a270d5b4c169fec0 75 cycles
+1002 program 1b9328936bdccdc8 47 cycles
+1003 program 539b04bb339c5b0e 88 cycles
+1004 refused dfcf0735fbb2c163 FPGA 1: no seed fits: ['FPGA 1, seed 1: CompileError: registers: core 0 needs (10, 6, 2) (
+1005 program d5061fd43e08479c 46 cycles
+1006 program 942fbd5f1ae1d82f 121 cycles
+1007 program 76a7596665b45b0d 419 cycles
+1008 program 75288c307f07452e 123 cycles
+1009 program 6dca568e5d2d7b87 74 cycles
+1010 program 5bb6cefcff9c886f 213 cycles
+1011 program 81a94d1af184e04d 67 cycles
+1012 program 7efb1b3a37f1d277 59 cycles
+1013 program 1eb72d2abb9661df 217 cycles
+1014 refused 6bdab5e77ff1be85 FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 1 needs (10, 5, 1) (
+1015 program 30614b45a6ad78a6 37 cycles
+1016 program 77825e4ff494d15c 100 cycles
+1017 program e9eca0f1de6470d9 44 cycles
+1018 program 467b969bd83a8c7a 69 cycles
+1019 program 7c5c117be4fcc0f4 57 cycles
+1020 program 39688c1e9d359878 72 cycles
+1021 program 10121bab900cb5ba 74 cycles
+1022 program 5476aa576feb3291 358 cycles
+1023 program 0129ea77b713894b 32 cycles
+1024 program 28817923c10d6e56 189 cycles
+1025 program fc632d56a8c5e45b 306 cycles
+1026 program 4e46a0b7b6014c0b 117 cycles
+1027 program 03c84c7581eedbb5 79 cycles
+1028 program ba72522189b7e9a4 180 cycles
+1029 program db2b31345db03fa3 34 cycles
+1030 program 000d7f6a32393fad 270 cycles
+1031 program 9ef303e2c144b8b9 37 cycles
+1032 program b84e5f39f7ef1d00 179 cycles
+1033 program 536790295feb8dcd 125 cycles
+1034 program 611cfaba2f7e2b73 116 cycles
+1035 program 9fd9a74bcd3eecb8 323 cycles
+1036 refused e1ac98c96c6cc2ac FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 0 needs (4, 9, 2) (p
+1037 program f6098571c487ed0a 53 cycles
+1038 program e2767da23c0b32b1 131 cycles
+1039 program 94114efbda66f952 29 cycles
+1040 program 0559d29cc064ec12 185 cycles
+1041 program 1e0ecd3aa10e8f60 52 cycles
+1042 refused d7f8205327f71d42 FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 1 needs (4, 4, 1) (p
+1043 program 8ef600e9cd0c1254 36 cycles
+1044 program 87d9a56b0fdb0673 87 cycles
+1045 program c5d64d18d738b961 96 cycles
+1046 refused 22113773cec2aef5 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 3 needs (5, 7, 2) (p
+1047 program 707d05dd679c2db1 576 cycles
+1048 program bd87185ad824897f 134 cycles
+1049 program e13e55af6bae9b9c 359 cycles
+1050 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1051 program ca218ad1238f2416 209 cycles
+1052 program 783575bcb5803145 478 cycles, other seeds
+1053 program 4f27c4e1c6b01adb 469 cycles
+1054 program 15736d76beccc9b2 101 cycles
+1055 program b7faad9b87f9a1e4 36 cycles
+1056 program 861ebf3213631958 128 cycles
+1057 program 485e20140529403b 66 cycles
+1058 program 3551dee3380cdef9 187 cycles
+1059 program c3f48ac65ac9375d 255 cycles
+1060 program f4ba673ef15c04a1 123 cycles
+1061 program 0f547eed382248c6 95 cycles
+1062 program 929448854788188b 171 cycles
+1063 program 8043eb44e3a8fde9 26 cycles
+1064 program 1f411321aa6423e2 56 cycles
+1065 program 68a58477a4223897 307 cycles
+1066 program f5813f3b82f06457 153 cycles
+1067 program 98ad02818dbd20a3 84 cycles
+1068 program 0e7966090bfd0e2f 73 cycles
+1069 refused 970b07a5b1ae2033 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 0 needs (7, 5, 1) (p
+1070 program b039c236e6c8d70c 486 cycles
+1071 program 3bb99af487ded49e 31 cycles
+1072 program 92c27a2aa5b69772 205 cycles
+1073 program c2ee9aaf453f4b81 133 cycles
+1074 program 19c29e5d5846121e 495 cycles
+1075 program fd2381a8202ff700 92 cycles
+1076 program f600c03c3ae6f3d2 78 cycles
+1077 program 091d865d978d6506 235 cycles
+1078 program 156e6fe83017941c 217 cycles
+1079 program 6cae593cdf72b071 30 cycles
+1080 program 7faf9f54b1aef1b6 114 cycles
+1081 program 1fb19dc0112384a8 67 cycles
+1082 program e5c038f91f4473f8 278 cycles
+1083 program b8960cf9a3b13c95 43 cycles
+1084 program db18f8ae1a6d22f1 483 cycles
+1085 program 0ac8df53fbbba4b2 91 cycles
+1086 program a3cf647e6113204d 172 cycles
+1087 refused cb18329ddf6b7fe4 FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 0 needs (60, 11, 0) 
+1088 program 30b81b7491e77961 228 cycles
+1089 program 89d675c8d4525333 205 cycles
+1090 program 763491c62915371d 480 cycles
+1091 program da2de2f95969efa8 40 cycles
+1092 program d888f637b0c53fa9 49 cycles
+1093 program 1fb5c5be933efb82 81 cycles
+1094 program 43f3172fb7275a60 194 cycles
+1095 program 8cbec9e53086f584 34 cycles
+1096 program 0cf8342bc20206e3 454 cycles
+1097 program b94edd22654568f7 96 cycles
+1098 program 615ba8b0346eb342 68 cycles
+1099 program 9587ef61f5629fb9 38 cycles
+1100 program ceb69a98313c4900 347 cycles
+1101 program f5b69833583a79c0 79 cycles
+1102 program 4a54bf8a7d0df0d3 199 cycles
+1103 program a0d750456c4a2d9a 37 cycles
+1104 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1105 program 744dc6d66948f274 84 cycles
+1106 program 6edee1be539453eb 462 cycles
+1107 program 0dae6db59e23fd9a 52 cycles
+1108 program 156433d689e145d2 140 cycles
+1109 refused 9891b8a8c2ee59ca FPGA 1: no seed fits: ['FPGA 1, seed 1: CompileError: registers: core 0 needs (14, 4, 0) (
+1110 program 6ee868164a39c107 81 cycles
+1111 program 6ce48a1e6242c059 135 cycles
+1112 program 6d9355ba10fb4af3 170 cycles, other seeds
+1113 refused c3096d313b95c93e FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 0 needs (3, 6, 1) (p
+1114 program a42d6979e6595572 98 cycles
+1115 program e8f14cebd58b8b6f 27 cycles
+1116 program 4b12d0afccadebcd 134 cycles, other seeds
+1117 program a78ff551304c3ee5 467 cycles
+1118 refused b11e1dd95a04d640 FPGA 2: no seed fits: ['FPGA 2, seed 3: CompileError: registers: core 1 needs (4, 5, 0) (p
+1119 program 5bd77256caeeda1a 30 cycles
+1120 program 54963301c4168fe9 118 cycles
+1121 refused 02cebc21023c8173 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 0 needs (12, 4, 1) (
+1122 program bc760498fc8645fb 171 cycles
+1123 program 4bb180671170dcf8 91 cycles
+1124 program a3d0fc123aa33f3e 412 cycles
+1125 program 556fde45af92d7ca 426 cycles
+1126 program 970434560a4c87bc 493 cycles
+1127 refused a992e52f51f4c9ba FPGA 0: no seed fits: ['seed 3: GraphError: 384 input words are needed, and the cores have
+1128 program cce788276937ed23 70 cycles
+1129 refused a45e9b34f1a509c0 FPGA 4: no seed fits: ['FPGA 4, seed 1: CompileError: registers: core 6 needs (3, 6, 0) (p
+1130 program e61da8d59e57039d 62 cycles
+1131 program aea0e9bcbada806a 290 cycles
+1132 program c4a0c9565d793145 219 cycles
+1133 program 002d0fcf97117301 94 cycles
+1134 program 8b4ebcd63e79dfb8 218 cycles
+1135 program 90ccb0332f94a729 259 cycles
+1136 program 14257a0c920f0444 231 cycles
+1137 program 8eb481cb9f6786b4 124 cycles
+1138 program 1902e9a1476ef434 74 cycles
+1139 program c678ceb1ba26292f 39 cycles
+1140 program 30d4ab8fd737fb8d 190 cycles
+1141 program 6fd325cfdd0c440d 247 cycles
+1142 program 8fb8bc90d1b09550 100 cycles
+1143 program 4a1dac51d8f664e8 28 cycles
+1144 program 0c46dafe8eec7fb9 133 cycles
+1145 program 6aa052ee59c06238 140 cycles
+1146 program 6148f8bed0954bb8 214 cycles
+1147 program 66a4653578d54f1d 54 cycles
+1148 program 084535aa0f5af8e1 107 cycles
+1149 program 9d72e16401a96e17 191 cycles
+1150 refused 76f392ab753003cd FPGA 1: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 4 needs (2, 4, 1) (p
+1151 program 8b3a7c1194e34f7d 36 cycles
+1152 program 94db7c01ecae9e83 151 cycles
+1153 program 384c2918deece313 54 cycles
+1154 program 5a5f9f088355828a 83 cycles
+1155 program f23ba42996195543 35 cycles
+1156 program 312b0a9150b3a28b 505 cycles
+1157 program 21058e6f11abe909 54 cycles
+1158 program 7c4d59fe77c9e57a 353 cycles
+1159 program e055477a2c3e54e2 258 cycles
+1160 program cb88847d7b0978a3 109 cycles
+1161 program 5286ff175e66210d 101 cycles
+1162 program adc7bd532eba0419 155 cycles
+1163 program bf3c320fe4240af0 36 cycles
+1164 program 185c236aca863d4b 36 cycles
+1165 program 6204f10a3cb466cf 118 cycles
+1166 program 4d8058c4add1e9db 102 cycles
+1167 program 25a847c450f198ca 1204 cycles
+1168 program 0c882546a9dfebbc 114 cycles
+1169 program 220bdad007181f80 62 cycles
+1170 program 7e9d1b9f666df0cd 67 cycles
+1171 program bcfd61a78ebce194 30 cycles
+1172 refused 93802f75df892847 FPGA 1: no seed fits: ['FPGA 1, seed 1: CompileError: registers: core 0 needs (6, 8, 1) (p
+1173 program e56871335f3ddf8c 81 cycles
+1174 refused c798c55a5872efdc FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 0 needs (3, 5, 0) (p
+1175 program fcfed7955afb853a 92 cycles
+1176 program f0177a3520486c00 141 cycles
+1177 program 37f9e515b0998cdc 268 cycles
+1178 program dc95db3537550f34 346 cycles
+1179 program d827bb846f1b6f5a 56 cycles
+1180 program fa03964993b711e6 237 cycles
+1181 program c1341eca63591ceb 438 cycles
+1182 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1183 program 2db9ebf65ea7aee9 81 cycles
+1184 program 2a7ecd317ea5740e 171 cycles
+1185 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1186 program cd7d97118ead44c7 235 cycles
+1187 program 527a0faa09482c68 36 cycles
+1188 program 72cc0e08db97d90f 121 cycles
+1189 refused 2c25a3c71a56270e FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 3 needs (5, 5, 0) (p
+1190 program ff93360e68ed9170 76 cycles
+1191 program 592464ebe69bece2 55 cycles
+1192 program c3c3a3e1757bcf8f 222 cycles
+1193 program b91131228e16c3e2 64 cycles
+1194 program 0e088220b687589a 109 cycles
+1195 program aed14cf4b35660bf 40 cycles
+1196 program c691f67305cda59a 47 cycles
+1197 program 9fe7e67c59aa7639 69 cycles
+1198 refused 2c43699f8baf2814 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 2 needs (3, 8, 1) (p
+1199 program 479407a8c8b6d24c 28 cycles
+1200 program a7694a4166ba9007 127 cycles
+1201 program da52fec7f83fccf4 48 cycles
+1202 program 431094ffd247ed11 130 cycles
+1203 program 45a35a2abd10670b 66 cycles
+1204 program c781b7884048d249 243 cycles
+1205 program 78158e4c32bf490a 57 cycles
+1206 refused 3e1872609a57f514 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 1 needs (6, 4, 1) (p
+1207 refused f270a87cec64a140 FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 5 needs (48, 16, 0) 
+1208 program 590e27b0ec8e12e9 88 cycles
+1209 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1210 program 146df21ccd327da3 395 cycles
+1211 program 748eede9f2851440 56 cycles
+1212 refused 8fa073243e2b8327 FPGA 0: no seed fits: ['FPGA 0, seed 5: CompileError: registers: core 2 needs (6, 4, 2) (p
+1213 program b9173481966b82dd 48 cycles
+1214 program 4e10c25cba6e7acd 100 cycles
+1215 program 67364615ca61ec8d 59 cycles
+1216 program 152fcb75810fb845 290 cycles
+1217 program 30f7145f6c9e4e03 288 cycles
+1218 program e07b2a0ac33fdfed 90 cycles
+1219 program 4d76e46e58770ce6 41 cycles
+1220 program 2aab5b448cad07ad 263 cycles
+1221 program f8372945a9b7b9bb 48 cycles
+1222 program 2abf1aa6221dd73a 182 cycles
+1223 program 5cd970cecf879d13 23 cycles
+1224 refused cba1d99e1be4aec1 FPGA 1: no seed fits: ['FPGA 1, seed 4: CompileError: registers: core 8 needs (3, 8, 0) (p
+1225 program decabb8f670eaadf 77 cycles
+1226 program c7552b736b45ca2b 48 cycles
+1227 program dadedb0ed5281f15 220 cycles
+1228 refused 796103df4776a5ee FPGA 1: no seed fits: ['FPGA 1, seed 2: CompileError: registers: core 2 needs (6, 6, 2) (p
+1229 program c2b2d00b266edd46 220 cycles
+1230 program 4212e943d49cfc8e 161 cycles
+1231 program 01f4d96cbf392ca2 79 cycles
+1232 program 8f9dc67fc98f79d6 227 cycles
+1233 program 8ff9877e212a2000 179 cycles
+1234 program ac750412c8126ff9 326 cycles
+1235 program af155de8d97c699d 37 cycles
+1236 program e489dacc19b53138 340 cycles
+1237 program bb503defd9fd052b 127 cycles
+1238 program 1ecb096d2cacec45 249 cycles
+1239 program 1a29386874d5a4c1 37 cycles
+1240 program 63d18a0b3c31eadb 243 cycles
+1241 program bbfec80ee7ad7fe4 204 cycles
+1242 program c489a24f50c50f7d 223 cycles
+1243 program 3a00a3e436692654 55 cycles
+1244 program c0ec61260058f2d9 167 cycles
+1245 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1246 refused 4076a7bd1cdd2384 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 4 needs (5, 7, 4) (p
+1247 program 21de17b1fc077dde 458 cycles
+1248 program 6cc97a95cde5fdb4 140 cycles
+1249 program 7e350b87299bb9fe 446 cycles
+1250 program ac76fd2c7da17a99 203 cycles
+1251 program 3279d1aafe9b6642 207 cycles
+1252 program 2882e084d49a4c21 75 cycles
+1253 program ce16c661065469e6 349 cycles
+1254 program df04a1d9e3820bd0 480 cycles
+1255 program d8ea94fa3d811431 58 cycles
+1256 program 19b58f66d62e0f9c 271 cycles
+1257 program 1ea3d5a4e60188ac 61 cycles
+1258 program 2e7fac25806cf0ea 211 cycles
+1259 program 0dd6e2acb62e72c6 147 cycles
+1260 program ebab02d490afae4f 132 cycles
+1261 program 59735b106c555f6e 319 cycles
+1262 program 0d03cf8bec465ddd 48 cycles
+1263 program 663bb0dbd8a5dd8f 67 cycles
+1264 program fd153361cf54a711 121 cycles
+1265 program 6e41ade2aac2943d 53 cycles
+1266 program 156b0eef63c20492 69 cycles
+1267 program def07da7e52c22b3 52 cycles
+1268 program 8d9bdd1e64dcef8f 132 cycles
+1269 program 524ccc19e76ec3df 423 cycles
+1270 program cdf7c007f6c40dab 336 cycles
+1271 program 74a646075be776cd 45 cycles
+1272 refused e4955d8f00bc7e94 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 7 needs (1, 6, 0) (p
+1273 program bc67cba029a74697 332 cycles
+1274 program 430a4b56ffe46be1 55 cycles
+1275 program d7dc96eac24e4097 59 cycles
+1276 program 0a0af08a2ac7d651 487 cycles
+1277 program 616be264130a63d8 83 cycles
+1278 program 7230dfa82d7fdc55 229 cycles
+1279 program 3788e7d5fbb935d9 40 cycles
+1280 program 63c8ff29edb99a52 66 cycles
+1281 program 91fbf578ac74db2d 226 cycles
+1282 program 296a0542e9198ea1 112 cycles
+1283 program 6f464d785bd66cd2 98 cycles
+1284 program 9cfd498930804d5b 248 cycles
+1285 program 0d5e33175dd69ab8 434 cycles
+1286 program 30757fd9f9ac26b0 159 cycles
+1287 program 8d42682e56160dac 275 cycles
+1288 program 29670ad26c5866cb 346 cycles
+1289 program bb43896e9d22daba 65 cycles
+1290 program 16cfe89420db5717 125 cycles
+1291 program 941b374c32434dbf 207 cycles
+1292 program 5ead41281b24302f 121 cycles
+1293 program 8c52f77e3bf09ff2 87 cycles
+1294 program 779399ee8c15f9a1 446 cycles
+1295 program 81dd7ab3ed7df75b 58 cycles
+1296 program 1df9a5a502bac9a5 77 cycles
+1297 program d213541fa30d5272 316 cycles
+1298 refused 94b01852686be134 FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 1 needs (5, 4, 1) (p
+1299 program a19815c254637ba2 70 cycles
+1300 program 974ea1166d225e1c 299 cycles
+1301 refused cbf0efa657e56f8a FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (10, 5, 1) (
+1302 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1303 program 4dfbb873df345946 117 cycles
+1304 program bf3ae364bf17a975 233 cycles
+1305 program 3a2969ccf9bbf6bf 101 cycles
+1306 program 9d7830df52bf2cbd 86 cycles
+1307 program 10a6e2827e8aaea6 228 cycles
+1308 program 9afee4bd59aef86c 195 cycles
+1309 program 7723465ec1f4b943 37 cycles
+1310 program 58b539e173c05881 441 cycles
+1311 program 6c5e3c6b9b67ba99 221 cycles
+1312 program 52e5cffe9196892c 148 cycles
+1313 program 3eab0d8deba5ea4b 86 cycles
+1314 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1315 program dd8dea47c2c4c5c1 111 cycles
+1316 program 187420a0c4dfb408 77 cycles
+1317 program c99b55df912c947c 91 cycles
+1318 program 33aa49747903b093 240 cycles
+1319 program 3dc2c4019dcbcf35 55 cycles
+1320 program 862b19c9b89d8cd4 473 cycles
+1321 program cffdb18ad47e679c 101 cycles
+1322 program 9b24a5b4a99c2fb9 126 cycles
+1323 program dec464eef179b4ab 114 cycles
+1324 program adc7d905d167052c 54 cycles
+1325 program 8e26875f9af9c94a 426 cycles
+1326 program a5509ac2ea1e56e6 169 cycles
+1327 refused 073bb3e95c16c4c7 FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 0 needs (269, 9, 0) 
+1328 program 5d859304fe24b86d 99 cycles
+1329 program 63b07b0153670a3b 458 cycles
+1330 program 194827dcb22ca9bb 123 cycles
+1331 program e646de0facb7a45e 29 cycles
+1332 program 82b1db13ac47f6df 111 cycles
+1333 program e9421e3afbbcd539 100 cycles
+1334 program b8764dd2e66c9c9e 340 cycles
+1335 program 5eb43c87e6f1eca8 59 cycles
+1336 program 4da5840ccbad2b8e 181 cycles
+1337 program e48f31925f1c8e06 103 cycles
+1338 program e75e51c51db09f08 157 cycles
+1339 program 995d9ab4d9567ac4 27 cycles
+1340 program fa75c1f92f0b3221 351 cycles
+1341 program db3de96afe476df8 64 cycles
+1342 program d41054621d326e5b 149 cycles
+1343 program 111aebe4c182a110 144 cycles
+1344 program db2e99c73bee1ab5 192 cycles
+1345 program 2c13fc3ad4a166cc 67 cycles
+1346 program b6a77173d64ae4ab 109 cycles
+1347 program 2a2a9f33e9fc9fa0 96 cycles
+1348 program c2cbbf9918133ee4 613 cycles, other seeds
+1349 program dbcbff03826d91e4 204 cycles
+1350 program afe8b67122cee1cb 326 cycles
+1351 program ea42e2abb2b4a55d 62 cycles
+1352 program 9545010168114bbf 189 cycles
+1353 program 6ab8e9fa431fcb1c 200 cycles
+1354 program bf42c31c89952358 254 cycles
+1355 program 37d1c7ab252e48a3 44 cycles
+1356 program e192cbaa43cb7397 119 cycles
+1357 program 60e77bb9b913d625 55 cycles
+1358 program f6f0be083e092e5c 52 cycles
+1359 program 9960fe3d817809b3 33 cycles
+1360 program 279bd17a15fd27d4 340 cycles
+1361 program af0de408d59eb228 147 cycles
+1362 program f4272c21149113f2 524 cycles
+1363 program 6d2f59fa51059135 317 cycles
+1364 program dfc340997c5c1b1a 463 cycles
+1365 program 54d0356c64495ecd 36 cycles
+1366 program 0043cac98faf65ac 216 cycles
+1367 program 41db819b996f89ca 312 cycles, other seeds
+1368 program 2f49014896b222a9 43 cycles
+1369 program c0eed42f22326c1b 78 cycles
+1370 program a8c853937fac21c4 354 cycles
+1371 program a893c117d91b59a7 57 cycles
+1372 program d3f58ffb1e702e34 330 cycles
+1373 program 2faa137f3b72d1b5 150 cycles
+1374 program c0f948ddd300d5e5 172 cycles
+1375 program c210e4842601eba0 211 cycles
+1376 program 9fd0e5ba10a961b7 198 cycles
+1377 program 36650706496d4ad5 66 cycles
+1378 program 303e094897d3b370 168 cycles
+1379 program deed579be03d80ec 36 cycles
+1380 refused 9a60d9a454b3cdef FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 0 needs (17, 6, 3) (
+1381 program 779127346aabb933 116 cycles
+1382 refused 165ad81307be53a3 FPGA 1: no seed fits: ['FPGA 1, seed 3: CompileError: registers: core 10 needs (2, 4, 0) (
+1383 program 0bc387a34ed9987f 28 cycles
+1384 program ee556b9cdff83550 145 cycles
+1385 program 3cac3fbc1a525b80 422 cycles
+1386 program 5c250d11054077f1 224 cycles
+1387 program e04527c855b79cd0 123 cycles
+1388 program a512f52b2813454f 122 cycles
+1389 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1390 program 6fe3e14b2933834f 78 cycles
+1391 program 84497209757d1c8d 34 cycles
+1392 program 1a74aa09fa09b759 253 cycles
+1393 program 53f283d8e0f74905 186 cycles
+1394 program be342846f5ef2ad8 78 cycles
+1395 program 60de202702fef1a5 38 cycles
+1396 program 828b63e92f26a1c0 259 cycles
+1397 program 5d5ef5bae2b4d002 305 cycles
+1398 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1399 program 35f97c9ba279ab31 19 cycles
+1400 program 863398a98d8221ab 456 cycles
+1401 refused 592e200d152fd14f FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (17, 4, 6) (
+1402 program 1da4e878537f3441 82 cycles
+1403 program 880b22140c6945e1 37 cycles
+1404 program e53341b6196750f0 194 cycles
+1405 program 76c721a089177ec2 88 cycles
+1406 program a56ec25a584de175 207 cycles
+1407 program 42ab4fcb9934293f 277 cycles
+1408 program 2639205a87c00bbb 138 cycles
+1409 program b1e298bd86e3f28f 76 cycles
+1410 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1411 program ec463673f0a5c77c 38 cycles
+1412 program cde539777ee68c40 214 cycles
+1413 program ae4816d4f9dab4d6 131 cycles
+1414 program 47062f8b52ad3c56 454 cycles
+1415 program 662fc1b276c12f82 67 cycles
+1416 refused 2618134c8a518ceb FPGA 2: no seed fits: ['FPGA 2, seed 1: CompileError: registers: core 0 needs (4, 10, 1) (
+1417 program e80f93941d40b169 77 cycles
+1418 program 80a493a7a9db3594 195 cycles, other seeds
+1419 program ece8613862706820 69 cycles
+1420 program be41cb80676203ef 56 cycles
+1421 program 567b01ce881b5a57 446 cycles
+1422 refused dafa4926f20b7f40 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 1 needs (10, 4, 5) (
+1423 program 952081ac023a17f3 24 cycles
+1424 program 2935b788a52f3cc0 264 cycles
+1425 program 43707cb8ad6f7bd0 29 cycles
+1426 program 980e10e5b23d10b4 270 cycles
+1427 program 23145fafa86437fc 27 cycles
+1428 refused 384ffafdf1e0b261 FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 7 needs (2, 6, 1) (p
+1429 program 39887ee401261f84 80 cycles
+1430 program 3a556ee1e7ef3308 133 cycles
+1431 program 7908ffa5209b1355 25 cycles
+1432 program 0cb226972651b283 110 cycles
+1433 refused 3e9bb0a6824d0f4d FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (12, 6, 4) (
+1434 program 48cc8535e83fa95b 107 cycles
+1435 program 3ee0bd73a49f5aa0 81 cycles
+1436 program 7da04291df11c21f 109 cycles
+1437 program ee169f98ef28870d 200 cycles
+1438 program bfc963df72f31e89 94 cycles
+1439 program b2ef4957b0898c6d 84 cycles
+1440 program d6eb0ea969dd5cad 190 cycles
+1441 program 462ac334b021fab6 71 cycles
+1442 program 145ea1555e791056 253 cycles
+1443 program 8dfedfe1059a517e 110 cycles
+1444 program 849f532f4cc06df3 218 cycles
+1445 program 54dd54fdad36e318 75 cycles
+1446 program 65043252936e822d 27 cycles
+1447 refused 60ad43142f3f44b6 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (44, 10, 0) 
+1448 program d973c540bd3ac8d6 113 cycles
+1449 program 051024e5aad853f6 54 cycles
+1450 refused 5e87718870889661 FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 1 needs (3, 4, 0) (p
+1451 program ecc78588620af778 95 cycles
+1452 program 29b3259403d05f79 206 cycles
+1453 program 3a697648d9307545 62 cycles
+1454 program 618e7621201f36f2 174 cycles
+1455 program 53ccc566e97303a4 35 cycles
+1456 refused 688b24157210b0bb FPGA 0: no seed fits: ['FPGA 0, seed 5: CompileError: registers: core 0 needs (4, 7, 1) (p
+1457 program adac8fbcc6048a12 124 cycles
+1458 program 29f4ffc4466f2c85 436 cycles
+1459 program 9a28d0cdd714a977 257 cycles
+1460 program e8ada34c64d1a49c 298 cycles
+1461 program a895fae0e79a656b 94 cycles
+1462 refused 4f4df4ca36114814 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 3 needs (6, 7, 1) (p
+1463 program 369c44bd38792a99 69 cycles
+1464 program 6704350797bd33d5 95 cycles
+1465 program 79220d1a1e1550e0 45 cycles
+1466 program 6fe1303f789fc318 441 cycles
+1467 program d17bf98bd9f91fd3 28 cycles
+1468 program 7858332bfe9308d8 83 cycles
+1469 program 146fbb41fe47762c 108 cycles
+1470 program 7c2465ad1245dd90 106 cycles
+1471 program 75e9f6ef188dfaa7 53 cycles
+1472 program f224e8005561a9e1 140 cycles
+1473 program bafc3f4a6c824e70 429 cycles
+1474 program 0e15591cbfed1e8f 127 cycles
+1475 program d01495f3dc8c4e14 205 cycles
+1476 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1477 program 898944dad505482c 418 cycles
+1478 program 6d53d19b65dd3e45 132 cycles, other seeds, fewer levels for the registers
+1479 program 3d03c8298c6a18ea 29 cycles
+1480 program ad6b99241b6943c7 185 cycles
+1481 program 82204f26b7ae376d 56 cycles
+1482 program 2dbd0d937befd3dd 267 cycles
+1483 program 9cf9d7e13ff49d6b 79 cycles
+1484 program e2957ae1027e3887 208 cycles
+1485 program 56fcfbdb61e7c4d1 287 cycles
+1486 program d84b941604192a82 170 cycles
+1487 program e261f6dc54d6c8d1 253 cycles
+1488 program e19c80fb1eb45ecb 487 cycles
+1489 program 59cc515fddd624f0 170 cycles
+1490 program 7b16658a53634197 136 cycles
+1491 program 45c32d5fda56b62b 43 cycles
+1492 program 7b0673a9ce12fe2b 220 cycles
+1493 program ca67788b9ad9c5e1 115 cycles
+1494 program 7f355beeabb87f01 370 cycles
+1495 program defd3200ba6bdbea 54 cycles
+1496 program 0d63d506fd771de3 99 cycles
+1497 program 64812e4d5158f9d3 335 cycles
+1498 program a9d4c99dd405c31a 236 cycles
+1499 program 4c25d97910e5c4b5 31 cycles
+1500 program 947b674d1d74878f 136 cycles
+1501 program 9d203e2817bb4805 144 cycles
+1502 program 2d48b23cb8b7aee4 134 cycles
+1503 program 799f8d052dae3897 56 cycles
+1504 program 27a2a1b9f4bb733b 65 cycles
+1505 program 74d1e2112fa7993b 469 cycles
+1506 program 53c6e9e8a26ada88 209 cycles
+1507 program e49100ddae2065b5 91 cycles
+1508 refused f384ee1bb4cd071b FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (24, 8, 2) (
+1509 program 4179f2e1420dad70 212 cycles
+1510 program 226559f17f4778da 174 cycles
+1511 program cf414393ef74ecf2 103 cycles
+1512 program 67d9df609560c555 160 cycles
+1513 program 8fcc91e598641172 88 cycles
+1514 program 020545ae735aec23 254 cycles
+1515 program 7985f6cb5e63e621 299 cycles
+1516 refused 91142e916d3b805d FPGA 2: no seed fits: ['FPGA 2, seed 4: CompileError: registers: core 3 needs (1, 9, 0) (p
+1517 program f40f036a50626fbb 154 cycles, other seeds, fewer levels for the registers
+1518 program dbe17fe1386daa64 140 cycles
+1519 program b0743ed17296e88c 210 cycles
+1520 program ecc15573fb60e029 269 cycles
+1521 program 9293411876c6f815 205 cycles
+1522 program bbe8b9fbe756df56 133 cycles, other seeds
+1523 program 18ce4875e74788ba 86 cycles
+1524 refused 0b87ae13c0a1caa1 FPGA 4: no seed fits: ['FPGA 4, seed 1: CompileError: registers: core 0 needs (6, 7, 2) (p
+1525 program 0bed8367d6224590 309 cycles
+1526 program 9d72c0fdb35e524a 277 cycles
+1527 program 2bc65e9d2083bedb 237 cycles
+1528 program 5568d46fe117a13a 116 cycles
+1529 program 9aa2c7293a0f2efa 81 cycles
+1530 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1531 program edbf639eca27cb65 99 cycles
+1532 program df4034e3ff6bd055 467 cycles
+1533 refused 1679e9abe758daee FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 3 needs (7, 6, 5) (p
+1534 program a77117550da5282c 220 cycles
+1535 program 66d3ee4fda45287c 34 cycles
+1536 program 0e3f0109d86eca2a 512 cycles
+1537 program 4338b485256687a5 36 cycles
+1538 refused 132cf1e79e0752f0 FPGA 3: no seed fits: ['FPGA 2, seed 1: CompileError: registers: core 1 needs (6, 5, 1) (p
+1539 program 7201a1f5e1e3ec30 56 cycles
+1540 program ebafeb8249ead0ec 148 cycles
+1541 refused 38233026319f54de FPGA 3: no seed fits: ['FPGA 3, seed 5: CompileError: registers: core 0 needs (3, 4, 0) (p
+1542 program ec60f2081453c9c9 241 cycles
+1543 program 29cfff99399da991 211 cycles
+1544 program b241924db2326495 84 cycles
+1545 program 9acdd8990f2bdf4e 67 cycles
+1546 program b99b458b7e61d869 88 cycles
+1547 program 57e9e40551bffd31 207 cycles
+1548 refused 372d49b6e05968f2 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (8, 4, 2) (p
+1549 refused 7a9bc0e11e9233e5 FPGA 2: no seed fits: ['FPGA 2, seed 5: CompileError: registers: core 0 needs (9, 4, 4) (p
+1550 program c65529e88ed27c49 66 cycles
+1551 program 9c6288842320d3fb 28 cycles
+1552 program d20be8a13c992109 441 cycles
+1553 program 3b044712a8d31ab5 96 cycles
+1554 program 627a644d776c94b5 209 cycles
+1555 program da52bcbc4db7c8ac 206 cycles
+1556 program e44a4c6e76c74fa1 184 cycles
+1557 program bb47e05bdd991e1a 60 cycles
+1558 program 5024c22db617ad93 69 cycles
+1559 program 2f2c755bf77efb89 256 cycles
+1560 program afa2d3bd7341f99f 151 cycles
+1561 program 5b5fa50ff192b49b 204 cycles
+1562 program 87bafa5d1ff94056 103 cycles
+1563 program e7a192f505c5bd25 40 cycles
+1564 refused 1cfac1fd128dce2d FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 4 needs (1, 6, 0) (p
+1565 program 1b5cdf94a6286500 118 cycles
+1566 program 4194fd7b4c9b7dfc 130 cycles
+1567 program 9b3a4c8af2199594 245 cycles
+1568 program 8efaaa1aeff0ce71 384 cycles
+1569 program 9d039160421ff5b8 114 cycles
+1570 program 548d793560c3337b 139 cycles
+1571 program 074091966a839c1a 85 cycles
+1572 program 3858379c4f1a1af3 84 cycles
+1573 program 385debf8f01d32e0 44 cycles
+1574 program 7fcd3d26c4309db0 124 cycles
+1575 program 98ccf30ac5b90b59 28 cycles
+1576 program f1a6d19f7a48b310 332 cycles
+1577 program d32d7dece9d03ced 447 cycles
+1578 refused 9e5d244bcc0c0601 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 0 needs (8, 4, 1) (p
+1579 program 91a60aeed6e26cda 52 cycles
+1580 program 4a2239d075a4ce15 72 cycles
+1581 program 2439655b46edbca9 440 cycles
+1582 program 40589901721cd43d 85 cycles
+1583 program 7765486f7bd769cb 60 cycles
+1584 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1585 program 6f99641e6397e249 129 cycles
+1586 program 5cd825cb71abaf5b 185 cycles
+1587 program 84b6326b98613556 17 cycles
+1588 program 7f5b0a602f035435 51 cycles
+1589 program d54abd434654c02e 433 cycles
+1590 program 0474981b55bb34db 143 cycles
+1591 program 7441e9658a54cd5f 83 cycles
+1592 program 135d025ae287a63d 93 cycles
+1593 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1594 program 04bcb0f71a7bde74 81 cycles
+1595 program 3085985326875479 309 cycles
+1596 program 6f2b2bd611eed6b3 44 cycles
+1597 program 7a102f08a2cc9bc5 90 cycles
+1598 program 86bced397b40dbe4 446 cycles
+1599 program 77dd66090b6fb211 18 cycles
+1600 program a3c34ec26da11782 459 cycles
+1601 program 0212ffd02b06fc3f 79 cycles
+1602 program 61bd6c64c6705b70 132 cycles
+1603 program 7437ddf9f06ca8d2 225 cycles
+1604 refused 14356867335d054e FPGA 4: no seed fits: ['FPGA 4, seed 4: CompileError: registers: core 0 needs (5, 5, 2) (p
+1605 program 844ddae4232e21f6 435 cycles
+1606 program eb9a996fea09fa58 202 cycles
+1607 program 631a56d478032e3c 273 cycles
+1608 program beffb65202054886 228 cycles
+1609 program 91cb5a8aed207c37 50 cycles
+1610 program 1489e246e27185e7 194 cycles
+1611 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1612 program 49457236e380d9d3 105 cycles
+1613 program d6e904af442c62e0 444 cycles
+1614 program f7203efad157579f 45 cycles
+1615 program cf0dcd9f1b8ffcb7 53 cycles
+1616 program f56cf7bb335f201a 88 cycles
+1617 program 90765bf8589e0f9a 57 cycles
+1618 program 614bfc3e6c7ff77b 80 cycles
+1619 program bd99c853e2ea8f29 89 cycles
+1620 program 4e5920a6042f21bf 451 cycles, other seeds
+1621 refused 8370d8930c9faa8c FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 0 needs (8, 7, 4) (p
+1622 program 85a2e3ddc7662b8d 60 cycles
+1623 program 18953a7658c67510 20 cycles
+1624 program 5ef1aedc5749d0e7 291 cycles
+1625 program e0f4e908cbbd9d00 71 cycles
+1626 program 0317a746e1af9c17 274 cycles
+1627 program 8b32c10b49c92354 213 cycles
+1628 program 53fd7bb26f01508d 114 cycles
+1629 program cae83a4ac287f488 226 cycles
+1630 program 350ed391afbb62ed 94 cycles
+1631 program f1011115de6b4eba 418 cycles
+1632 program 011f0867f69e0e74 245 cycles
+1633 program 2b20a141d93dc37c 118 cycles
+1634 program 279634f0149c53df 201 cycles
+1635 program c60d64dca4b8f0c5 62 cycles
+1636 refused a6cf11ae3fdc96b8 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 2 needs (7, 4, 2) (p
+1637 program 9548e71f89dd73a5 72 cycles
+1638 program 7e9ed68297c43f6b 88 cycles
+1639 program 2e50433640a27b7d 101 cycles
+1640 program f4437ed2a883b31e 238 cycles
+1641 program ee37c7ffff5eb058 204 cycles, other seeds
+1642 program 6432b2f44198a781 438 cycles
+1643 program b104b89e1ffa181c 36 cycles
+1644 program b4b03e2dee52134f 96 cycles
+1645 program 511340b0cd6ccb79 431 cycles
+1646 program e7444eff0f9b6149 101 cycles
+1647 program e387a5a850e7cf2b 295 cycles
+1648 program 6dfcd08e644d5c25 515 cycles
+1649 program 0229f1f02043f46c 94 cycles
+1650 refused ea0ebe7c6932d42c FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 0 needs (7, 5, 3) (p
+1651 program 0131d9b913aa95c9 56 cycles
+1652 program 7ba181f95e783e11 91 cycles
+1653 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1654 program a84d851530ac79a2 172 cycles
+1655 program df5b69e8b5f64dde 256 cycles
+1656 program f8917399b2a5619a 107 cycles
+1657 program 6c1c2146d19cb599 100 cycles
+1658 program 800d3644176c9ab6 36 cycles
+1659 program fa449eb78b6b6e1b 79 cycles
+1660 program 33ba6574557dfe60 211 cycles
+1661 program cb7c44f0c01d11ef 220 cycles
+1662 program baf42a89ea324c4f 58 cycles
+1663 program 8fc5e2b0ce7c3ac4 100 cycles
+1664 program 7a7410323acff918 120 cycles
+1665 program c7f7be79ef70bb04 444 cycles
+1666 refused d6fa7d3ae4803de0 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 3 needs (5, 4, 3) (p
+1667 program 7e2e1ca15efe325c 62 cycles
+1668 program ecd72923b122f11c 403 cycles
+1669 program 19b43fa5652ed9e2 221 cycles
+1670 program 0f5bbfc867b0d7d7 208 cycles, other seeds
+1671 program b2b3be93587cb33c 99 cycles
+1672 refused c21e336a9b74e6ea FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 0 needs (1, 5, 2) (p
+1673 program 2c2fe3277254cb35 85 cycles
+1674 program 69d8bb27754f5e5e 193 cycles
+1675 program e8e1bb85736c9e08 50 cycles
+1676 program 427172dc8ec61683 61 cycles
+1677 program 4b64daa804e7285d 327 cycles
+1678 program fc5def6d7654ecac 90 cycles
+1679 program 405e9aab331bd2f0 80 cycles
+1680 program 0f2dff5cd3a7b4cb 447 cycles
+1681 program 9c923fbc147db491 293 cycles
+1682 refused 64f067a5e262f308 FPGA 0: no seed fits: ['FPGA 0, seed 5: CompileError: registers: core 2 needs (3, 5, 0) (p
+1683 program 5f04c363d724b8e4 43 cycles
+1684 program 7e8ad53f4ae2dced 133 cycles
+1685 program d005989296b3895a 314 cycles
+1686 program e33b049845ad9e9f 65 cycles
+1687 refused 48ebb18d3fc252d4 FPGA 0: no seed fits: ['FPGA 0, seed 5: CompileError: registers: core 3 needs (88, 6, 0) (
+1688 program e90ee219ca92afdd 488 cycles
+1689 program 3138ff4ac5181e93 20 cycles
+1690 program 19000644d4fa404e 43 cycles
+1691 program ccd1c8bcda828c29 89 cycles
+1692 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1693 program 80ab08106f57ae26 75 cycles
+1694 program ac19937aaa589d0e 201 cycles
+1695 program 270d23ebc5b2f9c1 85 cycles
+1696 program ebdcf284fdd16c29 121 cycles
+1697 program 7b0ef51fe6fbacc6 41 cycles
+1698 program 3a23fd7080bd61a5 149 cycles
+1699 program b54e814fdc463699 114 cycles
+1700 program bddb4388fcc5603f 63 cycles
+1701 program 03252a48e097dee6 58 cycles
+1702 program e47c0abe494b2767 80 cycles
+1703 program b7da3383c2bf0c79 40 cycles
+1704 program 25ed4302d209a5f5 143 cycles
+1705 program 3c8c7705b956b878 44 cycles
+1706 program 531e3941b55a9b01 82 cycles
+1707 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1708 program 2362fe1710b8b8ea 84 cycles
+1709 program ef60a4cdb67c0e5b 188 cycles
+1710 program f9e86ae2143e44b7 130 cycles
+1711 program 4441cbfa7e5a6e42 258 cycles
+1712 program d99630b356a22830 248 cycles
+1713 program d463a5100fd5fe64 450 cycles
+1714 program a448718cd2fab6b4 61 cycles
+1715 program 58589956a8a52ce8 26 cycles
+1716 program 3840d3ebac55a1b7 108 cycles
+1717 program 5e8891f8207b062f 288 cycles
+1718 program fa264cf5fc9c71bb 189 cycles
+1719 program 428a1541261d60f6 38 cycles
+1720 program 5590a2ac60801098 204 cycles
+1721 program 69f10b1bb9acd72e 471 cycles
+1722 program 8afdbf7fa93d2968 122 cycles
+1723 program e957788292f29635 256 cycles
+1724 program f40f2f0d9857e1fc 167 cycles
+1725 program 29f97869cfe88c4f 61 cycles
+1726 program 39c2ae2cea8bab3a 119 cycles
+1727 program 737814d5796f0df1 450 cycles
+1728 program 051263d384b3907d 85 cycles
+1729 program 5825251b237fe36b 55 cycles
+1730 program cf36070f48ea5eb1 113 cycles
+1731 program a717972a907a6517 42 cycles
+1732 program 20e523af05254be7 233 cycles
+1733 program 87120d1d28c19096 36 cycles
+1734 refused b4fb678e6cbb57a5 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 2 needs (6, 4, 3) (p
+1735 program b6dbbae0ac696dfa 283 cycles
+1736 program 3719ca00c833704c 491 cycles
+1737 program 0053b8019316adba 117 cycles
+1738 program e98383c41c4c864a 308 cycles
+1739 program 86e62e2ef73e54c9 77 cycles
+1740 program 9c27f4cc3a68b866 352 cycles
+1741 program d749f44c91c86667 80 cycles
+1742 program 64252df9a8cbf3e3 205 cycles
+1743 program 69982b0334e8d9f9 50 cycles
+1744 program b50a014358e373c0 32 cycles
+1745 program bb46f06375af920d 74 cycles
+1746 program 5fc8efc7718eacdf 190 cycles
+1747 program c3334b54e50c9fff 26 cycles
+1748 program 058ad243d40dc047 87 cycles
+1749 refused 8a9f6be10f0d5913 FPGA 0: no seed fits: ['FPGA 0, seed 5: CompileError: registers: core 2 needs (4, 5, 1) (p
+1750 program 4f0925a6a33e42b9 64 cycles
+1751 program d132d8fdc70bee18 99 cycles
+1752 program e2b5c33abb5d2797 129 cycles
+1753 program 837bac16e539554a 82 cycles
+1754 refused ede605f71e1d9e32 FPGA 4: no seed fits: ['FPGA 4, seed 4: CompileError: registers: core 1 needs (0, 5, 0) (p
+1755 program 2ebb61aa4ff1bf39 92 cycles
+1756 program 080f54906dc291f7 69 cycles
+1757 program 76c2b3546cdb4b55 62 cycles
+1758 program 4ce351fe736948de 73 cycles
+1759 program 36778b4ec10f8cfb 171 cycles
+1760 program f803dc027323818a 386 cycles
+1761 program 296cb701b392322a 34 cycles
+1762 program adc868224ec4b8aa 77 cycles
+1763 program 35eb253d4bff655f 264 cycles
+1764 program d4ee46a1eb543128 255 cycles
+1765 program 8339ad0618ba7573 215 cycles
+1766 program 0f87d007464626b8 427 cycles
+1767 program e8c12af02fee0773 278 cycles
+1768 program f37bca2fe22ac23c 265 cycles
+1769 program 51a198b310677b1d 240 cycles
+1770 program 0c39ea1d08d9a422 71 cycles
+1771 program b6a5d08e5c358944 29 cycles
+1772 program 2f0291687e9560ee 88 cycles
+1773 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1774 program 72ffe3932bed7e50 86 cycles
+1775 program 82863bcec409caab 30 cycles
+1776 program 1a005067bd91435e 88 cycles
+1777 program 4e9c3c8b850efabe 100 cycles
+1778 program 863fbdca8d197c8e 228 cycles
+1779 program 0c766c3a6d968df3 185 cycles
+1780 program e54b2481e7ba4b33 133 cycles
+1781 program 573dcd0f59b72044 51 cycles
+1782 program 524af627e50fef2f 144 cycles
+1783 program d0eed87bb42dfeaa 22 cycles
+1784 program a3ab817428f655ae 259 cycles
+1785 refused 0105884f1e0a2781 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 5 needs (4, 5, 0) (p
+1786 program 4f0f5d33718390b1 43 cycles
+1787 program dba7bfde1f6b243d 28 cycles
+1788 refused 91baa22e61fe290e FPGA 1: no seed fits: ['FPGA 1, seed 2: CompileError: registers: core 0 needs (2, 4, 1) (p
+1789 program c14dbcb1da11571a 213 cycles
+1790 program 1c90375caa788d9f 99 cycles
+1791 program ec6987fd80901f3e 254 cycles
+1792 refused 55189813f978214a FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 0 needs (3, 6, 1) (p
+1793 program 0a9f4da6e8c0935a 59 cycles
+1794 program 9a29d074e3eeed27 138 cycles
+1795 program 50c28b74e11f9645 64 cycles
+1796 program 24f9604571d11e96 378 cycles
+1797 program 3b9965b75b6a26df 85 cycles
+1798 program 83bffeca71467edb 80 cycles
+1799 program c0df3dd270728a84 38 cycles
+1800 program 5d0ce3933546be06 132 cycles
+1801 program 48ce2954dd4519e0 118 cycles
+1802 program b2bccc2e14f44475 358 cycles
+1803 program aa76c785d4dfc60f 40 cycles
+1804 program 70a5d0b11d9601fe 117 cycles
+1805 program 643df1dfc66a664e 83 cycles
+1806 program d600d8f48c474a1d 438 cycles
+1807 refused a20e113a71bedd46 FPGA 0: no seed fits: ['seed 3: GraphError: 336 input words are needed, and the cores have
+1808 program c25546f34955d1ba 195 cycles
+1809 program 2eb2867092cbcf5a 112 cycles
+1810 program 4166827ef6490241 189 cycles
+1811 program 14112a5afe4109a2 27 cycles
+1812 program eb66c046840fa471 78 cycles
+1813 program 2711356ae35b4a91 328 cycles
+1814 program e509cb38d6e11144 61 cycles
+1815 program 6b3320e7a8a98296 28 cycles
+1816 program 26ce4e5f6c7e3aaf 83 cycles
+1817 program 798f4209a6da1808 433 cycles
+1818 program c382ba97beaa2c68 267 cycles
+1819 program 2706c2a155375970 100 cycles
+1820 program 96b9be4e31c2f1d9 197 cycles
+1821 program 09376d3de584f0f1 126 cycles
+1822 program 3ac27f0ed86055d6 220 cycles
+1823 program 8201a572071529ee 208 cycles
+1824 program ea440d4333db632f 113 cycles
+1825 program 36a28a2ba677cddd 38 cycles
+1826 program 950857dfe0657e87 209 cycles
+1827 program 7059e816c5ca6d6c 206 cycles
+1828 program eac4d46fe2cc3fdd 77 cycles
+1829 program 1215f385842a6b02 80 cycles
+1830 program e3ad153c98f283de 507 cycles
+1831 program 72e7ae02fe3c04fd 206 cycles
+1832 refused 558cf82d74e0c560 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 1 needs (1, 6, 0) (p
+1833 program a2e550d9024e3353 64 cycles
+1834 refused 0cb14922a521cbb6 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 1 needs (27, 7, 7) (
+1835 program d00eb61b8dac4a8a 136 cycles
+1836 refused 3fc8879f0c92fd80 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 2 needs (4, 5, 1) (p
+1837 program 9deb368d2dc29637 203 cycles
+1838 program 71b539a9b54ae4f1 145 cycles
+1839 program 2b64d9e92aa53e6e 72 cycles
+1840 program 10ee4af7e7e2c02c 270 cycles
+1841 program 3c076f7fd7cc2cf1 203 cycles
+1842 program ad6e9047b8246394 475 cycles
+1843 program d4ab7d02fe404111 93 cycles
+1844 program 1a62d606665cd4ba 520 cycles, other seeds, fewer levels for the registers
+1845 program f74588938a4fbe82 167 cycles
+1846 program 5ef89456629edb4f 94 cycles
+1847 program 0f895a56c85226d7 578 cycles
+1848 refused a0f1858ce99bbbaf FPGA 1: no seed fits: ['FPGA 1, seed 5: CompileError: registers: core 6 needs (2, 6, 0) (p
+1849 program 70ed7b657bae0a21 75 cycles
+1850 program ef57dd1590da76f4 165 cycles
+1851 program 640e46dbde1a6bcb 110 cycles
+1852 program 7bddaeeb7ed82797 157 cycles
+1853 program 6e74b5ac0ad41726 85 cycles
+1854 program 14d72e878e46aaac 156 cycles
+1855 program a4ffffc3fb333ae5 425 cycles
+1856 program 6571b0ef65897769 217 cycles
+1857 program 5d1d60e757675185 107 cycles
+1858 program 3345ef100acfcc07 284 cycles
+1859 program 59957ecb97ff3e19 36 cycles
+1860 program b92d7cdf2a464eb6 194 cycles
+1861 program 720f53e369914c61 84 cycles
+1862 program 5967ac7ec3fca4b1 67 cycles
+1863 program c151f7cacbb3608f 50 cycles
+1864 refused bcd4e228bc4a8eb1 FPGA 1: no seed fits: ['FPGA 1, seed 3: CompileError: registers: core 7 needs (1, 6, 0) (p
+1865 program 74622e8d9ed450b9 79 cycles
+1866 program 5ac8b14ef96fc60c 542 cycles
+1867 program 266f0eced960691c 115 cycles
+1868 program befbc94dcb88bddd 84 cycles
+1869 program 42354230b6734459 54 cycles
+1870 program bedfab2b11b27ef1 73 cycles
+1871 program 395ba5025f00ec21 43 cycles
+1872 program b665a1fbdc065637 134 cycles
+1873 program 8c39d0c66db020c9 64 cycles
+1874 program 33f72415715f909a 133 cycles
+1875 program 52cd04fe2ef946a8 78 cycles
+1876 refused 64a67ffc69a2eed2 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 0 needs (4, 5, 1) (p
+1877 program 2287a8591c9c6f75 91 cycles
+1878 program 560e3cf857a7d04c 109 cycles
+1879 program 6baab69f5f31fd21 43 cycles
+1880 refused 027ecd29bfa819c2 FPGA 0: no seed fits: ['FPGA 0, seed 3: CompileError: registers: core 2 needs (5, 5, 1) (p
+1881 program 7ed9d88363b56d83 88 cycles
+1882 refused dad3a8dc213da53e FPGA 2: no seed fits: ['FPGA 2, seed 2: CompileError: registers: core 1 needs (5, 4, 2) (p
+1883 program 32766dca32bd6220 18 cycles
+1884 program 7235a2e181cc504f 82 cycles
+1885 program fe09cfad316a3e36 112 cycles
+1886 program 3f8f7729708afd94 81 cycles
+1887 refused 78bcbec4493c5b35 FPGA 0: no seed fits: ['FPGA 0, seed 2: CompileError: registers: core 0 needs (154, 9, 0) 
+1888 program 1d560a821785ad1d 97 cycles
+1889 program c01eccaeb54c1ceb 98 cycles
+1890 program 70aeefd64f5028b0 256 cycles
+1891 program aac35f91e1000b70 42 cycles
+1892 program d75a05694a661087 81 cycles
+1893 program 436162b557c8deb4 48 cycles
+1894 refused 90d5a548a3457d08 FPGA 1: no seed fits: ['FPGA 1, seed 3: CompileError: registers: core 0 needs (17, 4, 7) (
+1895 program 80e482b1bd528281 36 cycles
+1896 program 9c3a8170bde8a999 61 cycles
+1897 program be94d81a200eb18e 345 cycles
+1898 program 6821a4fbd7d77986 145 cycles
+1899 program d0b65fdbec5b5afd 22 cycles
+1900 program 16cc4a25b5a404ee 104 cycles
+1901 program 10f7547217d83f83 449 cycles
+1902 program 27185585964eb747 73 cycles
+1903 program e8d3beaae813b7df 29 cycles
+1904 program 04900cd7e18092fa 271 cycles
+1905 program 1c91afe5aa0e77a6 178 cycles
+1906 program 3435d0e6e6fab242 94 cycles
+1907 program bd22e2c6dd7cfe5d 18 cycles
+1908 program 7a8abbdd486c3460 57 cycles
+1909 program 5967bd901d0668a1 222 cycles
+1910 program 65757f189574f7c9 134 cycles
+1911 program 4b061fa87a182c0a 61 cycles
+1912 program d521bbdb97bdc7f3 239 cycles
+1913 program 0b5634c00cf8bdcd 464 cycles
+1914 program a08e0c07817d13f8 198 cycles
+1915 program 0291df61b4e1e5a6 16 cycles
+1916 program 771350fd49d1972f 330 cycles
+1917 program 9e2448fc797c170d 437 cycles
+1918 program f23c3c792dd429d9 100 cycles
+1919 program ea6c8cf106c0aaae 28 cycles
+1920 program 4dde4cb554cd3364 51 cycles
+1921 program b3c89cc86c5d1435 77 cycles
+1922 program 2c778cb3b6a547c8 350 cycles
+1923 program 1db3fbc9b53285a7 38 cycles
+1924 program 796e4bfde63997f7 79 cycles
+1925 refused b34e285fb32f5b3d FPGA 1: no seed fits: ['FPGA 1, seed 3: CompileError: registers: core 0 needs (17, 6, 2) (
+1926 program eba9df677ea4e029 78 cycles
+1927 refused c4b4b0c338939395 FPGA 0: no seed fits: ['FPGA 0, seed 5: CompileError: registers: core 1 needs (33, 11, 0) 
+1928 program 8f8fd3098597b502 265 cycles, other seeds
+1929 program 0ddee881f4194ce8 49 cycles
+1930 program 0ce2bc9fe2f8c474 99 cycles
+1931 program 8a9ec7fe47946082 112 cycles
+1932 program fcc2e2f28e0de847 33 cycles
+1933 program bbcff89800b377f8 88 cycles
+1934 program 1be8f766a0d0422f 181 cycles
+1935 program be2ffb1f6ce3c76d 27 cycles
+1936 program e3195c339ae3f2e8 111 cycles
+1937 program c1fb49f91940f1b8 76 cycles
+1938 program e027c108303d9fde 300 cycles
+1939 program 6e775da6bdca83fa 53 cycles
+1940 program b8dbbf25e261ea5e 320 cycles
+1941 program 53023a13677291a6 59 cycles
+1942 program b85b932df3630a81 87 cycles
+1943 program a6acae6318f30b7c 261 cycles
+1944 program a39bd74a5f2fbba3 146 cycles
+1945 program 507036791c743f8a 39 cycles
+1946 program 9a57c8ee5ff8e145 168 cycles
+1947 program 39d00d8a38b1cf8b 46 cycles
+1948 program a8dc6b94d391450b 307 cycles
+1949 program 779f5d21a5ebe144 61 cycles
+1950 refused 37e8ab611a8a60db FPGA 1: no seed fits: ['FPGA 1, seed 4: CompileError: registers: core 0 needs (20, 4, 6) (
+1951 program 98209088c1cf8ae4 209 cycles
+1952 refused 314f6c967bc6f772 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (4, 6, 1) (p
+1953 program f2685627a9a8ed9f 81 cycles
+1954 program d4a7de0f8ae212a4 188 cycles
+1955 program c63e0f05e4c316ed 209 cycles
+1956 program 9a84ef555728251c 338 cycles, other seeds
+1957 program 1e60ea6c80c854bf 102 cycles
+1958 program aea5eef14e6a9d90 194 cycles
+1959 program f11c1237524a1a44 241 cycles
+1960 program 73924562bb18af5b 136 cycles
+1961 refused e87ef6efec4f43d2 FPGA 1: no seed fits: ['FPGA 1, seed 1: CompileError: registers: core 3 needs (4, 5, 0) (p
+1962 program 733d22f28e886adf 458 cycles
+1963 program 40910a3bcbc5265f 60 cycles
+1964 program bba343f29aaecc9e 149 cycles
+1965 program 7393806a72a48998 91 cycles
+1966 program 651785d036ba6385 38 cycles
+1967 refused 5258622e007e8b5c FPGA 1: no seed fits: ['seed 2: GraphError: 329 input words are needed, and the cores have
+1968 program 7bb0cec31dfa8779 255 cycles
+1969 program ba0f3a1c60910b07 452 cycles
+1970 refused 4a47dfd6524bd864 FPGA 0: no seed fits: ['FPGA 0, seed 1: CompileError: registers: core 0 needs (10, 4, 3) (
+1971 program a3a1457aa474bd0e 437 cycles
+1972 program 46b829f3428a8816 578 cycles
+1973 program 2a2c30ed9e8f9e33 57 cycles
+1974 program dd6cb9013bfe409a 29 cycles
+1975 program 56c924474382ba7f 42 cycles
+1976 program 3ca85f7f46c7c1b6 118 cycles
+1977 program 0fef2540e62df08b 258 cycles
+1978 program 3fbd0fc0710a2420 107 cycles
+1979 program d69cfbb444f59eda 207 cycles
+1980 program 5652c8bcde77329c 73 cycles
+1981 program 5d535c0a1d8a89d7 96 cycles
+1982 program cd9b1d293ceca1bc 251 cycles
+1983 program 2864176c203be43f 213 cycles
+1984 refused a77666ed0f47eb38 FPGA 2: no seed fits: ['FPGA 2, seed 5: CompileError: registers: core 10 needs (0, 8, 1) (
+1985 program be6270ca23141f81 110 cycles
+1986 program 4d5a1854d642d7b7 223 cycles
+1987 program 67aa552d6cdcc3b7 84 cycles
+1988 program 69f506ab5178a00a 91 cycles
+1989 program cbba68b3e33d5d1c 83 cycles
+1990 program 8c2442c069a83b2a 174 cycles
+1991 program 4b3c9cfe0fdc24cc 36 cycles
+1992 refused 00cdf443bab2614a no output depends on a register or a memory: use --keep-dead-state
+1993 refused 1af94a678a091f58 FPGA 0: no seed fits: ['FPGA 0, seed 4: CompileError: registers: core 0 needs (7, 5, 3) (p
+1994 program e977ef6b82987dd4 380 cycles
+1995 program d5c454e9f755c5e2 35 cycles
+1996 program 70c06d9bea93e95e 89 cycles
+1997 program 7d31b1ea7d685cec 57 cycles
+1998 program dcef7595df757445 190 cycles
+1999 program 43b902d5311ba9ea 85 cycles

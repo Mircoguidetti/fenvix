@@ -1,0 +1,1 @@
+# Fingerprints of the programs of lr10 (sha256): split, seed, kind, torus, exchange, file. `lr10.sh SPLIT SEED KIND golden` compares its own with these.

@@ -1,0 +1,5 @@
+# run 1: the compiler before any change, for the fingerprints
+lr10 words-1 1 lane
+lr10 words-1 1 none
+lr10 ops-1 1 keep
+lr10 ops-1 2 none
