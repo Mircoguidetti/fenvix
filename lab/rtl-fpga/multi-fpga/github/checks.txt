@@ -1,4 +1,7 @@
-# run 2: the compiler with the other placements: the program of lr10 with the lane is the one of before, and the proofs see the faults
-lr10 words-1 1 lane
-python faults.py --processes 4 --part 0 2
-python faults.py --processes 4 --part 1 2
+# run 3: lr10 with the state that no output needs, for the fingerprints: the compiler before any change
+lr10-record cb017864 words-1 1 keep
+# and every statement changed by machine, once
+python coverage_check.py --processes 4 --part 0 4
+python coverage_check.py --processes 4 --part 1 4
+python coverage_check.py --processes 4 --part 2 4
+python coverage_check.py --processes 4 --part 3 4

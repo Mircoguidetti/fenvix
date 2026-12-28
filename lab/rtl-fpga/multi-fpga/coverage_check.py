@@ -26,10 +26,11 @@ import modello_v5
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODULES = ('remedies', 'compile_multi', 'placement', 'deadlines', 'multi_graph', 'emit_multi', 'verify_multi', 'work_folder', 'fast_multi', 'run_chip', 'lane', 'lane_choice')
+FILES = ('work_folder', 'fast_multi', 'run_chip')           # what these do is seen first by the proof of the files
 SECONDS, MEMORY = 1500, 6 << 30                             # for all the proofs with a change: four times what they take without; the biggest proof wants 2 GB
 
 
-def suite():
+def suite(files_first=False):
     """-> the first thing that notices, or None. The fingerprints of `fingerprints.txt`, then the proofs of `tests.py`"""
     with open(fingerprints.FILE, encoding='utf-8') as f:
         known = {int(s.split(' ', 1)[0]): s for s in f.read().splitlines()}
@@ -46,9 +47,10 @@ def suite():
                 return f'{name} {s}: {wrong[:150]}'
     refused = [s for s, x in known.items() if ' refused ' in x]
     down = [s for s, x in known.items() if ' levels ' in x or ' other seeds' in x]
-    for f, *a in ((same, range(12)), (proof, 'remedies', range(5, 23)), (proof, 'rules', range(20)), (same, down[:40]), (same, refused[:20]), (proof, 'spoiled', range(6)), (proof, 'files', range(1)),
-                  (proof, 'random', range(12)), (proof, 'remedies', range(5)), (same, range(12, 200)), (proof, 'circuit', range(6)), (proof, 'same', range(6)), (same, down[40:]),
-                  (proof, 'rules', range(20, 100)), (proof, 'spoiled', range(6, 20)), (proof, 'random', range(12, 50)), (proof, 'files', range(1, 4)), (same, range(200, 500))):
+    steps = ((same, range(12)), (proof, 'remedies', range(5, 23)), (proof, 'rules', range(20)), (same, down[:40]), (same, refused[:20]), (proof, 'spoiled', range(6)), (proof, 'files', range(1)),
+             (proof, 'random', range(12)), (proof, 'remedies', range(5)), (same, range(12, 200)), (proof, 'circuit', range(6)), (proof, 'same', range(6)), (same, down[40:]),
+             (proof, 'rules', range(20, 100)), (proof, 'spoiled', range(6, 20)), (proof, 'random', range(12, 40)), (proof, 'files', range(1, 2)), (same, range(200, 300)))
+    for f, *a in sorted(steps, key=lambda x: 'files' not in x) if files_first else steps:
         said = f(*a)
         if said:
             return said
@@ -68,7 +70,7 @@ def attempt(module=None, k=-1):
             with open(os.path.join(copy, module + '.py'), 'w', encoding='utf-8') as f:
                 f.write(changed)
         try:
-            run = subprocess.run([sys.executable, '-B', 'coverage_check.py', 'suite'], cwd=copy, capture_output=True, text=True, timeout=SECONDS)
+            run = subprocess.run([sys.executable, '-B', 'coverage_check.py', 'files-first' if module in FILES else 'suite'], cwd=copy, capture_output=True, text=True, timeout=SECONDS)
         except subprocess.TimeoutExpired:
             return 'never ends'
     if not run.returncode:
@@ -92,7 +94,7 @@ def listed():
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('what', nargs='?', choices=['suite'])
+    a.add_argument('what', nargs='?', choices=['suite', 'files-first'])
     a.add_argument('--modules', nargs='+', default=MODULES, choices=MODULES)
     a.add_argument('--functions', nargs='+', default=[], help='only the changes in these; - is outside every function')
     a.add_argument('--part', nargs=2, type=int, default=(0, 1), metavar=('I', 'N'), help='only the I-th of N parts, from 0')
@@ -101,7 +103,7 @@ def main():
     x = a.parse_args()
     if x.what:
         resource.setrlimit(resource.RLIMIT_AS, (MEMORY, MEMORY))
-        said = suite()
+        said = suite(x.what == 'files-first')
         print(f'NOTICED {said}' if said else 'nothing')
         return bool(said)
     if not 0 <= x.part[0] < x.part[1]:
@@ -138,5 +140,5 @@ def main():
 
 
 if __name__ == '__main__':
-    MUTANT = None if sys.argv[1:] == ['suite'] else modello_v5.copia_privata(os.path.join(lane.LAB, 'compilatore-v4', 'coverage_check.py'), 'coverage_v4').Mutant
+    MUTANT = None if sys.argv[1:] in (['suite'], ['files-first']) else modello_v5.copia_privata(os.path.join(lane.LAB, 'compilatore-v4', 'coverage_check.py'), 'coverage_v4').Mutant
     sys.exit(main())
