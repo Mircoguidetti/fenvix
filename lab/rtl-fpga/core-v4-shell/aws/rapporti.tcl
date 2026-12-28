@@ -215,7 +215,7 @@ proc per_pezzi {} {
     set n [get_property NAME $c]
     set p [pezzo $n]
     if {$p in {shell exchange}} { continue }                               ;# vanno al clock di AWS
-    if {![regexp {(?:^|/)u_fnx/} $n] && [get_clocks -quiet -of_objects $c] ne "clk_core"} { continue }   ;# il passaggio ha un lato per clock
+    if {![regexp {(?:^|/)u_fnx/} $n] && [get_clocks -quiet -of_objects $c] ne $::fnxk_clock} { continue }   ;# il passaggio ha un lato per clock
     lappend CELLE($p) $c
     if {$p eq "altro" && [llength $CELLE(altro)] <= 5} { puts "FNX|non_riconosciuto|[corto $n]" }
   }
@@ -418,7 +418,7 @@ foreach nome {post_route post_route.VIOLATED post_phys_opt post_place} {
   } e]} { avviso tempi_tutto $e }
   set PASSAGGIO ?
   if {[catch passaggio e]} { errore passaggio $e }
-  foreach {clk cosa} {clk_main_a0 lato_aws clk_core generale} {
+  foreach {clk cosa} [list clk_main_a0 lato_aws $fnxk_clock generale] {
     if {[catch {
       set c [get_clocks -quiet $clk]
       if {![llength $c]} { error "clock assente, clock: [join [lrange [get_clocks -quiet] 0 15] ,]" }

@@ -32,6 +32,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(QUI))
 sys.path.insert(0, QUI)
 import fai_aws  # noqa: E402
+import make_clock  # noqa: E402
 import regola  # noqa: E402
 
 RADICE = os.path.normpath(os.path.join(QUI, '..', '..', '..', '..'))
@@ -74,11 +75,12 @@ GUASTI = (('lo scambio non è un pezzo', '  if {[regexp {^(?:.*/)?u_exchange/} $
           ('la memoria pesa sulla v4', '{ return memoria }', '{ return solo_v4 }'),
           ('il numero della memoria non esce', 'set mem [mhz ', 'set mem ? ;# [mhz '),
           ('il passaggio non è un pezzo', '  if {[regexp {^(?:.*/)?CL/(?:u_crossing|u_clock)/} $nome]} { return passaggio }\n', ''),
-          ('il passaggio tutto al clock dei core', ' && [get_clocks -quiet -of_objects $c] ne "clk_core"', ' && 0'),
-          ('il passaggio tutto al clock di AWS', ' && [get_clocks -quiet -of_objects $c] ne "clk_core"', ''),
+          ('il passaggio tutto al clock dei core', ' && [get_clocks -quiet -of_objects $c] ne $::fnxk_clock', ' && 0'),
+          ('il passaggio tutto al clock di AWS', ' && [get_clocks -quiet -of_objects $c] ne $::fnxk_clock', ''),
           ('i percorsi fra i due clock nel conto', '-max_paths 20000 -nworst 1 -setup -from $clk -to $clk', '-max_paths 20000 -nworst 1 -setup -to $clk'),
           ('il clock di AWS non si guarda', 'clk_main_a0 lato_aws ', ''),
-          ('il clock di AWS è quello dei core', 'clk_main_a0 lato_aws ', 'clk_core lato_aws '),
+          ('il clock di AWS è quello dei core', 'clk_main_a0 lato_aws ', '$fnxk_clock lato_aws '),
+          ('il clock dei core è quello della shell con il nome di prima', '$fnxk_clock generale', 'clk_core generale'),
           ('il limite del clock di AWS è sempre un periodo', 'min(249.9, 250.0 * $req / ($req - $sl))', 'min(250.0, 1000.0 / ($req - $sl))'),
           ('un limite di due periodi rispettato conta come lento', 'if {$sl >= 0} { set aws 250.0 } elseif', 'if'),
           ('un millesimo di ns che manca si perde', 'min(249.9, 250.0', 'min(250.0, 250.0'),
@@ -129,7 +131,7 @@ def atteso(modulo, segnale, indice=None):
 def clock(cella):
     """il clock di una cella: del passaggio metà e metà, a caso ma sempre uguale; rapporti.tcl lo chiede a Vivado"""
     core = zlib.crc32(cella.encode()) & 1 if '/u_crossing/' in cella else '/u_fnx/' in cella
-    return 'clk_core' if core else 'clk_main_a0'
+    return make_clock.CLOCK if core else 'clk_main_a0'
 
 
 def fra(percorsi, quale):
@@ -234,6 +236,8 @@ proc get_clocks {args} { if {$::GUASTO eq {clock}} { error finto }; if {$::GUAST
 rename source source_vero
 proc source {f} { if {[file tail $f] ne {check_crossings.tcl}} { return [uplevel 1 [list source_vero $f]] }
   if {![file exists $f]} { error "manca $f" }
+  set fd [open $f]; set testo [read $fd]; close $fd              ;# the name of the clock is the one written there
+  if {![regexp -line {^set fnxk_clock (\S+)} $testo -> ::fnxk_clock]} { error "manca fnxk_clock" }
   proc fnxk_check {mhz} { if {$mhz != 200} { return "chiesti<$mhz>" }; return $::MALE }; proc fnxk_late {} { return $::TARDI } }
 proc report_utilization {args} { set fd [open [lindex $args end] w]; puts $fd "| finto |"; close $fd }
 proc report_timing_summary {args} { if {$::GUASTO eq {tempi}} { error finto }; set fd [open [lindex $args end] w]; puts $fd finto; close $fd }
@@ -265,7 +269,7 @@ proc get_timing_paths {args} { global ORD GUASTO TEMPO
   set max [lindex $args [expr {[lsearch $args -max_paths] + 1}]]
   set da {}; set a {}
   set clk {}
-  if {[set i [lsearch $args -to]] >= 0 && [lindex $args $i+1] in {clk_core clk_main_a0}} { set clk [lindex $args $i+1]; set da_clk [expr {[lsearch $args -from] >= 0 ? [lindex $args $i-1] : {}}]
+  if {[set i [lsearch $args -to]] >= 0 && [lindex $args $i+1] in {fnx_core_clk clk_main_a0}} { set clk [lindex $args $i+1]; set da_clk [expr {[lsearch $args -from] >= 0 ? [lindex $args $i-1] : {}}]
   } elseif {[set i [lsearch $args -from]] >= 0} { foreach c [lindex $args $i+1] { dict set da $c 1 }; foreach c [lindex $args $i+3] { dict set a $c 1 } }
   if {$GUASTO ne "" && [dict size $a] && [string match $GUASTO [lindex [dict keys $a] 0]]} {
     if {[lsearch $args -quiet] >= 0} { return {} }; error "ricerca finta fallita" }
@@ -288,7 +292,7 @@ def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='
             with open(os.path.join(t, f'fnx_cl_f2.fnx.{d}.dcp'), 'w') as f:
                 f.write('ROTTO' if d in rotti else 'x')
         with open(os.path.join(t, 'avvio.tcl'), 'w') as f:
-            core = set(fra(percorsi, 'clk_core'))
+            core = set(fra(percorsi, make_clock.CLOCK))
             graffe = lambda x: '{' + x + '}'
             f.write(STUB + f'set TEMPO {tempo}\nset GUASTO {graffe(guasto)}\nset STRADE {graffe(strade)}\nset REF {{\n' + '\n'.join(f'{graffe(n)} {r}' for n, r in cell.items()) + '\n}\nset CLK {\n'
                     + '\n'.join(f'{graffe(n)} {clock(n)}' for n in {*cell, *(x.rpartition('/')[0] for p in percorsi for x in p[:2])}) + '\n}\nset ORD {\n'
@@ -313,7 +317,7 @@ def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegat
     """rifà i conti dai percorsi e li confronta con le righe."""
     r1 = lambda x: f'{x:.1f}'
     aws = min((s for _a, _b, s in fra(percorsi, 'clk_main_a0')), default=None)
-    percorsi = fra(percorsi, 'clk_core')
+    percorsi = fra(percorsi, make_clock.CLOCK)
     peggio = {}
     for a, b, s in percorsi:
         da, arr = pezzo[a.rpartition('/')[0]], pezzo[b.rpartition('/')[0]]
@@ -440,13 +444,13 @@ def disegno(pezzo, seme, tcl=TCL):
 def due_clock(pezzo, percorsi, tcl=TCL):
     """un percorso scritto a mano, più lento di tutti: sul clock di AWS cambia aws= e nessun altro numero, da un clock all'altro niente. E quello che dice il controllo del passaggio"""
     cella = {p: next(n for n in pezzo if pezzo[n] == p) for p in ('exchange', 'shell')}
-    cella |= {k: next(n for n in pezzo if pezzo[n] == 'passaggio' and '/u_crossing/' in n and clock(n) == k) for k in ('clk_core', 'clk_main_a0')}
+    cella |= {k: next(n for n in pezzo if pezzo[n] == 'passaggio' and '/u_crossing/' in n and clock(n) == k) for k in (make_clock.CLOCK, 'clk_main_a0')}
     numeri = lambda righe: dict(x.split('=') for x in next(r for r in righe if r.startswith('FNX|regola|finale|')).split('|')[3:-1])
     cell = {x.rpartition('/')[0]: 'FDRE' for p in percorsi for x in p[:2] if '_uram_' not in x} | tipi(pezzo, random.Random(2))
     prima = numeri(corri(cell, percorsi, tcl=tcl))
-    for da, a in (('exchange', 'shell'), ('shell', 'exchange'), ('shell', 'shell'), ('exchange', 'clk_main_a0'), ('clk_main_a0', 'clk_core'), ('clk_core', 'clk_main_a0')):
+    for da, a in (('exchange', 'shell'), ('shell', 'exchange'), ('shell', 'shell'), ('exchange', 'clk_main_a0'), ('clk_main_a0', make_clock.CLOCK), (make_clock.CLOCK, 'clk_main_a0')):
         righe = corri(cell, percorsi + [(cella[da] + '/C', cella[a] + '/D', -9.0)], tcl=tcl)
-        solo_aws = 'clk_core' not in (da, a)
+        solo_aws = make_clock.CLOCK not in (da, a)
         assert numeri(righe) == prima | ({'aws': f'{mhz(-9.0, 4):.1f}'} if solo_aws else {}), (da, a, prima, numeri(righe))
         assert any(x.startswith('FNX|percorso|aws|') and 'slack_ns=-9.000|' in x for x in righe) == solo_aws, (da, a)
     # a mano: un limite di mezzo periodo o di due, che nella shell di AWS può esserci. Se è rispettato sono 250 MHz, se no manca in proporzione

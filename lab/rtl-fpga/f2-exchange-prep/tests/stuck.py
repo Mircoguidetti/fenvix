@@ -312,14 +312,17 @@ def check():
     bad += [f'{k}: {wide[number[k]]} bits, {n} wanted' for k, n in (('exchange_skid.sv w.m_data', 577), ('exchange_skid.sv b.m_data', 18), ('fnxs_exchange.sv ring_write[][63:32]', 32)) if wide[number[k]] != n]
     with tempfile.TemporaryDirectory() as d:
         ends = {'a': 'part 0/2 done: 5 bits of 10, 0 not seen', 'b': 'part 1/2 done: 5 bits of 10, 0 not seen', 'c': 'part 1/3 done: 5 bits of 10, 0 not seen', 'd': 'part 0/1 done: 10 bits of 10, 0 not seen, only some names or programs', 'e': 'part 1/2 done: 4 bits of 10, 0 not seen'}
-        ends |= {'j': '1 registers never written\nN| x: never written\npart 0/2 done: 5 bits of 10, 0 not seen', 'k': '1 registers never written\npart 0/2 done: 5 bits of 10, 0 not seen'}
+        ends |= {'l': 'N| x: not held\npart 0/2 done: 5 bits of 10, 0 not seen'}
         ends |= {'h': 'N| x: 3 5\npart 0/2 done: 5 bits of 10, 2 not seen', 'i': 'N| x: 3\npart 0/2 done: 5 bits of 10, 2 not seen'}
         ends |= {'f': 'part 0/4 done: 3 bits of 10, 0 not seen', 'g': 'part 2/4 done: 2 bits of 10, 0 not seen'}
+        ends = {k: '0 registers never written\n' + x for k, x in ends.items()}
+        ends |= {'j': '1 registers never written\nN| x: never written\npart 0/2 done: 5 bits of 10, 0 not seen', 'k': '1 registers never written\npart 0/2 done: 5 bits of 10, 0 not seen'}
+        ends |= {'m': '1 registers never written\npart 1/2 done: 5 bits of 10, 0 not seen', 'n': 'part 0/2 done: 5 bits of 10, 0 not seen', 'o': 'part 1/2 done: 5 bits of 10, 0 not seen'}
         for k, x in ends.items():
             open(os.path.join(d, k), 'w').write(x + '\n')
-        for files, good in (('ab', True), ('a', False), ('ac', False), ('d', False), ('ae', False), ('abb', False), ('fgb', True), ('fb', False), ('fga', False), ('afb', False), ('hb', True), ('ib', False), ('jb', True), ('kb', False)):
+        for files, good in (('ab', True), ('a', False), ('ac', False), ('d', False), ('ae', False), ('abb', False), ('fgb', True), ('fb', False), ('fga', False), ('afb', False), ('hb', True), ('ib', False), ('jm', True), ('km', False), ('jb', False), ('nb', False), ('no', False), ('lb', True), ('LB', False)):      # in capitals: the line `not held` of another register
             try:
-                together([os.path.join(d, k) for k in files])
+                held(together([os.path.join(d, k) for k in files.lower()])[0], ['y'] if files.isupper() else ['x'] if 'l' in files else [])
                 right_so = good
             except SystemExit:
                 right_so = not good
@@ -339,21 +342,25 @@ def together(paths):
     every = math.lcm(*(x[1] for x in ends))                                             # a part may also be done in smaller ones: 0/12 is 0/24 and 12/24
     if not ends or any(x[4] for x in ends) or len({x[3] for x in ends}) != 1 or sorted(i for x in ends for i in range(x[0], every, x[1])) != list(range(every)) or sum(x[2] for x in ends) != ends[0][3]:
         raise SystemExit(f'these are not all the parts of one whole list: {sorted(ends)}')
-    never = {int(m[1]) for x in text if (m := re.search(r'(\d+) registers never written', x))}
+    never = [int(m[1]) for x in text if (m := re.search(r'(\d+) registers never written', x))]     # every part says it
     words = {k: next(iter(v)) for k, v in got.items() if isinstance(next(iter(v)), str)}
     unseen = sum(len(v) for k, v in got.items() if k not in words)
     if unseen != sum(x[5] for x in ends):
         raise SystemExit(f'lines are missing: {unseen} bits not seen in the lines, {sum(x[5] for x in ends)} counted by the parts')
-    if never and never != {list(words.values()).count('never written')}:
-        raise SystemExit(f"lines are missing: {list(words.values()).count('never written')} registers never written in the lines, {sorted(never)} counted by the parts")
+    if never != [list(words.values()).count('never written')] * len(ends):
+        raise SystemExit(f"lines are missing: {list(words.values()).count('never written')} registers never written in the lines, {never} counted by the {len(ends)} parts")
     return [f'{k}: ' + (words.get(k) or runs(v)) for k, v in sorted(got.items())], unseen, ends[0][3]
+
+
+def held(lines, wanted):
+    held_not = {x[:-len(': not held')] for x in lines if x.endswith(': not held')}
+    if held_not != set(wanted):
+        raise SystemExit(f'the registers that are not held are {sorted(wanted)}, the parts say {sorted(held_not)}: lines are missing, or it is another circuit')
 
 
 def merge(paths, write):
     lines, count, total = together(paths)
-    held_not = {x[:-len(': not held')] for x in lines if x.endswith(': not held')}
-    if held_not != set(names()[1]):
-        raise SystemExit(f'the registers that are not held are {sorted(names()[1])}, the parts say {sorted(held_not)}: lines are missing, or it is another circuit')
+    held(lines, names()[1])
     top = (f'# Written by stuck.py: {count} of the {total} bits of the registers of the circuit can stay at 0, in all their copies together, and every replay is right. What acts only through them is not\n'
            '# tested by the replays. What the list does not say (bits at 1, two faults together, one copy alone, comparisons that ignore some bits, wires) is at the top of stuck.py.\n')
     if write:

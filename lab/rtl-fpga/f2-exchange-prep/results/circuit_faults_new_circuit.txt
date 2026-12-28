@@ -302,7 +302,7 @@ seen     core, raccolta: il valore non esce (gruppi) | early 0 2: seen 4/4 | rou
 seen     core, raccolta: esce sempre (gruppi) | early 0 2: not seen; dense 22 2: seen 2/4 | round 0 (run 65527), replay: lot 6 for FPGA 0, Vcycle 0, word 0: 0xf1e8, the recording has 0xe4ed | register 4 of the re | 252 s
 2 faults, part 0/1: 2 seen; missed by some program: 0
 
-== run 52287856116 on GitHub, 28/12: 22 of the 30 that were left, by name (`tail` accepted was already seen above)
+== run 52287856116 on GitHub, 28/12: 22 of the 30 that were left, by name (`tail` accepted was already tried above)
 harmless (a coincidence) core, consegna: decide coi confronti di prima (j)
 seen     exchange, credit that arrives while the header takes them | early 0 2: seen 2/4 | round 2 (run 65529), replay: nothing moves: 1 credits of the real FPGA not back | register 4 of the real one: 0 | 250 s
 harmless (halfway) exchange, errors and counters not cleared

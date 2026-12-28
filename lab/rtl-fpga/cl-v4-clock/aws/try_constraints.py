@@ -52,6 +52,8 @@ def main():
         for mhz in ('200', '187.5', '225', '250'):
             rc, out = run(d, 'good', make_clock.xdc(mhz, 1), cells, mhz)
             say(rc == 0 and 'CROSSING OK' in out and 'CRITICAL' not in out, f'{mhz} MHz: {out}')
+            rc, out = run(d, 'linked', make_clock.xdc(mhz, 1), cells, mhz, extra='set linked 1; set finished 1')
+            say(rc == 0 and 'CROSSING OK' in out and 'CRITICAL' not in out, f'{mhz} MHz, inside the shell of AWS: {out}')
         xdc = make_clock.xdc('200', 1)
         rows = [x for x in xdc.splitlines() if x and x[0] != '#']
         # one line missing at a time. `locked` has no clock: without its line nothing changes, there is no limit to miss
@@ -60,6 +62,12 @@ def main():
                 continue
             rc, out = run(d, 'missing', xdc.replace(row, ''), cells, '200')
             say(rc == 1 and 'WRONG' in out, f'without <{re.sub(r'.get_cells -hierarchical -filter|[*]g_queues.', '', row)[:90]}...>: {out.splitlines()[0]}')
+        # the run of 28/12/2026: a name that the shell has already given to a clock of its own
+        for name in ('clk_core', 'clk_hbm_ref', 'clk_main_a0'):
+            rc, out = run(d, 'taken', re.sub(r'(?m)^(create_generated_clock -name )\S+', r'\g<1>' + name, xdc), cells, '200', extra='set linked 1')
+            say(rc == 1 and '18-870' in out and f'is called clk_out_auto, not ' in out, f'the clock of the cores called {name}, inside the shell: {out.splitlines()[-2]}')
+        rc, out = run(d, 'off_linked', make_clock.xdc('250', 0), ''.join(x + '\n' for x in cells.splitlines() if 'g_queues' not in x and not x.startswith('path')).replace(' clk_core ', ' clk_main_a0 '), '250', 'off', extra='set linked 1')
+        say(rc == 0 and 'CROSSING OK' in out, f'built without the crossing, inside the shell: {out.splitlines()[0]}')
         logic = ''.join(f'cell u_crossing/g_queues.u_cred/out_reg[{i}]_i_1 none 0 LUT6\n' for i in range(16))
         rc, out = run(d, 'logic', xdc, cells + logic, '200', extra='set finished 1')
         say(rc == 0 and 'CROSSING OK' in out, f'logic called after a register, on the finished circuit: {out}')

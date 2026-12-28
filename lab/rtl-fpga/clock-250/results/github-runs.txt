@@ -683,7 +683,7 @@ failure  real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 0/24
 failure  real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 12/24
            fnx4_consegna.sv sf: 58 is not seen
 
-== run 52065210872, commit 403c8cae9: 15 success, 3 failure, and 2 not read (from the logs read on 27/12: on 28/12 GitHub did not have them any more; parts 18 and 19 are done again in the run after)
+== run 52065210872, commit 403c8cae9: 15 success, 3 failure, and 2 not read (from the logs read on 27/12: on 28/12 GitHub did not have them any more; their 30 faults were then tried by name: 22 in run 52287856116, 8 on the machine of the session)
 success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 0/20
            16 faults, part 0/20: 1 harmless (a coincidence), 2 harmless (halfway), 1 harmless (only slower), 3 harmless (wrong partner), 9 seen; missed by some program: 0
 success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 1/20
@@ -738,3 +738,9 @@ success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "ho
            2 faults of 2, part 0/1: 1 harmless (not used), 1 seen; missed by some program: 0
 success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "raccolta: fine del periodo e ultimo passo insieme" "with a bell still to ring" "the CRC not looked at in a message of credits alone"
            3 faults of 3, part 0/1: 1 harmless (a coincidence), 1 harmless (halfway), 1 seen; missed by some program: 0
+
+== run 52280163699, commit 51831e30f: 2 success
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 18/20
+           15 faults, part 18/20: 2 harmless (halfway), 1 harmless (too long), 4 harmless (wrong partner), 8 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 19/20
+           15 faults, part 19/20: 2 harmless (halfway), 1 harmless (never so full), 1 harmless (not used), 2 harmless (wrong partner), 9 seen; missed by some program: 0

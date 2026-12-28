@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 INPUT, VCO = 100, (800, 1600)
 LOWEST, HIGHEST = 170, 250                 # MHz. Below, the longest PCIS request gets too close to the 8 us of the shell; above, nobody has tried
 QUEUES = ('u_tx', 'u_cr', 'u_rx', 'u_cred', 'u_cmd', 'u_wdata', 'u_b', 'u_rdata', 'u_ask', 'u_rsp')            # of ../rtl/fnxk_crossing.sv; cl-v4-clock/aws/try_constraints.py stops if one is missing
+CLOCK = 'fnx_core_clk'                     # not a name of the shell (shell_clocks.txt): after link_design there is one clock for each name, and theirs come first. check_crossings.tcl says it again
 LIMIT = 4.0                                # ns, for every crossing: one cycle of the faster clock
 
 
@@ -53,7 +54,8 @@ def cfg(mhz, crossing):
 def xdc(mhz, crossing):
     m, d = mmcm(mhz)
     head = f'''# Written by make_clock.py --mhz {float(F(mhz)):g} --crossing {crossing}: do not change it by hand.
-# The kit of AWS reads this file by name (synth_CL_TEMPLATE.tcl), only in the synthesis: from there on the constraints are inside the checkpoint.
+# The kit of AWS reads this file by name (synth_CL_TEMPLATE.tcl), only in the synthesis. From there on these lines are inside the checkpoint, and link_design
+# executes them once more on the circuit inside the shell, after the constraints of the shell: they must hold there too.
 '''
     if not crossing:
         return head + '# No crossing: the cores run on clk_main_a0, which the kit constrains by itself.\n'
@@ -62,7 +64,7 @@ def xdc(mhz, crossing):
                      for q in QUEUES for p in ('u_w', 'u_r'))
     return head + f'''
 # The clock of the cores: 100 MHz * {float(m):g} / {float(d):g} = {float(F(mhz)):g} MHz
-create_generated_clock -name clk_core [get_pins -hierarchical -filter {{NAME =~ *u_clock/g_mmcm.u_mmcm/CLKOUT0}}]
+create_generated_clock -name {CLOCK} [get_pins -hierarchical -filter {{NAME =~ *u_clock/g_mmcm.u_mmcm/CLKOUT0}}]
 
 # Everything that goes from one clock to the other is in fnxk_cross.sv, under these register names; read before the mapping, when no logic has them yet. No set_clock_groups: it would hide a wire that
 # goes round them. checks: check_crossings.tcl

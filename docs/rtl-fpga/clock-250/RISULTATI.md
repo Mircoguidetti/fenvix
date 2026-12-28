@@ -1,6 +1,6 @@
 # Core a 5 stadi, verso 250 MHz: risultati (26/12/2026)
 
-Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-26-12.md`. Costo: 0 €. Nessuna sintesi è partita.
+Incarico: lavoro 1, parti A e B, di `docs/rtl-fpga/lavori-lanciabili/CONTROLLO-26-12.md`. Costo del lavoro: 0 €. La sintesi del 28/12 si è fermata dopo 39 minuti, prima del piazzamento: il clock ancora non lo sappiamo, lo spazio sì (`GUASTO-28-12.md`).
 
 **In breve.** I comandi della sintesi ora chiedono il numero di stadi e lo controllano nel circuito finito. I quattro pezzi lenti fuori dal core sono stati accorciati e sono **nel circuito**, insieme alla corsia. Anche il core è diviso nel file vero: restano 5 stadi, i risultati sono gli stessi ciclo per ciclo, e il suo percorso più lungo scende da 5,42 a 4,08 ns (STIMATO, filo da 0,3 ns). La corsia ora si accende dai comandi, con `FNX_CORSIA`, e il rapporto la conta nel circuito finito: le forme da 324 core e da 306 con la corsia passano il controllo prima di pagare. **Non è una promessa di 250 MHz:** il pezzo più lento adesso è `lv` in `fnx4_passo.sv`, restano i fili fra macchina e core, e il clock vero lo dirà solo la sintesi.
 
@@ -83,7 +83,7 @@ A 5 stadi, dopo la scelta del valore c'erano due cicli che aspettavano e basta (
 | Che cosa | Esito |
 | --- | --- |
 | Core nuovo accanto a quello di prima, a ogni ciclo (`tests/core_beside.py`): 5, 6, 7 e 14 stadi; a 5 e a 7 anche senza memoria e senza corsia | uguale: 844 milioni di cicli di programmi a caso, 320 semi, 0 differenze (corse 11 e 13). 11 guasti su 11 visti |
-| Core nuovo accanto ai tre core congelati, e tutte le altre prove sul circuito finale | le 87 righe della lista intera, una macchina ciascuna, sono passate (corse 11, 12 e 13), con gli stadi di oggi e con 5, con la corsia e i pezzi della parte B insieme; dopo di loro il circuito non è più cambiato. Le 32 lunghe, sullo scambio registrato: finite tutte (corse 12 e da 14 a 17). Con la registrazione ripetuta su una FPGA, 109 guasti su 307 non si vedono (prima 106 su 305) e 7.121 bit su 21.525 (prima 6.693 su 20.191): `../f2-exchange-prep/RISULTATI.md`, punto 7 |
+| Core nuovo accanto ai tre core congelati, e tutte le altre prove sul circuito finale | le 87 righe della lista intera, una macchina ciascuna, sono passate (corse 11, 12 e 13), con gli stadi di oggi e con 5, con la corsia e i pezzi della parte B insieme; dopo di loro il circuito non è più cambiato. Le 32 lunghe, sullo scambio registrato: tutti i bit e tutti i 307 guasti hanno il loro esito (corse 12, 14, 15 e 17, più 10 guasti provati qui). Con la registrazione ripetuta su una FPGA, 109 guasti su 307 non si vedono (prima 106 su 305) e 7.121 bit su 21.525 (prima 6.693 su 20.191): `../f2-exchange-prep/RISULTATI.md`, punto 7 |
 | Percorso più lungo, STIMATO, filo da 0,2 / 0,3 / 0,4 ns: core da solo | da 4,72 / 5,42 / 6,12 a **3,48 / 4,08 / 4,68**, con e senza corsia (limite scritto prima: 3,80 / 4,50 / 5,20) |
 | Corsia da sola, e corsia dentro la macchina | 3,78 / 4,48 / 5,18 e 4,08 / 4,88 / 5,68 |
 | Circuito intero da 4 core | 4,53 / 5,73 / 6,93: è `lv` in `fnx4_passo.sv`, poi la consegna |
@@ -119,10 +119,10 @@ Gli esiti di ogni prova su GitHub sono in `lab/rtl-fpga/clock-250/results/github
 | 13 (52038421926) | spazio, percorsi, core accanto a quello di prima con 7 stadi | 3 su 3 | niente |
 | 14 (52051189252) | la parte 0/12 di `stuck.py`, in due metà | finite tutte e due | la lista è un'altra, come deve: unita alle altre 11 parti e scritta in `not_seen.txt`, 7.121 bit su 21.525. I registri del core diviso quelle ripetizioni li provano poco, perché quasi tutte girano a 4 stadi: li provano le prove del core |
 | 15 (52065210872) | `circuit_faults.py`, 305 guasti nel circuito vero | 15 parti su 18 lette | 30 guasti non letti in tempo: corse 16 e 17. 3 guasti non come dice la lista: un credito perso, che ora vuole una coincidenza rara, dichiarato con il motivo; e due che cadevano in un ramo del codice che il circuito vero non usa. Aggiunti gli stessi due nel ramo giusto: li vedono le prove del core e la ripetizione, provato qui |
-| 16 (52280163699) | parti 18 e 19 di `circuit_faults.py` | ancora in corso quando ho chiuso il foglio, e non servono più | dovevano essere quelle che mancavano alla 15, ma la lista aveva ormai due guasti in più e le parti si erano spostate: 8 dei guasti mancanti ci sono, e li ho provati anche qui, per nome: 8 su 8 visti. Gli altri 22 no. L'hanno trovato i revisori. Corsa 17 |
+| 16 (52280163699) | parti 18 e 19 di `circuit_faults.py` | 2 su 2 | gli esiti sono gli stessi delle altre prove; dovevano essere quelle che mancavano alla 15, ma la lista aveva ormai due guasti in più e le parti si erano spostate: 8 dei guasti mancanti ci sono, e li ho provati anche qui, per nome: 8 su 8 visti. Gli altri 22 no. L'hanno trovato i revisori. Corsa 17 |
 | 17 (52287856116) | quei 22 guasti, per nome | 8 su 8 | niente: 12 visti e 10 no, tutti come dice la lista |
 
 Il 28/12 GitHub non aveva più nessuna delle corse da 1 a 15 (non so perché): restano le righe salvate in `github-runs.txt`.
 
 ## 7. Revisioni
-13 giri con revisori esterni, sempre nuovi; la skill gstack nei giri 1, 2, 7, 9, 11 e 12 (dal 7 in poi su tutto quello che era cambiato). **Ultimo esito: pulito, 0 critici, 0 alti.** Nei quattro circuiti nuovi e nel core diviso nessun giro ha trovato un errore. I rilievi, giro per giro, sono in `gstack/03-revisioni.md`; quelli sul piano in `gstack/02-revisore-esterno.md`.
+14 giri con revisori esterni, sempre nuovi; la skill gstack nei giri 1, 2, 7, 9, 11, 12 e 13 (dal 7 in poi su tutto quello che era cambiato). **Ultimo esito: pulito, 0 critici, 0 alti.** Nei quattro circuiti nuovi e nel core diviso nessun giro ha trovato un errore. I rilievi, giro per giro, sono in `gstack/03-revisioni.md`; quelli sul piano in `gstack/02-revisore-esterno.md`.
