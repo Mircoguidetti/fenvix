@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 REPO = 'repos/mircoguidetti/fenvix/actions'
-END = re.compile(r'^(part \d+/\d+ done:.*|\d+ faults of \d+, part .*)$')
+END = re.compile(r'^(part \d+/\d+ done: \d+ bits of \d+, \d+ not seen(, only some names or programs)?|\d+ faults of \d+, part \d+/\d+: .*; missed by some program: \d+)$')
 
 
 def api(path):
@@ -50,7 +50,7 @@ def main(run, folder):
             first = max((i for i, x in enumerate(lines[:last]) if x.startswith('##[endgroup]')), default=0)
             head = f'# run {run}, commit {j["head_sha"]}, job {j["id"]}: {j["name"]}: {j["conclusion"]}, {j["started_at"]} - {j["completed_at"]}'
             text = '\n'.join([head, *lines[first + 1:last]]) + '\n'
-            if len(text) > len(old):
+            if len(text) > len(old) or any(END.match(x) for x in text.splitlines()):
                 with open(path + '.new', 'w', encoding='utf-8') as f:
                     f.write(text)
                 os.replace(path + '.new', path)
