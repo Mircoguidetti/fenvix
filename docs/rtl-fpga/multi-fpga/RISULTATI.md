@@ -1,4 +1,4 @@
-# Ritardi permessi e corsia nel compilatore, per 8 FPGA: risultati (26/12/2026)
+# Ritardi permessi e corsia nel compilatore, per 8 FPGA: risultati (26/12/2026, §6 del 28/12)
 
 **Cosa vendiamo e a chi** (`../PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di chip. Qui non ci sono numeri di mercato. Spesa: 0 €.
 Etichette: MISURATO, STIMATO, RIPORTATO.
@@ -86,3 +86,24 @@ Cinque revisori esterni sul codice, ognuno nuovo: 1 critico e 11 alti in tutto, 
 1. **Prima si decide la corsia, poi si fa la sintesi.** La corsia cambia il circuito: decidere dopo vuol dire pagare la sintesi due volte (9-20 € l'una, STIMATO, `../PIANO-v4.md`). Il circuito della corsia sono 8 giorni, 0 € (STIMATO, C7). Porta da 5,6 a 6,1 volte con lo scambio previsto, da 5,6 a 5,8 con quello lento. Il suo vantaggio più concreto è il margine: il clock necessario per il 5,5× scende da 245 a 227 MHz (236 con lo scambio lento), e il risultato dipende meno dal seme.
 2. **Il clock del core a 5 stadi con tutti i core, e se ci sta.** È il dubbio più grande: tutti i numeri "volte Verilator" sono in proporzione diretta al clock. Lo toglie la sintesi, che non ho avviato. **Attenzione:** i comandi di lancio di oggi usano 14 stadi; prima di spendere vanno cambiati, o si prova il core sbagliato.
 3. **Lo scambio vero fra 8 FPGA:** serve una macchina con 8 FPGA.
+
+## 6. Che cosa è cambiato il 28/12: chip che prima erano rifiutati
+**In breve.** Un chip poteva essere rifiutato perché **un core solo** aveva troppi registri, della rete o suoi, con gli altri quasi vuoti. Adesso, quando il compilatore starebbe per dire no, prova altre disposizioni (`lab/rtl-fpga/multi-fpga/remedies.py`, `PIANO.md` §3.7). **I programmi che uscivano già escono identici, byte per byte.**
+
+| Che cosa | Esito (MISURATO) |
+| --- | --- |
+| 2.000 chip piccoli a caso, impronte fissate prima di toccare il codice | 1.799 programmi su 1.799 identici, rapporto compreso |
+| I 201 chip che erano rifiutati | 50 ora hanno un programma, tutti con i valori giusti contro l'interprete; 151 restano rifiutati, con il motivo |
+| lr10 su 8 FPGA | 3 programmi identici a quelli di prima e uguali al chip per 30 cicli. Il quarto, con lo stato che nessuna uscita usa, **non è provato**: prova fermata il 28/12 |
+| Prova nuova `remedies`: 24 chip rifiutati prima, con il rimedio atteso scritto nella prova, e 3 casi in cui un rimedio si ferma | 27 casi, 0 sbagliati |
+| Guasti messi apposta nel codice | 102 su 102 visti (GitHub, 28/12) |
+| Modifiche fatte a macchina, una per istruzione del codice | **non finita**: provate almeno 1.038 su 2.703 (GitHub), una parte su 8 intera. Restano 4 prove da scrivere, 30 modifiche non viste da leggere e le altre da provare (`RIPRESA.md`) |
+| Chi usa il compilatore da fuori: `rich_tests.py`, `compiled5.py`, `host-lane/words.py`, `run_early.py` del ramo di UVM | passano tutti, 0 sbagliati |
+
+**Quanto costa il rimedio.** Tempo di compilazione: si prova solo dopo che tutti i semi sono stati rifiutati, quindi un chip che entra già non paga niente. Il programma che ne esce può essere un po' più lungo di quello rifiutato.
+
+**Corretto anche:** `guaranteed` ora conta il tempo per consegnare i lotti d'ingresso; un programma caricato insieme al file di un'altra compilazione è rifiutato; due compilazioni nella stessa cartella non si mescolano più.
+
+**Non fatto, con il motivo:** `deadlines.shortest` fa fino a 1.000 giri e su chip grandi è lento. Cambiarlo può cambiare i programmi di oggi: si fa solo quando serve, dichiarandolo.
+
+Revisioni: `gstack/06`, `07`, `08`; `09` è sulle prove nuove e non è pulita.

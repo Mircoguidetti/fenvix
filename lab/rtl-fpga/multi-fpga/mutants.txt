@@ -3,7 +3,6 @@ remedies | settle | without term 2 | network <= RN or pipe > R - emit_v5.RN or n
 remedies | settle | Sub -> Add | R - emit_v5.RN | if network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or (margin[c] == len(MARGINS)):
 remedies | settle | LtE -> Lt | network <= RN | if network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or (margin[c] == len(MARGINS)):
 remedies | settle | without term 1 | network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or (margin[c] == len(MARGINS)) | if network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or (margin[c] == len(MARGINS)):
-remedies | settle | Gt -> GtE | pipe > R - emit_v5.RN | if network <= RN or pipe > R - emit_v5.RN or network - plan.picco[c][1] >= RN or (margin[c] == len(MARGINS)):
 
 # how much to try, not what is right: one attempt, one seed or one cycle of margin more or less, or once more what cannot help
 remedies | Ways._moved | without the filter | 'registers: core' in why | first = {id(x): (x, deadline) for x, deadline, why in reversed(self.full) if 'registers: core' in why}
@@ -12,7 +11,6 @@ remedies | Ways._moved | without the last | range(AGAIN) | for _ in range(AGAIN)
 remedies | - | constant + 1 | 8 | ROUNDS = 8
 remedies | - | constant + 1 | 200 | MARGINS = (200, 60, 15, 0)
 remedies | moved | without the last | range(ROUNDS) | for _ in range(ROUNDS):
-remedies | Ways.__iter__ | without the last | self.o.seeds | yield from self._then('with the memories level and without the lane', level, [(s,) for s in self.o.seeds], o)
 remedies | moved | if never | not count | if not count:
 remedies | Ways.__iter__ | if always | self.o.lane | if self.o.lane:
 
@@ -43,7 +41,6 @@ compile_multi | Team.run | constant + 1 | 1 | with cf.ProcessPoolExecutor(self.p
 compile_multi | Team.run | without argument max_tasks_per_child | cf.ProcessPoolExecutor(self.processes, mp_context=multiprocessing.get_context('spawn'), max_tasks_per_child=1) | with cf.ProcessPoolExecutor(self.processes, mp_context=multiprocessing.get_context('spawn'), max_tasks_per_child=1) as pool:
 compile_multi | build | slice without upper | same[:2] | if same and same[:2] == (placed, deadline):
 compile_multi | choose_deadlines | without term 2 | count and (best is None or best[1] > low) | if count and (best is None or best[1] > low):
-compile_multi | fit | FloorDiv: only the left side | short // 16 | cycles = short + short // 16 + 1
 compile_multi | fit | constant + 1 | 16 | cycles = short + short // 16 + 1
 compile_multi | fit | without term 1 | longest or compile_lane.load(dict(doc, vcpl=compile_lane.LONGEST), words, data)[1] | longest = longest or compile_lane.load(dict(doc, vcpl=compile_lane.LONGEST), words, data)[1]
 compile_multi | needed | min <-> max | max((max(len(loader.raccolta[f]), len(loader.agenda[f]), deliver(f)) for f in range(loader.p.F))) | return max((max(len(loader.raccolta[f]), len(loader.agenda[f]), deliver(f)) for f in range(loader.p.F)))
@@ -78,7 +75,6 @@ compile_multi | choose_deadlines | sorted -> list | sorted(placed) | live = sort
 compile_multi | finish | without the last argument | lane_registers.allocate(graph, result, o.depth) | values = lane_registers.allocate(graph, result, o.depth)
 emit_multi | Part.__init__ | sorted -> list | sorted(cassette[core['core']]) | core.update(fpga=p, cassetta=sorted(cassette[core['core']]))
 emit_multi | Part.__init__ | without the filter | graph.is_xrcv(z) | first = {(z.core, z.scrive): z.t for z in graph.nodes if graph.is_xrcv(z)}
-emit_multi | host_inputs | without term 1 | part.esterni and d['nome'].startswith(COPIA) | return {d['nome']: d for d in part.W.ingressi.values() if not (part.esterni and d['nome'].startswith(COPIA))}
 emit_multi | join | without argument isa | dict(parts[0].doc, F=F, vcpl=cycles, X=X, Q=Q, isa=4) | doc = dict(parts[0].doc, F=F, vcpl=cycles, X=X, Q=Q, isa=4)
 emit_multi | join | without term 2 | w in to.received and to is not q | if w in to.received and to is not q:
 fast_multi | Machine.__init__ | constant + 1 | 0 | self.tables = np.array(tables or [0], np.uint16)
