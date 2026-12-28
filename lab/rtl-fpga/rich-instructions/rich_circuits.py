@@ -60,7 +60,7 @@ def overlay(repo, folder, change=None):
     """a repository whose files are links, with our folder in it, the circuits of `write_machine` and the changes"""
     import circuit
     old, new = os.path.join(repo, 'lab', 'rtl-fpga'), os.path.join(folder, 'lab', 'rtl-fpga')
-    tables = [[os.path.join(x, 'docs', 'rtl-fpga', n) for x in (repo, folder)] for n in ('isa-v4', 'corsia-v4')]
+    tables = [[os.path.join(x, 'docs', 'rtl-fpga', n) for x in (repo, folder)] for n in ('isa-v4', 'corsia-v4', 'contratti')]
     for top, to in (old, new), *tables, (HERE, os.path.join(new, 'rich-instructions')):
         for at, folders, files in os.walk(top):             # the folders are true ones: `..` of a link is somewhere else
             folders[:] = [x for x in folders if x not in ('costruito', '__pycache__', 'results', 'risultati', 'node_modules') and not (top == old and x == 'rich-instructions')]
