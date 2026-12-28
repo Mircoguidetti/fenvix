@@ -329,6 +329,9 @@ def spoiled_case(seed):
         return {'nothing between the FPGAs, or memories with a first content': 1}
     streams = unpack(p.doc, p.words)
     same('unpack and pack', pack(streams), p.words)
+    for part, said in (('registri', 'registers without one owner'), ('uscite', 'outputs without one owner')):
+        doc = dict(p.doc, **{part: dict(p.doc[part], nobody=next(iter(p.doc[part].values()), {}))})
+        same(f'a name that no FPGA has, in {part}', verify_multi.check(doc, p.words, p.data, p.front.parts, p.first, p.every)[0].get(said), ['nobody'])
     for kind in KINDS * 2:
         doc, s = copy.deepcopy(p.doc), copy.deepcopy(streams)
         try:
@@ -496,6 +499,9 @@ def between_case(r, seen):
 def rules_case(seed):
     """`deadlines` against all the possible answers on small cases; `Behind` against a plain walk; the report against what was tried"""
     r, seen = random.Random(f'rules {seed}'), collections.Counter()
+    if seed == 0:
+        options_case(seen)
+        failing_deadlines(seen)
     cycles, X, count = r.randint(1, 9), r.randint(1, 12), r.randint(1, 3)
     end = [r.randint(1, 8) for _ in range(count)]                                                      # from the arrival of w to the end
     to = {(w, v): r.randint(1, 6) for w in range(count) for v in range(count) if r.random() < .4}     # from the arrival of w to the end of the XSEND of v
@@ -1006,10 +1012,87 @@ def spoiled_files(name, chip, d, seen):
     same('files of the program of before', [x for x in os.listdir(d) if x.startswith('spoiled')], [])
 
 
+DEFAULTS = dict(every=1, seeds=(1,), exchange=1, L=14, Lf=4, Sc=4, lane=False, rounds=10, levels=7, parts=(0.25, 0.15, 0.35, 0.5, 0.75), transport=None, back=1, back_is_given=False,
+                network=256, ports=2)
+IMPOSSIBLE = (dict(NX=0), dict(NY=0), dict(NX=1, NY=C.compile_lane.CORES + 1), dict(every=0), dict(seeds=()), dict(exchange=0), dict(L=2), dict(lane=True, Lf=1), dict(lane=True, L=4, Lf=4), dict(transport=-1),
+              dict(back=-1), dict(ports=-1), dict(levels=0), dict(levels=8), dict(network=0), dict(network=257))
+
+
+def options_case(seen):
+    """every option of the command line arrives where it is used; one left out has the value it had; an impossible one is refused; and a chip that has no word to send, not even to the host"""
+    f = fnx.Fnx()
+    f.nome, f.clock = 'alone', 'clk'
+    a, b = f.registro('a', 16, 1), f.registro('b', 16, 3)
+    f.prossimo(a, f.op('add', 16, [a, b]))
+    f.prossimo(b, f.op('xor', 16, [a, b]))
+    f = fnx.leggi_testo(f.testo())
+    p = C.compile_chip(f, 1, C.Options(1, 1), keep_dead_state=True)
+    same('batches of a chip that nobody hears', p.doc['lotti'], [])
+    compare(f, p, 0, machine_of(p, 0, ritardo=(1, 1)), (3, 2))
+    got, was = [], C.compile_chip
+    C.compile_chip = lambda *a: got.append(a) or was(f, 1, C.Options(1, 1), True)
+    try:
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+            C.main(['CHIP', '--fpgas', '3', '--torus', '5x6', '--memories-every', '7', '--seeds', '9', '8', '--exchange', '55', '--transport', '44', '--levels', '2', '--L', '6', '--lane',
+                    '--keep-dead-state', '--partition', 'PARTITION', '--processes', '4', '--work', os.path.join(d, 'WORK'), '--out', os.path.join(d, 'out')])
+            C.main(['CHIP', '--torus', '5x6', '--exchange', '55', '--out', os.path.join(d, 'out')])
+    finally:
+        C.compile_chip = was
+    options = lambda o: {k: v for k, v in vars(o).items() if k not in ('search', 'depth')}
+    (chip, F, o, keep, partition, processes, work, _tell), (_chip, F2, o2, keep2, partition2, processes2, _work, _tell2) = got
+    same('the command line', (chip, F, keep, partition, processes, os.path.basename(work)), ('CHIP', 3, True, 'PARTITION', 4, 'WORK'))
+    same('its options', options(o), dict(DEFAULTS, NX=5, NY=6, every=7, seeds=(8, 9), exchange=55, back=55, transport=44, levels=2, L=6, lane=True))
+    same('the command line with nothing more than it needs', (F2, keep2, partition2, processes2), (8, False, None, 1))
+    same('and its options', options(o2), dict(DEFAULTS, NX=5, NY=6, every=4, seeds=(1, 2, 3), exchange=55, back=55))
+    same('options left out', options(C.Options(2, 3)), dict(DEFAULTS, NX=2, NY=3))
+    for some in IMPOSSIBLE:
+        try:
+            C.Options(**dict(dict(NX=2, NY=2), **some))
+        except C.CompileError:
+            seen['impossible options'] += 1
+        else:
+            raise Different(f'accepted: {some}')
+
+
+def failing_deadlines(seen):
+    """deadlines with which an FPGA finds no schedule are left out, the first ones too, and the program is made with others"""
+    f, was = circuits.circuit(8), C.Team.ask
+    for lost in (0, 1):
+        tries = []
+
+        def ask(team, what, *rest, tries=tries, lost=lost):
+            out = was(team, what, *rest)
+            if what is C.length:
+                tries.append(out)
+                if len(tries) == lost + 1:
+                    return dict.fromkeys(out)
+            return out
+        C.Team.ask = ask
+        try:
+            p = C.compile_chip(f, 2, C.Options(2, 2, exchange=60, L=5), keep_dead_state=True)
+        finally:
+            C.Team.ask = was
+        seen['deadlines without a schedule'] += len(tries) > 1 and [t['cycles'] is None for t in p.report['tried']].index(True) == lost
+        compare(f, p, 0, machine_of(p, 0, ritardo=(1, 60)), (3, 2))
+
+
+def built_again():
+    """the program that chooses the lane, built in a folder where it is not yet"""
+    with tempfile.TemporaryDirectory() as d:
+        was, lane.built_folder = lane.built_folder, lambda: d
+        try:
+            name = lane_choice.program(7)
+        finally:
+            lane.built_folder = was
+        same('files of the program that chooses the lane', [os.path.join(d, x) for x in os.listdir(d)], [name])
+
+
 def files_case(seed):
     """the command line with files, two processes and a folder used twice, against the same compilation in memory; then `run_chip.py`"""
     r, f = random.Random(f'files {seed}'), circuits.circuit(seed)
     F, with_lane = r.choice([2, 3]), seed % 2 == 1
+    if seed == 0:
+        built_again()
     if f.take_images()[1]:
         return {'memories with a first content': 1}
     with tempfile.TemporaryDirectory() as d:
@@ -1066,7 +1149,7 @@ NEEDS = {'remedies': (MOVED, NO_LANE, LEVEL, LEVEL_NO_LANE, f'{NO_LANE}, {MOVED}
          'rules': ('deadlines that fit', 'deadlines that do not fit', 'words that arrive', 'words that leave',
                    'few values, some words far from their place', 'too few values, some words before the earliest', 'deadlines make the program shorter', 'cores with SENDs that wait for a register',
                    'programs of a known length', 'lanes chosen by the native scheduler', 'a full queue makes the Vcycle longer',
-                   'the table of the test on lr10', 'a program that the check refuses', 'inputs that do not have the time to go in'),
+                   'the table of the test on lr10', 'a program that the check refuses', 'inputs that do not have the time to go in', 'impossible options', 'deadlines without a schedule'),
          'circuit': ('a deadline over 0', 'a word that leaves so late that only its deadline allows it', 'an exchange longer than the Vcycle', 'a word for two FPGAs with two deadlines',
                      'no pause after the first Vcycle', 'guaranteed', 'not guaranteed')}
 
