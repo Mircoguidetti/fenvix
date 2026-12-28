@@ -5,17 +5,19 @@ Piano e regole scritte prima: `PIANO-3.md`. Costo: 0 €. Nessuna sintesi è par
 
 **In breve.** Le istruzioni più ricche sono nel core e nella corsia veri, e lr10 intero gira sul circuito in Verilator con gli stessi valori del chip.
 - **Cicli: 2.010 per ogni ciclo di lr10, contro i 2.152 di oggi (−6,6%), senza pause dopo il primo** (MISURATO in simulazione). Su tre semi il guadagno è del 7,0% (mediana). Le istruzioni nuove da sole non bastano: serve anche una ricerca migliore nel compilatore, scritta in questo lavoro (§5).
+- **Contro la regola dell'8% siamo sotto, vicino.** La prova del 26/12 chiedeva almeno l'8% e dava il 10,2%, con uno scambio di 1.919 cicli. Con lo scambio di 2.600 il guadagno delle istruzioni è il 6,3%: per quella regola è la fascia "riserva" (4-8%). Il lavoro è già fatto e non costa clock; con uno scambio di 2.300 torna al 9,1%, su un seme solo (§5).
+- **Vale per un chip che lavora da solo, come lr10.** Con un banco che risponde a ogni ciclo il compilatore conta 6.142 cicli, cioè circa 1,8 volte Verilator a 220,7 MHz (STIMATO).
 - **Spazio:** 306 core con la corsia stanno nella FPGA: 81,6% di LUT, 89,9% di Block RAM, 58,2% di URAM (STIMATO). La Block RAM è appena sotto il limite del 90%.
 - **Percorso più lungo:** il più lento era `lv`, 5,73 ns. Adesso il circuito intero è a 4,57 ns senza corsia e 4,88 con la corsia (STIMATO, filo da 0,3 ns).
 - **Per il 5,5× servono 220,7 MHz invece di 236,2** (CALCOLO). Il clock vero lo dice solo la sintesi, che si paga e vuole un sì di Mirco.
-- **C'è ancora spazio:** lo stesso chip, compilato per uno scambio di 2.300 cicli invece di 2.600, sul circuito fa **1.892 cicli (−12,1%)**, sempre senza pause. Il margine sullo scambio però è piccolo (§5).
+- **C'è ancora spazio:** lo stesso chip, compilato per uno scambio di 2.300 cicli invece di 2.600, sul circuito fa **1.892 cicli (−12,1%)**, sempre senza pause. Il margine sullo scambio però è piccolo, e non tutto quel 12,1% è merito delle istruzioni: a pari scambio e ricerca danno il 9,1% (§5).
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **MISURATO in simulazione:** le prove di §2; lr10 intero sul circuito, 12 cicli, contro il chip e contro il modello a ogni ciclo della scheda; i cicli dei programmi di §5.
 - **STIMATO con Yosys:** spazio (§3) e nanosecondi (§4). Servono a confrontare, non a promettere MHz.
 - **CALCOLO:** i MHz che servono e le volte Verilator, sui cicli misurati e i 19,96 kHz di Verilator su lr10.
 - **NON verificato:** il clock e lo spazio veri; il viaggio vero fra 8 FPGA (nel banco è un ritardo fisso di 2.032 cicli, con un clock solo); lr10 con ingressi nuovi a ogni ciclo, con le istruzioni nuove; il caricatore dell'host in C, che le istruzioni nuove non le conosce.
-- **NON verificato nel container:** la parte Tcl della prova dei rapporti (`prova_rapporti.py`), perché `tclsh` qui non c'è. Gira su GitHub, in coda.
+- **NON verificato nel container:** la parte Tcl della prova dei rapporti (`prova_rapporti.py`), perché `tclsh` qui non c'è. Su GitHub non è ancora in nessuna coda: entra nella prossima lista (§7). Conta, perché `rapporti.tcl` in questo lavoro è cambiato.
 
 ## 1. Che cosa è cambiato nel circuito
 | Dove | Che cosa |
@@ -32,7 +34,7 @@ Piano e regole scritte prima: `PIANO-3.md`. Costo: 0 €. Nessuna sintesi è par
 | --- | --- | --- |
 | 1 | core nuovo e di prima fianco a fianco, programmi di oggi, 5, 6, 7 e 14 stadi, 40 semi | 0 differenze, guasti visti |
 | 2 | 3 e 4 stadi | stesse reti in Yosys |
-| 3 | programmi del compilatore con le istruzioni nuove, core e corsia, contro il modello a ogni ciclo | 306 programmi, 0 sbagliati |
+| 3 | programmi con le istruzioni nuove, core e corsia, contro il modello a ogni ciclo: 136 del compilatore, gli altri istruzioni a caso | 383 programmi, 0 sbagliati; altri 25 lasciati fuori, perché il programma a caso non sta nel calendario |
 | 4 | un guasto alla volta nel passo, nel core, nella corsia, nella porta dell'host | 19 su 19 visti |
 | 4b | bit alti scritti, riletti, lasciati a metà e poi reset | passa, guasti visti |
 | 7 | scelta del lotto nuova e di prima fianco a fianco, 4 forme, 8 semi | 0 differenze, 13 guasti su 13 visti |
@@ -60,11 +62,11 @@ Filo da 0,2 / 0,3 / 0,4 ns per salto. Dice quale percorso è più lungo, non il 
 | Circuito | Prima | Adesso | Limite di `PIANO-2.md` |
 | --- | --- | --- | --- |
 | CL intera, 2 × 2 | 4,53 / 5,73 / 6,93 (`lv`) | 3,78 / 4,57 / 5,53 | |
-| CL intera, 2 × 2, con la corsia | | 4,08 / 4,88 / 5,68 | |
+| CL intera, 2 × 2, con la corsia | 4,53 / 5,73 / 6,93 (`lv`) | 4,08 / 4,88 / 5,68 | |
 | Core da solo | | 3,48 / 4,08 / 4,99 | 3,80 / 4,50 / 5,20 |
 | Corsia da sola | | 3,78 / 4,48 / 5,18 | 3,80 / 4,50 / 5,55 |
 
-`lv` non è più il primo. Adesso il più lungo è dentro il core: dai registri alla ALU senza corsia, dalla ALU al valore da scrivere con la corsia.
+`lv` non è più il primo. Adesso il più lungo è dentro il core: dai registri alla ALU senza corsia, dalla ALU al valore da scrivere con la corsia. Con la corsia l'ordine dei primi percorsi è incerto: la stessa misura, prima di tre ritocchi che non cambiano il calcolo, dava 3,78 / 4,83 / 6,03 con il più lungo nella consegna dei lotti.
 
 ## 5. lr10 intero: il guadagno vero
 lr10 su 8 FPGA da 306 core con la corsia, 5 stadi, divisione `words-1`, programma fatto per uno scambio di 2.600 cicli come quello di oggi. Cicli della scheda per ogni ciclo di lr10.
@@ -88,19 +90,22 @@ lr10 su 8 FPGA da 306 core con la corsia, 5 stadi, divisione `words-1`, programm
 | 2 | 2.157 | 2.157 | 2.151 | **1.984** | −8,0% |
 | 3 | 2.152 | 2.129 | 2.201 | **2.010** | −5,6% |
 
-- **Il guadagno vero è il 6,3%** (mediana dei tre semi, a pari ricerca), non il 10% misurato con lo scambio di 1.919 cicli. Tutto insieme, istruzioni e ricerca, è il 7,0%.
+- **Il guadagno vero è il 6,3%** (mediana dei tre semi, a pari ricerca), non il 10,2% misurato con lo scambio di 1.919 cicli. Tutto insieme, istruzioni e ricerca, è il 7,0%.
 - **Le istruzioni nuove senza la ricerca nuova non danno niente** con questo scambio (mediana −0,2%). La ricerca da sola, con le istruzioni di oggi, dà lo 0,8%. Servono tutte e due.
+- **Il 6,3% è contro un compilatore che si può ancora migliorare.** Unire due passi di fila con le istruzioni di oggi (`rich.joined`) dava l'1,5-2,6% con lo scambio di 1.919 cicli (`../rich-instructions/RISULTATI.md` §2). Qui non c'è, e con 2.600 non è misurato: contro quello il vantaggio delle istruzioni nuove sarebbe più piccolo.
 - **Che cosa vuol dire per il 5,5×** (109,8 kHz per i cicli, CALCOLO): con 2.010 cicli servono 220,7 MHz, con 1.984 217,8. Oggi, con 2.152, ne servono 236,2. A 229,9 MHz, il clock visto con Vivado su 64 core a 14 stadi, sarebbero 5,73 volte Verilator invece di 5,35. Il clock dei 306 core a 5 stadi non è mai stato misurato.
 - **Come si va oltre: un programma fatto per uno scambio più corto.** Lo scambio più lungo visto sul circuito è fra 2.221 e 2.250 cicli. Il programma fatto per 2.300 ci sta, e fa **1.892 cicli, il 12,1% meno di oggi**, senza pause dopo il primo ciclo (MISURATO). Per il 5,5× servirebbero 207,7 MHz (CALCOLO).
-  - **Che cosa si rischia:** il margine è di 50 cicli, e il caso peggiore calcolato (2.619) lo supera. Se una volta lo scambio dura di più, la macchina fa una pausa e i valori restano giusti: si perde tempo, non si sbaglia. Il viaggio vero fra 8 FPGA non è mai stato misurato, quindi quale programma usare si decide lì.
-  - **Non è tutto merito delle istruzioni nuove:** con quelle di oggi il programma per 2.300 non è stato compilato. Con uno scambio ancora più corto, 1.919, lo stesso seme fa 2.064 cicli: contro quello le istruzioni nuove danno l'8,3%.
+  - **Che cosa si rischia:** il margine è di 50 cicli, e il caso peggiore calcolato (2.619) lo supera. Lo supera anche il programma da 2.600 (2.632 contro 2.606), come quello di oggi (2.638 contro 2.600), ma lì il margine su quello che si è visto è di 350 cicli. Se una volta lo scambio dura di più, la macchina fa una pausa e i valori restano giusti: si perde tempo, non si sbaglia. Il viaggio vero fra 8 FPGA non è mai stato misurato, quindi quale programma usare si decide lì.
+  - **Quanto è merito delle istruzioni:** con quelle di oggi il programma per 2.300, stesso seme e stessa ricerca, fa 2.081 cicli (solo compilato, non provato sul circuito; `results/lr10-exchange-2300.txt`). Quindi le istruzioni nuove danno il **9,1%** (2.081 → 1.892), e il resto, da 2.152 a 2.081, viene dallo scambio più corto e dalla ricerca. È un seme solo.
 
 
 ## 6. Scelte *decise da Claude, da rivedere*
 - La ricerca nuova dei tempi di arrivo si accende con `--more-aims`; spenta, il compilatore dà i programmi di prima. È in `rich-instructions/`, non ancora nel compilatore di tutti (`multi-fpga/`).
 - Due regole di prove sullo spazio allargate, con il motivo, in `gstack/08-revisioni-piano-3.md`.
+- Dalle 16 alle 23 del 28/12 le macchine GitHub sono state 8 invece delle 4 del piano, perché erano libere.
 
 ## 7. Prove ancora in corso, e revisioni
-- **Prove corte (91 righe di `after-graft.txt` e di questo lavoro):** 37 passate alla scrittura di questo foglio, dopo aver corretto le tre che non erano passate la prima volta; le altre sono in coda.
-- **32 prove lunghe** (`circuit_faults.py` e `stuck.py`): in corso. `stuck.py` a circuito cambiato dà sempre errore: la lista dei bit che le prove non vedono va riscritta alla fine.
+- **Prove corte (91 righe di `after-graft.txt` e di questo lavoro):** 49 passate alla scrittura di questo foglio, dopo aver corretto le quattro che la prima volta non erano passate (tre conti di spazio e il circuito lento apposta: testi e soglie delle prove, non il circuito); le altre sono in coda.
+- **32 prove lunghe** (`circuit_faults.py` e `stuck.py`): in corso. `stuck.py` a circuito cambiato dà sempre errore: la lista dei bit che le prove non vedono va riscritta alla fine. La parte 0/12 di `stuck.py` va divisa in due: da sola supera il tempo massimo di una macchina.
+- **Da mettere in coda:** `prova_rapporti.py`, con la sua parte Tcl.
 - **Revisioni:** `gstack/08-revisioni-piano-3.md`.
