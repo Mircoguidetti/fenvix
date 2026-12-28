@@ -12,7 +12,7 @@ Rules: 1. every fault of not_shown.txt has a row, and nobody else;
        6. without its ingredient the drill does not see the fault, in any run;
        7. the runs are of the drills and of the circuit that are in the repository now;
        8. the runs of `run_drills.py --cross` are all there, and none shows something worse than the class of its fault; those that have not reached their moment (`missed`) say nothing, and are counted apart.
-          The same for the storms (storm.py), that the right circuit must pass;
+          The same for the storms (storm.py), that the right circuit must pass; and no storm or crossed drill that is not `bus_` sees an exception;
        9. the right circuit passes every drill, with and without the ingredient, with every FPGA in the place of the real one, from both starts, without a word from the referee of the bus; the drills that give impossible addresses (`nowhere`) may make it say only that;
        10. with the memory of the host as it was measured on the board and with registers as slow (`run_drills.py --measured`) the right circuit passes every drill in every place, and every fault that is silent or mute, and not
           among the exceptions, is still seen by a drill that is not `bus_`, and no exception is; without the ingredient nobody
@@ -36,7 +36,6 @@ EXCEPTIONS = {
     'exchange, a poll with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
     'exchange, a header with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
     'exchange, a line with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
-    'exchange, `idle` with a bell still to ring': 'il falso dura finché escono al massimo 64 righe, circa 72 cicli con la memoria misurata (il massimo visto è 35, su 160 programmi: `false_idle.py`), e fra la risposta di una lettura sulla scheda e il comando che spegne ne passano circa 240; si vede se il guscio prende le scritture a un quarto della velocità, e un programma non può chiederlo',
     'exchange, `idle` with lines queued for itself': 'il falso dura poche decine di cicli, e una lettura sulla scheda circa 240: quando la risposta arriva è già vero; si vede solo confrontando ciclo per ciclo con il circuito giusto (`clocks_half_status_while_lines_for_itself_wait`)',
     'exchange, writes in flight without a limit': 'serve che il guscio tenga in sospeso 64 scritture senza confermarle',
 }
@@ -148,23 +147,25 @@ def no_worse(t, x):
 
 
 def as_on_the_board(t, rows):
-    """the faults that are seen, and in how many runs"""
+    """how many silent or mute faults are seen"""
     right_circuit(rows)
-    ran, seen = collections.Counter(), collections.Counter()
+    ran, seen = collections.defaultdict(set), collections.Counter()
     for x in rows:
         if not x['measured']:
             stop('a run that is not with the memory of the board')
-        if x['kind'] == 'faults' and not x['drill'].startswith('bus_'):
-            ran[x['drill'], x['fault']] += 1
-            seen[x['fault']] += x['seen'] not in (None, 'missed')
-        if x['kind'] == 'cut' and x['fault'] and x['seen']:
-            stop(f'with the memory of the board {x["drill"]} sees {x["fault"]} even without its ingredient')
+        if x['fault']:
+            ran[x['drill'], x['fault'], x['kind']].add((x['real'], x['run']))
         if x['kind'] == 'faults':
             no_worse(t, x)
+            seen[x['fault']] += x['seen'] not in (None, 'missed') and not x['drill'].startswith('bus_')
+        if x['kind'] == 'cut' and x['fault'] and x['seen']:
+            stop(f'with the memory of the board {x["drill"]} sees {x["fault"]} even without its ingredient')
     for name, d in drills.DRILLS.items():
-        for f in d.sees if not name.startswith('bus_') else ():
-            if ran[name, f] < drills.DRILLS[name].F - len(drills.DRILLS[name].blind):
-                stop(f'{name} has never been run on {f} with the memory of the board')
+        for f in d.sees:
+            for kind in ('faults', 'cut'):
+                missing = {(r, s) for r in range(d.F) for s in run_drills.STARTS if kind == 'cut' or r not in d.blind} - ran[name, f, kind]
+                if missing:
+                    stop(f'{name} ({kind}) has never been run on {f} with the memory of the board and (real FPGA, first run) = {sorted(missing)}')
     known = [f for f in EXCEPTIONS if seen[f]]
     if known:
         stop(f'among the exceptions, and seen with the memory of the board: {known}')
@@ -189,6 +190,8 @@ def crossed(t, others, storms):
         stop(f'{len(few)} storms are missing, for example {few[0]}')
     for x in others + [x for x in storms if x['fault']]:
         no_worse(t, x)
+        if x['fault'] in EXCEPTIONS and x['seen'] not in (None, 'missed') and not x['drill'].startswith('bus_'):
+            stop(f'{x["fault"]} is among the exceptions, and {x["drill"]} sees it: {x["text"]}')
     return len(others), sum(x['seen'] == 'missed' for x in others)
 
 

@@ -25,13 +25,13 @@ Per tutti e due c'è una prova apposta (`clocks_...`): va usata ogni volta che i
 
 **NON verificato:**
 - niente su una FPGA vera. Manca anche il collegamento fra queste prove (in Python) e la scheda: il banco usa solo cose che sulla scheda si possono fare, ma il programma che lo fa là non è scritto;
-- la corsa di `small-cl` che può togliere qualche guasto dai 106 (51953681777, righe `STALE`): al momento di chiudere era ancora in coda, quindi non è stata letta;
+- la corsa di `small-cl` che poteva togliere qualche guasto dai 106 (51953681777, righe `STALE`) è stata annullata il 27/12 prima di finire: non c'è niente da leggere;
 - la forma vera del circuito: le prove girano su 3 x 3 core. Ogni prova dice nel codice (`needs`) quali misure le servono;
 - le prove con due orologi usano la coda vera fra i due lati, ma con un orologio solo: è il passaggio delle righe verso i core e dai core che si ferma un ciclo su cinque, oppure uno su due. I core calcolano a ogni ciclo;
 - che cosa fa davvero il guscio di AWS quando si violano le sue regole (due letture con lo stesso numero, indirizzo che non è il primo byte scritto): AWS non lo scrive. Qui si suppone un rifiuto o una risposta persa.
 
 ## Le eccezioni: guasti che su una FPGA vera nessuno può provocare
-Sei guasti "tacciono", ma un programma su una FPGA vera non può provocarli o accorgersene. Quattro chiedono al guscio di AWS un comportamento che un programma non può chiedere; gli altri due dicono il falso per poche decine di cicli, meno di quanto dura una lettura. Cinque li vede una prova simulata; il sesto si vede solo confrontando ciclo per ciclo con il circuito giusto:
+Cinque guasti "tacciono", ma un programma su una FPGA vera non può provocarli o accorgersene. Quattro chiedono al guscio di AWS un comportamento che un programma non può chiedere; il quinto dice il falso per poche decine di cicli, meno di quanto dura una lettura. I primi quattro li vede una prova simulata; il quinto si vede solo confrontando ciclo per ciclo con il circuito giusto:
 
 @EXCEPTIONS@
 

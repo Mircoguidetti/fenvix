@@ -1089,7 +1089,7 @@ def start_refused_and_done(t):
         pl.play()
         wait_stop(pl)
     else:
-        pl.play(until=lambda: max(pl.arrived.values()) == 2)
+        pl.play(until=lambda: max(pl.arrived.values()) >= 2)
     pl.b.put(REG(B.M_START), t.next_run())
     pl.known = (1, 0)                                                  # that error the host knows: it has been too early, and will ask again
     if t.cut:
@@ -1323,24 +1323,41 @@ def idle_with_credits_waiting(t):
     pl.finish()
 
 
-@drill('exchange, `idle` with a bell still to ring', 'four or more lots of more than 32 lines for the host: eight bursts wait for their data; a shell that takes the writes slowly', 'the host waits 2,000 cycles before turning off', F=2, long=True)
-def bus_off_when_the_last_bell_waits_for_the_lines(t):
-    """the host frees a full ring at last: the lines leave all together, eight addresses wait for their data and the last bell waits behind them. Turned off as soon as the status says that
-    nothing is left, every lot must have been announced. The status is false as long as one burst of at most 64 lines takes to leave: about 72 cycles on the board (35 seen in 160 programs, false_idle.py), and
-    the answer of a read and the command that follows take 240. It is seen here because the shell takes a line every 4 cycles, or because the registers answer at once"""
-    n, sizes, times = (3, dict(words=1484, outs=1484, outputs=5), (50, 150, 0, 1, 0, 2, 0)) if t.slow else (4, dict(words=1300, outs=1300, outputs=4), QUIET)
-    for z in range(30):
-        pl = t.play(Prog(F=2, state=False, inputs=0, Q=4, **sizes), times=times)
+@drill('exchange, `idle` with a bell still to ring', '8 FPGAs, and lots of more than 64 lines for the host', 'the host waits 2,000 cycles before turning off', F=8, long=True)
+def timing_off_when_many_bells_wait_for_the_lines(t):
+    """The host frees a full ring at last, and the lines leave all together: eight bursts wait for their data, and each bell waits for one of them to be over. In the same moment every other FPGA
+    has got to a quarter of its ring, and a bell for each of them goes before the last one for the host. Turned off as soon as the status says that nothing is left, every lot must have been
+    announced. The quarter is reached a moment before the ring is freed: which moment is a matter of cycles, and it goes by attempts"""
+    for z in range(16):
+        pl = t.play(Prog(F=8, state=False, inputs=0, words=4064, outs=4064, Q=4), times=MEASURED)
         b, host = pl.b, pl.party[HOST]
         pl.load(t.run)
         host.cap = 0
-        pl.start(t.run, n)
-        calm(pl)
-        wait_stop(pl)
+        pl.start(t.run, 8)
+        calm(pl, 3000)
+        others = [x for p, x in pl.party.items() if p != HOST]
+
+        def empty(x, n):
+            """messages without lots or credits"""
+            for _ in range(n):
+                x.write(x.message(0, 0, 0, None))
+                x.tail = x.tail + 1 & MASK
+            if n:
+                x.ring()
+        end = b.cycle + 3000 + t.r.randrange(1000)
+        while b.cycle < end:                                           # one line less than a quarter that the real one has read and not given back
+            for x in others:
+                x.look()
+                empty(x, max(0, x.size // 4 - 1 - (x.tail - x.freed & MASK)))
+            b.wait(50)
+        few = t.r.randrange(1, 6)
+        for x in others:
+            empty(x, few)
+        b.wait(t.r.randrange(160, 330))
         host.cap = None
         host.read()
         host.ring()
-        b.wait(t.r.randrange(250))
+        b.wait(t.r.randrange(240))
         for _ in range(5000):
             if b.reg(B.STATUS) & B.IDLE:
                 break
@@ -1351,7 +1368,7 @@ def bus_off_when_the_last_bell_waits_for_the_lines(t):
         b.wait(4000)
         for _ in range(4):
             pl.loop()
-        lost = {i: n - x for i, x in pl.arrived.items() if x < n}
+        lost = {i: pl.end - x for i, x in pl.arrived.items() if x < pl.end}
         expect(not lost, 'mute', f'attempt {z + 1}: nothing left to send, said the status; turned off, and lots {lost} have never been announced: {pl.errors() or "no error"}')
 
 

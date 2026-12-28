@@ -13,7 +13,6 @@ Here each of them has a class, given by a run, and those that do harm have a dri
 | `run_drills.py` | runs them on the right circuit and on the broken ones |
 | `refute.py` | the faults that change nothing, or only the times: the reason, and the stimuli made to prove it wrong |
 | `storm.py` | programs, traffic and moments taken at random, within the contract: a search for faults that do worse than their own drill shows |
-| `false_idle.py` | how long a false `idle` lasts with the memory of the board: the reason of one exception |
 | `formal.py` | the same faults inside the proofs of branch `claude/extra-exchange-formal` |
 | `check.py` | makes the table of the 106, and stops if a rule is broken |
 

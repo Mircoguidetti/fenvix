@@ -1,7 +1,7 @@
 """Programs, traffic and moments taken at random, always within the contract (but for the 1 ms between off and on, rule 7.3 of SCAMBIO.md, that here is much shorter): a search for faults that do worse than their own drill shows. Nobody chose these runs looking at a fault.
 
-A storm goes on for a few rounds. In each one: a program of family.py of any shape, other times for the bus, another register 7, some of the others who do not free their ring for a while, and
-runs of any length one after the other. Then one of: more runs at once; the exchange turned off
+A storm goes on for a few rounds. In each one: a program of family.py of any shape, other times for the bus, another register 7, some of the others who do not free their ring for a while, or who
+send messages without lots, and runs of any length one after the other. Then one of: more runs at once; the exchange turned off
 when the status says that nothing is left; turned off in the middle. After these two it is on again, with the cores reset and another program on the same board.
 
 Usage: storm.py results.jsonl [--seeds 6] [--processes 3] --out storms.jsonl: on the right circuit, and on every fault that in those results is never a wrong value in silence"""
@@ -15,14 +15,14 @@ import board as B
 import drills
 import run_drills
 from board import HOST
-from drills import Play, Prog, calm, drill, expect, loops, machine, wait_stop
+from drills import MASK, Play, Prog, calm, drill, expect, loops, machine, wait_stop
 
 STORMS = {}
 AT_LEAST = 6                                                          # seeds of each storm for each fault
 
 
 def any_program(r, F):
-    state = r.random() < 0.5
+    state = r.random() < 0.5 and F < 8
     words = r.choice((2, 3, 9, 33, 64, 200, 480) if state else (2, 9, 33, 200, 480, 1056, 1184))
     inputs = r.choice((0, 1, words // 2, words, words))
     split = r.choice([z for z in (1, 1, 2, 4, 8) if z <= max(1, inputs)])
@@ -33,6 +33,15 @@ def any_program(r, F):
 def any_times(r):
     near = r.choice((5, 50, 300))
     return near, near + r.randrange(1, 200), r.choice((0, 0, 100)), 1, 0, r.choice((8, 8, 4, 2)), 0
+
+
+def empty(b, r, x):
+    """messages without lots or credits, as many as the ring of the real one can take: when it has read a quarter of a ring it must say so"""
+    x.look()
+    for _ in range(min(r.choice((5, 126, 130, 300)), x.size - 1 - (x.tail - x.freed & MASK))):
+        x.write(x.message(0, 0, 0, None))
+        x.tail = x.tail + 1 & MASK
+    x.ring()
 
 
 def round_(t, r, F):
@@ -54,6 +63,9 @@ def round_(t, r, F):
                 loops(pl, r.choice((2000, 10000, 30000)))
                 for p in shut:
                     pl.party[p].cap = None
+            for x in pl.party.values():
+                if r.random() < 0.2:
+                    empty(b, r, x)
             pl.play()
             wait_stop(pl)
         pl.finish()
@@ -63,10 +75,13 @@ def round_(t, r, F):
         if how == 'idle':                                              # one more run: as soon as nothing is left, off. All that has left must have been announced
             n = r.choice((1, 2, 4))
             pl.start(t.next_run(), n)
-            shut = r.random() < 0.6
+            shut, flood = r.random() < 0.6, r.random() < 0.5
             if shut:
                 pl.party[HOST].cap = 0
                 calm(pl)
+                for x in pl.party.values():
+                    if flood:
+                        empty(b, r, x)
                 pl.party[HOST].cap = None
                 pl.party[HOST].read()
                 pl.party[HOST].ring()
@@ -109,6 +124,7 @@ def storm(name, F):
 
 storm('storm_two', 2)
 storm('storm_three', 3)
+storm('storm_eight', 8)
 
 
 def jobs(faults, seeds):
