@@ -10,8 +10,10 @@ Usage: shaped.py circuit_faults|stuck [their arguments]
        shaped.py stuck --ones        writes what is missing in given_a_one.json.xz: more than an hour if the circuit is another one; without it every part of stuck asks for itself
 F2X_TESTS: another folder instead of ../../f2-exchange-prep/tests. SHAPED_FAULT, only for the test: old-child, the children are started as before; bad-questions, the circuit of the questions is wrong.
 With circuit_faults, --processes says how many faults at the same time, each with a program on every processor: 1, if there is nothing else to do."""
+import ast
 import collections
 import concurrent.futures
+import fnmatch
 import glob
 import hashlib
 import json
@@ -150,16 +152,46 @@ def without_tell(text):
 
 
 def folders(rr):
-    """what the circuit, the bench and the recordings are made of: whole folders, more than record_replay.library() builds with. What changes there and does not matter costs only the time to ask again"""
+    """where the circuit and the bench are (what else they are made of comes into the key by its content: texts, recording, words): whole folders, more than record_replay.library() builds with. What changes there and does not matter costs only the time to ask again"""
     f2x, cores = os.path.dirname(TESTS), rr.real_cores
-    return [os.path.join(f2x, 'host'), os.path.join(f2x, 'bench'), os.path.dirname(rr.rtl4.__file__), rr.SHELL_TESTS, rr.cores.HOST, rr.cores.RTL, cores.RTL, os.path.join(cores.ROOT, 'bench'), os.path.join(cores.ROOT, 'host'), rr.rtl4.RTL]
+    return [os.environ.get('F2X_HOST', os.path.join(f2x, 'host')), os.path.join(f2x, 'bench'), os.path.dirname(rr.rtl4.__file__), rr.SHELL_TESTS, rr.cores.HOST, rr.cores.RTL, cores.RTL, os.path.join(cores.ROOT, 'bench'), os.path.join(cores.ROOT, 'host'), rr.rtl4.RTL]
 
 
 def questions(text):
-    """of stuck.py, what asks: main() and all that is after it only divide the bits, print, and put the lists together"""
-    if text.count('\ndef main(') != 1 or text.index('\ndef main(') < max(text.index(f'\ndef {x}(') for x in ('instrumented', 'worker', 'run', 'ask', 'search', 'names', 'right', 'runs')):
-        raise SystemExit('stuck.py has another order: what is after main() is not only what does not ask')
-    return text[:text.index('\ndef main(')]
+    """of stuck.py, what asks, and main(), that chooses what to ask and prints it. What is after parsed() only puts lists together"""
+    text, _, rest = text.partition('\ndef parsed(')
+    if not rest or any(f'\ndef {x}(' not in text for x in ('instrumented', 'worker', 'run', 'ask', 'search', 'names', 'right', 'runs', 'main')):
+        raise SystemExit('stuck.py has another order: what is after parsed() is not only what puts lists together')
+    return text
+
+
+# of lab/rtl-fpga, what may change between a part of stuck and today: not the circuit, the bench, the model or the programs. All the rest may not. stuck.py and shape_programs.py are looked at by themselves
+DOES_NOT_MATTER = ('*.md', '*/results/*', 'clock-250/*', 'cl-v4-clock/aws/*', 'core-v4-shell/aws/*', 'core-v4-shell/regola.py', 'small-cl/aws/*', 'small-cl/cost.py', 'small-cl/tests/*', 'f2-exchange-prep/tests/stuck.py')
+
+
+def programs_of(text):
+    """{name: function or table} of a shape_programs.py, without the docstrings: every one that was there must be there as it was; a new one may be added"""
+    out = {}
+    for x in ast.parse(text).body:
+        if isinstance(x, (ast.FunctionDef, ast.Assign)):
+            name = x.name if isinstance(x, ast.FunctionDef) else x.targets[0].id
+            if name != 'NEW':
+                out[name] = ast.dump(x)
+    return out
+
+
+def same_as(commit):
+    """'' if the circuit and the questions of today are those of that commit, or what is not"""
+    git = lambda *a: subprocess.run(['git', *a], capture_output=True, text=True, cwd=shape.LAB)        # noqa: E731
+    changed, new = git('diff', '--name-only', '--relative', commit, '--', '.'), git('ls-files', '--others', '--exclude-standard')
+    then = [git('show', f'{commit}:./{x}') for x in ('f2-exchange-prep/tests/stuck.py', 'small-cl/tests/shape_programs.py')]
+    if any(x.returncode for x in (changed, new, *then)):
+        return f'git: {changed.stderr or new.stderr or then[0].stderr or then[1].stderr}'
+    other = [x for x in changed.stdout.splitlines() + new.stdout.splitlines() if not any(fnmatch.fnmatch(x, y) for y in DOES_NOT_MATTER)]
+    if questions(then[0].stdout) != questions(open(os.path.join(TESTS, 'stuck.py'), encoding='utf-8').read()):
+        other.append('f2-exchange-prep/tests/stuck.py')
+    today = programs_of(open(os.path.join(HERE, 'shape_programs.py'), encoding='utf-8').read())
+    return ' '.join(other + [f'shape_programs.{k}' for k, x in programs_of(then[1].stdout).items() if today.get(k) != x])
 
 
 def key_of(stuck, circuit_faults, rr, i):
@@ -261,16 +293,11 @@ def new_programs(stuck, circuit_faults, paths, processes=4):
     """not_seen.txt from the logs of all the parts of stuck, done with or without the programs of shape_programs.NEW, less the bits that those see: a new program can only take bits off the list, so nothing
     else is asked again. Not if it writes more of the circuit than the others: then the parts must be done with it"""
     lines, count, total = stuck.together(paths)
-    looked = [*folders(sys.modules['record_replay']), *(os.path.join(TESTS, m + '.py') for m in ('record_replay', 'programs', 'circuit_faults')), os.path.join(shape.LAB, 'small-cl', 'shape.json'), os.path.join(shape.LAB, 'small-cl', 'shape.py')]
-    git = lambda *a: subprocess.run(['git', *a], capture_output=True, text=True, cwd=TESTS)            # noqa: E731
-    asks = questions(open(os.path.join(TESTS, 'stuck.py'), encoding='utf-8').read())
     for path in paths:                                                         # the lines of a part do not say of which circuit: the first line that collect.py writes says of which commit
         commit = re.match(r'# run \d+, commit (\w{40}), ', open(path, encoding='utf-8').read())
-        if not commit:
-            raise SystemExit(f'{path}: not a log saved by collect.py, it does not say its commit')
-        changed, then = git('diff', '--name-only', commit[1], '--', *looked), git('show', f'{commit[1]}:./stuck.py')
-        if changed.returncode or changed.stdout or then.returncode or questions(then.stdout) != asks:
-            raise SystemExit(f'{path}: the circuit, the bench or the questions are not those of commit {commit[1]}: {changed.stdout.split() or changed.stderr or "stuck.py"}')
+        why = same_as(commit[1]) if commit else 'it does not say its commit: not saved by collect.py'
+        if why:
+            raise SystemExit(f'{path}: not of the circuit, the programs or the questions of today: {why}')
     stuck.right.only_kept = True
     (name, free), known, wide = stuck.names(), stuck.parsed(lines), collections.Counter()
     number, words = {v: k for k, v in name.items()}, {k: next(iter(v)) for k, v in known.items() if isinstance(next(iter(v)), str)}
