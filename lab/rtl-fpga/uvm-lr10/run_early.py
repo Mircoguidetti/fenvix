@@ -31,6 +31,26 @@ import run_chip  # noqa: E402
 import work_folder  # noqa: E402
 
 
+COPY = 'u_logic/copy/'                                                            # near.py: more copies of one memory, that the chip does not have
+
+
+def without_copies(memories):
+    for n in [n for n in memories if n.startswith(COPY)]:
+        first = 'u_logic/' + n[len(COPY):].split('/', 1)[1]
+        if memories.pop(n) != memories[first]:
+            raise SystemExit(f'{n} is not equal to {first}')
+    return memories
+
+
+def joined(outputs, draining):
+    """near.py: stop_next from its parts"""
+    if 'stop_next_rest' not in outputs:
+        return outputs
+    r = {n: v for n, v in outputs.items() if not n.startswith(('stop_next_', 'busy_next_'))}
+    busy, stop = ([v for n, v in outputs.items() if n.startswith(x)] for x in ('busy_next_', 'stop_next_'))
+    return {**r, 'stop_next': int(any(stop) or (draining == 1 and not any(busy)))}
+
+
 class Early:
     """the early reads of a finished program: how to work them out, and whether they are right"""
 
@@ -97,7 +117,7 @@ def program(chip, name, work, out, cycles, seed, every, fault, trimmed):
             early.check(c)
         state['cycle'] = c + 1
         now = m.registers()
-        return outputs, {**{n: now[n] for n in plain}, **m.memories()}
+        return joined(outputs, inputs.get('draining')), {**{n: now[n] for n in plain}, **without_copies(m.memories())}
     big._corri({n: x['w'] for n, x in m.doc['ingressi'].items()}, plain, put, step, cycles, seed, every, out)
     print(f'program: {m.doc["vcpl"]} cycles, {m.doc["F"]} FPGAs, {sum(map(len, m.programs))} instructions, isa {m.doc["isa"]}; early reads {len(early.cones)}, of '
           f'{len(early.memories)} memories, none of the packet logic', flush=True)

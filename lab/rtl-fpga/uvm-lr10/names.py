@@ -19,10 +19,11 @@ import export  # noqa: E402
 
 m = export.fast_multi.Machine.from_files(name)
 early = set(run_early.Early(chip, work, m).memories)
+early |= {'u_logic/' + n.split('/', 3)[3] for n in m.doc['memorie'] if n.startswith(run_early.COPY)}        # near.py: a write to the first copy alone would leave the others old
 export.write(m, out + '.run')
 with open(out + '.names', 'w', encoding='utf-8') as h:
     for n in m.places:
         h.write(f'register {n} {m.doc["registri"][n]["w"]}\n')
     for n, x in m.doc['memorie'].items():
         h.write(f'memory {n} {x["w"]} {x["profondita"]} {x["parole_per_voce"]} {int(n in early)}\n')
-print(f'{len(m.places)} registers, {len(m.doc["memorie"])} memories, {len(early)} of them read early, none of the packet logic; isa {m.doc["isa"]}, {m.doc["vcpl"]} cycles')
+print(f'{len(m.places)} registers, {len(m.doc["memorie"])} memories, {len(early)} of them read early or with copies, none of the packet logic; isa {m.doc["isa"]}, {m.doc["vcpl"]} cycles')

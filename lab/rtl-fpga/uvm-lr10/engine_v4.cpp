@@ -57,6 +57,8 @@ struct Engine {
     std::unordered_map<std::string, int> inputs, outputs, registers, memories;
     std::vector<uint64_t> input_now;
     std::vector<std::vector<uint32_t>> out;         // outputs of the last cycle, as they were before the edge
+    std::vector<int> parts[2];                      // near.py: outputs stop_next_*, busy_next_*; here they become one more output, stop_next
+    int joined = -1, draining = -1;
     long k = 0;
 
     explicit Engine(const Options &o) : m(v4::slurp(o.program), o.threads), V(m.V), M(m.M) {
@@ -80,9 +82,15 @@ struct Engine {
         if (!f.eof() || word != m.words.size() || mems.size() != m.memories.size() || (long)regs.size() != m.registers) throw Bad{"the names are of another program"};
         for (size_t i = 0; i < m.input_names.size(); i++) { in.push_back({m.input_names[i], (int)m.input_width[i], {}}); if (m.input_width[i] > 64) throw Bad{"an input of more than 64 bits"}; }
         for (size_t i = 0; i < m.output_names.size(); i++) outs.push_back({m.output_names[i], (int)m.output_width[i], {}});
+        for (size_t i = 0; i < outs.size(); i++) for (int j = 0; j < 2; j++) if (!outs[i].name.rfind(j ? "busy_next_" : "stop_next_", 0)) parts[j].push_back((int)i);
+        if (!parts[0].empty()) { joined = (int)outs.size(); outs.push_back({"stop_next", 1, {}}); }
         auto names = [](auto &list, auto &map) { for (size_t i = 0; i < list.size(); i++) if (!map.emplace(list[i].name, (int)i).second) throw Bad{list[i].name + " twice"}; };
         names(in, inputs); names(outs, outputs); names(regs, registers); names(mems, memories);
         input_now.assign(in.size(), 0);
+        if (joined >= 0) {
+            if (parts[0].size() != parts[1].size() + 1 || !outputs.count("stop_next_rest") || !inputs.count("draining")) throw Bad{"stop_next in parts, but not as near.py makes them"};
+            draining = inputs["draining"];
+        }
         for (auto &x : outs) out.emplace_back((size_t)(x.w + 31) / 32, 0);
     }
     void input(int i, uint64_t x) { input_now[(size_t)i] = x; }
@@ -98,6 +106,11 @@ struct Engine {
         for (auto &x : m.moves) m.K[x.first] = m.X[x.second];
         for (auto &x : out) std::fill(x.begin(), x.end(), 0);
         for (auto &x : m.outputs) out[(size_t)x.which][(size_t)x.word / 2] |= (uint32_t)m.X[x.at] << 16 * (x.word % 2);
+        if (joined >= 0) {
+            bool any[2] = {false, false};
+            for (int j = 0; j < 2; j++) for (int i : parts[j]) any[j] = any[j] || out[(size_t)i][0];
+            out[(size_t)joined][0] = any[0] || (input_now[(size_t)draining] && !any[1]);
+        }
         if (k++ % 100 == 0) m.check_copies();
     }
     uint32_t place_word(const Memory &x, int place, int k) const {      // 32-bit word k of an element
@@ -108,6 +121,7 @@ struct Engine {
         if (x.early) throw Bad{x.name + ": the program reads it one cycle early, it cannot be written like this"};
         for (int j = 0; j < x.words; j++) M[x.first + (size_t)place * (size_t)x.words + (size_t)j] = j < 4 ? (uint16_t)(data >> 16 * j) : 0;
     }
+    bool part(size_t i) const { return joined >= 0 && (!outs[i].name.rfind("stop_next_", 0) || !outs[i].name.rfind("busy_next_", 0)); }
     void flip(int i) {                              // bit 0 of a register, in all its places
         for (auto &x : m.words) if (x.owner == (uint32_t)i) { m.flip(x.rank, 1); return; }
     }
@@ -154,7 +168,7 @@ struct Compare {
                 if ((seen = go.load()) < 0) return;
                 s->settle();
                 before.clear();
-                for (auto &x : this->e.outs) before.push_back(s->get(x.name));
+                for (size_t i = 0; i < this->e.outs.size(); i++) before.push_back(this->e.part(i) ? std::vector<uint32_t>() : s->get(this->e.outs[i].name));
                 s->edge();
                 if (stop >= 0) stop_after = s->get("stop");
                 done = seen; done.notify_all();
@@ -162,7 +176,8 @@ struct Compare {
         });
     }
     void add(std::vector<R> &list, int at, const std::string &name, int w, int depth) {
-        Seen x = s->find(name);
+        const std::string copy = "u_logic/copy/";    // near.py: u_logic/copy/tN/NAME holds the same words as u_logic/NAME
+        Seen x = s->find(name.rfind(copy, 0) ? name : "u_logic/" + name.substr(name.find('/', copy.size()) + 1));
         if (!x.data || x.bits != w || x.depth != depth) throw Bad{name + ": in Verilator " + (x.data ? std::to_string(x.bits) + " bits, depth " + std::to_string(x.depth) : "missing")};
         list.push_back({at, x, (w + 31) / 32});
     }
@@ -182,7 +197,7 @@ struct Compare {
     }
     void after() {                                  // after the cycle of the engine
         for (long d; (d = done.load()) != go.load();) done.wait(d);
-        for (size_t i = 0; i < before.size(); i++) if ((int)i != stop) {
+        for (size_t i = 0; i < before.size(); i++) if ((int)i != stop && !e.part(i)) {         // the parts are checked together, as stop_next
             if (before[i].size() != e.out[i].size()) throw Bad{e.outs[i].name + ": not an output of Verilator"};
             for (size_t j = 0; j < before[i].size(); j++) if (before[i][j] != e.out[i][j]) differ("output " + e.outs[i].name, e.out[i][j], before[i][j]);
         }
