@@ -37,7 +37,7 @@ CORE, EXCHANGE = os.path.join(rr.real_cores.CORE, 'rtl'), rr.real_cores.RTL
 STEPS, COLLECTS, DELIVERS, RECEIVES, SENDS = (os.path.join(CORE, 'fnx4_passo.sv'), os.path.join(CORE, 'fnx4_raccolta.sv'), os.path.join(CORE, 'fnx4_consegna.sv'), os.path.join(EXCHANGE, 'fnxs_receive.sv'), os.path.join(EXCHANGE, 'fnxs_send.sv'))
 OURS = {                                       # those that the reviews have added
     'ours, bit 11 of the length of the program stuck at 0': (os.path.join(CORE, 'fnx4_core.sv'), 'plen <= h_wd[PB:0];', "plen <= h_wd[PB:0] & (PB+1)'(~(1 << 11));"),
-    'ours, bit 9 of the lot number stuck at 0': (COLLECTS, 'tx_lotto <= d_capo[fl_lotto][23:8];', "tx_lotto <= d_capo[fl_lotto][23:8] & 16'hFDFF;"),
+    'ours, bit 9 of the lot number stuck at 0': (COLLECTS, 'tx_lotto <= h2_lotto;', "tx_lotto <= h2_lotto & 16'hFDFF;"),
     'ours, agenda: 12 bits of the cycle': (STEPS, 'voce[15:0] == t;', "{4'b0, voce[11:0]} == t;"),
     'ours, 8 bits of the Vcycles of the run': (STEPS, 'n_corsa <= n_corsa + 1;', "n_corsa <= {24'd0, 8'(n_corsa + 1)};"),
     **{f'ours, delivery: {b} bits of the line': (DELIVERS, "HB'(i_riga)] <=", f"HB'(i_riga[{b - 1}:0])] <=") for b in (4, 5)},
@@ -46,7 +46,7 @@ OURS = {                                       # those that the reviews have add
     **{f'ours, credits of the lots from {n} on ignored': (STEPS, 'occupati[lv] < q_max;', f"occupati[lv] < q_max || 32'(lv) >= {n};") for n in (8, 32)},
     'ours, only 8 bits of the CRC compared': (RECEIVES, 'crc_advance(m_s) == m_u;', "((crc_advance(m_s) ^ m_u) & 32'hFF) == 0;"),
     'ours, the CRC not looked at in a message of credits alone': (RECEIVES, 'crc_advance(m_s) == m_u;', '(m_n == 0 || crc_advance(m_s) == m_u);'),
-    'ours, 8 bits of the Vcycle in a lot': (COLLECTS, 'tx_k <= ft[LB+HB +: 32]', "tx_k <= {24'd0, ft[LB+HB +: 8]}"),
+    'ours, 8 bits of the Vcycle in a lot': (COLLECTS, 'tx_k <= h2_k', "tx_k <= {24'd0, h2_k[7:0]}"),
     'ours, 7 bits of the line in the memory of the delivery': (DELIVERS, "m[w_base[i_l] + HB'(i_riga)] <=", "m[HB'(7'(w_base[i_l] + HB'(i_riga)))] <=", "<= m[riga_a];", "<= m[HB'(riga_a[6:0])];"),
     'ours, 8 bits of the line in the memory of the collection': (COLLECTS, "m[b_ind] <=", "m[HB'(b_ind[7:0])] <=", "<= m[m_ra];", "<= m[HB'(m_ra[7:0])];"),
     'ours, 8 bits of the steps of a lot': (DELIVERS, "restano <= (s_passi == 0) ? 16'd1 : s_passi;", "restano <= (s_passi == 0) ? 16'd1 : {8'd0, s_passi[7:0]};"),
@@ -191,7 +191,8 @@ def main():
     p.add_argument('words', nargs='*')
     a = p.parse_args()
     i, n = map(int, a.part.split('/'))
-    names = [x for x in all_faults() if not a.words or any(w in x for w in a.words)][i::n]
+    every = [x for x in all_faults() if not a.words or any(w in x for w in a.words)]
+    names = every[i::n]
     if not names:
         raise SystemExit(f'no fault has these words in its name: {a.words}' if a.words else f'nothing in part {a.part}')
     count, missed = {}, 0
@@ -200,7 +201,8 @@ def main():
             count[word.strip()] = count.get(word.strip(), 0) + 1
             missed += 'MISSED' in line
             print(line, flush=True)
-    print(f'{len(names)} faults, part {a.part}: ' + ', '.join(f'{v} {k}' for k, v in sorted(count.items())) + f'; missed by some program: {missed}')
+    # parts of lists that are not equally long are not parts of one list: a fault put in the middle moves all those after it
+    print(f'{len(names)} faults of {len(every)}, part {a.part}: ' + ', '.join(f'{v} {k}' for k, v in sorted(count.items())) + f'; missed by some program: {missed}')
     return bool({'HOLE', 'UNDECLARED', 'STALE'} & set(count))
 
 

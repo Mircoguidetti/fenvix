@@ -1,0 +1,23 @@
+/tmp/lr10p/lr10/none.all.hex: code 1072 bytes, 97 cores, 2 laps, 1024 repetitions, total 9797
+loaded in 0.8 s: isa 4, 2228 cycles, 8 FPGAs, 2592 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 0
+12000 cycles in 115.9 s, 103.5 per second; registers changed 56212 of 172243, memories changed 3406 of 9773
+EQUAL at every cycle: the first 10000 of 11765 cycles after the reset
+marks 0-9999 296eef9662df4a632059cd2a1073fb5d046bce75201f3205f77fb0933bfdcce3
+marks 10000-11999 7970b2021dd4bccb72ff382584abdaf2d76f20f2c83d768429e4251e3e79888f
+marks of 12000 cycles 29acb88ecc6b6d3aee2cd6e40e91df5210175b4a14e5b1b60950f53694e3a851
+A TRIAL: only the first 12000 cycles
+Sat Dec 26 09:23:06 UTC 2026
+== faults that have to be seen
+DIFFERENT: block 0-9999
+a changed line of expected.txt: seen
+bit 0 of word 125335 after cycle 10258: seen in the marks of that cycle
+bit 0 of word 166999 after cycle 10576: seen in the marks of that cycle
+bit 0 of word 121398 after cycle 11854: seen in the marks of that cycle
+== host program
+    60 s  8 FPGAs, 2228 cycles, accepted by the loader in Python
+    99 s  loaded by the host program
+   222 s  1000 cycles
+  1520 s  11000 cycles
+  1657 s  EQUAL: outputs at every one of 12000 cycles, then 172243 registers and 9773 memories by name (30659 and 3347 not zero); 12 runs, delays with seed 1
+Sat Dec 26 10:03:17 UTC 2026
+THE FIRST CYCLES OF lr10 ARE RIGHT: none

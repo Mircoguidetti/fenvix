@@ -1,0 +1,9 @@
+# run 17: the 22 faults that runs 15 and 16 have not tried, by name. Two faults more in the middle of the list had moved the parts of run 16
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "consegna: butta la corsa nuova" "host: j non scritto nell'apertura" " accepted"
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "consegna: prende la corsa nuova" "a lot of 256 lines goes through" "the place of the host read as its own"
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "consegna: decide coi confronti di prima (j)" "credit that arrives while the header takes them" "errors and counters not cleared"
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "consegna: decide coi confronti di prima (j, ingressi)" "the credits alone never leave" "a line lost when there is one from itself"
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "consegna: 1.024 passi" "BRESP ignored" "only 8 bits of the CRC compared"
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "raccolta: fine del periodo e ultimo passo insieme" "with a bell still to ring" "the CRC not looked at in a message of credits alone"
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "host: gli errori si spengono tutti" "right position only for the first line of a read"
+real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 "host: errore x muto" "CRC not checked"

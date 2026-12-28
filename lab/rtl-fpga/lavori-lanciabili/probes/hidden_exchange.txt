@@ -1,0 +1,6 @@
+# 26/12/2026, claude/agenti 7a02d4fb7, 4 CPU: four of the 106 faults of f2-exchange-prep/tests/not_shown.txt, with the random programs of the core
+# (in lab/rtl-fpga/core-v4: python3 guasti4.py --processi 2 --solo NAME). Lines as printed, cut at 200 characters; in brackets the group they have in not_shown.txt
+[never so full] raccolta: copie oltre Q: caso_uscite: FPGA 0 (Vcycle 2 ciclo 128): lotto 1 del Vcycle 1, parola 1: RTL 1415, modello 771  (27 s)
+[a coincidence] copie: attivo un ciclo dopo: caso_circuito: FPGA 1 (Vcycle 8 ciclo 4): effetti diversi dal modello  (18 s)
+[not used] ingressi fermi aspettati: caso_circuito: macchina bloccata, in corsa  (16 s)
+[a coincidence] raccolta: fine del periodo e ultimo passo insieme: limite_coda: errore acceso nella macchina  (66 s)

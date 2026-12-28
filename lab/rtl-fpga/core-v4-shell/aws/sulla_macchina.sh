@@ -43,7 +43,7 @@ for c in "${COPPIE[@]}"; do
   [ "$(sha256sum $b 2>/dev/null | cut -c1-64)" = "$h" ] || { dice "ERRORE|file $f mancante o diverso dal commit"; fine file; }
   N=$((N+1))
 done
-[ $N -ge 31 ] || { dice "ERRORE|solo $N file nelle impronte (attesi 31)"; fine file; }
+[ $N -ge 33 ] || { dice "ERRORE|solo $N file nelle impronte (attesi 33)"; fine file; }
 for v in TETTO_MIN KIT_MAX_MIN; do grep -qE "^$v=[0-9]+$" $D/file/tetto.sh || { dice "ERRORE|tetto.sh illeggibile ($v)"; fine file; }; done
 for v in CL_MAX_MIN BUILD_MAX_MIN RAPPORTI_MAX_MIN; do grep -qE "^$v=[0-9.]+$" $D/file/tetto.sh || { dice "ERRORE|tetto.sh illeggibile ($v)"; fine file; }; done
 . $D/file/tetto.sh
@@ -56,12 +56,12 @@ for c in "NX $FNX_CORE_X" "NY $FNX_CORE_Y" "W $FNX_PAROLE" "MEM_MASK 2048'h$M"; 
 done
 dice "taglia|$FNX_CORE_X x $FNX_CORE_Y core|$FNX_PAROLE parole|maschera $M"
 case "${FNX_CASSETTA:-}" in lut) STILE='"distributed"';; bram) STILE='"block"';; *) STILE="";; esac
-[[ "${FNX_CODA:-}" =~ ^(256|512)$ && -n "$STILE" ]] || { dice "ERRORE|forma dei core non arrivata: coda ${FNX_CODA:-}, cassetta ${FNX_CASSETTA:-}"; fine file; }
-for c in "XF $FNX_CODA" "CAS_STYLE $STILE"; do
+[[ "${FNX_CODA:-}" =~ ^(256|512)$ && -n "$STILE" ]] && [[ "${FNX_STADI:-}" =~ ^([3-9]|1[0-4])$ && "${FNX_CORSIA:-}" =~ ^[01]$ ]] || { dice "ERRORE|forma dei core non arrivata: coda ${FNX_CODA:-}, cassetta ${FNX_CASSETTA:-}, stadi ${FNX_STADI:-}, corsia ${FNX_CORSIA:-}"; fine file; }
+for c in "XF $FNX_CODA" "CAS_STYLE $STILE" "L $FNX_STADI" "LANE $FNX_CORSIA"; do
   sed -i "s/^\`define FNX4_${c% *} .*/\`define FNX4_$c/" $D/file/fnx4_sizes.vh
   [ "$(grep -cxF "\`define FNX4_$c" $D/file/fnx4_sizes.vh)" = 1 ] || { dice "ERRORE|forma non scritta: $c"; fine file; }
 done
-dice "forma|coda $FNX_CODA|cassetta $FNX_CASSETTA"
+dice "forma|coda $FNX_CODA|cassetta $FNX_CASSETTA|stadi $FNX_STADI|corsia $FNX_CORSIA"
 # la frequenza: un programma solo scrive il file che legge il circuito e i vincoli che legge Vivado
 [[ "${FNX_MHZ:-}" =~ ^[1-9][0-9.]*$ ]] || { dice "ERRORE|frequenza dei core non arrivata: ${FNX_MHZ:-}"; fine file; }
 { python3 $D/file/make_clock.py --mhz $FNX_MHZ --out $D/file && python3 $D/file/make_clock.py --check --out $D/file; } > $D/clock.log 2>&1 || { dice "ERRORE|frequenza dei core non scritta: $(tail -1 $D/clock.log)"; fine file; }
@@ -126,7 +126,7 @@ if [ "$LFS" != 0 ] || [ "$LFS_TOT" = 0 ]; then
 timeout -k 1m ${CL_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; cd '$A/hdk/cl/examples' && python3 create_new_cl.py --new_cl_name fnx_cl_f2" > $D/cl.log 2>&1
 [ -f $CL/design/fnx_cl_f2.sv ] && [ -f $CL/build/scripts/aws_build_dcp_from_cl.py ] \
   || { dice "ERRORE|cl|create_new_cl.py non ha creato la cartella: $(tail -1 $D/cl.log | cut -c1-150)"; fine cl; }
-for f in exchange_ocl_tap.sv exchange_shell.sv exchange_skid.sv fnx4_alu.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx4_sizes.vh fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv fnxk_clock.sv fnxk_clock_cfg.vh fnxk_control.sv fnxk_cross.sv fnxk_crossing.sv fnxk_flush.sv fnxs_crc.svh fnxs_exchange.sv fnxs_receive.sv fnxs_send.sv rf_diviso_rete256_lutram.v; do
+for f in exchange_ocl_tap.sv exchange_shell.sv exchange_skid.sv fnx4_alu.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx4_sizes.vh fnx5_crossing.sv fnx5_lane.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv fnxk_clock.sv fnxk_clock_cfg.vh fnxk_control.sv fnxk_cross.sv fnxk_crossing.sv fnxk_flush.sv fnxs_crc.svh fnxs_exchange.sv fnxs_receive.sv fnxs_send.sv rf_diviso_rete256_lutram.v; do
   cp $D/file/$f $CL/design/ || { dice "ERRORE|cl|copia di $f"; fine cl; }
 done
 dice "cl|$CL|$(minuti)min"
@@ -178,7 +178,7 @@ fi
 # 5. rapporti sui DCP che ci sono (anche se la build è stata fermata dal tempo massimo); mai due Vivado insieme
 if ls $K/fnx_cl_f2.fnx.*.dcp >/dev/null 2>&1; then
   mkdir -p $D/rapporti
-  timeout -k 2m ${RAPPORTI_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; cd '$D' && vivado -mode batch -nojournal -log '$D/rapporti.vivado.log' -source '$D/file/rapporti.tcl' -tclargs '$K' fnx_cl_f2 fnx '$D/rapporti' $TAGLIA $FNX_MHZ $FNX_CODA $FNX_CASSETTA" > $D/rapporti.out 2>&1
+  timeout -k 2m ${RAPPORTI_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; cd '$D' && vivado -mode batch -nojournal -log '$D/rapporti.vivado.log' -source '$D/file/rapporti.tcl' -tclargs '$K' fnx_cl_f2 fnx '$D/rapporti' $TAGLIA $FNX_MHZ $FNX_CODA $FNX_CASSETTA $FNX_STADI $FNX_CORSIA" > $D/rapporti.out 2>&1
   rc=$?
   grep -a '^FNX|' $D/rapporti.out | cut -c1-300 | tee -a $LOG >> $CON
   dice "rapporti|codice=$rc|$(minuti)min"

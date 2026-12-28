@@ -1,5 +1,5 @@
 # Sintesi di prova del core v4: risorse e tempi pezzo per pezzo (docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md §4).
-# Uso: vivado -mode batch -source rapporti.tcl -tclargs <cartella checkpoints> <cl> <tag> <cartella uscita> <core in x> <core in y> <parole per core> <maschera, in cifre esadecimali> <MHz dei core> <posti nella coda degli invii> <cassetta: lut o bram>
+# Uso: vivado -mode batch -source rapporti.tcl -tclargs <cartella checkpoints> <cl> <tag> <cartella uscita> <core in x> <core in y> <parole per core> <maschera, in cifre esadecimali> <MHz dei core> <posti nella coda degli invii> <cassetta: lut o bram> <stadi di un core> <corsia: 1 o 0>
 # La parte che apre i DCP e quella delle risorse sono le stesse di fase3/aws/rapporti.tcl. In più, sull'ultimo DCP che si apre:
 # - ci sono due clock: quello dei core, alla frequenza chiesta a lancia.sh, e quello di AWS, a 250 MHz. I pezzi e le classi valgono per il primo; del
 #   secondo (lo scambio fra le FPGA, il lato AWS del passaggio, la shell) si tiene solo il peggiore. I percorsi da un clock all'altro non entrano nei
@@ -10,11 +10,14 @@
 # - se il circuito è collegato tutto: se no i numeri sono solo indicativi, e la riga della regola lo dice;
 # - quanti core ci sono, quante URAM ha ognuno e da che porta si leggono e si scrivono, contati nel circuito. Se la taglia non è quella
 #   chiesta è un errore, perché tutti gli altri numeri sarebbero di un'altra macchina;
-# - la forma di ogni core, contata nello stesso modo: dove sta la cassetta e quanti posti ha la coda degli invii. Anche qui diversa è un errore;
+# - la forma di ogni core, contata nello stesso modo: quanti stadi ha, dove sta la cassetta e quanti posti ha la coda degli invii. Anche qui diversa è un errore;
+# - la corsia: c'è, con le sue 8 URAM, se è stata chiesta, e non c'è se non è stata chiesta. Se no è un errore;
 # - i conti della regola del 95 %; cosa fare lo dice regola.py, dagli stessi numeri.
 # Righe FNX|... sull'uscita; sulla_macchina.sh le copia sulla console. Ogni parte è in un catch: un errore in una non ferma le altre.
 set cdir [lindex $argv 0]; set cl [lindex $argv 1]; set tag [lindex $argv 2]; set out [lindex $argv 3]
 set CHIESTI [lindex $argv 8]
+# da 5 stadi in su un core fa il calcolo in t+2 e non in t+1 (SPLIT in fnx4_core.sv): i registri dove arriva sono quelli dello stadio 3 e non 2
+set PRIMO [expr {[lindex $argv 11] in {3 4} ? 2 : 3}]
 source [file join [file dirname [info script]] check_crossings.tcl]
 file mkdir $out
 puts "FNX|rapporti|[version -short]"
@@ -75,17 +78,22 @@ set PEZZI [list \
   stato     "u_m4/[reg {k_attivo|k_prep_inizio|k_prep_fine}]" \
   passo     "u_m4/[reg {k_av|k_fine|k_j0}]" \
   passo     {u_m4/u_passo/.*} \
+  ponte     "u_m4/g_lane\\.[reg {d_lane|r_req|r_we|r_addr|r_wd}]" \
+  programma {u_m4/g_lane\.u_lane/g_slot\[\d+\]\.im_reg.*} \
+  corsia    {u_m4/g_lane\..*} \
+  corsia    "u_m4/[reg e_lane]" \
   raccolta  {u_m4/u_raccolta/.*} \
   consegna  {u_m4/u_consegna/.*} \
   rete      {u_m4/g_core\[\d+\]\.u_nodo/.*} \
   rete      "$CORE[reg inj_\\w+]" \
   banco     "${CORE}u_rf/.*" \
   alu       "${CORE}u_alu/.*" \
-  alu       "${CORE}(g_\\w+(\\\[\\d+\\\])?\\.)*st_\\w+_reg\\\[2\\\].*" \
-  stadi     "$CORE[reg {s1_\w+|st_\w+}]" \
+  alu       "${CORE}(g_\\w+(\\\[\\d+\\\])?\\.)*st_\\w+_reg\\\[$PRIMO\\\].*" \
+  corsia    "$CORE[reg {lane_v|lane_port|s1_to_lane|s2_to_lane}]" \
+  stadi     "$CORE[reg {s1_\w+|s2_\w+|v[0-3]|mem_v|st_\w+}]" \
   memoria   "$CORE[reg {mem|mem_riga|mem_quarto|mem_oltre}]" \
   programma "$CORE[reg im]" \
-  cassetta  "$CORE[reg {cas|cas_q}]" \
+  cassetta  "$CORE[reg {cas|cas_q|cas_v}]" \
   coda      "$CORE[reg {xf|x_w|x_r|x_testa}]" \
   emissione "$CORE[reg {im_q|im_primo|im_ultimo|im_vq|pc|c_n|c_testa|c_coda|coda|testa|testa_v|resto|par|finito}]" \
   porta     "$CORE[reg {q_sp|q_cas|q_ctl|plen|rd_doppi}]" \
@@ -113,8 +121,8 @@ proc pezzo {nome} {
 # regola. `oggi`: parte e arriva in pezzi che ci sono uguali nel core di oggi; `scambio`: gli altri che avrebbe anche la strada B, cioè raccolta,
 # consegna e il lato dei core del passaggio. Questi due insieme sono i "comuni". Lo scambio fra le FPGA va al clock di AWS e non è in nessuna classe.
 set DA_MEM {memoria programma}
-set DA_V4 {passo cassetta coda altro}
-set A_V4 {stato passo emissione cassetta coda altro}   ;# emissione anche dallo stato: nella v4 il credito della fila guarda se comincia il periodo
+set DA_V4 {passo cassetta coda corsia altro}
+set A_V4 {stato passo emissione cassetta coda corsia altro}   ;# emissione anche dallo stato: nella v4 il credito della fila guarda se comincia il periodo
 set ERR_V4 {stato emissione stadi}                     ;# verso gli errori: nella v4 ci sono più condizioni ("finito", coda piena)
 set DA_OGGI {stato emissione banco alu stadi rete errori}
 set A_OGGI {banco alu stadi rete errori}
@@ -213,7 +221,7 @@ proc per_pezzi {} {
   }
   set r {}; foreach p [lsort [array names CELLE]] { lappend r "$p=[llength $CELLE($p)]" }
   puts "FNX|pezzi|[join $r { }]"
-  set miei {stato passo emissione banco alu stadi rete errori cassetta coda raccolta consegna passaggio porta altro}      ;# senza le memorie
+  set miei {stato passo emissione banco alu stadi rete errori cassetta coda corsia raccolta consegna passaggio porta altro}      ;# senza le memorie
   set v4 [unisci {*}$DA_V4]
   set non_v4 {}; set resto {}; set err_oggi {}
   foreach p $miei {
@@ -254,13 +262,17 @@ proc posto_di {ref} { switch -glob $ref { RAMB* { return bram } URAM* { return u
 
 # le memorie grandi, contate nel circuito: quante URAM ha ogni core (sono 2, programma e dati, fino a 16.384 parole) e quali core non hanno i dati
 proc memorie {} {
-  global core uram celle dove punta
-  foreach c [get_cells -hierarchical -filter {REF_NAME =~ FD* || REF_NAME =~ RAM* || REF_NAME =~ URAM*}] {
+  global core uram celle dove punta ultimo corsia
+  array set corsia {uram 0 tutte 0}
+  foreach c [get_cells -hierarchical -filter {REF_NAME =~ FD* || REF_NAME =~ SRL* || REF_NAME =~ RAM* || REF_NAME =~ URAM*}] {
+    if {[regexp {(?:^|/)u_m4/g_lane\.} [get_property NAME $c]]} { incr corsia(tutte); incr corsia(uram) [string match URAM* [get_property REF_NAME $c]]; continue }
     if {![regexp {(?:^|/)u_m4/g_core\[(\d+)\]\.u_core/} [set n [get_property NAME $c]] -> k]} { continue }
     set core($k) 1
     # "cas_reg_0_63_0_6/RAMA", "cas_reg_bram_0"; i bit del puntatore della coda dicono quanti posti ha: uno in più di quelli che servono
     if {[regexp {\.u_core/(cas|xf)_reg} $n -> m]} { set dove($k,$m,[posto_di [get_property REF_NAME $c]]) 1 }
     if {[regexp {\.u_core/x_w_reg\[(\d+)\]} $n -> b] && (![info exists punta($k)] || $b > $punta($k))} { set punta($k) $b }
+    # l'ultimo stadio, dal numero nel nome: nella sintesi del 24/12, a 14 stadi, "g_st[12].st_val_reg[12][10]_srl10" e poi il registro 13
+    if {[regexp {\.u_core/(?:g_st\[\d+\]\.)?st_(?:t|chi|rd|val)_reg\[(\d+)\]} $n -> b] && (![info exists ultimo($k)] || $b > $ultimo($k))} { set ultimo($k) $b }
     if {![string match URAM* [get_property REF_NAME $c]]} { continue }
     set p [pezzo $n]
     incr uram($k,$p); lappend celle($k) $c
@@ -301,20 +313,29 @@ proc taglia {} {
 
 # la forma chiesta a lancia.sh è quella di ogni core? L'attributo che la sceglie è un consiglio per Vivado: se fa altro, spazio e clock sono di un altro core
 proc forma {} {
-  global argv core dove punta
-  lassign [lrange $argv 9 10] coda cassetta
-  if {$coda ni {256 512} || $cassetta ni {lut bram}} { error "forma chiesta non passata" }
+  global argv core dove punta ultimo
+  lassign [lrange $argv 9 11] coda cassetta stadi
+  if {$coda ni {256 512} || $cassetta ni {lut bram} || ![regexp {^([3-9]|1[0-4])$} $stadi]} { error "forma chiesta non passata" }
   set male {}
   foreach k [lsort -integer [array names core]] {
     foreach m {cas xf} { set $m {}; foreach x {bram lut registri uram} { if {[info exists dove($k,$m,$x)]} { lappend $m $x } }; set $m [expr {[llength [set $m]] ? [join [set $m] +] : {assente}}] }
     set posti [expr {[info exists punta($k)] ? 1 << $punta($k) : {?}}]
-    set f "coda $posti in $xf, cassetta in $cas"
+    set f "coda $posti in $xf, cassetta in $cas, [expr {[info exists ultimo($k)] ? $ultimo($k) + 1 : {?}}] stadi"
     incr quanti($f)
-    if {$f ne "coda $coda in lut, cassetta in $cassetta"} { lappend male "core $k: $f" }
+    if {$f ne "coda $coda in lut, cassetta in $cassetta, $stadi stadi"} { lappend male "core $k: $f" }
   }
   set r {}; foreach f [lsort [array names quanti]] { lappend r "$quanti($f) core con $f" }
-  puts "FNX|forma_costruita|chiesta: coda $coda in lut, cassetta in $cassetta|contati: [join [lrange $r 0 3] {; }]"
+  puts "FNX|forma_costruita|chiesta: coda $coda in lut, cassetta in $cassetta, $stadi stadi|contati: [join [lrange $r 0 3] {; }]"
   if {[llength $male]} { error "il circuito non ha la forma chiesta, [llength $male] core: [join [lrange $male 0 1] {; }]" }
+}
+
+# la corsia chiesta a lancia.sh c'è, con il programma delle sue 8 file nelle URAM? E se non è stata chiesta non c'è niente di suo?
+proc corsia_chiesta {} {
+  global argv corsia
+  set c [lindex $argv 12]
+  if {$c ni {0 1}} { error "corsia chiesta non passata" }
+  puts "FNX|corsia_costruita|chiesta: $c|contati: $corsia(uram) URAM, $corsia(tutte) registri e memorie"
+  if {$c ? $corsia(uram) != 8 : $corsia(tutte)} { error "il circuito non ha la corsia chiesta: [expr {$c ? {deve esserci, con 8 URAM} : {non deve esserci}}], contati $corsia(uram) URAM e $corsia(tutte) registri e memorie" }
 }
 
 # del primo core quale porta di ogni URAM legge e quale scrive, e quanti bit di indirizzo non sono fissi. Le proprietà dei piedini sono quelle di
@@ -409,6 +430,7 @@ foreach nome {post_route post_route.VIOLATED post_phys_opt post_place} {
   if {[catch memorie e]} { errore memorie $e }
   if {[catch taglia e]} { errore taglia $e }
   if {[catch forma e]} { errore forma $e }
+  if {[catch corsia_chiesta e]} { errore corsia $e }
   if {[catch porte e]} { avviso porte $e }
   if {[catch {regola finale} e]} { errore regola $e }
   chiudi

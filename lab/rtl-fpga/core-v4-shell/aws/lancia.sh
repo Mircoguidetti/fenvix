@@ -5,6 +5,7 @@
 #       export FNX_CORE_X=<core> FNX_CORE_Y=<core> FNX_PAROLE=<parole di memoria per core> FNX_MASCHERA="<quello che stampa memory_mask.py>"
 #       export FNX_MHZ=<frequenza dei core in MHz, da 170 a 250: le porte di AWS restano a 250>
 #       export FNX_CODA=<posti nella coda degli invii di un core: 256 o 512> FNX_CASSETTA=<dove sta la cassetta di un core: lut o bram>
+#       export FNX_STADI=<stadi di un core, da 3 a 14: gli stessi con cui si è compilato il programma> FNX_CORSIA=<1 se la macchina ha la corsia, 0 se no>
 #       export FNX_MMCM_CASCADE=1        solo se una corsa prima si è fermata perché Vivado non riesce a piazzare il generatore del clock
 #       curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/lancia.sh | bash
 # Cosa fa: scarica i file della corsa al commit, legge i tempi da tetto.sh, prepara uno user-data piccolo (i due freni,
@@ -27,32 +28,38 @@ W=${FNX_CARTELLA:-$HOME}/fnx-v4-$(date -u +%Y%m%d-%H%M%S); mkdir -p $W/carico; c
 python3 - <<'EOP' || { echo "ERRORE: la taglia della macchina, la forma dei core o la loro frequenza manca o non va bene: non accendo niente"; exit 1; }
 import os, re, sys
 cosa = dict(FNX_CORE_X='core in orizzontale', FNX_CORE_Y='core in verticale', FNX_PAROLE='parole di memoria per core', FNX_MASCHERA='core con la memoria, come li stampa memory_mask.py', FNX_MHZ='frequenza dei core in MHz',
-            FNX_CODA='posti nella coda degli invii di un core: 256 o 512', FNX_CASSETTA='dove sta la cassetta di un core: lut o bram')
+            FNX_CODA='posti nella coda degli invii di un core: 256 o 512', FNX_CASSETTA='dove sta la cassetta di un core: lut o bram',
+            FNX_STADI='stadi di un core, da 3 a 14: gli stessi con cui si è compilato il programma',
+            FNX_CORSIA='1 se la macchina ha la corsia, 0 se non ce l\'ha: come nel programma')
 v = {k: os.environ.get(k, '') for k in cosa}
 bad = [f'manca {k} ({x}), con export' for k, x in cosa.items() if not v[k]]
 bad += [f'{k}={x}: ci vuole un numero' for k, x in v.items() if x and k in ('FNX_CORE_X', 'FNX_CORE_Y', 'FNX_PAROLE') and not re.fullmatch(r'[1-9][0-9]{0,5}', x)]
 m = re.fullmatch(r"2048'h([0-9a-f]{1,512})", v['FNX_MASCHERA'])
 bad += [f"FNX_MASCHERA={v['FNX_MASCHERA'][:40]}: ci vuole 2048'h e poi cifre esadecimali minuscole"] * (not m and bool(v['FNX_MASCHERA']))
 bad += [f"FNX_MHZ={v['FNX_MHZ']}: ci vuole un numero con al più un decimale, come 200 o 187.5"] * (not re.fullmatch(r'[1-9][0-9]{2}([.][1-9])?', v['FNX_MHZ']) and bool(v['FNX_MHZ']))
-for k, vale in dict(FNX_CODA=('256', '512'), FNX_CASSETTA=('lut', 'bram')).items():
+for k, vale in dict(FNX_CODA=('256', '512'), FNX_CASSETTA=('lut', 'bram'), FNX_CORSIA=('0', '1')).items():
     bad += [f'{k}={v[k]}: ci vuole {" o ".join(vale)}'] * (v[k] not in ('', *vale))
+bad += [f"FNX_STADI={v['FNX_STADI']}: ci vuole un numero da 3 a 14"] * (v['FNX_STADI'] not in ('', *map(str, range(3, 15))))
 c = os.environ.get('FNX_MMCM_CASCADE', '')
 bad += [f'FNX_MMCM_CASCADE={c}: ci vuole 1, oppure niente'] * (c not in ('', '0', '1'))
 if not bad:
     x, y, w, mask = int(v['FNX_CORE_X']), int(v['FNX_CORE_Y']), int(v['FNX_PAROLE']), int(m[1], 16)
-    con, uram = bin(mask).count('1'), x * y + bin(mask).count('1') * max(1, w // 16384)
+    corsia = v['FNX_CORSIA'] == '1'
+    con, uram = bin(mask).count('1'), x * y + bin(mask).count('1') * max(1, w // 16384) + 8 * corsia
     bad += [f'{x} x {y} core: al massimo 255 per lato e 2048 in tutto'] * (x > 255 or y > 255 or x * y > 2048)
+    bad += [f'{x} x {y} core: con la corsia al massimo 2047'] * (corsia and x * y == 2048)
+    bad += [f'{v["FNX_STADI"]} stadi: con la corsia ce ne vogliono almeno 5'] * (corsia and int(v['FNX_STADI']) < 5)
     bad += [f'{w} parole per core: ci vuole una potenza di 2 fra 1024 e 32768'] * (w not in [1024 << k for k in range(6)])
     bad += [f'la maschera nomina il core {mask.bit_length() - 1}, ma i core sono {x * y}'] * (mask >> (x * y) != 0)
     bad += ['la maschera non dà la memoria a nessun core'] * (not mask)
     coda, cassetta = v['FNX_CODA'], v['FNX_CASSETTA']
     per_core = {'bram': 4.5, 'lut': 4}[cassetta]          # Yosys: cl-v4-merge/space_large.py controlla questi numeri
-    bram, lut = per_core * x * y + 102, {('256', 'bram'): 2340, ('512', 'bram'): 2460, ('256', 'lut'): 2600, ('512', 'lut'): 2720}[coda, cassetta] * x * y + 31000
+    bram, lut = per_core * x * y + 102, {('256', 'bram'): 2220, ('512', 'bram'): 2340, ('256', 'lut'): 2450, ('512', 'lut'): 2580}[coda, cassetta] * x * y + 33000 + (26000 + 180 * x * y) * corsia
     bad += [f'servono {uram} URAM, e per noi il chip ne ha 800'] * (uram > 800)
     bad += [f'servono circa {bram:g} Block RAM, e per noi il chip ne ha 1644: con la cassetta in {cassetta} al massimo {int((1644 - 102) / per_core)} core'] * (bram > 1644)
     bad += [f'servono circa {lut} LUT, e per noi il chip ne ha 1034432'] * (lut > 1034432)
 print('\n'.join('ERRORE: ' + b for b in bad) or f'taglia: {x} x {y} core, {con} con la memoria di {w} parole; {uram} URAM, circa {bram:g} Block RAM ({100 * bram / 1644:.0f} %) e {lut} LUT ({100 * lut / 1034432:.0f} %)'
-      + f'; coda degli invii {coda}, cassetta in {cassetta}' + f'; FNX_MMCM_CASCADE {"acceso" if c == "1" else "spento"}')
+      + f'; coda degli invii {coda}, cassetta in {cassetta}; {v["FNX_STADI"]} stadi; {"con la" if corsia else "senza"} corsia' + f'; FNX_MMCM_CASCADE {"acceso" if c == "1" else "spento"}')
 sys.exit(bool(bad))
 EOP
 echo "== 1. file della corsa al commit $FNX_SHA"
@@ -73,6 +80,8 @@ FILE="$P/aws/tetto.sh
   lab/rtl-fpga/core-v4/rtl/fnx4_passo.sv
   lab/rtl-fpga/core-v4/rtl/fnx4_raccolta.sv
   lab/rtl-fpga/core-v4/rtl/fnx4_consegna.sv
+  lab/rtl-fpga/lane-circuit/rtl/fnx5_lane.sv
+  lab/rtl-fpga/lane-circuit/rtl/fnx5_crossing.sv
   lab/rtl-fpga/core-v4/rtl/fnx4_macchina.sv
   lab/rtl-fpga/scambio-pcim/rtl/fnxs_crc.svh
   lab/rtl-fpga/scambio-pcim/rtl/fnxs_send.sv
@@ -104,7 +113,7 @@ bad += ['fnx4_core.sv non mette la cassetta dove dice CAS_STYLE, o la coda nelle
        or not re.search(r'ram_style\s*=\s*"distributed"\s*\*\)\s*logic \[15:0\] xf\b', code.get('fnx4_core.sv', '')))
 bad += ['fnx4_cl.sv non ha il reset dei soli core (OCL_RST_CORE)'] * (not re.search(r'\bOCL_RST_CORE\b', code.get('fnx4_cl.sv', '')))
 bad += [f'{f} usa ancora l\'anello' for f, x in code.items() if re.search(r'\bfnx4_anello\b', x)]
-bad += [f'fnx_cl_f2.sv non prende {n} da fnx4_sizes.vh' for n in ('NX', 'NY', 'W', 'MEM_MASK', 'XF', 'CAS_STYLE')
+bad += [f'fnx_cl_f2.sv non prende {n} da fnx4_sizes.vh' for n in ('NX', 'NY', 'W', 'MEM_MASK', 'XF', 'CAS_STYLE', 'L', 'LANE')
         if not re.search(rf'\b{n} = `FNX4_{n}\b', code.get('fnx_cl_f2.sv', '')) or len(re.findall(rf'^`define FNX4_{n} \S', code.get('fnx4_sizes.vh', ''), re.M)) != 1]
 bad += [f'fnx_cl_f2.sv non contiene {m} {u}' for m, u in (('fnxk_clock', 'u_clock'), ('fnxk_crossing', 'u_crossing')) if not re.search(rf'\b{m}\s+#\(.*\)\s*{u}\s*\(', code.get('fnx_cl_f2.sv', ''))]
 bad += [f'{m}.sv non è fra i file' for m in ('fnxk_clock', 'fnxk_cross', 'fnxk_crossing', 'fnxk_control', 'fnxk_flush') if not re.search(r'\bmodule\s+fnxk_', code.get(m + '.sv', ''))]
@@ -131,7 +140,7 @@ cat > user-data.sh <<EOF
 # Sintesi del core v4: user-data di lancia.sh (root). Prima i due freni, poi sulla_macchina.sh al commit, se lo sha256 torna.
 export TETTO_MIN=$TETTO_MIN FNX_SHA=$FNX_SHA FNX_T0=\$(date +%s)
 export FNX_IMPRONTE="$IMPRONTE"
-export FNX_CORE_X=$FNX_CORE_X FNX_CORE_Y=$FNX_CORE_Y FNX_PAROLE=$FNX_PAROLE FNX_MASCHERA="$FNX_MASCHERA" FNX_MHZ=$FNX_MHZ FNX_CODA=$FNX_CODA FNX_CASSETTA=$FNX_CASSETTA FNX_MMCM_CASCADE=${FNX_MMCM_CASCADE:-0}
+export FNX_CORE_X=$FNX_CORE_X FNX_CORE_Y=$FNX_CORE_Y FNX_PAROLE=$FNX_PAROLE FNX_MASCHERA="$FNX_MASCHERA" FNX_MHZ=$FNX_MHZ FNX_CODA=$FNX_CODA FNX_CASSETTA=$FNX_CASSETTA FNX_STADI=$FNX_STADI FNX_CORSIA=$FNX_CORSIA FNX_MMCM_CASCADE=${FNX_MMCM_CASCADE:-0}
 shutdown -h +\$TETTO_MIN "core-v4-sintesi: tetto"
 nohup bash -c "sleep \${FNX_FRENO_S:-\$((TETTO_MIN*60))}; poweroff -f" >/dev/null 2>&1 &
 D=\${FNX_DIR:-/root/fnx}; mkdir -p \$D; cd \$D

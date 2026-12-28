@@ -1,5 +1,5 @@
-"""Test 3: the 25 forms of SystemVerilog bench that N5 measured (n5-clock/guscio/misura_t10.py), with the real wrapper: the 13 good ones
-give the ports of the chip at every instant, the 12 others stop, and up to the stop every instant is the same. Then the forms that the
+"""Test 3: the 25 forms of SystemVerilog bench that N5 measured (n5-clock/guscio/misura_t10.py), with the real wrapper: 18 give
+the ports of the chip at every instant (5 of them stopped before uvm-memory-write), the 7 others stop, and up to the stop every instant is the same. Then the forms that the
 reviews of the plan asked for. Usage: python3 -I prova_forms.py NEW_FOLDER [FORM,...]"""
 import concurrent.futures as cf
 import os
@@ -10,7 +10,7 @@ import common as K  # noqa: E402
 sys.path.insert(0, os.path.join(K.N5, 'guscio'))
 import misura_t10 as T10  # noqa: E402
 
-STOPPED = {'d', 'g', 'g3', 'h', 'h2', 'k', 'l', 'm', 'n1', 'n4', 'o1', 'o3'}
+STOPPED = {'d', 'g', 'g3', 'h', 'h2', 'k', 'm'}
 # forms of one or two clocks: (chip file, top, clocks, ports, what the bench does, the word that its stop has or None)
 ONE = """  reg clk = 0, rst = {rst}, rst_n = {rst_n}; reg [7:0] d = 0; wire [7:0] q, p, s;
   mix dut(.clk(clk), .rst(rst), .rst_n(rst_n), .d(d), .q(q), .p(p), .s(s));
@@ -34,8 +34,11 @@ MORE = {
     # gstack/10: the wrapper sees one change of the reset, that is back when its tick comes
     'echo_0': (ONE.format(rst=0, rst_n=1) + D + '  initial #42 rst = 1;\n  always @(posedge rst) #0 rst = 0;\n', 'given and taken away'),
     'echo_0_low': (ONE.format(rst=0, rst_n=0) + D + '  initial begin #22 rst_n = 1; #120 rst_n = 0; end\n  always @(negedge rst_n) if ($time > 30) #0 rst_n = 1;\n', 'given and taken away'),
-    'declared_1': (ONE.format(rst=1, rst_n=1) + D + '  initial #42 rst = 0;\n', 'from its declaration'),
-    'falls_early': (ONE.format(rst=0, rst_n=1) + D + '  initial begin #2 rst_n = 0; #30 rst_n = 1; end\n', 'falls before'),
+    'declared_1': (ONE.format(rst=1, rst_n=1) + D + '  initial #42 rst = 0;\n', None),
+    'falls_early': (ONE.format(rst=0, rst_n=1) + D + '  initial begin #2 rst_n = 0; #30 rst_n = 1; end\n', None),
+    # its edge comes and goes before the first edge of the clock
+    'pulse_early': (ONE.format(rst=0, rst_n=1) + D + '  initial begin #1 rst = 1; #2 rst = 0; end\n', 'given and taken away'),
+    'pulse_early_low': (ONE.format(rst=0, rst_n=1) + D + '  initial begin #1 rst_n = 0; #2 rst_n = 1; end\n', 'given and taken away'),
     # gstack/03: an input that answers the outputs goes back to the value it had
     'answers': (ONE.format(rst=0, rst_n=1).replace('reg [7:0] d = 0;', 'wire [7:0] d = q == 7 ? 8 : 7;') +
                 '  always begin repeat (4) @(posedge clk); rst <= 1; @(posedge clk) rst <= 0; end\n', None),

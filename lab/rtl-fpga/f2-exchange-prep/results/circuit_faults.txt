@@ -1,7 +1,7 @@
 The wide run: GitHub Actions run 51805479202, commit cfb1ab14 (the circuit before CAS_STYLE was added to the core: where Vivado puts a memory, not what it does).
 Parts held 0 and 5 stopped there on an error of the tool and were made again on another machine with the tool of 34550287.
 
-stuck.py, every register bit held at 0 (the bits not seen are in tests/not_seen.txt):
+stuck.py, every register bit held at 0, on that circuit (the list of now is another one: stuck.txt):
 part 0/12 done: 1683 bits of 20191, 557 not seen
 part 1/12 done: 1683 bits of 20191, 559 not seen
 part 2/12 done: 1683 bits of 20191, 554 not seen

@@ -1,4 +1,4 @@
-# Written by stuck.py: 6693 of the 20191 bits of the registers of the circuit can stay at 0, in all their copies together, and every replay is right. What acts only through them is not
+# Written by stuck.py: 7121 of the 21525 bits of the registers of the circuit can stay at 0, in all their copies together, and every replay is right. What acts only through them is not
 # tested by the replays. What the list does not say (bits at 1, two faults together, one copy alone, comparisons that ignore some bits, wires) is at the top of stuck.py.
 exchange_ocl_tap.sv ahead: 0-1
 exchange_ocl_tap.sv c_addr: 2-3
@@ -26,12 +26,14 @@ exchange_skid.sv w.spare: 0
 fnx4_consegna.sv ca[][]: 9-11
 fnx4_consegna.sv cf[]: 1 3-15
 fnx4_consegna.sv chiuso[]: 0
-fnx4_consegna.sv cl: 0-5
+fnx4_consegna.sv cl_dopo: 0-63
 fnx4_consegna.sv cosa[]: 9-31
 fnx4_consegna.sv cr_lotto: 9-15
+fnx4_consegna.sv cv[]: never written
 fnx4_consegna.sv d_capo[]: 17-23
 fnx4_consegna.sv d_forma[]: 10-17 26-27 38-43 54 56-59
 fnx4_consegna.sv deve[]: 1-2
+fnx4_consegna.sv dove[]: 9-11
 fnx4_consegna.sv e1: not held
 fnx4_consegna.sv e2: 8
 fnx4_consegna.sv e2_core[]: 4-10
@@ -42,17 +44,23 @@ fnx4_consegna.sv e3_posto[]: 8-10
 fnx4_consegna.sv e4[]: 8
 fnx4_consegna.sv i_k: 9-31
 fnx4_consegna.sv j_su_q: 0
+fnx4_consegna.sv n_base: 9
 fnx4_consegna.sv passata: 0
 fnx4_consegna.sv r_base[]: 9
 fnx4_consegna.sv restano: 12-15
 fnx4_consegna.sv sc: 9-31
+fnx4_consegna.sv sf: 10-17 26-27 38-43 54 56-59
+fnx4_consegna.sv sl_dopo: 0-63
 fnx4_consegna.sv w_base[]: 9
 fnx4_core.sv coda[]: 69
 fnx4_core.sv finito: 0
 fnx4_core.sv im_ultimo: 0
 fnx4_core.sv inj_dst: 3-10
+fnx4_core.sv lane_port: 0-2
+fnx4_core.sv lane_v: 0
 fnx4_core.sv mem_oltre: 0
 fnx4_core.sv mem_riga: 17-18 33-47 56
+fnx4_core.sv mem_v: 0-15
 fnx4_core.sv pc: 12
 fnx4_core.sv q_ctl: 0-63
 fnx4_core.sv rd_doppi: 0 2 4 11
@@ -60,19 +68,44 @@ fnx4_core.sv resto: 12-14
 fnx4_core.sv s1_base: 6-14
 fnx4_core.sv s1_core: 3-10
 fnx4_core.sv s1_lo: 4
+fnx4_core.sv s1_to_lane: 0
 fnx4_core.sv s1_w: 4
+fnx4_core.sv s2_base: 0-14
+fnx4_core.sv s2_core: 0-10
+fnx4_core.sv s2_f: 0-4
+fnx4_core.sv s2_imm: 0-15
+fnx4_core.sv s2_k: 0-3
+fnx4_core.sv s2_k2: 0-3
+fnx4_core.sv s2_lo: 0-4
+fnx4_core.sv s2_op: 2
+fnx4_core.sv s2_rd: 9-10
+fnx4_core.sv s2_to_lane: 0
+fnx4_core.sv s2_w: 0-4
 fnx4_core.sv st_chi[]: 15
+fnx4_core.sv v0: 16
+fnx4_core.sv v1: 1-7 9-16
+fnx4_core.sv v2: 0-16
+fnx4_core.sv v3: 0-16
 fnx4_macchina.sv a_reg: 11-63
 fnx4_macchina.sv b_reg: 11-63
 fnx4_macchina.sv b_riga[]: 17-63
 fnx4_macchina.sv d_addr: 15-17 20-27
+fnx4_macchina.sv d_lane: never written
 fnx4_macchina.sv e_core[]: 0-5
+fnx4_macchina.sv e_core[][]: never written
+fnx4_macchina.sv e_first: never written
+fnx4_macchina.sv e_lane: never written
 fnx4_macchina.sv e_riga[][]: 0
 fnx4_macchina.sv err: 0-7
 fnx4_macchina.sv fermi: 0
 fnx4_macchina.sv h_rd: 17-63
 fnx4_macchina.sv k_j0: 0
 fnx4_macchina.sv k_rnd: 0 8
+fnx4_macchina.sv l_attivo: never written
+fnx4_macchina.sv l_av: never written
+fnx4_macchina.sv l_fine: never written
+fnx4_macchina.sv l_prep_fine: never written
+fnx4_macchina.sv l_prep_inizio: never written
 fnx4_macchina.sv maschera: 1 3-15
 fnx4_macchina.sv n_agenda: 5 8
 fnx4_macchina.sv n_passi: 12
@@ -82,11 +115,15 @@ fnx4_macchina.sv q_core: never written
 fnx4_macchina.sv q_reg: 11-63
 fnx4_macchina.sv r_addr: 14-27
 fnx4_macchina.sv r_addr (2): 15-17
+fnx4_macchina.sv r_addr (3): never written
 fnx4_macchina.sv r_rd: 17-63
+fnx4_macchina.sv r_req (3): never written
 fnx4_macchina.sv r_rst: 0-1
+fnx4_macchina.sv r_wd (3): never written
+fnx4_macchina.sv r_we (3): never written
 fnx4_macchina.sv rnd: 0 8
 fnx4_macchina.sv vcpl: 0-1
-fnx4_passo.sv ag[]: 0 8 10-11 13-15
+fnx4_passo.sv ag[]: 0 8 10-15
 fnx4_passo.sv attesi: 9
 fnx4_passo.sv attivo: 0
 fnx4_passo.sv f_w[]: 0-15
@@ -95,31 +132,39 @@ fnx4_passo.sv ia: 7
 fnx4_passo.sv j: 9-31
 fnx4_passo.sv j_ap: 9-31
 fnx4_passo.sv n_corsa: 9-31
-fnx4_passo.sv p_cnt: 0-15
+fnx4_passo.sv p_cnt: 0 2-15
 fnx4_passo.sv parola: 0-15
 fnx4_passo.sv pcnt: 2-15
 fnx4_passo.sv pronti[]: 2
 fnx4_passo.sv s_cnt: 0-15
 fnx4_passo.sv viaggio[]: 2
-fnx4_passo.sv voce: 0 8 10-11 13-15
+fnx4_passo.sv voce: 0 8 10-15
+fnx4_raccolta.sv a_base: 0 9
+fnx4_raccolta.sv a_copia: 0-1
+fnx4_raccolta.sv a_inizio: 9
 fnx4_raccolta.sv a_k: 9-31
 fnx4_raccolta.sv b_k: 9-31
 fnx4_raccolta.sv copia[]: 0-1
 fnx4_raccolta.sv d_capo[]: 18-23
 fnx4_raccolta.sv d_forma[]: 0 9-15
 fnx4_raccolta.sv fl[]: 25-47
+fnx4_raccolta.sv h2_k: 9-31
 fnx4_raccolta.sv inizio[]: 9
 fnx4_raccolta.sv kw: 9-31
+fnx4_raccolta.sv l2: not held
 fnx4_raccolta.sv passo[1]: not held
 fnx4_raccolta.sv passo[]: 5-12 23-30 37 41-49 59-66 73-74 77-85 92 95-102 109 113-121 131-138 153-175
 fnx4_raccolta.sv passo[].v: 0
 fnx4_raccolta.sv pw[]: 42 61
+fnx4_raccolta.sv q[]: 14 30-31 38-44 56-62 70 74-80 82 92-98 106-107 110-116 118 125 128-134 142 146-152 154 164-170 177-191
 fnx4_raccolta.sv ta: 11-15
-fnx4_raccolta.sv testa[1]: not held
 fnx4_raccolta.sv testa[d]: not held
-fnx4_raccolta.sv tr[]: 42 61
+fnx4_raccolta.sv togli[]: never written
+fnx4_raccolta.sv tr[]: 14 42 61
 fnx4_raccolta.sv tx_k: 9-31
 fnx4_raccolta.sv tx_lotto: 10-15
+fnx4_raccolta.sv {h1_corsa,h1_k,h1_inizio,h1_lotto}: 25-47
+fnx4_raccolta.sv {h2_lotto,h2_a}: 18-23
 fnx_nodo.sv ox_dst: 3-10
 fnx_nodo.sv oy_dst: 0 3-10
 fnxs_exchange.sv bell[][31:0]: 0-19 25-31
@@ -151,7 +196,7 @@ fnxs_receive.sv e_bell: never written
 fnxs_receive.sv e_rresp: 0
 fnxs_receive.sv e_stuck: never written
 fnxs_receive.sv falls[]: 0
-fnxs_receive.sv free_t: 2
+fnxs_receive.sv free_t: 0
 fnxs_receive.sv g_c: 16-34 38-47 49-63 78-98 102-111 113-127 140-175 177-191 204-239 241-255 268-303 305-319 332-367 369-383 396-431 433-447 460-482 485-495 497-511
 fnxs_receive.sv g_dc[]: 6 8-22
 fnxs_receive.sv g_dl[]: 0-22

@@ -1,0 +1,32 @@
+# name;value;label;source. Read by points.py and points.awk: the two points left out of the first answer.
+target;109800;TARGET;cycles per second, 8 FPGAs, not measured
+build;2495;MEASURED;seconds, our compilation of lr10
+resnet;43859649;REPORTED;cycles of one ResNet50 image, Gemmini 16x16
+layer_low;30518;ESTIMATED;cycles, one layer of an 8-billion-weight model, one token, all multipliers busy (calc.txt: 976562 / 32)
+layer_high;122070;ESTIMATED;same, one cycle in four
+ver4_low;2630;MEASURED;Verilator 1 thread, 4 tiles (Rocket + Gemmini 16x16 each), cycles per second (luce-giro5-ia/RISULTATO)
+ver4_high;2867;MEASURED;same
+ver8_low;1175;MEASURED;8 tiles
+ver8_high;1234;MEASURED;same
+hbm_bytes_s;819000000000;REPORTED;one HBM3 stack, public standard, 6.4 Gb/s x 1024 pins
+chip_hz;1000000000;ASSUMPTION;clock of the customer chip
+host_read_cycles;47;REPORTED;FASED, unloaded read of the memory next to the FPGA
+host_read_hz;160000000;REPORTED;FASED, clock of that FPGA
+engineer_hour;108.22;ESTIMATED;senior engineer, same value as COSTO-CLIENTE
+hours_month;173.33;ASSUMPTION;40 hours x 52 weeks / 12
+team_small;30;DECLARED;first team of SiMa.ai
+team_mid;77;REPORTED;Enfabrica, employees in its job ad
+burn;8;DECLARED;million $ a month, Cerebras in 2019, its founder to TechCrunch
+price;23;ESTIMATED;our price per hour, 8 FPGAs, not decided
+aws;15.84;REPORTED;f2.48xlarge per hour
+months;6;ASSUMPTION;length of a software campaign before the chip
+firesim;10000000;DECLARED;FireSim, low end of "10s to 100s of MHz", one FPGA
+ops4;461177;MEASURED;engine operations, 4 tiles (luce-giro5-ia/RISULTATO)
+ops8;910172;MEASURED;engine operations, 8 tiles (same)
+gates_op_low;3.73;ESTIMATED;gates per operation (capacita/CAPACITA)
+gates_op_high;4.86;ESTIMATED;same
+best;19960;MEASURED;best Verilator on lr10, 64 threads, a chip 4-5 times bigger (verilator-lr10)
+cores;324;ESTIMATED;engine cores in one FPGA, lr10 programs
+core_memory;65536;DESIGN;bytes of data memory in one core that has it
+one_in;4;DESIGN;one core in four has it (lr10-v4-run/build_lr10.sh, --memories-every 4)
+average_hour;42.34;ESTIMATED;same, with the average salary (studi/prezzi/PREZZI.md 3.1)

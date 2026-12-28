@@ -1,0 +1,22 @@
+circuit 1233: Different: a read of a word on its way: the engine went on
+      33  1 FPGAs, with the lane
+      49  1 FPGAs, without the lane
+      47  2 FPGAs, with the lane
+      50  2 FPGAs, without the lane
+      34  3 FPGAs, with the lane
+      34  3 FPGAs, without the lane
+      39  4 FPGAs, with the lane
+      43  4 FPGAs, without the lane
+      31  6 FPGAs, with the lane
+      34  6 FPGAs, without the lane
+      74  8 FPGAs, with the lane
+      76  8 FPGAs, without the lane
+     251  a read of a word on its way
+     279  an address outside the memory
+   20316  instructions in the lane
+     544  programs
+      44  refused: FPGA #: no seed fits: ['FPGA #, seed #: CompileError: regist
+       2  refused: FPGA #: no seed fits: ['seed #: GraphError: # input words ar
+       8  refused: no output depends on a register or a memory: use --keep-dead
+     257  the same marks with and without the lane
+300 circuits, 1 wrong

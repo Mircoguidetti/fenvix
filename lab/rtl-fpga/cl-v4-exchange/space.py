@@ -34,7 +34,8 @@ OLD = [BEFORE.get(os.path.basename(f), f) for f in NEW] + [REPO(os.path.join(LAB
 assert len(BEFORE) == 3 and set(BEFORE.values()) < set(OLD)
 E2 = [REPO(os.path.join(HERE, 'frozen', 'e2', 'fnx4_core.sv')) if os.path.basename(f) == 'fnx4_core.sv' else f for f in NEW]      # the core with the queue in a block RAM
 CORE = lambda old, new: ('fnx4_core.sv', old, new)
-NO_STYLE = ('fnx4_macchina.sv', ', .CAS_STYLE(CAS_STYLE)) u_core', ') u_core')      # the cores of before do not have this parameter
+NO_STYLE = (('fnx4_macchina.sv', ', .CAS_STYLE(CAS_STYLE), .LANE(LANE != 0 ? N : 0)) u_core', ') u_core'),      # the cores of before do not have these parameters
+            ('fnx4_macchina.sv', '        .lane_v(tol_v[n]), .lane_port(tol_port[n]),\n', ''))
 FEWER = '-GXF=256 -GCAS_STYLE="distributed"'                        # the form with fewer block RAMs
 PLAIN = lambda name, style='ultra', bits='[63:0]': CORE(f'(* ram_style = "{style}" *) logic {bits} {name} [', f'logic {bits} {name} [')
 # name: (files, module, parameters, change, is it within the limits?)
@@ -55,7 +56,7 @@ WHOLE = {n + t: (files, 'fnx_cl', '-GNX=2 -GNY=2 ' + par, change, True) for n, f
          for t, change in TWINS.items()}
 # paths made long on purpose: the first anywhere in the core, the others only at the queue and only at the mailbox
 SLOW = {
-    'a multiplication after the ALU': (NEW, 'fnx4_core', '', CORE("st_val[2] <= (s1_op == LST) ? {1'b0, rd1[15:0]} : alu;", "st_val[2] <= (s1_op == LST) ? {1'b0, rd1[15:0]} : 17'((32'(alu) * 32'(rd1[15:0])) >> 7);"), True),
+    'a multiplication after the ALU': (NEW, 'fnx4_core', '', CORE("st_val[F] <= (s2_op == LST) ? {1'b0, v1[15:0]} : alu;", "st_val[F] <= (s2_op == LST) ? {1'b0, v1[15:0]} : 17'((32'(alu) * 32'(v1[15:0])) >> 7);"), True),
     'a multiplication after the queue': (NEW, 'fnx4_core', '', CORE('x_testa <= xf[x_rn[XB-1:0]];', "x_testa <= 16'((32'(xf[x_rn[XB-1:0]]) * 32'(vu)) >> 7);"), True),
     'a multiplication after the mailbox': (NEW, 'fnx4_core', FEWER, CORE('cas_q <= cas[k_ra];', "cas_q <= 16'((32'(cas[k_ra]) * 32'(vu)) >> 7);"), True),
 }
@@ -65,7 +66,9 @@ MOST_FEWER = dict(BRAM36=4, URAM=2)                                 # with the m
 SLOWER = 1.02                                                       # how much longer than before the worst path may be
 QUEUE = (1.81, 2.41, 3.01)                                          # ns, the paths of the queue measured when it went into LUTs. They may grow as much as the worst path
 MAILBOX = (1.53, 2.03, 2.53)                                        # the same for the mailbox: far from the worst path of the core, which would hide a longer one
-MAILBOX_CL = (2.13, 2.83, 3.53)                                     # and in the CL, the best of the twins: there the address of the host, which has its register outside the core, is a longer path.
+MAILBOX_CL = (2.43, 3.23, 4.03)                                     # and in the CL, the best of the twins: there the address of the host, which has its register outside the core, is a longer path.
+# It was 2.13, 2.83, 3.53 in two twins and 2.43, 3.23, 4.03 in the other two; since the core with SPLIT it is the second in all four, with the same lines of Verilog from that register to the mailbox:
+# a multiplexer more, chosen by Yosys, on a path that stays at 0.57-0.62 of the worst one of the CL
 # With the mailbox in a block RAM the paths of the mailbox were 1.87, 2.17, 2.53 ns; the worst path of the CL is about twice as long
 
 
@@ -104,7 +107,7 @@ def one(name):
     files, module, par, change, _good = ALL[name]
     d = tempfile.mkdtemp(prefix='space-')
     try:
-        stima.sintetizza(d, files, module, par, change, NO_STYLE if module == 'fnx_cl' and files in (OLD, E2) else None)
+        stima.sintetizza(d, files, module, par, change, *(NO_STYLE if module == 'fnx_cl' and files in (OLD, E2) else ()))
         r = tempi.rete(os.path.join(d, 'b.json'), module)
         text = open(os.path.join(d, 'b.stat')).read()
         wide = stima.larghi(d, r) if module == 'fnx_cl' else None
@@ -206,12 +209,12 @@ def main():
             bad.append(f'{n}: a path of the queue is {max(at_queue(n)):.2f} times that of K1')
     at_mailbox = lambda n: [q[0] / most for q, most in zip(res[n][6], MAILBOX_CL if n.startswith('CL') else MAILBOX)]
     for n in ('core, fewer BRAMs', *('CL fewer BRAMs' + t for t in TWINS)):
-        lines.append(f'{n}: paths of the mailbox {say(x[0] for x in res[n][6])} ns, {say(at_mailbox(n))} times those measured when it went into LUTs, '
+        lines.append(f'{n}: paths of the mailbox {say(x[0] for x in res[n][6])} ns, {say(at_mailbox(n))} times the yardstick ({"MAILBOX_CL" if n.startswith("CL") else "MAILBOX"}), '
                      f'{say(m[0] / w[0] for m, w in zip(res[n][6], res[n][1]))} times the worst path ({res[n][6][0][2]} -> {res[n][6][0][3]})')
     for n, all_of_it in (('core, fewer BRAMs', ['core, fewer BRAMs']), ('CL fewer BRAMs', ['CL fewer BRAMs' + t for t in TWINS])):      # as the worst path: long in all the twins
         longest = min(max(at_mailbox(x)) for x in all_of_it)
         if longest > SLOWER:
-            bad.append(f'{n}: a path of the mailbox is {longest:.2f} times that measured when it went into LUTs')
+            bad.append(f'{n}: a path of the mailbox is {longest:.2f} times the yardstick')
     slow, slow_queue, slow_mailbox = SLOW
     if slow_mailbox in res:
         lines.append(f'{slow_mailbox}: paths of the mailbox {say(at_mailbox(slow_mailbox))} times; worst path of the core {say(ratios(res, slow_mailbox, "core")[1])} times')

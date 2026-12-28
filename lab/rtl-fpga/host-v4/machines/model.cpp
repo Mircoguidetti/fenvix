@@ -39,6 +39,7 @@ struct Chip {
 struct Machine {
     uint32_t fpgas;
     uint64_t sizes[3];
+    uint64_t lane = 0;                                          // register 21: the machine has a lane, whatever the program; 0: it has none
     std::mt19937 rnd;
     uint64_t time = 0;
     int delay = 1, pace = 1;                                    // longest journey; steps of the machines for each call
@@ -80,10 +81,12 @@ struct Machine {
         poison();
         resets++;
     }
-    void program(const int64_t *block, long n) {
+    void program(const int64_t *given, long n) {
+        std::vector<int64_t> block(given, given + n);
+        if (lane && n > 3 && !(block[3] >> 8)) block[3] |= (int64_t)(lane & 0xffff) << 8;       // a program that does not use it: its registers are there
         for (size_t i = 0; i < way.size(); i++)
             if (!way[i].empty() || !back[i].empty() || kept[i] || flying[i]) complain("another program with batch " + std::to_string(i) + " of the old one still on its way");
-        m.reset(new Modello(block, n));
+        m.reset(new Modello(block.data(), n));
         way.assign(m->lotti.size(), {});
         back.assign(m->lotti.size(), {});
         flying.assign(m->lotti.size(), 0);
@@ -283,16 +286,17 @@ struct Machine {
                 if (r != V4_R_J && r != V4_R_RUN && r != V4_R_N && r != V4_R_MASK && r != V4_R_HELD) x.image[a] = w;
                 continue;
             }
-            if (!m || core >= (uint32_t)m->NC) { complain("a word for core " + std::to_string(core)); continue; }
+            if (!m || core >= cores()) { complain("a word for core " + std::to_string(core)); continue; }
             Fpga &g = m->f[f];
-            if (space == V4_SP_REG && at < (uint32_t)R) { g.V[core][at] = (uint16_t)w; g.C[core][at] = w >> 16 & 1; }
-            else if (space == V4_SP_MEM && at < (uint32_t)m->W) g.M[core][at] = (uint16_t)w;
-            else if (space == V4_SP_CTL && at >= V4_CTL_MAILBOX && at < V4_CTL_MAILBOX + 2u * (uint32_t)m->CP) g.K[core][at - V4_CTL_MAILBOX] = (uint16_t)w;
-            else if (space == V4_SP_PROG || (space == V4_SP_CTL && at < V4_CTL_MAILBOX)) x.image[a] = w;
+            if (space == V4_SP_REG && at < g.V[core].size()) { g.V[core][at] = (uint16_t)w; g.C[core][at] = w >> 16 & 1; }
+            else if (space == V4_SP_MEM && at < g.M[core].size()) g.M[core][at] = (uint16_t)w;
+            else if (space == V4_SP_CTL && at >= V4_CTL_MAILBOX && at < V4_CTL_MAILBOX + g.K[core].size()) g.K[core][at - V4_CTL_MAILBOX] = (uint16_t)w;
+            else if (space == V4_SP_PROG || (space == V4_SP_CTL && at < (core < (uint32_t)m->NC ? (uint32_t)V4_CTL_MAILBOX : V4_CTL_LANE_LENGTHS + V4_LANE_SLOTS))) x.image[a] = w;
             else complain("a word written where there is nothing: " + std::to_string(a));
         }
         return 0;
     }
+    uint32_t cores() const { return (uint32_t)m->f[0].V.size(); }      // with the lane, which is the last one
     void start(uint32_t f, uint16_t run) {
         Chip &x = c[f];
         for (auto &w : wanted[f]) {
@@ -315,6 +319,7 @@ struct Machine {
             }
             if (zone != V4_Z_REG) { complain("a table read"); return 0; }
             if (r >= V4_R_SIZES && r < V4_R_SIZES + 3) return sizes[r - V4_R_SIZES];
+            if (r == V4_R_LANE) return lane;
             switch (r) {
             case V4_R_STATE: return (uint64_t)x.state;
             case V4_R_ERRORS: return x.errors;
@@ -325,11 +330,11 @@ struct Machine {
         }
         if (x.state != V4_STOPPED || x.start_at) { x.errors |= 1; return rnd(); }
         if (space == V4_SP_CTL && at == V4_CTL_MEMORY) return sizes[0] >> 24 & 0xffff;
-        if (!m || core >= (uint32_t)m->NC) { complain("a read of core " + std::to_string(core)); return 0; }
+        if (!m || core >= cores()) { complain("a read of core " + std::to_string(core)); return 0; }
         Fpga &g = m->f[f];
-        if (space == V4_SP_REG && at < (uint32_t)R) return g.V[core][at] | (uint64_t)g.C[core][at] << 16;
-        if (space == V4_SP_MEM && at < (uint32_t)m->W) return g.M[core][at];
-        if (space == V4_SP_CTL && at >= V4_CTL_MAILBOX && at < V4_CTL_MAILBOX + 2u * (uint32_t)m->CP) return g.K[core][at - V4_CTL_MAILBOX];
+        if (space == V4_SP_REG && at < g.V[core].size()) return g.V[core][at] | (uint64_t)g.C[core][at] << 16;
+        if (space == V4_SP_MEM && at < g.M[core].size()) return g.M[core][at];
+        if (space == V4_SP_CTL && at >= V4_CTL_MAILBOX && at < V4_CTL_MAILBOX + g.K[core].size()) return g.K[core][at - V4_CTL_MAILBOX];
         complain("a word read where there is nothing: " + std::to_string(a));
         return 0;
     }
@@ -477,6 +482,7 @@ int model_program(Machine *m, const int64_t *block, long n, const int *deadline,
 }
 void model_wanted(Machine *m, int f, const uint32_t *a, const uint64_t *d, long n) { for (long i = 0; i < n; i++) m->wanted[f][a[i]] = d[i]; }
 void model_sizes(Machine *m, const uint64_t *sizes) { std::copy(sizes, sizes + 3, m->sizes); }
+void model_lane(Machine *m, uint64_t register21) { m->lane = register21; }           // before model_program()
 void model_trouble(Machine *m, int what, int countdown, int bad_loads) { m->trouble = what; m->countdown = countdown; m->fired = 0; m->bad_loads = bad_loads; }
 int model_fired(Machine *m) { return m->fired; }
 const char *model_wrong(Machine *m) { return m->wrong.c_str(); }
@@ -513,28 +519,32 @@ long model_lengths(Machine *m, uint32_t *out, long most) {      // the N of the 
     return n;
 }
 // Is a core the same as in the reference? The text says the first thing that is not. `x`: its registers {C, V}, its memory, its mailbox, one
-// after the other. Not the mailboxes of the inputs: those of a cycle that will not be may have entered
+// after the other (of the lane, which is the core after the last one, only the registers). Not the mailboxes of the inputs: those of a cycle that will not be may have entered
 int model_core(void *reference, int f, int c, const uint64_t *x, char *text, size_t n) {
     Modello &b = *(Modello *)reference;
+    if (c >= (int)b.f[f].V.size()) {                            // a lane that the program does not use: it stays as the loader leaves it
+        for (int r = 0; r < RC; r++) if (x[r]) return snprintf(text, n, "FPGA %d, register %d of the lane that nobody uses: not 0", f, r), 0;
+        return 1;
+    }
     std::vector<bool> input(b.CP);
     for (auto &l : b.lotti) if (l.tipo == INGRESSO && l.a == f) for (auto &y : l.voci) for (auto &z : y.posti) if (z.first == c) input[z.second] = true;
-    for (int r = 0; r < R; r++, x++)
+    for (int r = 0; r < (int)b.f[f].V[c].size(); r++, x++)
         if (*x != ((uint64_t)b.f[f].C[c][r] << 16 | b.f[f].V[c][r]))
             return snprintf(text, n, "FPGA %d core %d register %d: %lx, not %x", f, c, r, (unsigned long)*x, b.f[f].C[c][r] << 16 | b.f[f].V[c][r]), 0;
-    for (int q = 0; q < b.W; q++, x++) if (*x != b.f[f].M[c][q]) return snprintf(text, n, "FPGA %d core %d memory %d", f, c, q), 0;
-    for (int q = 0; q < 2 * b.CP; q++, x++) if (!input[q / 2] && *x != b.f[f].K[c][q]) return snprintf(text, n, "FPGA %d core %d mailbox %d.%d", f, c, q / 2, q & 1), 0;
+    for (int q = 0; q < (int)b.f[f].M[c].size(); q++, x++) if (*x != b.f[f].M[c][q]) return snprintf(text, n, "FPGA %d core %d memory %d", f, c, q), 0;
+    for (int q = 0; q < (int)b.f[f].K[c].size(); q++, x++) if (!input[q / 2] && *x != b.f[f].K[c][q]) return snprintf(text, n, "FPGA %d core %d mailbox %d.%d", f, c, q / 2, q & 1), 0;
     return 1;
 }
 int model_same(Machine *m, void *reference, char *text, size_t n) {
     Modello &a = *m->m, &b = *(Modello *)reference;
     for (int f = 0; f < a.F; f++) {
         if (m->c[f].j != b.j) return snprintf(text, n, "FPGA %d is at cycle %u, not %u", f, m->c[f].j, b.j), 0;
-        for (int c = 0; c < a.NC; c++) {
+        for (size_t c = 0; c < a.f[f].V.size(); c++) {
             std::vector<uint64_t> x;
-            for (int r = 0; r < R; r++) x.push_back((uint64_t)a.f[f].C[c][r] << 16 | a.f[f].V[c][r]);
+            for (size_t r = 0; r < a.f[f].V[c].size(); r++) x.push_back((uint64_t)a.f[f].C[c][r] << 16 | a.f[f].V[c][r]);
             x.insert(x.end(), a.f[f].M[c].begin(), a.f[f].M[c].end());
             x.insert(x.end(), a.f[f].K[c].begin(), a.f[f].K[c].end());
-            if (!model_core(reference, f, c, x.data(), text, n)) return 0;
+            if (!model_core(reference, f, (int)c, x.data(), text, n)) return 0;
         }
     }
     return 1;

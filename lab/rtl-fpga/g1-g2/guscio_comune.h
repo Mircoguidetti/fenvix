@@ -35,6 +35,9 @@ int fnxg_names(void *g, const char *path, const struct FnxgName *names, int n, i
 // has k = -1. covered(k): 1 if the next step of the engine would put that value over what a bench writes
 struct FnxgReset { int k; const char *engine; int width; const uint16_t *value; };
 int fnxg_resets(void *g, const struct FnxgReset *resets, int (*covered)(int));           // 0 = done, before fnxg_names
+// how a bench writes one word of a memory: early: early_reads.py, "" if the program has no early read; copied: the memories (names in the .fnxm file, the last one
+// nullptr) that the logic in the wrapper reads from a copy of its own; copy(k, entry, part, value): 32 bits of one word of copy k, part 0 last: then the word is written
+int fnxg_memories(void *g, const char *early, const char *const *copied, int (*copy)(int, int, int, int));      // 0 = done
 int fnxg_reset(void *g, int k);                                                          // the registers of reset k take it
 // a chip with asynchronous resets or more clocks: what the changes of the inputs and the edges of the clocks say to each other, see Moves
 // in guscio_comune.cpp and body() in multi_clock.py. A result < 0 (open, gone and missing: not 0) is a stop, and fnxg_moves_why says it

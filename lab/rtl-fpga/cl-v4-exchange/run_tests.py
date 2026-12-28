@@ -24,7 +24,7 @@ import make_rtl  # noqa: E402
 ALONE = ('lint', 'bridge', 'reset', 'port', 'form', 'places', 'mailbox', 'model', 'pair', 'pair-e2', 'pair-k1', 'pair-k1-256', 'random', 'whole')
 # tests that are a program of their own: (file, a run with a fault inside, which must fail, and what it must say)
 PROGRAMS = {'form': ('form.py', None, ''), 'places': ('bench/places.py', ['--loader-limit', '512'], '257 places needed, a loader with 256: not refused'), 'mailbox': ('bench/mailbox_net.py', ['--fault'], 'WRONG at cycle')}
-FEW = ('quarters', 'limiti', 'periodi corti', 'errori', 'rifiuti')      # groups of prove4.py for the faults, before the long ones
+FEW = ('quarters', 'beyond', 'limiti', 'periodi corti', 'errori', 'rifiuti')      # groups of prove4.py for the faults, before the long ones
 CORES = ('circuits', 'dense', 'crashes', 'starts', 'outputs', 'inputs', 'no rst')
 MUST_FAIL = ('no rst', 'full no rst')
 OUT = []

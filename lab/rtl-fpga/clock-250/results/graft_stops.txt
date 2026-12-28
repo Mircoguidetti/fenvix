@@ -1,0 +1,22 @@
+ok    the collection has changed: stops, 0 files changed. nothing written. core-v4/rtl/fnx4_raccolta.sv is not one that the new file was made from (821858c4e5d0): put its changes in clock-250/rtl/fnx4_raccolta.sv, try it again b
+ok    the node has changed: stops, 0 files changed. nothing written. fase3/rtl/fnx_nodo.sv is not one that the new file was made from (c415ce57e8e7): put its changes in clock-250/rtl/fnx_nodo.sv, try it again beside it (te
+ok    a fault has another text: stops, 0 files changed. nothing written. core-v4/guasti4.py: this text is there 0 times, not once: (K, "cr_lotto <= d_capo[cc[LB-1:0]][23:8]", "cr_lotto <= d_capo[cc[LB-1:0]][23:8] ^ 16'd1")
+ok    a line that the bridge changes, in the file it comes from: stops, 0 files changed. nothing written. core-v4-shell: fnx4_cl.sv has changed: this text is there 0 times and not 2: 'p_dati <= pcis_wdata; p_strb <= pcis_wstrb;' c
+ok    the bridge is not the one of its program: stops, 0 files changed. nothing written. core-v4-shell: rtl/fnx4_cl.sv is not the one of fai_ponte.py cl-v4-exchange: core-v4-shell/rtl/fnx4_cl.sv has changed since these tests
+ok    a file of the circuit is not the one of the last tests: stops, 0 files changed. nothing written. cl-v4-exchange: core-v4/rtl/fnx4_alu.sv has changed since these tests
+ok    the list of the circuit has one more file: stops, 0 files changed. nothing written. cl-v4-exchange: core-v4-shell/sorgenti.txt has changed since these tests; the CL of sources.txt is not the one of core-v4-shell/sorgenti.txt
+ok    another program that makes the bridge: stops, 0 files changed. nothing written. clock-250/make_bridge.py, which will write the bridge, is not there or is not the one beside this program
+ok    it stops when everything is already written: stops, 0 files changed. on purpose stopped half way: every file is again as it was
+ok    the list of the exchange cannot be read: stops, 0 files changed. nothing written. cl-v4-exchange: ValueError: not enough values to unpack (expected 3, got 2)
+ok    SIGHUP: 10 files already written, 0 left changed, code 129
+ok    SIGHUP, again and again: 10 files already written, 0 left changed, code -1
+ok    SIGHUP, with its children: 10 files already written, 0 left changed, code 1
+ok    SIGINT: 10 files already written, 0 left changed, code 130
+ok    SIGINT, again and again: 10 files already written, 0 left changed, code -2
+ok    SIGINT, with its children: 10 files already written, 0 left changed, code 1
+ok    SIGTERM: 10 files already written, 0 left changed, code 143
+ok    SIGTERM, again and again: 10 files already written, 0 left changed, code -15
+ok    SIGTERM, with its children: 10 files already written, 0 left changed, code 1
+ok    nothing spoiled: 11 files written 
+ok    a second graft: stops, 0 files written
+ALL AS IT SHOULD BE

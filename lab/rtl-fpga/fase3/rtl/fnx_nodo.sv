@@ -21,20 +21,35 @@ module fnx_nodo #(
   output logic        a_v, output logic [7:0] a_rd, output logic [15:0] a_val,
   output logic        e_x, e_y, e_arr
 );
-  function automatic logic serve_x(input logic [10:0] d);
-    serve_x = (32'(d) % NX) != X;
+  // d mod NX == X senza dividere (NX può non essere una potenza di 2, 18 per 324 core): d = 64 h + l, e il resto di l dev'essere quello che
+  // manca a 64 h per arrivare a X. Due tabelle piccole, di 6 e di 5 bit
+  function automatic logic [63:0][7:0] resti_l();
+    for (int k = 0; k < 64; k++) resti_l[k] = 8'(k % NX);
   endfunction
+  function automatic logic [31:0][7:0] resti_h();
+    for (int k = 0; k < 32; k++) resti_h[k] = 8'((X + NX - (64 * k) % NX) % NX);
+  endfunction
+  localparam logic [63:0][7:0] RESTO_L = resti_l();
+  localparam logic [31:0][7:0] RESTO_H = resti_h();
+  function automatic logic serve_x(input logic [10:0] d);
+    serve_x = RESTO_L[d[5:0]] != RESTO_H[d[10:6]];
+  endfunction
+  // solo la riga: quello che arriva da y-1 ha già finito x, e la sua colonna non si guarda
   function automatic logic serve_y(input logic [10:0] d);
-    serve_y = (32'(d) / NX) != Y;
+    serve_y = int'(d) < Y * NX || int'(d) >= (Y + 1) * NX;
+  endfunction
+  // il numero di questo core: con la colonna giusta, "serve y" vuol dire che non è lui
+  function automatic logic qui(input logic [10:0] d);
+    qui = 32'(d) == Y * NX + X;
   endfunction
   // chi va dove
   wire lx = l_v && serve_x(l_dst);
-  wire ly = l_v && !serve_x(l_dst) && serve_y(l_dst);
-  wire la = l_v && !serve_x(l_dst) && !serve_y(l_dst);
+  wire ly = l_v && !serve_x(l_dst) && !qui(l_dst);
+  wire la = l_v && qui(l_dst);
   wire xx = ix_v && serve_x(ix_dst);
-  wire xy = ix_v && !serve_x(ix_dst) && serve_y(ix_dst);
-  wire xa = ix_v && !serve_x(ix_dst) && !serve_y(ix_dst);
-  wire yy = iy_v && serve_y(iy_dst);                   // da y-1 ha già finito x
+  wire xy = ix_v && !serve_x(ix_dst) && !qui(ix_dst);
+  wire xa = ix_v && qui(ix_dst);
+  wire yy = iy_v && serve_y(iy_dst);
   wire ya = iy_v && !serve_y(iy_dst);
 
   always_ff @(posedge clk) begin

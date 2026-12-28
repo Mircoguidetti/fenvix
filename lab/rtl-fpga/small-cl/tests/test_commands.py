@@ -23,10 +23,10 @@ sys.path[:0] = [F2X_TESTS, OURS]
 import make_commands  # noqa: E402
 import test_aws  # noqa: E402
 
-SHAPE = "4 3 32768 fff 210 512 bram"
-ENV = {"FNX_CORE_X": "4", "FNX_CORE_Y": "3", "FNX_PAROLE": "32768", "FNX_MASCHERA": "2048'hfff", "FNX_MHZ": "210", "FNX_CODA": "512", "FNX_CASSETTA": "bram"}
-CASES = "chiaro cifrato muto non_cifrato cifrato_da_solo violata lento interrotti frequenza nascosti salvataggio secondo torna torna_tardi taglia coda coda_ignota coda_nascosta forma dopo copia tardi".split()
-PATHS = ["core-v4-shell", "core-v4/rtl", "fase3", "scambio-pcim/rtl", "exchange-shell/rtl", "n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v", "small-cl/aws", "cl-v4-exchange/frozen",
+SHAPE = "4 3 32768 fff 210 512 bram 14 0"
+ENV = {"FNX_CORE_X": "4", "FNX_CORE_Y": "3", "FNX_PAROLE": "32768", "FNX_MASCHERA": "2048'hfff", "FNX_MHZ": "210", "FNX_CODA": "512", "FNX_CASSETTA": "bram", "FNX_STADI": "14", "FNX_CORSIA": "0"}
+CASES = "chiaro cifrato muto non_cifrato cifrato_da_solo violata lento interrotti frequenza nascosti salvataggio secondo torna torna_tardi taglia coda stadi coda_ignota coda_nascosta corsia corsia_ignota forma dopo copia tardi".split()
+PATHS = ["core-v4-shell", "core-v4/rtl", "lane-circuit/rtl", "fase3", "scambio-pcim/rtl", "exchange-shell/rtl", "n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v", "small-cl/aws", "cl-v4-exchange/frozen",
          "cl-v4-clock/bench", "f2-exchange-prep/aws"]
 
 
@@ -76,9 +76,11 @@ def machine_script(lab):
     text = swap(text, 's|__TCLSH__|$TCLSH|"', 's|__TCLSH__|$TCLSH|g"')
     text = swap(text, "proc fnxk_late {} {}", 'proc fnxk_late {} { set f [open __T__/afi_case]; set c [string trim [read $f]]; close $f; return [expr {$c eq "lento" ? "late" : ""}] }')
     text = swap(text, "{$k < [misura NX] * [misura NY]}", "{$k < [misura NX] * [misura NY] - $::LESS}")
-    text = swap(text, "proc misura {n}", "set f [open __T__/afi_case]; set c [string trim [read $f]]; close $f; set LESS [expr {$c eq \"taglia\"}]; set SHORT [expr {$c eq \"coda\" ? 8 : $c eq \"coda_nascosta\" ? 6 : 0}]; set OTHER [expr {$c eq \"coda_ignota\" ? {x_other} : {x_w}}]\nproc misura {n}")
+    text = swap(text, "proc misura {n}", "set f [open __T__/afi_case]; set c [string trim [read $f]]; close $f; set LESS [expr {$c eq \"taglia\"}]; set SHORT [expr {$c eq \"coda\" ? 8 : $c eq \"coda_nascosta\" ? 6 : $c eq \"stadi\" ? 5 : 0}]; set WITH [expr {$c eq \"corsia\"}]; if {$c eq \"corsia_ignota\"} { rename puts puts_vero; proc puts {args} { if {![string match {FNX|corsia_costruita*} [lindex $args end]]} { puts_vero {*}$args } } }; set OTHER [expr {$c eq \"coda_ignota\" ? {x_other} : {x_w}}]\nproc misura {n}")
+    text = swap(text, "[expr {[misura L] - 1}]; lappend r", "[expr {[misura L] - 1 - ($::SHORT == 5 && $k == 11)}]; lappend r")
+    text = swap(text, "[file exists $::T/corsia_sbagliata]", "$::WITH")
     text = swap(text, "$c/x_w_reg", "$c/[expr {$k == 11 ? $::OTHER : {x_w}}]_reg")
-    text = swap(text, "[misura XF] == 256 ? 8 : 9", "$::SHORT && $k == 11 ? $::SHORT : [misura XF] == 256 ? 8 : 9")
+    text = swap(text, "[misura XF] == 256 ? 8 : 9", "$::SHORT > 5 && $k == 11 ? $::SHORT : [misura XF] == 256 ? 8 : 9")
     text = swap(text, "lappend r $c/cas_reg_", "if {$::SHORT == 6 && $k < 3} { if {$k != 0} { lappend r $c/cas_reg_lutram_1 }; if {$k != 1} { lappend r $c/xf_reg_bram_1 } }; lappend r $c/cas_reg_")
     text = swap(text, "  */rapporti.tcl)\n", r'''  */afi_encrypt.tcl)
     [ $(cat $T/afi_case) != copia ] || { echo "ERROR: [Common 17-345] A valid license was not found for feature finto"; echo "FNX|afi_copia|Vivado: licenza"; exit 1; }
@@ -189,7 +191,7 @@ def account_launch(w):
     data = open(w.aws + "/user-data.sh").read()
     assert f" FNX_AFI=chiaro FNX_BUCKET={w.bucket()}\n" in data and "TETTO_MIN=1160" in data and len(data) < 16000, data
     names = re.findall(r"[0-9a-f]{64} (\S+);", data)
-    assert len(names) == 34 and len({os.path.basename(n) for n in names}) == 34, names
+    assert len(names) == 36 and len({os.path.basename(n) for n in names}) == 36, names
     assert [n for n in names if n.startswith("lab/rtl-fpga/small-cl/aws/")] == ["lab/rtl-fpga/small-cl/aws/" + x for x in ("tetto.sh", "check_crossings.tcl", "afi_on_machine.sh", "afi_encrypt.tcl", "save_dcp.sh")]
     w.run("storage.sh", "delete", ok=False, says="esiste ancora")               # the machine that writes in the bucket is still on
 

@@ -1,0 +1,51 @@
+right  runs
+   refused, one more: the backend does not accept the program: VCPL 65536 is over 65535
+right  vcpl
+   refused, one more: the backend does not accept the program: Q 5 is over 4
+right  q
+   refused, one more: the backend does not accept the program: FPGA 0: a batch of 8192 words, the most is 8160
+right  rows
+right  built
+   refused, one more: the backend does not accept the program: FPGA 0: 9 values in a queue of XSENDs, there is room for 8
+   refused, one more: the backend does not accept the program: FPGA 0: 257 values in a queue of XSENDs, there is room for 256
+right  queue
+right  ring
+   period 202: a cycle takes 204.10, the library says that it pauses all the time
+   period 203: a cycle takes 204.10, the library says that it pauses all the time
+   period 204: a cycle takes 204.10, the library says that it may pause
+   period 205: a cycle takes 204.98, the library says that it may pause
+   period 206: a cycle takes 206.31, the library says that it may pause
+   period 207: a cycle takes 206.76, the library says that it may pause
+   period 208: a cycle takes 207.67, the library says that it never pauses
+   period 209: a cycle takes 209.04, the library says that it never pauses
+right  deliver
+right  states
+right  cycle
+   FPGA 0: errors 02 of the machine: two messages on a link x
+   FPGA 0: errors 04 of the machine: two messages on a link y
+   FPGA 0: errors 08 of the machine: two arrivals in a core
+   FPGA 0: errors 10 of the machine: a core without its program
+   FPGA 0: errors 20 of the machine: a queue of XSENDs is full
+   FPGA 0: errors 40 of the machine: a value that was not there
+   FPGA 1: errors 80 of the machine: more than Q copies of a batch
+right  errors
+   {('read', 'right'): 537, ('register', 'an error'): 848, ('word', 'right'): 993, ('count', 'right'): 1223, ('word', 'an error'): 1367, ('register', 'right'): 360, ('read', 'an error'): 672}
+right  cl
+   messages read again: [0, 6992]
+   the library, the FPGAs: [(358, 358), (7628, 0)]
+right  rereads
+  
+   write of 0x5c: run: FPGA 0 (slot 0): register 0x5c is 0x3 after writing 0x4
+   write of 0x60: run: FPGA 0 (slot 0): register 0x60 is 0x1 after writing 0
+   write of 0x68: run: FPGA 0 (slot 0): register 0x68 is 0x1 after writing 0
+   write of 0x44: run: nothing moves, no error; state/j/t: s/3/0
+   read of 0x5c: all is right
+   read of 0x60: all is right
+   read of 0x60: all is right
+right  start
+right  number
+   {('read', 'an error'): 8, ('written', 'an error'): 8}
+right  clock
+right  lane
+RIGHT
+rc 0

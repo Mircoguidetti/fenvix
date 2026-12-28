@@ -1,0 +1,6 @@
+ok    6 x 6 cores, DT 2, 3 groups: 50 cases, 0 differences; 12 more do not compile for this machine, 414 s
+ok    fault, collection: the first core of the group takes the place of all: caso_denso 7000: ciclo vero 54, FPGA 0 (Vcycle 0 ciclo 39): errore acceso nella macchina, 51 s
+ok    fault, collection: the last group never gives its value: caso_denso 7001: ciclo vero 150, FPGA 0 (Vcycle 0 ciclo 96): lotto 1 del Vcycle 0, parola 5: RTL 0, modello 1, 54 s
+ok    fault, delivery: the last group never written: caso_denso 7000: ciclo vero 492, FPGA 0 (Vcycle 1 ciclo 5): effetti diversi dal modello: modello [p core 0 247 = 0] [p core 1 112 = 1] [p core 2 1779 = 16384] [p core , 42 s
+ok    fault, delivery: every group takes the word: caso_denso 7000: ciclo vero 501, FPGA 0 (Vcycle 1 ciclo 14): effetti diversi dal modello: modello [n core 16 252 = 6] [n core 31 78 = 1955] [n core 25 60 = 0] [p core , 39 s
+ALL AS IT SHOULD BE

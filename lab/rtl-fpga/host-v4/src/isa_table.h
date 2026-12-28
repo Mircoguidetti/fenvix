@@ -1,4 +1,4 @@
-/* Written by make_isa_table.py from docs/rtl-fpga/isa-v4/isa-v4.csv: do not change it by hand. */
+/* Written by make_isa_table.py from docs/rtl-fpga/isa-v4/isa-v4.csv and corsia-v4/corsia-v4.csv: do not change it by hand. */
 enum { F_RD, F_A, F_B, F_C, F_D, F_K, F_LO, F_W, F_N, F_V, F_F, F_SLOT, F_BASE, F_CORE, F_U, F_PLACE, FIELDS };
 enum { OP_NOP, OP_SET, OP_ADD, OP_ADDC, OP_SUB, OP_SUBB, OP_GETC, OP_MUL, OP_MULH, OP_AND, OP_OR, OP_XOR, OP_SHL, OP_SHR, OP_SRA, OP_FSHR, OP_SLICE, OP_SEQ, OP_SLTU, OP_SLTS, OP_MUX, OP_LLD, OP_LST, OP_SEND, OP_XSEND, OP_XRCV, OP_LUT, OPS };
 #ifdef V4_ISA_DATA
@@ -50,5 +50,50 @@ static const struct isa_op isa_ops[OPS] = {
   [OP_XSEND] = {"XSEND", 0xf800000000000000u, 0xc000000000000000u, 0xf800ffffffe00001u, 3, {{F_SLOT, 21, 16}, {F_A, 37, 11}, {F_U, 0, 1}}},
   [OP_XRCV] = {"XRCV", 0xf800000000000000u, 0xc800000000000000u, 0xffffffe000000000u, 2, {{F_RD, 48, 11}, {F_PLACE, 37, 11}}},
   [OP_LUT] = {"LUT", 0xf000000000000000u, 0xf000000000000000u, 0xffffffffffffffffu, 7, {{F_RD, 48, 11}, {F_A, 37, 11}, {F_B, 26, 11}, {F_C, 15, 11}, {F_D, 4, 11}, {F_F, 59, 1}, {F_F, 0, 4}}},
+};
+/* the lane: words of 72 bits, the number of the instruction in the five high ones. `used`: bits 63-0, then 71-64 */
+static const uint16_t lane_range[FIELDS][2] = {
+  [F_RD] = {0, 4095},
+  [F_A] = {0, 4095},
+  [F_B] = {0, 4095},
+  [F_C] = {0, 4095},
+  [F_D] = {0, 4095},
+  [F_K] = {0, 15},
+  [F_LO] = {0, 15},
+  [F_W] = {1, 16},
+  [F_N] = {1, 65535},
+  [F_V] = {0, 65535},
+  [F_F] = {0, 31},
+  [F_SLOT] = {0, 65535},
+  [F_BASE] = {0, 0},
+  [F_CORE] = {0, 2047},
+  [F_U] = {0, 0},
+  [F_PLACE] = {0, 0},
+};
+static const struct lane_op lane_ops[] = {
+  {OP_NOP, 0, {0x0007f87f80000001u, 0xf8u}, 3, {{F_N, 43, 8}, {F_N, 31, 8}, {F_U, 0, 1}}},
+  {OP_SET, 1, {0xff87f87f80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_V, 43, 8}, {F_V, 31, 8}, {F_U, 0, 1}}},
+  {OP_ADD, 2, {0xffffffff80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_U, 0, 1}}},
+  {OP_ADDC, 3, {0xfffffffffff80001u, 0xffu}, 5, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_C, 19, 12}, {F_U, 0, 1}}},
+  {OP_SUB, 4, {0xffffffff80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_U, 0, 1}}},
+  {OP_SUBB, 5, {0xfffffffffff80001u, 0xffu}, 5, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_C, 19, 12}, {F_U, 0, 1}}},
+  {OP_GETC, 6, {0xfffff80000000001u, 0xffu}, 3, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_U, 0, 1}}},
+  {OP_MUL, 7, {0xffffffff80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_U, 0, 1}}},
+  {OP_MULH, 8, {0xffffffff80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_U, 0, 1}}},
+  {OP_AND, 9, {0xffffffff80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_U, 0, 1}}},
+  {OP_OR, 10, {0xffffffff80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_U, 0, 1}}},
+  {OP_XOR, 11, {0xffffffff80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_U, 0, 1}}},
+  {OP_SHL, 12, {0xffffffff80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_K, 31, 12}, {F_U, 0, 1}}},
+  {OP_SHR, 13, {0xffffffff80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_K, 31, 12}, {F_U, 0, 1}}},
+  {OP_SRA, 14, {0xffffffff80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_K, 31, 12}, {F_U, 0, 1}}},
+  {OP_FSHR, 15, {0xfffffffffff80001u, 0xffu}, 5, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_K, 19, 12}, {F_U, 0, 1}}},
+  {OP_SLICE, 16, {0xfffffffffff80001u, 0xffu}, 5, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_LO, 31, 12}, {F_W, 19, 12}, {F_U, 0, 1}}},
+  {OP_SEQ, 17, {0xffffffff80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_U, 0, 1}}},
+  {OP_SLTU, 18, {0xffffffff80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_U, 0, 1}}},
+  {OP_SLTS, 19, {0xffffffff80000001u, 0xffu}, 4, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_U, 0, 1}}},
+  {OP_MUX, 20, {0xfffffffffff80001u, 0xffu}, 5, {{F_RD, 55, 12}, {F_C, 19, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_U, 0, 1}}},
+  {OP_SEND, 23, {0xffffffff80000001u, 0xffu}, 4, {{F_CORE, 31, 12}, {F_RD, 55, 12}, {F_A, 43, 12}, {F_U, 0, 1}}},
+  {OP_XSEND, 24, {0x007ffffff8000001u, 0xf8u}, 3, {{F_SLOT, 27, 16}, {F_A, 43, 12}, {F_U, 0, 1}}},
+  {OP_LUT, 30, {0xfffffffffffffffdu, 0xffu}, 7, {{F_RD, 55, 12}, {F_A, 43, 12}, {F_B, 31, 12}, {F_C, 19, 12}, {F_D, 7, 12}, {F_F, 2, 5}, {F_U, 0, 1}}},
 };
 #endif

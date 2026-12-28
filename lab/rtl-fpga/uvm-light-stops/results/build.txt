@@ -1,0 +1,5 @@
+The three chips made again with the scripts and at the commits of uvm-ring-sum/base.sh: the same programs as in uvm-ring-sum/results/build.txt
+3x3, 6 cores    | prog.fnxm sha256 39cf4e24afe038c1 | early reads 127, of the packet logic 0
+3x3, the faults | prog.fnxm sha256 26789f4cde38a704 | early reads 81, of the packet logic 0
+5x5, 22 cores   | prog.fnxm sha256 79ea1672200f9fec | early reads 360, of the packet logic 0
+The reader measured and proved: pk_attach.cpp md5 532dce478b2d8ca79cfe2e0afa88b616 (commit dd93dfec), not changed since

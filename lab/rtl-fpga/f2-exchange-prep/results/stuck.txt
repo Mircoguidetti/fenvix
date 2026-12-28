@@ -1,0 +1,28 @@
+stuck.py on the circuit of 27/12/2026 (part B, split core, lane), from the logs of GitHub: runs 52000612727 (parts 1..11 of 12) and 52051189252 (0/24 and 12/24, that together are 0/12).
+The bits not seen are in tests/not_seen.txt. The list of before (25/12, 6,693 of 20,191) is in circuit_faults.txt.
+638 registers, 21525 bits, 897 in part 0/24, 808 of them given a 1; 26 registers never written [1651 s]
+part 0/24 done: 897 bits of 21525, 286 not seen
+638 registers, 21525 bits, 897 in part 12/24, 797 of them given a 1; 26 registers never written [2243 s]
+part 12/24 done: 897 bits of 21525, 295 not seen
+638 registers, 21525 bits, 1794 in part 1/12, 1623 of them given a 1; 26 registers never written [1636 s]
+part 1/12 done: 1794 bits of 21525, 595 not seen
+638 registers, 21525 bits, 1794 in part 2/12, 1602 of them given a 1; 26 registers never written [1044 s]
+part 2/12 done: 1794 bits of 21525, 595 not seen
+638 registers, 21525 bits, 1794 in part 3/12, 1589 of them given a 1; 26 registers never written [1120 s]
+part 3/12 done: 1794 bits of 21525, 599 not seen
+638 registers, 21525 bits, 1794 in part 4/12, 1600 of them given a 1; 26 registers never written [1123 s]
+part 4/12 done: 1794 bits of 21525, 603 not seen
+638 registers, 21525 bits, 1794 in part 5/12, 1610 of them given a 1; 26 registers never written [1635 s]
+part 5/12 done: 1794 bits of 21525, 597 not seen
+638 registers, 21525 bits, 1794 in part 6/12, 1600 of them given a 1; 26 registers never written [2215 s]
+part 6/12 done: 1794 bits of 21525, 608 not seen
+638 registers, 21525 bits, 1794 in part 7/12, 1593 of them given a 1; 26 registers never written [1129 s]
+part 7/12 done: 1794 bits of 21525, 593 not seen
+638 registers, 21525 bits, 1794 in part 8/12, 1604 of them given a 1; 26 registers never written [1126 s]
+part 8/12 done: 1794 bits of 21525, 579 not seen
+638 registers, 21525 bits, 1793 in part 9/12, 1616 of them given a 1; 26 registers never written [961 s]
+part 9/12 done: 1793 bits of 21525, 585 not seen
+638 registers, 21525 bits, 1793 in part 10/12, 1600 of them given a 1; 26 registers never written [1641 s]
+part 10/12 done: 1793 bits of 21525, 593 not seen
+638 registers, 21525 bits, 1793 in part 11/12, 1593 of them given a 1; 26 registers never written [1026 s]
+part 11/12 done: 1793 bits of 21525, 593 not seen

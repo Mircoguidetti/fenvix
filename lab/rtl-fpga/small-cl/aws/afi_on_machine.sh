@@ -77,7 +77,15 @@ afi_prove() { # after the reports. Every reason is written; one is enough to lea
   [ -z "$q" ] || [ "$n" = $((FNX_CORE_X * FNX_CORE_Y)) ] || why+="la coda degli invii è scritta solo per $n core su $((FNX_CORE_X * FNX_CORE_Y)); "
   n=$(awk -v w=$FNX_CODA '$1 == w { n += $2 } END { print n + 0 }' <<<"$q")
   [ "$n" = $((FNX_CORE_X * FNX_CORE_Y)) ] || dice "afi_coda|contata di $FNX_CODA posti in $n core su $((FNX_CORE_X * FNX_CORE_Y)): sugli altri vedi forma_costruita"
-  bad=$(grep -E '^FNX\|rapporti_errore\|(taglia|passaggio|instradamento|clk_core|clk_main_a0)\|' $LOG | cut -d'|' -f3- | cut -c1-120 | tr '\n' ' ')
+  # the stages of the cores, counted in the same line: with another number the cycles are not those of the program, whatever the queue is. A `?` is only written, as above
+  n=$(sed -n 's/^FNX|forma_costruita|.*|contati: //p' $D/rapporti.out 2>/dev/null | tail -1 | tr ';' '\n' | sed -nE 's/^ *([0-9]+) core con .* ([0-9?]+) stadi$/\2 \1/p' | awk -v w=$FNX_STADI '$1 != w && $1 != "?" { n += $2 } END { print n + 0, NR + 0 }')
+  [ "${n#* }" != 0 ] || why+="gli stadi dei core del circuito finito non sono stati contati; "
+  [ "${n% *}" = 0 ] || why+="gli stadi non sono $FNX_STADI in ${n% *} core del circuito finito; "
+  # the lane, counted by itself: 8 URAMs if it was asked for, nothing if not. A circuit with the other one does not run the same programs
+  n=$(sed -nE 's/^FNX\|corsia_costruita\|chiesta: ([01])\|contati: ([0-9]+) URAM, ([0-9]+) registri.*/\1 \2 \3/p' $D/rapporti.out 2>/dev/null | tail -1)
+  [ -n "$n" ] || why+="la corsia del circuito finito non è stata contata; "
+  [ -z "$n" ] || { [ $FNX_CORSIA = 1 ] && [[ "$n" == "1 8 "* ]]; } || { [ $FNX_CORSIA = 0 ] && [ "$n" = "0 0 0" ]; } || why+="la corsia non è quella chiesta ($FNX_CORSIA): contate ${n#* } URAM e registri; "
+  bad=$(grep -E '^FNX\|rapporti_errore\|(taglia|corsia|passaggio|instradamento|clk_core|clk_main_a0)\|' $LOG | cut -d'|' -f3- | cut -c1-120 | tr '\n' ' ')
   [ -z "$bad" ] || why+="errore nei rapporti: $bad; "
   [ -z "$why" ] || { dice "ERRORE|afi|FILE NON PROVATO, non se ne fa un'immagine: $why"; return; }
   if afi_keep "$FNX_BUCKET" "$CL" fnx proved $AFI_ENC; then AFI_PROVED=yes; dice "afi_pronto|file provato e salvato|$(minuti)min"; fi; }

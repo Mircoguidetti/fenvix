@@ -1,6 +1,5 @@
 // U3: UVM's register model (uvm_reg_block, UVM_BACKDOOR) on chips/dev.v, the same bench with the chip and with the wrapper. Every
-// line that begins with REG must be the same (prova_reg_model.py). With +MEMORY it writes a word of a memory: a written limit of
-// the wrapper, which must give a UVM_ERROR and a status that is not UVM_IS_OK.
+// line that begins with REG must be the same (prova_reg_model.py). With +MEMORY it also writes words of a memory, with the chip that uses them.
 package dev_regs;
   import uvm_pkg::*;
   class field_reg extends uvm_reg;
@@ -84,7 +83,14 @@ module tb;
         block.n.read(s, k % 4, x, UVM_BACKDOOR);
         $display("REG %0t memory %0d %h %s", $time, k % 4, x, s.name());
       end
-      if ($test$plusargs("MEMORY")) begin block.n.poke(s, 1, 8'h77); $display("MEMORY %s", s.name()); end
+      if ($test$plusargs("MEMORY")) for (int k = 0; k < 100; k++) begin
+        @(negedge clk) d = next();
+        v = next(); x = next();
+        if (k % 2) block.n.poke(s, x % 4, v & 8'hff); else block.n.write(s, x % 4, v & 8'hff, UVM_BACKDOOR);
+        $display("REG %0t memory %0d wrote %h %s", $time, x % 4, v & 8'hff, s.name());
+        for (int i = 0; i < 4; i++) begin block.n.read(s, i, x, UVM_BACKDOOR); $display("REG %0t memory %0d %h %s", $time, i, x, s.name()); end
+        @(posedge clk) #1 $display("REG %0t out %h %h %h %b", $time, q, y, t, big);
+      end
       phase.drop_objection(this);
     endtask
   endclass
