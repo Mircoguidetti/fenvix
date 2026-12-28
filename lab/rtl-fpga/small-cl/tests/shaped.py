@@ -6,13 +6,20 @@ not_shown.txt, that are here; and their child processes, which are started throu
 every child says the shape of the circuits it has built (shape.line), and who has started it refuses an answer without that line or with another one.
 
 Usage: shaped.py circuit_faults|stuck [their arguments]
+       shaped.py stuck --ones        writes given_a_one.json.xz again: half an hour; without it, or with another circuit, every part of stuck asks for itself
 F2X_TESTS: another folder instead of ../../f2-exchange-prep/tests. SHAPED_FAULT=old-child: only for the test, the children are started as before.
 With circuit_faults, --processes says how many faults at the same time, each with a program on every processor: 1, if there is nothing else to do."""
+import collections
 import concurrent.futures
+import glob
+import hashlib
+import json
+import lzma
 import os
 import re
 import subprocess
 import sys
+import tempfile
 import threading
 import types
 
@@ -56,6 +63,9 @@ class _Subprocess(types.ModuleType):
         m = os.path.basename(command[1])[:-3]
         if os.environ.get('SHAPED_FAULT') != 'old-child':
             command = [sys.executable, os.path.abspath(__file__), m, *command[2:]]
+        if '--worker' in command and 'right' not in k.get('input', 'right').split():      # a question of stuck.py: the circuit without f2x_tell, in a folder of its own
+            env = k.get('env', os.environ)
+            k = dict(k, env=dict(env, SHAPED_ASKS='1', F2X_BUILD=os.path.join(env.get('F2X_BUILD', '/tmp/f2-exchange-prep'), 'asks')))
         r = subprocess.run(command, **k)
         why = wrong_shape(r.stdout) if r.returncode == 0 else ''
         if why:
@@ -125,6 +135,104 @@ def side_by_side(circuit_faults):
     circuit_faults.child, circuit_faults.one = child, one
 
 
+LISTED = os.path.join(TESTS, 'not_seen.txt')                                   # the bits that the replays of f2-exchange-prep do not see, on their shapes
+ONES = os.path.join(HERE, 'given_a_one.json.xz')                               # what stuck.right() answers for every program, with the key of what it was asked of: 7 minutes for the longest programs
+ASKS = re.compile(r"\(f2x_stuck::tell \? .*? : (f2x_stuck::held\[\d+\]\[\$bits\()", re.S)      # as stuck.instrumented() writes each register
+
+
+def without_tell(text):
+    """the instrumented text for the questions: each register is only masked. With the call to f2x_tell beside it, never made, the simulation is 3.5 times slower"""
+    out, n = ASKS.subn(r'(\1', text)
+    if 'f2x_tell(' in out or n != text.count('f2x_stuck::f2x_tell('):
+        raise SystemExit('shaped.py: stuck.py writes the held registers in another way')
+    return out
+
+
+def key_of(stuck, circuit_faults, rr, i):
+    """of what stuck.right(i) is asked: the circuit, the program that replays, the recording and the words that are loaded"""
+    h = hashlib.sha256()
+    for name, text in sorted(stuck.names.texts.items()):
+        h.update(f'{name}\n{text}\n'.encode())
+    f2x = os.path.dirname(TESTS)
+    for folder in ('host', 'bench'):
+        for x in sorted(glob.glob(os.path.join(f2x, folder, '*.[ch]*'))):
+            h.update(open(x, 'rb').read())
+    h.update(open(os.path.join(TESTS, 'stuck.py'), 'rb').read())
+    kind, seed, n = circuit_faults.PROGRAMS[i]
+    h.update(repr((kind, seed, n, circuit_faults.ROUNDS.get(kind), circuit_faults.VCYCLES, shape.CONF)).encode())
+    with tempfile.TemporaryDirectory() as d:
+        rec = rr.Recorded(d, kind, seed, n, circuit_faults.VCYCLES)
+        h.update(open(rec.path, 'rb').read())
+        for real in (rec.busy[0], *rec.busy[1:][-1:]):
+            h.update(repr((real, list(rec.car.scritture(real, 0)), rec.asked, rec.mask, rec.done)).encode())
+    return h.hexdigest()
+
+
+def fewer_questions(stuck, circuit_faults, rr):
+    """stuck.py with the same questions asked faster, and some not asked again. The answers of right(), slow and the same for every part, are kept in ONES and used if their key is the one of today. The
+    questions go to a circuit without f2x_tell. And search(): most bits that no replay sees are those of LISTED: every program asks them again, and they take most of the time. With one round they are not
+    asked: the first of the 6 rounds is the same one. Only the long look at the rings after the last round moves, from round 0 to round 5: a bit that shows only there, and only after round 0, stays in
+    the list, which can be longer than it could be and never shorter. With 6 rounds they are held in groups of 64, apart from the others: some are seen here, and the group is cut as always. The size of
+    the groups of the others follows how many of the others were seen the last time"""
+    plain, state = stuck.search, dict(rate=1, rounds=1, listed=None)
+    plain_text, plain_right, plain_names = stuck.instrumented, stuck.right, stuck.names
+
+    def instrumented(sources):
+        new, ids, free = plain_text(sources)
+        names.texts = new
+        return {k: without_tell(x) for k, x in new.items()} if os.environ.get('SHAPED_ASKS') else new, ids, free
+
+    def names():
+        return plain_names()
+
+    def right(i):
+        r = _Subprocess.run([sys.executable, os.path.join(TESTS, 'stuck.py'), '--key', str(i)], capture_output=True, text=True, env=dict(os.environ, F2X_SILENT='1'))
+        if r.returncode:
+            raise SystemExit(f'program {i}: {(r.stdout[-300:] + r.stderr)[-2500:]}')
+        key = re.search(r'^KEY\|(\w{64})$', r.stdout, re.M)[1]
+        kept = json.loads(lzma.open(ONES).read()) if os.path.exists(ONES) else {}
+        if kept.get(str(i), {}).get('key') == key and not right.again:
+            wide, ones = kept[str(i)]['wide'], kept[str(i)]['ones']
+            return collections.Counter({int(k): w for k, w in wide.items()}), [{(int(k), b) for k, bits in x.items() for b in next(iter(stuck.parsed([f'x: {bits}']).values()))} for x in ones]
+        print(f'program {i}: ' + ('asked again' if right.again else 'the answers kept are of another circuit or program') + ', and this takes minutes', flush=True)
+        right.keys[i] = key
+        return plain_right(i)
+    right.again, right.keys = False, {}
+
+    def search(pool, processes, i, real, rounds, bits, _size):
+        if state['listed'] is None:
+            known = stuck.parsed(open(LISTED, encoding='utf-8').read().splitlines())
+            state['listed'] = {(k, b) for k, name in stuck.names()[0].items() for b in known.get(name, ())}
+        if rounds != state['rounds']:
+            state.update(rounds=rounds, rate=0)
+        listed = [q for q in bits if q in state['listed']]
+        others = [q for q in bits if q not in state['listed']]
+        size = 1 if state['rate'] > .2 else 8 if state['rate'] > .03 else 64
+        seen = plain(pool, processes, i, real, rounds, others, size)
+        state['rate'] = len(seen) / max(1, len(others))
+        more = plain(pool, processes, i, real, rounds, listed, 64) if rounds == stuck.ROUNDS[-1] else set()
+        print(f'  {len(others)} in groups of {size}, {len(seen)} seen; {len(listed)} listed by the exchange ' + (f'in groups of 64, {len(more)} seen' if rounds == stuck.ROUNDS[-1] else 'wait for the last rounds'), flush=True)
+        return seen | more
+    stuck.search, stuck.instrumented, stuck.right, stuck.names = search, instrumented, right, names
+
+
+def write_ones(stuck, circuit_faults, processes=4):
+    """asks right() of every program again, and keeps the answers"""
+    stuck.right.again = True
+    with concurrent.futures.ThreadPoolExecutor(processes) as pool:
+        answers = list(pool.map(stuck.right, range(len(circuit_faults.PROGRAMS))))
+    out = {}
+    for i, (wide, ones) in enumerate(answers):
+        by = [collections.defaultdict(list) for _ in ones]
+        for x, y in zip(ones, by):
+            for k, b in x:
+                y[k].append(b)
+        out[i] = dict(program=circuit_faults.PROGRAMS[i], key=stuck.right.keys[i], wide=wide, ones=[{k: stuck.runs(y[k]) for k in sorted(y)} for y in by])
+    with open(ONES, 'wb') as f:
+        f.write(lzma.compress(json.dumps(out, sort_keys=True).encode(), preset=9))
+    return 0
+
+
 def load():
     """record_replay, patched"""
     sys.path.insert(0, TESTS)
@@ -165,6 +273,7 @@ def load():
     import stuck
     circuit_faults.subprocess = stuck.subprocess = _Subprocess('subprocess')
     side_by_side(circuit_faults)
+    fewer_questions(stuck, circuit_faults, rr)
     circuit_faults.HERE, stuck.LIST = HERE, os.path.join(HERE, 'not_seen.txt')
     return rr
 
@@ -173,5 +282,13 @@ if __name__ == '__main__':
     load()
     if sys.argv[1:2] not in [[m] for m in MODULES]:
         raise SystemExit(__doc__)
+    if sys.argv[1:3] == ['stuck', '--key']:
+        import circuit_faults
+        import stuck
+        stuck.names()
+        print('KEY|' + key_of(stuck, circuit_faults, sys.modules['record_replay'], int(sys.argv[3])))
+        raise SystemExit
+    if sys.argv[1:] == ['stuck', '--ones']:
+        raise SystemExit(write_ones(sys.modules['stuck'], sys.modules['circuit_faults']))
     module = sys.modules[sys.argv.pop(1)]
     raise SystemExit(module.main())

@@ -1,3 +1,2 @@
-# What small-cl-faults.yml runs: see parts.py. 26/12/2026: everything, once
-stuck 24
+# What small-cl-faults.yml runs: see parts.py. 28/12/2026: on the new circuit (part B, split core), first the faults; the bits held at 0 follow
 circuit_faults 102

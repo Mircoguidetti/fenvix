@@ -1,6 +1,6 @@
-# lab/rtl-fpga/small-cl: what the replays do not see, on the one shape of the small circuit. held: every bit of every register held at 0. circuit: 305 faults put in the
+# lab/rtl-fpga/small-cl: what the replays do not see, on the one shape of the small circuit. held: every bit of every register held at 0. circuit: 307 faults put in the
 # real circuit, one at a time. They are the tests of f2-exchange-prep, started by tests/shaped.py. Free standard runners, at most 4 together, no artifacts, no secrets: the
-# result is in the printed lines. It starts only when tests/run_on_github.txt changes: a line of it says what to run.
+# result is in the printed lines, that tests/collect.py keeps. It starts only when tests/run_on_github.txt changes: a line of it says what to run.
 name: small-cl-faults
 on:
   push:
@@ -26,7 +26,7 @@ jobs:
   run:
     needs: parts
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
+    timeout-minutes: 340
     strategy:
       fail-fast: false
       max-parallel: 4                        # those that this work may use

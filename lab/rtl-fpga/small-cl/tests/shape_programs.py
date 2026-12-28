@@ -6,6 +6,8 @@
   l-long     deadlines, XRCV, XSEND and stop after cycle 32,768 and after 61,440 of a period of 65,535
   l-period   a period of 65,535 cycles with one NOP longer than 65,000
   pauses     a pause shorter than NX + NY - 2 makes two messages meet on a link
+  early      the program of f2-exchange-prep, with a period of 415 cycles in the place of 400: its registers written as late as the contract allows, and read at cycle 0, show a period that is one
+             cycle short, and 415 has a 1 in the five low bits. With 400 bits 2 and 3 of the period could stay at 0 and no replay of this shape saw it (run 51953681777, 12 parts of 24)
 The first three had their cycles counted with latency 4: here every wait is written with the latency of the shape."""
 
 
@@ -94,4 +96,8 @@ def pauses(programs, c, V=900, N=24, STEP=10):
     return doc, words
 
 
-AGAIN = {'l-agenda': agenda, 'l-long': long_period, 'l-period': period, 'pauses': pauses}
+def early(programs, c):
+    return programs.early(c, V=415)
+
+
+AGAIN = {'early': early, 'l-agenda': agenda, 'l-long': long_period, 'l-period': period, 'pauses': pauses}
