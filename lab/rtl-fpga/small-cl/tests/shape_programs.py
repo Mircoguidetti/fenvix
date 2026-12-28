@@ -9,7 +9,7 @@
   early      the program of f2-exchange-prep, with a period of 415 cycles in the place of 400: its registers written as late as the contract allows, and read at cycle 0, show a period that is one
              cycle short, and 415 has a 1 in the five low bits. With 400 bits 2 and 3 of the period could stay at 0 and no replay of this shape saw it (run 51953681777, 12 parts of 24)
   lanes      a new one. The cores send together, so a step of the collection takes eight values, and the words of a line are shuffled: every lane carries words with a 1 in every bit of their number.
-             In the other programs lane 4 carries only words 4, 12, 20 and 28, and bit 1 of its word could stay at 0 (bit 86 of passo[] in fnx4_raccolta.sv)
+             In the other programs lane 4 carries only words whose number is a multiple of 4, and bit 1 of its word could stay at 0 (bit 86 of passo[] in fnx4_raccolta.sv)
 The first three had their cycles counted with latency 4: here every wait is written with the latency of the shape."""
 import random
 

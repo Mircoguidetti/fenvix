@@ -248,32 +248,38 @@ def new_programs(stuck, circuit_faults, paths, processes=4):
     """not_seen.txt from the logs of all the parts of stuck, done with or without the programs of shape_programs.NEW, less the bits that those see: a new program can only take bits off the list, so nothing
     else is asked again. Not if it writes more of the circuit than the others: then the parts must be done with it"""
     lines, count, total = stuck.together(paths)
-    known, number = stuck.parsed(lines), {name: i for i, name in stuck.names()[0].items()}
-    left = [(number[name], b) for name, bits in sorted(known.items()) if name in number for b in sorted(bits, key=str) if isinstance(b, int)]
-    if len(left) != count:
-        raise SystemExit(f'{count} bits not seen, {len(left)} of them in this circuit')
-    kept, wide = json.loads(lzma.open(ONES).read()), collections.Counter()
-    for i, _ in enumerate(circuit_faults.PROGRAMS[:-len(shape_programs.NEW)]):
-        wide.update({int(k): w - wide[int(k)] for k, w in kept[str(i)]['wide'].items() if w > wide[int(k)]})
-    if sum(wide.values()) != total:
-        raise SystemExit(f'the parts are of {total} bits, the answers kept of {sum(wide.values())}')
+    (name, free), known, wide = stuck.names(), stuck.parsed(lines), collections.Counter()
+    number, words = {v: k for k, v in name.items()}, {k: next(iter(v)) for k, v in known.items() if isinstance(next(iter(v)), str)}
+    first = len(circuit_faults.PROGRAMS) - len(shape_programs.NEW)
     with concurrent.futures.ThreadPoolExecutor(processes) as pool:
-        for i, (kind, seed, _n) in list(enumerate(circuit_faults.PROGRAMS))[-len(shape_programs.NEW):]:
+        for its, _ in pool.map(stuck.right, range(first)):
+            wide.update({k: w - wide[k] for k, w in its.items() if w > wide[k]})
+    if any(i < first for i in stuck.right.keys):
+        raise SystemExit('given_a_one.json.xz is not of this circuit: are the parts of stuck? Then --ones, and this again')
+    if sum(wide.values()) != total:
+        raise SystemExit(f'the parts are of {total} bits, this circuit has {sum(wide.values())}')
+    never, held_not = ({k for k, w in words.items() if w == x} for x in ('never written', 'not held'))
+    if held_not != set(free) or never != {name[k] for k in name if not wide[k]}:
+        raise SystemExit(f'the registers not held or never written are others: {sorted(held_not ^ set(free))} {sorted(never ^ {name[k] for k in name if not wide[k]})}: lines are missing, or it is another circuit')
+    left = [(number[k], b) for k, bits in sorted(known.items()) if k not in words for b in sorted(bits)]          # a name that is not of this circuit stops here
+    if any(b >= wide[k] for k, b in left):
+        raise SystemExit(f'bits that this circuit does not have: {[(name[k], b) for k, b in left if b >= wide[k]]}')
+    with concurrent.futures.ThreadPoolExecutor(processes) as pool:
+        for i, (kind, seed, _n) in list(enumerate(circuit_faults.PROGRAMS))[first:]:
             its, ones = stuck.right(i)
             more = [k for k, w in its.items() if w > wide[k]]
             if more:
-                raise SystemExit(f'{kind} writes more than the other programs: {[stuck.names()[0][k] for k in more]}. Do the parts of stuck again')
+                raise SystemExit(f'{kind} writes more than the other programs: {[name[k] for k in more]}. Do the parts of stuck again')
             for rounds in stuck.ROUNDS:
                 for real, given in enumerate(ones):
                     seen = stuck.search(pool, processes, i, real, rounds, [q for q in left if q in given], 64)
                     left = [q for q in left if q not in seen]
                     print(f'{kind} {seed} real {real}, {rounds} rounds: {len(seen)} seen, {len(left)} not seen yet', flush=True)
                     for k in sorted({k for k, _ in seen}):
-                        print(f'  now seen: {stuck.names()[0][k]}: {stuck.runs(b for x, b in seen if x == k)}', flush=True)
+                        print(f'  now seen: {name[k]}: {stuck.runs(b for x, b in seen if x == k)}', flush=True)
     bits = collections.defaultdict(list)
     for k, b in left:
-        bits[stuck.names()[0][k]].append(b)
-    words = {k: next(iter(v)) for k, v in known.items() if isinstance(next(iter(v)), str)}
+        bits[name[k]].append(b)
     text = [f'{k}: {words.get(k) or stuck.runs(bits[k])}' for k in sorted({*words, *bits})]
     open(stuck.LIST, 'w', encoding='utf-8').write(f'# Written by shaped.py: {len(left)} of the {total} bits of the registers of the circuit can stay at 0, in all their copies together, and every replay is right. What acts only\n'
                                                   '# through them is not tested by the replays. What the list does not say is at the top of f2-exchange-prep/tests/stuck.py.\n' + '\n'.join(text) + '\n')

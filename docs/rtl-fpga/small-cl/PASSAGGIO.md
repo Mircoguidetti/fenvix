@@ -4,9 +4,9 @@ Per chi riprende il lavoro e vede solo questo repository. **Il lavoro è riparti
 
 ## Cosa ha verificato / cosa NON ha verificato
 **Verificato, tutto in simulazione o con AWS e Vivado finti:**
-- i 27 programmi di prova sono registrati con una forma sola e danno i valori del modello;
-- il programma che carica e comanda la scheda funziona sul circuito intero, con i due orologi (210 MHz i core), passando solo dalle porte di AWS: tutte le registrazioni con ogni FPGA al posto di quella vera (72 corse), e 48 guasti messi apposta;
-- le registrazioni, rigirate con la FPGA vera a ogni numero e dalle due partenze (`test_recordings.py`): tutte giuste, 144. Il 26/12, dopo la chiusura di `f2-exchange-prep`, si sono rifatte solo quelle nuove o cambiate (`early`, `code`, `host`, `dense 0`); le altre registrazioni sono identiche byte per byte;
+- i 28 programmi di prova sono registrati con una forma sola e danno i valori del modello;
+- il programma che carica e comanda la scheda funziona sul circuito intero, con i due orologi (210 MHz i core), passando solo dalle porte di AWS: tutte le registrazioni con ogni FPGA al posto di quella vera (74 corse, il 28/12 sul circuito nuovo), e 48 guasti messi apposta;
+- le registrazioni, rigirate con la FPGA vera a ogni numero e dalle due partenze (`test_recordings.py`): tutte giuste, 148, rifatte il 28/12 sul circuito nuovo;
 - il programma delle 20 ore dentro `on_machine.sh` com'è, con macchina finta: 11 casi su 11, con lo spegnimento dello scambio chiesto al circuito;
 - su Rocky Linux 8.10 con gcc 8.5.0, dai soli tre file che la macchina scarica: l'SDK di AWS e il nostro programma si compilano senza avvisi, e senza scheda il programma dice che ha fallito (corsa GitHub 51822630993, `tests/rocky8.sh`);
 - 8 guasti mirati ai limiti dei contatori (agenda a 10 bit, periodo, NOP e raccolta a 12, programma a 10, memoria a 6, due della pausa): visti 8 su 8. Chi li vede: `l-agenda`, `l-period` (periodo), `l-long` (raccolta e NOP), `l-code`, `l-index`; i due della pausa li vede `dense 22`, in una ripetizione su quattro, e il programma `pauses` su di loro non è stato provato. `l-period` da solo non vede il NOP a 12 bit;
@@ -28,22 +28,22 @@ Codice in `lab/rtl-fpga/small-cl/`, documenti qui. Il disegno è in `PIANO.md`; 
 | D. Programma delle 20 ore | `host/run.c` (`small_run memory`, `short`, `long`) | scritto e provato, anche `long` fino alla sua fine; `aws/small_payload.sh`, e `aws/pack.py` che fa i due archivi da scaricare |
 | E. Sintesi per l'immagine FPGA | `aws/`, `tests/test_commands.py` | scritto e provato |
 
-Le registrazioni nel repo sono solo nell'archivio `aws/small-recordings.tar.xz`; si rifanno in circa 2 minuti con `record.py`. Quelle di oggi sono fatte sul circuito del 28/12 (a8486154, con i pezzi nuovi del core): 99 file, 27 programmi su 27 uguali al modello.
+Le registrazioni nel repo sono solo nell'archivio `aws/small-recordings.tar.xz`; si rifanno in circa 2 minuti con `record.py`. Quelle di oggi sono fatte sul circuito del 28/12 (a8486154, con i pezzi nuovi del core): 102 file, 28 programmi su 28 uguali al modello. Il ventottesimo, `lanes`, è nuovo: usa tutte le corsie della raccolta con tutti i numeri di parola.
 
 ## 2. Come si rilancia
 Servono Verilator 5.054, Yosys, il kit AWS al commit c0671419, `awscli==1.46.3` in un venv e un `tclsh` 8.6 (qui: il pacchetto `tk` 8.6.13 di conda-forge aperto in una cartella, senza installare niente). Variabili: `AWS_FPGA`, `FNX_KIT_BASE`, `FNX_AWSCLI`, `FNX_TCLSH`, `FNX_YOSYS`, `SMALL_BUILD`.
 
 | Comando, da `lab/rtl-fpga/small-cl/` | Durata, 4 processi | Esito |
 | --- | --- | --- |
-| `python3 tests/record.py CARTELLA` | 2 minuti | 27 su 27 uguali al modello |
-| `python3 tests/on_the_circuit.py good CARTELLA` | 12 minuti | 72 su 72 |
-| `python3 tests/test_recordings.py` | circa un'ora | 144 su 144, in più volte |
+| `python3 tests/record.py CARTELLA` | 2 minuti | 28 su 28 uguali al modello |
+| `python3 tests/on_the_circuit.py good CARTELLA` | 12 minuti | 74 su 74 (72, poi `lanes` da solo) |
+| `python3 tests/test_recordings.py` | 1-2 ore | 148 su 148 (144, poi `lanes` da solo) |
 | `python3 tests/on_the_circuit.py faults CARTELLA` | 8 minuti | 48 su 48 |
 | `python3 tests/test_payload.py` | 12 minuti | 11 su 11 |
 | `python3 cost.py CARTELLA`, e `cost.py --counted <uscita di good>` | secondi | dentro i tetti |
 | `python3 aws/pack.py --check CARTELLA` | secondi | archivi uguali ai file |
 | `python3 tests/on_the_circuit.py stop CARTELLA` | 2 minuti | passa |
-| `python3 tests/test_commands.py` | circa 15 minuti | 36 gruppi su 36 il 28/12, con la forma 512, `bram` e 14 stadi; vedi sotto |
+| `python3 tests/test_commands.py` | 15-35 minuti | 36 gruppi su 36 il 28/12, con la forma 512, `bram` e 14 stadi; vedi sotto |
 | `python3 ../core-v4-shell/aws/prova_design.py --taglia "4 3 32768 fff 512 bram 14 0"` | 1-2 minuti | passa |
 
 Il kit di `FNX_KIT_BASE` deve avere dentro i due sottomoduli (`git submodule update --init hdk/common/ip hdk/common/shell_stable/hlx`, con `GIT_LFS_SKIP_SMUDGE=1`). Senza, `test_macchina_rapporti_tempo` non passa nel caso `ip_assenti`, anche con i comandi originali: era questo il gruppo che il 25/12 mattina non passava.
@@ -58,10 +58,11 @@ Nota per `f2-exchange-prep`: il suo `l-agenda` ha lo stesso periodo di 5.000 cic
 **Il circuito nuovo è dentro dal 28/12** (a8486154) e le prove lunghe annullate il 27/12 si rifanno su quello, una volta sola, come deciso in `DECISIONE-GUASTI-26-12.md`. I log vecchi non ci sono più.
 
 1. **In corso, `small-cl-faults.yml`:** corsa 52306058229, 102 parti di `circuit_faults` (307 guasti); corsa 52317342905, le prime parti di `stuck` (24 in tutto, ogni bit di ogni registro tenuto a 0). I log si salvano con `python3 tests/collect.py CORSA CARTELLA`. Come si legge:
-   - le parti `stuck` finiscono **rosse anche se vanno bene**, finché l'elenco `tests/not_seen.txt` non c'è: conta la riga `part i/24 done`. Con i 24 log: `python3 tests/shaped.py stuck --merge <log> --write`, poi `--merge` senza `--write`;
+   - le parti `stuck` finiscono **rosse anche se vanno bene**, finché l'elenco `tests/not_seen.txt` non c'è: conta la riga `part i/24 done`. Con i 24 log: `python3 tests/shaped.py stuck --new <log>`, che scrive l'elenco e ne toglie i bit che vede `lanes`;
    - nelle parti `circuit_faults`: `HOLE` è un difetto vero; `UNDECLARED` e `STALE` dicono quali nomi entrano o escono da `tests/not_shown.txt`, che oggi è la copia di quello di `f2-exchange-prep`;
    - una parte da rifare: `tests/run_on_github.txt`, per esempio `circuit_faults 102: 5 17`, e push. Due corse di commit diversi vanno insieme, 4 macchine ciascuna;
-   - `tests/given_a_one.json.xz` tiene le risposte lente e uguali per ogni parte di `stuck`. Se cambiano circuito, programmi o banco la chiave non torna più e ogni parte le ricalcola: per rifarle, `python3 tests/shaped.py stuck --ones`, circa 80 minuti su 4 processori (STIMATO dai 312 minuti di processore misurati).
+   - `tests/given_a_one.json.xz` tiene le risposte lente e uguali per ogni parte di `stuck`. Se cambiano circuito, programmi o banco la chiave non torna più e ogni parte le ricalcola: per rifarle, `python3 tests/shaped.py stuck --ones`, fra 80 e 145 minuti su 4 processori (312 minuti di processore e 144 di orologio MISURATI, con altre prove accanto);
+   - `python3 tests/core_sees.py`: due bit che nessuna registrazione vede (il 2 della maschera di fermata e il 2 di `cf[]`) li vedono le prove del core; il bit 86 di `passo[]` lo vede `lanes`.
 2. **Se il core cambia ancora,** registrazioni, archivi e prove vanno rifatti; un comando nuovo in `lancia.sh` fa fermare `make_commands.py --check`.
 3. L'innesto (prova 9), quando il coordinatore conferma le tre condizioni; prima le prove da 1 a 7 sui file di quel giorno.
 
