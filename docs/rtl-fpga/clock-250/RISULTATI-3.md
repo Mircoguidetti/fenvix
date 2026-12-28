@@ -17,7 +17,7 @@ Piano e regole scritte prima: `PIANO-3.md`. Costo: 0 €. Nessuna sintesi è par
 - **STIMATO con Yosys:** spazio (§3) e nanosecondi (§4). Servono a confrontare, non a promettere MHz.
 - **CALCOLO:** i MHz che servono e le volte Verilator, sui cicli misurati e i 19,96 kHz di Verilator su lr10.
 - **NON verificato:** il clock e lo spazio veri; il viaggio vero fra 8 FPGA (nel banco è un ritardo fisso di 2.032 cicli, con un clock solo); lr10 con ingressi nuovi a ogni ciclo, con le istruzioni nuove; il caricatore dell'host in C, che le istruzioni nuove non le conosce.
-- **NON verificato nel container:** la parte Tcl della prova dei rapporti (`prova_rapporti.py`), perché `tclsh` qui non c'è. Su GitHub non è ancora in nessuna coda: entra nella prossima lista (§7). Conta, perché `rapporti.tcl` in questo lavoro è cambiato.
+- **NON verificato nel container:** la parte Tcl della prova dei rapporti (`prova_rapporti.py`), perché `tclsh` qui non c'è. Su GitHub non è mai stata lanciata: è nella lista di quello che manca (§7). Conta, perché `rapporti.tcl` in questo lavoro è cambiato.
 
 ## 1. Che cosa è cambiato nel circuito
 | Dove | Che cosa |
@@ -102,10 +102,11 @@ lr10 su 8 FPGA da 306 core con la corsia, 5 stadi, divisione `words-1`, programm
 ## 6. Scelte *decise da Claude, da rivedere*
 - La ricerca nuova dei tempi di arrivo si accende con `--more-aims`; spenta, il compilatore dà i programmi di prima. È in `rich-instructions/`, non ancora nel compilatore di tutti (`multi-fpga/`).
 - Due regole di prove sullo spazio allargate, con il motivo, in `gstack/08-revisioni-piano-3.md`.
-- Dalle 16 del 28/12 le macchine GitHub sono 8 invece delle 4 del piano, perché erano libere; alle 23 tornano 4.
+- Dalle 16 del 28/12 le macchine GitHub sono state 8 invece delle 4 del piano, perché erano libere, fino a quando il lavoro è stato fermato, verso le 19:50.
 
-## 7. Prove ancora in corso, e revisioni
-- **Prove corte (91 righe di `after-graft.txt` e di questo lavoro):** 49 passate alla scrittura di questo foglio, dopo aver corretto le quattro che la prima volta non erano passate (tre conti di spazio e il circuito lento apposta: testi e soglie delle prove, non il circuito); le altre sono in coda.
-- **32 prove lunghe** (`circuit_faults.py` e `stuck.py`): in corso. `stuck.py` a circuito cambiato dà sempre errore: la lista dei bit che le prove non vedono va riscritta alla fine. La parte 0/12 di `stuck.py` va divisa in due: da sola supera il tempo massimo di una macchina.
-- **Da mettere in coda:** `prova_rapporti.py`, con la sua parte Tcl.
+## 7. Prove ferme, e revisioni
+**Il lavoro è fermo dal 28/12/2026 per decisione di Mirco.** Che cosa manca e come si riprende: `RIPRESA-3.md`.
+- **Prove corte (91 righe di `after-graft.txt` e di questo lavoro):** 56 passate, dopo aver corretto le quattro che la prima volta non erano passate (tre conti di spazio e il circuito lento apposta: testi e soglie delle prove, non il circuito); le altre 35 non sono state fatte.
+- **32 prove lunghe** (`circuit_faults.py` e `stuck.py`): 3 passate, le altre 29 non sono state fatte. `stuck.py` a circuito cambiato dà sempre errore: la lista dei bit che le prove non vedono va riscritta alla fine. La parte 0/12 di `stuck.py` va divisa in due: da sola supera il tempo massimo di una macchina.
+- **Mai messa in coda:** `prova_rapporti.py`, con la sua parte Tcl.
 - **Revisioni:** `gstack/08-revisioni-piano-3.md`.

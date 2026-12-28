@@ -720,3 +720,408 @@ success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --p
            15 faults, part 16/20: 3 harmless (halfway), 1 harmless (too long), 4 harmless (wrong partner), 7 seen; missed by some program: 0
 success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 17/20
            15 faults, part 17/20: 2 harmless (halfway), 1 harmless (never so full), 2 harmless (not used), 2 harmless (wrong partner), 8 seen; missed by some program: 0
+
+== run 52287858401, commit e88611301: 17 success, 3 failure
+failure  real cl-v4-exchange python3 space.py
+           NOT PASSED: no ram_style on the program: it cannot be made from the real file: ('fnx4_core.sv', '(* ram_style = "ultra" *) logic [63:0] im [', 0); wires to all the cores: (['u_m.u_m4.g_core[3].g_porta.r_addr'], [], (3, 'u_m.u_m4.s
+failure  real cl-v4-merge python3 space_large.py --fewer 256 --stages 5
+           NOT PASSED: the count of `lancia.sh` is not this one; the LUTs of `lancia.sh` are not these
+success  real clock-250 python3 paths.py cl
+           worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 3.78 / 4.57 / 5.53 ns
+success  real clock-250 python3 paths.py cl --lane
+           worst path with 0.2, 0.3 and 0.4 ns of wire for each step: 3.78 / 4.83 / 6.03 ns
+success  real clock-250 python3 space_step.py --processes 3 --pieces '^(?!CL )'
+           PIECE 6cc6031c5636602eedcbe49e1e186503b5b3a776dddb725c8fe21ee37f39ed1b {"LUT": 2277, "BRAM36": 4, "URAM": 1, "LUTMEM": 744} core, lane 0, mailbox in LUTs, queue of 256, no memory
+success  real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form ., lane 0$'
+           PIECE b949fb25f627e0f37ba29cdced457f8bb9921742aaf7b447ac3c4ecabf2a126b {"LUT": 77046, "BRAM36": 185.0, "URAM": 50, "LUTMEM": 19587} CL 5 x 5, form 1, lane 0
+success  real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form 0, lane 1$'
+           PIECE 64b89b8d1854ebf6c42b0d4d9e44255d49a16d3c0ee8ea6dffcd8b77add492f5 {"LUT": 79327, "BRAM36": 157.0, "URAM": 40, "LUTMEM": 16851} CL 4 x 4, form 0, lane 1
+success  real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form 1, lane 1$'
+           PIECE 3b5eda3bde07ef33fadf853e399b10a361aa7ea613d48a67dcd94a3413dc3560 {"LUT": 83415, "BRAM36": 149.0, "URAM": 40, "LUTMEM": 19923} CL 4 x 4, form 1, lane 1
+success  real clock-250 python3 tests/core_beside.py --stages 5 6 7 14 --seeds 40
+           ALL AS IT SHOULD BE
+success  real clock-250 python3 tests/fault_texts.py ../../..
+           ok    fase3/banco 112 texts 
+success  real clock-250 python3 tests/high_bits.py
+           ok    the high bits are never read: both halves: core 0 word 2736: fe298204ab5b712c fe298204ab5b712c, not 71 fe298204ab5b712c
+success  real clock-250 python3 tests/same_core.py
+           ok    5 stages, memory 1, lane 12: 450 cells, before 411: another network
+success  real clock-250 python3 tests/step_beside.py --seeds 8
+           THE SAME
+success  real core-v4-shell python3 stima_yosys.py
+           nessun filo largo
+success  real core-v4-shell python3 stima_yosys.py --prova-larghi
+           trovato: letture di tutti i core in un registro (h_rd)
+failure  real core-v4-shell python3 stima_yosys.py --prova-lenti
+           NON TROVATO: una moltiplicazione in più nel passo: troppo lenti in tutte le CL []; 0.60 0.69 0.75; 0.60 0.69 0.75; 0.61 0.70 0.76; 0.60 0.69 0.75
+success  real rich-instructions python3 rich_circuits.py ../../.. --count 34 --from 0 --processes 4
+           102 programs, 0 wrong; 175 s
+success  real rich-instructions python3 rich_circuits.py ../../.. --count 34 --from 34 --processes 4
+           102 programs, 0 wrong; 174 s
+success  real rich-instructions python3 rich_circuits.py ../../.. --count 34 --from 68 --processes 4
+           102 programs, 0 wrong; 207 s
+success  real rich-instructions python3 rich_circuits.py ../../.. --count 34 --processes 4 --faults
+                 WRONG ('dense', 10): DifferenzaRTL: ciclo vero 214, FPGA 0 (Vcycle 0 ciclo 12): effetti diversi dal modello: modello [b core 12 742 = 4843] [b core 12 906 = 22264] [b core 12 1790 = 20822] [b core 12 
+
+== run 52300288941, commit 9cb91cf60: 19 success, 2 failure, 70 cancelled
+cancelled five cl-v4-clock python3 run_faults.py --part 0/5
+cancelled five cl-v4-clock python3 run_faults.py --part 1/5
+cancelled five cl-v4-clock python3 run_faults.py --part 2/5
+cancelled five cl-v4-clock python3 run_faults.py --part 3/5
+cancelled five cl-v4-clock python3 run_faults.py --part 4/5
+cancelled five cl-v4-clock python3 run_tests.py --mhz 200 --part 0/2 cores rest
+cancelled five cl-v4-clock python3 run_tests.py --mhz 200 --part 1/2 cores rest
+cancelled five cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
+cancelled five cl-v4-exchange python3 run_faults.py --part 0/6
+cancelled five cl-v4-exchange python3 run_faults.py --part 1/6
+cancelled five cl-v4-exchange python3 run_faults.py --part 2/6
+cancelled five cl-v4-exchange python3 run_faults.py --part 3/6
+cancelled five cl-v4-exchange python3 run_faults.py --part 4/6
+cancelled five cl-v4-exchange python3 run_faults.py --part 5/6
+cancelled five cl-v4-exchange python3 run_tests.py --part 0/2 cores
+cancelled five cl-v4-exchange python3 run_tests.py --part 0/2 rest
+cancelled five cl-v4-exchange python3 run_tests.py --part 1/2 cores
+cancelled five cl-v4-exchange python3 run_tests.py --part 1/2 rest
+cancelled five cl-v4-exchange python3 run_tests.py lint bridge reset port form places mailbox whole
+cancelled five cl-v4-exchange python3 run_tests.py model pair pair-e2 pair-k1 pair-k1-256 random
+cancelled five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 0/5
+cancelled five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 1/5
+cancelled five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 2/5
+cancelled five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 3/5
+cancelled five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 4/5
+cancelled five core-v4 python3 prove4.py
+cancelled real cl-v4-clock python3 run_faults.py --part 0/5
+cancelled real cl-v4-clock python3 run_faults.py --part 1/5
+cancelled real cl-v4-clock python3 run_faults.py --part 2/5
+cancelled real cl-v4-clock python3 run_faults.py --part 3/5
+cancelled real cl-v4-clock python3 run_faults.py --part 4/5
+cancelled real cl-v4-clock python3 run_tests.py --mhz 200 --part 0/2 cores rest
+cancelled real cl-v4-clock python3 run_tests.py --mhz 200 --part 1/2 cores rest
+cancelled real cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
+cancelled real cl-v4-exchange python3 run_faults.py --part 0/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 1/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 2/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 3/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 4/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 5/6
+cancelled real cl-v4-exchange python3 run_tests.py --part 0/2 cores
+cancelled real cl-v4-exchange python3 run_tests.py --part 0/2 rest
+cancelled real cl-v4-exchange python3 run_tests.py --part 1/2 cores
+cancelled real cl-v4-exchange python3 run_tests.py --part 1/2 rest
+cancelled real cl-v4-exchange python3 run_tests.py lint bridge reset port form places mailbox whole
+cancelled real cl-v4-exchange python3 run_tests.py model pair pair-e2 pair-k1 pair-k1-256 random
+success  real cl-v4-exchange python3 space.py
+           within the limits: at most 4.5 BRAM36 (4 with the mailbox in LUTs) and 2 URAM for each core, worst path at most 1.02 times the one before; the 7 cores that must be over them are, and the 3 slow paths made on purpose are seen
+success  real cl-v4-merge python3 space_large.py --fewer 256 --stages 5
+           the two ways agree: same memories, LUTs within 5 %
+success  real clock-250 python3 space_step.py --processes 3 --pieces '^(?!CL )'
+           PIECE b6a237a85069561396b94990c9566ca978e0d5c6493dcfab19b5ad4e62f47b2f {"LUT": 2277, "BRAM36": 4, "URAM": 1, "LUTMEM": 744} core, lane 0, mailbox in LUTs, queue of 256, no memory
+success  real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form ., lane 0$'
+           PIECE cc5e11b3671acd09cc10b4eca9759884c66cbce49839dfd8500537882e907629 {"LUT": 76631, "BRAM36": 185.0, "URAM": 50, "LUTMEM": 19587} CL 5 x 5, form 1, lane 0
+success  real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form 0, lane 1$'
+           PIECE ca78c6d1021a0af248c4df6ed65a1497f98e6e0320362ee3256ba9d056397c1e {"LUT": 79362, "BRAM36": 157.0, "URAM": 40, "LUTMEM": 16851} CL 4 x 4, form 0, lane 1
+success  real clock-250 python3 space_step.py --processes 3 --pieces '^CL . x ., form 1, lane 1$'
+           PIECE 67256241b6d74f8c370faa293f99f414cee117f0de7b3ae9d1b2e18be8d0407c {"LUT": 82872, "BRAM36": 149.0, "URAM": 40, "LUTMEM": 19923} CL 4 x 4, form 1, lane 1
+success  real clock-250 python3 tests/core_beside.py --stages 5 6 7 14 --seeds 40
+           ALL AS IT SHOULD BE
+success  real clock-250 python3 tests/fault_texts.py ../../..
+           ok    fase3/banco 112 texts 
+success  real clock-250 python3 tests/same_core.py
+           ok    5 stages, memory 1, lane 12: 450 cells, before 411: another network
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 0/5
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 1/5
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 2/5
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 3/5
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 4/5
+cancelled real core-v4 python3 prove4.py
+success  real core-v4-shell python3 equivalenze.py
+           equivalenze: scegli (64, 16, 5 lotti) e a_cd (64, 9, 6, 1 core) uguali a prima per tutti gli ingressi; 5 guasti presi
+success  real core-v4-shell python3 prove_ponte.py
+           prove a caso: 28 programmi x 3 Vcycle uguali al modello (traccia, stato, XDMA), tempo massimo di una transazione dal suo invio 1138 cicli (limite 2.000), 241 s
+success  real core-v4-shell python3 prove_ponte.py --guasti --parte 0/3
+           bene   34 s  senza guasti: nessun errore
+           20 guasti, 0 righe non a posto, 355 s
+success  real core-v4-shell python3 prove_ponte.py --guasti --parte 1/3
+           bene   27 s  senza guasti: nessun errore
+           19 guasti, 0 righe non a posto, 208 s
+success  real core-v4-shell python3 prove_ponte.py --guasti --parte 2/3
+           bene   29 s  senza guasti: nessun errore
+           19 guasti, 0 righe non a posto, 226 s
+failure  real core-v4-shell python3 stima_yosys.py --prova-lenti
+           NON TROVATO: una moltiplicazione in più nel passo: troppo lenti in tutte le CL []; 0.98 1.04 1.08; 0.92 0.97 1.00; 0.92 0.97 1.00; 0.92 0.97 1.00
+cancelled real f2-exchange-prep python3 run_tests.py --quick --processes 4 lint replay
+success  real f2-exchange-prep/tests python3 stuck.py --check
+           ok: 11 cuts, the widths, the lists
+cancelled real fase3/banco python3 test_guasti_rtl.py --parte 0/3
+cancelled real fase3/banco python3 test_guasti_rtl.py --parte 1/3
+cancelled real fase3/banco python3 test_guasti_rtl.py --parte 2/3
+success  real lane-circuit python3 cl5.py
+           40 cases, 0 wrong; 110 s
+cancelled real lane-circuit python3 compiled5.py --count 40 --from 0 --no-needs
+cancelled real lane-circuit python3 compiled5.py --count 40 --from 120 --no-needs
+cancelled real lane-circuit python3 compiled5.py --count 40 --from 160 --no-needs
+cancelled real lane-circuit python3 compiled5.py --count 40 --from 40 --no-needs
+cancelled real lane-circuit python3 compiled5.py --count 40 --from 80 --no-needs
+cancelled real lane-circuit python3 faults5.py --part 1/7
+cancelled real lane-circuit python3 faults5.py --part 2/7
+cancelled real lane-circuit python3 faults5.py --part 3/7
+cancelled real lane-circuit python3 faults5.py --part 4/7
+cancelled real lane-circuit python3 faults5.py --part 5/7
+cancelled real lane-circuit python3 faults5.py --part 6/7
+cancelled real lane-circuit python3 faults5.py --part 7/7
+cancelled real lane-circuit python3 prove5.py --part 1/4
+success  real lane-circuit python3 prove5.py --part 2/4
+           395 cases, 0 wrong, 456 s
+success  real lane-circuit python3 prove5.py --part 3/4
+           395 cases, 0 wrong, 391 s
+cancelled real lane-circuit python3 prove5.py --part 4/4
+failure  real lane-circuit python3 space.py
+           NOT PASSED: mailbox in LUTs, queue of 256, first way: LUT above 90 %
+success  real rich-instructions python3 rich_circuits.py ../../.. --count 34 --from 200 --processes 4
+           102 programs, 0 wrong; 165 s
+
+== run 52308029302, commit b677995db: 4 failure, 74 cancelled
+cancelled five cl-v4-clock python3 run_faults.py --part 0/5
+cancelled five cl-v4-clock python3 run_faults.py --part 1/5
+cancelled five cl-v4-clock python3 run_faults.py --part 2/5
+cancelled five cl-v4-clock python3 run_faults.py --part 3/5
+cancelled five cl-v4-clock python3 run_faults.py --part 4/5
+cancelled five cl-v4-clock python3 run_tests.py --mhz 200 --part 0/2 cores rest
+cancelled five cl-v4-clock python3 run_tests.py --mhz 200 --part 1/2 cores rest
+cancelled five cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
+cancelled five cl-v4-exchange python3 run_faults.py --part 0/6
+cancelled five cl-v4-exchange python3 run_faults.py --part 1/6
+cancelled five cl-v4-exchange python3 run_faults.py --part 2/6
+cancelled five cl-v4-exchange python3 run_faults.py --part 3/6
+cancelled five cl-v4-exchange python3 run_faults.py --part 4/6
+cancelled five cl-v4-exchange python3 run_faults.py --part 5/6
+cancelled five cl-v4-exchange python3 run_tests.py --part 0/2 cores
+cancelled five cl-v4-exchange python3 run_tests.py --part 0/2 rest
+cancelled five cl-v4-exchange python3 run_tests.py --part 1/2 cores
+cancelled five cl-v4-exchange python3 run_tests.py --part 1/2 rest
+cancelled five cl-v4-exchange python3 run_tests.py lint bridge reset port form places mailbox whole
+cancelled five cl-v4-exchange python3 run_tests.py model pair pair-e2 pair-k1 pair-k1-256 random
+cancelled five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 0/5
+cancelled five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 1/5
+cancelled five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 2/5
+cancelled five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 3/5
+cancelled five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 4/5
+cancelled five core-v4 python3 prove4.py
+cancelled real cl-v4-clock python3 run_faults.py --part 0/5
+cancelled real cl-v4-clock python3 run_faults.py --part 1/5
+cancelled real cl-v4-clock python3 run_faults.py --part 2/5
+cancelled real cl-v4-clock python3 run_faults.py --part 3/5
+cancelled real cl-v4-clock python3 run_faults.py --part 4/5
+cancelled real cl-v4-clock python3 run_tests.py --mhz 200 --part 0/2 cores rest
+cancelled real cl-v4-clock python3 run_tests.py --mhz 200 --part 1/2 cores rest
+cancelled real cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
+cancelled real cl-v4-exchange python3 run_faults.py --part 0/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 1/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 2/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 3/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 4/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 5/6
+cancelled real cl-v4-exchange python3 run_tests.py --part 0/2 cores
+cancelled real cl-v4-exchange python3 run_tests.py --part 0/2 rest
+cancelled real cl-v4-exchange python3 run_tests.py --part 1/2 cores
+cancelled real cl-v4-exchange python3 run_tests.py --part 1/2 rest
+cancelled real cl-v4-exchange python3 run_tests.py lint bridge reset port form places mailbox whole
+cancelled real cl-v4-exchange python3 run_tests.py model pair pair-e2 pair-k1 pair-k1-256 random
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 0/5
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 1/5
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 2/5
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 3/5
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 4/5
+cancelled real core-v4 python3 prove4.py
+cancelled real core-v4-shell python3 stima_yosys.py --prova-lenti
+cancelled real f2-exchange-prep python3 run_tests.py --quick --processes 4 lint replay
+cancelled real fase3/banco python3 test_guasti_rtl.py --parte 0/3
+cancelled real fase3/banco python3 test_guasti_rtl.py --parte 1/3
+cancelled real fase3/banco python3 test_guasti_rtl.py --parte 2/3
+cancelled real lane-circuit python3 compiled5.py --count 40 --from 0 --no-needs
+cancelled real lane-circuit python3 compiled5.py --count 40 --from 120 --no-needs
+cancelled real lane-circuit python3 compiled5.py --count 40 --from 160 --no-needs
+cancelled real lane-circuit python3 compiled5.py --count 40 --from 40 --no-needs
+cancelled real lane-circuit python3 compiled5.py --count 40 --from 80 --no-needs
+cancelled real lane-circuit python3 faults5.py --part 1/7
+cancelled real lane-circuit python3 faults5.py --part 2/7
+cancelled real lane-circuit python3 faults5.py --part 3/7
+cancelled real lane-circuit python3 faults5.py --part 4/7
+cancelled real lane-circuit python3 faults5.py --part 5/7
+cancelled real lane-circuit python3 faults5.py --part 6/7
+cancelled real lane-circuit python3 faults5.py --part 7/7
+cancelled real lane-circuit python3 prove5.py --part 1/4
+cancelled real lane-circuit python3 prove5.py --part 4/4
+cancelled real lane-circuit python3 space.py
+failure  real rich-instructions bash github/lr10.sh 1 rich
+           warnings: 0
+failure  real rich-instructions bash github/lr10.sh 1 today
+           warnings: 0
+cancelled real rich-instructions bash github/lr10.sh 2 rich
+cancelled real rich-instructions bash github/lr10.sh 2 today
+failure  real rich-instructions bash github/lr10.sh 3 rich
+           warnings: 0
+failure  real rich-instructions bash github/lr10.sh 3 today
+           warnings: 0
+
+== run 52308543337, commit 1a03a5171: 43 success, 35 cancelled
+success  five cl-v4-clock python3 run_faults.py --part 0/5
+           ALL AS THEY MUST BE, part 0/5: 54 of 54, of which 0 change nothing and must go unseen; 487 s
+cancelled five cl-v4-clock python3 run_faults.py --part 1/5
+cancelled five cl-v4-clock python3 run_faults.py --part 2/5
+cancelled five cl-v4-clock python3 run_faults.py --part 3/5
+cancelled five cl-v4-clock python3 run_faults.py --part 4/5
+success  five cl-v4-clock python3 run_tests.py --mhz 200 --part 0/2 cores rest
+           ALL PASSED, part 0/2: cores rest, 511 s
+success  five cl-v4-clock python3 run_tests.py --mhz 200 --part 1/2 cores rest
+           ALL PASSED, part 1/2: cores rest, 746 s
+success  five cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
+           ALL PASSED, part 0/1: lint wires connections constraints bridge start same reset headers, 708 s
+success  five cl-v4-exchange python3 run_faults.py --part 0/6
+           35 faults as they should be of 35, part 0/6, 2053 s
+success  five cl-v4-exchange python3 run_faults.py --part 1/6
+           35 faults as they should be of 35, part 1/6, 1435 s
+success  five cl-v4-exchange python3 run_faults.py --part 2/6
+           35 faults as they should be of 35, part 2/6, 1970 s
+success  five cl-v4-exchange python3 run_faults.py --part 3/6
+           34 faults as they should be of 34, part 3/6, 1743 s
+success  five cl-v4-exchange python3 run_faults.py --part 4/6
+           34 faults as they should be of 34, part 4/6, 2071 s
+success  five cl-v4-exchange python3 run_faults.py --part 5/6
+           34 faults as they should be of 34, part 5/6, 1256 s
+success  five cl-v4-exchange python3 run_tests.py --part 0/2 cores
+           ALL PASSED, part 0/2: cores, 91 s
+success  five cl-v4-exchange python3 run_tests.py --part 0/2 rest
+           ALL PASSED, part 0/2: rest, 212 s
+success  five cl-v4-exchange python3 run_tests.py --part 1/2 cores
+           ALL PASSED, part 1/2: cores, 65 s
+success  five cl-v4-exchange python3 run_tests.py --part 1/2 rest
+           ALL PASSED, part 1/2: rest, 249 s
+success  five cl-v4-exchange python3 run_tests.py lint bridge reset port form places mailbox whole
+           ok    the host port of the machine: 150269 letture, 10979 avvii, comandi dopo l'avvio: 5381 rifiutati e 891 presi, 5836 reset
+           ALL PASSED, part 0/1: lint bridge reset port form places mailbox whole, 772 s
+cancelled five cl-v4-exchange python3 run_tests.py model pair pair-e2 pair-k1 pair-k1-256 random
+success  five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 0/5
+           37 faults caught of 37, part 0/5 of 181, 1084 s; wrong: []
+success  five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 1/5
+           36 faults caught of 36, part 1/5 of 181, 759 s; wrong: []
+success  five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 2/5
+           36 faults caught of 36, part 2/5 of 181, 670 s; wrong: []
+success  five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 3/5
+           36 faults caught of 36, part 3/5 of 181, 659 s; wrong: []
+success  five core-v4 python3 ../fewer-bram/core_faults.py $COPY --part 4/5
+           36 faults caught of 36, part 4/5 of 181, 725 s; wrong: []
+success  five core-v4 python3 prove4.py
+           rifiuti: casi 5, programmi 5, cicli 24134, effetti 8400, pause 0, cicli_pausa 0, lotti 84, letture_n1 4, vcycle 12, scambio_max 0, pausa_max 0
+           2040 casi, 0 errori, 604 s
+cancelled real cl-v4-clock python3 run_faults.py --part 0/5
+cancelled real cl-v4-clock python3 run_faults.py --part 1/5
+cancelled real cl-v4-clock python3 run_faults.py --part 2/5
+cancelled real cl-v4-clock python3 run_faults.py --part 3/5
+cancelled real cl-v4-clock python3 run_faults.py --part 4/5
+cancelled real cl-v4-clock python3 run_tests.py --mhz 200 --part 0/2 cores rest
+cancelled real cl-v4-clock python3 run_tests.py --mhz 200 --part 1/2 cores rest
+cancelled real cl-v4-clock python3 run_tests.py lint wires connections constraints bridge start same reset headers
+cancelled real cl-v4-exchange python3 run_faults.py --part 0/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 1/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 2/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 3/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 4/6
+cancelled real cl-v4-exchange python3 run_faults.py --part 5/6
+cancelled real cl-v4-exchange python3 run_tests.py --part 0/2 cores
+cancelled real cl-v4-exchange python3 run_tests.py --part 0/2 rest
+cancelled real cl-v4-exchange python3 run_tests.py --part 1/2 cores
+cancelled real cl-v4-exchange python3 run_tests.py --part 1/2 rest
+cancelled real cl-v4-exchange python3 run_tests.py lint bridge reset port form places mailbox whole
+cancelled real cl-v4-exchange python3 run_tests.py model pair pair-e2 pair-k1 pair-k1-256 random
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 0/5
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 1/5
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 2/5
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 3/5
+cancelled real core-v4 python3 ../fewer-bram/core_faults.py ../../.. --part 4/5
+cancelled real core-v4 python3 prove4.py
+success  real core-v4-shell python3 stima_yosys.py --prova-lenti
+           trovato: due moltiplicazioni in più nel passo: troppo lenti in tutte le CL ['solo_v4']; 1.37 1.39 1.40; 1.31 1.32 1.33; 1.31 1.32 1.33; 1.37 1.39 1.40
+cancelled real f2-exchange-prep python3 run_tests.py --quick --processes 4 lint replay
+cancelled real fase3/banco python3 test_guasti_rtl.py --parte 0/3
+cancelled real fase3/banco python3 test_guasti_rtl.py --parte 1/3
+cancelled real fase3/banco python3 test_guasti_rtl.py --parte 2/3
+success  real lane-circuit python3 compiled5.py --count 40 --from 0 --no-needs
+           40 cases, 0 wrong; 730 s
+success  real lane-circuit python3 compiled5.py --count 40 --from 120 --no-needs
+           40 cases, 0 wrong; 757 s
+success  real lane-circuit python3 compiled5.py --count 40 --from 160 --no-needs
+           40 cases, 0 wrong; 460 s
+success  real lane-circuit python3 compiled5.py --count 40 --from 40 --no-needs
+           40 cases, 0 wrong; 1260 s
+success  real lane-circuit python3 compiled5.py --count 40 --from 80 --no-needs
+           40 cases, 0 wrong; 601 s
+success  real lane-circuit python3 faults5.py --part 1/7
+           17 faults seen of 17, 852 s; not seen: []
+success  real lane-circuit python3 faults5.py --part 2/7
+           17 faults seen of 17, 781 s; not seen: []
+success  real lane-circuit python3 faults5.py --part 3/7
+           17 faults seen of 17, 1345 s; not seen: []
+success  real lane-circuit python3 faults5.py --part 4/7
+           17 faults seen of 17, 1163 s; not seen: []
+success  real lane-circuit python3 faults5.py --part 5/7
+           17 faults seen of 17, 1008 s; not seen: []
+success  real lane-circuit python3 faults5.py --part 6/7
+           17 faults seen of 17, 1072 s; not seen: []
+success  real lane-circuit python3 faults5.py --part 7/7
+           17 faults seen of 17, 1580 s; not seen: []
+success  real lane-circuit python3 prove5.py --part 1/4
+           395 cases, 0 wrong, 572 s
+success  real lane-circuit python3 prove5.py --part 4/4
+           394 cases, 0 wrong, 421 s
+success  real lane-circuit python3 space.py
+           it fits, both ways, below 90 % of everything: mailbox in block RAM, queue of 512 (NOT: mailbox in LUTs, queue of 256, first way: LUT above 90 %)
+success  real rich-instructions bash github/lr10.sh 1 rich
+           Mon Dec 28 14:58:20 UTC 2026
+success  real rich-instructions bash github/lr10.sh 1 today
+           Mon Dec 28 15:11:58 UTC 2026
+success  real rich-instructions bash github/lr10.sh 2 rich
+           Mon Dec 28 16:30:51 UTC 2026
+success  real rich-instructions bash github/lr10.sh 2 today
+           Mon Dec 28 16:45:05 UTC 2026
+success  real rich-instructions bash github/lr10.sh 3 rich
+           Mon Dec 28 15:04:44 UTC 2026
+success  real rich-instructions bash github/lr10.sh 3 today
+           Mon Dec 28 15:13:33 UTC 2026
+
+== run 52320537238, commit aae1f2972: 3 success, 29 cancelled
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 0/20
+           16 faults, part 0/20: 1 harmless (a coincidence), 1 harmless (halfway), 1 harmless (not used), 2 harmless (wrong partner), 11 seen; missed by some program: 0
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 1/20
+           16 faults, part 1/20: 2 harmless (a coincidence), 1 harmless (halfway), 2 harmless (wrong partner), 11 seen; missed by some program: 0
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 10/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 11/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 12/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 13/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 14/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 15/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 16/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 17/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 18/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 19/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 2/20
+success  real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 3/20
+           16 faults, part 3/20: 2 harmless (never so full), 3 harmless (not used), 1 harmless (only slower), 2 harmless (wrong partner), 8 seen; missed by some program: 0
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 4/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 5/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 6/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 7/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 8/20
+cancelled real f2-exchange-prep/tests python3 circuit_faults.py --processes 4 --part 9/20
+cancelled real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 0/12
+cancelled real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 1/12
+cancelled real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 10/12
+cancelled real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 11/12
+cancelled real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 2/12
+cancelled real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 3/12
+cancelled real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 4/12
+cancelled real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 5/12
+cancelled real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 6/12
+cancelled real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 7/12
+cancelled real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 8/12
+cancelled real f2-exchange-prep/tests python3 stuck.py --processes 4 --part 9/12
