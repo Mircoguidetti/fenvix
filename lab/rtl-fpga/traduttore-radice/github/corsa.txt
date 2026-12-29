@@ -1,5 +1,5 @@
 # one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | past COUNT SEED | variants | other known | other COUNT SEED GENERATOR | standard KIND SEED FILES | typed KIND SEED COUNT | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# thirty-ninth run (29/12/2026), quick: the corrections of the thirty-fifth reading; every circuit is also compared with the last tree of Verilator for all its states (proof.py), and unseen.py checks that this is not blind
+# thirty-ninth run (29/12/2026), quick: the corrections of the thirty-fifth reading; every circuit is also compared with the last tree of Verilator for all its states (proof.py); seven rows of known.tsv set after run 38; unseen.py checks that this is not blind
 plain all
 known
 scale

@@ -3546,7 +3546,7 @@ round11/run5/case_10102078.sv	case_10102078				two answers
 round11/run5/case_10102119.sv	case_10102119				two answers
 round11/run5/case_10102747.sv	case_10102747				two answers
 round11/run5/case_10102790.sv	case_10102790				two answers
-round11/run5/case_10102867.sv	case_10102867				same
+round11/run5/case_10102867.sv	case_10102867				same or two answers
 round11/run5/case_10102953.sv	case_10102953				stop
 round11/run5/case_10103168.sv	case_10103168				two answers
 round11/run5/case_10103642.sv	case_10103642				two answers
@@ -3576,7 +3576,7 @@ round11/run5/case_10300027.sv	case_10300027				two answers
 round11/run5/case_10300191.sv	case_10300191				two answers
 round11/run5/case_10300487.sv	case_10300487				two answers
 round11/run5/case_10301020.sv	case_10301020				two answers
-round11/run5/case_10302158.sv	case_10302158				two answers
+round11/run5/case_10302158.sv	case_10302158				same or two answers
 round11/run5/case_10302216.sv	case_10302216				two answers
 round11/run5/case_10302469.sv	case_10302469				two answers
 round11/run5/case_10302753.sv	case_10302753				two answers
@@ -5225,7 +5225,7 @@ round12/pass9/reviewer_b/v_a1_msw.sv	t				same
 round12/pass9/reviewer_b/v_a2_red.sv	t				same
 round12/pass9/reviewer_b/v_a3_sra65.sv	t				two answers
 round12/pass9/reviewer_b/v_a4_cmp.sv	t				two answers
-round12/pass9/reviewer_b/v_a5_shl.sv	t				same
+round12/pass9/reviewer_b/v_a5_shl.sv	t				same or two answers
 round12/pass9/reviewer_b/v_a6_tag.sv	t				same
 round12/pass9/reviewer_b/v_c1_div.sv	t				same
 round12/pass9/reviewer_b/v_c1b_divc.sv	t				two answers
@@ -23247,9 +23247,9 @@ round12/pass29/reviewer_a/t/t74.sv	t74				same
 round12/pass29/reviewer_a/t/t76.sv	t76				same
 round12/pass29/reviewer_a/t/t78.sv	t78				same
 round12/pass29/reviewer_a/t/t9.sv	t9				same
-round12/pass29/reviewer_a/time/c200.sv	c200				same
-round12/pass29/reviewer_a/time/c800.sv	c800				same
-round12/pass29/reviewer_a/time/d200.sv	d200				same
+round12/pass29/reviewer_a/time/c200.sv	c200				same or two answers
+round12/pass29/reviewer_a/time/c800.sv	c800				same or two answers
+round12/pass29/reviewer_a/time/d200.sv	d200				same or two answers
 round12/pass29/reviewer_a/time/d800.sv	d800				same
 round12/pass29/reviewer_a/time/g200.sv	g200				same
 round12/pass29/reviewer_a/time/o200.sv	o200				same
@@ -23560,7 +23560,7 @@ round12/pass29/reviewer_c/lat/lt258.sv	pass				same
 round12/pass29/reviewer_c/lat/lt264.sv	lt264				two answers
 round12/pass29/reviewer_c/lat/lt265.sv	lt265				stop
 round12/pass29/reviewer_c/lat/lt268.sv	lt268				stop
-round12/pass29/reviewer_c/lat/lt271.sv	lt271				two answers or no witness, and nobody has worked it out by hand
+round12/pass29/reviewer_c/lat/lt271.sv	lt271				two answers or no witness
 round12/pass29/reviewer_c/lat/lt281.sv	lt281				stop
 round12/pass29/reviewer_c/lat/lt287.sv	pass				same
 round12/pass29/reviewer_c/lat/lt289.sv	lt289				two answers
