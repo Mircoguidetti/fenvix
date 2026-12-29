@@ -2,3 +2,6 @@ agents,kind,seed,cycles,state,early_reads,computation,exchange_tolerated,seconds
 22,lane,1,2472,trim,1,2073,2830,3796,2727,no
 22,none,1,2360,trim,1,2276,2700,594,2743,no
 22,lane,2,2442,trim,1,2082,2700,488,2790,no
+22,none,3,2583,trim,1,2543,2737,361,2806,no
+22,lane,3,2405,trim,1,2080,2700,506,2726,no
+22,none,2,2486,trim,1,2377,2739,371,2823,no

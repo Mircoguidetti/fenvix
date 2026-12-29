@@ -1,12 +1,14 @@
 # Pacchetti UVM su lr10 intero: risultati (29/12/2026)
 
-**@ESITO@**
+**Sì. Con 22 agenti UVM il 4× regge sulla carta anche a 229,9 MHz.** Regola del foglio (mediana di 3 semi, scambio 1.919, sotto 2.447 cicli): 2.286 con la corsia, 2.360 senza.
+**Con la seconda divisione del chip e la corsia regge anche con lo scambio più lungo:** 2.132 cicli a 1.919, 2.173 a 2.240, 2.442 a 2.700. Senza corsia: 2.359, 2.439, 2.486; nell'ultimo caso serve un clock di 233,5 MHz.
+**UVM attaccato al motore nuovo fa le stesse cose di Verilator su lr10 intero:** 316.253 cicli, 9.019 operazioni, 0 errori, con la corsia e senza.
 
 Piano e regole scritte prima: `PIANO.md`. Codice e numeri: `lab/rtl-fpga/uvm-lr10/`. 0 €: container e 4 macchine gratuite di GitHub.
 **Cosa vendiamo e a chi:** ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di chip.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **MISURATO:** i cicli di ogni programma, che escono dal compilatore; ogni programma confrontato con il chip per 30 cicli da stati a caso (§3); le corse intere con UVM attaccato al motore (§4).
+- **MISURATO:** i cicli di ogni programma, che escono dal compilatore; ogni programma confrontato con il chip da stati a caso (§3); le corse intere con UVM attaccato al motore (§4).
 - **DIMOSTRATO per ogni stato:** che il chip ridotto dato al compilatore è il chip intero (`same_circuit.py`, §3).
 - **Calcolato due volte:** il 4×, con `cost_lr10.py` e `cost_lr10.sh`, senza codice in comune.
 - **RIPORTATO:** il costo di UVM (`../uvm-light-stops/`, `../uvm-ring-sum/`, `../uvm-attach/`), Verilator su lr10 a 19,96 kHz, lo scambio di 2.240 cicli visto dal circuito della corsia in simulazione (`../lane-circuit/RISULTATI.md` §1).
@@ -33,7 +35,17 @@ Mediana dei semi 1, 2, 3; fra parentesi i tre numeri. 8 FPGA, core a 5 stadi, is
 - Senza corsia i semi ballano molto: 8 agenti fanno peggio di 22. È la divisione del chip, non la logica.
 
 ## 2. Con lo scambio più lungo la prima divisione non bastava
-@TABELLA2@
+Mediana di 22 agenti; fra parentesi i tre numeri. MISURATO (`results/first-*.csv`, `second-*.csv`).
+
+| Scambio | Prima divisione, corsia | **Seconda, corsia** | **Seconda, senza corsia** |
+| --- | --- | --- | --- |
+| 1.919, stima | 2.286 | **2.132** (2.100, 2.132, 2.140) | **2.359** (2.311, 2.359, 2.559) |
+| 2.240, circuito della corsia in simulazione | 2.602 (solo il seme 2) | **2.173** (2.166, 2.173, 2.190) | **2.439** (2.424, 2.439, 2.575) |
+| 2.700, il più lento provato | 3.092 e 3.052 (semi 1 e 2) | **2.442** (2.405, 2.442, 2.472) | **2.486** (2.360, 2.486, 2.583) |
+
+La prima divisione senza corsia, a 2.700, fa 3.070 (solo il seme 1). I semi che mancano non servono: era già sopra ogni soglia.
+Con 8 agenti la seconda divisione dà, a 1.919 e a 2.240: @OTTO@.
+
 
 - **Perché saliva.** Un giro di registri che passa da due FPGA non può essere più corto dello scambio più il suo calcolo. Con la prima divisione il compilatore tagliava proprio lì: tutta la logica dei pacchetti stava in un pezzo solo.
 - **Che cosa la teneva insieme:** la porta di lettura `hr_*`, che nessuno usa (UVM legge per nome); la memoria `u_mmio/head`, letta da tutti gli agenti; `stop_next`, che chiede gli errori di tutti nello stesso ciclo.
@@ -44,9 +56,10 @@ Mediana dei semi 1, 2, 3; fra parentesi i tre numeri. 8 FPGA, core a 5 stadi, is
 
 ## 3. I programmi fanno quello che fa il chip
 - **Il chip ridotto è il chip intero:** `same_circuit.py` confronta le espressioni di ogni registro, memoria e uscita. Su lr10 con 22 agenti: 184.674 uguali, 12.631 tolti e nessuno della logica dei pacchetti.
-- **Ogni programma è uguale al chip** per 30 cicli da stati a caso, letture anticipate comprese (`run_early.py`). Nessuna lettura anticipata tocca le memorie dove UVM scrive.
-- **La prova è diventata più severa a metà lavoro** (`gstack/07`): ogni pezzo di `stop_next` e ogni copia da soli. I programmi del §1 hanno passato quella di prima, che guardava `stop_next` tutto insieme e non scriveva mai `u_mmio/head`. Li coprono anche le corse intere del §4.
-- Guasti messi apposta, tutti visti: lettura anticipata vecchia, un bit girato, copie non scritte, un pezzo di `stop_next` fermo.
+- **Ogni programma è uguale al chip** da stati a caso, letture anticipate comprese (`run_early.py`). Nessuna lettura anticipata tocca le memorie dove UVM scrive.
+- **La prova è diventata più severa due volte,** perché due revisori hanno trovato cose che in 30 cicli non succedevano mai (`gstack/07`, `08`). Adesso le memorie partono piene di parole a caso, e `reach.py` cerca gli stati in cui **ogni scrittura di ogni memoria** cambia davvero una parola: su lr10 10.002 su 10.002 (7.953 nei 30 cicli, le altre in 8 stati fatti apposta).
+- **Chi ha passato la prova più severa:** @RIFATTI@. Gli altri (0, 1 e 8 agenti, e i programmi provati su GitHub) hanno passato solo quella di prima.
+- Guasti messi apposta, tutti visti: lettura anticipata vecchia, un bit girato, una scrittura di memoria persa, copie non scritte, un pezzo di `stop_next` fermo.
 
 ## 4. UVM attaccato al motore nuovo
 MISURATO, solo conteggi e impronte in `results/runs.txt`.
@@ -56,14 +69,29 @@ MISURATO, solo conteggi e impronte in `results/runs.txt`.
 | 6 core, chip buono, con e senza corsia | 24 corse su 24 uguali al banco di oggi |
 | 6 core, 7 guasti con 1, 2, 4, 8 agenti, con e senza corsia | 56 su 56 uguali |
 | 6 core, Verilator accanto, 171.084 cicli | registri e uscite uguali a ogni ciclo: programma buono e guasto, con e senza corsia, e seconda divisione. Un bit girato è visto |
-| Guasti del collegamento | 128 su 128 visti con la corsia, 128 su 128 senza; @NUOVI@ |
+| Guasti del collegamento | 128 su 128 visti con la corsia, 128 su 128 senza; le 95 nuove, con la corsia, 95 su 95 |
 | **lr10 intero, 22 agenti, corsia** | **uguale a Verilator: 316.253 cicli, 9.019 operazioni, 0 errori** |
-| lr10 intero, 22 agenti, corsia, seconda divisione | @SECONDA@ |
+| lr10 intero, 22 agenti, corsia, seconda divisione | **uguale:** gli stessi numeri |
+| lr10 intero, 22 agenti, senza corsia, seconda divisione | **uguale:** gli stessi numeri |
 
-lr10 intero senza corsia non è stato fatto girare con UVM.
+lr10 intero senza corsia con la prima divisione non è stato fatto girare con UVM.
 
 ## 5. Il 4×
-@CONTO@
+CALCOLATO su un modello, 22 agenti, numero basso con il caso peggiore del costo di UVM. «Vecchio» è il costo di UVM della regola; «nuovo» quello più leggero di `uvm-light-stops`, che è quello di oggi.
+
+| Programma | Cicli | Volte Verilator a 229,9 MHz (vecchio; nuovo) | A 250 MHz | Clock che basta per 4× |
+| --- | --- | --- | --- | --- |
+| Prima divisione, corsia, 1.919 | 2.286 | 4,23; 4,36 | 4,52; 4,67 | 214,7; 207,7 |
+| Prima divisione, senza, 1.919 | 2.360 | 4,12; 4,24 | 4,41; 4,55 | 221,7; 214,5 |
+| Seconda, corsia, 1.919 | 2.132 | 4,47; 4,61 | 4,77; 4,94 | 200,3; 193,7 |
+| **Seconda, corsia, 2.240** | 2.173 | **4,40; 4,54** | 4,70; 4,87 | 204,1; 197,5 |
+| Seconda, corsia, 2.700 | 2.442 | 4,01; 4,12 | 4,29; 4,42 | 229,4; 221,9 |
+| Seconda, senza, 1.919 | 2.359 | 4,12; 4,24 | 4,41; 4,55 | 221,6; 214,4 |
+| Seconda, senza, 2.240 | 2.439 | 4,01; 4,13 | 4,29; 4,43 | 229,1; 221,6 |
+| Seconda, senza, 2.700 | 2.486 | **3,95**; 4,06 | 4,23; 4,36 | 233,5; 225,9 |
+
+- `cost_lr10.py` e `cost_lr10.sh` danno gli stessi numeri in tutti i 48 casi (24 della prima divisione, 24 della seconda).
+- Due righe stanno sul filo a 229,9 MHz (4,01): lì un clock poco più basso basta a perdere il 4×.
 
 ## 6. Revisione
 La tabella dei giri è in `PIANO.md` §9, i fogli in `gstack/`. @REVISIONE@
