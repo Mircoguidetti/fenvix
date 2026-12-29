@@ -86,10 +86,9 @@ class Early:
         now, right = self.m.registers(), self.right()
         wrong = [n for n, v in right.items() if now[n] != v]
         if stale:
-            if not wrong:
-                raise SystemExit('no early read has another word now: the fault cannot be put in')
-            print(f'fault: {len(wrong)} early reads left with an old word', flush=True)
-            return
+            if wrong:
+                print(f'fault: {len(wrong)} early reads left with an old word', flush=True)
+            return bool(wrong)
         for n in wrong:
             self.m.set_register(n, right[n])
 
@@ -103,7 +102,7 @@ class Early:
 def program(chip, name, work, out, cycles, seed, every, fault, trimmed):
     directed(every)
     m = fast_multi.Machine.from_files(name)
-    early, state = Early(chip, work, m, trimmed), {'cycle': 0, 'set': False}
+    early, state = Early(chip, work, m, trimmed), {'cycle': 0, 'set': False, 'stale': False}
     heads, parts = {n: 0 for n in m.memories() if n.endswith('/u_mmio/head')}, {}
     plain = {n: x['w'] for n, x in m.doc['registri'].items() if not n.startswith(anticipa.PREFISSO)}
 
@@ -114,7 +113,10 @@ def program(chip, name, work, out, cycles, seed, every, fault, trimmed):
     def step(inputs):
         c = state['cycle']
         if state['set']:
-            early.refresh(stale=fault == 'stale' and c == every)             # at cycle 0 every memory is 0: nothing could be stale
+            stale = fault == 'stale' and c >= every and not state['stale']   # at cycle 0 every memory is 0: nothing could be stale
+            state['stale'] = early.refresh(stale) or state['stale']
+            if stale and not state['stale'] and c + every >= cycles:
+                raise SystemExit('no early read ever had another word: the fault cannot be put in')
             state['set'] = False
         outputs = m.vcycle(inputs)
         if fault == 'bit' and c == 5:

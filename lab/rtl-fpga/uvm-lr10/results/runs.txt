@@ -1,0 +1,115 @@
+== good-lane
+agents 8 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 19420 operations, sha256 3cf4c18ad5c863a3
+agents 8 seed 2 fault -  | SAME: 4 messages, 0 errors or warnings, 19455 operations, sha256 0fa6e17a88cbdf06
+agents 1 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 8456 operations, sha256 ef5dc9e3adc0ea0c
+agents 8 seed 3 fault -  | SAME: 4 messages, 0 errors or warnings, 19475 operations, sha256 d25fab95e9c45f15
+agents 1 seed 3 fault -  | SAME: 4 messages, 0 errors or warnings, 8512 operations, sha256 01f1f1d360170bfc
+agents 1 seed 2 fault -  | SAME: 4 messages, 0 errors or warnings, 8485 operations, sha256 e10923d372b2235b
+agents 2 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 8464 operations, sha256 39d68e094592fe2a
+agents 2 seed 2 fault -  | SAME: 4 messages, 0 errors or warnings, 8493 operations, sha256 a6a5ad714f33fe50
+agents 2 seed 3 fault -  | SAME: 4 messages, 0 errors or warnings, 8520 operations, sha256 c7e0334280f38014
+agents 4 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 12124 operations, sha256 7ae3b7215b3311f4
+agents 4 seed 2 fault -  | SAME: 4 messages, 0 errors or warnings, 12152 operations, sha256 a454713aec5011e5
+agents 4 seed 3 fault -  | SAME: 4 messages, 0 errors or warnings, 12178 operations, sha256 08fc2cbcf861cd13
+== good-none
+agents 8 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 19420 operations, sha256 3cf4c18ad5c863a3
+agents 8 seed 2 fault -  | SAME: 4 messages, 0 errors or warnings, 19455 operations, sha256 0fa6e17a88cbdf06
+agents 8 seed 3 fault -  | SAME: 4 messages, 0 errors or warnings, 19475 operations, sha256 d25fab95e9c45f15
+agents 1 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 8456 operations, sha256 ef5dc9e3adc0ea0c
+agents 1 seed 2 fault -  | SAME: 4 messages, 0 errors or warnings, 8485 operations, sha256 e10923d372b2235b
+agents 1 seed 3 fault -  | SAME: 4 messages, 0 errors or warnings, 8512 operations, sha256 01f1f1d360170bfc
+agents 2 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 8464 operations, sha256 39d68e094592fe2a
+agents 2 seed 2 fault -  | SAME: 4 messages, 0 errors or warnings, 8493 operations, sha256 a6a5ad714f33fe50
+agents 2 seed 3 fault -  | SAME: 4 messages, 0 errors or warnings, 8520 operations, sha256 c7e0334280f38014
+agents 4 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 12124 operations, sha256 7ae3b7215b3311f4
+agents 4 seed 2 fault -  | SAME: 4 messages, 0 errors or warnings, 12152 operations, sha256 a454713aec5011e5
+agents 4 seed 3 fault -  | SAME: 4 messages, 0 errors or warnings, 12178 operations, sha256 08fc2cbcf861cd13
+== faulty-lane-a1
+agents 1 seed 1 fault 2  | SAME: 4 messages, 0 errors or warnings, 8415 operations, sha256 016158886e3a84cf
+agents 1 seed 1 fault 1  | SAME: 6 messages, 2 errors or warnings, 2365 operations, sha256 152c9101df44b163
+agents 1 seed 1 fault 3  | SAME: 4 messages, 0 errors or warnings, 8456 operations, sha256 4e88171013bb10ec
+agents 1 seed 1 fault 4  | SAME: 4 messages, 0 errors or warnings, 8456 operations, sha256 ef5dc9e3adc0ea0c
+agents 1 seed 1 fault 5  | SAME: 6 messages, 2 errors or warnings, 2322 operations, sha256 d457ded1e53fee0d
+agents 1 seed 1 fault 6  | SAME: 4 messages, 0 errors or warnings, 8456 operations, sha256 ef5dc9e3adc0ea0c
+agents 1 seed 1 fault 7  | SAME: 4 messages, 0 errors or warnings, 8354 operations, sha256 7945f28443a14512
+== faulty-lane-a2
+agents 2 seed 1 fault 2  | SAME: 5 messages, 1 errors or warnings, 8423 operations, sha256 2b44bc3e89a0b8e8
+agents 2 seed 1 fault 1  | SAME: 6 messages, 2 errors or warnings, 2365 operations, sha256 152c9101df44b163
+agents 2 seed 1 fault 3  | SAME: 5 messages, 1 errors or warnings, 8464 operations, sha256 636f61145ac98004
+agents 2 seed 1 fault 4  | SAME: 5 messages, 1 errors or warnings, 8464 operations, sha256 ddccb80c2d343170
+agents 2 seed 1 fault 6  | SAME: 4 messages, 0 errors or warnings, 8464 operations, sha256 39d68e094592fe2a
+agents 2 seed 1 fault 5  | SAME: 6 messages, 2 errors or warnings, 2322 operations, sha256 d457ded1e53fee0d
+agents 2 seed 1 fault 7  | SAME: 10 messages, 6 errors or warnings, 8362 operations, sha256 0524b202d86af165
+== faulty-lane-a4
+agents 4 seed 1 fault 1  | SAME: 6 messages, 2 errors or warnings, 3014 operations, sha256 c0381da146de964c
+agents 4 seed 1 fault 2  | SAME: 18 messages, 14 errors or warnings, 12058 operations, sha256 0505d55c98077394
+agents 4 seed 1 fault 3  | SAME: 5 messages, 1 errors or warnings, 12124 operations, sha256 bc3eeaf6f665857b
+agents 4 seed 1 fault 4  | SAME: 5 messages, 1 errors or warnings, 12124 operations, sha256 b1ca54c24eb1f5d7
+agents 4 seed 1 fault 6  | SAME: 5 messages, 1 errors or warnings, 12124 operations, sha256 7ae3b7215b3311f4
+agents 4 seed 1 fault 5  | SAME: 8 messages, 4 errors or warnings, 2910 operations, sha256 efb9b07656496738
+agents 4 seed 1 fault 7  | SAME: 65 messages, 61 errors or warnings, 12019 operations, sha256 d10c1b5f689df5fd
+== faulty-lane-a8
+agents 8 seed 1 fault 1  | SAME: 8 messages, 4 errors or warnings, 5361 operations, sha256 f7c2db32fc7256e6
+agents 8 seed 1 fault 2  | SAME: 233 messages, 229 errors or warnings, 19315 operations, sha256 965b88a0dbc661ad
+agents 8 seed 1 fault 3  | SAME: 17 messages, 13 errors or warnings, 19420 operations, sha256 813a798fe18b425e
+agents 8 seed 1 fault 4  | SAME: 5 messages, 1 errors or warnings, 19420 operations, sha256 c1c3073dcdd79652
+agents 8 seed 1 fault 6  | SAME: 5 messages, 1 errors or warnings, 19420 operations, sha256 3cf4c18ad5c863a3
+agents 8 seed 1 fault 5  | SAME: 12 messages, 8 errors or warnings, 5268 operations, sha256 9fcd0b7fdfe47dd3
+agents 8 seed 1 fault 7  | SAME: 173 messages, 169 errors or warnings, 19312 operations, sha256 a992bec281315a51
+== faulty-none-a1
+agents 1 seed 1 fault 2  | SAME: 4 messages, 0 errors or warnings, 8415 operations, sha256 016158886e3a84cf
+agents 1 seed 1 fault 1  | SAME: 6 messages, 2 errors or warnings, 2365 operations, sha256 152c9101df44b163
+agents 1 seed 1 fault 3  | SAME: 4 messages, 0 errors or warnings, 8456 operations, sha256 4e88171013bb10ec
+agents 1 seed 1 fault 4  | SAME: 4 messages, 0 errors or warnings, 8456 operations, sha256 ef5dc9e3adc0ea0c
+agents 1 seed 1 fault 5  | SAME: 6 messages, 2 errors or warnings, 2322 operations, sha256 d457ded1e53fee0d
+agents 1 seed 1 fault 6  | SAME: 4 messages, 0 errors or warnings, 8456 operations, sha256 ef5dc9e3adc0ea0c
+agents 1 seed 1 fault 7  | SAME: 4 messages, 0 errors or warnings, 8354 operations, sha256 7945f28443a14512
+== faulty-none-a2
+agents 2 seed 1 fault 2  | SAME: 5 messages, 1 errors or warnings, 8423 operations, sha256 2b44bc3e89a0b8e8
+agents 2 seed 1 fault 1  | SAME: 6 messages, 2 errors or warnings, 2365 operations, sha256 152c9101df44b163
+agents 2 seed 1 fault 3  | SAME: 5 messages, 1 errors or warnings, 8464 operations, sha256 636f61145ac98004
+agents 2 seed 1 fault 4  | SAME: 5 messages, 1 errors or warnings, 8464 operations, sha256 ddccb80c2d343170
+agents 2 seed 1 fault 6  | SAME: 4 messages, 0 errors or warnings, 8464 operations, sha256 39d68e094592fe2a
+agents 2 seed 1 fault 5  | SAME: 6 messages, 2 errors or warnings, 2322 operations, sha256 d457ded1e53fee0d
+agents 2 seed 1 fault 7  | SAME: 10 messages, 6 errors or warnings, 8362 operations, sha256 0524b202d86af165
+== faulty-none-a4
+agents 4 seed 1 fault 1  | SAME: 6 messages, 2 errors or warnings, 3014 operations, sha256 c0381da146de964c
+agents 4 seed 1 fault 2  | SAME: 18 messages, 14 errors or warnings, 12058 operations, sha256 0505d55c98077394
+agents 4 seed 1 fault 3  | SAME: 5 messages, 1 errors or warnings, 12124 operations, sha256 bc3eeaf6f665857b
+agents 4 seed 1 fault 4  | SAME: 5 messages, 1 errors or warnings, 12124 operations, sha256 b1ca54c24eb1f5d7
+agents 4 seed 1 fault 6  | SAME: 5 messages, 1 errors or warnings, 12124 operations, sha256 7ae3b7215b3311f4
+agents 4 seed 1 fault 5  | SAME: 8 messages, 4 errors or warnings, 2910 operations, sha256 efb9b07656496738
+agents 4 seed 1 fault 7  | SAME: 65 messages, 61 errors or warnings, 12019 operations, sha256 d10c1b5f689df5fd
+== faulty-none-a8
+agents 8 seed 1 fault 1  | SAME: 8 messages, 4 errors or warnings, 5361 operations, sha256 f7c2db32fc7256e6
+agents 8 seed 1 fault 2  | SAME: 233 messages, 229 errors or warnings, 19315 operations, sha256 965b88a0dbc661ad
+agents 8 seed 1 fault 3  | SAME: 17 messages, 13 errors or warnings, 19420 operations, sha256 813a798fe18b425e
+agents 8 seed 1 fault 4  | SAME: 5 messages, 1 errors or warnings, 19420 operations, sha256 c1c3073dcdd79652
+agents 8 seed 1 fault 6  | SAME: 5 messages, 1 errors or warnings, 19420 operations, sha256 3cf4c18ad5c863a3
+agents 8 seed 1 fault 5  | SAME: 12 messages, 8 errors or warnings, 5268 operations, sha256 9fcd0b7fdfe47dd3
+agents 8 seed 1 fault 7  | SAME: 173 messages, 169 errors or warnings, 19312 operations, sha256 a992bec281315a51
+== shadow-faulty-lane
+agents 8 seed 1 fault 3  | SAME: 17 messages, 13 errors or warnings, 19420 operations, sha256 813a798fe18b425e
+SAME cycles 171084 registers 14540 (16123 words) memories 833 (192043 words, 3169 times) outputs 7, not in Verilator 112, constant 0 4
+== shadow-faulty-none
+agents 8 seed 1 fault 3  | SAME: 17 messages, 13 errors or warnings, 19420 operations, sha256 813a798fe18b425e
+SAME cycles 171084 registers 14540 (16123 words) memories 833 (192043 words, 3169 times) outputs 7, not in Verilator 112, constant 0 4
+== shadow-good-lane
+agents 8 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 19420 operations, sha256 3cf4c18ad5c863a3
+SAME cycles 171084 registers 14539 (16122 words) memories 833 (192043 words, 3169 times) outputs 7, not in Verilator 130, constant 0 4
+== shadow-good-none
+agents 8 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 19420 operations, sha256 3cf4c18ad5c863a3
+SAME cycles 171084 registers 14539 (16122 words) memories 833 (192043 words, 3169 times) outputs 7, not in Verilator 130, constant 0 4
+== shadow-near-lane
+agents 8 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 19420 operations, sha256 3cf4c18ad5c863a3
+SAME cycles 171084 registers 13406 (14830 words) memories 837 (193183 words, 3169 times) outputs 22, not in Verilator 8, constant 0 4
+== shadow-trim-lane
+agents 8 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 19420 operations, sha256 3cf4c18ad5c863a3
+SAME cycles 171084 registers 13406 (14830 words) memories 831 (192031 words, 3169 times) outputs 7, not in Verilator 43, constant 0 4
+== near-lane
+agents 8 seed 2 fault -  | SAME: 4 messages, 0 errors or warnings, 19455 operations, sha256 0fa6e17a88cbdf06
+== trim-lane
+agents 8 seed 2 fault -  | SAME: 4 messages, 0 errors or warnings, 19455 operations, sha256 0fa6e17a88cbdf06
+== lr10-lane
+agents 22 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 9019 operations, sha256 6c57dc34bce1d63d
+== links-lane-old: seen 128 of 128

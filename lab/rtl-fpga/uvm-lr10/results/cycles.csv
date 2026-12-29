@@ -1,6 +1,10 @@
 agents,kind,seed,cycles,state,early_reads,computation,exchange_tolerated,seconds,exchange_bound,guaranteed
+0,lane,1,2065,dead,0,2055,2032,2578,2638,no
+0,lane,2,2080,dead,0,2074,2037,2141,2584,no
 0,lane,3,2064,dead,0,2059,2023,3327,,
+0,none,1,2414,dead,0,2387,2076,1568,2640,no
 0,none,2,2228,dead,0,2224,1965,1517,2588,no
+0,none,3,2239,dead,0,2236,2204,1465,2651,no
 1,lane,1,2197,trim,0,2172,1919,2986,2604,no
 1,lane,2,2146,trim,0,2146,1919,2543,2681,no
 1,lane,3,2155,trim,0,2155,1949,2512,2667,no
