@@ -101,3 +101,5 @@ CALCOLATO il 26/12 con `cost_lr10.py --limits`, prima di compilare il primo prog
 | 9, foglio corretto | revisore esterno nuovo (`gstack/13`) | **pulito**: 0 / 0 / 3 / 3 | 10 programmi della prima divisione e non 9; casi in cui il guscio non si ferma; una prova sola su lr10 |
 | 10, ultime correzioni | gstack `review`, non completa (`gstack/13`) | **non pulito**: 0 / 1 / 2 / 2 | mancavano le righe dei giri 9 e 10; un banco a metà fra le due strade non è provato |
 | 10, ultime correzioni | revisore esterno nuovo (`gstack/13`) | **pulito**: 0 / 0 / 1 / 1 | "rari" non era provato |
+| 11, commit 327c6e65e | gstack `review` completa, tutti gli specialisti (`gstack/14`) | **pulito**: 0 / 0 / 2 / 2 | "spesso" e "di solito" non erano misurati; una frase sulla prima divisione a 2.240 non era vera |
+| 11, commit 327c6e65e | revisore esterno nuovo (`gstack/14`) | **pulito**: 0 / 0 / 1 / 1 | lo stesso, con il testo proposto da lui |

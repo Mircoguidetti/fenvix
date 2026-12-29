@@ -45,7 +45,7 @@ Mediana di 22 agenti; fra parentesi i tre numeri. MISURATO (`results/first-*.csv
 | 2.240, circuito della corsia in simulazione | 2.602 (solo il seme 2) | **2.173** (2.166, 2.173, 2.190) | **2.439** (2.424, 2.439, 2.575) |
 | 2.700, il più lento provato | 3.092 e 3.052 (semi 1 e 2) | **2.442** (2.405, 2.442, 2.472) | **2.486** (2.360, 2.486, 2.583) |
 
-La prima divisione senza corsia, a 2.700, fa 3.070 (solo il seme 1). I semi che mancano non servono: era già sopra ogni soglia.
+La prima divisione senza corsia, a 2.700, fa 3.070 (solo il seme 1). A 2.700 i semi provati sono sopra ogni soglia. A 2.240 l'unico seme (2.602) è sopra 2.447 ma sotto 2.661: reggerebbe solo con un clock più alto, e la mediana manca.
 Con 8 agenti la seconda divisione dà, a 1.919 e a 2.240: 2.100 e 2.160 con la corsia, 2.443 e 2.469 senza.
 
 
@@ -105,7 +105,7 @@ Aggiunto il 29/12/2026: Mirco ha cambiato direzione (emulatore per chip AI grand
 | il programma UVM a pacchetti: controllore dei risultati (scoreboard), modello e configurazione del nostro banco, agenti nuovi con gli stessi nomi, `pk_attach.cpp` | `../uvm-packets/` §1, `../uvm-attach/` §7, qui §4 |
 | i messaggi fra computer e motore (vai fino a uno stop, leggi gli anelli dei pacchetti, scrivi per nome) e la somma di controllo | 128 guasti su 128 e 95 su 95 (§4) |
 | la logica dei pacchetti accanto al chip: è Verilog, la compila qualunque motore che compila il chip. Risponde al chip senza passare dal computer | `../uvm-packets/` §1 |
-| come misurare quanto costa UVM da solo. Il numero dipende soprattutto dal banco, ma anche dalle attese a ogni fermata, dal collegamento e dalla macchina: con un motore nuovo va rimisurato | `../uvm-light-stops/` §4 |
+| come misurare quanto costa UVM da solo. Il numero dipende soprattutto dal banco, ma anche dalle attese a ogni fermata, dal collegamento e dalla macchina: con un motore nuovo va rimisurato | `../uvm-light-stops/` §1 e §4 |
 | le lezioni sulla divisione: una copia dei dati letti da tutti, lo stop in un pezzo per agente, la logica nella stessa FPGA di quello che guarda. Dovrebbero servire anche ad altri motori con più FPGA: provato solo con quello di oggi | §2 |
 | il modo di provare: registrare una corsa in Verilator e chiedere al motore gli stessi messaggi e le stesse operazioni; `reach.py`, che trova gli stati in cui ogni scrittura avviene | §3, §4 |
 
@@ -113,18 +113,18 @@ Aggiunto il 29/12/2026: Mirco ha cambiato direzione (emulatore per chip AI grand
 **Verilator come confronto:** la nuova promessa si misura contro Palladium. In questo foglio non c'è nessun numero contro Palladium.
 
 ## 7. Come si collegano i test dei clienti senza riscriverli
-**Sì, spesso senza riscriverli, ma così sono lenti. Per farli andare veloci una parte del banco va riscritta.** Le strade provate sono due.
+**Sì con i due banchi provati (il nostro e un piccolo sommatore pubblico), ma così sono lenti. Con il banco di un cliente non è provato. Per farli andare veloci una parte del banco va riscritta.** Le strade provate sono due.
 
 | | Strada 1: il guscio | Strada 2: i pacchetti |
 | --- | --- | --- |
 | Che cosa fa il cliente | mette il nostro modulo al posto del chip e compila con il suo simulatore | tiene il controllore dei risultati; il resto del banco si adatta |
-| Che cosa non cambia | di solito tutto il banco: test, sequenze, agenti, controlli | controllore dei risultati, modello, configurazione, messaggi di errore |
+| Che cosa non cambia | nei due banchi provati, tutto: test, sequenze, agenti, controlli | controllore dei risultati, modello, configurazione, messaggi di errore |
 | Che cosa va scritto | il guscio lo genera un programma. Alcuni banchi vanno ritoccati, alcuni chip sono rifiutati (sotto). Le asserzioni che guardano dentro il chip vanno tolte: escono in un elenco | gli agenti, le sequenze che rispondono al chip e il ciclo principale del test; e per ogni protocollo (per esempio AXI) un circuito accanto al chip che parla sui fili |
 | Velocità | bassa: computer e motore si parlano a ogni ciclo. STIMATO con il motore di oggi e il banco dentro il conto: 1,4-1,7 volte Verilator a 229,9 MHz, fino a 1,8 a 250, mai ottenuti | alta: si parlano solo alle fermate. Nella corsa di lr10 del §4, 213 fermate in 316.351 cicli |
 | Provato | banco UVM nostro, chip a 6 core: 44 corse su 44 uguali. Registri e memorie letti e scritti per nome, su altri chip (due processori piccoli) | banco UVM nostro, a 6 core 80 corse su 80, e lr10 intero (seme 1, chip senza guasti) |
 | Fogli | `../uvm-bench-wrapper/`, `../uvm-registers/`, `../uvm-memory-write/`, `../multi-clock-wrapper/` | `../uvm-packets/`, `../uvm-attach/`, questo |
 
-- **Il percorso per un cliente:** si parte dalla strada 1, che di solito fa girare i suoi test con pochi ritocchi o nessuno, e si passa alla 2 dove serve velocità. Il guadagno grande arriva solo quando nessun pilota ferma più il motore a ogni ciclo (`../reactive-bench/` §4). Un banco a metà fra le due strade non è provato.
+- **Il percorso per un cliente:** si parte dalla strada 1, che punta a far girare i suoi test con pochi ritocchi (quanti ne servono si vede sul suo banco), e si passa alla 2 dove serve velocità. Il guadagno grande arriva solo quando nessun pilota ferma più il motore a ogni ciclo (`../reactive-bench/` §4). Un banco a metà fra le due strade non è provato.
 - **Quando la strada 1 non basta da sola** (`../multi-clock-wrapper/`, limiti): un banco che cambia un ingresso proprio sul fronte del clock va ritoccato (`<=` al posto di `=`), così come certi rapporti fra più orologi e un reset dato e tolto prima del primo fronte; alcune forme di chip, anche comuni, sono rifiutate. In questi casi il guscio si ferma o non si genera, con un messaggio. In alcuni casi non si ferma e può dare un valore diverso dal chip, a volte con un avviso, a volte senza. Quanto spesso succede non è misurato: su un processore Rocket piccolo l'avviso vale per 632 nomi su 672 (`../multi-clock-wrapper/` limiti 7 e 8, `../uvm-memory-write/` limiti 3 e 4).
 - **Quanti piloti possono usare la 2:** letti 204 piloti (i pezzi che muovono i fili) in banchi pubblici, 131 rispondono al chip a ogni ciclo. Per una parte fra il 55% e il 79% di quei 131 la risposta può stare in un circuito accanto al chip (`../reactive-bench/`). È una lettura del codice, non una prova, e il campione non è il mercato.
 - **Il guscio parla al motore con chiamate C standard** (`svdpi.h`). Per un motore nuovo si riscrive quello che sta sotto, non il banco del cliente.

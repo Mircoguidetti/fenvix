@@ -154,3 +154,4 @@ l22 trim-none-2 EQUAL to the interpreter at every cycle
 l22 trim-none-3-2240 EQUAL to the interpreter at every cycle
 l22 trim-none-3-2700 EQUAL to the interpreter at every cycle
 l22 trim-none-3 EQUAL to the interpreter at every cycle
+== words between the FPGAs, 22 agents: first partition 20 words_between_fpgas: 3965; second 36 words_between_fpgas: 3264
