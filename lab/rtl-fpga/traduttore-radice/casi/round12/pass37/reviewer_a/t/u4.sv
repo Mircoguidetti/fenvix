@@ -1,0 +1,1 @@
+module u4(input logic clk, input logic [1023:0] d, input logic [9:0] s, input logic [3:0] t, output logic [1023:0] q, output logic [1023:0] c); always_ff @(posedge clk) begin q <= t[0] ? (d<<s)|(d>>(11'd1024-s)) : d>>>s; for (int i=0;i<1024;i++) c[i]<= d[i] ^ d[(i+s)%1024] ^ (t[1]&d[1023-i]); end endmodule

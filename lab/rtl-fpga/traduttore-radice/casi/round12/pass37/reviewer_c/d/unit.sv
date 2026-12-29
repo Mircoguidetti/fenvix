@@ -1,0 +1,5 @@
+typedef logic [7:0] b_t; function automatic b_t gmul(b_t a, b_t b); b_t p; p=0; repeat (8) begin if (b[0]) p ^= a; a = {a[6:0],1'b0} ^ (a[7] ? 8'h1b : 8'h0); b >>= 1; end return p; endfunction
+function automatic b_t inv(b_t a); b_t r; r = 1; for (int i=0;i<254;i++) r = gmul(r,a); return r; endfunction
+module unit(input logic clk, input logic ld, input logic [127:0] k, d, output logic [127:0] q); b_t sb [256]; initial for (int i=0;i<256;i++) begin automatic b_t x = inv(b_t'(i)); sb[i] = x ^ {x[6:0],x[7]} ^ {x[5:0],x[7:6]} ^ {x[4:0],x[7:5]} ^ {x[3:0],x[7:4]} ^ 8'h63; end
+ logic [3:0][3:0][7:0] s, t; always_comb begin for (int c=0;c<4;c++) for (int r=0;r<4;r++) s[c][r] = sb[q[127-8*(4*((c+r)%4)+r) -: 8]]; for (int c=0;c<4;c++) for (int r=0;r<4;r++) t[c][r] = gmul(2,s[c][r]) ^ gmul(3,s[c][(r+1)%4]) ^ s[c][(r+2)%4] ^ s[c][(r+3)%4]; end
+ always_ff @(posedge clk) if (ld) q <= d ^ k; else for (int c=0;c<4;c++) for (int r=0;r<4;r++) q[127-8*(4*c+r) -: 8] <= t[c][r] ^ k[127-8*(4*c+r) -: 8]; endmodule

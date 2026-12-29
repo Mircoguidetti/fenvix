@@ -1,0 +1,2 @@
+// Kogge-Stone in a 2-D packed vector
+module v2(input clk,input [15:0] a,b,output [16:0] s); wire [4:0][15:0] g,p; assign g[0]=a&b; assign p[0]=a^b; for(genvar l=0;l<4;l++) for(genvar i=0;i<16;i++) if(i>=(1<<l)) begin assign g[l+1][i]=g[l][i]|p[l][i]&g[l][i-(1<<l)]; assign p[l+1][i]=p[l][i]&p[l][i-(1<<l)]; end else begin assign g[l+1][i]=g[l][i]; assign p[l+1][i]=p[l][i]; end assign s={g[4][15],p[0][15:1]^g[4][14:0],p[0][0]}; endmodule

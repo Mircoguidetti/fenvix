@@ -1,0 +1,6 @@
+module tap(input logic tck, trst_n, tms, tdi, output logic tdo, tdo_oe, output logic [4:0] ir, output logic [31:0] dr, input logic [31:0] cap);
+  typedef enum logic [3:0] {TLR,RTI,SDR,CDR,SHDR,E1DR,PDR,E2DR,UDR,SIR,CIR,SHIR,E1IR,PIR,E2IR,UIR} s_e; s_e s, n; logic [4:0] irs; logic [31:0] drs; logic byp;
+  always_comb case (s) TLR: n = tms?TLR:RTI; RTI, UDR, UIR: n = tms?SDR:RTI; SDR: n=tms?SIR:CDR; CDR,SHDR: n=tms?E1DR:SHDR; E1DR: n=tms?UDR:PDR; PDR: n=tms?E2DR:PDR; E2DR:n=tms?UDR:SHDR; SIR:n=tms?TLR:CIR; CIR,SHIR:n=tms?E1IR:SHIR; E1IR:n=tms?UIR:PIR; PIR:n=tms?E2IR:PIR; E2IR:n=tms?UIR:SHIR; endcase
+  always_ff @(posedge tck or negedge trst_n) if (!trst_n) begin s<=TLR; irs<='0; drs<='0; byp<=0; end else begin s<=n; case (s) CIR: irs<=5'b00001; SHIR: irs<={tdi,irs[4:1]}; CDR: begin drs<= ir==5'h11 ? cap : ir==1 ? 32'h1234_5679 : '0; byp<=0; end SHDR: if (&ir) byp<=tdi; else drs<={tdi,drs[31:1]}; default:; endcase end
+  always_ff @(negedge tck or negedge trst_n) if (!trst_n) begin ir<=5'h1; dr<='0; tdo<=0; tdo_oe<=0; end else begin if (s==TLR) ir<=5'h1; else if (s==UIR) ir<=irs; if (s==UDR && ir==5'h11) dr<=drs; tdo <= s==SHIR ? irs[0] : &ir ? byp : drs[0]; tdo_oe <= s inside {SHIR,SHDR}; end
+endmodule

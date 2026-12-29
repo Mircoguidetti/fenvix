@@ -1,0 +1,4 @@
+// the same tree of an arbiter, small: 8 requests in a heap inside of one vector, and the running sum of 8 numbers
+module chain #(parameter int N=8, W=12) (input logic clk, input logic [N-1:0][W-1:0] x, output logic [W-1:0] y); logic [N:0][W-1:0] s; assign s[0]=0; for (genvar i=0;i<N;i++) assign s[i+1] = s[i] + x[i]; always_ff @(posedge clk) y <= s[N]; endmodule
+module chain4 #(parameter int N=4, W=12) (input logic clk, input logic [N-1:0][W-1:0] x, output logic [W-1:0] y); logic [N:0][W-1:0] s; assign s[0]=0; for (genvar i=0;i<N;i++) assign s[i+1] = s[i] + x[i]; always_ff @(posedge clk) y <= s[N]; endmodule
+module maxt #(parameter int N=16, W=8) (input logic clk, input logic [N-1:0][W-1:0] x, output logic [W-1:0] mx); logic [2*N-1:1][W-1:0] m; for (genvar i=0;i<N;i++) assign m[N+i]=x[i]; for (genvar i=1;i<N;i++) assign m[i] = m[2*i] > m[2*i+1] ? m[2*i] : m[2*i+1]; always_ff @(posedge clk) mx <= m[1]; endmodule

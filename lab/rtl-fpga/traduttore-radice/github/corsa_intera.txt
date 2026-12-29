@@ -232,5 +232,7 @@ fuzz 5000 338000000 ze_units
 fuzz 5000 339000000 ze_forms
 fuzz 5000 340000000 ze_acc
 fuzz 5000 341000000 ze_pipes
+fuzz 1500 342000000 ze_wait
+fuzz 1500 343000000 ze_flat
 sample chimera/database 0-4000 20261223
 sample yosys/tests,verilator/test_regress,iverilog/ivtest,sv-tests/tests,vtr/vtr_flow/benchmarks,chimera/3k_programs_for_bugs/vloghammer,chimera/3k_programs_for_bugs/verismith,chimera/3k_programs_for_bugs/transfuzz 0-99999 20261223

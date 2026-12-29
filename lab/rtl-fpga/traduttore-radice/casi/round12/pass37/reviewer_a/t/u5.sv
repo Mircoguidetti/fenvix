@@ -1,0 +1,1 @@
+module u5(input logic clk, input logic [511:0] d, input logic [31:0] c, output logic [31:0] o); function automatic logic [31:0] crc(input logic [31:0] c, input logic [511:0] d); logic [31:0] x=c; for (int i=511;i>=0;i--) x={x[30:0],1'b0}^((x[31]^d[i])?32'h04c11db7:0); return x; endfunction always_ff @(posedge clk) o<=crc(c,d); endmodule

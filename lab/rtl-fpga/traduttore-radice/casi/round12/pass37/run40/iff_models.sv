@@ -1,0 +1,4 @@
+module ma(input clk, input en, input [3:0] d, output reg [3:0] q1); struct packed {logic x; logic [2:0] y;} g; always @(negedge clk) begin g.y[1] = en; g.x = en ^ d[1]; end always @(posedge g.x iff g.y[1]) q1 <= d; endmodule
+module mb(input clk, input en, input [3:0] d, output reg [3:0] q1); logic [3:0] g; always @(negedge clk) begin g[1] = en; g[3] = en ^ d[1]; end always @(posedge g[3] iff g[1]) q1 <= d; endmodule
+module mc(input clk, input en, input [3:0] d, output reg [3:0] q1); logic gx,gy; always @(negedge clk) begin gy = en; gx = en ^ d[1]; end always @(posedge gx iff gy) q1 <= d; endmodule
+module md(input clk, input en, input [3:0] d, output reg [3:0] q1); struct packed {logic x; logic [2:0] y;} g; reg l; reg [3:0] q2; always @(negedge clk) begin g.y[1] = en; g.x = en ^ d[1]; end always_latch if (!g.x) l = ^q1; always @(posedge g.x iff g.y[1]) q1 <= d;  always @(posedge clk or negedge l) if (!l) q2 <= 0; else q2 <= q2 + d; endmodule

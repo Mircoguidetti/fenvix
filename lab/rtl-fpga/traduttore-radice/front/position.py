@@ -144,6 +144,14 @@ class Index:
         if op.startswith("SHIFT"): return self.shifted(op, inside("lhsp"), inside("rhsp"), w)
         return self.both(op.rstrip("S"), inside("lhsp"), inside("rhsp"), w, op.endswith("S"))
 
+    def holds(self, n):
+        """the name of the value of a condition, made of the same variables as the index"""
+        op, sign = n["type"], n["type"].endswith("S"); signs = {"EQ": "==", "NEQ": "!=", "LT": "<", "LTE": "<=", "GT": ">", "GTE": ">="}
+        if op == "LOGNOT": return self.put(f"not {self.holds(n['lhsp'][0])}")
+        if op in ("LOGAND", "LOGOR"): return self.put(f"{self.holds(n['lhsp'][0])} {op[3:].lower()} {self.holds(n['rhsp'][0])}")
+        if op.removesuffix("S") not in signs: raise Unknown
+        a, b = (self.verilator(n[k][0]) for k in ("lhsp", "rhsp")); w = self.bits(n["lhsp"][0]); a, b = (self.signed(a, w), self.signed(b, w)) if sign else (a, b); return self.put(f"{a} {signs[op.removesuffix('S')]} {b}")
+
     def function(self, *given):
         code = "\n ".join([f"def run({', '.join(x[0] for x in self.leaves.values())}):", *self.lines, f"return {', '.join(given)}"]); names = {"divided": divided, "min": min}; exec(code, names); return names["run"]   # noqa: S102
 
@@ -170,7 +178,7 @@ def path_of(k):
     return out
 
 
-def falls(wide, positive, x, source, moved, numbers, budget, sure=True):
+def falls(wide, positive, x, source, moved, numbers, budget, sure=True, guards=()):
     """how the place where the selection x (SEL or ARRAYSEL of the tree of the pass `width`) finds its first bit differs from the one of the standard: a set of
       "sign"     the index is less than 0 and one of the vector, and another place is read or written, or none
       "bits"     the same with an index that is not less than 0
@@ -179,7 +187,7 @@ def falls(wide, positive, x, source, moved, numbers, budget, sure=True):
       "wrapped"  the index, not less than 0, is outside, and Verilator finds a place for it because it has worked it out with more bits, or because the place starts again from 0 after 32 bits
       "outside"  the same because it takes only the last bits of a position that is too large
     and the nodes that make the position, from the outer one; None if it is not worked out here, or if the vector begins at 0. source: what the source writes there (SELBIT, SELPLUS, SELMINUS); moved: see standard.py; numbers: the parameters
-    of the module; budget: [how many values the circuit may still try]; sure: see Index"""
+    of the module; budget: [how many values the circuit may still try]; sure: see Index; guards: [(condition, whether it is true)] where this is looked at (`i == 0 ? a : v[2 * i - 1 +: 3]`)"""
     k = at = x["bitp"][0] if x["type"] == "ARRAYSEL" else x["lsbp"][0]; scale = 1
     while k["type"] in ("SEL", "EXTEND", "MUL"):
         if k["type"] == "MUL":
@@ -197,11 +205,17 @@ def falls(wide, positive, x, source, moved, numbers, budget, sure=True):
         if plain and not sign: return None
         first, there, whole = value(own, sign), index.verilator(at), index.verilator(y); size = 1 if x["type"] == "ARRAYSEL" else max(1, index.bits(x) // scale); first = index.signed(first, own) if sign else first; wide_ = ones(min(32, index.bits(y)))
     except (Unknown, KeyError, IndexError): return None
-    away = 0 if plain else signed(number(k["rhsp" if y is k["lhsp"][0] else "lhsp"][0]) & ones(32), 32); many = s.dims[0] if x["type"] == "ARRAYSEL" else s.width // scale; work = index.function(first, there, whole); nothing = frozenset()
+    seen = []
+    for c, yes in guards:
+        try: seen.append((index.holds(c), yes))
+        except (Unknown, KeyError, IndexError): pass   # then it may be looked at with any value
+    away = 0 if plain else signed(number(k["rhsp" if y is k["lhsp"][0] else "lhsp"][0]) & ones(32), 32); many = s.dims[0] if x["type"] == "ARRAYSEL" else s.width // scale; work = index.function(first, there, whole, *(c for c, _ in seen)); wanted = tuple(yes for _, yes in seen); nothing = frozenset()
     kinds = {x: frozenset({x}) for x in ("part", "sign", "bits", "negative", "wrapped", "outside")}
 
     def run(*v):
-        i, there, whole = work(*v); first = i if plain else away + i if k["type"] == "ADD" else away - i if y is k["rhsp"][0] else i - away
+        i, there, whole, *here = work(*v)
+        if (*map(bool, here),) != wanted: return nothing
+        first = i if plain else away + i if k["type"] == "ADD" else away - i if y is k["rhsp"][0] else i - away
         if -size < first < many: return nothing if there == first * scale else kinds["part" if not 0 <= first <= many - size else "sign" if i < 0 else "bits"]
         return nothing if there >= many * scale else kinds["negative" if i < 0 and own < 32 else "wrapped" if (whole ^ i) & wide_ or first & ones(32) < many else "outside"]
     out = index.tried(run, budget); return (out & {"part"}, []) if plain else (out, path_of(at))

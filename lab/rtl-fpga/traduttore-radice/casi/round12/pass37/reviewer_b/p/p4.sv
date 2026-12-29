@@ -1,0 +1,7 @@
+package cfg_p; typedef struct packed {int unsigned N; bit S; logic [1:0][7:0] W;} c_t; localparam c_t D='{N:4,S:1,W:{8'd12,8'd8}}; typedef enum logic[1:0]{ADD,SUB,MAC,MAX} op_e; typedef struct packed {op_e op; logic [3:0] en; logic v;} ctl_t; endpackage
+module p4 import cfg_p::*; #(parameter c_t C=D)(input logic clk_i,rst_ni,input ctl_t ctl_i,input logic signed [C.N-1:0][C.W[0]-1:0] a_i,b_i,output logic signed [C.N-1:0][C.W[1]-1:0] r_o,output ctl_t ctl_o,output logic busy_o);
+ ctl_t [2:0] p_q,p_d; logic signed [C.N-1:0][C.W[1]-1:0] r_q,r_d; logic signed [C.W[0]-1:0] mem_q[C.N][2],mem_d[C.N][2]; logic [1:0] st_q[4],st_d[4];
+ always_comb begin:comb p_d={p_q[1:0],ctl_i}; r_d=r_q; mem_d=mem_q; st_d=st_q; busy_o=1'b0; for(int unsigned i=0;i<C.N;i++) begin if(ctl_i.en[i]) begin mem_d[i]='{a_i[i],b_i[i]}; st_d[i]=st_q[i]+2'd1; end busy_o|=|st_q[i]; if(p_q[0].en[i]&&p_q[0].v) unique case(p_q[0].op) ADD:r_d[i]=C.W[1]'(mem_q[i][0]+mem_q[i][1]); SUB:r_d[i]=C.W[1]'(mem_q[i][0]-mem_q[i][1]); MAC:r_d[i]=r_q[i]+C.W[1]'(mem_q[i][0]*mem_q[i][1]); MAX:r_d[i]=mem_q[i][0]>mem_q[i][1]?mem_q[i][0]:mem_q[i][1]; default:r_d[i]='0; endcase end end
+ always_ff @(posedge clk_i or negedge rst_ni) begin:regs if(!rst_ni) begin p_q<='{default:'0}; r_q<='0; mem_q<='{default:'0}; st_q<='{default:2'd0}; end else begin p_q<=p_d; r_q<=r_d; mem_q<=mem_d; st_q<=st_d; end end
+ assign r_o=r_q; assign ctl_o=p_q[2];
+endmodule

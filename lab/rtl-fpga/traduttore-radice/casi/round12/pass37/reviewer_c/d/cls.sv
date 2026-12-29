@@ -1,0 +1,2 @@
+virtual class util #(parameter int W=8); static function automatic logic [W-1:0] g2b(logic [W-1:0] g); for (int i=0;i<W;i++) g2b[i] = ^(g>>i); endfunction static function automatic logic [$clog2(W+1)-1:0] pop(logic [W-1:0] x); pop='0; foreach (x[i]) pop += x[i]; endfunction endclass
+module cls #(parameter int W=12) (input logic clk, input logic [W-1:0] a, output logic [W-1:0] b, output logic [$clog2(W+1)-1:0] p); always_ff @(posedge clk) begin b <= util#(W)::g2b(a); p <= util#(W)::pop(a); end endmodule

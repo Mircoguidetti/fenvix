@@ -290,6 +290,9 @@ class Reader:
         t = n["type"]; self.spilled = self.powered = self.unclean = False   # one of the values of this statement has something past its width
         if t.startswith("ASSIGN") and "rhsp" in n:
             left, right = n["lhsp"][0], n["rhsp"][0]; self.target = next((x["varp"] for x in T.walk(left) if x["type"] == "VARREF"), None); self.reads(n, right); v = self.value(right)
+            for x in T.walk(left):   # the places where it writes are read too: `m[__VdlyDim0] = ...`
+                for k in ("bitp", "lsbp"):
+                    if x.get(k): self.reads(n, x[k][0])
             if left["type"] in ("WORDSEL", "ARRAYSEL"): self.need(left, self.value(left["bitp"][0]), 32, True)
             size = self.kind(self.tree.at[left["varp"]]) if left["type"] == "VARREF" else self.element(left) if left["type"] == "ARRAYSEL" else self.kind(left); bits = {"i": 8 if size[2] < 256 else 16, "u": 32, "q": 64, "w": 0}[size[0]]
             w, own = self.word(left), left["varp"] if left["type"] == "VARREF" else left["fromp"][0].get("varp") if left["type"] == "WORDSEL" else None; end = self.end(own)

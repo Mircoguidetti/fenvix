@@ -1,0 +1,1 @@
+module l4(input logic clk, input logic rst_n, input logic [7:0] d, output logic [7:0] q); logic [7:0] s; always_ff @(posedge clk or negedge rst_n) if (!rst_n) s<=0; else s<=s+d; assign q=~s; endmodule

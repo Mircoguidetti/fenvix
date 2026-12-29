@@ -1,0 +1,1 @@
+module asr(input logic clk, set_n, rst_n, se, si, input logic [3:0] d, output logic [3:0] q, output logic so); for (genvar i=0;i<4;i++) begin : g always_ff @(posedge clk or negedge rst_n or negedge set_n) if (!rst_n) q[i]<=0; else if (!set_n) q[i]<=1; else q[i] <= se ? (i==0 ? si : q[i-1]) : d[i]; end always_latch if (!clk) so = q[3]; endmodule

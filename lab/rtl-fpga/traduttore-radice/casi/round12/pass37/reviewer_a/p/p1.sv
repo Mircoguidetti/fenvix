@@ -1,0 +1,1 @@
+module p1(input logic [31:0] a, input logic [8:1] v, input logic d, output logic y, output logic [8:1] w); assign y = v[(a==32'h12345678)?0:3]; always_comb begin w='0; w[(a==32'h12345679)?0:4]=d; end endmodule

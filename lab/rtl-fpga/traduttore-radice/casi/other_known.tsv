@@ -658,3 +658,10 @@ round12/pass35/reviewer_a/hh/ya_h_2045000026.sv:case_2045000026	race: a latch wh
 round12/pass35/reviewer_a/hh/ya_h_2045000039.sv:case_2045000039	race: a latch whose opening and whose value change in the same instant: the standard lets each simulator choose what comes first (with an opening that moves alone, Icarus gives our value)
 round12/pass35/reviewer_a/hh/ya_h_2045000048.sv:case_2045000048	race: a latch whose opening and whose value change in the same instant: the standard lets each simulator choose what comes first (with an opening that moves alone, Icarus gives our value)
 round12/pass35/reviewer_a/hh/ya_h_2045000059.sv:case_2045000059	race: a latch whose opening and whose value change in the same instant: the standard lets each simulator choose what comes first (with an opening that moves alone, Icarus gives our value)
+giro8/a/b6/f05_const_wr.sv:f05_const_wr	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass36/reviewer_a/c5.sv:c5	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass32/reviewer_a/a/a17.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass36/reviewer_b/c/j2.sv:j2	Icarus: `foreach` over a packed vector goes from the last place to the first
+round12/pass28/reviewer_a/f/f4.sv:f4	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass32/reviewer_a/a/a19.sv:t	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+round12/pass36/reviewer_b/c/k5.sv:k5	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here

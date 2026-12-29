@@ -89,7 +89,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil, 
     except RecursionError: return "stop", DEEP
     limits = solver.Limits(net, net.asked(fnx)); runs = [(bench.LIMITS, True, False), *runs]; mistake = spoil(fnx) if spoil else ""; outside = {net.port(n): x for n, x in given.items()}   # also those that the translation has not kept as clocks
     ref = bench.Reference(folder, net, fnx, outside, CACHE, limits); resets = {net.port(n) for n in resets or ()}
-    if solver.available: limits.prove(proof.Proof(net, fnx, folder, outside, time.monotonic() + proof.SECONDS / share))
+    if solver.available: limits.prove(proof.Proof(net, fnx, folder, outside, time.process_time() + proof.SECONDS / share))
     if sum(m["profondita"] for m in fnx.mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
 
     unknown, where = set(), []   # names of the values that the C++ of the first model does not define; [(model, names of what is different there)]

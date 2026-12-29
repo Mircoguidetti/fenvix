@@ -1,0 +1,3 @@
+module expu(input logic clk, input logic v, input logic signed [15:0] x, output logic ov, output logic [15:0] y); // Q5.11
+ localparam logic signed [15:0] LN2=16'sd1420, INV=16'sd2955; logic signed [31:0] p; logic signed [5:0] n; logic signed [15:0] r1; logic [31:0] t2, t3; logic signed [5:0] n1,n2; logic v1,v2; logic signed [15:0] r2; logic [15:0] r2a; assign p = x*INV; assign n = 6'(p >>> 22);
+ always_ff @(posedge clk) begin v1<=v; n1<=n; r1 <= x - 16'(n*LN2); v2<=v1; n2<=n1; r2<=r1; t2 <= 32'd2048 + 32'(unsigned'(r1)) + ((32'(unsigned'(r1))*32'(unsigned'(r1))) >> 12); ov<=v2; y <= n2 >= 5 ? 16'hffff : n2 < -11 ? 16'h0 : n2 >= 0 ? 16'(t2 << n2) : 16'(t2 >> -n2); end endmodule

@@ -1,0 +1,5 @@
+module onehot_to_bin #(parameter int unsigned W=16, localparam int unsigned B=W==1?1:$clog2(W))(input logic [W-1:0] oh, output logic [B-1:0] bin); for (genvar j=0;j<B;j++) begin : gj logic [W-1:0] tm; for (genvar i=0;i<W;i++) begin : gi logic [B-1:0] ti; assign ti=i; assign tm[i]=ti[j]; end assign bin[j]=|(tm&oh); end endmodule
+module popc #(parameter int unsigned W=21, localparam int unsigned P=$clog2(W)+1)(input logic [W-1:0] d, output logic [P-1:0] c); localparam int unsigned PW=1<<$clog2(W); logic [PW-1:0] p; always_comb begin p='0; p[W-1:0]=d; end
+ if (W==1) assign c=d; else if (W==2) assign c=d[0]+d[1]; else begin logic [P-2:0] l,r; popc #(PW/2) a(p[PW-1:PW/2],l); popc #(PW/2) b(p[PW/2-1:0],r); assign c=l+r; end endmodule
+module k1(input logic clk, input logic [20:0] d, input logic [15:0] oh, output logic [5:0] c, output logic [3:0] b, output logic [15:0] th, output logic [15:0] g2b); popc #(21) p(d,c); onehot_to_bin #(16) o(oh,b);
+ always_ff @(posedge clk) for (int i=0;i<16;i++) begin th[i] <= (i < c); g2b[i] <= ^(oh>>i); end endmodule

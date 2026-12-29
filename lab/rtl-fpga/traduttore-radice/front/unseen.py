@@ -110,12 +110,21 @@ def apart(net, one, other, clocks, hidden=(), most=200_000):
     return answer
 
 
+def forgotten(files, top, folder, t, given, resets):
+    """a translation that has lost what the circuit does with the level of a clock, and with that also the edge where it would be seen: what the judge says. None if the circuit does nothing with it"""
+    right, asked = netlist.Netlist.follows_level, []; netlist.Netlist.follows_level = lambda net: asked.append(right(net))
+    try: found, text, *_ = check.compared(files, top, (), folder, t, given, resets, check.TICKS, check.RUNS, None, 1)
+    except (tree.Stop, netlist.Loop): return "stop" if any(asked) else None
+    finally: netlist.Netlist.follows_level = right
+    return None if not any(asked) else "declared" if found == "same" and "NOT PROVED" in text else found
+
+
 def one(row):
     """(the row, outcome, {what: how many}, [text of a mistake that nobody has seen])"""
     files, top, clock = row; folder = tempfile.mkdtemp(prefix="unseen_"); count, bad = collections.Counter(), []; signal.signal(signal.SIGALRM, late); signal.alarm(SECONDS)
     try:
         tree.verilator(files, top, folder); t = tree.load(folder, (files, top, ())); found, resets = netlist.clocks_of(t); given = check.clocks(clock) if clock else check.periods(found)[0]
-        fnx, net = netlist.translate(t, given, lambda: tree.divisions(files, top), False, True); limits = solver.Limits(net, net.asked(fnx), False); resets = {net.port(n) for n in resets or ()}
+        fnx, net = netlist.translate(t, given, lambda: tree.divisions(files, top), False, True); limits = solver.Limits(net, net.asked(fnx), False); resets_ = resets; resets = {net.port(n) for n in resets or ()}
         ref = bench.Reference(folder, net, fnx, {net.port(n): x for n, x in given.items()}, check.CACHE, limits); runs = [(bench.LIMITS, True, False), *check.RUNS]
 
         def seen(fx, seed, scatter, lowered): return bool(bench.compare(ref, net, fx, seed, check.TICKS, resets, scatter and not ref.hidden, lowered))
@@ -136,6 +145,8 @@ def one(row):
             net.wide = None; wide = net.asked(fnx); state = apart(net, wide, wrong, ref.clocks, hidden); told = p.reason or p.differ or p.open
             what = "the same circuit" if state is None and (not hidden or apart(net, wide, wrong, ref.clocks) is None) else "only in a register that nobody can see" if state is None else "not worked out" if not state else "not seen, and the judge says that it is not proved" if told else "NOT SEEN"; count[what] += 1
             if what == "NOT SEEN": bad.append(f"{text} | {state}"[:400])
+        answer = forgotten(files, top, folder, t, given, resets_)
+        if answer: count["seen" if answer != "same" else "NOT SEEN"] += 1; bad += ["the level of a clock is forgotten"] * (answer == "same")
         return row, "tried", count, bad
     except (tree.Stop, tree.NoReference, netlist.Loop, RecursionError) as e: return row, "not translated", count, [str(e)[:80]]
     except TimeoutError: return row, "tried in part" if count else "slow", count, bad

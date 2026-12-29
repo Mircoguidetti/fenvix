@@ -1,0 +1,2 @@
+module tb; logic clk=0, en=0; logic [7:0] d=8'h11, a=8'haa, b=8'hbb; wire [7:0] q,qx,r,rx,y,yx,z,zx; l2 g(clk,en,d,q,r); l2x w(clk,en,d,qx,rx); d1 h(clk,a,b,y,z); d1x k(clk,a,b,yx,zx);
+ initial begin #1 clk=1; #1 d=8'h22; #1 $display("clk=1: latch giusto q=%h, sbagliato q=%h | DDR giusto y=%h, sbagliato y=%h",q,qx,y,yx); clk=0; #1 $display("clk=0: latch giusto q=%h, sbagliato q=%h | DDR giusto y=%h, sbagliato y=%h",q,qx,y,yx); $finish; end endmodule

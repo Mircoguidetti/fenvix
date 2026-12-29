@@ -1,0 +1,22 @@
+package pk; typedef struct packed {logic [7:0] a; logic [3:0] b;} t; typedef struct {logic [7:0] x [2]; logic v;} ut; class C #(type T=int); static function T f(T x); return x+1; endfunction endclass endpackage
+module q1(input logic clk, input logic [7:0] d, output logic [7:0] q); logic [7:0] p [0:3]; assign p[0]=d; for (genvar i=1;i<4;i++) always_ff @(posedge clk) p[i]<=p[i-1]; assign q=p[3]; endmodule
+module q2(input logic clk, input logic [7:0] d, output logic [7:0] q); logic [3:0][7:0] p; assign p[0]=d; always_ff @(posedge clk) p[3:1]<=p[2:0]; assign q=p[3]; endmodule
+module q3(input logic clk, input logic v, input logic [7:0] d, output logic [7:0] q); logic [4:0] vp; assign vp[0]=v; for (genvar i=0;i<4;i++) begin : s always_ff @(posedge clk) vp[i+1]<=vp[i]; end assign q={3'b0,vp}; endmodule
+module q4(input logic clk, input logic v, input logic [7:0] d, output logic [7:0] q); typedef struct packed {logic v; logic [7:0] d;} s_t; s_t s [4]; assign s[0]='{v,d}; for (genvar i=0;i<3;i++) always_ff @(posedge clk) if (s[i].v) s[i+1]<=s[i]; assign q=s[3].d; endmodule
+module q5(input logic clk, rst_n, input logic v, input logic [7:0] d, output logic [7:0] q); logic [7:0] r [3:0]; always_ff @(posedge clk or negedge rst_n) if (!rst_n) r <= '{default:8'h0}; else if (v) r <= {r[2:0], d}; assign q=r[3]; endmodule
+module q6(input logic clk, input logic [7:0] d, output logic [7:0] q); logic [1:0][7:0] r; always_ff @(posedge clk) r[1:0] <= {r[0], d}; always_comb begin q='0; q[0+:4]=r[1][3:0]; q[7-:4]=r[0][7:4]; end endmodule
+module q7(input logic clk, en, input logic [7:0] d, output logic [7:0] q); wire g = clk & en; always @(posedge g) q<=d; endmodule
+module q8(input logic clk, rst_n, input logic [7:0] d, output logic [7:0] q, qn); always_ff @(posedge clk, negedge rst_n) begin if (~rst_n) q<=0; else q<=d; end assign qn=~q; initial begin assert (1); end property p; @(posedge clk) disable iff (!rst_n) d==0 |-> ##1 q==0; endproperty assert property(p); endmodule
+module q9(input logic clk, input logic [2:0] s, input logic [7:0] d, output logic [7:0] q); always_comb begin q=d; case (s) inside 3'b00?: q=1; [3'd2:3'd3]: q=2; default:; endcase end endmodule
+module q10(input logic clk, input logic [7:0] d, output logic [7:0] q); logic [7:0] a; always_comb begin : x int c; c=0; a='0; for (int i=0;i<8;i++) begin if (!d[i]) continue; a[c]=1; c++; end end assign q=a; endmodule
+module q11(input logic clk, input logic [7:0] d, output logic [7:0] q); pk::t x, y; assign x=pk::t'({d,4'h3}); always_ff @(posedge clk) begin y<=x; y.b<=x.b+1; end assign q=y.a^y.b; endmodule
+module q12(input logic clk, input logic [7:0] d, output logic [7:0] q); assign q = pk::C#(logic [7:0])::f(d); endmodule
+module q13(input logic clk, input logic [15:0] d, output logic [7:0] q); assign q = d[15:8] ==? 8'b1??0_??11 ? 1 : d[7:0] !=? 8'hx3; endmodule
+module q14(input logic clk, input logic we, input logic [9:0] a, input logic [31:0] d, output logic [31:0] q); logic [31:0] m [1024]; logic [9:0] ar; always_ff @(posedge clk) begin if (we) m[a]<=d; ar<=a; end assign q=m[ar]; endmodule
+module q15(input logic clk, input logic we, input logic [9:0] a, input logic [31:0] d, output logic [31:0] q); logic [31:0] m [1024]; always_ff @(posedge clk) if (we) begin m[a]<=d; q<=d; end else q<=m[a]; endmodule
+module q16(input logic clk, rst_n, input logic we, input logic [9:0] a, input logic [31:0] d, output logic [31:0] q); logic [31:0] m [1024]; logic [1023:0] v; always_ff @(posedge clk or negedge rst_n) if (!rst_n) v<='0; else if (we) v[a]<=1; always_ff @(posedge clk) begin if (we) m[a]<=d; q<= v[a] ? m[a] : 32'h0; end endmodule
+module q17(input logic clk, input logic [7:0] d, output logic [7:0] q); sub17 u[1:0] (.clk, .d(d), .q(q)); endmodule
+module sub17(input logic clk, input logic [3:0] d, output logic [3:0] q); always_ff @(posedge clk) q<=d+1; endmodule
+module q18(input logic clk, input logic [7:0] d, output logic [7:0] q); pk::ut u; always_comb begin u.x[0]=d; u.x[1]=~d; u.v=d[0]; end assign q=u.v?u.x[0]:u.x[1]; endmodule
+module q19(input logic clk, input logic [7:0] d, output logic [7:0] q); logic [7:0] m [4][2]; always_ff @(posedge clk) begin m[0][0]<=d; m[0][1]<=d+1; m[1:3]<=m[0:2]; end assign q=m[3][1]^m[2][0]; endmodule
+module q20(input logic clk, input logic [7:0] d, output logic [7:0] q); logic [7:0] a [4]; logic [31:0] f; assign f={<<8{a}}; assign q=f[7:0]; always_ff @(posedge clk) a<='{4{d}}; endmodule

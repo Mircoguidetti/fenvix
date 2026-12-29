@@ -1,0 +1,1 @@
+module l5(input logic clk, rst, input logic [7:0] d, input logic [2:0] a, output logic [7:0] q, output logic [7:0] s); logic [7:0] m[8]; always_ff @(posedge clk) if (rst) s<=0; else begin s<=m[a]; m[a]<=d; end logic [7:0] hold; always_latch if (!clk) hold=s^d; assign q=hold; endmodule

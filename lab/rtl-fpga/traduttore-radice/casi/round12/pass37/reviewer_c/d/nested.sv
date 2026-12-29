@@ -1,0 +1,5 @@
+module nested #(parameter int N=4) (input logic clk, rst_n, input logic v, input logic [1:0] i, input logic [2:0] f, input logic [31:0] d, output logic [31:0] o, output logic [N-1:0] any);
+ typedef struct packed {logic [1:0] st; logic [2:0][7:0] b; logic [4:0] c;} s_t; typedef struct packed {logic en; s_t [1:0] ch; logic [3:0] tag;} g_t; g_t [N-1:0] r, n;
+ always_comb begin n = r; if (v) unique case (f) 0: n[i].ch[d[0]].b[d[2:1]] = d[15:8]; 1: n[i].ch[d[0]] = '{st: d[2:1], default: '1}; 2: n[i].en = ~n[i].en; 3: n[i].tag[d[1:0]] = d[7]; 4: for (int k=0;k<N;k++) n[k].ch[1].c = r[(k+1)%N].ch[0].c + 5'(k); 5: n[i] = r[~i]; 6: {n[i].tag, n[i].ch[0].st} = d[5:0]; default: n[i].ch[0].c -= d[4:0]; endcase end
+ always_ff @(posedge clk or negedge rst_n) if (!rst_n) for (int k=0;k<N;k++) r[k] <= '{en:1'b0, tag:4'(k), ch:'{default:'{st:2'd1, default:'0}}}; else r <= n;
+ assign o = {r[i].ch[f[0]].b, r[i].ch[f[0]].c, r[i].en, r[i].ch[f[1]].st}; always_comb foreach (any[k]) any[k] = |r[k].ch; endmodule

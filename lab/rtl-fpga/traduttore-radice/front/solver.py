@@ -308,7 +308,7 @@ class Limits(Formula):
         return functools.reduce(int.__or__, (under[i] for i in nodes), 0)
 
     def solve(self):
-        end = time.monotonic() + SECONDS; m = self.manager; solver, asks = new_solver(m), 0; self.most = EFFORTS[0]; count = [0]
+        end = time.process_time() + SECONDS; m = self.manager; solver, asks = new_solver(m), 0; self.most = EFFORTS[0]; count = [0]
         def enough(): count[0] += 1; return count[0] > self.most
         solver.configure_terminator(enough); rest = [m.mk_term(Kind.EQUAL, [self.term(a), self.term(b)]) for a, b in self.net.rests.items()]
         quiet = [self.asked(("is", x, 1 - v)) for x, v in self.net.levels]; no, yes = bitwuzla.Result.UNSAT, bitwuzla.Result.SAT
@@ -334,7 +334,7 @@ class Limits(Formula):
         self.shown = set()
         for turn, self.most in enumerate(EFFORTS):   # first all the ways, that cost less; the hard ones at the end, with what is left
             for n, (way, asked, bit) in enumerate(self.goals):
-                if self.effort <= 0 or time.monotonic() > end: break
+                if self.effort <= 0 or time.process_time() > end: break
                 if n not in known and n not in impossible and turn != 1 and not find(n, (*way, asked)) and bit is None:   # the way was only the first one
                     if way and find(n, (asked,)): self.goals[n] = (), asked, bit
                     else: impossible.add(n)

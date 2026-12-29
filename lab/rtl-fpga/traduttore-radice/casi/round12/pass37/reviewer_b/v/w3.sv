@@ -1,0 +1,1 @@
+module w3(input clk,input we,c,input [15:0] d,output logic [15:0] q); logic en,l; always_comb begin en=0; if(c) en=we; end always_latch if(!clk) l=en; wire g=clk&l; always_ff @(posedge g) q<=d; endmodule

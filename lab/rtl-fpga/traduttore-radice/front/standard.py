@@ -2266,19 +2266,30 @@ def fallen(t):
             if n["type"] in ("SELBIT", "SELPLUS", "SELMINUS") and n.get("bitp"): sources.setdefault((m.get("name"), n["loc"]), []).append(n)
         for m in modules(t.wide.root):
             taken = [x for x in walk(m) if x["type"] in ("SEL", "ARRAYSEL")]; cut_ = {id(y) for x in taken for y in path_of(x["bitp"][0] if x["type"] == "ARRAYSEL" else x["lsbp"][0]) if y["loc"] == x["loc"]}   # Verilator's own cuts of a position
-            taken = [x for x in taken if id(x) not in cut_]; copies, seen = collections.Counter(x["loc"] for x in taken), collections.Counter(); living = {id(x) for x in alive(t.wide, m)}
+            taken = [x for x in taken if id(x) not in cut_]; guards = guarded(m); copies, seen = collections.Counter(x["loc"] for x in taken), collections.Counter(); living = {id(x) for x in alive(t.wide, m)}
             for x in taken:
                 if not (there := sources.get((m.get("name"), x["loc"]))): continue
                 turn = seen[x["loc"]]; seen[x["loc"]] += 1; k = x["bitp"][0] if x["type"] == "ARRAYSEL" else x["lsbp"][0]
                 if k["type"] == "CONST" or id(x) not in living: continue
                 there = there[turn:turn + 1] if len(there) == copies[x["loc"]] else list({written_as(y): y for y in there}.values())   # each round of a `generate for` has its own numbers
-                key = x["type"], x["loc"], written_as(k), x["fromp"][0].get("dtypep"), x.get("dtypep"), written_as(there[0]) if len(there) == 1 else None
-                if key not in kept: kept[key] = found = next((y for y in (falls(t.wide, positive, x, y, moved, numbers.get(m.get("name"), {}), budget, len(there) == 1) for y in there) if y is not None), None)
+                key = x["type"], x["loc"], written_as(k), x["fromp"][0].get("dtypep"), x.get("dtypep"), written_as(there[0]) if len(there) == 1 else None, tuple((written_as(c), yes) for c, yes in guards.get(id(x), ()))
+                if key not in kept: kept[key] = found = next((y for y in (falls(t.wide, positive, x, y, moved, numbers.get(m.get("name"), {}), budget, len(there) == 1, guards.get(id(x), ())) for y in there) if y is not None), None)
                 elif (found := kept[key]) is not None: found = found[0], found[1] and path_of(k)
                 if found is None: continue
                 t.falls.append((x, found[0]))
                 for n in found[1]: t.fell[id(n)] = found[0]
     return t.falls
+
+
+def guarded(root):
+    """{id of a selection: [(condition of a `? :` that it is a side of, whether it is the side of the true one)]}"""
+    out, todo = {}, [(root, ())]
+    while todo:
+        n, above = todo.pop()
+        if above and n["type"] in ("SEL", "ARRAYSEL"): out[id(n)] = above
+        for k, v in n.items():
+            if isinstance(v, list): here = (*above, (n["condp"][0], k == "thenp")) if n["type"] == "COND" and k in ("thenp", "elsep") else above; todo += [(x, here) for x in v if isinstance(x, dict) and "type" in x]
+    return out
 
 
 def turned_wide(t, every, note):
@@ -2334,6 +2345,14 @@ def intact(t, place, here):
     left = {x["type"] for x in walk(here)}; return not any(scaled(t.wide, y[0]) for y in cuts(t).get(place, ())) and all({x["type"] for x in walk(y[0])} - PLAIN <= left for y in cuts(t).get(place, ()))
 
 
+def constant_element(t, n):
+    """the number, in the tree, that an element of a parameter is, or None"""
+    d = t.at.get(n["fromp"][0].get("varp"), {}); a = t.struct(t.at.get(d.get("dtypep"), {})); x = (d.get("valuep") or [{}])[0]; k = number(n["bitp"][0])
+    if not d.get("isParam") or k is None or a.get("type") != "UNPACKARRAYDTYPE" or x.get("type") not in ("CONSARRAY", "INITARRAY"): return None
+    k -= min(map(int, a["declRange"][1:-1].split(":"))); size = t.shape(a["addr"]).dims[0]; found = {int(i.get("index", 0)): i["valuep"][0] for i in x.get("itemsp", x.get("initsp", []))}.get(k, (x.get("defaultp") or [None])[0]) if 0 <= k < size else None
+    return found if found and found["type"] == "CONST" else None
+
+
 def span(t, n, leaf):
     """the smallest and the largest value that an expression of the tree t may have; leaf: the same for a variable, or None"""
     shape = t.shape(n.get("dtypep")); w = shape.width if shape else 64; signed = not own_cut(t, n) and t.struct(t.at.get(n.get("dtypep"), {})).get("signed", False) or "'s" in n.get("name", "") or "?s" in n.get("name", "")
@@ -2342,6 +2361,7 @@ def span(t, n, leaf):
         x = number(n)
         if x is None: return whole
         x -= x >> w - 1 << w if signed else 0; return x, x
+    if op == "ARRAYSEL" and shape and not shape.dims and (x := constant_element(t, n)): return span(t, x, leaf)
     if shape is None or shape.dims or op == "ARRAYSEL": return whole   # an element of an array, not a number made of numbers
     if op == "VARREF":
         d = t.at.get(n.get("varp"), {}); given = (d.get("valuep") or [{}])[0] if d.get("isParam") else {}
@@ -2353,10 +2373,12 @@ def span(t, n, leaf):
         if low == high and many * each == w: x = sum((low & ones(each)) << each * k for k in range(many)); x -= x >> w - 1 << w if signed else 0; return x, x
         if many > 1: return whole
         return (low, high) if not positive(t, n["srcp"][0]) and high <= whole[1] else whole
-    inside = [with_sign(t, n[k][0], span(t, n[k][0], leaf)) if k in ("lhsp", "rhsp") and op in WITH_SIGN else span(t, n[k][0], leaf) for k in ("condp", "lhsp", "rhsp", "fromp", "thenp", "elsep") if n.get(k)]; chosen = inside.pop(0) if n.get("condp") else (0, 1)
+    known = lambda k: leaf if op != "COND" or k == "condp" else narrowed(t, n["condp"][0], leaf, k == "thenp")   # noqa: E731
+    inside = [with_sign(t, n[k][0], span(t, n[k][0], leaf)) if k in ("lhsp", "rhsp") and op in WITH_SIGN else span(t, n[k][0], known(k)) for k in ("condp", "lhsp", "rhsp", "fromp", "thenp", "elsep") if n.get(k)]; chosen = inside.pop(0) if n.get("condp") else (0, 1)
     if not inside: return whole
     a, b = inside[0][0], inside[0][1]; c, d = inside[1] if len(inside) > 1 else (0, 0); low, high = whole
     if op == "ADD": low, high = a + c, b + d
+    elif op == "CLOG2" and a >= 0: low, high = (max(x - 1, 0).bit_length() for x in (a, b))
     elif op == "SUB": low, high = a - d, b - c
     elif op in ("MUL", "MULS"): low, high = min(a * c, a * d, b * c, b * d), max(a * c, a * d, b * c, b * d)
     elif op == "EXTEND" and a < 0: return whole   # zeros in front of a negative number
@@ -2382,6 +2404,33 @@ def span(t, n, leaf):
         elif op == "CONCAT": m = t.shape(n["rhsp"][0]["dtypep"]).width; low, high = a << m | c, b << m | d
     if low == high and shape and not whole[0] <= low <= whole[1] and op in ("ADD", "SUB", "MUL", "MULS", "NEGATE", "SHIFTL"): low &= ones(w); low = high = low - (low >> w - 1 << w if signed else 0)   # a number, without the bits that come out
     return (low, high) if whole[0] <= low and high <= whole[1] else whole
+
+
+MIRROR = {"LT": "GT", "GT": "LT", "LTE": "GTE", "GTE": "LTE", "EQ": "EQ"}
+OPPOSITE = {"LT": "GTE", "GTE": "LT", "GT": "LTE", "LTE": "GT"}
+
+
+def narrowed(t, n, leaf, yes):
+    """what `leaf` says of the variables where the condition n is true (yes) or false: `i < 4 ? i : 0` never takes a larger i"""
+    ends, todo = {}, [(n, yes)]
+    while todo:
+        x, yes = todo.pop(); op = x["type"]
+        if op in ("LOGNOT", "NOT") and width(t, x) == 1: todo.append((x["lhsp"][0], not yes)); continue
+        if op in ("LOGAND", "AND") and yes and width(t, x) == 1 or op in ("LOGOR", "OR") and not yes and width(t, x) == 1: todo += [(x[k][0], yes) for k in ("lhsp", "rhsp")]; continue
+        sign = op.endswith("S") and op[:-1] in MIRROR; op = op[:-1] if sign else op
+        for a, b, way in (("lhsp", "rhsp", op), ("rhsp", "lhsp", MIRROR.get(op))) if op in MIRROR else ():
+            v, way = x[a][0], way if yes else OPPOSITE.get(way)
+            while v["type"] in ("EXTEND", "EXTENDS"): v = v["lhsp"][0]
+            if v["type"] != "VARREF" or way is None or not (s := t.shape(v.get("dtypep"))) or s.dims or positive(t, v): continue   # one with a sign may be less than 0
+            low, high = span(t, x[b][0], leaf); old = ends.get(v.get("varp"), (0, 1 << 64))
+            if low >= 0: ends[v.get("varp")] = max(old[0], low + (way == "GT") if way in ("GT", "GTE", "EQ") else 0), min(old[1], high - (way == "LT") if way in ("LT", "LTE", "EQ") else 1 << 64)
+    if not ends: return leaf
+
+    def inside(y, w, signed):
+        found = leaf(y, w, signed)
+        if y.get("varp") not in ends or y["type"] != "VARREF": return found
+        a, b = found or (t.turns or {}).get(id(y), (0, (1 << w) - 1)); low, high = ends[y["varp"]]; a, b = max(a, low), min(b, high); return (a, b) if a <= b else found   # never here: any answer is right
+    return inside
 
 
 def own_cut(t, n):

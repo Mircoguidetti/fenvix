@@ -1,0 +1,16 @@
+(* CORE_GENERATION_INFO="x" *)
+module hls (ap_clk, ap_rst_n, ap_start, ap_done, ap_idle, ap_ready, n, x_address0, x_ce0, x_q0, y_address0, y_ce0, y_we0, y_d0, ap_return);
+parameter ap_ST_fsm_state1 = 4'd1; parameter ap_ST_fsm_pp0_stage0 = 4'd2; parameter ap_ST_fsm_state5 = 4'd4; parameter ap_const_lv32_1 = 32'd1;
+input ap_clk; input ap_rst_n; input ap_start; output ap_done; output ap_idle; output ap_ready; input [31:0] n; output [5:0] x_address0; output x_ce0; input [15:0] x_q0; output [5:0] y_address0; output y_ce0; output y_we0; output [15:0] y_d0; output [31:0] ap_return;
+reg ap_done; reg ap_idle; reg x_ce0; reg y_ce0; reg y_we0; reg ap_rst_n_inv; (* fsm_encoding = "none" *) reg [3:0] ap_CS_fsm; wire ap_CS_fsm_state1; wire ap_CS_fsm_pp0; reg [30:0] i_reg_90; reg [30:0] i_reg_90_pp0_iter1_reg; reg [31:0] acc_reg; reg [0:0] icmp_reg; reg ap_enable_reg_pp0_iter0, ap_enable_reg_pp0_iter1, ap_enable_reg_pp0_iter2; reg signed [31:0] mul_reg; reg [3:0] ap_NS_fsm; wire [0:0] icmp_fu; wire signed [15:0] tmp; reg [5:0] ad2;
+initial begin #0 ap_CS_fsm = 4'd1; #0 ap_enable_reg_pp0_iter0 = 1'b0; #0 ap_enable_reg_pp0_iter1 = 1'b0; #0 ap_enable_reg_pp0_iter2 = 1'b0; end
+always @ (posedge ap_clk) begin if (ap_rst_n_inv == 1'b1) begin ap_CS_fsm <= ap_ST_fsm_state1; end else begin ap_CS_fsm <= ap_NS_fsm; end end
+always @ (posedge ap_clk) begin if (ap_rst_n_inv == 1'b1) ap_enable_reg_pp0_iter0 <= 1'b0; else begin if ((1'b1 == ap_CS_fsm_pp0) & (icmp_fu == 1'd0)) ap_enable_reg_pp0_iter0 <= 1'b0; else if ((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1)) ap_enable_reg_pp0_iter0 <= 1'b1; end end
+always @ (posedge ap_clk) begin if (ap_rst_n_inv) begin ap_enable_reg_pp0_iter1 <= 0; ap_enable_reg_pp0_iter2 <= 0; end else begin ap_enable_reg_pp0_iter1 <= ap_enable_reg_pp0_iter0; ap_enable_reg_pp0_iter2 <= ap_enable_reg_pp0_iter1 & icmp_reg; end end
+always @ (posedge ap_clk) begin if ((1'b1 == ap_CS_fsm_state1) & ap_start) begin i_reg_90 <= 31'd0; acc_reg <= 0; end else begin if (ap_enable_reg_pp0_iter0 & icmp_fu[0]) i_reg_90 <= i_reg_90 + 31'd1; if (ap_enable_reg_pp0_iter2) acc_reg <= $signed(acc_reg) + $signed(mul_reg); end end
+always @ (posedge ap_clk) begin icmp_reg <= icmp_fu; i_reg_90_pp0_iter1_reg <= i_reg_90; ad2 <= i_reg_90_pp0_iter1_reg[5:0]; mul_reg <= $signed(tmp) * $signed(tmp); end
+always @ (*) begin if ((1'b1 == ap_CS_fsm[2])) ap_done = 1'b1; else ap_done = 1'b0; end always @ (*) begin ap_idle = (ap_start == 1'b0) & ap_CS_fsm_state1; x_ce0 = ap_enable_reg_pp0_iter0; y_ce0 = ap_enable_reg_pp0_iter2; y_we0 = ap_enable_reg_pp0_iter2; end
+always @ (*) begin case (ap_CS_fsm) ap_ST_fsm_state1 : begin if (ap_start) ap_NS_fsm = ap_ST_fsm_pp0_stage0; else ap_NS_fsm = ap_ST_fsm_state1; end ap_ST_fsm_pp0_stage0 : if (~ap_enable_reg_pp0_iter0 & ~ap_enable_reg_pp0_iter1) ap_NS_fsm = ap_ST_fsm_state5; else ap_NS_fsm = ap_ST_fsm_pp0_stage0; ap_ST_fsm_state5 : ap_NS_fsm = ap_ST_fsm_state1; default : ap_NS_fsm = 'bx; endcase end
+always @ (*) ap_rst_n_inv = ~ap_rst_n;
+assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0]; assign ap_CS_fsm_pp0 = ap_CS_fsm[32'd1]; assign icmp_fu = (($signed({{1'b0},{i_reg_90}}) < $signed(n)) ? 1'b1 : 1'b0); assign ap_ready = ap_done; assign x_address0 = i_reg_90[5:0]; assign y_address0 = ad2; assign tmp = x_q0; assign y_d0 = mul_reg[23:8]; assign ap_return = acc_reg;
+endmodule

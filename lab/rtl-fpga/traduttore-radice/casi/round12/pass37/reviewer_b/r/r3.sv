@@ -1,0 +1,9 @@
+module fifo_v3 #(parameter bit FALL_THROUGH=0,parameter int unsigned DATA_WIDTH=32,DEPTH=8,parameter type dtype=logic[DATA_WIDTH-1:0],parameter int unsigned ADDR_DEPTH=(DEPTH>1)?$clog2(DEPTH):1)(input logic clk_i,rst_ni,flush_i,testmode_i,output logic full_o,empty_o,output logic[ADDR_DEPTH-1:0] usage_o,input dtype data_i,input logic push_i,output dtype data_o,input logic pop_i);
+ localparam int unsigned FifoDepth=(DEPTH>0)?DEPTH:1; logic gate_clock; logic[ADDR_DEPTH-1:0] rp_n,rp_q,wp_n,wp_q; logic[ADDR_DEPTH:0] sc_n,sc_q; dtype[FifoDepth-1:0] mem_n,mem_q; assign usage_o=sc_q[ADDR_DEPTH-1:0];
+ assign full_o=(sc_q==FifoDepth[ADDR_DEPTH:0]); assign empty_o=(sc_q==0)&~(FALL_THROUGH&push_i);
+ always_comb begin:rw rp_n=rp_q; wp_n=wp_q; sc_n=sc_q; data_o=(DEPTH==0)?data_i:mem_q[rp_q]; mem_n=mem_q; gate_clock=1'b1; if(push_i&&~full_o) begin mem_n[wp_q]=data_i; gate_clock=1'b0; if(wp_q==FifoDepth[ADDR_DEPTH-1:0]-1) wp_n='0; else wp_n=wp_q+1; sc_n=sc_q+1; end
+  if(pop_i&&~empty_o) begin if(rp_n==FifoDepth[ADDR_DEPTH-1:0]-1) rp_n='0; else rp_n=rp_q+1; sc_n=sc_q-1; end if(push_i&&pop_i&&~full_o&&~empty_o) sc_n=sc_q; if(FALL_THROUGH&&(sc_q==0)&&push_i) begin data_o=data_i; if(pop_i) begin sc_n=sc_q; rp_n=rp_q; wp_n=wp_q; end end end
+ always_ff @(posedge clk_i or negedge rst_ni) if(~rst_ni) begin rp_q<='0; wp_q<='0; sc_q<='0; end else if(flush_i) begin rp_q<='0; wp_q<='0; sc_q<='0; end else begin rp_q<=rp_n; wp_q<=wp_n; sc_q<=sc_n; end
+ always_ff @(posedge clk_i or negedge rst_ni) if(~rst_ni) mem_q<={FifoDepth{dtype'('0)}}; else if(!gate_clock) mem_q<=mem_n;
+endmodule
+module r3(input clk,rn,fl,input [15:0] d,input pu,po,output f,e,f2,e2,output [2:0] u,output [15:0] q,output [15:0] q2,output [2:0] u2); fifo_v3 #(.DATA_WIDTH(16)) a(clk,rn,fl,1'b0,f,e,u,d,pu,q,po); fifo_v3 #(.FALL_THROUGH(1),.DEPTH(5),.dtype(logic [15:0])) b(clk,rn,fl,1'b0,f2,e2,u2,q,~e,q2,po); endmodule

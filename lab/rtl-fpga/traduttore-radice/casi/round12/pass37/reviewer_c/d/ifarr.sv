@@ -1,0 +1,6 @@
+package pp; typedef struct packed {logic v; logic [3:0] id; logic [15:0] d;} t; endpackage
+interface bus_if #(parameter type T=logic) (); T p; logic r; function automatic logic fire(); return p.v & r; endfunction modport i(input p, output r, import fire); modport o(output p, input r); endinterface
+module arb #(parameter int N=3) (input logic clk, rst_n, bus_if.i in [N], bus_if.o out); import pp::*; t [N-1:0] p; logic [N-1:0] r; logic [$clog2(N)-1:0] sel, last; for (genvar k=0;k<N;k++) begin assign p[k]=in[k].p; assign in[k].r = r[k]; end
+ always_comb begin sel = last; for (int k=N-1;k>=0;k--) if (p[(int'(last)+k)%N].v) sel = ($bits(sel))'((int'(last)+k)%N); r='0; r[sel] = out.r; out.p = p[sel]; end
+ always_ff @(posedge clk or negedge rst_n) if (!rst_n) last<='0; else if (out.p.v & out.r) last <= sel == N-1 ? '0 : sel+1'b1; endmodule
+module ifarr import pp::*; (input logic clk, rst_n, input t [2:0][2:0] i, output logic [2:0][2:0] r, output t [2:0] o, input logic [2:0] ordy); for (genvar g=0;g<3;g++) begin : q bus_if #(t) a [3](); bus_if #(t) b(); for (genvar k=0;k<3;k++) begin assign a[k].p=i[g][k]; assign r[g][k]=a[k].fire(); end arb #(3) u(.clk, .rst_n, .in(a), .out(b)); assign o[g]=b.p; assign b.r=ordy[g]; end endmodule

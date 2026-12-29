@@ -726,6 +726,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
     still = [n for _, n, _ in fnx.ingressi if n in ref.clocks]   # clocks that the translation does not need: they go on with their period, never at random
     scenes = [({}, False), *ref.limits.ticks(ticks if ticks < 100 else 1 << 30)] if seed == LIMITS and ref.limits else []   # few ticks: a large memory
     if seed == LIMITS: ticks = len(scenes) if len(scenes) > 1 else 0
+    follow_clock = {x for v in net.clock_outputs for x in ports(net.outputs[v], net.shape(v))}   # only the clock: ours is worth the level before the edge, always
     ours = Side(ref, net, fnx, lowered); second = Side(ref, *junk, lowered) if junk else None; twins = [Side(ref, *free, lowered) for _ in range(TWINS)] if free else []; other = random.Random(seed + 1); loose = {}
 
     def given(k):
@@ -798,10 +799,13 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
             if exact and any(new[v][j] != old[v][j] for v in new if v not in net.memory_ids for j in range(len(new[v])) if (v, j) not in net.state_ids and (v, j) not in net.views):
                 ref.write_state({v: old[v] if v in net.latches or v not in net.memory_ids and not any((v, j) in net.state_ids for j in range(len(x))) else x for v, x in asked.items()}); new = ref.read_state()   # something that never changes has changed: a latch had a value that it cannot have, and a clock made of it has moved
             for side in (ours, second) if second else (ours,): side.align(new)
-        for u in range(last + 1, t):
-            if edges(ref.clocks, u) & used: out.append((k, "clock", f"tick {u}", 0, 1)); return out
-            ref.send(**{n: level(p, f, u) for n, (p, f) in ref.clocks.items()})
-        x = x if scenes else given(k); ref.send(**x); seen(k, x); found = outputs(x); ours.v2.i.fronte()
+        found = []
+        for u in range(last, t):   # the edges where our circuit has nothing to do, with the inputs of the tick before. If the translation has lost what an output does with the level of a clock, this is the only place where it is seen; not in every tick, because it costs as much as the rest
+            if u > last:
+                if edges(ref.clocks, u) & used: out.append((k, "clock", f"tick {u}", 0, 1)); return out
+                ref.send(**{n: level(p, f, u) for n, (p, f) in ref.clocks.items()})
+            if k and not twins and (k < 12 or k % 4 == 0) and (u == last or edges(ref.clocks, u)): found += [y for y in outputs({n: ref.now[n] for _, n, _ in fnx.ingressi}) if y not in found and y[1] not in follow_clock]
+        x = x if scenes else given(k); ref.send(**x); seen(k, x); found += [y for y in outputs(x) if y not in found]; ours.v2.i.fronte()
         ref.send(**{n: level(p, f, t) for n, (p, f) in ref.clocks.items()}); last = t
         more, theirs = state(k); report(k, x, found + more, theirs)
     return out

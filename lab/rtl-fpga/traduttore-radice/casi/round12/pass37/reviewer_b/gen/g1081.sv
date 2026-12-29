@@ -1,0 +1,9 @@
+module g1081(input clk,rst,input [7:0] a,b,c,input [7:0] d,e,input w1,w2,output logic [7:0] q1,q2,q3,output logic [31:0] f,g,output logic [15:0] h);
+ logic [7:0] t[5][4:0]; logic [7:0] u[5][4:0]; logic [7:0] n[5][4:0];
+ always_comb begin for(int x0=0;x0<5;x0++) for(int x1=0;x1<5;x1++) n[x0][x1]=t[x0][x1]; for(int i0=2;i0>=0;i0--) if(c[6]) n[i0][((3'(a[3+:3]+1))%5)][7:6]=t[i0%5][((3'(b[5+:3]+1))<5?(3'(b[5+:3]+1)):3'd0)]^d; else n[0][(((c[0]?3'd2:3'd3))%5)][c[0+:3]]=u[2-i0][((b[0+:3]^3'd1)%5)]; for(int i0=0;i0<2;i0++) n[4][(({c[0+:2],1'b1})%5)][0+:4]=t[1-i0][1]; if(b[6]) if(a[0]) n[((b[2+:3])<5?(b[2+:3]):3'd0)][(((c[0]?3'd4:3'd1))<5?((c[0]?3'd4:3'd1)):3'd0)][c[0+:3]]=t[((3'(a[0+:3]+1))%5)][1];  else case(b[0+:2]) 0: n[0][((c[0+:3])<5?(c[0+:3]):3'd0)][3:0]=u[(((a[0]?3'd2:3'd1))%5)][((3'(a[1+:3]+1))<5?(3'(a[1+:3]+1)):3'd0)]; 2: n[((3'(b[3+:3]+1))<5?(3'(b[3+:3]+1)):3'd0)][((b[0+:3])<5?(b[0+:3]):3'd0)]=d; default: n[((a[1+:3])%5)][(((b[0]?3'd4:3'd3))<5?((b[0]?3'd4:3'd3)):3'd0)][3+:4]=u[((b[1+:3])%5)][((b[4+:3])<5?(b[4+:3]):3'd0)]^d; endcase end
+ for(genvar G=0;G<5;G++) always_ff @(posedge clk) if(w1) t[((a[0+:3])<5?(a[0+:3]):3'd0)][G]<=n[((a[0+:3])<5?(a[0+:3]):3'd0)][(G+1)%5];
+ always_ff @(posedge clk) if(w2) u[((b[0+:3])<5?(b[0+:3]):3'd0)][0]<=d;
+ always_ff @(posedge clk) begin q1<=t[3][(({b[2+:2],1'b0})%5)]; q2<=u[((a[5+:3])%5)][((b[1+:3])<5?(b[1+:3]):3'd0)]^n[4][((b[5+:3])<5?(b[5+:3]):3'd0)]; end assign q3=n[((c[3+:3])%5)][3];
+ always_comb begin f=g; for(int i=0;i<4;i++) f[(b[1:0]^2'(i))*8+:8]=f[i*8+:8]+8'(i); f[5'(c%32)]=f[17]; if(a[0]) f[8+:1]=a; else f[21+:1]=c; for(int i=3;i>=0;i--) f[i*8+:8]=f[24-i*8+:8]^a; for(int i=0;i<16;i++) f[i*2+:2]=d>>i; h='0; for(int i=0;i<16;i++) h[15-i]=f[i]; end
+ always_ff @(posedge clk) if(w1) g<=f; else for(int i=0;i<4;i++) g[(3-i)*8+:4]<=g[(i+1)%4*8+:4]+d;
+endmodule

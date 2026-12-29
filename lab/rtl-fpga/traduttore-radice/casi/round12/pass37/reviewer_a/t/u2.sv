@@ -1,0 +1,2 @@
+module u2 #(parameter P=64)(input logic clk, input logic [P-1:0][P-1:0] rq, input logic [P-1:0][31:0] d, output logic [P-1:0][31:0] q, output logic [P-1:0][P-1:0] g);
+ logic [P-1:0][5:0] pt; for (genvar o=0;o<P;o++) begin logic [2*P-1:0] dr,dg; assign dr={rq[o],rq[o]}; assign dg=dr&~(dr-(2*P)'(64'd1<<pt[o])); assign g[o]=dg[P-1:0]|dg[2*P-1:P]; always_comb begin q[o]='0; for (int i=0;i<P;i++) if (g[o][i]) q[o]|=d[i]; end always_ff @(posedge clk) for (int i=0;i<P;i++) if (g[o][i]) pt[o]<=6'(i+1); end endmodule

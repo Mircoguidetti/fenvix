@@ -1,0 +1,3 @@
+module mac(input logic clk, input logic signed [7:0] a,b, input logic signed [23:0] c, output logic signed [23:0] o, output logic signed [7:0] ao); always_ff @(posedge clk) begin o<=c+a*b; ao<=a; end endmodule
+module u3_12 #(parameter N=12)(input logic clk, input logic wl, input logic signed [N-1:0][7:0] a,w, output logic signed [N-1:0][23:0] o);
+ logic signed [7:0] h[N][N+1], k[N+1][N]; logic signed [23:0] v[N+1][N]; for (genvar i=0;i<N;i++) begin assign h[i][0]=a[i]; assign v[0][i]='0; assign k[0][i]=w[i]; assign o[i]=v[N][i]; for (genvar j=0;j<N;j++) begin always_ff @(posedge clk) if (wl) k[i+1][j]<=k[i][j]; mac m(clk,h[i][j],k[i+1][j],v[i][j],v[i+1][j],h[i][j+1]); end end endmodule

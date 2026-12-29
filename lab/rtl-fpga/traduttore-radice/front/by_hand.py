@@ -159,7 +159,22 @@ def closed_by_the_clock(fnx, times=16000):
     return times, bad, 0
 
 
-CASES = {"round12/pass35/own/case_424550211.sv": (stream_and_power, "register", "o"), "round12/pass34/run37/f414910320.sv": (closed_by_the_clock, "whole", "y"),
+def closed_by_what_it_reads(fnx, times=16000):
+    """case_454910391, all of it: `e1 = g & l0 != 0` closes the latch l1 in the same moment when l0, that l1 reads, goes to 0. As ours: first the wire, then the latch, that keeps what it had. Another order lets the new l0 in first,
+    and the standard lets it: Icarus does so, and Verilator too, but not always, because the wire and the latch are in one variable (there is a note for both)"""
+    bad = 0
+    for seed in range(times // 400):
+        r = random.Random(seed); ours = Interprete2(fnx); s = {"l0": 0, "l1": 0, "e1": 0}
+        for k in range(400):
+            clk, a, g, d = k % 2, r.getrandbits(1), r.getrandbits(1), r.getrandbits(8)
+            for level in (clk, 1 - clk):
+                e0 = 1 - level | g; s["l0"] = (a ^ d) & 15 if e0 else s["l0"]; s["e1"] = int(g and s["l0"] != 0); s["l1"] = (d ^ s["l0"]) & 15 if s["e1"] else s["l1"]
+                if level == clk: ours.imposta({"a": a, "g": g, "d": d}); out = ours.valuta(); s1 = s["l1"] << 6 | s["e1"] << 5 | s["l0"] << 1 | e0; bad += out["y"] != (s["l0"] << 5 | e0 << 4 | s["l1"]) << 20 | s1 << 10 | s1
+            ours.fronte()
+    return times, bad, 0
+
+
+CASES = {"round12/pass35/own/case_424550211.sv": (stream_and_power, "register", "o"), "round12/pass34/run37/f414910320.sv": (closed_by_the_clock, "whole", "y"), "round12/pass37/run40/f454910391.sv": (closed_by_what_it_reads, "whole", "y"),
          "round12/pass31/reviewer_c/txt/late_l2.sv": (lambda a: 3, "output", "y"),   # `assign w = a & !a; initial g = 2; always @(w) g = 3;`: w gets its value after the `initial`. Icarus runs them the other way round, and the standard lets it
          "round12/pass16/reviewer_c/findings/q8.sv": (lambda x: 1 << 31, "output", "o"), "round12/run12/case_268502200.sv": (case_268502200, "output", "o1"), "round12/run12/case_268500427.sv": (case_268500427, "register", "o1"),
          "round12/run12/case_268502029.sv": (case_268502029, "register", "o0"), "round12/run13/case_271003368.sv": (case_271003368, "register", "o2"),
@@ -179,7 +194,7 @@ CASES = {"round12/pass35/own/case_424550211.sv": (stream_and_power, "register", 
 
 def different(name, wanted):
     """wanted: the output or the register. Gives back (how many times the value has been worked out, how many of our values are not that one, how many of those of Verilator without optimizations)"""
-    work, kind, _ = CASES[name]; names = work.__code__.co_varnames[:work.__code__.co_argcount]; path = os.path.abspath(os.path.join(HERE, "..", "casi", name)); top = os.path.splitext(os.path.basename(name))[0].replace("s_wide", "case_").replace("f414", "case_414")
+    work, kind, _ = CASES[name]; names = work.__code__.co_varnames[:work.__code__.co_argcount]; path = os.path.abspath(os.path.join(HERE, "..", "casi", name)); top = os.path.splitext(os.path.basename(name))[0].replace("s_wide", "case_").replace("f4", "case_4")
     folders = [tempfile.mkdtemp(prefix="hand_") for _ in range(2)]
     try:
         tree.verilator([path], top, folders[0]); t = tree.load(folders[0], ([path], top, ())); clocks = check.periods(netlist.clocks_of(t)[0])[0]; fnx, net = netlist.translate(t, clocks)

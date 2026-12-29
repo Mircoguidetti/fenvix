@@ -1,0 +1,1 @@
+module w4(input clk,rst,input [3:0] c,input [15:0] d,output logic [15:0] q); logic en,l; logic [1:0] s; always_comb begin en=1'b0; case(s) 2'd1: en=c[0]; 2'd2: en=c[1]|c[2]; default:; endcase end always_ff @(posedge clk) if(rst) s<=0; else s<=s+c[3]; always_latch if(!clk) l=en; wire g=clk&l; always_ff @(posedge g) q<=d; endmodule
