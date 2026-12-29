@@ -1,0 +1,1 @@
+module t #(parameter W=8, parameter [W-1:0] R = {W{1'b1}} << 2, parameter signed S = -3)(input logic signed [W-1:0] a, output logic y, output logic [W-1:0] z); assign y = a > S; assign z = a ^ R; endmodule

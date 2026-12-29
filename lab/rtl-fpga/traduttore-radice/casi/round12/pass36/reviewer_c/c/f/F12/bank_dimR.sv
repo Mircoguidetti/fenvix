@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [1:0] we, input logic [1:0][2:0] wa, input logic [2:0] ra, input logic [1:0][7:0] d, output logic [7:0] q); logic [7:0] b [8][2]; always_ff @(posedge clk) if (we[0]) b[wa[0]][0] <= d[0]; always_ff @(posedge clk) if (we[1]) b[wa[1]][1] <= d[1]; assign q = b[ra][0] ^ b[ra][1]; endmodule

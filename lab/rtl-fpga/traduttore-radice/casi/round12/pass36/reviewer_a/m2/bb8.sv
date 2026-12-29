@@ -1,0 +1,1 @@
+module bb8(input logic clk, input logic [7:0] a, input logic s, output logic [7:0] q); generate if (1) begin:g logic [7:0] r; end endgenerate always_ff @(posedge clk) g.r<=a; assign q=s?g.r:'z; endmodule

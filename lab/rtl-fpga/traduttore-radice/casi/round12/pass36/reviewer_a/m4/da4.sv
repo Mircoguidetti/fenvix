@@ -1,0 +1,1 @@
+module da4(input logic clk, input logic signed [31:0] a, input logic signed [7:0] b, output logic signed [31:0] q, r, output logic signed [63:0] w); always_ff @(posedge clk) begin q <= a / b; r <= (a <<< b[4:0]) / b; w <= 64'(a) / b; end endmodule

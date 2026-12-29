@@ -1,0 +1,1 @@
+module ca6 #(parameter D=4,W=32)(input logic clk, en, input logic [W-1:0] d, output logic [W-1:0] q); logic [D-1:0][W-1:0] sr; always_ff @(posedge clk) if (en) begin sr[0]<=d; for (int i=1;i<D;i++) sr[i]<=sr[i-1]; end assign q=sr[D-1]; endmodule

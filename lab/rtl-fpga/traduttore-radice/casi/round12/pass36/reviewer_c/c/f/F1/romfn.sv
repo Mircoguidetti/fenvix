@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [9:0] a, output logic [17:0] q); typedef logic [17:0] tab_t [1024]; function automatic tab_t mk(); for (int i=0;i<1024;i++) mk[i] = 18'((i*i) >> 2); endfunction localparam tab_t T = mk(); always_ff @(posedge clk) q <= T[a]; endmodule

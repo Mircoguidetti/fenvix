@@ -1,0 +1,1 @@
+module ba8(input logic clk, input logic [7:0] a, output logic [7:0] q, output logic z); typedef enum {A,B,C} s; s st; always_ff @(posedge clk) begin case (st) A: if (a[0]) st<=st.next(); B: st<=C; default: st<=A; endcase q<=q+int'(st); end assign z = st==C; endmodule

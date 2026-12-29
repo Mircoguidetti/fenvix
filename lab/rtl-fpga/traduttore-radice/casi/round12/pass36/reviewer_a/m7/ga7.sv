@@ -1,0 +1,1 @@
+module ga7(input logic clk, input logic [2:0][1:0][7:0] a, input logic [1:0] i, output logic [15:0] q, output logic [47:0] f); always_ff @(posedge clk) begin q<=a[i]; f<=a; f[15:0]<={a[0][0],a[0][1]}; end endmodule

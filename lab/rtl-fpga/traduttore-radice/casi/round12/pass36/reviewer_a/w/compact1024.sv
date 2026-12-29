@@ -1,0 +1,1 @@
+module t #(parameter int N=1024)(input logic clk, input logic [N/8-1:0] v, input logic [N/8-1:0][7:0] d, output logic [N/8-1:0][7:0] q, output logic [15:0] n); logic [N/8-1:0][7:0] x; logic [15:0] k; always_comb begin x='0; k=0; for (int i=0;i<N/8;i++) if (v[i]) begin x[k[$clog2(N/8)-1:0]]=d[i]; k++; end end always_ff @(posedge clk) begin q<=x; n<=k; end endmodule

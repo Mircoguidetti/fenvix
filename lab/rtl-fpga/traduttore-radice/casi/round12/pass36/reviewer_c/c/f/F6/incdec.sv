@@ -1,0 +1,1 @@
+module t(input logic clk, rst, i, d, output logic [5:0] c, output logic hi, lo); always_ff @(posedge clk) if (rst) c <= 0; else c <= c + 6'(i) - 6'(d); assign hi = c >= 6'd48, lo = c inside {[0:3], 5}; endmodule

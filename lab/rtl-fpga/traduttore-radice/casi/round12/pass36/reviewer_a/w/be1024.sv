@@ -1,0 +1,1 @@
+module t #(parameter int N=1024)(input logic clk, we, input logic [N/8-1:0] be, input logic [7:0] w,r, input logic [N-1:0] d, output logic [N-1:0] q); logic [N-1:0] m[256]; always_ff @(posedge clk) begin for (int i=0;i<N/8;i++) if (we&be[i]) m[w][8*i+:8]<=d[8*i+:8]; q<=m[r]; end endmodule

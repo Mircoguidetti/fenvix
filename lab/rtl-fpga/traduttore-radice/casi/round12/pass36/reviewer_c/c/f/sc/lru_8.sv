@@ -1,0 +1,1 @@
+module t #(parameter N=8)(input logic clk, rst, v, input logic [$clog2(N)-1:0] a, output logic [N-1:0] o); logic [N-1:0][N-1:0] m; always_ff @(posedge clk) if (rst) m <= '0; else if (v) begin m[a] <= '1; for (int i=0;i<N;i++) m[i][a] <= 1'b0; end always_comb for (int i=0;i<N;i++) o[i] = m[i] == 0; endmodule

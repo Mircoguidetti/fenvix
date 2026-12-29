@@ -1,0 +1,1 @@
+module t #(parameter int D = 1)(input logic clk, input logic [7:0] d, output logic [7:0] q); logic [(D>1?$clog2(D):1)-1:0] p; logic [7:0] m [D]; always_ff @(posedge clk) begin m[p] <= d; p <= (p == D-1) ? '0 : p + 1; end assign q = m[p]; endmodule

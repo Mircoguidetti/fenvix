@@ -1,0 +1,1 @@
+module t #(parameter N=64)(input logic clk, we, input logic [$clog2(N)-1:0] wa, ra, input logic [N-1:0][7:0] d, output logic [N-1:0][7:0] q); logic [7:0] b [N][N]; for (genvar j=0;j<N;j++) begin always_ff @(posedge clk) if (we) b[wa][j] <= d[j]; assign q[j] = b[ra][j]; end endmodule

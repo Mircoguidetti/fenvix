@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [1:0] a, output logic [7:0] y); typedef enum logic [1:0] {A,B,C} e_t; localparam logic [7:0] T [e_t] = '{8'd1, 8'd2, 8'd3}; always_ff @(posedge clk) y <= a==A ? 1 : 2; endmodule

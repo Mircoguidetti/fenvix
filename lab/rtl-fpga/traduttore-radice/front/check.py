@@ -62,7 +62,7 @@ def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUN
         ports = {n.strip() for n, d in t.variables.values() if d.get("isPrimaryIO") and d.get("direction") == "INPUT"}; wrong = {*tried[0], *(resets or ())} - ports
         if wrong and clock is not None: return "stop", f"{', '.join(sorted(wrong))}: not an input of {top}"   # with a wrong name another translation would be tried
         for given in tried:
-            EARLIER[:] = results; results.append(compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil))
+            EARLIER[:] = results; results.append(compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil, len(tried)))
             if len(tried) > 1: results[-1] = results[-1][0], f"[{','.join(f'{n}={p}@{f}' for n, (p, f) in given.items())}] {results[-1][1]}"
             if results[-1][0] == "different": break
         return min(results, key=lambda x: ORDER.index(x[0]))   # the worst one
@@ -77,8 +77,8 @@ CUSTOMER, PUBLIC, PLAINEST = "", "only with public variables", "only with -O0"  
 DEEP = "a calculation too deep for this translator: thousands of steps, each one made from the one before"
 
 
-def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
-    """(outcome, details) with these clocks"""
+def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil, share=1):
+    """(outcome, details) with these clocks. share: how many patterns of the clocks there are, that divide the time of the proof"""
     made = {}
 
     def translation(junk, watch):
@@ -89,7 +89,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     except RecursionError: return "stop", DEEP
     limits = solver.Limits(net, net.asked(fnx)); runs = [(bench.LIMITS, True, False), *runs]; mistake = spoil(fnx) if spoil else ""; outside = {net.port(n): x for n, x in given.items()}   # also those that the translation has not kept as clocks
     ref = bench.Reference(folder, net, fnx, outside, CACHE, limits); resets = {net.port(n) for n in resets or ()}
-    if solver.available: limits.prove(proof.Proof(net, fnx, folder, outside))
+    if solver.available: limits.prove(proof.Proof(net, fnx, folder, outside, time.monotonic() + proof.SECONDS / share))
     if sum(m["profondita"] for m in fnx.mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
 
     unknown, where = set(), []   # names of the values that the C++ of the first model does not define; [(model, names of what is different there)]

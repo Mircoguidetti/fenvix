@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [1:0] we, input logic [2:0] wa, ra, input logic [1:0][7:0] d, output logic [1:0][7:0] q); logic [7:0] b [2][8]; for (genvar j=0;j<2;j++) begin : bank always_ff @(posedge clk) begin if (we[j]) b[j][wa] <= d[j]; q[j] <= b[j][ra]; end end endmodule

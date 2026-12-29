@@ -1,0 +1,1 @@
+module t #(parameter int N=2048)(input logic clk, input logic [N-1:0] a, input logic [11:0] s, input logic [1:0] m, output logic [N-1:0] q); always_ff @(posedge clk) case (m) 0: q<=a>>s; 1: q<=a<<s; 2: q<=$signed(a)>>>s; default: q<={a,a}>>s; endcase endmodule

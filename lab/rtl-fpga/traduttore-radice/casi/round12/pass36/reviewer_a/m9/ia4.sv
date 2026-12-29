@@ -1,0 +1,1 @@
+module ia4(input logic clk, input logic en, input logic [6:0] a, input logic [63:0] d, input logic [7:0] we, output logic [63:0] q); logic [7:0] m[128][8]; always_ff @(posedge clk) if (en) for (int b=0;b<8;b++) begin if (we[b]) m[a][b]<=d[8*b+:8]; q[8*b+:8]<=m[a][b]; end endmodule

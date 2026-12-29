@@ -1,0 +1,1 @@
+module ga4(input logic clk, input logic [7:0] a, output logic [7:0] q, output logic [3:0] w); logic [7:0] r; always_ff @(posedge clk) r<=a; always_comb begin q=r; for (int unsigned i=0; i<8; i+=2) {q[i+1],q[i]}={r[i],r[i+1]}; end assign w=4'({r[3:0]}+r[7:4]); endmodule

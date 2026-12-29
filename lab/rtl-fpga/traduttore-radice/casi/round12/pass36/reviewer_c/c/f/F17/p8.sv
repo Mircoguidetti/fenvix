@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] d, output logic [7:0] q); always_ff @(posedge clk) q <= d; property a; @(posedge clk) d != 3 |-> ##1 q != 3; endproperty assert property (a); cover property (@(posedge clk) d == 7 ##1 d == 8); endmodule

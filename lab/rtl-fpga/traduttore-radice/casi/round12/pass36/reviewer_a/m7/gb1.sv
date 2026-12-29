@@ -1,0 +1,1 @@
+module gb1(input logic clk, input logic [15:0] a, output logic [7:0] q); typedef enum logic [1:0] {R0,R1,R2} r_e; r_e m; assign m = r_e'(a[1:0]); always_ff @(posedge clk) begin if (m inside {R0,R2}) q<=a[15:8]; else q<=8'(a>>m); end endmodule

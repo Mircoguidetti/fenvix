@@ -1,0 +1,1 @@
+module bb1(input logic clk, input logic [63:0] a, output logic [6:0] n, output logic [5:0] f); function automatic logic [6:0] pc(input logic [63:0] x); return $countones(x); endfunction always_ff @(posedge clk) begin n<=pc(a); f<=0; for (int i=63;i>=0;i--) if (a[i]) f<=i; end endmodule

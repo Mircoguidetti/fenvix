@@ -1,0 +1,1 @@
+module t #(parameter N=4, W=128)(input logic clk, input logic [N-1:0][N-1:0] s, input logic [N-1:0][W-1:0] d, output logic [N-1:0][W-1:0] q); logic [N-1:0][W-1:0] t; always_comb begin t = '0; for (int o=0;o<N;o++) for (int i=0;i<N;i++) if (s[o][i]) t[o] |= d[i]; end always_ff @(posedge clk) q <= t; endmodule

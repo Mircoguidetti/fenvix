@@ -1,0 +1,1 @@
+module cb4(input logic clk, input logic [1023:0] line, input logic [5:0] off, input logic [15:0] wd, input logic we, output logic [15:0] rd, output logic [1023:0] nl); always_ff @(posedge clk) begin nl<=line; if (we) nl[off*16 +: 16]<=wd; rd<=line[off*16 +: 16]; end endmodule

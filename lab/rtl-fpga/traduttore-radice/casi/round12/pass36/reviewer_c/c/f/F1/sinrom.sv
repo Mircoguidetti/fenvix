@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] a, output logic signed [15:0] q); logic signed [15:0] m [256]; initial for (int i=0;i<256;i++) m[i] = $rtoi($sin(2.0*3.14159265*i/256.0)*32767.0); always_ff @(posedge clk) q <= m[a]; endmodule

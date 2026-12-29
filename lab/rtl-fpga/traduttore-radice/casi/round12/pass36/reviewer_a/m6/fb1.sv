@@ -1,0 +1,1 @@
+module fb1(input logic clk, input logic [3:0][0:7] v, input logic [1:0] i, input logic [2:0] j, output logic q, output logic [1:0] r, output logic [0:7] w); always_ff @(posedge clk) begin q<=v[i][j]; r<=v[i][j +: 2]; w[j -: 2]<=v[i][0:1]; end endmodule

@@ -1,0 +1,2 @@
+module lane(input logic clk, we, input logic [1:0] wa, input logic [7:0] d, output logic [7:0] b [4]); always_ff @(posedge clk) if (we) b[wa] <= d; endmodule
+module t(input logic clk, input logic [3:0] we, input logic [1:0] wa, ra, input logic [3:0][7:0] d, output logic [3:0][7:0] q); logic [7:0] b [4][4]; for (genvar j=0;j<4;j++) begin lane l(.clk, .we(we[j]), .wa, .d(d[j]), .b(b[j])); assign q[j] = b[j][ra]; end endmodule

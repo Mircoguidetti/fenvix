@@ -1,0 +1,1 @@
+module cb6(input logic clk, input logic [2:0] hot, input logic [2:0][15:0] d, output logic [15:0] q, p); always_comb begin unique case (1'b1) hot[0]: q=d[0]; hot[1]: q=d[1]; hot[2]: q=d[2]; default: q='0; endcase end always_ff @(posedge clk) p <= ({16{hot[0]}}&d[0])|({16{hot[1]}}&d[1])|({16{hot[2]}}&d[2]); endmodule

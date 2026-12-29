@@ -1,0 +1,1 @@
+module ab8(input logic clk, input logic [3:0] a, output logic [3:0] q); localparam logic [3:0] S [16] = '{4'hc,4'h5,4'h6,4'hb,4'h9,4'h0,4'ha,4'hd,4'h3,4'he,4'hf,4'h8,4'h4,4'h7,4'h1,4'h2}; always_ff @(posedge clk) q<=S[a^q]; endmodule

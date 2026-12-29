@@ -1,0 +1,1 @@
+module ga8(input logic clk, input logic [1:0] m, input logic [31:0] a, b, output logic [31:0] y); logic [32:0] c; logic [31:0] s; always_comb begin c[0]=m[0]; for (int i=0;i<32;i++) begin s[i]=a[i]^(b[i]^m[0])^c[i]; c[i+1]=(a[i]&(b[i]^m[0]))|(c[i]&(a[i]^b[i]^m[0])); end end always_ff @(posedge clk) y<=m[1]?s:{31'b0,c[32]}; endmodule

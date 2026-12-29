@@ -1,0 +1,1 @@
+module ac3(input logic clk, input logic [7:0] a, output logic [7:0] q); logic [4:0][7:0] st; always_comb st[0]=a; always_ff @(posedge clk) for (int i=0;i<4;i++) st[i+1]<=st[i]+i; assign q=st[4]; endmodule

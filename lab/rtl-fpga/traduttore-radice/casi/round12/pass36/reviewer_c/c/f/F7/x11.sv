@@ -1,0 +1,1 @@
+module t(input logic clk, rst, input logic p, input logic [7:0] d, output logic [2:0][7:0] w); logic [7:0] b [5]; logic [2:0] h; always_ff @(posedge clk) if (rst) h <= 0; else if (p) begin b[h] <= d; h <= (h + 1) % 5; end always_comb for (int i=0;i<3;i++) w[i] = b[(h + 5 - 1 - i) % 5]; endmodule

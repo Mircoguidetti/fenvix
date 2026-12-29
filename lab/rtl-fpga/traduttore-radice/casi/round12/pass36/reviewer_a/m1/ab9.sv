@@ -1,0 +1,1 @@
+module ab9(input logic clk, input logic [7:0] a, b, output logic [15:0] q); logic [15:0] pp[8]; for (genvar i=0;i<8;i++) assign pp[i]=b[i]?16'(a)<<i:'0; logic [15:0] t[3][4]; for (genvar i=0;i<4;i++) assign t[0][i]=pp[2*i]+pp[2*i+1]; for (genvar i=0;i<2;i++) assign t[1][i]=t[0][2*i]+t[0][2*i+1]; assign t[2][0]=t[1][0]+t[1][1]; always_ff @(posedge clk) q<=t[2][0]; endmodule

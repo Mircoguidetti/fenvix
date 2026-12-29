@@ -13,6 +13,7 @@ SUMS = {"ADD": "+", "SUB": "-", "MUL": "*", "AND": "&", "OR": "|", "XOR": "^"}
 BEYOND = {"FUNCREF", "METHODCALL", "ARRAYSEL"}   # their sign is the one of what they give
 EXHAUSTIVE, ENOUGH = 1 << 14, 1 << 20   # an index is tried with all its values when they are not more than these, until a circuit has tried so many of them: the copies of a `generate` may be thousands
 STARTS, STEPS = 6, 16   # otherwise: how many times all the variables of an index get a value by chance, and in how many places each one of them is then tried
+CHANGES = 1000   # of what an index gives, that are looked for while one of its variables goes from a place to another
 KEYWORDS = {"int": 32, "integer": 32, "byte": 8, "shortint": 16, "longint": 64}
 
 
@@ -148,17 +149,17 @@ class Index:
 
     def tried(self, run, budget):
         """what `run` gives for the values of the leaves: for all of them when they are few, otherwise from some places by chance, one leaf at a time, and on both sides of where it starts to give something else"""
-        all_ = [[v & ones(w) for v in turns] if turns is not None else range(1 << w) for _, w, turns in self.leaves.values()]; many = math.prod(map(len, all_)); out = set()
+        all_ = [[v & ones(w) for v in turns] if turns is not None else range(1 << w) for _, w, turns in self.leaves.values()]; sizes = [x.stop if isinstance(x, range) else len(x) for x in all_]; many = math.prod(sizes); out = set()   # len() of a range stops at 63 bits
         if many <= EXHAUSTIVE and budget[0] >= many: budget[0] -= many; return {x for v in itertools.product(*all_) for x in run(*v)}
         r = random.Random("index")
         for _ in range(STARTS):
-            start = [r.choice((x[0], x[-1], x[len(x) // 2], r.choice(x), r.choice(x), x[r.randrange(min(len(x), 16))])) for x in all_]
-            for k, x in enumerate(all_):
+            start = [x[r.choice((0, n - 1, n // 2, r.randrange(n), r.randrange(n), r.randrange(min(n, 16))))] for x, n in zip(all_, sizes, strict=True)]
+            for k, (x, n) in enumerate(zip(all_, sizes, strict=True)):
                 def at(i): return run(*start[:k], x[i], *start[k + 1:])   # noqa: B023
-                places = sorted({0, len(x) - 1, *(len(x) * i // STEPS for i in range(STEPS)), *(r.randrange(len(x)) for _ in range(STEPS)), *range(min(len(x), 4))}); todo = [(a, at(a), b, at(b)) for a, b in itertools.pairwise(places)] or [(0, at(0), 0, at(0))]
-                while todo:
-                    a, one, b, other = todo.pop(); out |= one | other
-                    if one != other and b - a > 1: c = (a + b) // 2; there = at(c); todo += (a, one, c, there), (c, there, b, other)
+                places = sorted({0, n - 1, *(n * i // STEPS for i in range(STEPS)), *(r.randrange(n) for _ in range(STEPS)), *range(min(n, 4))}); todo = [(a, at(a), b, at(b)) for a, b in itertools.pairwise(places)] or [(0, at(0), 0, at(0))]
+                for turn, (a, one, b, other) in enumerate(todo):   # the widest places first: with many bits it could start to give something else in every one of them
+                    out |= one | other
+                    if one != other and b - a > 1 and turn < CHANGES: c = (a + b) // 2; there = at(c); todo += (a, one, c, there), (c, there, b, other)
         return out
 
 

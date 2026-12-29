@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] a, output logic [7:0] y); int n; always_ff @(posedge clk) begin y <= a; n <= n + 1; end final $display("n %d", n); initial begin $dumpfile("x"); $dumpvars; end endmodule

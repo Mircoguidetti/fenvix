@@ -1,0 +1,1 @@
+module ia2(input logic clk, rst, input logic [3:0] v, output logic [3:0] g); logic [1:0] last; always_ff @(posedge clk) begin automatic logic f=0; g<='0; for (int i=1;i<=4;i++) begin automatic logic [1:0] k = 2'(last+i); if (!f && v[k]) begin g[k]<=1; last<=k; f=1; end end if (rst) last<=0; end endmodule

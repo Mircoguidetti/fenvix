@@ -1,0 +1,3 @@
+package p; typedef struct packed { int unsigned W; int unsigned D; logic [7:0] ID; bit EN; } cfg_t; localparam cfg_t DEF = '{W:16, D:4, ID:8'h3c, EN:1'b1}; function automatic cfg_t bump(cfg_t c, int unsigned n); bump = c; bump.W = c.W + n; bump.ID = c.ID ^ n[7:0]; endfunction endpackage
+module u import p::*; #(parameter cfg_t C = DEF, parameter type T = logic [C.W-1:0])(input logic clk, input T d, output T q); T [C.D-1:0] s; always_ff @(posedge clk) s <= {s[C.D-2:0], d ^ T'(C.ID)}; if (C.EN) assign q = s[C.D-1]; else assign q = '1; endmodule
+module t import p::*; (input logic clk, input logic [19:0] d, output logic [19:0] q, output logic [15:0] r); u #(.C(bump(DEF, 4))) a(.clk, .d, .q); u b(.clk, .d(d[15:0]), .q(r)); endmodule

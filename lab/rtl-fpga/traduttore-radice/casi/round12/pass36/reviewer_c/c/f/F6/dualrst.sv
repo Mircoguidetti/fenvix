@@ -1,0 +1,1 @@
+module t(input logic clk, por_n, srst, input logic [7:0] d, output logic [7:0] q, r); always_ff @(posedge clk, negedge por_n) if (!por_n) q <= 0; else if (srst) q <= 8'hff; else q <= d; always_ff @(posedge clk or negedge por_n) begin if (!por_n) r <= 0; else r <= q; if (srst) r <= 8'h3; end endmodule

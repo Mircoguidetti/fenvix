@@ -1,0 +1,1 @@
+module ga9(input logic clk, input logic [7:0] d, input logic en, output logic [7:0] q); logic [7:0] mem [0:3]; logic [1:0] p; initial begin p=0; for (int i=0;i<4;i++) mem[i]=8'(i*3); end always_ff @(posedge clk) if (en) begin mem[p]<=d; p<=p+1; end assign q=mem[p]; endmodule

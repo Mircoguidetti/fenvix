@@ -1,0 +1,1 @@
+module ia8(input logic clk, input logic [255:0] d, output logic [8:0] cs, output logic [255:0] sw); always_comb begin for (int i=0;i<32;i++) sw[8*i+:8]=d[8*(31-i)+:8]; end always_ff @(posedge clk) begin automatic logic [16:0] s=0; for (int i=0;i<16;i++) begin s=s[15:0]+s[16]+d[16*i+:16]; end cs<=9'(s); end endmodule

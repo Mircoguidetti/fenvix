@@ -1,0 +1,1 @@
+module cb1(input logic clk, rst_n, input logic [3:0] inc, dec, output logic [3:0][7:0] cr, output logic [3:0] ok); for (genvar i=0;i<4;i++) begin:c always_ff @(posedge clk or negedge rst_n) if (!rst_n) cr[i]<=8'd16; else unique case ({inc[i],dec[i]}) 2'b10: cr[i]<=cr[i]+1; 2'b01: cr[i]<=cr[i]-1; default: cr[i]<=cr[i]; endcase assign ok[i]=cr[i]!=0; end endmodule

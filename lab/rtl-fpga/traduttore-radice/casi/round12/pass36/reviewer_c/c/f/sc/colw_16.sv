@@ -1,0 +1,1 @@
+module t #(parameter N=16)(input logic clk, we, input logic [$clog2(N)-1:0] wa, input logic [N-1:0][7:0] d, input logic [N-1:0][7:0] a, output logic [N-1:0][23:0] q); logic [7:0] b [N][N]; always_ff @(posedge clk) begin if (we) for (int j=0;j<N;j++) b[j][wa] <= d[j]; end always_comb for (int i=0;i<N;i++) begin q[i] = '0; for (int j=0;j<N;j++) q[i] += b[i][j] * a[j]; end endmodule

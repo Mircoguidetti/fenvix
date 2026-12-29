@@ -1,0 +1,3 @@
+interface st #(parameter W=8)(input logic clk); logic v,r; logic [W-1:0] d; modport s(output v,d,input r); modport k(input v,d,output r); endinterface
+module reg1(input logic clk, st.k i, st.s o); assign i.r = o.r || !o.v; always_ff @(posedge clk) if (i.r) begin o.v<=i.v; o.d<=i.d+1; end endmodule
+module ga1(input logic clk, input logic v, input logic [7:0] d, output logic r, output logic ov, output logic [7:0] od, input logic orr); st c[0:4](.clk); assign c[0].v=v, c[0].d=d, r=c[0].r; for (genvar i=0;i<4;i++) begin:p reg1 u(.clk,.i(c[i]),.o(c[i+1])); end assign ov=c[4].v, od=c[4].d, c[4].r=orr; endmodule

@@ -1,0 +1,1 @@
+module t(input logic clk, rst_n, input logic [7:0] d, output logic [7:0] q); logic [1:0] c; always_ff @(posedge clk or negedge rst_n) if (!rst_n) c <= 0; else c <= c+1; wire cd = c[1]; always_ff @(posedge cd or negedge rst_n) if (!rst_n) q <= 0; else q <= d; endmodule

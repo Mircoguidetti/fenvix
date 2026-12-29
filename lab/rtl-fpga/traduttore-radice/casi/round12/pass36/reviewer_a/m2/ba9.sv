@@ -1,0 +1,1 @@
+module ba9(input logic clk, input logic signed [7:0] a, b, output logic signed [15:0] q); logic signed [15:0] acc; wire signed [15:0] p = a*b; always_ff @(posedge clk) begin : x automatic logic signed [16:0] t = acc + p; acc <= (t > 17'sd32767) ? 16'sd32767 : (t < -17'sd32768) ? -16'sd32768 : t[15:0]; end assign q=acc; endmodule

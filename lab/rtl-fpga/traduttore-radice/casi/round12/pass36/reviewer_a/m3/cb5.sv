@@ -1,0 +1,1 @@
+module cb5(input logic clk, input logic [15:0][7:0] a, input logic [15:0] m, output logic [15:0][7:0] q); logic [15:0][7:0] r; assign q=r; for (genvar i=0;i<16;i++) always_ff @(posedge clk) if (m[i]) r[i]<=a[i]; else r[i]<=r[(i+1)%16]; endmodule

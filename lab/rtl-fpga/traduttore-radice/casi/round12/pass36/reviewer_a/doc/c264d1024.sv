@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [1023:0] d, input logic [9:0] s, output logic q, r); logic [1023:0] x; logic z; always_comb begin z=0; x='0; for (int i=0;i<1024;i++) begin x[i]=d[i]^d[(i+1)%1024]; z=z^x[s]; end end always_ff @(posedge clk) begin q<=x[s]; r<=z; end endmodule

@@ -1,0 +1,1 @@
+module t #(parameter N=12)(input logic clk, we, s, input logic [$clog2(N)-1:0] wa, ra, input logic [7:0] d [N], output logic [7:0] q [N]); logic [7:0] b [2][N][N]; always_ff @(posedge clk) begin if (we) for (int j=0;j<N;j++) b[s][j][wa] <= d[j]; for (int j=0;j<N;j++) q[j] <= b[~s][j][ra]; end endmodule

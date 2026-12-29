@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] a, output logic [7:0] y); logic [7:0] acc; function void add(input logic [7:0] v); acc += v; endfunction always @(posedge clk) add(a); assign y = acc; endmodule

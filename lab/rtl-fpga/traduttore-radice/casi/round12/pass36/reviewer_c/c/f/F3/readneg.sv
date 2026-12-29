@@ -1,0 +1,1 @@
+module t(input logic clk, input logic we, input logic [4:0] a, input logic [31:0] d, output logic [31:0] q); logic [31:0] m [32]; always @(posedge clk) if (we) m[a] <= d; always @(negedge clk) q <= m[a]; endmodule

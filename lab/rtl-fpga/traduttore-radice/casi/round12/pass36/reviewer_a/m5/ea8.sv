@@ -1,0 +1,1 @@
+module ea8(input logic clk, input logic [95:0] a, output logic [6:0] n, output logic o, z, output logic [31:0] c); always_ff @(posedge clk) begin n<=$countones(a); o<=$onehot(a); z<=$onehot0(a); c<=$clog2(a[31:0]); end endmodule

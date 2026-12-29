@@ -1,0 +1,1 @@
+module t #(parameter M = 2)(input logic clk, input logic [7:0] a, output logic [7:0] y); generate case (M) 0: assign y = a; 1: always_ff @(posedge clk) y <= a; default: begin logic [7:0] q [M-1:0]; always_ff @(posedge clk) begin q[0] <= a; for (int i=1;i<M;i++) q[i] <= q[i-1]; end assign y = q[M-1]; end endcase endgenerate endmodule

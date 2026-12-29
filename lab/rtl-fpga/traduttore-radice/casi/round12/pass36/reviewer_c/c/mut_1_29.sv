@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] we, input logic [2:0] a, input logic [3:0][31:0] d, input logic [4:0] ra, output logic [31:0] q); logic [3:0][31:0] m [8]; always_ff @(posedge clk) begin foreach (we[i]) if (we[i]) m[a][i] <= d[i]; q <= ~m[ra[4:2]][ra[1:0]]; end endmodule

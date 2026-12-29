@@ -1,0 +1,2 @@
+module cb8(input logic clk, input logic [15:0] x, output logic [15:0] y); // piecewise linear
+ typedef struct packed {logic signed [15:0] k; logic signed [15:0] b;} s_t; function automatic s_t tb(input logic [2:0] i); case (i) 0: return '{16'sd256,16'sd0}; 1: return '{16'sd200,16'sd30}; 2,3: return '{16'sd100,-16'sd7}; default: return '{16'sd0,16'sd511}; endcase endfunction s_t s; assign s=tb(x[15:13]); always_ff @(posedge clk) y <= 16'(($signed({1'b0,x[12:0]})*s.k)>>>8)+s.b; endmodule

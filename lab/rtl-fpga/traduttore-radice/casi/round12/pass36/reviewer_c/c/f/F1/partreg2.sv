@@ -1,0 +1,1 @@
+module t #(parameter N=4)(input logic clk, input logic v, input logic [7:0] d, output logic [7:0] q, output logic vo); logic [N:0][7:0] p; logic [N:0] vp; always_comb begin p[0] = d; vp[0] = v; end always_ff @(posedge clk) for (int i=0;i<N;i++) begin p[i+1] <= p[i]; vp[i+1] <= vp[i]; end assign q = p[N]; assign vo = vp[N]; endmodule

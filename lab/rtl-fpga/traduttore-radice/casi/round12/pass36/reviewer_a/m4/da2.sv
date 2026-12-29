@@ -1,0 +1,1 @@
+module da2(input logic clk, input logic signed [63:0] a, b, input logic [1:0] s, output logic signed [63:0] q); always_ff @(posedge clk) q <= s==0 ? a / b : s==1 ? a / -64'sd1 : s==2 ? a % b : (a*b)/(a-b); endmodule

@@ -1,0 +1,1 @@
+module cb3(input logic clk, input logic signed [255:0] a, b, output logic signed [511:0] p, output logic lt, output logic signed [255:0] sr, input logic [7:0] k); always_ff @(posedge clk) begin p<=a*b; lt<=a<b; sr<=a>>>k; end endmodule

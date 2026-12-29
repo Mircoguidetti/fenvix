@@ -1,0 +1,1 @@
+module t(input logic clk, rst, input logic we, input logic [3:0] a, input logic [7:0] d, output logic [7:0] q); logic [7:0] m [16]; logic [4:0] c; always_ff @(posedge clk) if (rst) c <= 0; else if (!c[4]) begin m[c[3:0]] <= 0; c <= c + 1; end else if (we) m[a] <= d; assign q = c[4] ? m[a] : 0; endmodule

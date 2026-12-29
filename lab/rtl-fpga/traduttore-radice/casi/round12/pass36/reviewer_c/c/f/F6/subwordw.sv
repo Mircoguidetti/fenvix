@@ -1,0 +1,1 @@
+module t(input logic clk, we, input logic [2:0] a, input logic [2:0] o, input logic [7:0] d, output logic [63:0] q); logic [63:0] m [8]; always_ff @(posedge clk) begin if (we) m[a][o*8 +: 8] <= d; q <= m[a]; end endmodule

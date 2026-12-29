@@ -1,0 +1,1 @@
+module fb3(input logic clk, a, b, input logic [7:0] d, output logic [7:0] q, r); logic [3:0] p; always_ff @(posedge clk) begin p<='0; if (a) p[2]<=1; if (b) p[0]<=1; end always_ff @(posedge p[2]) q<=d; always_ff @(posedge p[1]) r<=d; endmodule

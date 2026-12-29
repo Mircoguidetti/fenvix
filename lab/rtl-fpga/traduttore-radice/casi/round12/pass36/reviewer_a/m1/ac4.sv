@@ -1,0 +1,1 @@
+module ac4(input logic clk, input logic [7:0] a, input logic v, output logic [7:0] q, output logic vq); typedef struct packed {logic v; logic [7:0] d;} s; s [3:0] p; assign p[0]='{v,a}; always_ff @(posedge clk) p[3:1]<=p[2:0]; assign {vq,q}=p[3]; endmodule

@@ -1,0 +1,2 @@
+module l3(input logic clk, input logic [0:3][0:7] a, input logic [7:0][3:0] b, input logic signed [-4:3] c, input logic [1:0] i, output logic [0:3][7:0] q, output logic [31:0] st, output logic [7:0] w, output logic [3:0] o4, output logic sgn);
+ always_ff @(posedge clk) begin q <= b; q[i] <= a[~i]; q[i][3 -: 2] <= b[{i,1'b1}][1:0]; st <= {<<4{a[2:3], b[3:0]}};  w <= {>>{b[1:0]}}; o4 <= a[i][2 +: 4]; sgn <= c[-4]; end endmodule

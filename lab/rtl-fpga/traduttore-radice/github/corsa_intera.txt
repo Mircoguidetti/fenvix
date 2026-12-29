@@ -167,6 +167,7 @@ fuzz 1600 308800000 c_gt2
 fuzz 800 308900000 c_gt3
 plain on
 mutants 400 309000000
+rules 600 500000000
 graph 3000 309100000
 bounds 60000 311900000
 fuzz all 309200000 moments
@@ -226,5 +227,10 @@ fuzz 2000 336290000 yb_places
 fuzz 2000 336300000 yb_lanes
 fuzz 2000 336310000 yb_forms
 fuzz 2000 336320000 yc_shared
+fuzz 5000 337000000 ze_ai
+fuzz 5000 338000000 ze_units
+fuzz 5000 339000000 ze_forms
+fuzz 5000 340000000 ze_acc
+fuzz 5000 341000000 ze_pipes
 sample chimera/database 0-4000 20261223
 sample yosys/tests,verilator/test_regress,iverilog/ivtest,sv-tests/tests,vtr/vtr_flow/benchmarks,chimera/3k_programs_for_bugs/vloghammer,chimera/3k_programs_for_bugs/verismith,chimera/3k_programs_for_bugs/transfuzz 0-99999 20261223

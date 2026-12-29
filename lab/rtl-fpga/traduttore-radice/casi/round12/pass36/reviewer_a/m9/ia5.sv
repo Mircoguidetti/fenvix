@@ -1,0 +1,1 @@
+module ia5(input logic clk, input logic [1:0] ch, input logic [15:0] x, input logic clr, output logic [31:0] o[4]); logic signed [31:0] acc[4]; always_ff @(posedge clk) begin acc[ch]<=clr?32'(signed'(x)):acc[ch]+32'(signed'(x)); end assign o='{acc[0],acc[1],acc[2],acc[3]}; endmodule

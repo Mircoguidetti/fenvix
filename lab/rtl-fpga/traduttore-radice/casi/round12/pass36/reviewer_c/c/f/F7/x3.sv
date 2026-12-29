@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [1:0] b, input logic [2:0] w, input logic [31:0] d, output logic [3:0][7:0][31:0] q, output logic [255:0] r); always_ff @(posedge clk) begin q[b][w] <= d; q[b ^ 2'd1][w][15 -: 8] <= d[7:0]; r <= q[b]; end endmodule

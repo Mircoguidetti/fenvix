@@ -186,7 +186,9 @@ class Reference:
                           "inputs": " ".join(f"in(p, {members_of[n]});" for n, _ in self.inputs), "outputs": " ".join(f"out(p, {members_of[n]});" for n, _ in self.outputs),
                           "state": " ".join(f"out(p, {where[v]});" for v in self.state), "latches": " ".join(f"out(p, {where[v]});" for v in self.unkept), "set": " ".join(f"in(p, {where[v]});" for v in self.state)}
         self.registers = {(v, k): net.shape(v).width for v, k in net.live if v in self.state}
-        self.aims, self.numbers, self.limits = Aims(net.asked(fnx)), written_numbers(net), limits   # limits: solver.Limits, the same one for every model
+        self.numbers, self.limits = written_numbers(net), limits   # limits: solver.Limits, the same one for every model
+        self.aims = limits and limits.aims or Aims(net.asked(fnx))
+        if limits: limits.aims = self.aims   # looking for them again, for the model of a customer, would take as long
         path = os.path.join(folder, "bench-" + hashlib.sha1(text.encode()).hexdigest()[:10])
         if not os.path.exists(path + ".so"):   # the same circuit with other periods has the same model
             with open(path + ".cpp", "w") as h: h.write(text)

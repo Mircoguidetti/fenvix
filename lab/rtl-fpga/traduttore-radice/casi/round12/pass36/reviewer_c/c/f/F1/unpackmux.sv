@@ -1,0 +1,1 @@
+module t(input logic [7:0] a [4], input logic [1:0] s, input logic c, output logic [7:0] y, output logic [7:0] o [4]); logic [7:0] b [4]; always_comb begin b = a; if (c) b[s] = 0; end assign y = b[s]; assign o = c ? b : a; endmodule

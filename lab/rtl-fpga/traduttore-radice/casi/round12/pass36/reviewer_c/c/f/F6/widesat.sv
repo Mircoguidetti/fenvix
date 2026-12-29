@@ -1,0 +1,1 @@
+module t #(parameter I=24, O=8)(input logic signed [I-1:0] a, input logic u, output logic [O-1:0] y); always_comb begin if (u) y = a[I-1] ? '0 : |a[I-2:O] ? '1 : a[O-1:0]; else if (a[I-1] != &a[I-2:O-1] || a[I-1] != |a[I-2:O-1]) y = {a[I-1], {(O-1){~a[I-1]}}}; else y = a[O-1:0]; end endmodule

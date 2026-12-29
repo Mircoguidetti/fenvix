@@ -236,7 +236,10 @@ class Formula:
             return m.mk_term(Kind.ITE, [m.mk_term(Kind.BV_ULT, [self.wider(at, wide[args[1]] + 32), bits(wide[args[1]] + 32, self.fnx.mems[args[0]]["profondita"])]), self.word(self.memories[tick][args[0]], at), bits(w, 0)])
         t = [term(a) for a in args]
         if op in COMPARISONS: return m.mk_term(Kind.ITE, [m.mk_term(getattr(Kind, CALCULATION[op]), t), self.one, bits(1, 0)])
-        if op in ("divu", "divs", "modu", "mods"): return m.mk_term(Kind.ITE, [m.mk_term(Kind.EQUAL, [t[1], bits(w, 0)]), bits(w, 0), m.mk_term(getattr(Kind, CALCULATION[op]), t)])   # as ops.py: divided by 0 is 0
+        if op in ("divu", "divs", "modu", "mods"):   # as ops.py: divided by 0 is 0, and so is the smallest number of 32 or 64 bits divided by -1
+            none = m.mk_term(Kind.EQUAL, [t[1], bits(w, 0)])
+            if op == "divs" and w in (32, 64): none = m.mk_term(Kind.OR, [none, m.mk_term(Kind.AND, [m.mk_term(Kind.EQUAL, [t[0], bits(w, 1 << w - 1)]), m.mk_term(Kind.EQUAL, [t[1], bits(w, (1 << w) - 1)])])])
+            return m.mk_term(Kind.ITE, [none, bits(w, 0), m.mk_term(getattr(Kind, CALCULATION[op]), t)])
         if op in CALCULATION: return m.mk_term(getattr(Kind, CALCULATION[op]), t)
         if op == "mux": return m.mk_term(Kind.ITE, [m.mk_term(Kind.EQUAL, [t[0], self.one]), t[1], t[2]])
         if op == "extract": return m.mk_term(Kind.BV_EXTRACT, t, [numbers[0] + w - 1, numbers[0]])
@@ -255,7 +258,7 @@ class Limits(Formula):
 
     def __init__(self, net, fnx, asks=True):
         """asks: False without questions, only for the scenes of a proof"""
-        super().__init__(net, fnx, bitwuzla.TermManager() if available else None); self.proof = None; self.scenes, self.impossible, self.effort, self.turned = [], 0, WHOLE, {}; self.goals = goals(fnx) if available and asks else []; self.effects = Effects(fnx)
+        super().__init__(net, fnx, bitwuzla.TermManager() if available else None); self.proof, self.given, self.aims = None, 0, None; self.scenes, self.impossible, self.effort, self.turned = [], 0, WHOLE, {}; self.goals = goals(fnx) if available and asks else []; self.effects = Effects(fnx)
         self.under = {}; self.goals = [(way, asked, bit if (bit[0] if isinstance(bit, tuple) else bit) in self.effects.alive else None) for way, asked, bit in self.goals if self.depends(self.nodes((asked,))) not in (0, PHASE)]; self.open = set(range(len(self.goals)))   # what only depends on the time is not a question
         used = fnx.domini_usati(); self.active = [edges for _, edges in calendario.tick_attivi(fnx.clocks, used)[1]] if used else [frozenset()]   # the edges of each tick of the comparison, that then begin again
         if not self.goals: return
@@ -267,7 +270,11 @@ class Limits(Formula):
 
     def prove(self, proof):
         """takes the states where a proof (proof.Proof) says that something is different: they are tried on the C++ like every other scene, the first ones, because the circuit may never get there"""
-        self.scenes = [[(d, d, {("proof", n): {"*" if turn is None else ("turn", turn)}})] for n, (turn, d) in enumerate(proof.scenes)] + self.scenes[len(self.proof.scenes) if self.proof else 0:]; self.proof = proof
+        own = []
+        for n, (turn, d) in enumerate(proof.scenes):
+            found = {("proof", n): {"*" if turn is None else ("turn", turn)}}; own.append([(d, d, found)])
+            if self.net.views: first = {**d, **{x: d["old", x] for x in d if ("old", x) in d}}; own.append([(first, first, {}), (d, d, found)])   # a latch that has been open is what it is only after a tick with the inputs from before
+        self.scenes = own + self.scenes[self.given:]; self.proof, self.given = proof, len(own)
 
     def ticks(self, most):
         """[(what the leaves have to be, True if this tick starts from there)] from the tick 1 on, at most so many: every scene in a tick where the clock has the edge that shows its answers, then all of them again with other values

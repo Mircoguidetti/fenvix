@@ -1,0 +1,2 @@
+module t(address0, ce0, d0, we0, q0, address1, ce1, q1, clk); parameter DWIDTH = 16; parameter AWIDTH = 5; parameter MEM_SIZE = 20; input[AWIDTH-1:0] address0; input ce0; input[DWIDTH-1:0] d0; input we0; output reg[DWIDTH-1:0] q0; input[AWIDTH-1:0] address1; input ce1; output reg[DWIDTH-1:0] q1; input clk;
+ (* ram_style = "block" *)reg [DWIDTH-1:0] ram[0:MEM_SIZE-1]; always @(posedge clk) begin if (ce0) begin if (we0) ram[address0] <= d0; q0 <= ram[address0]; end end always @(posedge clk) if (ce1) q1 <= ram[address1]; endmodule

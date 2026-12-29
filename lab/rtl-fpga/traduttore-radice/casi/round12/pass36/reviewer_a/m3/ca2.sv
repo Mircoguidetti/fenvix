@@ -1,0 +1,1 @@
+module ca2(input logic clk, input logic [6:0] ra, wa, input logic we, input logic [1:0] sz, input logic [31:0] d, output logic [31:0] q); logic [7:0] m[128]; always_ff @(posedge clk) begin if (we) begin m[wa]<=d[7:0]; if (sz>0) m[wa+1]<=d[15:8]; if (sz>1) begin m[wa+2]<=d[23:16]; m[wa+3]<=d[31:24]; end end end assign q={m[ra+3],m[ra+2],m[ra+1],m[ra]}; endmodule

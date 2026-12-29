@@ -1,0 +1,1 @@
+module fb4(input logic clk, a, b, input logic [1:0] k, input logic [7:0] d, output logic [7:0] q); logic p; logic [3:0] e; always_ff @(posedge clk) begin e[k]<=a; e[0]<=b; end assign p=e[0]; always_ff @(posedge p) q<=d; endmodule

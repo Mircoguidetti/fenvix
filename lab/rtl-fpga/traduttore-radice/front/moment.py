@@ -3,6 +3,8 @@ somebody reads it: a circuit is stopped only for what it really uses, and a loop
 Leaves of the nodes that come out: ("in", name) an input now, ("was", name) the same input at the tick before, ("clock", name) level of a clock, ("state", variable,
 element) what a register holds, ("memr") an element of a memory, ("keep") bits that a `<=` leaves alone when more than one process writes the variable, ("past", node) what
 $sampled gave in the evaluation that the tick before has left to finish, ("mixed", node) a $sampled that may have two values."""
+import bisect
+
 from execute import Write, after
 from tree import Stop
 
@@ -139,11 +141,13 @@ class Moment:
         if s.words() * s.width > MAX_ARRAY_BITS: raise Stop(f"{self.net.names[v]}: array of {s.words()} x {s.width} bits that cannot be a memory, read with an index that changes")
 
         def pick(low, bits):
+            """the element, where the first bits of its number are known already; None if it cannot be any of these"""
+            if every and (first - low) % every >= 1 << bits or some and bisect.bisect_left(some, low) == bisect.bisect_left(some, low + (1 << bits)): return None
             if low >= s.words(): return g.const(0, w)
             if bits == 0: return g.make("ref", w, (), (v, low * s.width))
-            return g.mux(g.extract(address, bits - 1, 1), pick(low + (1 << bits - 1), bits - 1), pick(low, bits - 1))
-        bits = min(g.width(address), (s.words() - 1).bit_length())
-        r = pick(0, bits)
+            up, down = pick(low + (1 << bits - 1), bits - 1), pick(low, bits - 1); return down if up is None else up if down is None else g.mux(g.extract(address, bits - 1, 1), up, down)
+        bits = min(g.width(address), (s.words() - 1).bit_length()); every, first = g.steady(address); some = sorted(g.values_of(address) or ())   # one column, or one row, of a table with two dimensions
+        r = pick(0, bits); r = g.const(0, w) if r is None else r
         if g.width(address) > bits: r = g.mux(g.true(g.extract(address, bits, g.width(address) - bits)), g.const(0, w), r)
         return r
 

@@ -1,0 +1,1 @@
+module t(input logic clk, rst_n, en, input logic [7:0] d, output logic [7:0] q); logic r1, sfr; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin r1 <= 0; sfr <= 0; end else begin r1 <= 1; sfr <= d == 8'h5a; end wire rn = rst_n & r1 & ~sfr; always_ff @(posedge clk or negedge rn) if (!rn) q <= 8'h11; else if (en) q <= q + d; endmodule

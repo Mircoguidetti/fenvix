@@ -1,0 +1,1 @@
+module t(input logic clk, we, clr, input logic [3:0] a, input logic [15:0] d, output logic [15:0] q); logic [15:0] m [16]; always_ff @(posedge clk) begin if (we) m[a] <= clr ? '0 : m[a] + d; end assign q = m[a]; endmodule

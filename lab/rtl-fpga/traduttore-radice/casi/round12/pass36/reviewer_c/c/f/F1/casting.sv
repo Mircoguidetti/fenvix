@@ -1,0 +1,1 @@
+module t(input logic [31:0] f, output logic [31:0] y, output logic s); wire [7:0] e = f[30:23]; wire [23:0] m = {|e, f[22:0]}; wire signed [9:0] sh = signed'({2'b0, e}) - 10'sd150; assign y = sh >= 0 ? (f[31] ? -(32'(m) << sh) : 32'(m) << sh) : (f[31] ? -(32'(m) >> -sh) : 32'(m) >> -sh); assign s = sh < 0; endmodule

@@ -1,0 +1,1 @@
+module t #(parameter int N=2048)(input logic clk, input logic signed [N/16-1:0][15:0] d, output logic signed [15:0] q, output logic [15:0] ix); logic signed [15:0] m; logic [15:0] k; always_comb begin m=d[0]; k=0; for (int i=1;i<N/16;i++) if ($signed(d[i])>m) begin m=d[i]; k=i; end end always_ff @(posedge clk) begin q<=m; ix<=k; end endmodule

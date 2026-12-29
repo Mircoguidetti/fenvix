@@ -1,0 +1,1 @@
+module fb2(input logic clk, input logic [7:0] a, output logic [7:0] q, r); logic [7:0] t; function automatic logic [7:0] f(input logic [7:0] x); return x ^ {t[3:0],t[7:4]}; endfunction assign t = a+1; always_comb q=f(a); always @(a) r=f(a); endmodule

@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [255:0] a, b, output logic [511:0] p); logic [511:0] pp [4]; always_ff @(posedge clk) begin for (int i=0;i<4;i++) pp[i] <= (512'(a) * b[i*64+:64]) << (i*64); p <= pp[0] + pp[1] + pp[2] + pp[3]; end endmodule

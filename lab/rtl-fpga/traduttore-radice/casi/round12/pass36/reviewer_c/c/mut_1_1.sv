@@ -1,0 +1,1 @@
+module t(input logic clk, rst_n, input logic [3:0] d, output logic [7:0] q, output logic co); logic [1:0] p, n; always_ff @(posedge clk or negedge rst_n) if (!rst_n) p <= 1; else p <= p == 2 ? 0 : p + 1; always_ff @(negedge clk or negedge rst_n) if (!rst_n) n <= 0; else n <= p; assign co = (p == 1) | (n == 1); always_ff @(posedge co) q <= q + d; endmodule

@@ -1,0 +1,1 @@
+module aa4(input logic clk, input logic [7:0] d, input logic [1:0] k, output logic [7:0] q); logic [7:0] p [4], n [4]; always_comb begin n=p; n[k]=d; end always_ff @(posedge clk) p<=n; assign q=p[k+1]; endmodule

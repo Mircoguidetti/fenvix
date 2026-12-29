@@ -1,0 +1,2 @@
+module bf #(parameter W=8)(input logic [W-1:0] a,b, input logic s, output logic [W-1:0] x,y); assign x=s?b:a, y=s?a:b; endmodule
+module ha3 #(parameter L=3, N=1<<L)(input logic clk, input logic [N-1:0][7:0] d, input logic [L-1:0][N/2-1:0] c, output logic [N-1:0][7:0] q); logic [L:0][N-1:0][7:0] s; assign s[0]=d; for (genvar i=0;i<L;i++) for (genvar j=0;j<N/2;j++) begin:b localparam int A=((j>>i)<<(i+1))|(j&((1<<i)-1)); bf u(.a(s[i][A]),.b(s[i][A|(1<<i)]),.s(c[i][j]),.x(s[i+1][A]),.y(s[i+1][A|(1<<i)])); end always_ff @(posedge clk) q<=s[L]; endmodule

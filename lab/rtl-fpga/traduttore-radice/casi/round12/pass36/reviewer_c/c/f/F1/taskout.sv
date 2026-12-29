@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] a, output logic [7:0] q, output logic f); task automatic step(input logic [7:0] x, output logic [7:0] y, output logic c); {c, y} = x + 9'd200; endtask logic [7:0] n; logic nf; always_comb step(a, n, nf); always_ff @(posedge clk) begin q <= n; f <= nf; end endmodule

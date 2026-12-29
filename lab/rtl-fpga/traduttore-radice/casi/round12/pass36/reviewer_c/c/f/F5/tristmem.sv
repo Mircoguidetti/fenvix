@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] cs, we, input [3:0] a, input [7:0] d, output [7:0] q); wire [7:0] b; genvar i; generate for (i=0;i<2;i=i+1) begin : g reg [7:0] m [0:15]; reg [7:0] r; reg o; always @(posedge clk) begin if (cs[i] & we[i]) m[a] <= d; r <= m[a]; o <= cs[i]; end assign b = o ? r : 8'hzz; end endgenerate assign q = b; endmodule

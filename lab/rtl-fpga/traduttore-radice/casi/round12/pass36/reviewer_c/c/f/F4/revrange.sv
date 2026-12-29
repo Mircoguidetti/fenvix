@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [0:31] a, input logic [0:3][0:7] b, input logic [2:0] s, output logic [0:15] y, output logic [7:0] z); always_ff @(posedge clk) begin y <= a[8:23] ^ {b[s[1:0]], b[3]}; z <= a[s*4 +: 8]; end endmodule

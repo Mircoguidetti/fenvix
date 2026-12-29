@@ -1,0 +1,1 @@
+module t(input ap_clk, ap_rst, ap_ce, input signed [15:0] a, b, input signed [31:0] c, output signed [31:0] r); reg signed [15:0] a_reg, b_reg; reg signed [31:0] m_reg, p_reg; wire signed [31:0] m; assign m = a_reg * b_reg; always @(posedge ap_clk) if (ap_ce) begin a_reg <= a; b_reg <= b; m_reg <= m; p_reg <= m_reg + c; end assign r = p_reg; endmodule

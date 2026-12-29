@@ -1,0 +1,1 @@
+module da3(input logic clk, input logic signed [31:0] a, b, output logic signed [32:0] q, output logic signed [31:0] r); always_ff @(posedge clk) begin q <= a / b; r <= 32'($signed({a[31],a}) / b); end endmodule

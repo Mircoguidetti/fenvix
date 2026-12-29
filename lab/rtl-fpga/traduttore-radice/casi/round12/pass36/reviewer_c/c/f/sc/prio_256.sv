@@ -1,0 +1,1 @@
+module t #(parameter N=256)(input logic [N-1:0] r, output logic [N-1:0] g, output logic [$clog2(N)-1:0] i, output logic v); always_comb begin g = '0; i = '0; v = 0; for (int k=0;k<N;k++) if (!v && r[k]) begin g[k] = 1; i = k; v = 1; end end endmodule

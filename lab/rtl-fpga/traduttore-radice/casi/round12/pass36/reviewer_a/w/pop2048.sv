@@ -1,0 +1,1 @@
+module t #(parameter int N=2048)(input logic clk, input logic [N-1:0] a, input logic [N-1:0] m, output logic [15:0] q); always_ff @(posedge clk) begin automatic logic [15:0] s=0; for (int i=0;i<N;i++) s+=16'(a[i]&m[i]); q<=s; end endmodule

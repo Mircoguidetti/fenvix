@@ -1,0 +1,1 @@
+module ga5 #(parameter string M="fast")(input logic clk, input logic [7:0] a, output logic [7:0] q); if (M=="fast") begin always_ff @(posedge clk) q<=a; end else begin assign q=a; end initial if (M=="none") $error("x"); endmodule

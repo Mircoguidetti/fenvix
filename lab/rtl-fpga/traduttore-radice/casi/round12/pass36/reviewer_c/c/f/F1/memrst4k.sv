@@ -1,0 +1,1 @@
+module t(input logic clk, rst_n, we, input logic [11:0] a, r, input logic [31:0] d, output logic [31:0] q); logic [31:0] m [4096]; always_ff @(posedge clk or negedge rst_n) if (!rst_n) m <= '{default:0}; else if (we) m[a] <= d; assign q = m[r]; endmodule

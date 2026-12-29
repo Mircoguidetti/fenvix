@@ -1,9 +1,9 @@
 """Runs the statements of one process with nodes of the graph in place of numbers. What the process does is exactly what is written in the tree of
 Verilator: every operation has its own node there, with the widths and the signs already decided."""
+import collections
 import functools
 import heapq
 import re
-from math import gcd
 
 import standard
 from graph import ones
@@ -32,9 +32,9 @@ class Write:
 
 class Log:
     """writes one after the other. Adding one gives a new Log, but the list behind is the same one: a loop over a whole memory costs a step for each element"""
-    __slots__ = ("items", "size", "index")   # index: [how many of the items are in it, {constant address: their places}, places of the others], shared by those that have the same list behind
+    __slots__ = ("items", "size", "index")   # index: [how many of the items are in it, {address: the places of those that may be there}, {n: {r: places of the others, at an address that is r more than a multiple of n}}, how many are in the last one, {address, or None if it changes: the first of those that say so}], shared by those that have the same list behind
 
-    def __init__(self, items=(), size=None, index=None): self.items = items if isinstance(items, list) else list(items); self.size = len(self.items) if size is None else size; self.index = index or [0, {}, []]
+    def __init__(self, items=(), size=None, index=None): self.items = items if isinstance(items, list) else list(items); self.size = len(self.items) if size is None else size; self.index = index or [0, {}, {}, 0, {}]
 
     def add(self, x):
         if len(self.items) != self.size: return Log([*self.items[:self.size], x])   # somebody else has already gone on from here
@@ -42,11 +42,20 @@ class Log:
 
     def touching(self, g, k):
         """the writes that may change the element at the constant address k"""
-        done, fixed, moving = self.index
+        done, fixed, moving, _, _ = self.index
         for j in range(done, len(self.items)):
-            a = g.value(self.items[j].address); (moving if a is None else fixed.setdefault(a, [])).append(j)
-        self.index[0] = len(self.items); own = fixed.get(k, ())
-        return [self.items[j] for j in (heapq.merge(own, moving) if own and moving else own or moving) if j < self.size]
+            a = self.items[j].address; n, r = g.steady(a); some = (r,) if g.value(a) is not None or not n else g.values_of(a)
+            if some is None or len(some) > MAX_COLUMN // 16: moving.setdefault(n, {}).setdefault(r, []).append(j)
+            else:
+                for x in some: fixed.setdefault(x, []).append(j)
+        self.index[0] = len(self.items); own = [x for x in (fixed.get(k), *(rows.get(k % n) for n, rows in moving.items())) if x]
+        return [self.items[j] for j in (heapq.merge(*own) if len(own) > 1 else own[0] if own else ()) if j < self.size]
+
+    def named(self, g, k):
+        """there is a write at the constant address k, or at one that changes; with None, any write"""
+        first = self.index[4]
+        for j in range(self.index[3], len(self.items)): first.setdefault(g.value(self.items[j].address), j)
+        self.index[3] = len(self.items); return self.size > 0 if k is None else min(first.get(k, self.size), first.get(None, self.size)) < self.size
 
     def common(self, other):
         """how many writes the two have in common at the beginning"""
@@ -64,23 +73,72 @@ class Log:
 
     def __iter__(self): return iter(self.items[:self.size])
 
-    def __getitem__(self, k): return self.items[:self.size][k] if isinstance(k, slice) else self.items[k]
+    def __getitem__(self, k): return self.items[slice(*k.indices(self.size))] if isinstance(k, slice) else self.items[k]
 
 
 NOTHING = Log([], 0)
 
 
+def together(a, b):
+    """two places of a process may be on the same path: they are not in the two branches of the same `if` (Runner.side)"""
+    for (x, y), (z, u) in zip(a, b):
+        if x != z: return True
+        if y != u: return False
+    return True
+
+
+class Values(dict):
+    """{variable: node}. What is written at constant places of a vector, one after the other, waits here until somebody looks at the variable: a vector written one bit at a time in a loop would otherwise be made again,
+    as long as it is, at every bit. A matrix of 128 x 128 requests is 16,384 bits: 2 GB"""
+    __slots__ = ("g", "waiting")   # waiting: {variable: the parts (first bit, bits, node) to be put in its value, from the lowest up, that do not touch each other}
+
+    def __init__(self, g, given=()): self.g, self.waiting = g, {}; super().__init__(given)
+
+    def apart(self, v, low, w):
+        """w bits from `low` up are above all of those that wait, or below"""
+        row = self.waiting.get(v); return not row or low >= row[-1][0] + row[-1][1] or low + w <= row[0][0]
+
+    def below(self, v): return super().__getitem__(v)   # the value without what waits
+
+    def put(self, v, old, low, w, x):
+        """x in w bits of v, that `apart` has looked at. old: the value of v, when there is none"""
+        row = self.waiting.setdefault(v, collections.deque()); super().setdefault(v, old)
+        if row and low + w <= row[0][0]: row.appendleft((low, w, x))
+        else: row.append((low, w, x))
+
+    def __getitem__(self, v):
+        old, row = super().__getitem__(v), self.waiting.pop(v, None)
+        if not row: return old
+        g, parts, top = self.g, [], self.g.width(old)
+        for low, w, x in reversed(row): parts += [g.extract(old, low + w, top - low - w), x] if low + w < top else [x]; top = low
+        old = g.concat(parts + [g.extract(old, 0, top)] if top else parts); super().__setitem__(v, old); return old
+
+    def __setitem__(self, v, x): self.waiting.pop(v, None); super().__setitem__(v, x)
+
+    def __iter__(self): return iter(list(super().keys()))   # with this, dict() and {**x} ask for each value
+
+    def get(self, v, other=None): return self[v] if v in self else other
+
+    def pop(self, v, other=None): x = self.get(v, other); super().pop(v, None); return x
+
+    def items(self): return [(v, self[v]) for v in self]
+
+    def values(self): return [self[v] for v in self]
+
+    def copy(self): return Values(self.g, self.items())
+
+
 class State:
     """what the process has written so far on one path"""
 
-    def __init__(self, path):
+    def __init__(self, path, g=None):
         self.path = path              # node: 1 when the process is on this path
-        self.now, self.later = {}, {}   # variable -> value after `=` and after `<=`
+        self.now, self.later = (Values(g), Values(g)) if g else ({}, {})   # variable -> value after `=` and after `<=`
         self.array_now, self.array_later = {}, {}   # array -> Log of Write
         self.bound = frozenset()      # variables that every path has written with =
 
     def copy(self, path):
-        s = State(path); s.now, s.later, s.array_now, s.array_later = dict(self.now), dict(self.later), dict(self.array_now), dict(self.array_later); s.bound = self.bound; return s
+        s = State(path); s.now, s.later, s.array_now, s.array_later = self.now.copy(), self.later.copy(), dict(self.array_now), dict(self.array_later); s.bound = self.bound; return s
 
 
 class Runner:
@@ -108,7 +166,9 @@ class Runner:
         self.clean = {}       # {variable: the nodes where `read` has already found that its old value is not there}
         self.loops, self.turning = [], {}   # the loops that are running: (label, place); {place of a loop: (variables read inside, variables written inside with <=)}
         self.after = {}       # {variable read here: {those that had already been written with = at that moment: self.moves then}}
-        self.moves, self.last = 0, {}   # how many times this process has written (not self.steps, that has a limit); {variable: self.moves at its last =}
+        self.moves = 0   # how many times this process has written (not self.steps, that has a limit)
+        self.side, self.sides = (), 0   # the branches where we are: (number of the `if`, which of the two)
+        self.puts, self.looks = {}, {}   # {variable: [(self.moves, self.side) of each =]}, {variable: the same for each time that it is read}: see `between`
         self.placed = set()   # arrays with an element written with <= at a position that changes: the rest of the element is the one of that moment
         self.touched = {}     # {variable: which nodes come from its old value}
         self.settled = None   # see Netlist.settled
@@ -371,6 +431,11 @@ class Runner:
     def seen(self, var):
         self.reads.add(var)
         if not isinstance(var, Local): was = self.after.setdefault(var, {}); was.update((v, self.moves) for v, k in self.kinds.items() if v not in was and "=" in k and not isinstance(v, Local))
+        if self.logic and not isinstance(var, Local) and (self.moves, self.side) not in self.looks.setdefault(var, [])[-1:]: self.looks[var].append((self.moves, self.side))
+
+    def between(self, var, others):
+        """those of the others that are written with = before `var` is read and again after it, on the same path"""
+        return {x for x in others if any(any(a <= b and together(s, u) for a, s in self.puts[x]) and any(c > b and together(t, u) for c, t in self.puts[x]) for b, u in self.looks[var])}
 
     def array(self, n, st, writing=False):
         """(variable, address of the element) of an ARRAYSEL, whatever the number of dimensions"""
@@ -551,8 +616,8 @@ class Runner:
                 if n["condp"][0]["type"] != "CONST" and self.jumps(n): self.jumped.add(jump)   # the pass `dfg` does not know yet that only one path is possible
                 return self.block(n.get("thensp" if g.value(c) else "elsesp", []), st)
             path = st.path
-            a = self.block(n.get("thensp", []), st.copy(g.both(path, c)))
-            b = self.block(n.get("elsesp", []), st.copy(g.both(path, g.invert(c))))
+            here = self.side; self.sides += 1; which = self.sides; self.side = *here, (which, 1); a = self.block(n.get("thensp", []), st.copy(g.both(path, c)))
+            self.side = *here, (which, 0); b = self.block(n.get("elsesp", []), st.copy(g.both(path, g.invert(c)))); self.side = here
             if a is None or b is None: return a or b
             whole = a.path == g.both(path, c) and b.path == g.both(path, g.invert(c))   # nobody has jumped away
             if not whole: self.jumped.add(jump)
@@ -674,7 +739,7 @@ class Runner:
 
     def merge(self, c, a, b, path):
         """one state for two paths: a if c, otherwise b"""
-        s, g = State(path), self.g; s.bound = a.bound & b.bound; self.lost |= a.bound ^ b.bound
+        s, g = State(path, self.g), self.g; s.bound = a.bound & b.bound; self.lost |= a.bound ^ b.bound
         for name in ("now", "later"):
             x, y, z = getattr(a, name), getattr(b, name), getattr(s, name)
             for v in {**x, **y}:
@@ -710,7 +775,7 @@ class Runner:
 
     def note(self, var, low, w, later):
         self.moves += 1
-        if not later: self.last[var] = self.moves
+        if not later: self.puts.setdefault(var, []).append((self.moves, self.side))
         self.writes.setdefault(var, set()).add((low, w)); self.kinds.setdefault(var, set()).add("<=" if later else "=")
 
     def assign(self, n, value, st, later):
@@ -721,23 +786,25 @@ class Runner:
             var = self.variable(n); s = self.shape(var)
             if not later and var in st.now: self.rewritten.add(var)
             if s.dims: raise Stop(f"{place(n)}: whole array {n['name']} written at once")
-            old = (st.later if later else st.now).get(var)
+            values = st.later if later else st.now; k = g.value(at) if at is not None else None; waits = k is not None and k + g.width(value) <= s.width and isinstance(values, Values) and values.apart(var, k, g.width(value))
+            old = values.below(var) if waits and var in values else values.get(var)
             if old is not None and later:
                 first, end = (g.lowest(at), min(g.highest(at) + g.width(value), s.width)) if at is not None else (0, s.width)   # a position that changes may be any of them
                 if first < end and g.extract(old, first, end - first) != g.extract(self.before(var, later), first, end - first): self.rewritten_later.add(var)
             if old is None: old = self.before(var, later) if at is not None or not isinstance(var, Local) else value
             if at is None: new, known = value, True
+            elif waits: low, known = k, True; values.put(var, old, k, g.width(value), value)
             else: new, low, known = g.insert_at(old, value, at), g.value(at) or 0, g.value(at) is not None
             if at is None and w > s.width: raise Stop(f"{place(n)}: {w} bits written on {s.width}")
             if at is None and w < s.width: new, w = g.extend(new, s.width), s.width   # Verilator leaves it so for {<<{x}} = narrower
             if not inside and self.furthest(at, s.width - g.width(value), st.path) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector" + (", also past its last word, where Verilator writes over its other variables" if s.width > 64 and self.furthest(at, s.width - g.width(value), st.path) + g.width(value) > (s.width + 31) // 32 * 32 else ""))
             first, last = (low, low + w) if known else (g.within(st.path, at)[0], g.within(st.path, at)[1] + g.width(value)) if var in self.common else (self.g.lowest(at), self.furthest(at, s.width - g.width(value), st.path) + g.width(value))
             if inside and not known: first, last = max(first, inside[0]), min(last, inside[1])   # one row of a table for each process
-            every, r = (0, low) if known else self.steady(at); self.strides.setdefault(var, set()).add((every, r, w))
+            every, r = (0, low) if known else self.g.steady(at); self.strides.setdefault(var, set()).add((every, r, w))
             if self.logic and var in self.common and not known and w < every and last - first <= MAX_COLUMN:   # a column of a table: the bits in between may belong to other processes
                 for x in range(first + (r - first) % every, min(last, s.width), every): self.note(var, x, min(w, s.width - x), later)
             elif first < s.width: self.note(var, first, min(last, s.width) - first, later)
-            (st.later if later else st.now)[var] = new
+            if not waits: values[var] = new
             if not later: st.bound |= {var}
             for _, where in self.loops if later else (): self.turning[where][1].add(var)
         elif t == "ARRAYSEL":
@@ -752,9 +819,9 @@ class Runner:
             log = st.array_later if later else st.array_now
             if not later: st.bound |= {var}
             seen = self.spots.setdefault(var, set())
-            if not later and var in log and var not in self.rewritten and (v is None or v in seen or None in seen) and any(v is None or g.value(x.address) in (v, None) for x in log[var]): self.rewritten.add(var)
+            if not later and var in log and var not in self.rewritten and (v is None or v in seen or None in seen) and log[var].named(g, v): self.rewritten.add(var)
             if not later: seen.add(v)
-            if later and any(v is None or g.value(x.address) in (v, None) for x in log.get(var, ())): self.rewritten_later.add(var)
+            if later and var not in self.rewritten_later and var in log and log[var].named(g, v): self.rewritten_later.add(var)
             if later and self.loops: self.unordered.add(var)
             for _, where in self.loops if later and v is not None and all(x["bitp"][0]["type"] == "CONST" for x in walk(n) if x["type"] == "ARRAYSEL") else (): self.turning[where][1].add(var)   # with constant indexes, in the source, a small array is many plain variables for Verilator; otherwise the writes wait in a queue (`chooseScheme` in V3Delayed.cpp)
             if at is not None and g.value(at) is None:   # a position that is not constant: the whole element is written
@@ -769,29 +836,6 @@ class Runner:
                 if at is not None and not inside and position + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector")
             if position < s.width: log[var] = log.get(var, NOTHING).add(Write(st.path, address, position, g.extract(value, 0, min(w if position else g.width(value), s.width - position))))
         else: raise Stop(f"{place(n)}: assignment to a {t}")
-
-    def steady(self, i):
-        """(n, r) if a position is always r more than a multiple of n: the column of a table when only the row changes. n = 0: it is always r; n = 1: nothing is known"""
-        if i not in self.g.steps: self.g.steps[i] = self._steady(i)
-        return self.g.steps[i]
-
-    def _steady(self, i):
-        g = self.g; op, w, args, numbers = g.nodes[i]
-        if op == "const": return 0, numbers[0]
-        if op == "concat":
-            n, r = 0, 0
-            for a in args: n2, r2 = self.steady(a); n, r = self.plus((n << g.width(a), r << g.width(a)), (n2, r2))
-            return n, r
-        if op == "mux": (n, r), (n2, r2) = self.steady(args[1]), self.steady(args[2]); n = gcd(n, n2, abs(r - r2)); return n, r % n if n else r
-        if op == "extract" and numbers[0] == 0: x, top = self.steady(args[0]), g.highest(args[0])
-        elif op == "add": x, top = functools.reduce(self.plus, (self.steady(a) for a in args)), sum(g.highest(a) for a in args)
-        elif op == "sub" and g.lowest(args[0]) >= g.highest(args[1]): n, r = self.steady(args[1]); return self.plus(self.steady(args[0]), (n, -r))
-        elif op == "mul" and any(g.value(a) for a in args): c, a = sorted(args, key=lambda a: g.value(a) is None); c = g.value(c); (n, r), top = self.steady(a), c * g.highest(a); x = n * c, r * c
-        else: return 1, 0
-        n = x[0] if top < 1 << w else gcd(x[0], 1 << w); return n, x[1] % n if n else x[1]   # what goes past the end comes in again from 0
-
-    @staticmethod
-    def plus(a, b): n = gcd(a[0], b[0]); return n, (a[1] + b[1]) % n if n else a[1] + b[1]
 
     def apart(self, n):
         """statements that stay inside of an expression may write only the variables of their own function. For any other one the C++ compiler chooses if the rest of the expression reads it before

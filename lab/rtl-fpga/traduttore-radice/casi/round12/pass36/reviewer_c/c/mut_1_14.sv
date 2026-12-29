@@ -1,0 +1,1 @@
+module t(input logic clk, rst_n, input logic [7:0] d, output logic [3:0][7:0] q); logic [3:0] ph; always_ff @(posedge clk) if (!rst_n) ph <= 4'b0001; else ph <= {ph[2:0], ph[3]}; for (genvar i=0;i<4;i++) always_ff @(posedge ph[i]) q[i] <= d; endmodule

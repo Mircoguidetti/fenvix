@@ -1,0 +1,1 @@
+module ba5(input logic clk, input logic [7:0] a[4][4], output logic [11:0] q[4]); for (genvar i=0;i<4;i++) begin:r logic [11:0] s; always_comb begin s='0; for (int j=0;j<4;j++) s+=a[i][j]; end always_ff @(posedge clk) q[i]<=s; end endmodule

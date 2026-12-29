@@ -1,0 +1,1 @@
+module t(input logic [7:0] a [4], output logic [9:0] y); typedef logic [7:0] a_t [4]; function automatic logic [9:0] s(input a_t x); s = 0; foreach (x[i]) s += x[i]; endfunction assign y = s(a); endmodule

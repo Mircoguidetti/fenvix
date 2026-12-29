@@ -1,0 +1,1 @@
+module ac2(input logic clk, input logic [7:0] a, output logic [7:0] q); logic [4:0][7:0] st; assign st[0]=a; for (genvar i=0;i<4;i++) always_ff @(posedge clk) st[i+1]<=st[i]+i; assign q=st[4]; endmodule

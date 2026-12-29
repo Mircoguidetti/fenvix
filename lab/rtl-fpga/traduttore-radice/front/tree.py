@@ -32,7 +32,7 @@ def verilator(files, top, folder, defines=(), options=(), passes=("V3LinkWith", 
     """runs Verilator once: C++ of the reference model and tree of the pass "active" of the same run. public: every variable can be read and written from outside, which also
     turns off some of the ways in which Verilator puts the wires in order. passes: the source files of Verilator whose tree is written (all of them if it is empty: many GB for a large circuit; no tree if it is None).
     public None: the options that somebody who only wants a fast model would give"""
-    dumps = [x for p in (*passes, "V3Global") for x in (f"--dumpi-{p}", "6" if p == "V3LinkWith" else "9" if p == "V3Global" and "V3LinkWith" in passes else "3")] if passes else [] if passes is None else ["--dumpi-tree-json", "9"]
+    dumps = [x for p in (*passes, "V3Global") for x in (f"--dumpi-{p}", "6" if p in ("V3LinkWith", "V3Localize") else "9" if p == "V3Global" and "V3LinkWith" in passes else "3")] if passes else [] if passes is None else ["--dumpi-tree-json", "9"]
     cmd = [os.path.join(os.environ["FNX_STRUMENTI"], "inst", "bin", "verilator"), "--cc", *(OPTIONS if public else OPTIONS[1:] if public is False else OPTIONS[1:-1]), *options, *dumps, "--top-module", top, "--prefix", "Vt",
            "-Mdir", folder, *(f"-I{d}" for d in sorted({os.path.dirname(os.path.abspath(f)) for f in files})), *(f"-D{d}" for d in defines), *files]
     r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
@@ -142,6 +142,13 @@ def walk(n):
         stack += [y for v in x.values() if v.__class__ is list for y in v if y.__class__ is dict][::-1]   # as `children`, written here because it is run millions of times
 
 
+def unsliced(n):
+    """an element of a part of an array, `x[1:4][k]`, that Verilator writes for an array of instances with such a part on a port: it is x[1 + k]. When it is written, the C++ writes in a copy that nobody reads"""
+    while n["type"] == "ARRAYSEL" and (x := n["fromp"][0])["type"] == "CMETHODHARD" and x["name"] == "slice" and x.get("pinsp") and None not in (at := (number(n["bitp"][0]), number(x["pinsp"][0]))):
+        if any(y.get("access", "RD") != "RD" for y in walk(x["fromp"][0]) if y["type"] == "VARREF"): raise Stop(f"{place(n)}: an array of instances that writes a part of an array (`.q(x[1:4])`): Verilator 5.054 loses what it writes")
+        n["fromp"], n["bitp"] = x["fromp"], [{**n["bitp"][0], "name": f"32'h{sum(at):x}"}]
+
+
 def place(n):
     m = re.match(r"\w+,(\d+):(\d+)", n.get("loc", ""))
     return f"line {m.group(1)}" if m else "unknown line"
@@ -168,6 +175,7 @@ class Tree:
         stack = [root]
         while stack:
             n = stack.pop()
+            if not last: unsliced(n)
             if "addr" in n: self.at[n["addr"]] = n
             self.controlled |= n["type"] == "ASSERTCTL"
             stack.extend(children(n))

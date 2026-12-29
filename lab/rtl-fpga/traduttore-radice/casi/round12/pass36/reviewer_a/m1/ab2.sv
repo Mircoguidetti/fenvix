@@ -1,0 +1,1 @@
+module ab2(input logic clk, input logic [7:0] a, output logic [7:0] q); typedef struct {logic [7:0] x[2]; logic v;} u; u r; always_ff @(posedge clk) begin r.x[0]<=a; r.x[1]<=r.x[0]; r.v<=^a; end assign q=r.x[1]^r.v; endmodule

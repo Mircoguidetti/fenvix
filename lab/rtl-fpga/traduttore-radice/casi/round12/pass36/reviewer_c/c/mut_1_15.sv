@@ -1,0 +1,1 @@
+module t(input logic ca, cb, rn, p, output logic q, output logic [7:0] n); logic t1; logic [2:0] s; always_ff @(posedge ca or negedge rn) if (!rn) t1 <= 0; if (p) t1 <= ~t1; always_ff @(posedge cb or negedge rn) if (!rn) s <= 0; else s <= {s[1:0], t1}; assign q = s[2] ^ s[1]; always_ff @(posedge cb or negedge rn) if (!rn) n <= 0; else n <= n + q; endmodule

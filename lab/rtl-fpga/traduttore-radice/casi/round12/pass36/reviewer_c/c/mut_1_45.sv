@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [15:0] d, output logic [15:0] q); logic [15:0] l0; always_latch if (clk) l0 = d; logic [15:0] r; always_ff @(negedge clk) r <= l0; always_ff @(negedge clk) q <= r; endmodule

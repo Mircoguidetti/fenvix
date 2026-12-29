@@ -1,0 +1,1 @@
+module ha6(input logic clk, input logic [3:0][15:0] a, input logic [1:0] md, output logic [63:0] q); logic [63:0] v; assign v=a; always_ff @(posedge clk) case (md) 2'd0: q<={4{a[0]}}; 2'd1: for (int i=0;i<8;i++) q[8*i+:8]<=v[8*i+:8]+8'd1; 2'd2: for (int i=0;i<4;i++) q[16*i+:16]<=$signed(a[i])>>>1; default: q<=v+q; endcase endmodule

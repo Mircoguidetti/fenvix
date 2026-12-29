@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [1:0] en, input logic [7:0] d, output logic [15:0] q); always_ff @(posedge clk) begin if (en[0]) q[7:0] <= d; if (en[1]) q[15:8] <= d; if (&en) q <= {d, ~d}; end endmodule

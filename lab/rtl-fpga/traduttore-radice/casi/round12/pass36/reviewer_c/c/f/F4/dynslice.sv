@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [511:0] d, input logic [5:0] off, input logic [6:0] len, output logic [511:0] q, output logic [63:0] k); always_comb for (int i=0;i<64;i++) k[i] = i >= off && i < off + len; always_ff @(posedge clk) for (int i=0;i<64;i++) if (k[i]) q[i*8+:8] <= d[((i - off) & 63)*8 +: 8]; endmodule

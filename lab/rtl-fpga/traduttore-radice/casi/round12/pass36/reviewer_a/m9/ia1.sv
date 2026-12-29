@@ -1,0 +1,1 @@
+module ia1(input logic clk, input logic [31:0] a, b, input logic [1:0] rm, output logic [15:0] q); logic [31:0] p; logic [15:0] t; logic g,r,s; always_comb begin p=a[15:0]*b[15:0]; {t,g,r}=p[31:14]; s=|p[13:0]; unique case (rm) 2'b00: if (g&(r|s|t[0])) t+=1; 2'b01: ; 2'b10: if (g|r|s) t+=1; 2'b11: if (g) t+=1; endcase end always_ff @(posedge clk) q<=t; endmodule

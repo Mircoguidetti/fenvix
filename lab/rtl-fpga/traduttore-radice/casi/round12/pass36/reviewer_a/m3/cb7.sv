@@ -1,0 +1,1 @@
+module cb7(input logic clk, rst, input logic [9:0] n, input logic go, output logic [9:0] i, j, output logic dn); always_ff @(posedge clk) if (rst) begin i<=0; j<=0; dn<=1; end else if (go) begin i<=0; j<=0; dn<=n==0; end else if (!dn) begin if (j==n-1) begin j<=0; if (i==n-1) dn<=1; else i<=i+1; end else j<=j+1; end endmodule

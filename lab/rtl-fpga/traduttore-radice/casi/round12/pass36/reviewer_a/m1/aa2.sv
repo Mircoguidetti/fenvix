@@ -1,0 +1,1 @@
+module aa2(input logic clk, rst, input logic [7:0] d, output logic [7:0] q); logic [7:0] p [4]; always_ff @(posedge clk) if (rst) p <= '{default:'0}; else p <= '{d, p[0], p[1], p[2]}; assign q=p[3]; endmodule

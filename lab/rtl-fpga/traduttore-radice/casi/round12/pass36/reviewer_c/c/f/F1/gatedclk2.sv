@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] en, input logic [31:0] d, output logic [31:0] q); for (genvar i=0;i<4;i++) begin : g logic l, gc; always_latch if (!clk) l <= en[i]; assign gc = clk & l; always_ff @(posedge gc) q[8*i+:8] <= d[8*i+:8]; end endmodule

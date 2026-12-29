@@ -1,0 +1,1 @@
+module t(input logic clk, input logic we, input logic [1:0] wa, ra, input logic [3:0][7:0] d, output logic [3:0][7:0] q); logic [7:0] b [4][4]; for (genvar j=0;j<4;j++) begin always_ff @(posedge clk) if (we) b[wa][j] <= d[j]; assign q[j] = b[ra][j]; end endmodule

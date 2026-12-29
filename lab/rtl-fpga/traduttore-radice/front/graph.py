@@ -9,6 +9,7 @@ import itertools
 import operator
 import os
 import sys
+from math import gcd
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "fase1", "fnxir"))
 from ops import OPS  # noqa: E402
@@ -41,14 +42,20 @@ def equal(a, b):
     return low
 
 
+MAX_PLACES = 1 << 12   # values of a position that are looked at one by one
 DECIDED = {"eq", "ne", "ult", "ule", "ugt", "uge", "slt", "sle", "sgt", "sge", "and", "or"}
+
+
+def plus(a, b):
+    """(n, r) of the sum of two numbers: see Graph.steady"""
+    n = gcd(a[0], b[0]); return n, (a[1] + b[1]) % n if n else a[1] + b[1]
 
 
 class Graph:
     room = None   # how many nodes, besides constants, may still be made: only inside of `inner`
 
     def __init__(self):
-        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps = {}, 0, {}, {}; self.leaves, self.ranges, self.known, self.surely, self.abouts = {}, {}, {}, {}, {}
+        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps, self.positions = {}, 0, {}, {}, {}; self.leaves, self.ranges, self.known, self.surely, self.abouts = {}, {}, {}, {}, {}
         self.folded = {}   # the comparisons, and the conditions that go together, that turned out to be always the same
         self.holding, self.held = bytearray(), False   # for each node, 1 if one of its leaves is the old value of a latch ("held")
 
@@ -386,8 +393,25 @@ class Graph:
 
     def few(self, node):
         """(leaves, where they are in one number, bits in all) if all the values of the leaves of a node can be tried, otherwise None"""
-        seen = set(); leaves = tuple(sorted(self.support(node, seen))); places, bits = self.spread(leaves)
-        return None if bits > TRIED or any(self.nodes[i][0] in ("memr", "aref", "sampled") for i in seen) else (leaves, places, bits)
+        leaves = self.under(node)
+        if leaves is None: return None
+        leaves = tuple(sorted(leaves)); places, bits = self.spread(leaves); return None if bits > TRIED else (leaves, places, bits)
+
+    def under(self, node):
+        """the leaves of a node, or None if they have more bits than can be tried, or one of them is an element of an array or a value that was kept. It stops as soon as it knows: a condition of a path may stand on half of the circuit"""
+        out, seen, stack, most = set(), set(), [node], 2 * TRIED
+        while stack:
+            i = stack.pop()
+            if i in seen: continue
+            seen.add(i); op, _, args, _ = self.nodes[i]
+            if op in ("memr", "aref", "sampled"): return None
+            if op != "const" and not args:
+                out.add(i)
+                if len(out) >= most:
+                    if self.spread(tuple(sorted(out)))[1] > TRIED: return None
+                    most *= 2
+            stack += args
+        return out
 
     def hopeless(self, node, deep=4):
         """True if what is known already is enough to say that a 1 bit node is surely 0: a condition of a path is often made of others that `never` has looked at, and of something that has too many leaves to be tried"""
@@ -412,8 +436,8 @@ class Graph:
         few = self.few(node); return max(self.table(node, few[0], few[2])) if few else self.highest(node)
 
     def about(self, i):
-        """(its leaves, the variables that they are pieces of, True if one of them is an element of an array or a value that was kept) of a node: `within` asks it of every condition of a path, for every index"""
-        if i not in self.abouts: seen = set(); leaves = frozenset(self.support(i, seen)); self.abouts[i] = leaves, frozenset(self.piece(x)[0] for x in leaves), any(self.nodes[x][0] in ("memr", "aref", "sampled") for x in seen)
+        """(its leaves, the variables that they are pieces of) of a node, nothing if they cannot be tried: `within` asks it of every condition of a path, for every index"""
+        if i not in self.abouts: leaves = frozenset(self.under(i) or ()); self.abouts[i] = leaves, frozenset(self.piece(x)[0] for x in leaves)
         return self.abouts[i]
 
     def within(self, path, node):
@@ -426,7 +450,7 @@ class Graph:
                 while stack:
                     i = stack.pop()
                     if self.nodes[i][0] == "and": stack += self.nodes[i][2]
-                    elif self.value(i) is None and (a := self.about(i)[1]) & mine and not self.about(i)[2]: parts.append((bool(a - mine), len(a), i))
+                    elif self.value(i) is None and (a := self.about(i)[1]) & mine: parts.append((bool(a - mine), len(a), i))
                 parts, held = [i for *_, i in sorted(parts)], None
                 for i in parts:   # first those about nothing else
                     more = self.about(i)[0]
@@ -532,6 +556,41 @@ class Graph:
         for a, b in found:
             if max(low, a) <= min(high, b): low, high = max(low, a), min(high, b)
         memo[node] = low, high; return low, high
+
+    def steady(self, i):
+        """(n, r) if a position is always r more than a multiple of n: the column of a table when only the row changes. n = 0: it is always r; n = 1: nothing is known"""
+        if i not in self.steps: self.steps[i] = self._steady(i)
+        return self.steps[i]
+
+    def _steady(self, i):
+        op, w, args, numbers = self.nodes[i]
+        if op == "const": return 0, numbers[0]
+        if op == "concat":
+            n, r = 0, 0
+            for a in args: n2, r2 = self.steady(a); n, r = plus((n << self.width(a), r << self.width(a)), (n2, r2))
+            return n, r
+        if op == "mux": (n, r), (n2, r2) = self.steady(args[1]), self.steady(args[2]); n = gcd(n, n2, abs(r - r2)); return n, r % n if n else r
+        if op == "extract" and numbers[0] == 0: x, top = self.steady(args[0]), self.highest(args[0])
+        elif op == "add": x, top = functools.reduce(plus, (self.steady(a) for a in args)), sum(self.highest(a) for a in args)
+        elif op == "sub" and self.lowest(args[0]) >= self.highest(args[1]): n, r = self.steady(args[1]); return plus(self.steady(args[0]), (n, -r))
+        elif op == "mul" and any(self.value(a) for a in args): c, a = sorted(args, key=lambda a: self.value(a) is None); c = self.value(c); (n, r), top = self.steady(a), c * self.highest(a); x = n * c, r * c
+        else: return 1, 0
+        n = x[0] if top < 1 << w else gcd(x[0], 1 << w); return n, x[1] % n if n else x[1]   # what goes past the end comes in again from 0
+
+    def values_of(self, i):
+        """the values that a position can have, None if they are more than MAX_PLACES or not worked out: maybe a few too many, never one missing. The index of an array with more than one dimension has only a few of them"""
+        if i not in self.positions: self.positions[i] = self._values_of(i)
+        return self.positions[i]
+
+    def _values_of(self, i):
+        op, w, args, numbers = self.nodes[i]; found = None
+        if op == "const": return frozenset(numbers)
+        if op in ("add", "mul", "concat") and len(args) == 2 and None not in (sets := [self.values_of(a) for a in args]) and len(sets[0]) * len(sets[1]) <= 4 * MAX_PLACES:
+            up = self.width(args[1]); found = {(x + y if op == "add" else x * y if op == "mul" else x << up | y) & (1 << w) - 1 for x in sets[0] for y in sets[1]}
+        elif op == "mux" and None not in (sets := [self.values_of(a) for a in args[1:]]): found = sets[0] | sets[1]
+        elif op == "extract" and (x := self.values_of(args[0])) is not None: found = {v >> numbers[0] & (1 << w) - 1 for v in x}
+        elif (top := self.highest(i)) < MAX_PLACES: found = range(self.lowest(i), top + 1)
+        return None if found is None or len(found) > MAX_PLACES else frozenset(found)
 
     def table(self, node, leaves, bits):
         """the values of a node for all the values of its leaves. They are kept, because the condition of a round of a loop is made of the one of the round before"""

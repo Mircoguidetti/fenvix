@@ -1,0 +1,1 @@
+module t #(parameter int N=2048)(input logic clk, input logic [N-1:0] a, output logic [$clog2(N+1)-1:0] q, output logic [N-1:0] s); logic [$clog2(N+1)-1:0] c; always_comb begin c=N; for (int i=0;i<N;i++) if (a[i]) c=N-1-i; end always_ff @(posedge clk) begin q<=c; s<=a<<c; end endmodule

@@ -3,6 +3,7 @@ and our values are compared with that.
 
   python3 -I by_hand.py [FILE of casi/ ...]      without names, all of them; known.py asks for each one that it meets"""
 import os
+import random
 import shutil
 import sys
 import tempfile
@@ -14,6 +15,7 @@ import bench  # noqa: E402
 import check  # noqa: E402
 import netlist  # noqa: E402
 import tree  # noqa: E402
+from interprete2 import Interprete2  # noqa: E402
 
 M = 0xffffffff
 
@@ -138,7 +140,26 @@ def stream_and_power(x):
 def cv_div_if(x, r): return 0x80000000 if x["m"] else r[0]   # the smallest number divided by -1: on 32 bits it is the smallest again
 
 
-CASES = {"round12/pass35/own/case_424550211.sv": (stream_and_power, "register", "o"),
+def closed_by_the_clock(fnx, times=16000):
+    """case_414910320, all of it: two latches in a circle with the register that they hold. `assign e1 = !clk & a & ...` is 0 as soon as the clock goes up, and the register takes the value after that, as with every model of
+    Verilator; Icarus takes the one before, and the standard lets it. In the models of Verilator a latch keeps a passing value (there is a note), so none of them can say if ours is right"""
+    where = {x["nome"].split(".")[-1]: k for k, x in fnx.regs.items()}; bad = 0
+
+    def settle(s, clk, a, g):
+        while True:
+            old = dict(s); s["l0"] = s["q"] & 15 if g else s["l0"]; s["e1"] = int(not clk and a and s["l0"] != 0); s["l1"] = s["q"] & s["l0"] if s["e1"] else s["l1"]
+            if s == old: return
+    for seed in range(times // 400):
+        r = random.Random(seed); ours = Interprete2(fnx); s = {"q": 0, "l0": 0, "l1": 0, "e1": 0}
+        for k in range(400):
+            clk = k % 2; a, g = r.getrandbits(1), r.getrandbits(1); settle(s, clk, a, g); ours.imposta({"a": a, "g": g, "d": 0}); out = ours.valuta(); s1 = s["e1"] << 9 | g << 8 | s["l0"] << 4 | s["l1"]; s0 = s["l0"] << 6 | s["l1"] << 2 | s["e1"] << 1 | g
+            bad += (out["y"], out["q"]) != (s0 << 10 | s1, s["q"]); ours.fronte()
+            if not clk: settle(s, 1, a, g); s["q"] ^= s["l0"] << 4 ^ s["l1"] ^ (s["l0"] << 6 & 255 | s["l1"] << 2 | g)
+            settle(s, 1 - clk, a, g); bad += ours.R[where["q"]] != s["q"]   # a latch gets its value when it is looked at: `y` shows it
+    return times, bad, 0
+
+
+CASES = {"round12/pass35/own/case_424550211.sv": (stream_and_power, "register", "o"), "round12/pass34/run37/f414910320.sv": (closed_by_the_clock, "whole", "y"),
          "round12/pass31/reviewer_c/txt/late_l2.sv": (lambda a: 3, "output", "y"),   # `assign w = a & !a; initial g = 2; always @(w) g = 3;`: w gets its value after the `initial`. Icarus runs them the other way round, and the standard lets it
          "round12/pass16/reviewer_c/findings/q8.sv": (lambda x: 1 << 31, "output", "o"), "round12/run12/case_268502200.sv": (case_268502200, "output", "o1"), "round12/run12/case_268500427.sv": (case_268500427, "register", "o1"),
          "round12/run12/case_268502029.sv": (case_268502029, "register", "o0"), "round12/run13/case_271003368.sv": (case_271003368, "register", "o2"),
@@ -158,10 +179,11 @@ CASES = {"round12/pass35/own/case_424550211.sv": (stream_and_power, "register", 
 
 def different(name, wanted):
     """wanted: the output or the register. Gives back (how many times the value has been worked out, how many of our values are not that one, how many of those of Verilator without optimizations)"""
-    work, kind, _ = CASES[name]; names = work.__code__.co_varnames[:work.__code__.co_argcount]; path = os.path.abspath(os.path.join(HERE, "..", "casi", name)); top = os.path.splitext(os.path.basename(name))[0].replace("s_wide", "case_")
+    work, kind, _ = CASES[name]; names = work.__code__.co_varnames[:work.__code__.co_argcount]; path = os.path.abspath(os.path.join(HERE, "..", "casi", name)); top = os.path.splitext(os.path.basename(name))[0].replace("s_wide", "case_").replace("f414", "case_414")
     folders = [tempfile.mkdtemp(prefix="hand_") for _ in range(2)]
     try:
         tree.verilator([path], top, folders[0]); t = tree.load(folders[0], ([path], top, ())); clocks = check.periods(netlist.clocks_of(t)[0])[0]; fnx, net = netlist.translate(t, clocks)
+        if kind == "whole": return work(fnx)
         tree.verilator([path], top, folders[1], (), ["-O0"], public=True); ref = bench.Reference(folders[1], net, fnx, {net.port(n): x for n, x in clocks.items()}, check.CACHE)
         where = {net.names[v].split(".", 1)[-1]: v for v in ref.state}; send, start, read, write, outputs = ref.send, ref.start, ref.read_state, ref.write_state, ref.read_outputs; value, busy, count = [0], [False], [0, 0]
 

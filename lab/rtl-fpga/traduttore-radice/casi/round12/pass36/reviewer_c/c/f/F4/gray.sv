@@ -1,0 +1,1 @@
+module t #(parameter N=8)(input logic [N-1:0] g, output logic [N-1:0] b, c); always_comb begin b[N-1] = g[N-1]; for (int i=N-2;i>=0;i--) b[i] = b[i+1] ^ g[i]; end for (genvar i=0;i<N;i++) assign c[i] = ^g[N-1:i]; endmodule

@@ -1,0 +1,1 @@
+module t(input logic clk, rst_n, en, output logic [30:0] q, output logic [7:0] o); always_ff @(posedge clk or negedge rst_n) if (!rst_n) q <= '1; else if (en) for (int i=0;i<8;i++) q <= {q[29:0], q[30]^q[27]}; always_comb begin automatic logic [30:0] s = q; for (int i=0;i<8;i++) begin s = {s[29:0], s[30]^s[27]}; o[i] = s[0]; end end endmodule

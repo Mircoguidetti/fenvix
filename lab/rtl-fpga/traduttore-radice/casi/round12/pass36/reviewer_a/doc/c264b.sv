@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [2047:0] d, input logic [10:0] s, output logic q); logic [2047:0] x; always_comb begin for (int i=0;i<2048;i++) x[i]=d[i]^d[(i+1)%2048]; end always_ff @(posedge clk) q<=x[s]; endmodule

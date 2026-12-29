@@ -1,0 +1,1 @@
+module t(input logic clk, input logic we, input logic [4:0] a, input logic [2:0] sz, input logic [31:0] d, output logic [31:0] q); logic [7:0] m [32]; always_ff @(posedge clk) begin if (!we) begin m[a] <= d[7:0]; if (sz[0]) m[a+5'd1] <= d[15:8]; if (sz[1]) {m[a+5'd3], m[a+5'd2]} <= d[31:16]; end end assign q = {m[a+5'd3], m[a+5'd2], m[a+5'd1], m[a]}; endmodule

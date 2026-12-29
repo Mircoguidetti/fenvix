@@ -1,0 +1,1 @@
+module ab3(input logic clk, rst_n, input logic [7:0] a, output logic [7:0] q); logic [7:0] s [3]; always_ff @(posedge clk, negedge rst_n) if (!rst_n) foreach (s[i]) s[i] <= i; else begin s[0]<=a; for (int i=1;i<3;i++) s[i]<=s[i-1]+s[i]; end assign q=s[2]; endmodule

@@ -1,0 +1,1 @@
+module ba4(input logic clk, input logic [7:0] a[4][4], output logic [7:0] q[4][4]); logic [7:0] m[4][4]; always_ff @(posedge clk) begin m <= a; end always_comb foreach (q[i,j]) q[i][j]=m[j][i]; endmodule

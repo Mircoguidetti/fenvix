@@ -20,6 +20,7 @@ Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rt
 | `python3 -I blind.py [PARTE/PARTI] [PROCESSI] [FORMA...]` | ogni forma di confronto con ogni altra, sbagliata al limite o persa: dice quali sbagli il banco non vede |
 | `python3 -I unseen.py QUANTI SEME [PARTE/PARTI] [PROCESSI]` | fino a 24 sbagli in ogni circuito noto (confronti, somme, riporti, scelte, ordine delle scritture): dice quali il giudice non vede senza dirlo, e in che stato si vedrebbero |
 | `python3 -I proof.py FILE.sv:TOP [CLOCK]` | la dimostrazione da sola: l'ultimo albero di Verilator contro la nostra rete, per tutti gli stati |
+| `python3 test_proof.py [SECONDI] [SEME]` | le regole con cui la dimostrazione scrive le due parti, contro le operazioni semplici del risolutore, su espressioni a caso |
 | `bash solver_install.sh` | il risolutore che dice al banco che cosa provare, in una cartella sua |
 | `python3 -I starts.py [PARTE/PARTI] [PROCESSI]` | ogni modo di dare un valore all'accensione, di guidare quel filo e di leggerlo: nessuna doppia risposta senza avviso |
 | `python3 -I past_end.py QUANTI SEME [PARTE/PARTI] [PROCESSI]` | scritture a posizioni a caso: dice se manca l'avviso su una che può finire oltre la fine (qui il confronto con Verilator non può vedere niente) |

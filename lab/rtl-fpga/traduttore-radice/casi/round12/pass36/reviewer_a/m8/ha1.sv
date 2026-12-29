@@ -1,0 +1,3 @@
+package cv; typedef enum logic [1:0] {FP8, FP16, BF16} fmt_e; typedef struct packed {int unsigned e, m;} f_t; localparam f_t [0:2] FM = '{'{4,3},'{5,10},'{8,7}}; function automatic int unsigned wd(fmt_e f); return FM[f].e+FM[f].m+1; endfunction endpackage
+module cl import cv::*; #(parameter fmt_e F=FP16, localparam int unsigned W=wd(F))(input logic [W-1:0] x, output logic [3:0] c); logic [FM[F].e-1:0] e; logic [FM[F].m-1:0] m; assign {e,m}=x[W-2:0]; assign c={e=='1&&m!=0, e=='1&&m==0, e==0&&m!=0, x[W-2:0]==0}; endmodule
+module ha1 import cv::*; (input logic clk, input logic [15:0] x, output logic [3:0] a,b,c); logic [3:0] i,j,k; cl #(FP8) u(x[7:0],i); cl #(.F(FP16)) v(x,j); cl #(BF16) w(x,k); always_ff @(posedge clk) begin a<=i; b<=j; c<=k; end endmodule

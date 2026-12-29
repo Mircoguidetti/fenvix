@@ -1,0 +1,1 @@
+module aa7(input logic clk, input logic [3:0][7:0] a, output logic [7:0] m); typedef logic [7:0] b_t; function automatic b_t mx(input b_t x [4]); mx = x[0]; for (int i=1;i<4;i++) if (x[i]>mx) mx=x[i]; endfunction b_t v[4]; always_comb for (int i=0;i<4;i++) v[i]=a[i]; always_ff @(posedge clk) m<=mx(v); endmodule

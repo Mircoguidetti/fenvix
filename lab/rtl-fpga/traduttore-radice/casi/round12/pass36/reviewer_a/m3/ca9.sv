@@ -1,0 +1,1 @@
+module ca9(input logic clk, input logic [255:0] d, input logic [4:0] bs, output logic [255:0] q, output logic [31:0] k); logic [255:0] t; assign t = d >> {bs,3'b0}; always_ff @(posedge clk) begin q<=t; k<=d[bs*8 +: 32]; end endmodule

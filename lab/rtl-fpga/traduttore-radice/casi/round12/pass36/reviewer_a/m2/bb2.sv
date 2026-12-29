@@ -1,0 +1,1 @@
+module bb2(input logic clk, input logic [4:0] a, b, output logic [31:0] q); logic [31:0] r[32]; initial foreach (r[i]) r[i]='0; always_ff @(posedge clk) if (a!=0) r[a]<=r[b]+a; assign q=b==0?0:r[b]; endmodule

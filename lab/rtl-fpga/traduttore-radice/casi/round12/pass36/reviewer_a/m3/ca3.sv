@@ -1,0 +1,1 @@
+module ca3(input logic clk, input logic [6:0] wa, input logic [31:0] d, output logic [31:0] q); logic [31:0] m[128]; always_ff @(posedge clk) begin m[{wa[6:2],2'b00}]<=d; m[{wa[6:2],2'b01}]<=~d; q<=m[wa]; end endmodule

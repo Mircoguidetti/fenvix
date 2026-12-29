@@ -1,0 +1,1 @@
+module t(input logic ca, cb, input logic wa, wb, input logic [4:0] aa, ab, input logic [31:0] da, db, output logic [31:0] qa, qb); logic [31:0] m [32]; always @(posedge ca) begin if (wa) m[aa] <= da; qa <= m[aa]; end always @(posedge cb) begin if (wb) m[ab] <= db; qb <= m[ab]; end endmodule

@@ -1,0 +1,1 @@
+module ha8(input logic clk, input logic tick, input logic [7:0] duty, output logic pwm, input logic scan_en, scan_in, output logic scan_out); logic [7:0] c, d_q; always_ff @(posedge clk) if (scan_en) {c,d_q,pwm}<={scan_in,c,d_q}; else begin c<=c+8'(tick); if (&c) d_q<=duty; pwm<=c<d_q; end assign scan_out=pwm; endmodule

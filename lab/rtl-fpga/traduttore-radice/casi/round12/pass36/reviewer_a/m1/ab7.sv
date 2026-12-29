@@ -1,0 +1,1 @@
+module ab7(input logic clk, input logic [7:0] a, output logic [7:0] q); logic [7:0] d[3:0]; always_ff @(posedge clk) for (int i=3;i>=0;i--) d[i] <= i==0 ? a : d[i-1]; assign q=d[$high(d)]^d[$size(d)-2]; endmodule

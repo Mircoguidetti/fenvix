@@ -1,0 +1,1 @@
+module ac5(input logic clk, input logic [7:0] a, input logic v, output logic [7:0] q, output logic vq); typedef struct packed {logic v; logic [7:0] d;} s; s p[4]; assign p[0].v=v; assign p[0].d=a; always_ff @(posedge clk) for (int i=1;i<4;i++) begin p[i].v<=p[i-1].v; if (p[i-1].v) p[i].d<=p[i-1].d; end assign {vq,q}=p[3]; endmodule

@@ -1,0 +1,1 @@
+module t(input logic signed [15:0] a, input logic signed [4:0] s, output logic signed [15:0] y, z); assign y = s < 0 ? a >>> -s : a <<< s; always_comb if (s[4]) z = a >>> (~s[3:0] + 5'd1); else z = a << s[3:0]; endmodule

@@ -1744,12 +1744,19 @@ def untyped(x):
 
 
 def itself_inside(t):
-    """the module at the top has an instance of itself inside (`rec #(N/2) u(...)`): Verilator has already left it out of its first tree"""
+    """the module at the top has an instance of itself inside (`rec #(N/2) u(...)`), also through another module: Verilator has already left it out of its first tree"""
     if not t.source: return False
-    for path in t.source[0]:
-        with open(path, errors="replace") as h: text = re.sub(r"//[^\n]*|/\*.*?\*/|\"[^\"\n]*\"", " ", h.read(), flags=re.S) if path.endswith((".v", ".sv")) else ""
-        for body in re.findall(rf"\bmodule\s+(?:automatic\s+|static\s+)?{re.escape(t.source[1])}\b(.*?)\bendmodule\b", text, re.S):
-            if re.search(rf"(?:^|[;:)]|\bbegin|\belse|\bgenerate)\s*{re.escape(t.source[1])}\b\s*(?:#\s*\(|\w+\s*\()", body): return True
+    files, top, *defines = t.source; name = re.escape(top); text = ""
+    for path in files if all(f.endswith((".v", ".sv")) for f in files) else ():
+        with open(path, errors="replace") as h: text += h.read()
+    if len(re.findall(rf"\b{name}\b", re.sub(rf"\b(?:end)?module\s*(?::\s*)?(?:automatic\s+|static\s+)?{name}\b", " ", text))) == 0: return False
+    text = re.sub(r"\"[^\"\n]*\"", " ", "\n".join(x for _, x in preprocessed(files, *defines)))
+    bodies = {m[1]: m[2] for m in re.finditer(r"\bmodule\s+(?:automatic\s+|static\s+)?(\w+)\b(.*?)\bendmodule\b", text, re.S)}
+    has = {m: {x for x in re.findall(r"(?=(?:^|[;:)]|:\s*\w+|\bbegin|\belse|\bgenerate)\s*\b(\w+)\b\s*(?:#\s*\(|\w+\s*(?:\[[^\]]*\]\s*)?\())", body) if x in bodies} for m, body in bodies.items()}; todo, seen = [top], set()
+    while todo:
+        for x in has.get(todo.pop(), ()):
+            if x == top: return True
+            if x not in seen: seen.add(x); todo.append(x)
     return False
 
 
@@ -2339,6 +2346,7 @@ def span(t, n, leaf):
     if op == "VARREF":
         d = t.at.get(n.get("varp"), {}); given = (d.get("valuep") or [{}])[0] if d.get("isParam") else {}
         return span(t, given, leaf) if given.get("type") == "CONST" else leaf(n, w, signed) or (t.turns or {}).get(id(n), whole)
+    if op == "FUNCREF": return leaf(n, w, signed) or whole   # the leaf is what comes out of it
     if op == "ENUMITEMREF": given = (t.at.get(n.get("itemp"), {}).get("valuep") or [{}])[0]; return span(t, given, leaf) if given.get("type") == "CONST" else whole
     if op == "REPLICATE" and (many := number(n["countp"][0])):   # `{x, y}` is one time, and `$signed({x, y})`
         low, high = span(t, n["srcp"][0], leaf); each = t.shape(n["srcp"][0]["dtypep"]).width
@@ -2362,7 +2370,8 @@ def span(t, n, leaf):
     elif op == "SEL" and a == b and (at := span(t, n["lsbp"][0], leaf))[0] == at[1] >= 0: low = high = (a & ones(t.shape(n["fromp"][0]["dtypep"]).width)) >> at[0] & ones(w)
     elif op == "SEL" and (at := number(n["lsbp"][0])) is not None and (at == 0 or a >= 0 and b >> at <= ones(w)): low, high = a >> at, b >> at
     elif min(a, c) >= 0:
-        if op == "SHIFTL" and d < 64: low, high = a << c, b << d
+        if op.startswith("POW") and a == b and c == d < 64: low = high = a ** c
+        elif op == "SHIFTL" and d < 64: low, high = a << c, b << d
         elif op in ("SHIFTR", "SHIFTRS"): low, high = a >> min(d, 64), b >> min(c, 64)
         elif op == "XOR" and a == b and c == d: low = high = a ^ c
         elif op == "AND" and a == b and c == d: low = high = a & c

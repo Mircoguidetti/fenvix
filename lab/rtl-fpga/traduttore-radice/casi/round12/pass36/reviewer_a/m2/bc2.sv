@@ -1,0 +1,1 @@
+module bc2(input logic clk, input logic [1:0][3:0][7:0] a, input logic b, input logic [1:0] i, output logic [15:0] q); always_ff @(posedge clk) q <= {a[b][i], a[!b][i^1][7:0]} + 16'(a[b][3:2]); endmodule

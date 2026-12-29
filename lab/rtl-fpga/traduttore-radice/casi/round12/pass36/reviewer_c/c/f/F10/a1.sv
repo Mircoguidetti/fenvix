@@ -1,0 +1,1 @@
+module t(input logic [3:0] v, input logic [1:0] st, output logic [2:0] o); function automatic logic [2:0] pick(logic [3:0] v, logic [1:0] st); for (int k=1;k<=4;k++) begin logic [1:0] j = st + 2'(k); if (v[j]) return {1'b1, j}; end return 3'b0; endfunction assign o = pick(v, st); endmodule

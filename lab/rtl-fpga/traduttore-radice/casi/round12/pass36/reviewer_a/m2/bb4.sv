@@ -1,0 +1,1 @@
+module bb4(input logic clk, input logic [15:0] a, output logic [15:0] q); logic [3:0][3:0] m; assign m=a; always_ff @(posedge clk) for (int i=0;i<4;i++) for (int j=0;j<4;j++) q[4*i+j]<=m[j][i]; endmodule

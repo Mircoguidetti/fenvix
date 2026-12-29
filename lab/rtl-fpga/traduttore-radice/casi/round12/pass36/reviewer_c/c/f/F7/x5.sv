@@ -1,0 +1,1 @@
+module t #(parameter N=16)(input logic [N-1:0] a, b, input logic ci, output logic [N-1:0] s, output logic co); logic [N:0] c; assign c[0] = ci; for (genvar i=0;i<N;i++) begin assign s[i] = a[i]^b[i]^c[i]; assign c[i+1] = a[i]&b[i] | c[i]&(a[i]^b[i]); end assign co = c[N]; endmodule

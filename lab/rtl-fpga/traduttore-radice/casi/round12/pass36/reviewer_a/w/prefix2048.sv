@@ -1,0 +1,1 @@
+module t #(parameter int N=2048)(input logic clk, input logic [N/16-1:0][15:0] d, output logic [N/16-1:0][15:0] q); logic [N/16-1:0][15:0] x; always_comb begin x[0]=d[0]; for (int i=1;i<N/16;i++) x[i]=x[i-1]+d[i]; end always_ff @(posedge clk) q<=x; endmodule

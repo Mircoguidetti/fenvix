@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] d, output logic [7:0] q, output logic [3:0] n); logic [7:0] r = 8'hA5; logic [3:0] c = '1; always_ff @(posedge clk) begin r <= r ^ d; c <= c - 1; end assign q = r; assign n = c; endmodule

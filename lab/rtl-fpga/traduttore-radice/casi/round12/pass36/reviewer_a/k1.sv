@@ -1,0 +1,2 @@
+module k1(input logic clk, input logic [15:0] a, b, input logic signed [15:0] c, d, input logic [3:0] s, output logic [31:0] o1, output logic signed [31:0] o2, o3, output logic [16:0] o4, output logic [7:0] o5, output logic signed [39:0] o6, output logic [15:0] o7, output logic o8);
+ always_ff @(posedge clk) begin o1 <= a * c; o2 <= $signed(a) * $signed({1'b0,b}); o3 <= (c * d) >>> s; o4 <= a - b; o5 <= (a + b) >> 9; o6 <= c * 24'sd3 + (d <<< s); o7 <= -c / 3; o8 <= c < b; end endmodule

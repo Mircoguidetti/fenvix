@@ -1,0 +1,1 @@
+module ca7 #(parameter P=4,W=32)(input logic clk, input logic [P-1:0][W-1:0] d, input logic [P-1:0][$clog2(P)-1:0] s, output logic [P-1:0][W-1:0] q); always_ff @(posedge clk) for (int i=0;i<P;i++) q[i]<=d[s[i]]; endmodule

@@ -31,6 +31,7 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == fuzz ]]; then icarus || unset ICARUS; python3 -I "$RADICE/front/fuzz.py" "$modo" "$quanti" "$1/$2" 4 $seme || esito=1; continue; fi
   if [[ "$elenco" == bounds ]]; then python3 -I "$RADICE/front/test_bounds.py" "$modo" "$(( quanti + $1 * modo ))" || esito=1; continue; fi
   if [[ "$elenco" == graph ]]; then python3 -I "$RADICE/front/test_graph.py" "$modo" "$(( quanti + $1 * modo ))" || esito=1; continue; fi
+  if [[ "$elenco" == rules ]]; then python3 -I "$RADICE/front/test_proof.py" "$modo" "$(( quanti + $1 * 1000000 ))" || esito=1; continue; fi   # "rules SECONDS SEED": how the proof writes the two sides
   if [[ "$elenco" == regress ]]; then python3 -I "$RADICE/front/regress.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == past ]]; then python3 -I "$RADICE/front/past_end.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == blind || "$elenco" == starts ]]; then python3 -I "$RADICE/front/$elenco.py" "$1/$2" 4 || esito=1; continue; fi

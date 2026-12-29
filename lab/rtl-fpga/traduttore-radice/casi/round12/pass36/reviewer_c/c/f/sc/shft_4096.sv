@@ -1,0 +1,1 @@
+module t #(parameter N=4096)(input logic clk, input logic [N-1:0] d, input logic [$clog2(N)-1:0] s, input logic [1:0] m, output logic [N-1:0] q); always_ff @(posedge clk) unique case (m) 0: q <= d << s; 1: q <= d >> s; 2: q <= $signed(d) >>> s; 3: q <= (d << s) | (d >> (N-s)); endcase endmodule

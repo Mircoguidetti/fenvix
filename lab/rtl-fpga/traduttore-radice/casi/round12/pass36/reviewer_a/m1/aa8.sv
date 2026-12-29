@@ -1,0 +1,1 @@
+module aa8(input logic clk, input logic [7:0] a, output logic [7:0] q); typedef struct {logic [7:0] x; logic [3:0] y;} u; u r, n; always_comb begin n=r; n.x=a; n.y=r.y+1; end always_ff @(posedge clk) r<=n; assign q=r.x^{r.y,r.y}; endmodule

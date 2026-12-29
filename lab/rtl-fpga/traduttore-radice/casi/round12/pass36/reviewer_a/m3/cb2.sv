@@ -1,0 +1,1 @@
+module cb2(input logic clk, input logic [511:0] a, b, output logic [511:0] s, output logic co, eq, lt, output logic [9:0] pc); always_ff @(posedge clk) begin {co,s}<=a+b; eq<=a==b; lt<=a<b; pc<=$countones(a^b); end endmodule

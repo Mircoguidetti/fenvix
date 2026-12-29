@@ -1,0 +1,1 @@
+module ia3(input logic clk, input logic [7:0] x, output logic [7:0] y); logic [7:0] d1,d2,d3; always_ff @(posedge clk) {d3,d2,d1} <= {d2,d1,x}; assign y=(d1>d2)?((d2>d3)?d2:(d1>d3)?d3:d1):((d1>d3)?d1:(d2>d3)?d3:d2); endmodule

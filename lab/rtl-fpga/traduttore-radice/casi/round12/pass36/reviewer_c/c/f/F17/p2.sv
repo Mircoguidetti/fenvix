@@ -1,0 +1,1 @@
+module t(input logic [7:0] a, b, input logic ci, output logic [8:0] s); logic [8:0] c; assign c[0] = ci; for (genvar i=0;i<8;i++) assign c[i+1] = a[i]&b[i] | c[i]&(a[i]^b[i]); assign s = {c[8], a ^ b ^ c[7:0]}; endmodule

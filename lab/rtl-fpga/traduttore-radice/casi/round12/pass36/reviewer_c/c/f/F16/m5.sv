@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] we, input logic [3:0][7:0] a, input logic [3:0][31:0] d, output logic [3:0][31:0] q); for (genvar i=0;i<4;i++) begin : b logic [31:0] m [0:255]; always_ff @(posedge clk) begin if (we[i]) m[a[i]] <= d[i]; end always_ff @(posedge clk) q[i] <= b[i].m[a[(i+1)%4]] ; end endmodule

@@ -1,0 +1,2 @@
+module mac #(parameter int A=8,B=8,C=20)(input logic clk, input logic signed [A-1:0] a, input logic signed [B-1:0] b, input logic signed [C-1:0] c, output logic signed [C-1:0] y); always_ff @(posedge clk) y <= c + C'(a*b); endmodule
+module ga3(input logic clk, input logic signed [7:0] a [3:0], b [3:0], output logic signed [19:0] y); logic signed [19:0] s [4:0]; assign s[0]='0; genvar i; generate for (i=0;i<4;i=i+1) begin : g mac #(.A(8),.C(20)) m(clk,a[i],b[i],s[i],s[i+1]); end endgenerate assign y=s[4]; endmodule

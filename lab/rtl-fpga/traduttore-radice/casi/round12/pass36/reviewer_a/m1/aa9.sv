@@ -1,0 +1,1 @@
+module aa9(input logic clk, input logic [7:0] a, input logic [1:0] w, r, output logic [11:0] q); typedef struct packed {logic [7:0] x; logic [3:0] y;} u; u m[4]; always_ff @(posedge clk) begin m[w].x<=a; m[w].y<=m[w].y+1; end assign q=m[r]; endmodule

@@ -1,0 +1,1 @@
+module gb3(input logic clk, input logic [63:0] x, output logic [63:0] y); function automatic logic [63:0] rl(input logic [63:0] v, input int n); return (v << n) | (v >> (64-n)); endfunction always_ff @(posedge clk) y <= rl(x,13) ^ rl(y,7) ^ rl(x,0); endmodule

@@ -1,0 +1,1 @@
+module ca4(input logic clk, input logic signed [7:0] x [8], input logic signed [7:0] c [8], input logic [3:0] sh, output logic signed [7:0] y); logic signed [19:0] s; always_comb begin s=0; foreach (x[i]) s+=20'(x[i]*c[i]); s=(s+(20'sd1<<<sh>>>1))>>>sh; end always_ff @(posedge clk) y <= s>127?8'sd127:s<-128?8'sh80:s[7:0]; endmodule
