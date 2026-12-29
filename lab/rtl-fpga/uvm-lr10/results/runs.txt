@@ -112,4 +112,6 @@ agents 8 seed 2 fault -  | SAME: 4 messages, 0 errors or warnings, 19455 operati
 agents 8 seed 2 fault -  | SAME: 4 messages, 0 errors or warnings, 19455 operations, sha256 0fa6e17a88cbdf06
 == lr10-lane
 agents 22 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 9019 operations, sha256 6c57dc34bce1d63d
+== links-lane-new: seen 95 of 95
 == links-lane-old: seen 128 of 128
+== links-none-old: seen 128 of 128

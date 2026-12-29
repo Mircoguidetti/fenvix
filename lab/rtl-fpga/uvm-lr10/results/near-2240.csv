@@ -1,0 +1,13 @@
+agents,kind,seed,cycles,state,early_reads,computation,exchange_tolerated,seconds,exchange_bound,guaranteed
+8,lane,1,2687,trim,1,2164,2240,659,2684,no
+8,lane,2,2570,trim,1,2196,2240,628,2721,no
+8,lane,3,2675,trim,1,2151,2240,554,2722,no
+8,none,1,2730,trim,1,2292,2240,607,2669,no
+8,none,2,2721,trim,1,2316,2240,594,2678,no
+8,none,3,2722,trim,1,2505,2240,647,2667,no
+22,lane,1,2635,trim,1,2161,2240,547,2732,no
+22,lane,2,2667,trim,1,2171,2240,582,2707,no
+22,lane,3,2551,trim,1,2165,2240,666,2718,no
+22,none,1,2700,trim,1,2456,2240,619,2791,no
+22,none,2,2661,trim,1,2447,2240,699,2734,no
+22,none,3,2690,trim,1,2598,2240,669,2678,no

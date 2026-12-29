@@ -1,0 +1,69 @@
+# Pacchetti UVM su lr10 intero: risultati (29/12/2026)
+
+**@ESITO@**
+
+Piano e regole scritte prima: `PIANO.md`. Codice e numeri: `lab/rtl-fpga/uvm-lr10/`. 0 €: container e 4 macchine gratuite di GitHub.
+**Cosa vendiamo e a chi:** ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di chip.
+
+## Cosa ha verificato / cosa NON ha verificato
+- **MISURATO:** i cicli di ogni programma, che escono dal compilatore; ogni programma confrontato con il chip per 30 cicli da stati a caso (§3); le corse intere con UVM attaccato al motore (§4).
+- **DIMOSTRATO per ogni stato:** che il chip ridotto dato al compilatore è il chip intero (`same_circuit.py`, §3).
+- **Calcolato due volte:** il 4×, con `cost_lr10.py` e `cost_lr10.sh`, senza codice in comune.
+- **RIPORTATO:** il costo di UVM (`../uvm-light-stops/`, `../uvm-ring-sum/`, `../uvm-attach/`), Verilator su lr10 a 19,96 kHz, lo scambio di 2.240 cicli visto dal circuito della corsia in simulazione (`../lane-circuit/RISULTATI.md` §1).
+- **NON verificato:**
+  - **il clock.** 250 MHz non è mai stato ottenuto. 229,9 MHz è di Vivado, ma con 64 core e 14 stadi, non con 306 core e 5 stadi;
+  - **quanto dura lo scambio su FPGA vere.** 1.919 è una stima, 2.240 viene da una simulazione con un viaggio fisso di 2.032 cicli. Per questo i cicli sono dati per tre scambi;
+  - il limite prudente dello scambio (`exchange_bound`, circa 2.700): nessun programma è garantito a quel valore;
+  - fermare tutte le FPGA nello stesso ciclo (`stop_next`): sulla FPGA può allungare il ciclo, e il compilatore non lo conta;
+  - UVM su lr10: il suo costo è misurato sul chip a 22 core. Il motore è un modello, non una FPGA.
+
+## 1. I cicli con lo scambio previsto (1.919)
+Mediana dei semi 1, 2, 3; fra parentesi i tre numeri. 8 FPGA, core a 5 stadi, istruzioni di oggi. MISURATO (`results/cycles.csv`).
+
+| Agenti | Con la corsia (306 core) | Senza (324 core) |
+| --- | --- | --- |
+| 0 (già misurato) | 2.065 (2.064, 2.065, 2.080) | 2.239 (2.228, 2.239, 2.414) |
+| 1 | 2.155 (2.146, 2.155, 2.197) | 2.355 (2.331, 2.355, 2.405) |
+| 8 | 2.185 (2.182, 2.185, 2.188) | 2.489 (2.320, 2.489, 2.606) |
+| **22** | **2.286** (2.262, 2.286, 2.311) | **2.360** (2.338, 2.360, 2.718) |
+
+- **La regola, applicata com'era scritta:** 22 agenti stanno sotto 2.447, con la corsia e senza. Il 4× regge sulla carta anche a 229,9 MHz.
+- **Il rallentamento vero** con 22 agenti è +10,7% con la corsia e +5,4% senza. Il conto di prima metteva il 15% e l'1% di operazioni.
+- **Lo strumento è giusto:** con 0 agenti ridà 2.064 (corsia, seme 3) e 2.228 (senza, seme 2), i numeri già pubblicati.
+- Senza corsia i semi ballano molto: 8 agenti fanno peggio di 22. È la divisione del chip, non la logica.
+
+## 2. Con lo scambio più lungo la prima divisione non bastava
+@TABELLA2@
+
+- **Perché saliva.** Un giro di registri che passa da due FPGA non può essere più corto dello scambio più il suo calcolo. Con la prima divisione il compilatore tagliava proprio lì: tutta la logica dei pacchetti stava in un pezzo solo.
+- **Che cosa la teneva insieme:** la porta di lettura `hr_*`, che nessuno usa (UVM legge per nome); la memoria `u_mmio/head`, letta da tutti gli agenti; `stop_next`, che chiede gli errori di tutti nello stesso ciclo.
+- **Il rimedio (`near.py`, `split_like.py`):** via la porta; una copia di `head` per ogni core; `stop_next` in un pezzo per agente, messi insieme dal motore. Poi si prende la divisione già misurata del chip senza UVM, e la logica di ogni agente va nella FPGA di quello che guarda. Le parole fra le FPGA scendono da 3.965 a 3.264.
+- **Lo stesso rimedio con KaHyPar non basta** (3.101 cicli con lo scambio a 2.700): metteva la logica del bus mmio e la porta di quel bus in due FPGA diverse.
+- **Che cosa chiede al guscio:** ogni FPGA dice alle altre i suoi pezzi di `stop_next`. Prima una FPGA diceva a tutte il risultato: un viaggio in tutti e due i casi.
+- **Deciso da Claude, da rivedere.** La regola è applicata sulla prima divisione, scritta prima. La seconda è venuta dopo aver visto i numeri: sta accanto.
+
+## 3. I programmi fanno quello che fa il chip
+- **Il chip ridotto è il chip intero:** `same_circuit.py` confronta le espressioni di ogni registro, memoria e uscita. Su lr10 con 22 agenti: 184.674 uguali, 12.631 tolti e nessuno della logica dei pacchetti.
+- **Ogni programma è uguale al chip** per 30 cicli da stati a caso, letture anticipate comprese (`run_early.py`). Nessuna lettura anticipata tocca le memorie dove UVM scrive.
+- **La prova è diventata più severa a metà lavoro** (`gstack/07`): ogni pezzo di `stop_next` e ogni copia da soli. I programmi del §1 hanno passato quella di prima, che guardava `stop_next` tutto insieme e non scriveva mai `u_mmio/head`. Li coprono anche le corse intere del §4.
+- Guasti messi apposta, tutti visti: lettura anticipata vecchia, un bit girato, copie non scritte, un pezzo di `stop_next` fermo.
+
+## 4. UVM attaccato al motore nuovo
+MISURATO, solo conteggi e impronte in `results/runs.txt`.
+
+| Prova | Esito |
+| --- | --- |
+| 6 core, chip buono, con e senza corsia | 24 corse su 24 uguali al banco di oggi |
+| 6 core, 7 guasti con 1, 2, 4, 8 agenti, con e senza corsia | 56 su 56 uguali |
+| 6 core, Verilator accanto, 171.084 cicli | registri e uscite uguali a ogni ciclo: programma buono e guasto, con e senza corsia, e seconda divisione. Un bit girato è visto |
+| Guasti del collegamento | 128 su 128 visti con la corsia, 128 su 128 senza; @NUOVI@ |
+| **lr10 intero, 22 agenti, corsia** | **uguale a Verilator: 316.253 cicli, 9.019 operazioni, 0 errori** |
+| lr10 intero, 22 agenti, corsia, seconda divisione | @SECONDA@ |
+
+lr10 intero senza corsia non è stato fatto girare con UVM.
+
+## 5. Il 4×
+@CONTO@
+
+## 6. Revisione
+La tabella dei giri è in `PIANO.md` §9, i fogli in `gstack/`. @REVISIONE@
