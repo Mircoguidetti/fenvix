@@ -1,0 +1,5 @@
+module irqc(input logic clk, rst, input logic [15:0] src, input logic wr, input logic [3:0] adr, input logic [15:0] wd, input logic iack, output logic [15:0] pend, output logic [3:0] vec, output logic irq, output logic [15:0] rd); logic [15:0] en, ed, sq, act; logic [2:0] thr; logic [2:0] pr [16];
+always_comb begin irq = 0; vec = 0; act = pend & en; for (int i = 15; i >= 0; i--) if (act[i] && pr[i] > thr && (!irq || pr[i] >= pr[vec])) begin irq = 1; vec = 4'(i); end end
+always_ff @(posedge clk) if (rst) begin en <= 0; ed <= 0; sq <= 0; pend <= 0; thr <= 0; for (int i = 0; i < 16; i++) pr[i] <= 0; end else begin sq <= src; for (int i = 0; i < 16; i++) if (ed[i] ? src[i] & ~sq[i] : src[i]) pend[i] <= 1; if (iack && irq) pend[vec] <= 0;
+ if (wr) case (adr) 0: en <= wd; 1: ed <= wd; 2: thr <= wd[2:0]; 3: pend <= pend & ~wd; 4: pr[wd[11:8]] <= wd[2:0]; default: ; endcase end
+always_comb case (adr) 0: rd = en; 1: rd = ed; 2: rd = {13'b0, thr}; 3: rd = pend; 4: rd = {13'b0, pr[wd[11:8]]}; default: rd = 16'hffff; endcase endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [3:0] d, output logic [3:0] q); logic a, b; assign a = rst | b; always_ff @(posedge clk or posedge a) if (a) q <= 0; else q <= q + d; always_ff @(posedge clk) b <= d == 7; endmodule

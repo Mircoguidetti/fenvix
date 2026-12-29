@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] n, input [7:0] d, output logic [7:0] y); typedef enum logic signed [1:0] {A=-2,B=-1,C=0,D=1} e; e x; logic [1:-2] v; always @(posedge clk) begin x <= e'(d[1:0]); v <= d; y <= v[x]; end endmodule

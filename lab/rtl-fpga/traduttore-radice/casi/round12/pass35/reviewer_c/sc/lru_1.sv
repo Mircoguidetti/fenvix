@@ -1,0 +1,1 @@
+module t(input clk, input rst, input hit, input [$clog2(32)-1:0] w, output logic [$clog2(32)-1:0] v); logic [31:0][31:0] m; always_ff @(posedge clk) if (rst) m <= 0; else if (hit) begin for (int i=0;i<32;i++) begin m[w][i] <= 1; end for (int i=0;i<32;i++) m[i][w] <= 0; end always_comb begin v = 0; for (int i=0;i<32;i++) if (m[i] == 0) v = i; end endmodule

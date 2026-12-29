@@ -1,0 +1,1 @@
+module t(input [31:0] a, input [1:0] p, input c, output reg [7:0] y, output reg [3:0] z); struct packed {logic [3:0][3:0] r; logic [15:0] s;} v; always_comb begin v.r[1]=a[3:0]; v.r[2]=a[7:4]; y={v.r[1][p],v.r[2][p]}; v.r[0]=y[3:0]; v.r[3]=v.r[0]^v.r[1]; z=v.r[p]; end always_comb v.s=a[31:16]^v.r; endmodule

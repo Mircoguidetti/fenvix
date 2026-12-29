@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [3:0] a, output reg [1:0] s, output reg [3:0] n); always @(posedge clk) if (rst) begin s<=0; n<=0; end else case(s) 0: if(a>4) s<=1; 1: begin n<=n+1; if(n==a) s<=2; else if (n>10) s<=3; end 2: if (a[0]) s<=0; else if (a[1]) s<=3; 3: s<=a>n?0:1; endcase endmodule

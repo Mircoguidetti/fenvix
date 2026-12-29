@@ -1,0 +1,1 @@
+module t(input clk, input [1023:0] d, output logic [31:0] c); function automatic [31:0] f(input [31:0] s, input b); f = {s[30:0], 1'b0} ^ ((s[31] ^ b) ? 32'h04C11DB7 : 0); endfunction function automatic [31:0] g(input [31:0] s, input [1023:0] b); g = s; for (int i=0;i<1024;i++) g = f(g, b[i]); endfunction always_ff @(posedge clk) c <= g(c, d); endmodule

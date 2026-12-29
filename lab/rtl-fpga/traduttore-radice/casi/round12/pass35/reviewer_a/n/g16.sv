@@ -1,0 +1,1 @@
+module t(input [15:0] v, input signed [3:0] i, output y); wire [7:-8] w=v; assign y=w[i%4]; endmodule

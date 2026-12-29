@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] q); logic [7:0] a [0:3]; logic [7:0] b [0:3]; always_ff @(posedge clk) begin a <= '{d, a[0], a[1], a[2]}; b <= a; if (d[0]) b[1] <= 8'hff; end assign q = b[d[1:0]] ^ b[3]; endmodule

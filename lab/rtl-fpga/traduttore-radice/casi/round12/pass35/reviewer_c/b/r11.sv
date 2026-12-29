@@ -1,0 +1,1 @@
+module t(input clk, input [79:0] a, input [6:0] p, output logic y, output logic [159:0] z); logic [159:0] rq; always @* begin rq[159:80] = a; y = p < 80 ? rq[80+p] : 0; rq[88:81] = p; end assign rq[79:0] = ~a; assign z = rq; endmodule

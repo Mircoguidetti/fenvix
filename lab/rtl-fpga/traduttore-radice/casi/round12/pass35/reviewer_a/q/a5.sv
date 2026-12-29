@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output reg [7:0] c, output reg [7:0] m [0:4]); always @(posedge clk) begin for(int i=0;i<5;i++) if (a==i && i<5) m[i]<=a; if (a<5) c<=m[a[2:0]]; if (a[2:0]>7) c<=0; end endmodule

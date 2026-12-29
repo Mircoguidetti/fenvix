@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output reg [7:0] c); always @(posedge clk) begin if (a<10 && a>20) c<=0; else if (a==3 && a!=3) c<=1; else if (c>=0) c<=c+(a>>9)+1; if ((a|8'h80)<8'h80) c<=7; end endmodule

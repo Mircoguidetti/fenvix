@@ -1,0 +1,1 @@
+module t #(parameter N=2048)(input clk, input [N-1:0] in, input e, output reg [N-1:0] o); integer i; always @(posedge clk) for(i=0;i<N;i=i+1) if (in[i]^e) o[i] <= in[N-1-i]; else o[i] <= o[i]^e; endmodule

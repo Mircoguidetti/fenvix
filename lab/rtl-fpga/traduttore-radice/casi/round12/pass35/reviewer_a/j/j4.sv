@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] i, j, input [3:0] a, b, input x, y, output reg [3:0] q); reg [3:0] m [0:3]; always @(posedge clk) begin if (x) m[i]<=a; if (y && a<b) m[j]<=b; if (m[i]>m[j]) q<=m[i]; else if (m[j]==4'd5) q<=0; end endmodule

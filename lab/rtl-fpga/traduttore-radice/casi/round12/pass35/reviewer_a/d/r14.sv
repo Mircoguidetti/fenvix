@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] w, input [1:0] a, input [15:0] d, output reg [15:0] q); reg [1:0][7:0] m [0:3]; always_ff @(posedge clk) begin foreach(w[k]) if(w[k]) m[a][k]<=d[k*8+:8]; q<=m[a]; end endmodule

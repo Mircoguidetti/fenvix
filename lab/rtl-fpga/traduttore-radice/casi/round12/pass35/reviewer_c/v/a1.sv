@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] i, output logic [3:0] y, z); logic [3:0] m[4]; function automatic [3:0] rd(input [1:0] k); rd = m[k]; endfunction always_ff @(posedge clk) begin m[i] <= a; y <= rd(i); end always_comb z = rd(i ^ 2'd1); endmodule

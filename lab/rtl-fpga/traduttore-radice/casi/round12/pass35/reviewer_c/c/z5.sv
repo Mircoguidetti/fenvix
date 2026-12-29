@@ -1,0 +1,1 @@
+module t(input clk, input w, r, input [15:0] a, input [11:0] c, input [7:0] d, output logic [7:0] q); logic [7:0] m[0:4095]; always @(posedge clk) begin if (w) m[a[13:2]] = d; if (r) q <= m[c + 4]; end endmodule

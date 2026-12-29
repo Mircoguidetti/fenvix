@@ -1,0 +1,1 @@
+module t(input clk, input w, r, input [7:0] a, b, c, input [7:0] d, output logic [7:0] q); logic [7:0] m[0:255]; always @(posedge clk) begin if (w) m[a * b] = d; if (r) q <= m[c + (a >> 2)]; end endmodule

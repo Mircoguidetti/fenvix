@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] a, b, output reg [63:0] q, r, output reg [127:0] m, output reg [64:0] c); always @(posedge clk) begin q <= b ? a / b : 0; r <= b[31:0] ? a % b[31:0] : 1; m <= a * b; c <= a + b + c[64]; end endmodule

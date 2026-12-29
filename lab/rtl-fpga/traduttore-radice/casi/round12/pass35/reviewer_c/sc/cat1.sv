@@ -1,0 +1,1 @@
+module t(input clk, input [255:0][7:0] sel, input [2047:0] d, output logic [2047:0] q); logic [2047:0] x; always_comb begin x = d; for (int i=0;i<256;i++) begin x[i*8 +: 8] = x[i*8 +: 8] ^ x[sel[i]*8 +: 8]; end end always_ff @(posedge clk) q <= x; endmodule

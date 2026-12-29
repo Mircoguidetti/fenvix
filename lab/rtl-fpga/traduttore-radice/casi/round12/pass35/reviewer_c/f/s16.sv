@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] i, j, output logic [3:0] y); logic [3:0] r; logic e; always @(posedge clk) r = a; always @(posedge clk) e <= ~e; wire [3:0] q; assign q = e ? r : q; assign y = q; endmodule

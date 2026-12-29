@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] a, output reg [7:0] y); wire [7:0] rom [0:7]; assign rom[0]=8'h12; assign rom[1]=8'h34; assign rom[2]=8'h56; assign rom[3]=8'h78; assign rom[4]=8'h9a; assign rom[5]=8'hbc; assign rom[6]=8'hde; assign rom[7]=8'hf0; always @(posedge clk) y <= rom[a] ^ rom[~a]; endmodule

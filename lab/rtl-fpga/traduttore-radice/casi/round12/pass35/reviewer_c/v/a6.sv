@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] i, output logic [3:0] y); logic [3:0] m[4]; wire [3:0] sel = m[i]; always_ff @(posedge clk) if (sel == a) m[i] <= sel + 1; else m[sel[1:0]] <= a; assign y = sel; endmodule

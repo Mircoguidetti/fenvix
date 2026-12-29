@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y); function automatic void inc(ref logic [3:0] v); v = v + 1; endfunction always_ff @(posedge clk) begin automatic logic [3:0] k = a; inc(k); y <= k; end endmodule

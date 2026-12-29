@@ -1,0 +1,1 @@
+module t(input clk, input en, input [3:0] d, output logic [3:0] q, r); logic [1:0] div; always_ff @(posedge clk) div <= div + 1; always_ff @(posedge div[0]) q <= q + d; always_ff @(negedge div[1]) r <= r ^ q; endmodule

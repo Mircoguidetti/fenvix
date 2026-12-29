@@ -1,0 +1,4 @@
+module n1(input logic clk, input logic a, d, output logic [3:0] n); logic p; always_ff @(posedge clk) begin p <= 0; if (a) p <= 1; end always_ff @(posedge p) n <= n + 1; endmodule
+module n2(input logic clk, input logic we, input logic [1:0] i, output logic [3:0] n); logic [3:0] p; always_ff @(posedge clk) begin p <= 0; if (we) p[i] <= 1; end always_ff @(posedge p[2]) n <= n + 1; endmodule
+module n4(input logic clk, input logic we, input logic [1:0] i, output logic [3:0] n); logic p [4]; always_ff @(posedge clk) begin for (int k = 0; k < 4; k++) p[k] <= 0; if (we) p[i] <= 1; end wire q = p[2]; always_ff @(posedge q) n <= n + 1; endmodule
+module n5(input logic clk, input logic we, input logic [1:0] i, output logic [3:0] n); logic p [4]; always_ff @(posedge clk) begin for (int k = 0; k < 4; k++) p[k] <= 0; if (we) p[2] <= 1; end always_ff @(posedge p[2]) n <= n + 1; endmodule

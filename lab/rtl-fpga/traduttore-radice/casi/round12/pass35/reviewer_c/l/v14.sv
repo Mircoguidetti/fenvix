@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [7:0] y); logic [3:0][7:0] st; logic [1:0] sp; always_ff @(posedge clk) case (a[1:0]) 1: begin st[sp] <= a; sp <= sp + 1; end 2: begin sp <= sp - 1; y <= st[sp - 2'd1]; end 3: st <= {st[2:0], a}; endcase endmodule

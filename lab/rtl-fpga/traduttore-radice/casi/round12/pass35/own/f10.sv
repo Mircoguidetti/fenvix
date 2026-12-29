@@ -1,0 +1,1 @@
+module f10(input logic clk, input logic [2:0] i, input logic [7:0] d, output logic [7:0] q, r); logic [7:0] m [-3:4]; always_ff @(posedge clk) begin m[$signed({1'b0, i}) - 3] <= d; q <= m[int'(i) - 3]; end endmodule

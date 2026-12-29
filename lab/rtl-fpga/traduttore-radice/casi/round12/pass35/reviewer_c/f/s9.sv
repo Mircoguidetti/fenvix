@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] i, j, output logic [3:0] y); logic [3:0] r; logic [3:0] n; always_comb begin n = r; if (i[0]) n = n + 1; end always @(posedge clk) begin r = n; if (i[1]) r = 0; y <= n; end endmodule

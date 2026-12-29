@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, input [2:0] i, input [2:0] j, output [7:0] q); reg [7:0] m [1:8]; genvar g; generate for (g=0;g<8;g=g+1) always @(posedge clk) if (i==g) m[g+1]<=d; endgenerate assign q=m[j+1]; endmodule

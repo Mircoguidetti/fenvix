@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] r, input [7:0] d, output logic [7:0] y); logic [7:0] m [1:8]; for (genvar g=1; g<=4; g++) begin : l always_ff @(posedge clk) m[r + g] <= d ^ g; end assign y = m[r + 1]; endmodule

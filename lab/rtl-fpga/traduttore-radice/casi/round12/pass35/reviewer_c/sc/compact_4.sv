@@ -1,0 +1,1 @@
+module t(input clk, input [255:0] v, input [255:0][7:0] d, output logic [255:0][7:0] q, output logic [$clog2(256):0] c); always_comb begin q = 0; c = 0; for (int i=0;i<256;i++) if (v[i]) begin q[c] = d[i]; c = c + 1; end end endmodule

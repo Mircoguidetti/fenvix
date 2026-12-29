@@ -1,0 +1,2 @@
+module t(input clk, input [64:1] d, input [512*7-1:0] s, output reg [512-1:0] q);
+genvar i; generate for(i=0;i<512;i=i+1) begin:g wire [6:0] k = s[i*7 +: 7]; always @(posedge clk) q[i] <= d[k+7'd1]; end endgenerate endmodule

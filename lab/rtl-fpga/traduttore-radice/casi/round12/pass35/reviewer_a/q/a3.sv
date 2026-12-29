@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] a, b, input [7:0] d, output reg q, r); always @(posedge clk) begin if ($past(d[0]) && !$past(d[0])) q<=1; else q<=$past(d[a]); r<=$rose(a[0]) & $fell(a[0]); end endmodule

@@ -1,0 +1,1 @@
+module t(input [7:0] a, c, input b, output y); struct packed {struct packed {logic p; logic q;} i; logic [5:0] k;} s; assign s=a; function f(input x); f = x ^ s.i.p; endfunction assign y=f(s.i.q); endmodule

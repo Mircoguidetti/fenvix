@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] s, k, input [9:0] a, b, c, r, input [7:0] d, e, f, output logic [7:0] q); logic [7:0] m[0:1023]; always @(posedge clk) begin if (s==200) m[a] <= d; if (s==100) m[b] <= e; if (s==200 && k==77) m[c] <= f; q <= m[r]; end endmodule

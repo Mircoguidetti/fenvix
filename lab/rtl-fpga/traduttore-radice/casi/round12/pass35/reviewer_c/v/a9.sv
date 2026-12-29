@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] i, output logic [3:0] y); logic [3:0] m[4]; always_ff @(posedge m[1][0] or posedge clk) if (m[1][0]) y <= 0; else y <= y + a; always_ff @(posedge clk) m[i] <= a; endmodule

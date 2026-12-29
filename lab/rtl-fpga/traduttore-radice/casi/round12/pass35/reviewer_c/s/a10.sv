@@ -1,0 +1,1 @@
+module t(input clk, input signed [2:0] n, input [2:0] u, input signed [7:0] z, input [15:0] v, output [3:0] y); wire [7:-8] w; assign w = v; function automatic signed [2:0] h(input [2:0] q); h = q; endfunction wire signed [3:0] ar [0:1]; assign ar[0] = u; assign ar[1] = {n, 1'b1}; assign y = {w[h(u)], w[ar[u[0]]], w[signed'(u)], w[$signed(u) + 1'sb1]}; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y); wire [3:0] x; buf (x[0], a[0]); not (x[1], a[1]); bufif1 (x[2], a[2], a[0]); xor (x[3], a[0], a[1], a[2]); always_ff @(posedge clk) y <= x; endmodule

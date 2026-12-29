@@ -1,0 +1,1 @@
+module t(input clk, input a, input [1:0] i, output reg [3:0] q); reg [1:0] s; reg [3:0] p; always @(posedge clk) begin p<=0; case(i) 1: p[0]<=1; 2: p[1]<=a; default: ; endcase end always @(posedge p[0]) q<=q+1; initial q=0; endmodule

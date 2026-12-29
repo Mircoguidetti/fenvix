@@ -1,0 +1,1 @@
+module t(input clk, input [1023:0] d, input [9:0] s, output logic [1023:0] q); logic [1023:0] x; always_ff @(posedge clk) begin x = d; for (int i=0; i<1024; i++) begin q[i] <= x[10'(i) + s]; end end endmodule

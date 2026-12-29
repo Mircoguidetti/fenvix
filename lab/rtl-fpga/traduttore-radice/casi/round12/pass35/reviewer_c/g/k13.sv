@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y, output logic z); logic [3:0] s; always_ff @(posedge clk) begin s <= {<<{a}}; y <= $bits(s) + $clog2(a) + $countones(s) + $onehot(a); z <= $isunknown(a); end endmodule

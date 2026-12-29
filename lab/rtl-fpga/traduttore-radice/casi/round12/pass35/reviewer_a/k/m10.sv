@@ -1,0 +1,1 @@
+module t(input clk, input clk2, input [3:0] a, output reg [3:0] q); reg [3:0] x; reg t1, t2, t3; always @(posedge clk) begin x <= a; t1 <= ~t1; end always @(posedge clk2) begin t2 <= t1; t3 <= t2; if (t2 ^ t3) q <= x; end endmodule

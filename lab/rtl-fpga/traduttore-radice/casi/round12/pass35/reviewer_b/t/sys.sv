@@ -1,0 +1,3 @@
+module pe(input logic clk, rst, input logic signed [7:0] a, b, output logic signed [7:0] ao, bo, output logic signed [19:0] c); always_ff @(posedge clk) if (rst) begin ao <= 0; bo <= 0; c <= 0; end else begin ao <= a; bo <= b; c <= c + a * b; end endmodule
+module sys #(parameter N = 8)(input logic clk, rst, input logic signed [7:0] a [N], b [N], input logic [2:0] i, j, output logic signed [19:0] q); logic signed [7:0] h [N][N+1], v [N+1][N]; logic signed [19:0] c [N][N];
+for (genvar r = 0; r < N; r++) begin assign h[r][0] = a[r]; assign v[0][r] = b[r]; for (genvar k = 0; k < N; k++) pe u(clk, rst, h[r][k], v[r][k], h[r][k+1], v[r+1][k], c[r][k]); end assign q = c[i][j]; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output reg [3:0] y); typedef enum logic [1:0] {A,B,C} e; e s; always @(posedge clk) begin s<=s.next(); case(s) A: y<=a; B: y<=~a; C: y<=s.last(); endcase end endmodule

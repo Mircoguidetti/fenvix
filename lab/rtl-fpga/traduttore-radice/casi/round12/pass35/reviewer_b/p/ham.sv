@@ -1,0 +1,2 @@
+module ham(input logic clk, input logic [38:0] c, output logic [31:0] d, output logic se, de); logic [5:0] s; logic [38:0] f; logic p; int k;
+always_comb begin s = '0; for (int i = 1; i <= 38; i++) if (c[i]) s ^= 6'(i); p = ^c; f = c; if (p && s != 0 && s <= 38) f[s] = ~f[s]; k = 0; d = '0; for (int i = 1; i <= 38; i++) if ((i & (i-1)) != 0) begin d[k] = f[i]; k++; end se = p; de = !p && s != 0; end endmodule

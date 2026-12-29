@@ -1,0 +1,1 @@
+module t(input clk, input en, input [3:0] a, output reg [3:0] q); reg e; reg [3:0] c; always_latch if(!clk) e=en|(c==7); wire g=clk&e; always @(posedge g) begin c<=c+a; if (c>=4'd9) q<=c; else if (a==c) q<=1; end endmodule

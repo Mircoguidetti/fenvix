@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] op, input signed [15:0] a, input signed [7:0] b, output logic signed [15:0] y); typedef enum logic [3:0] {A,B,C,D,E,F} o_t; always_comb begin y='0; unique case(o_t'(op)) A: y=a+b; B: y=a-b; C: y=a>>>b[3:0]; D: y=(a<b)?16'sd1:-16'sd1; E: y=16'(a*b); F: y={a[7:0],b}; default: y=~a; endcase end endmodule

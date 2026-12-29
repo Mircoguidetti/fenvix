@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] s, k, input [7:0] d, e, output logic v, output logic [3:0] w); always_comb begin v = 0; w = 0; if (s==200) begin v = d[0]; w = 1; end else if (k==77) begin v = ~e[0]; w = 2; end end endmodule

@@ -1,0 +1,5 @@
+module dma(input logic clk, rst, go, ack, err, input logic [31:0] sa, da, input logic [15:0] len, output logic [31:0] a, output logic wr, rq, busy, done, fail, output logic [15:0] left); logic [31:0] s, d; logic [4:0] w; logic [2:0] tr;
+wire [15:0] ch = left > 16'd64 ? 16'd64 : left; wire xpg = {1'b0, s[11:0]} + 13'(ch) > 13'd4096; assign busy = rq; assign a = wr ? d : s;
+always_ff @(posedge clk) begin done <= 0; if (rst) begin rq <= 0; wr <= 0; fail <= 0; left <= 0; tr <= 0; w <= 0; end else if (!rq) begin if (go && len != 0) begin s <= sa; d <= da; left <= len; rq <= 1; wr <= 0; fail <= 0; tr <= 0; end else if (go) done <= 1; end
+else if (ack) begin tr <= 0; wr <= ~wr; if (wr) begin if (xpg) begin s <= {s[31:12] + 1'b1, 12'b0}; d <= d + (32'd4096 - {20'b0, s[11:0]}); left <= left - 16'(13'd4096 - {1'b0, s[11:0]}); end else begin s <= s + ch; d <= d + ch; left <= left - ch; if (left <= 64) begin rq <= 0; done <= 1; end end end end
+else if (err) begin tr <= tr + 1; if (tr == 4) begin fail <= 1; rq <= 0; end end end endmodule

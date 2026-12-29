@@ -1,0 +1,1 @@
+module t(input clk, input a, input [7:0] b, output reg [7:0] q, output reg [7:0] r); reg div [0:1]; always @(posedge clk) div[0]<=~div[0]; always @(posedge div[0]) div[1]<=~div[1]; always @(posedge div[1]) q<=b; always @(posedge clk) if (div[1]) r<=q+b; endmodule

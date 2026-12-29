@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] a, input [1:0] d, output [3:0] y); typedef struct packed {logic [3:0] h; logic [2:0] l;} s; s m[4]; always @(posedge clk) begin m[a].l[2 +: 2] <= d; end assign y = m[a].h; endmodule

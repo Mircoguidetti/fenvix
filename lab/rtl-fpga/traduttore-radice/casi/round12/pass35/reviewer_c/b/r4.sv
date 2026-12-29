@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] p, output logic y, output logic [11:0] z); logic [11:0] rq; function g(input [1:0] k); g = rq[8+k]; endfunction always @* begin rq[11:8] = a; y = g(p); rq[9:8] = p; end always @* rq[7:0] = {a,a}; assign z = rq; endmodule

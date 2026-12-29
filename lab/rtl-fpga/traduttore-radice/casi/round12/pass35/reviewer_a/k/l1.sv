@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] a, input en, input d, output reg q, output y); reg g [0:3]; reg x; reg l; always @(posedge clk) begin g[a]<=en; end always @(posedge clk) x=d; always_latch if (g[a]) l=x; assign y=l; always @(posedge clk) q<=l; endmodule

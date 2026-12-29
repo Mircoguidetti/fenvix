@@ -1,0 +1,1 @@
+module t(input [31:0] a, input [2:0] p, q, input [1:0] i, output reg [7:0] y, output [7:0] z); reg [3:0][7:0] v; always_comb begin v[0]=a[7:0]; v[1]={8{v[0][p]}}^a[15:8]; v[0]=v[0]+v[1]; y=v[0][q]; end assign v[2]=v[0]^v[1]; assign v[3]=v[2]+1; assign z=v[i]; endmodule

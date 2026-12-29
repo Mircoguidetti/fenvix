@@ -1,0 +1,1 @@
+module t(input [3:0] a, input [0:3] b, output reg [2:0] n, m, k); always_comb begin n=7; m=7; k=7; foreach(a[i]) if(a[i]) n=i; foreach(b[i]) if(b[i]) m=i; foreach(a[i]) if (a[i]) begin k=i; break; end end endmodule

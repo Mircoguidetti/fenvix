@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, input [7:0] b, output reg [15:0] q); reg [15:0] acc; reg [3:0] st; reg [7:0] x; always @(posedge clk) case(st) 0: begin acc<=0; x<=a; st<=1; end 1,2,3,4,5,6,7,8: begin acc=acc; if(x[0]) acc<=(acc>>1)+{b,7'b0}; else acc<=acc>>1; x<=x>>1; st<=st+1; end default: begin q<=acc; st<=0; end endcase endmodule

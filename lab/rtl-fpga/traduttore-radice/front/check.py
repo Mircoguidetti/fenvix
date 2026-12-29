@@ -20,6 +20,7 @@ sys.path.insert(0, HERE)
 sys.setrecursionlimit(20000)
 import bench  # noqa: E402
 import netlist  # noqa: E402
+import proof  # noqa: E402
 import solver  # noqa: E402
 import tree  # noqa: E402
 
@@ -88,6 +89,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     except RecursionError: return "stop", DEEP
     limits = solver.Limits(net, net.asked(fnx)); runs = [(bench.LIMITS, True, False), *runs]; mistake = spoil(fnx) if spoil else ""; outside = {net.port(n): x for n, x in given.items()}   # also those that the translation has not kept as clocks
     ref = bench.Reference(folder, net, fnx, outside, CACHE, limits); resets = {net.port(n) for n in resets or ()}
+    if solver.available: limits.prove(proof.Proof(net, fnx, folder, outside))
     if sum(m["profondita"] for m in fnx.mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
 
     unknown, where = set(), []   # names of the values that the C++ of the first model does not define; [(model, names of what is different there)]
@@ -203,6 +205,7 @@ FORK = threading.Lock()   # a child must not get the open pipes of the others: t
 
 
 ALONE = threading.Lock()
+STOPS = "the model of Verilator stops the program"
 
 
 def apart(limit, *args, **named):
@@ -210,10 +213,11 @@ def apart(limit, *args, **named):
     start = time.time(); outcome, details = once(limit, MEMORY, *args, **named)
     if outcome == "slow" or outcome == "no reference" and details == tree.DIES:
         with ALONE: outcome, details = once(4 * limit, 2 * MEMORY, *args, **named)
+    if outcome == "no reference" and details == STOPS: outcome, details = once(limit, MEMORY, *args, solved=False, **named)   # or was it our own solver, that has taken all the memory?
     return outcome, details, round(time.time() - start, 1)
 
 
-def once(limit, memory, *args, **named):
+def once(limit, memory, *args, solved=True, **named):
     """the C++ of a circuit may stop the whole process, write on the output, never end or take all the memory. The process sends one line for each `so_far`, and the last one is the outcome"""
     global SAY
     start = time.time(); folder = tempfile.mkdtemp(prefix="circuit_")   # a child that is killed leaves everything there
@@ -224,6 +228,7 @@ def once(limit, memory, *args, **named):
         try:
             os.setsid(); os.close(read); resource.setrlimit(resource.RLIMIT_AS, (memory, memory)); resource.setrlimit(resource.RLIMIT_FSIZE, (FILE, FILE)); tempfile.tempdir = os.environ["TMPDIR"] = folder; quiet = os.open(os.devnull, os.O_WRONLY); os.dup2(quiet, 1); os.dup2(quiet, 2)
             h = open(write, "w"); SAY = lambda r: print(json.dumps(r), file=h, flush=True)   # noqa: SIM115
+            if not solved: solver.available, solver.missing = False, "the solver takes too much memory here"
             try: r = judge(*args, **named)
             except MemoryError as e: r = "slow", str(e) or f"more than {memory >> 30} GB of memory"
             except Exception as e: r = "broken", repr(e)[:200] + " " + " < ".join(f"{f.name}:{f.lineno}" for f in reversed(traceback.extract_tb(e.__traceback__)[-3:]))
@@ -236,7 +241,7 @@ def once(limit, memory, *args, **named):
     os.close(read); late = not parts or parts[-1] != b""
     if late: os.killpg(child, signal.SIGKILL)   # only what this call has started: the child leads its own group
     status = os.waitpid(child, 0)[1]; shutil.rmtree(folder, ignore_errors=True); text = b"".join(parts)
-    outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text.splitlines()[-1]) if text else ("no reference", "the model of Verilator never ends") if os.waitstatus_to_exitcode(status) == -signal.SIGVTALRM else ("no reference", "the model of Verilator stops the program") if os.waitstatus_to_exitcode(status) in (1, -signal.SIGABRT) else ("broken", "the process of the circuit has died")
+    outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text.splitlines()[-1]) if text else ("no reference", "the model of Verilator never ends") if os.waitstatus_to_exitcode(status) == -signal.SIGVTALRM else ("no reference", STOPS) if os.waitstatus_to_exitcode(status) in (1, -signal.SIGABRT) else ("broken", "the process of the circuit has died")
     return outcome, details.replace("\n", " ")
 
 

@@ -1,0 +1,1 @@
+module t(input [3:0] a, output reg [2:0] y, z); always_comb begin y=0; unique casez(a) 4'b1???: y=1; 4'b?1??: y=2; 4'b??1?: y=3; default: y=4; endcase z=0; unique case(1'b1) a[0]: z=1; a[1]: z=2; a[2]: z=3; default: z=5; endcase end endmodule

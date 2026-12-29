@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] i, j, output logic [3:0] y); logic [3:0] r; logic d; always @(posedge clk) begin r = a; end always @(posedge clk) d <= ~d; logic [3:0] q; always_latch if (!d && clk) q = r; assign y = q; endmodule

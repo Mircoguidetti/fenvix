@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] s, input [7:0] b, output reg [7:0] y [0:3]); reg [7:0] m [1:8]; genvar i; always @(posedge clk) m[s+1]<=b; generate for(i=0;i<4;i=i+1) begin:g always @(posedge clk) y[i]<=m[s+i+1]; end endgenerate endmodule

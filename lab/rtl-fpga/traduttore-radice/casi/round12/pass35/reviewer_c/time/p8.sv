@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, input [7:0] w, input [255:0] p, output logic [255:0] y); logic [255:0] x; always_ff @(posedge clk) begin for (int i=0; i<256; i++) begin y[i] <= p[i]; if (a > i) y[w] <= 0; y[(i+1)%256] <= p[i] ^ a[0]; end end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] q); logic [7:0] m [0:7]; int k; initial begin for (k=0;k<8;k=k+1) m[k] = 8'(k*k); end always @(posedge clk) begin for (k=7;k>0;k=k-1) m[k] <= m[k-1]; m[0] <= d; end assign q = m[7] ^ k[7:0]; endmodule

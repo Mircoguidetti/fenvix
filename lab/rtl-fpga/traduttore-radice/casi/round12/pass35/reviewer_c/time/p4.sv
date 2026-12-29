@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] s, input [6:0] sel, input [4:0] lane, input [0:1023] v, output logic [0:1023] y); for (genvar g=0; g<1024; g++) begin : l always_ff @(posedge clk) y[g] <= s[0] ? v[(sel + g) % 1024] : s[1] ? v[sel * 8 + g] : v[{lane, sel} ^ g]; end endmodule

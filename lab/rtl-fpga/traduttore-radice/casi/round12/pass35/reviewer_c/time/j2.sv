@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] req, input [63:0][7:0] d, output logic [7:0] q, output logic [5:0] g); always_comb begin q = 0; g = 0; for (int i=0;i<64;i++) if (req[i] && d[i] > q) begin q = d[i]; g = i; end end endmodule

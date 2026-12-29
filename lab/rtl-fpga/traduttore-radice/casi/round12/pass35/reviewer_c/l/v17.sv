@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] m[4]; logic [1:0] p; always_ff @(posedge clk) begin p <= p + 1; m[p] <= a; m[p + 2'd2] <= m[p + 2'd1]; end always_comb begin y = 0; foreach (m[i]) y ^= m[i]; end endmodule

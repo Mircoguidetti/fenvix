@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] a, b, input d, output reg q, output y); reg m [0:3]; always @(posedge clk) begin m[a]<=d; if (m[b] && !m[b]) q<=1; else if (a==b && m[a]!=m[b]) q<=d; else q<=m[a]; end assign y=m[a]&~m[a]; endmodule

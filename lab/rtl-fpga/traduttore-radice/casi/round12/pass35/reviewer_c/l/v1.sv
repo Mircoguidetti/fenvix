@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y); logic [3:0] x; logic [3:0] c = 4'd9; assign x = c; always @(posedge clk) c <= c + a; initial y = 4'd2; always @(posedge clk) y <= x; endmodule

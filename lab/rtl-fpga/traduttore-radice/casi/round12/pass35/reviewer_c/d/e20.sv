@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] d, output logic [2:0] o); logic [2:0] st, nx; always_comb begin nx = st; case (st) 0: if (d[0]) nx = 1; 1: nx = d[1] ? 2 : 0; 2: nx = 3'd5; 5: if (&d) nx = 0; endcase end always_ff @(posedge clk) st <= nx; assign o = st; endmodule

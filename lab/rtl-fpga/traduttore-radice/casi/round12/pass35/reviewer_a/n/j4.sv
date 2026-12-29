@@ -1,0 +1,1 @@
+module t(input [31:0] v, input [2:0] s, output [3:0] y); wire [32:1] d=v; genvar i; generate for (i=0;i<4;i=i+1) begin:g if (i==0) assign y[i]=v[0]; else assign y[i]=d[(s|3'd1)*3'(i)]; end endgenerate endmodule

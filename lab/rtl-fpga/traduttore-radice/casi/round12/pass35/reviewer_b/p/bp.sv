@@ -1,0 +1,3 @@
+module bp(input logic clk, rst, input logic [31:0] pc, upc, input logic uv, ut, input logic [31:0] utg, output logic t, output logic [31:0] tg); logic [1:0] c [64]; logic [33:0] b [16]; logic [5:0] h; wire [5:0] i = pc[7:2] ^ h, u = upc[7:2] ^ h;
+always_ff @(posedge clk) if (rst) begin h <= 0; for (int k = 0; k < 64; k++) c[k] <= 2'b01; end else if (uv) begin h <= {h[4:0], ut}; if (ut && c[u] != 3) c[u] <= c[u] + 1; else if (!ut && c[u] != 0) c[u] <= c[u] - 1; if (ut) b[upc[5:2]] <= {2'b11, utg}; end
+wire [33:0] e = b[pc[5:2]]; assign t = c[i][1] && e[33]; assign tg = t ? e[31:0] : pc + 4; endmodule

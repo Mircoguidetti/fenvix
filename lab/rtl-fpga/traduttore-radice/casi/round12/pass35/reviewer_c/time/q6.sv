@@ -1,0 +1,2 @@
+// expander of copies: each place is new, or a copy of what is `away` places before
+module t(input clk, input [1023:0] lit, input [127:0] is_lit, input [6:0] away, output logic [1023:0] q); logic [1023:0] x; always_comb begin x = '0; for (int i=0; i<128; i++) x[i*8 +: 8] = is_lit[i] ? lit[i*8 +: 8] : x[7'(i - away)*8 +: 8]; end always_ff @(posedge clk) q <= x; endmodule

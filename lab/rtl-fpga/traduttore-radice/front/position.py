@@ -1,7 +1,9 @@
 """Where an index falls, for the standard and for Verilator, when the vector or the array does not begin at 0 or goes up: `v[m]` with a `logic [7:-8] v`. There Verilator works out the position with 32 bits (`8 + m`), and on the way
 the index loses its sign and gets more bits than its own. For the standard it is worked out with the bits and the sign that the source gives it. Here both are worked out with numbers, for every value of what the index is made of
-when they are few, otherwise for some thousands of them; nothing is said about an index with something in it that this file does not know."""
+when they are few, otherwise for some of them and for those where something changes; nothing is said about an index with something in it that this file does not know.
+The two calculations become one function of Python, one operation for each line: an index may be a sum of hundreds of things."""
 import itertools
+import math
 import random
 import re
 
@@ -9,7 +11,9 @@ from graph import ones
 
 SUMS = {"ADD": "+", "SUB": "-", "MUL": "*", "AND": "&", "OR": "|", "XOR": "^"}
 BEYOND = {"FUNCREF", "METHODCALL", "ARRAYSEL"}   # their sign is the one of what they give
-EXHAUSTIVE, SOME = 14, 3000   # bits of the variables of an index that is tried with all their values; how many values otherwise
+EXHAUSTIVE, ENOUGH = 1 << 14, 1 << 20   # an index is tried with all its values when they are not more than these, until a circuit has tried so many of them: the copies of a `generate` may be thousands
+STARTS, STEPS = 6, 16   # otherwise: how many times all the variables of an index get a value by chance, and in how many places each one of them is then tried
+KEYWORDS = {"int": 32, "integer": 32, "byte": 8, "shortint": 16, "longint": 64}
 
 
 def number(n):
@@ -25,10 +29,9 @@ class Unknown(Exception):
 def signed(x, w): return x - (1 << w) if x >> w - 1 & 1 else x
 
 
-def wider(x, w, to, sign): return signed(x, w) & ones(to) if sign and to > w else x & ones(to)
-
-
 def divided(a, b, rest):
+    """as in Verilog, but 0 when b is 0: there the standard says x, and it has a note of its own"""
+    if not b: return 0
     q = abs(a) // abs(b); q = -q if (a < 0) != (b < 0) else q; return a - q * b if rest else q
 
 
@@ -42,81 +45,121 @@ def bare(n):
     return n
 
 
-class Index:
-    """an index as the source writes it next to what Verilator has made of it (the tree of its pass `width`, wide). leaves: {text: (its name in the code, its bits)}"""
+def once(n):
+    """a replication of one time: Verilator writes so every `{a, b}`"""
+    return number(n["countp"][0]) == 1
 
-    def __init__(self, wide, positive): self.wide, self.positive, self.leaves = wide, positive, {}
+
+class Index:
+    """an index as the source writes it next to what Verilator has made of it (the tree of its pass `width`, wide). leaves: {text: (its name in the code, its bits, its values if they are not all those)}; numbers: the parameters of the module; sure: nobody
+    doubts that the two are the same index: otherwise their numbers have to be the same"""
+
+    def __init__(self, wide, positive, numbers, sure): self.sure, self.wide, self.positive, self.numbers, self.leaves, self.lines, self.known = sure, wide, positive, numbers, {}, [], {}
 
     def bits(self, n):
         s = self.wide.shape(n.get("dtypep"))
         if s is None or s.dims or not s.width: raise Unknown
         return s.width
 
+    def put(self, code):
+        """the name of what this operation gives"""
+        if code not in self.known: self.known[code] = f"t{len(self.lines)}"; self.lines.append(f"{self.known[code]} = {code}")
+        return self.known[code]
+
+    def signed(self, x, w): return self.put(f"({x} ^ {1 << w - 1}) - {1 << w - 1}")
+
+    def wider(self, x, w, to, sign): return self.put(f"{self.signed(x, w)} & {ones(to)}") if sign and to > w else x if to >= w else self.put(f"{x} & {ones(to)}")
+
     def leaf(self, n, sign):
-        w = self.bits(n); name, _ = self.leaves.setdefault(written_as(n), (f"x{len(self.leaves)}", w)); return w, sign, lambda to, s: f"wider({name},{w},{to},{s and sign})"
+        w, turns = self.bits(n), self.wide.counted.get(id(n)); name, *_ = self.leaves.setdefault(written_as(n), (f"x{len(self.leaves)}", w, turns)); return w, sign, lambda to, s: self.wider(name, w, to, s and sign)
+
+    def both(self, op, x, y, w, sign):
+        if op in SUMS: return self.put(f"({x} {SUMS[op]} {y}) & {ones(w)}")
+        if op == "XNOR": return self.put(f"{x} ^ {y} ^ {ones(w)}")
+        return self.put(f"divided({self.signed(x, w)}, {self.signed(y, w)}, {op == 'MODDIV'}) & {ones(w)}" if sign else f"divided({x}, {y}, {op == 'MODDIV'})")
+
+    def shifted(self, op, x, by, w):
+        by = self.put(f"min({by}, 99)")
+        return self.put(f"({x} << {by}) & {ones(w)}" if op == "SHIFTL" else f"({self.signed(x, w)} >> {by}) & {ones(w)}" if op == "SHIFTRS" else f"{x} >> {by}")
 
     def standard(self, n, w):
-        """(own bits, sign, function (bits, sign that everything around it has) -> code) of n, an expression of the source; w: the same one in the other tree"""
-        op, w = n["type"], bare(w); inside = lambda k: self.standard(n[k][0], w[k][0])   # noqa: E731
-        if op in ("SIGNED", "UNSIGNED"): a, s, f = self.standard(n["lhsp"][0], w); code = f(a, s); sign = op == "SIGNED"; return a, sign, lambda to, s: f"wider({code},{a},{to},{s and sign})"
-        if op == "CASTPARSE":
-            size = number(n["dtp"][0]) if n.get("dtp") else None
+        """(own bits, sign, function (bits, sign that everything around it has) -> name of its value) of n, an expression of the source; w: the same one in the other tree, or the number that Verilator has already made of it"""
+        op, w = n["type"], bare(w); inside = lambda k: self.standard(n[k][0], w if w["type"] == "CONST" else w[k][0])   # noqa: E731
+        if op in ("SIGNED", "UNSIGNED"): a, s, f = self.standard(n["lhsp"][0], w); x = f(a, s); sign = op == "SIGNED"; return a, sign, lambda to, s: self.wider(x, a, to, s and sign)
+        if op in ("CAST", "CASTPARSE"):
+            to = (n.get("dtp") or n.get("childDTypep") or [{}])[0]; size, sign = number(to) or KEYWORDS.get(to.get("keyword")) or self.numbers.get(to.get("name")) if to.get("type") in ("CONST", "VARREF", "BASICDTYPE") else None, to.get("type") == "BASICDTYPE"
+            if w["type"] == "CASTWRAP": size, sign, w = self.bits(w), self.positive(self.wide, w), w["lhsp"][0]
+            elif to.get("type") == "BASICDTYPE": raise Unknown
             if not size or size > 64: raise Unknown
-            if w["type"] == "SEL" and not number(w["lsbp"][0]) and w["fromp"][0]["type"] != "VARREF" or w["type"] == "SEL" and self.bits(w) == size and n["lhsp"][0]["type"] not in ("SELBIT", "SELEXTRACT", "SELPLUS", "SELMINUS", "MEMBERSEL"): w = w["fromp"][0]
-            a, s, f = self.standard(n["lhsp"][0], w); code = f"wider({f(max(a, size), s)},{max(a, size)},{size},False)"; return size, s, lambda to, t: f"wider({code},{size},{to},{t and s})"
-        if op == "CONST" or w["type"] == "CONST":
+            if w["type"] == "SEL" and not number(w["lsbp"][0]) and w["fromp"][0]["type"] != "VARREF" or w["type"] == "SEL" and self.bits(w) == size and n.get("lhsp", [{}])[0].get("type") not in ("SELBIT", "SELEXTRACT", "SELPLUS", "SELMINUS", "MEMBERSEL"): w = w["fromp"][0]
+            a, s, f = self.standard((n.get("lhsp") or n["fromp"])[0], w); x = self.wider(f(max(a, size), s), max(a, size), size, False); sign = sign if to.get("type") in ("BASICDTYPE", "REFDTYPE") else s; return size, sign, lambda to, t: self.wider(x, size, to, t and sign)
+        if op == "CONST" or op == "VARREF" and w["type"] == "CONST":
             m = re.fullmatch(r"\?32\?(s?)h[0-9a-f]+|(\d+)'(s?)h[0-9a-f]+", (n if op == "CONST" else w).get("name", ""))
-            if not m or op not in ("CONST", "VARREF"): raise Unknown
-            v, a, s = number(n if op == "CONST" else w), int(m[2] or 32), bool(m[1] or m[3]); return a, s, lambda to, t: f"wider({v},{a},{to},{t and s})"
+            if not m: raise Unknown
+            v, a, s = number(n if op == "CONST" else w), int(m[2] or 32), bool(m[1] or m[3])
+            if op == "VARREF" and v != self.numbers.get(n["name"], v): raise Unknown   # it is what Verilator has made of something around it
+            if not self.sure and (w["type"] != "CONST" or (v ^ (number(w) or 0)) & ones(min(a, self.bits(w)))): raise Unknown
+            return a, s, lambda to, t: self.wider(v, a, to, True) if t and s and to > a and v >> a - 1 else str(v & ones(to))
         if op == "VARREF":
             if w["type"] != "VARREF": raise Unknown
             return self.leaf(w, self.positive(self.wide, w))
+        if op == "REPLICATE" and once(n): return self.standard(n["srcp"][0], w["srcp"][0] if w["type"] == "REPLICATE" and once(w) else w)
+        if op == "CONCAT" and w["type"] in ("CONCAT", "CONST"):
+            if w["type"] == "CONST": raise Unknown
+            (a, s, f), (b, t, g) = inside("lhsp"), inside("rhsp"); x = self.put(f"{f(a, s)} << {b} | {g(b, t)}"); return a + b, False, lambda to, _: self.wider(x, a + b, to, False)
+        if op == "MUL" and w["type"] == "SHIFTL":   # by a power of 2, that is one of the two
+            k = next((k for k in ("lhsp", "rhsp") if (v := number(n[k][0])) and v == 1 << (number(w["rhsp"][0]) or 0)), None)
+            if not k: raise Unknown
+            w = {"type": op, k: n[k], "rhsp" if k == "lhsp" else "lhsp": w["lhsp"]}
         if op in SUMS or op in ("XNOR", "DIV", "MODDIV"):
-            if w["type"].rstrip("S") != op.rstrip("S"): raise Unknown
-            (a, s, f), (b, t, g) = inside("lhsp"), inside("rhsp"); sign = s and t
-
-            def both(to, z):
-                x, y = f(to, z), g(to, z)
-                if op in SUMS: return f"(({x}{SUMS[op]}{y})&{ones(to)})"
-                if op == "XNOR": return f"(({x}^{y})^{ones(to)})"
-                return f"(divided(signed({x},{to}),signed({y},{to}),{op == 'MODDIV'})&{ones(to)})" if z else f"divided({x},{y},{op == 'MODDIV'})"
-            return max(a, b), sign, both
+            if w["type"] != "CONST" and w["type"].rstrip("S") != op.rstrip("S"): raise Unknown
+            (a, s, f), (b, t, g) = inside("lhsp"), inside("rhsp"); return max(a, b), s and t, lambda to, z: self.both(op, f(to, z), g(to, z), to, z)
         if op in ("NOT", "NEGATE"):
-            if w["type"] != op: raise Unknown
-            a, s, f = inside("lhsp"); return a, s, lambda to, z: f"({f(to, z)}^{ones(to)})" if op == "NOT" else f"(-{f(to, z)}&{ones(to)})"
+            if w["type"] not in (op, "CONST"): raise Unknown
+            a, s, f = inside("lhsp"); return a, s, lambda to, z: self.put(f"{f(to, z)} ^ {ones(to)}" if op == "NOT" else f"-{f(to, z)} & {ones(to)}")
         if op in ("SHIFTL", "SHIFTR", "SHIFTRS"):
-            if not w["type"].startswith("SHIFT"): raise Unknown
-            (a, s, f), (b, t, g) = inside("lhsp"), inside("rhsp"); by = f"min({g(b, t)},99)"
-            return a, s, lambda to, z: f"(({f(to, z)}<<{by})&{ones(to)})" if op == "SHIFTL" else f"((signed({f(to, z)},{to})>>{by})&{ones(to)})" if op == "SHIFTRS" and z else f"({f(to, z)}>>{by})"
+            if not w["type"].startswith("SHIFT") and w["type"] != "CONST": raise Unknown
+            (a, s, f), (b, t, g) = inside("lhsp"), inside("rhsp"); return a, s, lambda to, z: self.shifted("SHIFTR" if op == "SHIFTRS" and not z else op, f(to, z), g(b, t), to)
         if op == "COND":
             if w["type"] != "COND": raise Unknown
-            c = self.leaf(bare(w["condp"][0]), False); (a, s, f), (b, t, g) = inside("thenp"), inside("elsep"); return max(a, b), s and t, lambda to, z: f"({f(to, z)} if {c[2](c[0], False)} else {g(to, z)})"
-        if op.startswith("POW") or op in ("PATTERN", "STREAML", "STREAMR", "SHIFTRSOVR"): raise Unknown   # the bits around it count
+            c = self.leaf(bare(w["condp"][0]), False); (a, s, f), (b, t, g) = inside("thenp"), inside("elsep"); return max(a, b), s and t, lambda to, z: self.put(f"{f(to, z)} if {c[2](c[0], False)} else {g(to, z)}")
+        if w["type"] == "CONST" or op.startswith("POW") or op in ("PATTERN", "STREAML", "STREAMR", "SHIFTRSOVR", "CONCAT", "REPLICATE"): raise Unknown   # the bits around it count
         return self.leaf(w, (op == "MEMBERSEL" or op in BEYOND or w["type"] in BEYOND) and self.positive(self.wide, w))
 
     def verilator(self, n):
-        """the code for an expression of the tree of the pass `width`, as it is there"""
+        """the name of the value of an expression of the tree of the pass `width`, as it is there"""
         if (x := self.leaves.get(written_as(n))): return x[0]
-        op, w = n["type"], self.bits(n)
+        op, w = n["type"], self.bits(n); inside = lambda k: self.verilator(n[k][0])   # noqa: E731
         if op == "CONST" and number(n) is not None: return str(number(n) & ones(w))
-        if op in ("EXTEND", "EXTENDS"): return f"wider({self.verilator(n['lhsp'][0])},{self.bits(n['lhsp'][0])},{w},{op == 'EXTENDS'})"
-        if op == "SEL": return f"(({self.verilator(n['fromp'][0])}>>{self.verilator(n['lsbp'][0])})&{ones(w)})"
-        if op == "COND": return f"({self.verilator(n['thenp'][0])} if {self.verilator(n['condp'][0])} else {self.verilator(n['elsep'][0])})"
-        if op == "NOT": return f"({self.verilator(n['lhsp'][0])}^{ones(w)})"
-        if op == "NEGATE": return f"(-{self.verilator(n['lhsp'][0])}&{ones(w)})"
+        if op in ("EXTEND", "EXTENDS"): return self.wider(inside("lhsp"), self.bits(n["lhsp"][0]), w, op == "EXTENDS")
+        if op == "CASTWRAP" and self.bits(n["lhsp"][0]) == w : return inside("lhsp")
+        if op == "REPLICATE" and once(n): return inside("srcp")
+        if op == "SEL": return self.put(f"{inside('fromp')} >> {inside('lsbp')} & {ones(w)}")
+        if op == "COND": return self.put(f"{inside('thenp')} if {inside('condp')} else {inside('elsep')}")
+        if op == "CONCAT": return self.put(f"{inside('lhsp')} << {self.bits(n['rhsp'][0])} | {inside('rhsp')}")
+        if op == "NOT": return self.put(f"{inside('lhsp')} ^ {ones(w)}")
+        if op == "NEGATE": return self.put(f"-{inside('lhsp')} & {ones(w)}")
         if op not in (*SUMS, "MULS", "XNOR", "DIV", "MODDIV", "DIVS", "MODDIVS", "SHIFTL", "SHIFTR", "SHIFTRS"): raise Unknown
-        x, y = self.verilator(n["lhsp"][0]), self.verilator(n["rhsp"][0])
-        if op in SUMS or op == "MULS": return f"(({x}{SUMS[op.rstrip('S')]}{y})&{ones(w)})"
-        if op == "XNOR": return f"(({x}^{y})^{ones(w)})"
-        if op.startswith("SHIFT"): return f"(({x}<<min({y},99))&{ones(w)})" if op == "SHIFTL" else f"((signed({x},{w})>>min({y},99))&{ones(w)})" if op == "SHIFTRS" else f"({x}>>min({y},99))"
-        return f"(divided(signed({x},{w}),signed({y},{w}),{op == 'MODDIVS'})&{ones(w)})" if op.endswith("S") else f"divided({x},{y},{op == 'MODDIV'})"
+        if op.startswith("SHIFT"): return self.shifted(op, inside("lhsp"), inside("rhsp"), w)
+        return self.both(op.rstrip("S"), inside("lhsp"), inside("rhsp"), w, op.endswith("S"))
 
-    def values(self):
-        """values for the leaves"""
-        sizes = [w for _, w in self.leaves.values()]
-        if sum(sizes) <= EXHAUSTIVE: yield from itertools.product(*(range(1 << w) for w in sizes)); return
+    def function(self, *given):
+        code = "\n ".join([f"def run({', '.join(x[0] for x in self.leaves.values())}):", *self.lines, f"return {', '.join(given)}"]); names = {"divided": divided, "min": min}; exec(code, names); return names["run"]   # noqa: S102
+
+    def tried(self, run, budget):
+        """what `run` gives for the values of the leaves: for all of them when they are few, otherwise from some places by chance, one leaf at a time, and on both sides of where it starts to give something else"""
+        all_ = [[v & ones(w) for v in turns] if turns is not None else range(1 << w) for _, w, turns in self.leaves.values()]; many = math.prod(map(len, all_)); out = set()
+        if many <= EXHAUSTIVE and budget[0] >= many: budget[0] -= many; return {x for v in itertools.product(*all_) for x in run(*v)}
         r = random.Random("index")
-        for _ in range(SOME): yield tuple(r.choice((0, 1, ones(w), ones(w) >> 1, 1 << w - 1, r.getrandbits(w), r.getrandbits(w), r.getrandbits(w), r.getrandbits(min(w, 4)))) & ones(w) for w in sizes)
+        for _ in range(STARTS):
+            start = [r.choice((x[0], x[-1], x[len(x) // 2], r.choice(x), r.choice(x), x[r.randrange(min(len(x), 16))])) for x in all_]
+            for k, x in enumerate(all_):
+                def at(i): return run(*start[:k], x[i], *start[k + 1:])   # noqa: B023
+                places = sorted({0, len(x) - 1, *(len(x) * i // STEPS for i in range(STEPS)), *(r.randrange(len(x)) for _ in range(STEPS)), *range(min(len(x), 4))}); todo = [(a, at(a), b, at(b)) for a, b in itertools.pairwise(places)] or [(0, at(0), 0, at(0))]
+                while todo:
+                    a, one, b, other = todo.pop(); out |= one | other
+                    if one != other and b - a > 1: c = (a + b) // 2; there = at(c); todo += (a, one, c, there), (c, there, b, other)
+        return out
 
 
 def path_of(k):
@@ -126,15 +169,16 @@ def path_of(k):
     return out
 
 
-def falls(wide, positive, x, source, moved):
+def falls(wide, positive, x, source, moved, numbers, budget, sure=True):
     """how the place where the selection x (SEL or ARRAYSEL of the tree of the pass `width`) finds its first bit differs from the one of the standard: a set of
       "sign"     the index is less than 0 and one of the vector, and another place is read or written, or none
       "bits"     the same with an index that is not less than 0
       "part"     only some of the bits are inside, and Verilator takes none of them, or others
       "negative" the index is less than 0 and outside, and Verilator finds a place for it
-      "wrapped"  the index, not less than 0, is outside, and Verilator finds a place for it because it has worked it out with more bits
+      "wrapped"  the index, not less than 0, is outside, and Verilator finds a place for it because it has worked it out with more bits, or because the place starts again from 0 after 32 bits
       "outside"  the same because it takes only the last bits of a position that is too large
-    and the nodes that make the position, from the outer one; None if it is not worked out here, or if the vector begins at 0. source: what the source writes there (SELBIT, SELPLUS, SELMINUS); moved: see standard.py"""
+    and the nodes that make the position, from the outer one; None if it is not worked out here, or if the vector begins at 0. source: what the source writes there (SELBIT, SELPLUS, SELMINUS); moved: see standard.py; numbers: the parameters
+    of the module; budget: [how many values the circuit may still try]; sure: see Index"""
     k = at = x["bitp"][0] if x["type"] == "ARRAYSEL" else x["lsbp"][0]; scale = 1
     while k["type"] in ("SEL", "EXTEND", "MUL"):
         if k["type"] == "MUL":
@@ -148,17 +192,15 @@ def falls(wide, positive, x, source, moved):
         y = bare(k)
     if not s or not scale or source["type"] not in ("SELBIT", "SELPLUS", "SELMINUS"): return None
     try:
-        index = Index(wide, positive); own, sign, code = index.standard(source["bitp"][0], y); theirs, whole = index.verilator(at), index.verilator(y)
+        index = Index(wide, positive, numbers, sure); own, sign, value = index.standard(source["bitp"][0], y)
         if plain and not sign: return None
-        away = 0 if plain else signed(number(k["rhsp" if y is k["lhsp"][0] else "lhsp"][0]) & ones(32), 32); many, size = (s.dims[0], 1) if x["type"] == "ARRAYSEL" else (s.width // scale, max(1, index.bits(x) // scale))
-        i = f"signed({code(own, sign)},{own})" if sign else code(own, sign)
-        run = eval(f"lambda {','.join(n for n, _ in index.leaves.values())}: ({i},{theirs},{whole})", {"wider": wider, "signed": signed, "divided": divided, "min": min})   # noqa: S307
+        first, there, whole = value(own, sign), index.verilator(at), index.verilator(y); size = 1 if x["type"] == "ARRAYSEL" else max(1, index.bits(x) // scale); first = index.signed(first, own) if sign else first; wide_ = ones(min(32, index.bits(y)))
     except (Unknown, KeyError, IndexError): return None
-    out = set()
-    for v in index.values():
-        try: i, there, wide_ = run(*v)
-        except ZeroDivisionError: continue
-        first = i if plain else away + i if k["type"] == "ADD" else away - i if y is k["rhsp"][0] else i - away; inside = -size < first < many; found = there < many * scale
-        if inside and there != first * scale: out.add("part" if not 0 <= first <= many - size else "sign" if i < 0 else "bits")
-        elif not inside and found: out.add("negative" if i < 0 and own < 32 else "wrapped" if (wide_ ^ i) & ones(min(32, index.bits(y))) else "outside")
-    return (out & {"part"}, []) if plain else (out, path_of(at))
+    away = 0 if plain else signed(number(k["rhsp" if y is k["lhsp"][0] else "lhsp"][0]) & ones(32), 32); many = s.dims[0] if x["type"] == "ARRAYSEL" else s.width // scale; work = index.function(first, there, whole); nothing = frozenset()
+    kinds = {x: frozenset({x}) for x in ("part", "sign", "bits", "negative", "wrapped", "outside")}
+
+    def run(*v):
+        i, there, whole = work(*v); first = i if plain else away + i if k["type"] == "ADD" else away - i if y is k["rhsp"][0] else i - away
+        if -size < first < many: return nothing if there == first * scale else kinds["part" if not 0 <= first <= many - size else "sign" if i < 0 else "bits"]
+        return nothing if there >= many * scale else kinds["negative" if i < 0 and own < 32 else "wrapped" if (whole ^ i) & wide_ or first & ones(32) < many else "outside"]
+    out = index.tried(run, budget); return (out & {"part"}, []) if plain else (out, path_of(at))

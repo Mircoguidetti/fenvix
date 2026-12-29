@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] p, output logic y, output logic [11:0] z); logic [11:0] rq; always_latch begin if (clk) begin rq[11:8] = a; y = rq[8 + p]; rq[9:8] = p; end end assign rq[7:0] = {a,a}; assign z = rq; endmodule

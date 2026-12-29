@@ -1,0 +1,1 @@
+module lines(input logic clk, rst, output logic [9:0] x, y); always_ff @(posedge clk) if (rst) begin x <= 0; y <= 0; end else if (x == 799) begin x <= 0; y <= y == 524 ? 10'd0 : y + 1; end else x <= x + 1; endmodule

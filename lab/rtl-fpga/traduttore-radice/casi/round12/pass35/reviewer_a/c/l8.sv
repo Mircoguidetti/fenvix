@@ -1,0 +1,1 @@
+module t #(parameter N=4, W=8)(input clk, input [1:0] n, input [N*W-1:0] v, output reg [W-1:0] q, output reg [N*W:1] z); integer i; always @(posedge clk) begin q<=v[(N-1-n)*W+:W]; for(i=N;i>0;i=i-1) z[i*W-:W]<=v[(i-1)*W+:W]; end endmodule

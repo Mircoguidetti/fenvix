@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y); real r; string s; initial begin r = 1.5; s = "abc"; end always @(posedge clk) begin y <= a; if (a == 3) $display("%s %f", s, r); end endmodule

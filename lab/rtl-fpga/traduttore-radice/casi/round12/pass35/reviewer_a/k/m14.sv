@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] x, output [7:0] y); wire [7:0] s [0:4]; assign s[0] = x; genvar i; generate for (i = 0; i < 4; i++) begin : p reg [7:0] r; always @(posedge clk) r <= {s[i][6:0], s[i][7]} ^ (i % 2 ? 8'h1b : i); assign s[i+1] = r; end endgenerate assign y = s[4]; endmodule

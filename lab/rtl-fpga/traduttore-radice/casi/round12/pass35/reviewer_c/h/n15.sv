@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [3:0] a, output logic [3:0] y); logic [3:0] n; logic r2; always @(posedge clk) r2 <= rst; always @(posedge clk or posedge r2) if (r2) y <= n; else y <= y + a; assign n = y ^ a; endmodule

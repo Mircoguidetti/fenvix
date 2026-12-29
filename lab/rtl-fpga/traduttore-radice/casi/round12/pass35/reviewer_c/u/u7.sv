@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] s, k, input rst_n, input [7:0] d, e, output logic [7:0] q); always_ff @(posedge clk or negedge rst_n) if (!rst_n) q <= 8'h5; else if (s == 200) q <= d; else if (k == 77) q <= e; endmodule

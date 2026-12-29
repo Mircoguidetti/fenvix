@@ -1,0 +1,1 @@
+module t(input clk, input signed [3:0] n, input [3:0] u, input [15:0] v, output logic [3:0] y); logic [7:-8] w; assign w = v; function g(input logic [7:-8] z, input signed [3:0] k); g = z[k]; endfunction always_comb y = {g(w,n), g(w,u), w[n], w[u]}; endmodule

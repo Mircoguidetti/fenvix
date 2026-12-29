@@ -1,0 +1,1 @@
+module t(input clk, input clk2, input [3:0] a, output logic [3:0] y); logic [3:0] g; always_ff @(posedge clk) g <= g + 1; wire [3:0] gr = g ^ (g >> 1); logic [3:0] s1, s2; always_ff @(posedge clk2) begin s1 <= gr; s2 <= s1; end always_comb for (int i=0;i<4;i++) y[i] = ^(s2 >> i); endmodule

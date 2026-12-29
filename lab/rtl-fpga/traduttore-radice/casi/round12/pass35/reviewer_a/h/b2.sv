@@ -1,0 +1,1 @@
+module t(input [3:0] a, b, c, output reg [3:0] y); struct packed {logic [3:0] p; logic [3:0] q;} s; function [3:0] f(input [3:0] x); f = x ^ s.q; endfunction always @* begin y=f(s.p); end always @* s={a,c}; endmodule

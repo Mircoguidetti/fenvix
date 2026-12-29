@@ -1,0 +1,1 @@
+module t(input clk, input [6:0] a, b, input [512:1] v, output [511:0] y); for (genvar g=0; g<512; g++) begin : l assign y[g] = v[(a + g) ^ (b * 7'd3)]; end endmodule

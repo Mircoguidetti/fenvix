@@ -1,0 +1,1 @@
+module t(input clk, input [4:0] r, c, input [7:0] d, input sh, output logic [7:0] q); logic [7:0] m[128][128]; always_ff @(posedge clk) if (sh) begin for (int i=0;i<128;i++) for (int j=1;j<128;j++) m[i][j] <= m[i][j-1] + m[(i+1)%128][j]; end else m[r][c] <= d; assign q = m[c][r]; endmodule

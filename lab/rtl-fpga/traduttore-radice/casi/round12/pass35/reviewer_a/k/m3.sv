@@ -1,0 +1,1 @@
+module t(input clk, input [99:0] a, input [6:0] s, output reg [99:0] l, r, output reg [49:0] p, output reg x, output reg [6:0] z); always @(posedge clk) begin l <= a << s; r <= a >> s; if (s <= 50) p <= a[s +: 50]; x <= ^a ^ (a > {a[49:0], a[99:50]}); z <= 100 - s; end endmodule

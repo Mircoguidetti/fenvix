@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [7:0] y); logic [7:0] w; always_comb begin w = '0; for (int i=0; i<8; i+=2) begin w[i] = a[i] ^ a[i+1]; w[i+1] = i > 3 ? a[i] : w[i]; end end always_ff @(posedge clk) y <= w; endmodule

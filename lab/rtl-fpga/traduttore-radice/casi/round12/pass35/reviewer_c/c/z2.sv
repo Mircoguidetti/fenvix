@@ -1,0 +1,1 @@
+module t(input clk, input w, r, clr, input [7:0] d, output logic [7:0] q); logic [7:0] m[0:255]; logic [7:0] wp, rp; always @(posedge clk) begin if (w) begin m[wp] = d; wp <= wp + 1; end if (r) begin q <= m[rp]; rp <= rp + 1; end if (clr) begin wp <= 0; rp <= 5; end end endmodule

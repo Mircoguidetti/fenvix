@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] x, output reg [5:0] n, output reg o, output reg z, output reg [4:0] f); integer i; always @(posedge clk) begin n<=$countones(x); o<=$onehot(x); z<=$onehot0(x); f<=0; begin : b for(i=0;i<32;i=i+1) if(x[i]) begin f<=i; disable b; end end end endmodule

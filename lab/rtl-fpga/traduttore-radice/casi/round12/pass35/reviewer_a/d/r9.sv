@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, input [2:0] s, output logic [7:0] q); union packed { logic [7:0] b; struct packed {logic [3:0] h; logic [3:0] l;} n; } u; always_ff @(posedge clk) begin u.b<=a; if(s[0]) u.n.h<=a[3:0]; if (s[1]) u.n.l[s[2:1]]<=1; end assign q={u.n.l,u.n.h}; endmodule

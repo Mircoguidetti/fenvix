@@ -1,0 +1,1 @@
+module t(input clk, input signed [3:0] n, input [7:0] d, output logic [7:0] y); logic [7:0] m[-8:7]; always @(posedge clk) begin for (int i=-8; i<8; i++) if (n == i) m[i] <= d; y <= m[n]; end endmodule

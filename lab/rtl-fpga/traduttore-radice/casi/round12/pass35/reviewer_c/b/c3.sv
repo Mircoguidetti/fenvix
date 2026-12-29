@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] q, r); static int cnt; always @(posedge clk) begin : b static logic [7:0] s = 8'h11; s = s + d; q <= s; end always @(posedge clk) begin automatic logic [7:0] s = d; for (int i = 0; i < 3; i++) s ^= s << i; r <= s; cnt++; end endmodule

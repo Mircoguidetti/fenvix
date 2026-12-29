@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y); enum logic [1:0] {I, R, D} st = I; always_ff @(posedge clk) begin unique case (st) I: if (a[0]) st <= R; R: begin y <= y + a; if (a[1]) st <= D; end D: st <= I; endcase if (a == 15) st <= I; end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input en, input [3:0] a, input [7:0] d, output reg [7:0] q, output z); reg [7:0] l; always_latch if(!clk && en) l=d; reg [3:0] c; always @(posedge clk) begin if (l > 8'd200) c<=c+1; if (l[3:0]==c) q<=l; else if (c>4'd12) q<=~l; end assign z = l < 8'd9 && c>3; endmodule

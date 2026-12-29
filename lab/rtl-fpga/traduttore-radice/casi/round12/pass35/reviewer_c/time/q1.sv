@@ -1,0 +1,1 @@
+module t(input clk, input [255:0][7:0] sel, input [255:0] req, output logic [255:0] gnt); logic [255:0] used; always_comb begin used = '0; gnt = '0; for (int i=0; i<256; i++) if (req[i] && !used[sel[i]]) begin used[sel[i]] = 1'b1; gnt[i] = 1'b1; end end endmodule

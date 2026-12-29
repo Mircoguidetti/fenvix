@@ -1,0 +1,1 @@
+module t(input clk, input [255:0] a, input [31:0][4:0] p, output logic [255:0] y); logic [255:0] x, z; always_comb begin x = a; for (int r=0; r<4; r++) begin for (int i=0; i<32; i++) z[i*8 +: 8] = x[p[i]*8 +: 8]; x = z ^ {z[0], z[255:1]}; end y = x; end endmodule

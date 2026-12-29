@@ -1,0 +1,3 @@
+module xbar #(parameter N = 16, W = 32)(input logic clk, input logic [N-1:0] v, input logic [N-1:0][3:0] dst, input logic [N-1:0][W-1:0] d, output logic [N-1:0][W-1:0] q, output logic [N-1:0] qv, rdy);
+logic [N-1:0][3:0] p; always_comb begin rdy = '0; end
+always_ff @(posedge clk) for (int o = 0; o < N; o++) begin automatic logic f = 0; for (int i = 0; i < N; i++) begin automatic logic [3:0] s = 4'(p[o] + i); if (!f && v[s] && dst[s] == o) begin f = 1; q[o] <= d[s]; p[o] <= s + 1; end end qv[o] <= f; end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] i, output logic [3:0] y); logic [3:0] m[4]; always_ff @(posedge clk or posedge a[0]) if (a[0]) for (int k=0;k<4;k++) m[k] <= k; else m[i] <= a; assign y = m[i]; endmodule

@@ -645,3 +645,16 @@ round12/pass34/reviewer_c/gx/g145.sv:t	race: two processes, or a wire and who re
 round12/pass34/reviewer_c/sl/cat_inc.sv:t	race: more signals that change in the same instant; the standard lets each simulator look at them one after the other
 round12/pass34/reviewer_c/start/sq_edg_c.sv:t	Icarus: a wire made of more than one operation is worked out piece by piece, and passes through a value that it never has when all the bits of its inputs change together
 round12/pass33/own/ic.sv:t	Icarus: $countones of some bits of a vector counts bits that are not there (2 bits give 4)
+round12/pass35/reviewer_a/d/r15.sv:t	race: two inputs that change in the same instant pass through a value that is in neither of the two moments
+round12/pass35/reviewer_a/s/a2.sv:t	Icarus: an array [0:3] made equal to one [3:0] goes by number, not from the left
+round12/pass35/reviewer_a/s/a3.sv:t	Icarus: an array [0:3] connected to a port [3:0] goes by number, not from the left
+round12/pass35/reviewer_a/i/i11.sv:t	Icarus: an index with a sign in a packed array that ends below 0 finds another element; by hand: the element 0 of [3:-4][1:0] is in the bits 9:8, as here
+round12/pass35/reviewer_c/d/e21.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass35/reviewer_c/d/e7.sv:t	Icarus: the sign of a field of a packed struct inside another one
+round12/pass35/reviewer_c/h/n15.sv:t	race: a register loaded by a reset that starts on the same edge as the register, with a wire made of the register itself
+round12/pass35/reviewer_c/q/j10.sv:t	Icarus: in an `assign` a function is run again only when what is given to it changes; for the standard all of the expression is worked out again when any part of it changes, and here a[2] is also outside of the call
+round12/pass35/reviewer_a/hh/ya_h_2045000023.sv:case_2045000023	race: a latch whose opening and whose value change in the same instant: the standard lets each simulator choose what comes first (with an opening that moves alone, Icarus gives our value)
+round12/pass35/reviewer_a/hh/ya_h_2045000026.sv:case_2045000026	race: a latch whose opening and whose value change in the same instant: the standard lets each simulator choose what comes first (with an opening that moves alone, Icarus gives our value)
+round12/pass35/reviewer_a/hh/ya_h_2045000039.sv:case_2045000039	race: a latch whose opening and whose value change in the same instant: the standard lets each simulator choose what comes first (with an opening that moves alone, Icarus gives our value)
+round12/pass35/reviewer_a/hh/ya_h_2045000048.sv:case_2045000048	race: a latch whose opening and whose value change in the same instant: the standard lets each simulator choose what comes first (with an opening that moves alone, Icarus gives our value)
+round12/pass35/reviewer_a/hh/ya_h_2045000059.sv:case_2045000059	race: a latch whose opening and whose value change in the same instant: the standard lets each simulator choose what comes first (with an opening that moves alone, Icarus gives our value)

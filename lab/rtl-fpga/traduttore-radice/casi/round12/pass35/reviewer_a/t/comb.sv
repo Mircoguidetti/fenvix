@@ -1,0 +1,1 @@
+module t #(parameter N=64, M=32)(input [N*M-1:0] in, input [4:0] s, output [M-1:0] y); reg [N-1:0][M-1:0] v; integer i; always_comb begin v[0]=in[M-1:0]; for(i=1;i<N;i=i+1) v[i] = {M{v[i-1][s]}} ^ in[i*M +: M] ^ v[i-1]; end assign y=v[N-1]; endmodule

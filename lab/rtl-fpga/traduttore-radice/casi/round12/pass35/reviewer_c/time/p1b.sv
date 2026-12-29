@@ -1,0 +1,1 @@
+module t(input clk, input [11:0] a, input [4096:1] v, output [4095:0] y); for (genvar g=0; g<4096; g++) begin : l assign y[g] = v[a + g]; end endmodule

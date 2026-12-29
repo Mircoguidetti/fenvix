@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] n, input [7:0] d, output logic [7:0] y); logic [8:1] v; always @(posedge clk) begin v <= d; case (n) 1,2,3: y[0] <= v[n]; default: y[0] <= v[n[2:0] + 1]; endcase if (n inside {[1:8]}) y[1] <= v[n]; end endmodule

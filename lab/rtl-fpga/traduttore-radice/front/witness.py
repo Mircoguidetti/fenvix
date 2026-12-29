@@ -1,6 +1,6 @@
 """Where every model of Verilator has the same mistake (outcome "no witness" of check.py) our value is asked to someone else, for a circuit of one module, or with others in it (those of the file that are not in it are left out). The pieces of `{<<N{x}}`, that Icarus does not read and Verilator gets wrong when N
 is wider than x, are written out one by one: Icarus runs that text, with the variables in question brought out as outputs; where it cannot, Verilator runs it, next to the translation of the text as it was, and then
-the text as it was, in a program whose memory is all zeros.
+the text as it was, in a program whose memory is all zeros. In these programs of Verilator the powers are cut at their width.
 
   ICARUS=FOLDER python3 -I witness.py FILE TOP CLOCKS|- NAME,NAME...        0: it knows them, and has the same values as ours, on them; the others have a model of Verilator that agrees"""
 import os
@@ -18,6 +18,20 @@ import other_simulator  # noqa: E402
 import tree  # noqa: E402
 
 
+# the powers of not more than 32 bits with an exponent of more than 32: the library of Verilator 5.054 gives back 64 bits (verilated_funcs.h), and those past the width go into what is made of them
+POWERS = """
+#include "verilated.h"
+#undef VL_POW_IIQ
+#undef VL_POW_IIW
+#undef VL_POWSS_IIQ
+#undef VL_POWSS_IIW
+#define VL_POW_IIQ(o, l, r, a, b) static_cast<IData>(VL_POW_QQQ(o, l, r, a, b) & VL_MASK_Q(o))
+#define VL_POW_IIW(o, l, r, a, b) static_cast<IData>(VL_POW_QQW(o, l, r, a, b) & VL_MASK_Q(o))
+#define VL_POWSS_IIQ(o, l, r, a, b, x, y) static_cast<IData>(VL_POWSS_QQQ(o, l, r, a, b, x, y) & VL_MASK_Q(o))
+#define VL_POWSS_IIW(o, l, r, a, b, x, y) static_cast<IData>(VL_POWSS_QQW(o, l, r, a, b, x, y) & VL_MASK_Q(o))
+"""
+
+
 def pieces(text, top, widths):
     """the text with the pieces of every `{<<N{name, ...}}` in the order that they take, the lowest first"""
     def written(m):
@@ -32,7 +46,8 @@ def pieces(text, top, widths):
 
 def beside(path, top, clocks, other=None):
     """the differences between the translation of this circuit and the model that Verilator makes of the other text; without one, of the same text, in a program whose memory is all zeros: there nothing is left past the
-    width of a variable that the C++ never clears, and a model that then has our values had only that against us"""
+    width of a variable that the C++ never clears, and a model that then has our values had only that against us. In both the powers are cut at their width (POWERS)"""
+    if POWERS not in bench.LIBRARY: bench.LIBRARY = bench.LIBRARY.replace('#include "Vt__pch.h"\n', f'#include "Vt__pch.h"{POWERS}')
     if not other: bench.FLAGS[-1] = "-ftrivial-auto-var-init=zero"; bench.LIBRARY = bench.LIBRARY.replace("0xaa", "0")
     folder = tempfile.mkdtemp(prefix="witness_")
     try:

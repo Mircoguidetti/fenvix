@@ -130,10 +130,16 @@ POWERS = {"pq1": lambda x: x["n"] & int(x["n"] < 32), "pq2": lambda x: signed(po
           "pr5": lambda x: int(power(2, x["n"]) < x["h"]), "pr7": lambda x: power(x["h"], x["n"]) >> 3 << 1, "s_wide351400078": s_wide}   # a power on 32 bits, with an exponent of 64
 
 
+def stream_and_power(x):
+    """case_424550211: a power on the 32 bits of the other side of the comparison, with an exponent written on 96"""
+    a, b, c = x["a0"], x["a2"], x["a3"] << 63 | x["a0"]; turned = int(f"{a:063b}"[::-1], 2); return cat(((1 << 128) - 1 ^ b, 128), (turned >> c if c < 63 else 0, 65), (int((b << 16 | b) > power(b, 5)), 8))
+
+
 def cv_div_if(x, r): return 0x80000000 if x["m"] else r[0]   # the smallest number divided by -1: on 32 bits it is the smallest again
 
 
-CASES = {"round12/pass31/reviewer_c/txt/late_l2.sv": (lambda a: 3, "output", "y"),   # `assign w = a & !a; initial g = 2; always @(w) g = 3;`: w gets its value after the `initial`. Icarus runs them the other way round, and the standard lets it
+CASES = {"round12/pass35/own/case_424550211.sv": (stream_and_power, "register", "o"),
+         "round12/pass31/reviewer_c/txt/late_l2.sv": (lambda a: 3, "output", "y"),   # `assign w = a & !a; initial g = 2; always @(w) g = 3;`: w gets its value after the `initial`. Icarus runs them the other way round, and the standard lets it
          "round12/pass16/reviewer_c/findings/q8.sv": (lambda x: 1 << 31, "output", "o"), "round12/run12/case_268502200.sv": (case_268502200, "output", "o1"), "round12/run12/case_268500427.sv": (case_268500427, "register", "o1"),
          "round12/run12/case_268502029.sv": (case_268502029, "register", "o0"), "round12/run13/case_271003368.sv": (case_271003368, "register", "o2"),
          "round12/run12/case_267101557.sv": (case_267101557, "output", "y1"),

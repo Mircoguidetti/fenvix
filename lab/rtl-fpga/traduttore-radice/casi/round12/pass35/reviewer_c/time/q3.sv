@@ -1,0 +1,1 @@
+module t(input clk, input [1023:0] d, input [9:0] s, output logic [1023:0] q); logic [1023:0] x; always_comb begin x = '0; for (int i=0; i<1024; i++) begin x[i] = d[i] ^ x[(i + s) % 1024]; end q = x; end endmodule

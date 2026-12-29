@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, input [1:0] a, input we, output [7:0] q); logic [7:0] m[4]; always @(posedge clk) begin if (we) m[a] <= d; if (d[0]) m[a+2'd1] <= ~d; if (d[1]) m[a] <= 8'h55; end assign q = m[a]; endmodule

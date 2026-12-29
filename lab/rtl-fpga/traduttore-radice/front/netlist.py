@@ -893,7 +893,7 @@ class Netlist:
     def driven_bits(self, v, k):
         """the bits of the element k of v that some process writes, as a mask. Not those that a process without a clock always makes the same number: Verilator writes them only once, at the beginning"""
         if (v, k) not in self.known_driven:
-            w = self.shape(v).width; low, out = k * w, 0; still = lambda p, a, n: p in self.comb and p.end and v in p.end.now and self.g.value(self.g.extract(p.end.now[v], a, n)) is not None   # noqa: E731
+            w = self.shape(v).width; low, out = k * w, 0; still = lambda p, a, n: p in self.comb and p.end and (v in p.end.now or v in p.end.array_now and n <= w) and self.g.value(self.driven(p, v, a, n)) is not None   # noqa: E731
             for a, n in {x for p in self.edge + self.comb if p.runner for x in p.runner.writes.get(v, ()) if not still(p, *x)}: first, last = max(a, low), min(a + n, low + w); out |= (1 << last - low) - (1 << first - low) if first < last else 0
             self.known_driven[v, k] = out
         return self.known_driven[v, k]

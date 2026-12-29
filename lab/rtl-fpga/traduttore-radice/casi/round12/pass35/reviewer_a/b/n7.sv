@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] s, input [31:0] a, output [31:0] q); genvar i; generate for(i=1;i<=32;i=i+1) begin:g reg [32:1] h; always @(posedge clk) h<=a; assign q[i-1]=h[(i+s*8-1)%32+1]; end endgenerate endmodule

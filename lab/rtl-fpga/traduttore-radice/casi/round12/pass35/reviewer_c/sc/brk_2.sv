@@ -1,0 +1,1 @@
+module t(input clk, input [255:0] r, input [255:0][3:0] d, output logic [3:0] q, output logic [255:0] g); always_comb begin q = 0; g = 0; for (int i=0;i<256;i++) begin if (r[i]) begin q = d[i]; g[i] = 1; break; end end end endmodule

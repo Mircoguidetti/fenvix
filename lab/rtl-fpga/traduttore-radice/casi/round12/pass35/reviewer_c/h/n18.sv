@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y); logic [3:0] s; always @(posedge clk) s <= {s[2:0], s[3] ^ s[2] ^ a[0]}; always @(posedge clk) if (s[0]) y <= s; else fork y <= a; join endmodule

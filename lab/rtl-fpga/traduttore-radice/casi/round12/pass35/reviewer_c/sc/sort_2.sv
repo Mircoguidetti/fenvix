@@ -1,0 +1,1 @@
+module t(input clk, input [47:0][7:0] a, output logic [47:0][7:0] y); logic [7:0] x; always_comb begin y = a; for (int i=0;i<48;i++) for (int j=0;j<48-1-i;j++) if (y[j] > y[j+1]) begin x = y[j]; y[j] = y[j+1]; y[j+1] = x; end end endmodule

@@ -12,6 +12,7 @@ import itertools
 import os
 import random
 import sys
+import time
 
 PACKAGE = os.path.join(os.environ.get("FNX_STRUMENTI", ""), "python")
 if os.path.isdir(PACKAGE) and PACKAGE not in sys.path: sys.path.append(PACKAGE)
@@ -23,14 +24,16 @@ except ImportError: bitwuzla = Kind = None
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "n5-clock", "fnxir2"))
 import calendario  # noqa: E402
 
-available = bitwuzla is not None
+available, missing = bitwuzla is not None, "the solver is not there"   # missing: why, when it is not
 COMPARISONS = {"eq", "ne", "ult", "ule", "ugt", "uge", "slt", "sle", "sgt", "sge"}
 GOALS = 6000        # questions about one circuit
 EFFORTS = 300, 2000, 10000  # for one question, in the steps that the solver counts by itself: the same on every machine
 WHOLE = 300_000     # for all of them
 REAL, PHASE, REST = 1, 2, 4
+ONE, SECONDS = 8, 60   # seconds for one question, and for all of them: a part of the work of the solver has no steps. On ordinary circuits neither is ever reached
 PRICE = 60          # of a question, on top of its steps
 FRESH = 20          # questions for one solver: it keeps all those that it has had, and each one would take longer than the one before
+FOLLOWED = 2_000_000   # nodes looked at, in one comparison, to know what a wrong bit would change: afterwards what is not answered yet stays NOT TRIED
 CHANCES = 48        # states chosen at random first: they answer the easy questions
 DEEP = 60           # conditions on the way to a place that are asked together
 CALCULATION = {"and": "BV_AND", "or": "BV_OR", "xor": "BV_XOR", "add": "BV_ADD", "sub": "BV_SUB", "mul": "BV_MUL", "divu": "BV_UDIV", "divs": "BV_SDIV", "modu": "BV_UREM", "mods": "BV_SREM",
@@ -97,7 +100,7 @@ class Effects:
     """what a wrong bit would change, in a circuit without the lost comparisons that Netlist.asked puts next to it"""
 
     def __init__(self, fnx):
-        self.fnx = fnx; self.place = {i: k for k, i in enumerate(fnx.nodi)}; self.users, self.data, roots, always = {}, {}, collections.defaultdict(set), "*"   # roots: {node: the clock edges where the bench sees it}
+        self.left = FOLLOWED; self.fnx = fnx; self.place = {i: k for k, i in enumerate(fnx.nodi)}; self.users, self.data, roots, always = {}, {}, collections.defaultdict(set), "*"   # roots: {node: the clock edges where the bench sees it}
         for x in [x for n, x in fnx.uscite if not n.startswith("asked~")] + [x for a in fnx.areset.values() for x in a]: roots[x].add(always)
         for i, d in fnx.regs.items(): roots[d["next"]].add(fnx.dom_reg[i][0])
         for m, d in fnx.mems.items():
@@ -113,10 +116,10 @@ class Effects:
         """the clock edges ("*": all of them) where something would be different, with these values of the nodes, were this bit the other one"""
         from ops import OPS
         bit, value = bit if isinstance(bit, tuple) else (bit, None); value = v[bit] ^ 1 if value is None else v[value] if value in v else ~value
-        if value == v[bit]: return set()
+        if value == v[bit] or self.left <= 0: return set()
         new, wide, seen, left, out = {bit: value}, self.fnx.larghezze, set(), [(-1, bit)], set()
         while left and "*" not in out:
-            _, i = heapq.heappop(left)
+            _, i = heapq.heappop(left); self.left -= 1
             if i != bit:
                 op, w, args, numbers = self.fnx.nodi[i]
                 x = word(args[0], new.get(args[1], v[args[1]])) if op == "memr" else OPS[op][2](w, [wide[a] for a in args], [new.get(a, v[a]) for a in args], numbers)
@@ -242,34 +245,7 @@ class Formula:
         by = wide[args[1]]; size = max(w, by)   # a shift: the two sides may have different widths
         moved = m.mk_term({"shl": Kind.BV_SHL, "shru": Kind.BV_SHR, "shrs": Kind.BV_ASHR}[op], [self.wider(t[0], size, Kind.BV_SIGN_EXTEND if op == "shrs" else None), self.wider(t[1], size)]); return m.mk_term(Kind.BV_EXTRACT, [moved], [w - 1, 0]) if size > w else moved
 
-def new_solver(manager): options = bitwuzla.Options(); options.set(bitwuzla.Option.PRODUCE_MODELS, True); return bitwuzla.Bitwuzla(manager, options)
-
-
-def apart(net, one, other, hidden=(), most=200_000):
-    """a state at rest where two circuits with the same inputs, registers and memories give something different ({input or register: value} as text), None if there is none, "" after so many steps without an answer.
-    hidden: the registers that nobody compares: what they are worth counts only for what it gives in the next tick"""
-    m = bitwuzla.TermManager(); solver = new_solver(m); sides = a, b = Formula(net, one, m), Formula(net, other, m); count = [0]; different = []
-
-    def enough(): count[0] += 1; return count[0] > most
-
-    def differ(x, y): different.append(m.mk_term(Kind.DISTINCT, [x, y]))
-    solver.configure_terminator(enough)
-    for x in a.names: b.terms[0][x] = a.term(x)
-    for k in one.mems: a.memory(k, 0); b.memories[0][k] = a.memories[0][k]
-    names = {n for n, _ in other.uscite if not n.startswith("view~")}   # view~: what the bench compares of a variable that is not a register, worked out once more
-    seen = [(x, y) for (n, x), (_, y) in zip(*([z for z in side if z[0] in names] for side in (one.uscite, other.uscite)))] + [(d["next"], other.regs[i]["next"]) for i, d in one.regs.items() if i not in hidden] + [z for i, v in one.areset.items() if i not in hidden for z in zip(v, other.areset[i])]
-    for x, y in seen: differ(a.term(x), b.term(y))
-    if hidden:
-        for x in a.names.keys() - one.regs.keys(): b.terms[1][x] = a.term(x, 1)
-        for x, y in seen: differ(a.term(x, 1), b.term(y, 1))
-    for k, d in one.mems.items():   # a word may be written again with what it holds: what counts is what is there afterwards
-        for side in sides: [side.term(x) for w in side.fnx.mems[k]["scritture"] for x in w]
-        after = [side.memory(k, 1) for side in sides]; at = m.mk_const(after[0].sort().array_index()); w = at.sort().bv_size(); inside = m.mk_term(Kind.BV_ULT, [a.wider(at, w + 32), m.mk_bv_value(m.mk_bv_sort(w + 32), d["profondita"])])
-        different.append(m.mk_term(Kind.AND, [inside, m.mk_term(Kind.DISTINCT, [m.mk_term(Kind.ARRAY_SELECT, [x, at]) for x in after])]))
-    if not different: return None
-    result = solver.check_sat(m.mk_term(Kind.OR, different) if len(different) > 1 else different[0], *(m.mk_term(Kind.EQUAL, [a.term(x), a.term(y)]) for x, y in net.rests.items()))
-    if result != bitwuzla.Result.SAT: return None if result == bitwuzla.Result.UNSAT else ""
-    return ", ".join(f"{one.regs[i]['nome'] if i in one.regs else n} = {solver.get_value(a.terms[0][i]).value(16)}" for i, n in a.names.items())
+def new_solver(manager): options = bitwuzla.Options(); options.set(bitwuzla.Option.PRODUCE_MODELS, True); options.set(bitwuzla.Option.TIME_LIMIT_PER, 1000 * ONE); return bitwuzla.Bitwuzla(manager, options)
 
 
 class Limits(Formula):
@@ -277,8 +253,9 @@ class Limits(Formula):
     those that the question needs. The first tick starts from a state at rest; there is a second one for what only starts when a signal made inside the circuit changes, like a clock taken from the bit 23 of a counter.
     impossible: how many questions have no answer; open: those that have not happened yet in the comparison"""
 
-    def __init__(self, net, fnx):
-        super().__init__(net, fnx, bitwuzla.TermManager() if available else None); self.scenes, self.impossible, self.effort, self.turned = [], 0, WHOLE, {}; self.goals = goals(fnx) if available else []; self.effects = Effects(fnx)
+    def __init__(self, net, fnx, asks=True):
+        """asks: False without questions, only for the scenes of a proof"""
+        super().__init__(net, fnx, bitwuzla.TermManager() if available else None); self.proof = None; self.scenes, self.impossible, self.effort, self.turned = [], 0, WHOLE, {}; self.goals = goals(fnx) if available and asks else []; self.effects = Effects(fnx)
         self.under = {}; self.goals = [(way, asked, bit if (bit[0] if isinstance(bit, tuple) else bit) in self.effects.alive else None) for way, asked, bit in self.goals if self.depends(self.nodes((asked,))) not in (0, PHASE)]; self.open = set(range(len(self.goals)))   # what only depends on the time is not a question
         used = fnx.domini_usati(); self.active = [edges for _, edges in calendario.tick_attivi(fnx.clocks, used)[1]] if used else [frozenset()]   # the edges of each tick of the comparison, that then begin again
         if not self.goals: return
@@ -286,7 +263,11 @@ class Limits(Formula):
         def named(d): return {(mems[n[1]], n[2]) if isinstance(n, tuple) else regs[n] if n in regs else n: x for n, x in d.items() if isinstance(n, (str, tuple)) or n in regs}
         self.scenes = [[(named(core), named(whole), found) for core, whole, found in s] for s in self.scenes]
 
-    def edges(self, k): return self.active[k % len(self.active)] | {"*"}
+    def edges(self, k): turn = k % len(self.active); return self.active[turn] | {"*", ("turn", turn)}
+
+    def prove(self, proof):
+        """takes the states where a proof (proof.Proof) says that something is different: they are tried on the C++ like every other scene, the first ones, because the circuit may never get there"""
+        self.scenes = [[(d, d, {("proof", n): {"*" if turn is None else ("turn", turn)}})] for n, (turn, d) in enumerate(proof.scenes)] + self.scenes[len(self.proof.scenes) if self.proof else 0:]; self.proof = proof
 
     def ticks(self, most):
         """[(what the leaves have to be, True if this tick starts from there)] from the tick 1 on, at most so many: every scene in a tick where the clock has the edge that shows its answers, then all of them again with other values
@@ -320,7 +301,7 @@ class Limits(Formula):
         return functools.reduce(int.__or__, (under[i] for i in nodes), 0)
 
     def solve(self):
-        m = self.manager; solver, asks = new_solver(m), 0; self.most = EFFORTS[0]; count = [0]
+        end = time.monotonic() + SECONDS; m = self.manager; solver, asks = new_solver(m), 0; self.most = EFFORTS[0]; count = [0]
         def enough(): count[0] += 1; return count[0] > self.most
         solver.configure_terminator(enough); rest = [m.mk_term(Kind.EQUAL, [self.term(a), self.term(b)]) for a, b in self.net.rests.items()]
         quiet = [self.asked(("is", x, 1 - v)) for x, v in self.net.levels]; no, yes = bitwuzla.Result.UNSAT, bitwuzla.Result.SAT
@@ -346,7 +327,7 @@ class Limits(Formula):
         self.shown = set()
         for turn, self.most in enumerate(EFFORTS):   # first all the ways, that cost less; the hard ones at the end, with what is left
             for n, (way, asked, bit) in enumerate(self.goals):
-                if self.effort <= 0: break
+                if self.effort <= 0 or time.monotonic() > end: break
                 if n not in known and n not in impossible and turn != 1 and not find(n, (*way, asked)) and bit is None:   # the way was only the first one
                     if way and find(n, (asked,)): self.goals[n] = (), asked, bit
                     else: impossible.add(n)
@@ -407,6 +388,7 @@ class Limits(Formula):
 
     def said(self):
         """for the result of the comparison"""
-        if not available: return ", limits not worked out: the solver is not there"
+        if not available: return f", limits not worked out: {missing}"
+        proved = self.proof.said() if self.proof else ""
         missed, more = len(self.open), len(self.goals) >= GOALS   # more: the circuit has others, and they are not in the list
-        many = len(self.goals) - self.impossible; return "" if not many and not more else f", {many} limits{f' of which {missed} NOT TRIED' if missed else ' tried' if more else ' all tried'}{' and others NOT TRIED' if more else ''}"
+        many = len(self.goals) - self.impossible; return proved if not many and not more else f"{proved}, {many} limits{f' of which {missed} NOT TRIED' if missed else ' tried' if more else ' all tried'}{' and others NOT TRIED' if more else ''}"

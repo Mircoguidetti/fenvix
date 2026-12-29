@@ -1,0 +1,1 @@
+module t(input clk, input signed [2:0] n, input [2:0] u, input signed [7:0] z, input [15:0] v, output [3:0] y); wire [7:-8] w; assign w = v; assign y = {w[z >>> 5], w[z / 16], w[-n], w[u ? n : -3'sd1]}; endmodule

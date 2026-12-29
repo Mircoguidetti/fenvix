@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [7:0] q); function int lg(int n); int r; r = 0; while (n > 1) begin n = n >> 1; r++; end return r; endfunction localparam L = lg(200); logic [L-1:0] c = L; always @(posedge clk) c <= c + d; assign q = c + lg(d); endmodule

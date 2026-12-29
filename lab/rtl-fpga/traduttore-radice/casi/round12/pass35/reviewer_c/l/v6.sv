@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y); function automatic [3:0] f(input [3:0] x); f = 0; for (int i=0; i<4; i++) begin if (x[i]) return i; end return 9; endfunction always_ff @(posedge clk) y <= f(a) + f(y); endmodule

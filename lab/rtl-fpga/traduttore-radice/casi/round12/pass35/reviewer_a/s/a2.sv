@@ -1,0 +1,1 @@
+module t(input [7:0] a, b, c, d, input [1:0] i, output [7:0] y); wire [7:0] p [3:0]; wire [7:0] q [0:3]; assign p[0]=a; assign p[1]=b; assign p[2]=c; assign p[3]=d; assign q=p; assign y=q[i]; endmodule

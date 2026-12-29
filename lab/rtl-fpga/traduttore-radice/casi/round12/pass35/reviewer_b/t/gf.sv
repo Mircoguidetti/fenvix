@@ -1,0 +1,1 @@
+module gf(input logic clk, input logic [127:0] a, h, input logic v, output logic [127:0] y); logic [127:0] z, w; always_comb begin z = '0; w = h; for (int i = 127; i >= 0; i--) begin if (a[i] ^ y[i]) z ^= w; w = w[0] ? (w >> 1) ^ {8'he1, 120'b0} : w >> 1; end end always_ff @(posedge clk) if (v) y <= z; endmodule

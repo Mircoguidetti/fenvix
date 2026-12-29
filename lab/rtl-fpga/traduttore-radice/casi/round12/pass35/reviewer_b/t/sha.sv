@@ -1,0 +1,5 @@
+module sha(input logic clk, st, input logic [511:0] m, output logic [255:0] h, output logic done);
+function automatic logic [31:0] rr(logic [31:0] x, int n); return (x >> n) | (x << (32 - n)); endfunction
+logic [31:0] w [16]; logic [31:0] a, b, c, d, e, f, g, hh, t1, t2, nw; logic [6:0] n;
+always_comb begin nw = w[0] + (rr(w[1],7) ^ rr(w[1],18) ^ (w[1] >> 3)) + w[9] + (rr(w[14],17) ^ rr(w[14],19) ^ (w[14] >> 10)); t1 = hh + (rr(e,6)^rr(e,11)^rr(e,25)) + ((e&f)^(~e&g)) + 32'h428a2f98 * (n + 1) + w[0]; t2 = (rr(a,2)^rr(a,13)^rr(a,22)) + ((a&b)^(a&c)^(b&c)); end
+always_ff @(posedge clk) if (st) begin for (int i = 0; i < 16; i++) w[i] <= m[511 - 32*i -: 32]; {a,b,c,d,e,f,g,hh} <= {8{32'h6a09e667}}; n <= 0; done <= 0; end else if (n < 64) begin for (int i = 0; i < 15; i++) w[i] <= w[i+1]; w[15] <= nw; {hh,g,f,e,d,c,b,a} <= {g,f,e,d+t1,c,b,a,t1+t2}; n <= n + 1; end else if (!done) begin h <= {a,b,c,d,e,f,g,hh}; done <= 1; end endmodule

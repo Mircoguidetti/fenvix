@@ -115,6 +115,7 @@ class Members:
     def members(path):
         """[(name, how to reach it)] of the variables of a class; some of them are inside structs"""
         with open(path) as h: lines = h.read().split("\n")
+        lines = lines[next((k for k, l in enumerate(lines) if re.match(rf"class .*\b{re.escape(os.path.basename(path)[:-2])} final", l)), 0):]   # before it there are the types of the structs of the circuit
         open_, out = [], []
         for l in lines:
             if re.match(r"\s+(?:struct|union) .*\{$|\s+(?:struct|union) \{$", l): open_.append(len(out)); continue
@@ -296,7 +297,7 @@ class Aims:
 
     def __init__(self, fnx, limit=20000, steps=1_000_000):
         """limit: how many scenes, and how many sides of a choice; steps: how many nodes are looked at in all, a part of them for each kind of question, so that none is left without"""
-        self.fnx, self.limit, self.left, self.sides, self.salt, self.cones, self.systems, self.orders = fnx, limit, 0, collections.deque(), 0, {}, {}, {}; self.leaves = {**{i: n for i, n, _ in fnx.ingressi}, **{i: i for i in fnx.regs}}
+        self.fnx, self.limit, self.left, self.sides, self.salt, self.cones, self.systems, self.orders = fnx, limit, 0, collections.deque(), 0, {}, {}, {}; self.leaves = {**{i: n for i, n, _ in fnx.ingressi}, **{i: i for i in fnx.regs}}; self.order = {i: k for k, i in enumerate(fnx.nodi)}
         self.seen, self.scenes, self.out = set(), [], collections.defaultdict(set); asked = [i for i, (op, _, _, _) in fnx.nodi.items() if op in COMPARISONS]
         for n, i in enumerate(asked): self.steps = steps * 4 // 10 // len(asked) if len(asked) * self.STEPS * 10 > steps * 4 else 10 * self.STEPS; self.limits(n, i)
         self.steps = steps * 3 // 10; self.solve(); self.follow(); self.steps = steps * 3 // 10
@@ -366,7 +367,7 @@ class Aims:
                 x = todo.pop()
                 if x in self.leaves or self.fnx.nodi[x][0] == "memr": leaves.add(x)
                 elif x not in nodes: nodes.add(x); todo += self.fnx.nodi[x][2]
-            self.cones[i] = None if todo else (sorted(nodes), sorted(leaves))   # the numbers of the nodes go up from what makes them
+            self.cones[i] = None if todo else (sorted(nodes, key=self.order.__getitem__), sorted(leaves))
         return self.cones[i]
 
     def forward(self, i, found, chance):
@@ -537,7 +538,7 @@ class Aims:
     def solve(self, cost=600_000):
         """for the equalities that `aim` does not reach, when they are sums without carries of the bits of the leaves, as the remainder of a CRC: a system of equations. cost: how many operations it may take in all"""
         from ops import OPS
-        fnx = self.fnx; order = {i: k for k, i in enumerate(fnx.nodi)}
+        fnx, order = self.fnx, self.order
         for i, (op, _, args, _) in sorted(fnx.nodi.items(), key=lambda x: x[1][0] not in ("eq", "ne")):   # the others, where the two sides are equal, if there is still time
             if op not in COMPARISONS or fnx.larghezze[args[0]] < 5: continue
             cone, leaves, todo = set(), set(), [*args]
@@ -782,7 +783,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
         t = i.tick_reale()
         if scenes: x = given(k)
         if scatter and k and (not scenes or scenes[k][1]):   # the circuit goes on from a state chosen at random, with the clocks still where the last tick has left them
-            if scenes: ref.send(**x)   # the scene is at rest: nothing starts because these inputs have changed
+            if scenes: ref.send(**{**x, **{w[1]: v for w, v in scenes[k][0].items() if w[0] == "old"}})   # the scene is at rest: nothing starts because these inputs have changed. One of proof.py says also what they were worth before
             old = ref.read_state(); held = net.held(ours.everything(old), ref.now, t); new = {}; scene, exact = ({}, scenes[k][0]) if scenes else (ref.aims.scene(seed, k), {})   # the one that the inputs have
             for v, (_, _, words, w) in zip(ref.state, ref.layout.fields):
                 r = random.Random(f"{seed} {k} {net.names[v]}"); leaf = [("mem", ref.net.memory_ids[v])] * words if v in ref.net.memory_ids else [ref.net.state_ids.get((v, j)) for j in range(words)]   # as the aims call them: `net` may be another translation, with other numbers. The same values for every model that has this variable

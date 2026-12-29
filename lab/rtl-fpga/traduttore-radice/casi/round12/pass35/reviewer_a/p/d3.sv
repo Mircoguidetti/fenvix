@@ -1,0 +1,1 @@
+module t(input [31:0] a, input [2:0] p, input c, output reg [7:0] y, output [7:0] z); reg [31:0] v; always_comb begin v[15:0]=a[15:0]; if (c) v[7:0]=a[31:24]; y=v[p+:8]; v[8+p]=c; end always_comb v[31:16]=v[15:0]^a[31:16]; assign z=v[16+p+:8]; endmodule

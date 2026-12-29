@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] i, input [2:0] j, input [7:0] d, input [7:0] e, input w, input v, output [7:0] q); reg [7:0] m [0:7]; always @(posedge clk) begin if(w) m[i]<=d; if(v) m[j][3:0]<=e[3:0]; end assign q=m[i^j]; endmodule

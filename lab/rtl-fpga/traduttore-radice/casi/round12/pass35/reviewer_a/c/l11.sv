@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] n, input [31:0] v, output reg [31:0] q); genvar i; generate for(i=1;i<=4;i=i+1) begin:g localparam LO=(i-1)*8; always @(posedge clk) q[LO+:8]<=v[(i-1+n)%4*8+:8]; end endgenerate endmodule

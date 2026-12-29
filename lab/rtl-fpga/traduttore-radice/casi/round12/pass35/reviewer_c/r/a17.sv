@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output [3:0] y); wire [3:0] n1, n2; nand (n1[0], a[0], a[1]); assign n1[3:1] = ~a[3:1]; assign n2 = {n1[0], n1[3:1]}; tran (y[0], n2[0]); assign y[3:1] = n2[3:1]; endmodule

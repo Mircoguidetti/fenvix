@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] a, input en, input d, output y); reg [3:0] g [0:3]; reg x; reg l; wire o=g[a]==4'd3; always @(posedge clk) g[a]<={3'b1,en}; always @(posedge clk) x=d; always_latch if (o) l=x; assign y=l; endmodule

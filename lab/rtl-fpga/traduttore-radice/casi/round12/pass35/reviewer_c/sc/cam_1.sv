@@ -1,0 +1,1 @@
+module t(input clk, input we, input [$clog2(256)-1:0] wa, input [15:0] tag, output logic hit, output logic [$clog2(256)-1:0] idx); logic [15:0] m[256]; logic [255:0] v; always_ff @(posedge clk) if (we) begin m[wa] <= tag; v[wa] <= 1; end always_comb begin hit = 0; idx = 0; for (int i=0;i<256;i++) if (v[i] && m[i] == tag) begin hit = 1; idx = i; end end endmodule

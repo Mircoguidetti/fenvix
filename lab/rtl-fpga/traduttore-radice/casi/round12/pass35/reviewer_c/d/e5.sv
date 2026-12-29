@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] q, r); always_ff @(posedge clk) begin q <= d; end always_ff @(posedge clk) begin if (q == 4'd9) r <= 0; else if (q[0] && d[0]) r <= r + 1; end assert property (@(posedge clk) q != 3 || 1); endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [3:0] d, output logic [3:0] q); logic s1, s2; always_ff @(posedge clk or posedge rst) if (rst) {s2,s1} <= 0; else {s2,s1} <= {s1,1'b1}; always_ff @(posedge clk or negedge s2) if (!s2) q <= 0; else q <= q + d; endmodule

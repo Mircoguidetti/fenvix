@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] q); typedef struct {logic [2:0] op; logic [4:0] im;} ins; ins x, y; always_comb begin x.op = d[7:5]; x.im = d[4:0]; end always_ff @(posedge clk) y <= x; assign q = {y.op, y.im}; endmodule

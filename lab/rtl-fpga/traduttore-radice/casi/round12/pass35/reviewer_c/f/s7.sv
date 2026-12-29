@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] i, j, output logic [3:0] y); logic [3:0] r; function [3:0] f(input [3:0] x); f = x ^ r; endfunction wire [3:0] w = f(a); always @(posedge clk) begin r = a + r; y <= w; end endmodule

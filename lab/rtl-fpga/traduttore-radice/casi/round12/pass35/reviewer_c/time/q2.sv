@@ -1,0 +1,1 @@
+module t(input clk, input [127:0][3:0] bin_, output logic [15:0][7:0] cnt); always_comb begin cnt = '0; for (int i=0; i<128; i++) cnt[bin_[i]] = cnt[bin_[i]] + 1; end endmodule

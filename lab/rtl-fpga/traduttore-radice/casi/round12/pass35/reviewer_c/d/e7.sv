@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] q); typedef struct packed {logic [2:0] op; logic signed [4:0] im;} ins; typedef union packed {ins i; logic [7:0] raw;} u; u x; assign x.raw = d; always_ff @(posedge clk) q <= x.i.op == 3 ? 8'(x.i.im) : q + x.i.im; endmodule

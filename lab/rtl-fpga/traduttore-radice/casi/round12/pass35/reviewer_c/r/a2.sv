@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y); logic [3:0] mem [0:3]; logic [1:0] p; always @(posedge clk) p <= p + 1; always @* begin y = mem[p]; if (a[0]) y = mem[p ^ 2'd1]; end always @(posedge clk) if (a[1]) mem[p] <= a; else if (a[2]) mem[p] <= mem[p + 2'd1]; endmodule

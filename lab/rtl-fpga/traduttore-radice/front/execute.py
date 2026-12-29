@@ -361,10 +361,12 @@ class Runner:
         elif var not in self.halfway and any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var], self.clean.setdefault(var, set()))):
             if self.settled and (x := self.settled(var, st.now[var])) is not None: st.now[var] = x
             else: self.halfway.add(var)
-        if self.logic and var in self.halfway and var not in self.partly and (var not in st.now or any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var]))):   # only some of its bits are written
+        if self.logic and var in self.halfway and var not in self.partly and (id(n) not in self.pieces or id(n) in self.found) and (var not in st.now or self.g.touches(st.now[var], self.own(var), self.touched.setdefault(var, {}))):   # only some of its bits are written
             if id(n) not in self.pieces: self.partly.add(var)
-            elif found := self.found.pop(id(n), None): self.read_parts.append((var, *found))
+            else: self.read_parts.append((var, *self.found.pop(id(n))))
         return self.value(st, var)
+
+    def own(self, var): return lambda i: self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var   # a leaf that is what var had before the process
 
     def seen(self, var):
         self.reads.add(var)
@@ -478,7 +480,7 @@ class Runner:
         """the process has already written the bits of the variable n from `low` to `end`: `rq[2][p]`, when it has written only rq[2]"""
         now = st.now.get(self.variable(n)) if n["type"] == "VARREF" else None; g = self.g
         if now is None or not low < end <= g.width(now): return False
-        part = g.extract(now, low, end - low); found = not any(g.nodes[i][0] == "ref" and g.nodes[i][3][0] == self.variable(n) for i in g.support(part))
+        var = self.variable(n); part = g.extract(now, low, end - low); found = not g.touches(part, self.own(var), self.touched.setdefault(var, {}))
         if found: self.found[id(n)] = (low, part)
         return found
 
@@ -490,7 +492,7 @@ class Runner:
         """the same as `read` does for a whole variable, for the bits that are read: the others may still have to be written"""
         g, now = self.g, st.now[var]; w = min(w, g.width(now) - low)
         if w <= 0 or low == 0 and w == g.width(now) or g.value(now) is not None: return
-        part = g.extract(now, low, w); mine = lambda i: g.nodes[i][0] == "ref" and g.nodes[i][3][0] == var   # noqa: E731
+        part = g.extract(now, low, w); mine = self.own(var)
         if not mine(part) and g.touches(part, mine, self.touched.setdefault(var, {})) and (x := self.settled(var, part, low)) is not None: st.now[var] = g.insert(now, x, low)
 
     def first_match(self, n, st):
@@ -720,9 +722,9 @@ class Runner:
             if not later and var in st.now: self.rewritten.add(var)
             if s.dims: raise Stop(f"{place(n)}: whole array {n['name']} written at once")
             old = (st.later if later else st.now).get(var)
-            if old is not None and later and (at is None or g.value(at) is not None):
-                first = g.value(at) if at is not None else 0; size = min(g.width(value), s.width - first)
-                if size > 0 and g.extract(old, first, size) != g.extract(self.before(var, later), first, size): self.rewritten_later.add(var)
+            if old is not None and later:
+                first, end = (g.lowest(at), min(g.highest(at) + g.width(value), s.width)) if at is not None else (0, s.width)   # a position that changes may be any of them
+                if first < end and g.extract(old, first, end - first) != g.extract(self.before(var, later), first, end - first): self.rewritten_later.add(var)
             if old is None: old = self.before(var, later) if at is not None or not isinstance(var, Local) else value
             if at is None: new, known = value, True
             else: new, low, known = g.insert_at(old, value, at), g.value(at) or 0, g.value(at) is not None
@@ -752,6 +754,7 @@ class Runner:
             seen = self.spots.setdefault(var, set())
             if not later and var in log and var not in self.rewritten and (v is None or v in seen or None in seen) and any(v is None or g.value(x.address) in (v, None) for x in log[var]): self.rewritten.add(var)
             if not later: seen.add(v)
+            if later and any(v is None or g.value(x.address) in (v, None) for x in log.get(var, ())): self.rewritten_later.add(var)
             if later and self.loops: self.unordered.add(var)
             for _, where in self.loops if later and v is not None and all(x["bitp"][0]["type"] == "CONST" for x in walk(n) if x["type"] == "ARRAYSEL") else (): self.turning[where][1].add(var)   # with constant indexes, in the source, a small array is many plain variables for Verilator; otherwise the writes wait in a queue (`chooseScheme` in V3Delayed.cpp)
             if at is not None and g.value(at) is None:   # a position that is not constant: the whole element is written

@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic o); logic [3:0] s; always_ff @(posedge clk) unique case (1'b1) d[0]: s <= {s[2:0], d[1]}; d[2]: s <= s + 1; default: s <= s; endcase assign o = ^s; endmodule

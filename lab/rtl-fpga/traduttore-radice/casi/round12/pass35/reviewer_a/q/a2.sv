@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] a, b, input [7:0] d, output reg q, output y); wire w [0:7]; genvar i; generate for(i=0;i<8;i++) assign w[i]=d[i]^a[0]; endgenerate always @(posedge clk) if (w[a] && a<3 && a>5) q<=w[b]; else if (a[1] & ~a[1]) q<=0; else q<=w[a]; assign y = w[a] < w[a]; endmodule

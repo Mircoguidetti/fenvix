@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] p, output logic y, output logic [2:0][3:0] z); logic [2:0][3:0] rq; always @* begin rq[2] = a; y = rq[2][p]; for (int i=0;i<4;i++) if (p==i) rq[2][i] = ~a[0]; end assign rq[1:0] = {a,a}; assign z = rq; endmodule

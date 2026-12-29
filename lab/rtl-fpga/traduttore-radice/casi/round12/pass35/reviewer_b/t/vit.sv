@@ -1,0 +1,5 @@
+module vit(input logic clk, rst, v, input logic [2:0] s0, s1, output logic o, output logic [7:0] best); logic [7:0] pm [64], nm [64]; logic [63:0] d; logic [63:0] tb [32]; logic [5:0] st, bi; 
+function automatic logic [3:0] bm(input logic [5:0] s, input logic b, input logic [2:0] x, y); logic [6:0] f; f = {b, s}; bm = (^(f & 7'o171) ? 4'd7 - x : x) + (^(f & 7'o133) ? 4'd7 - y : y); endfunction
+always_comb begin for (int s = 0; s < 64; s++) begin automatic logic [5:0] p0 = {s[4:0], 1'b0}, p1 = {s[4:0], 1'b1}; automatic logic [7:0] a = pm[p0] + bm(p0, s[5], s0, s1), b = pm[p1] + bm(p1, s[5], s0, s1); d[s] = $signed(a - b) > 0; nm[s] = d[s] ? b : a; end best = nm[0]; bi = 0; for (int s = 1; s < 64; s++) if ($signed(nm[s] - best) < 0) begin best = nm[s]; bi = s; end end
+always_comb begin st = bi; for (int t = 0; t < 32; t++) st = {st[4:0], tb[t][st]}; o = st[5]; end
+always_ff @(posedge clk) if (rst) begin for (int s = 0; s < 64; s++) pm[s] <= s == 0 ? 0 : 32; for (int t = 0; t < 32; t++) tb[t] <= 0; end else if (v) begin pm <= nm; tb[0] <= d; for (int t = 1; t < 32; t++) tb[t] <= tb[t-1]; end endmodule

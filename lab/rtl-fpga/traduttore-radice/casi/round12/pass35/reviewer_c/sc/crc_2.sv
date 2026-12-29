@@ -1,0 +1,1 @@
+module t(input clk, input [511:0] d, output logic [31:0] c); logic [31:0] x; always_comb begin x = c; for (int i=0;i<512;i++) x = (x << 1) ^ ((x[31] ^ d[i]) ? 32'h04C11DB7 : 0); end always_ff @(posedge clk) c <= x; endmodule

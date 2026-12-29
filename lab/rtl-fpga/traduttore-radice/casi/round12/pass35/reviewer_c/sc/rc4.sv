@@ -1,0 +1,1 @@
+module t(input clk, input [127:0] key, output logic [255:0][7:0] s); logic [255:0][7:0] x; logic [7:0] j, w; always_comb begin for (int i=0;i<256;i++) x[i] = i; j = 0; for (int i=0;i<256;i++) begin j = j + x[i] + key[(i%16)*8 +: 8]; w = x[i]; x[i] = x[j]; x[j] = w; end end always_ff @(posedge clk) s <= x; endmodule

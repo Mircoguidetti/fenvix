@@ -1,0 +1,1 @@
+module t #(parameter N=4, W=8)(input clk, input [1:0] n, input [N*W-1:0] v, output reg [W-1:0] q); function automatic [W-1:0] pick(input [N*W-1:0] a, input int j); pick=a[j*W+:W]; endfunction always @(posedge clk) q<=pick(v,n); endmodule

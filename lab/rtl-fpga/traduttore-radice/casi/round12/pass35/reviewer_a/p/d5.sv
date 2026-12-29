@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, input [2:0] p, input c, output reg [7:0] y, output reg z); reg [3:0][7:0] v; always @(posedge clk) begin v[0]=a[7:0]; if (c) v[1]=v[0]; z<=v[0][p]^v[1][p]; v[2]=v[1]; v[1]=~v[0]; y<=v[2]+v[1][p]; end always @(posedge clk) v[3]=a[31:24]; endmodule

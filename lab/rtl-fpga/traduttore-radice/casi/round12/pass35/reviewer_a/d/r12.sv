@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, output reg [15:0] q); function automatic [15:0] rev(input [15:0] x); for(int i=0;i<16;i++) rev[i]=x[15-i]; endfunction function automatic [7:0] crc(input [7:0] c,input [15:0] d); crc=c; for(int i=15;i>=0;i--) crc=(crc<<1)^((crc[7]^d[i])?8'h07:8'h0); endfunction always @(posedge clk) q<=rev(a)^{8'h0,crc(q[7:0],a)}; endmodule

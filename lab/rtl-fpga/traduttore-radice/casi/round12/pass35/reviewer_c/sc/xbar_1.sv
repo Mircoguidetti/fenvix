@@ -1,0 +1,1 @@
+module t(input clk, input [31:0][31:0] d, input [31:0][$clog2(32)-1:0] s, input [31:0] v, output logic [31:0][31:0] q); logic [31:0][31:0] x; always_comb begin x = '0; for (int i=0;i<32;i++) if (v[i]) x[s[i]] = x[s[i]] | d[i]; end always_ff @(posedge clk) q <= x; endmodule

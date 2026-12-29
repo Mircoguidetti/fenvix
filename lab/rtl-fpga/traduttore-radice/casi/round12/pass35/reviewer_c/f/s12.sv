@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] i, j, output logic [3:0] y); logic [3:0] r; wire [3:0] w = r + 1; always @(posedge clk) begin for (int k=0;k<3;k++) begin r = r + a; y[k] <= w[k]; end end endmodule

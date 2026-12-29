@@ -1,0 +1,1 @@
+module t(input clk, input en, input [3:0] a, output reg [7:0] q, output z); reg [15:0] r; always @(posedge clk) begin r[3:0]<=a; r[11:8]<=r[3:0]+1; if (r > 16'h0903) q<=q+1; if (r[11:0]==12'h50a) q<=0; end assign z = r[12:3] < 10'h11; endmodule

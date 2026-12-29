@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y); logic [3:0] m [0:15]; initial begin m = '{default: 4'd3}; m[2] = 7; end always @(posedge clk) begin m[a] <= y; y <= m[a ^ 4'd1]; end endmodule

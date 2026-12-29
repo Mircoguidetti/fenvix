@@ -1,0 +1,1 @@
+module t(input clk, input rst_n, input [3:0] a, output logic [3:0] y); wire r = !rst_n; logic [3:0] n; always @(posedge clk or posedge r) if (r) y <= 0; else y <= n; always_comb n = r ? 5 : y + a; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input signed [70:0] a, input signed [70:0] b, input [6:0] s, output reg signed [70:0] q, output reg [141:0] p, output reg c, output reg [70:0] m); always @(posedge clk) begin q<=(b==0)?a:a/b; m<=(b==0)?0:a%b; p<=a*b; c<=(a>>>s)<b; end endmodule

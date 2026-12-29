@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] q); wire [7:0] n; genvar i; generate for (i=0;i<8;i=i+1) begin : g if (i==0) assign n[i] = ~q[i]; else begin wire c = &q[i-1:0]; assign n[i] = q[i] ^ c; end end endgenerate always_ff @(posedge clk) q <= d == 8'hAA ? 0 : n; endmodule

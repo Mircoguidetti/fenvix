@@ -1,0 +1,1 @@
+module t(input clk, input [1023:0] d, input [9:0] tap, output logic [1023:0] q); logic [1023:0] x; always_comb begin for (int i=0;i<1024;i++) x[i] = d[i] ^ (i > 57 ? x[i-58] ^ x[i-39] : q[966+i]); end always_ff @(posedge clk) q <= x; endmodule

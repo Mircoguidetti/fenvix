@@ -9,7 +9,7 @@ import operator
 import re
 
 from graph import ones
-from position import falls, number, path_of, written_as
+from position import ENOUGH, falls, number, path_of, written_as
 from tree import Shape, place, preprocessed, walk
 
 SELECTS = {"SELBIT", "SELEXTRACT", "SELPLUS", "SELMINUS"}
@@ -109,6 +109,7 @@ def against(t, alone=False, shown=3):
     low = any(n["type"] in SELECTS for n in every) or any(x["type"] in SELECTS for n in alone_ for x in walk(n))
     if low or inner or turned or chosen or powers or counts or given or past or lists or itself or through or history or streams or sums or summed or asked or raised: cuts(t)
     if low: turned_wide(t, every, note)
+    if itself_inside(t): note("a module that has itself inside and that is the top of the circuit: Verilator leaves out the instances that it has inside, and here they are not there either; for the standard they are", next((n for n in every if n["type"] == "MODULE" and t.source[1] in (n["name"], n.get("origName"))), {}))
     if asked: apart(t, asked, there, note)
     repeated(t, there, note)
     if any(n["type"] in ("EQWILD", "NEQWILD", "INSIDE") for n in every): cuts(t); wild(t, note)
@@ -1742,37 +1743,60 @@ def untyped(x):
     return all(d["type"] == "BASICDTYPE" and d.get("keyword") == "LOGIC_IMPLICIT" and not d.get("rangep") for d in x.get("childDTypep", []))
 
 
+def itself_inside(t):
+    """the module at the top has an instance of itself inside (`rec #(N/2) u(...)`): Verilator has already left it out of its first tree"""
+    if not t.source: return False
+    for path in t.source[0]:
+        with open(path, errors="replace") as h: text = re.sub(r"//[^\n]*|/\*.*?\*/|\"[^\"\n]*\"", " ", h.read(), flags=re.S) if path.endswith((".v", ".sv")) else ""
+        for body in re.findall(rf"\bmodule\s+(?:automatic\s+|static\s+)?{re.escape(t.source[1])}\b(.*?)\bendmodule\b", text, re.S):
+            if re.search(rf"(?:^|[;:)]|\bbegin|\belse|\bgenerate)\s*{re.escape(t.source[1])}\b\s*(?:#\s*\(|\w+\s*\()", body): return True
+    return False
+
+
 def hidden(p, at, calls=("FUNCREF", "TASKREF")):
     """process p calls a function (or a task: calls) that reads a variable of the module, or some of its bits, that p itself does not read"""
     own, seen, todo, local, read, written = {}, set(), [(x.get("taskp"), x.get("dotted", "")) for x in walk(p) if x["type"] in calls], set(), {}, set()
-    for x, bits in pieces(p):
+    for x, bits in pieces(p, at):
         if x.get("access") != "WR": own.setdefault(who(x), set()).add(bits)
         if x.get("access") in ("WR", "RW"): written.add(who(x))
     while todo:
         f, where = todo.pop()
         if f not in at or (f, where) in seen: continue
         seen.add((f, where)); local |= {x["addr"] for x in walk(at[f]) if x["type"] == "VAR"}; todo += [(x.get("taskp"), who(x, where)[1]) for x in walk(at[f]) if x["type"] in ("FUNCREF", "TASKREF")]
-        for x, bits in pieces(at[f]):
+        for x, bits in pieces(at[f], at):
             if x.get("access") != "WR": read.setdefault(who(x, where), set()).add(bits)
 
     def covered(v, bits):
-        """p reads all of them, as far as anybody can see"""
-        there = own.get(v, ()); return v in written or any(x is None or x == "?" or bits not in (None, "?") and x[0] == bits[0] and x[1] <= bits[1] and bits[2] <= x[2] for x in there)
+        """p reads all of them, in one piece or in more of them side by side"""
+        there = own.get(v, ()); last = bits[-1:]; beside = [x[-1] for x in there if last and len(x) == len(bits) and x[:-1] == bits[:-1] and x[-1][0] == last[0][0] != "?"]
+        if v in written or any(x[:-1] == bits[:len(x) - 1] and (not x or len(x) <= len(bits) and (x[-1] == bits[len(x) - 1] or x[-1][0] == bits[len(x) - 1][0] != "?" and x[-1][1] <= bits[len(x) - 1][1] and bits[len(x) - 1][2] <= x[-1][2])) for x in there): return True
+        return bool(beside) and last[0][2] - last[0][1] < LARGE and {*range(last[0][1], last[0][2] + 1)} <= {k for _, low, high in beside for k in range(max(low, last[0][1]), min(high, last[0][2]) + 1)}
     return any(v[0] not in local and not fixed(at.get(v[0], {})) and not covered(v, bits) for v, found in read.items() for bits in found)
 
 
-def pieces(n):
-    """[(a VARREF inside of n, what is taken of it: None for all of it, (field or "", lowest, highest number) where they are written as numbers, "?" for a place that is worked out)]"""
-    out, todo = [], [(n, None)]
+LARGE = 1 << 16   # bits looked at one by one
+
+
+def pieces(n, at):
+    """[(a VARREF inside of n, what is taken of it)], from the selection next to the variable to the last one: (field or "", lowest, highest number), or ("?", what is written there) for a place that changes"""
+    out, todo = [], [(n, ())]
     while todo:
-        x, bits = todo.pop(); op, inside = x["type"], (x.get("fromp") or [None])[0]
-        if op in ("VARREF", "VARXREF"): out.append((x, bits)); continue
-        if inside and op in (*SELECTS, "MEMBERSEL"):   # the one that is next to the variable counts
-            a, b = [*(number(x[k][0]) for k in (("leftp", "rightp") if op == "SELEXTRACT" else ("bitp", "widthp") if op in ("SELPLUS", "SELMINUS") else ("bitp",) if op == "SELBIT" else ())), 0, 0][:2]
-            here = (x.get("name", ""), 0, 0) if op == "MEMBERSEL" else "?" if None in (a, b) else ("", min(a, b), max(a, b)) if op == "SELEXTRACT" else ("", a, a + b - 1) if op == "SELPLUS" else ("", a - b + 1, a) if op == "SELMINUS" else ("", a, a)
-            todo.append((inside, here)); todo += [(y, None) for k, v in x.items() if k != "fromp" and isinstance(v, list) for y in v if isinstance(y, dict) and "type" in y]
-        else: todo += [(y, None) for y in parts(x)]
+        x, taken = todo.pop(); op, inside = x["type"], (x.get("fromp") or [None])[0]
+        if op in ("VARREF", "VARXREF"): out.append((x, taken)); continue
+        if inside and op in (*SELECTS, "MEMBERSEL"):
+            places = [x[k][0] for k in (("leftp", "rightp") if op == "SELEXTRACT" else ("bitp", "widthp") if op in ("SELPLUS", "SELMINUS") else ("bitp",) if op == "SELBIT" else ())]; a, b = [*(settled(y, at) for y in places), 0, 0][:2]
+            here = (x.get("name", ""), 0, 0) if op == "MEMBERSEL" else ("?", op, *map(written_as, places)) if None in (a, b) else ("", min(a, b), max(a, b)) if op == "SELEXTRACT" else ("", a, a + b - 1) if op == "SELPLUS" else ("", a - b + 1, a) if op == "SELMINUS" else ("", a, a)
+            todo.append((inside, (here, *taken))); todo += [(y, ()) for k, v in x.items() if k != "fromp" and isinstance(v, list) for y in v if isinstance(y, dict) and "type" in y]
+        else: todo += [(y, ()) for y in parts(x)]
     return out
+
+
+def settled(n, at):
+    """the value of an index of the source made only of numbers and parameters, or None"""
+    if n["type"] in ("VARREF", "VARXREF"): v = at.get(n.get("varp"), {}); return settled(v["valuep"][0], at) if fixed(v) and v.get("valuep") else None
+    if n["type"] == "CONST" and (m := re.fullmatch(r"\?32\?sh([0-9a-f]+)", n.get("name", ""))): x = int(m[1], 16); return x - (x >> 31 << 32)
+    if n["type"] not in ("ADD", "SUB", "MUL"): return literal(n)
+    a, b = settled(n["lhsp"][0], at), settled(n["rhsp"][0], at); return None if None in (a, b) else a + b if n["type"] == "ADD" else a - b if n["type"] == "SUB" else a * b
 
 
 def who(x, where=""):
@@ -1925,7 +1949,7 @@ def arguments(t):
 def rounds(t):
     """t.turns = {id of a VARREF: (smallest, largest value)} for the variables that count the rounds of a loop (`for (int i = 0; i < N; i++)`), where they are read inside of it. In a function Verilator has already opened
     the loop when the tree is run, and nobody can see any more what the variable was worth"""
-    t.turns, t.loops = {}, {}   # loops: {id of the loop: (variable, its values one after the other)}
+    t.turns, t.loops, t.counted = {}, {}, {}   # loops: {id of the loop: (variable, its values one after the other)}; counted: as turns, with all the values
 
     def one(n): low, high = span(t, n, lambda *_: None); return low if low == high else None
     named = lambda n: n["varp"] if n["type"] == "VARREF" else None   # noqa: E731
@@ -1948,7 +1972,7 @@ def rounds(t):
                 if found is None: continue
                 if None not in (start, end): t.loops[id(loop)] = v, range(start, found[1] + 1 if step > 0 else found[0] - 1, step) if one_round(kind, start, end) else ()
                 for x in inside:
-                    if x.get("access") == "RD": t.turns[id(x)] = found
+                    if x.get("access") == "RD": t.turns[id(x)] = found; t.counted[id(x)] = range(start, found[1] + 1 if step > 0 else found[0] - 1, step) if None not in (start, end) else range(found[0], found[1] + 1)
 
 
 def one_round(kind, a, b):
@@ -1977,6 +2001,7 @@ def still(t, leaf=lambda *_: None):
             if left and y["addr"] not in kept: todo += left; continue
             todo.pop(); sets = {kept[i["addr"]] for i in inner}; read = join({r for r, _ in sets}) if y["type"] not in ("VARREF", "VARXREF") else None if y.get("varp") in moving and not w.at.get(y.get("varp"), {}).get("isParam") else named(y)
             deciding = [y["condp"][0]] if y["type"] == "COND" else decides(y)
+            if deciding and y["type"] != "COND" and read != frozenset(): read = kept[deciding[0]["addr"]][0]   # 0 / a is 0 also when a changes
             kept[y["addr"]] = read, join({c for _, c in sets} | ({frozenset(kept[i["addr"]][0] or frozenset() for i in deciding)} if deciding else set()))
         return kept[n["addr"]]
 
@@ -1988,7 +2013,7 @@ def still(t, leaf=lambda *_: None):
             x = n[k][0]; read = kept[x["addr"]][0]
             if not read or not all(steady(i) for i in read): continue
             low, high = span(w, x, leaf)
-            if low >= size if wanted == "size" else (low, high) in ((ones(size),) * 2, (-1, -1)) if wanted == "ones" else low == high == wanted: out.append(x)
+            if low >= size if wanted == "size" else (low, high) in ((ones(width(w, x)),) * 2, (-1, -1)) if wanted == "ones" else low == high == wanted: out.append(x)
         return out
 
     def steady(variable):
@@ -2063,6 +2088,7 @@ def still(t, leaf=lambda *_: None):
 
 LEAVES = {"ADD": True, "SUB": False, "OR": True, "XOR": True, "SHIFTL": False, "SHIFTR": False}   # what gives back its first operand when the second one is 0, or also the other way round
 ABSORB = {"SHIFTL": [("rhsp", "size")], "SHIFTR": [("rhsp", "size")], **dict.fromkeys(("AND", "LOGAND", "MUL", "MULS"), [("lhsp", 0), ("rhsp", 0)]), **dict.fromkeys(("OR", "LOGOR"), [("lhsp", "ones"), ("rhsp", "ones")]),
+          **dict.fromkeys(("LTE", "GT"), [("lhsp", 0), ("rhsp", "ones")]), **dict.fromkeys(("GTE", "LT"), [("lhsp", "ones"), ("rhsp", 0)]),   # 0 <= a
           **dict.fromkeys(("DIV", "DIVS"), [("lhsp", 0)]), **dict.fromkeys(("MODDIV", "MODDIVS"), [("lhsp", 0), ("rhsp", 1)])}   # {operation: [(operand, what it has to be worth)]}: then the other operand does not matter
 BIT_COMPARED = {"EQ", "NEQ", "LT", "LTE", "GT", "GTE", "EQCASE", "NEQCASE"}
 
@@ -2227,19 +2253,24 @@ PART_BELOW = "some bits of a vector that does not begin at 0 or that goes up, pa
 def fallen(t):
     """[(selection, what `position.falls` says)] for the selections of the tree of the pass `width` whose position Verilator has worked out from an index; t.fell: {id of each node that makes such a position: the same}"""
     if t.falls is None:
-        cuts(t); t.falls, t.fell, kept, sources = [], {}, {}, {}
-        for n in walk(t.written()):
-            if n["type"] in ("SELBIT", "SELPLUS", "SELMINUS") and n.get("bitp"): sources.setdefault(n["loc"], []).append(n)
-        for x in alive(t.wide, t.wide.root):
-            if x["type"] not in ("SEL", "ARRAYSEL") or not (there := sources.get(x["loc"])): continue
-            k = x["bitp"][0] if x["type"] == "ARRAYSEL" else x["lsbp"][0]
-            if k["type"] == "CONST": continue
-            key = x["type"], x["loc"], written_as(k), x["fromp"][0].get("dtypep"), x.get("dtypep")
-            if key not in kept: kept[key] = found = falls(t.wide, positive, x, there[0], moved)
-            elif (found := kept[key]) is not None: found = found[0], found[1] and path_of(k)
-            if found is None: continue
-            t.falls.append((x, found[0]))
-            for n in found[1]: t.fell[id(n)] = found[0]
+        cuts(t); t.falls, t.fell, kept, sources, budget = [], {}, {}, {}, [ENOUGH]; modules = lambda root: [m for v in root.values() if isinstance(v, list) for m in v if isinstance(m, dict)]   # noqa: E731
+        numbers = {m.get("name"): {x["name"]: number(x["valuep"][0]) for x in m.get("stmtsp", []) if x["type"] == "VAR" and x.get("isParam") and x.get("valuep") and number(x["valuep"][0]) is not None} for m in modules(t.wide.root)}
+        for m, n in ((m, n) for m in modules(t.written()) for n in walk(m)):
+            if n["type"] in ("SELBIT", "SELPLUS", "SELMINUS") and n.get("bitp"): sources.setdefault((m.get("name"), n["loc"]), []).append(n)
+        for m in modules(t.wide.root):
+            taken = [x for x in walk(m) if x["type"] in ("SEL", "ARRAYSEL")]; cut_ = {id(y) for x in taken for y in path_of(x["bitp"][0] if x["type"] == "ARRAYSEL" else x["lsbp"][0]) if y["loc"] == x["loc"]}   # Verilator's own cuts of a position
+            taken = [x for x in taken if id(x) not in cut_]; copies, seen = collections.Counter(x["loc"] for x in taken), collections.Counter(); living = {id(x) for x in alive(t.wide, m)}
+            for x in taken:
+                if not (there := sources.get((m.get("name"), x["loc"]))): continue
+                turn = seen[x["loc"]]; seen[x["loc"]] += 1; k = x["bitp"][0] if x["type"] == "ARRAYSEL" else x["lsbp"][0]
+                if k["type"] == "CONST" or id(x) not in living: continue
+                there = there[turn:turn + 1] if len(there) == copies[x["loc"]] else list({written_as(y): y for y in there}.values())   # each round of a `generate for` has its own numbers
+                key = x["type"], x["loc"], written_as(k), x["fromp"][0].get("dtypep"), x.get("dtypep"), written_as(there[0]) if len(there) == 1 else None
+                if key not in kept: kept[key] = found = next((y for y in (falls(t.wide, positive, x, y, moved, numbers.get(m.get("name"), {}), budget, len(there) == 1) for y in there) if y is not None), None)
+                elif (found := kept[key]) is not None: found = found[0], found[1] and path_of(k)
+                if found is None: continue
+                t.falls.append((x, found[0]))
+                for n in found[1]: t.fell[id(n)] = found[0]
     return t.falls
 
 
@@ -2309,8 +2340,11 @@ def span(t, n, leaf):
         d = t.at.get(n.get("varp"), {}); given = (d.get("valuep") or [{}])[0] if d.get("isParam") else {}
         return span(t, given, leaf) if given.get("type") == "CONST" else leaf(n, w, signed) or (t.turns or {}).get(id(n), whole)
     if op == "ENUMITEMREF": given = (t.at.get(n.get("itemp"), {}).get("valuep") or [{}])[0]; return span(t, given, leaf) if given.get("type") == "CONST" else whole
-    if op == "REPLICATE" and number(n["countp"][0]) == 1:   # `{x, y}`: one time, and `$signed({x, y})`
-        low, high = span(t, n["srcp"][0], leaf); return (low, high) if not positive(t, n["srcp"][0]) and high <= whole[1] else whole
+    if op == "REPLICATE" and (many := number(n["countp"][0])):   # `{x, y}` is one time, and `$signed({x, y})`
+        low, high = span(t, n["srcp"][0], leaf); each = t.shape(n["srcp"][0]["dtypep"]).width
+        if low == high and many * each == w: x = sum((low & ones(each)) << each * k for k in range(many)); x -= x >> w - 1 << w if signed else 0; return x, x
+        if many > 1: return whole
+        return (low, high) if not positive(t, n["srcp"][0]) and high <= whole[1] else whole
     inside = [with_sign(t, n[k][0], span(t, n[k][0], leaf)) if k in ("lhsp", "rhsp") and op in WITH_SIGN else span(t, n[k][0], leaf) for k in ("condp", "lhsp", "rhsp", "fromp", "thenp", "elsep") if n.get(k)]; chosen = inside.pop(0) if n.get("condp") else (0, 1)
     if not inside: return whole
     a, b = inside[0][0], inside[0][1]; c, d = inside[1] if len(inside) > 1 else (0, 0); low, high = whole

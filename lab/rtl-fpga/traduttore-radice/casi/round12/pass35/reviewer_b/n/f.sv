@@ -1,0 +1,13 @@
+module f1(input logic clk, input logic [2:0] p, input logic d, output logic q); logic [8:1] v; always_ff @(posedge clk) begin v[p + 1] <= d; q <= v[4'(p) + 4'd1]; end endmodule
+module f2(input logic clk, input logic [3:0] p, input logic [7:0] d, output logic [7:0] q); logic [7:0] m [1:16]; always_ff @(posedge clk) begin m[p + 5'd1] <= d; q <= m[p + 1]; end endmodule
+module f3(input logic clk, input logic [3:0] p, input logic d, output logic q, output logic [1:0] y); logic [0:15] v; always_ff @(posedge clk) begin v[p] <= d; q <= v[15 - p]; y <= v[{p[3:1], 1'b0} +: 2]; end endmodule
+module f4(input logic clk, input logic [7:0] a, input logic [7:0] d, output logic [7:0] q); logic [7:0] m [0:15]; wire s = a >= 8'h40 && a < 8'h50; wire [7:0] o = a - 8'h40; always_ff @(posedge clk) if (s) begin m[o[3:0]] <= d; q <= m[a - 8'h40]; end endmodule
+module f5(input logic clk, input logic [1:0] p, input logic [7:0] d, output logic [31:0] w, output logic [7:0] q); logic [32:1] v; always_ff @(posedge clk) v[8*p + 1 +: 8] <= d; assign q = v[8*(p+1) -: 8]; assign w = v; endmodule
+module f6(input logic clk, input logic [2:0] n, input logic d, output logic [7:0] y); logic [7:0] v; always_ff @(posedge clk) if (n < 5) v[n + 2] <= d; else v[7 - n] <= ~d; assign y = v; endmodule
+module f7 #(parameter N = 4)(input logic clk, input logic [N:1] r, output logic [N:1] g); logic [N:0] c; assign c[0] = 1; for (genvar i = 1; i <= N; i++) begin assign g[i] = r[i] & c[i-1]; assign c[i] = c[i-1] & ~r[i]; end endmodule
+module f8(input logic clk, input logic signed [3:0] x, input logic [7:0] d, output logic [7:0] q); logic [7:0] m [-8:7]; always_ff @(posedge clk) begin m[x] <= d; q <= m[-1]; end endmodule
+module f9(input logic clk, input logic [2:0] i, input logic [7:0] d, output logic [7:0] q); logic [7:0] m [4:11]; always_ff @(posedge clk) begin m[i + 4] <= d; q <= m[4 + 32'(i)]; end endmodule
+module f10(input logic clk, input logic [2:0] i, input logic [7:0] d, output logic [7:0] q); logic [7:0] m [-3:4]; always_ff @(posedge clk) begin m[$signed({1'b0, i}) - 3] <= d; q <= m[int'(i) - 3]; end endmodule
+module f11(input logic clk, input logic [5:0] i, input logic [7:0] d, output logic [7:0] q); int k; logic [7:0] m [10:41]; always_comb k = 10 + i[4:0]; always_ff @(posedge clk) begin m[k] <= d; q <= m[k]; end endmodule
+module g1_s #(parameter I = 0)(input logic clk, d, input logic [3:0] p, output logic q); logic [3:0] v; always_ff @(posedge clk) case (I) 0: v[0] <= d; 1, 2: v[I] <= v[I-1] ^ d; default: v[3] <= p[I-1]; endcase assign q = v[I]; endmodule
+module g1(input logic clk, d, input logic [3:0] p, output logic [3:0] q); for (genvar i = 0; i < 4; i++) g1_s #(i) u(clk, d, p, q[i]); endmodule

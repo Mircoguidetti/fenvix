@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] v, input [31:0][5:0] rs, rd, pd, output logic [31:0][5:0] ps); logic [63:0][5:0] map, nx; always_comb begin nx = map; for (int i=0;i<32;i++) begin ps[i] = nx[rs[i]]; if (v[i]) nx[rd[i]] = pd[i]; end end always_ff @(posedge clk) map <= nx; endmodule

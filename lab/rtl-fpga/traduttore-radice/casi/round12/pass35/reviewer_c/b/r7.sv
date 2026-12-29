@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] p, output logic y, output logic [11:0] z); struct packed {logic [3:0] u; logic [7:0] v;} rq; always @* begin rq.u = a; y = rq.u[p]; rq.u[1:0] = p; end assign rq.v = {a,a}; assign z = rq; endmodule

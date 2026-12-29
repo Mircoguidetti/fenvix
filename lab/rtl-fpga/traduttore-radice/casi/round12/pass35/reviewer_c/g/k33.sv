@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, input en, output logic [3:0] y); localparam int T [0:3] = '{1,5,3,2}; localparam logic [1:0][3:0] V = '{4'd9, 4'd2}; always_ff @(posedge clk) if (en) y <= T[d[1:0]] + V[d[2]]; endmodule

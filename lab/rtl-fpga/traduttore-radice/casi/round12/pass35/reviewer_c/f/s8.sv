@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, input [1:0] i, j, output logic [3:0] y, z); logic [3:0] r; wire [3:0] w = r + 1; task tk; output [3:0] o; begin r = a; o = w; end endtask always @(posedge clk) begin tk(y); z <= w; end endmodule

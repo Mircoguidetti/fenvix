@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] s, input [31:0] b, output reg [7:0] y [1:4]); genvar i; generate for(i=1;i<=4;i=i+1) begin:g always @(posedge clk) if(s!=0) y[i]<=b[(i-1)*8+:8]; end endgenerate endmodule

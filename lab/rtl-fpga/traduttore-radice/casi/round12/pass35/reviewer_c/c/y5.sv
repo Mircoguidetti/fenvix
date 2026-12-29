@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] cmd, input [11:0] a, input [9:0] init, input [7:0] d, r, output logic [7:0] q); logic [7:0] m[0:1099]; always @(posedge clk) begin if (cmd==1) m[init] <= 0; if (cmd[0] && a < 1100) m[a] <= d; q <= m[r]; end endmodule

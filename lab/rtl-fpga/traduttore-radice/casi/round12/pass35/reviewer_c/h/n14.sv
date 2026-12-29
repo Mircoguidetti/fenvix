@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y); logic [3:0] r1; logic [1:0] div; always @(posedge clk) div = div + 1; always @(posedge div[1]) r1 <= a; always @(posedge clk) y <= r1; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] a, input en, input d, output y); reg g; reg [1:0] x; reg l; function pick(input [1:0] v, input s); pick=v[s]; endfunction always @(posedge clk) g<=en; always @(posedge clk) x[0]=d; always @(posedge clk) x[1]=~d; always_latch if (g) l=pick(x,a[0]); assign y=l; endmodule

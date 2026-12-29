@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [7:0] q); logic [7:0] x; always_comb begin x = d; if (d[0]) begin : l for (int i=0; i<8; i++) begin if (x[i]) begin x = x ^ 8'h1B; break; end x[7-i] = ~x[7-i]; end end end always_ff @(posedge clk) q <= x; endmodule
