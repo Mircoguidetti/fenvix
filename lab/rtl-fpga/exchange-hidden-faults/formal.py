@@ -19,7 +19,8 @@ import refute
 COMMIT = '13ad25d66cb3bc432a981cda33a127a3261585d4'
 LAB = os.path.dirname(B.HERE)
 WORK = os.path.join(B.BUILD, 'formal')
-# the job of that branch where each module is checked from the reset. Not fnxs_send.sv (one of the nine faults): its job, send-ind, is not over in 15 minutes, with 24 cycles nor with 16
+# the job of that branch where each module is checked from the reset. Not fnxs_send.sv (one of the nine faults): its job, send-ind, is not over in 15 minutes on the right circuit, with 24 cycles
+# nor with 16. With the fault it breaks a_quiet at cycle 5, a cycle that the right circuit passes: `quiet` with an address still up, the first cycle after off
 JOBS = {'fnx4_consegna.sv': 'consegna-bmc', 'fnx4_raccolta.sv': 'raccolta-bmc', 'fnx4_passo.sv': 'passo-bmc', 'fnxs_exchange.sv': 'exchange-ind'}
 DEPTH = {'exchange-ind': 22}
 

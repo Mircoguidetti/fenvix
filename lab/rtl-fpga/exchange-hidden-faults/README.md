@@ -16,7 +16,7 @@ Here each of them has a class, given by a run, and those that do harm have a dri
 | `formal.py` | the same faults inside the proofs of branch `claude/extra-exchange-formal` |
 | `check.py` | makes the table of the 106, and stops if a rule is broken |
 
-How to do everything again (4 processors, about an hour and a half; needs what `f2-exchange-prep` needs, and `F2X_BUILD` for the 115 circuits it builds):
+How to do everything again (4 processors, about two hours, plus the circuits to build; needs what `f2-exchange-prep` needs, and `F2X_BUILD` for the 115 circuits it builds):
 
     python3 build_all.py
     python3 run_drills.py --right --cut --places --out right.jsonl
@@ -30,7 +30,8 @@ How to do everything again (4 processors, about an hour and a half; needs what `
     python3 drills_test.py runs.jsonl refute.jsonl storms.jsonl
     python3 check.py runs.jsonl refute.jsonl cross.jsonl storms.jsonl measured.jsonl --table ../../../docs/rtl-fpga/exchange-hidden-faults/TABELLA.md
 
-The runs of the table are in `results/`, compressed; `check.py` and `drills_test.py` read them as they are:
+The runs of the table are in `results/`, compressed; `check.py` and `drills_test.py` read them as they are. The version saved in each run depends also on the order of the folders: `F2X_BUILD` must be a folder that comes before the repository in alphabetical order
+(here `/home/claude/build-f2x` and `/home/claude/fenvix`), or `check.py` says that the runs are of another version:
 
     cd results && python3 ../check.py runs.jsonl.gz refute.jsonl.gz cross.jsonl.gz storms.jsonl.gz measured.jsonl.gz
 

@@ -111,7 +111,7 @@ def table(rows, tries):
             if (kind == 'mute') != (f in EXCEPTIONS):
                 stop(f'{f} is {kind}, and {"" if f in EXCEPTIONS else "not "}among the exceptions')
             mine = [x for x in tries if x['fault'] == f]
-            out[f] = dict(kind=kind, drill=', '.join(sorted({x['stimulus'] for x in mine})), runs=f'{len(mine)} corse', text=refute.REASONS[f][1], reason=True)
+            out[f] = dict(kind=kind, drill=', '.join(sorted({x['stimulus'] for x in mine})), runs=f'nessuna su {len(mine)}', text=refute.REASONS[f][1], reason=True)
             continue
         found = []
         for name, d in drills.DRILLS.items():
@@ -244,7 +244,7 @@ if __name__ == '__main__':
     rows, tries, others, storms, board = (read(x) for x in (a.results, a.refutations, a.cross, a.storms, a.measured))
     old = {x['version'] for x in rows + tries + others + storms + board} - {drills.version()}
     if old:
-        stop(f'runs of another version of the drills or of the circuit: {old}, today it is {drills.version()}')
+        stop(f'runs of another version of the drills or of the circuit: {old}, today it is {drills.version()}. If nothing has changed, look at F2X_BUILD: its folder must come before that of the repository in alphabetical order (README.md)')
     t = table(rows, tries)
     if any(x['measured'] for x in rows):
         stop('runs with the memory of the board among the others')

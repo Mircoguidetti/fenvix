@@ -53,7 +53,7 @@ Altri quattro si fermano o si segnalano solo con il guscio di mezzo: più di 8 l
 ## I nove che non si vedono
 Per ognuno c'è la ragione, letta nel circuito, e prove fatte apposta per smentirla (25, `refute.py`), con lo stesso stimolo sul circuito giusto e su quello guasto, confrontati ciclo per ciclo. Le nove di oggi hanno resistito; una decima, scritta all'inizio per la coda verso sé stessa, è stata smentita durante le revisioni e il guasto adesso ha la sua prova. Due ragioni valgono solo per la forma di oggi: `DT = 2`, per due guasti del core.
 
-**Anche le prove matematiche** del ramo `claude/extra-exchange-formal`, rifatte con il guasto dentro (`formal.py`), per i primi 12-22 cicli dopo il reset. Valgono come argomento in più, non come dimostrazione. Prima, il circuito giusto: passa in tutti e quattro i moduli provati (consegna, raccolta, passo, scambio).
+**Anche le prove matematiche** del ramo `claude/extra-exchange-formal`, rifatte con il guasto dentro (`formal.py`), per i primi 12-22 cicli dopo il reset. Valgono come argomento in più, non come dimostrazione. Prima, il circuito giusto: passa in quattro moduli su cinque (consegna, raccolta, passo, scambio); per il quinto, quello che spedisce, vedi la riga di `stopped`.
 
 | guasto | con il guasto dentro |
 |---|---|
@@ -63,15 +63,15 @@ Per ognuno c'è la ragione, letta nel circuito, e prove fatte apposta per smenti
 | apertura prima del tempo | si rompe la proprietà che dice in che ciclo deve arrivare l'apertura |
 | raccolta: vuota con un passo in viaggio | il programma trova un caso contrario, ma si ferma per un errore suo prima di dire quale proprietà si rompe |
 | consegna: decide coi confronti di prima (j), e (j, ingressi) | come sopra |
-| `stopped` con scritture a metà | non provato: il modulo che spedisce non finisce in 15 minuti, nemmeno il circuito giusto |
+| `stopped` con scritture a metà | si rompe la proprietà che dice che da fermo nessun indirizzo sta uscendo (ciclo 5): è il primo ciclo dopo lo spegnimento, quello che la ragione già ammette. Il circuito giusto passa quel ciclo, ma la sua prova intera non finisce in 15 minuti |
 | host: fermo un ciclo prima dei core | non provato: quel ramo non ha una prova per quel modulo |
 
 Una proprietà rotta non vuol dire un danno: parlano di ogni segnale in ogni ciclo, e il guasto cambia proprio quel segnale. Dice però che per quei guasti la matematica non aiuta, e restano la ragione e le prove fatte per smentirla.
 
 ## Limiti delle prove
 - **La classe è la peggiore che ho visto, non la peggiore possibile.** Durante le revisioni una quindicina di guasti è passata da "si blocca", "tace" o "niente" a "sbaglia in silenzio", con un programma diverso. Per questo ho aggiunto le corse incrociate e quelle a caso; un programma ancora diverso potrebbe spostarne altri, fra quelli che tacciono e fra quelli che bloccano. La regola resta coperta: anche questi hanno una prova che li vede.
-- **Scritture in volo senza limite.** Si vede solo se le conferme del guscio tardano più di 100-200 cicli; il banco di oggi le dà dopo 52 cicli circa. Se sulla scheda tardassero così, il guasto si vedrebbe anche là.
-- **Registri letti piano.** Quasi metà delle corse delle prove legge i registri con 240 cicli di attesa, come una scheda vera; così anche metà delle corse a caso. Le corse incrociate e quelle di `refute.py` leggono senza attesa.
+- **Scritture in volo senza limite.** Si vede solo se le conferme del guscio tardano più di 200-300 cicli; il banco di oggi le dà dopo 52 cicli circa. Se sulla scheda tardassero così, il guasto si vedrebbe anche là.
+- **Registri letti piano.** Quasi metà delle corse delle prove legge i registri con 240 cicli di attesa, come una scheda vera; così anche due terzi delle corse a caso (quelle con 8 FPGA tutte, e solo dalla partenza 65527). Le corse incrociate e quelle di `refute.py` leggono senza attesa.
 - **A tentativi.** Le prove `timing_...` hanno bisogno di un ciclo preciso, che dal computer non si può scegliere: ci arrivano provando più volte. La tabella dice in quante corse su quante hanno visto il guasto. Sulla scheda i tentativi necessari possono essere diversi.
 - **FPGA finte che mentono.** Alcune prove vogliono che un'altra FPGA o l'host violi il contratto (messaggi sbagliati, crediti falsi, tabelle riscritte in corsa). Dicono che il circuito si difende, non che un programma normale ci arriverebbe.
 - **Più di 8 letture dei campanelli.** Il guasto si ferma o dà un errore finché il guscio tiene in sospeso al massimo 32 letture, come AWS dichiara. Oltre, anche `stopped` potrebbe dire il falso: non provato.
@@ -95,5 +95,6 @@ Ogni giro: skill gstack `review` completa, con tutti gli specialisti, e un revis
 | 6 | 0 / 1 / 2 / 1 | 0 / 1 / 0 / 1 |
 | 7 | 0 / 2 / 1 / 1 | 0 / 1 / 0 / 1 |
 | 8 | **pulito: 0 / 0 / 0 / 1** | **pulito: 0 / 0 / 0 / 2** |
+| 9, solo risultati e ultime modifiche | **pulito: 0 / 0 / 1 / 2** | **pulito: 0 / 0 / 1 / 4** |
 
-Tutti corretti. Il metodo è cambiato tre volte, quando tornava lo stesso tipo di problema: corse incrociate (dopo il giro 2), corse a sorte (dopo il 4), tempi misurati sulla scheda (dopo il 5 e il 6). Le correzioni ai bassi del giro 8 e questo foglio sono stati riletti da un revisore nuovo: @LAST@.
+Tutti corretti o scritti nei limiti. Il metodo è cambiato tre volte, quando tornava lo stesso tipo di problema: corse incrociate (dopo il giro 2), corse a sorte (dopo il 4), tempi misurati sulla scheda (dopo il 5 e il 6). Le correzioni del giro 9 sono state rilette da un revisore nuovo: @LAST@.
