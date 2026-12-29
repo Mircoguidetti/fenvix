@@ -119,3 +119,38 @@ agents 22 seed 1 fault -  | SAME: 4 messages, 0 errors or warnings, 9019 operati
 == links-lane-new: seen 95 of 95
 == links-lane-old: seen 128 of 128
 == links-none-old: seen 128 of 128
+== lr10-lane, today's bench and attached: 2 test finished at cycle 316253 | errors 0
+== lr10-second-lane, today's bench and attached: 2 test finished at cycle 316253 | errors 0
+== lr10-second-none, today's bench and attached: 2 test finished at cycle 316253 | errors 0
+== lr10-lane, engine: ATTACH cycles 316351 stops 213
+== lr10-second-lane, engine: ATTACH cycles 316351 stops 213
+== lr10-second-none, engine: ATTACH cycles 316351 stops 213
+== one bit flipped on purpose, 6 cores: seen by the comparison with Verilator in the same cycle, 2500
+== lr10, 22 agents, whole chip and reduced chip:
+SAME CIRCUIT: 184674 registers and memories, 12631 taken away and none of the packet logic, 0 copies, 8 outputs, stop_next in 0 parts
+SAME CIRCUIT: 184674 registers and memories, 12631 taken away and none of the packet logic, 20 copies, 5 outputs, stop_next in 45 parts
+== the check of the programs of lr10, 22 agents:
+c22 chip: 2441340 operations, 174792 registers, 9882 memories; the 9982 writes of memories change all their 31926 pieces of 16 bits, 27179 in the first 30 cycles, the others in 8 more made on purpose
+l22 chip: 2443399 operations, 174792 registers, 9902 memories; the 10002 writes of memories change all their 32046 pieces of 16 bits, 27299 in the first 30 cycles, the others in 8 more made on purpose
+c22 trim-lane-1-2700 EQUAL to the interpreter at every cycle
+c22 trim-lane-1 EQUAL to the interpreter at every cycle
+c22 trim-lane-2-2700 EQUAL to the interpreter at every cycle
+c22 trim-none-3 EQUAL to the interpreter at every cycle
+l22 trim-lane-1-2240 EQUAL to the interpreter at every cycle
+l22 trim-lane-1-2700 EQUAL to the interpreter at every cycle
+l22 trim-lane-1 EQUAL to the interpreter at every cycle
+l22 trim-lane-2-2240 EQUAL to the interpreter at every cycle
+l22 trim-lane-2-2700 EQUAL to the interpreter at every cycle
+l22 trim-lane-2 EQUAL to the interpreter at every cycle
+l22 trim-lane-3-2240 EQUAL to the interpreter at every cycle
+l22 trim-lane-3-2700 EQUAL to the interpreter at every cycle
+l22 trim-lane-3 EQUAL to the interpreter at every cycle
+l22 trim-none-1-2240 EQUAL to the interpreter at every cycle
+l22 trim-none-1-2700 EQUAL to the interpreter at every cycle
+l22 trim-none-1 EQUAL to the interpreter at every cycle
+l22 trim-none-2-2240 EQUAL to the interpreter at every cycle
+l22 trim-none-2-2700 EQUAL to the interpreter at every cycle
+l22 trim-none-2 EQUAL to the interpreter at every cycle
+l22 trim-none-3-2240 EQUAL to the interpreter at every cycle
+l22 trim-none-3-2700 EQUAL to the interpreter at every cycle
+l22 trim-none-3 EQUAL to the interpreter at every cycle
