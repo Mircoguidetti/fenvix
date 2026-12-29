@@ -1,0 +1,13 @@
+# one line for each machine: what the kinds are is in memories.sh. The machines start when this file changes. The whole list, 33 lines, is in this file at commit f131ec4b;
+# here the ones that were red there, or that look at something changed since then
+opening
+v4 loader.py
+before faults.py --only dead --processes 4
+v4 faults.py --only dead --processes 4
+lines 1/1
+v4 filled.py runs8 --sequences 4000
+big --cycles 300 --jobs 2
+v4 filled.py cl --sequences 60 --first 600 --often dead_state
+v4 cl.py --sequences 60 --first 500000 --often dead_state
+lane faults.py --only K1
+core

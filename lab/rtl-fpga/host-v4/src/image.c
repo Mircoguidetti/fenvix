@@ -17,12 +17,14 @@
 
 /* ---- sizes ---- */
 int v4_read_sizes(fnx_v4 *v, uint32_t f, struct sizes *s) {
-  uint64_t x[3];
+  uint64_t x[3], lane;
   for (uint32_t i = 0; i < 3; i++) TRY(v->port.read(v->port.x, f, MACHINE(V4_Z_REG, V4_R_SIZES + i), &x[i], 1, v->err));
+  TRY(v->port.read(v->port.x, f, MACHINE(V4_Z_REG, V4_R_LANE), &lane, 1, v->err));
 #define BITS(i, low, n) ((uint32_t)(x[i] >> (low) & ((1u << (n)) - 1)))
   *s = (struct sizes){.L = BITS(0, 0, 8), .NX = BITS(0, 8, 8), .NY = BITS(0, 16, 8), .W = BITS(0, 24, 16), .CP = BITS(0, 40, 16),
                       .CN = BITS(1, 0, 8), .NLOT = BITS(1, 8, 8), .NAG = BITS(1, 16, 16), .XF = BITS(1, 32, 16), .ROWS = BITS(1, 48, 16),
-                      .NCOLLECT = BITS(2, 0, 16), .NDELIVER = BITS(2, 16, 16), .P = BITS(2, 32, 16), .DT = BITS(2, 48, 8), .DP = BITS(2, 56, 8)};
+                      .NCOLLECT = BITS(2, 0, 16), .NDELIVER = BITS(2, 16, 16), .P = BITS(2, 32, 16), .DT = BITS(2, 48, 8), .DP = BITS(2, 56, 8),
+                      .LF = lane & 0xff, .SC = lane >> 8 & 0xff, .LPC = lane >> 16 & 0xffff};
   return 0;
 }
 
@@ -40,6 +42,14 @@ static int suitable(fnx_v4 *v) {
   FITS(p->R == V4_REGISTERS && p->Rn == V4_NET, "R %u and Rn %u: a core has %u and %u", p->R, p->Rn, V4_REGISTERS, V4_NET);
   FITS(p->L == s->L && p->NX == s->NX && p->NY == s->NY, "the program is for L %lld and %u x %u cores, the machine has L %u and %u x %u", (long long)p->L,
        p->NX, p->NY, s->L, s->NX, s->NY);
+  if (p->fast) {
+    int used = 0;
+    FITS(s->LF, "isa 5 or 105: the machine has no lane");
+    FITS(p->Lf == s->LF && p->Sc == s->SC, "the program is for a lane with Lf %lld and Sc %lld, the machine has %u and %u", (long long)p->Lf, (long long)p->Sc, s->LF, s->SC);
+    for (uint32_t f = 0; f < p->F; f++) used |= p->lane[f].core.exists;
+    FITS(!used || p->Pc == s->LPC, "the program is for a lane with %lld words for each slot, the machine has %u", (long long)p->Pc, s->LPC);
+  }
+  FITS(!s->LF || p->cores < V4_REGISTERS, "%u cores: with a lane, which is one more, they are at most %u", p->cores, V4_REGISTERS - 1);
   FITS(p->L >= 3, "L = %lld: the core wants L >= 3", (long long)p->L);
   FITS(p->W <= s->W, "the program uses %u words of memory for each core, the machine has %u", p->W, s->W);
   FITS(p->vcpl <= V4_MAX_VCPL, "VCPL %lld is over %u", (long long)p->vcpl, V4_MAX_VCPL);
@@ -138,16 +148,16 @@ static int collect(fnx_v4 *v, struct pool *w, uint32_t f) {
   int64_t now = -1, *in;
   size_t nx = 0, nu = 0;
 
-  for (uint32_t c = 0; c < p->cores; c++) nx += p->core[f * p->cores + c].nx;
+  for (uint32_t c = 0; c <= p->cores; c++) nx += v4_core(p, f, c)->nx;
   for (uint32_t i = 0; i < t->nout; i++) nu += left[i] = p->b[t->out[i].batch].n;
   NEW(s.from, 0x10001);
   NEW(at, 0x10000);
   NEW(s.u, nu);
-  NEW(l, p->cores);
-  NEW(ready, p->cores);
+  NEW(l, p->cores + 1);
+  NEW(ready, p->cores + 1);
   NEW(st, z->NCOLLECT);
   NEW(sent, nx);
-  NEW(in, p->cores);
+  NEW(in, p->cores + 1);
   for (uint32_t i = 0; i < t->nout; i++)
     for (uint32_t e = 0; e < left[i]; e++) s.from[p->b[t->out[i].batch].e[e].slot + 1]++;
   for (uint32_t k = 0; k < 0x10000; k++) {
@@ -157,12 +167,13 @@ static int collect(fnx_v4 *v, struct pool *w, uint32_t f) {
   for (uint32_t i = 0; i < t->nout; i++)                        /* in order of batch */
     for (uint32_t e = 0; e < left[i]; e++) s.u[at[p->b[t->out[i].batch].e[e].slot]++] = (struct use){i, e, 0};
   nx = 0;
-  for (uint32_t c = 0; c < p->cores; c++) {
-    const struct core *q = &p->core[f * p->cores + c];
+  for (uint32_t c = 0; c <= p->cores; c++) {
+    const struct core *q = v4_core(p, f, c);
+    const int64_t early = c == p->cores ? p->L - p->Lf : 0;     /* a value of the lane is in its queue at s + Lf, not at s + L (CORSIA-v4 §10) */
     if (!q->nx) continue;
     l[nl] = (struct line){.core = c, .x = q->x, .end = q->x + q->nx};
     next_xsend(&l[nl++], &s);
-    for (uint32_t k = 0; k < q->nx; k++) sent[nx++] = (struct sent){q->x[k].t, c};
+    for (uint32_t k = 0; k < q->nx; k++) sent[nx++] = (struct sent){q->x[k].t - early, c};
   }
   if (nx) qsort(sent, nx, sizeof *sent, by_cycle);
 
@@ -358,7 +369,7 @@ int v4_tables(fnx_v4 *v) {
  * the memory at 0. The unused word of a step of the collection is written too: the machine ignores it ---- */
 static int write_core(fnx_v4 *v, uint32_t f, uint32_t c, uint64_t *w) {
   const struct program *p = &v->p;
-  const struct core *q = &p->core[f * p->cores + c];
+  const struct core *q = v4_core(p, f, c);
 #define WRITE(a, d, n) TRY(v->port.write(v->port.x, f, a, d, n, v->err))
   if (q->nwords) WRITE(CORE(c, V4_SP_PROG, 0), q->words, q->nwords);
   for (uint32_t i = 0; i < 32; i++) w[i] = q->table[i];
@@ -377,6 +388,20 @@ static int write_core(fnx_v4 *v, uint32_t f, uint32_t c, uint64_t *w) {
   return 0;
 }
 
+/* the lane, also of an FPGA or of a program that has none: with the lengths of the program before it would go on */
+static int write_lane(fnx_v4 *v, uint32_t f, uint64_t *w) {
+  const struct program *p = &v->p;
+  const struct fast_lane *q = &p->lane[f];
+  for (uint32_t s = 0; s < V4_LANE_SLOTS; s++)                  /* the two halves of a word are one after the other here and there */
+    if (q->slot[s].n) WRITE(CORE(p->cores, V4_SP_PROG, V4_LANE_WORD(s, 0, 0)), q->slot[s].words, 2 * q->slot[s].n);
+  for (uint32_t i = 0; i < 32; i++) w[i] = q->core.table[i];
+  for (uint32_t s = 0; s < V4_LANE_SLOTS; s++) w[V4_CTL_LANE_LENGTHS + s] = q->slot[s].n;
+  WRITE(CORE(p->cores, V4_SP_CTL, 0), w, V4_CTL_LANE_LENGTHS + V4_LANE_SLOTS);
+  for (uint32_t r = 0; r < V4_LANE_REGISTERS; r++) w[r] = q->core.exists ? q->core.init[r] : 0;
+  WRITE(CORE(p->cores, V4_SP_REG, 0), w, V4_LANE_REGISTERS);
+  return 0;
+}
+
 int v4_write_image(fnx_v4 *v, uint32_t f, uint16_t run) {
   const struct program *p = &v->p;
   const struct tables *t = &v->t[f];
@@ -384,10 +409,11 @@ int v4_write_image(fnx_v4 *v, uint32_t f, uint16_t run) {
   size_t most = 2 * (size_t)v->size.CP;
   uint64_t *w;
   int e = 0;
-  if (most < V4_REGISTERS) most = V4_REGISTERS;
+  if (most < V4_LANE_REGISTERS) most = V4_LANE_REGISTERS;
   if (most < p->W) most = p->W;
   if (!(w = v4_new(v, &pool, most, 8))) return FNXRT_EMEMORY;
   for (uint32_t c = 0; c < p->cores && !e; c++) e = write_core(v, f, c, w);
+  if (!e && v->size.LF) e = write_lane(v, f, w);
   v4_free_pool(&pool);
   if (e) return e;
   if (t->nagenda) WRITE(MACHINE(V4_Z_AGENDA, 0), t->agenda, t->nagenda);

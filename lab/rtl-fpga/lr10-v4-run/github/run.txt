@@ -1,0 +1,7 @@
+# run 4: the windows of lr10 without the lane, that did not end in 6 hours two at a time (2 x 7.6 GB on a machine of 16): one case for each machine
+windows words-1 2 none 3 30000 longest
+windows words-1 2 none 3 30000 over
+windows words-1 2 none 3 30000 random
+windows words-1 2 none 3 60000 longest
+windows words-1 2 none 3 60000 over
+windows words-1 2 none 3 60000 random

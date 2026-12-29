@@ -1,4 +1,4 @@
-/* Core of the host program (docs/rtl-fpga/runtime-host/PROGETTO-runtime.md): reads an ISA v4 program (V = 1; `isa` 4, or 104 with images), reads and writes the
+/* Core of the host program (docs/rtl-fpga/runtime-host/PROGETTO-runtime.md): reads an ISA v4 program (V = 1; `isa` 4, 5 with the fast lane; 104 and 105 the same with images), reads and writes the
  * state by name, takes and restores snapshots, runs the machine with a test bench.
  *
  * Every function that returns `int` gives FNXRT_OK (0) or an error code; fnxrt_error gives the text. Nothing is ever printed.
@@ -37,7 +37,7 @@ enum {
 typedef struct fnxrt fnxrt;
 
 /* ---- program ---- */
-/* reads PROGRAM.fnxp.json and PROGRAM.fnxp.bin (ISA v4 §8); `backend` is copied. After an error *rt still exists, only to read the
+/* reads PROGRAM.fnxp.json and PROGRAM.fnxp.bin (ISA v4 §8), and with `isa` 5 or 105 PROGRAM.fnxc.bin (CORSIA-v4.md §7); `backend` is copied. After an error *rt still exists, only to read the
  * text, and must be closed; it is NULL only if there is no memory even for that. */
 int fnxrt_open(fnxrt **rt, const char *program, const fnx_backend *backend);
 /* from inside a bench function it does nothing */
@@ -50,7 +50,7 @@ const char *fnxrt_warnings(const fnxrt *rt);
 int fnxrt_load(fnxrt *rt);
 /* Other first contents for memory `h`, without compiling again: `n` entries from 0, the rest is 0. They take the place of those of the program for every
  * fnxrt_load from here on, and the condition becomes "must load". Only a memory that the program declares `loadable` (ISA §8), in a program with images
- * (isa 104). The library reads no image files: fase1/fnxir/images.py does, with the format that is in `immagini`.
+ * (isa 104 or 105). The library reads no image files: fase1/fnxir/images.py does, with the format that is in `immagini`.
  * If another memory starts from the same file it keeps its contents: fnxrt_warnings says which ones, from fnxrt_open on */
 int fnxrt_image(fnxrt *rt, int h, uint32_t n, const uint32_t *val);
 /* chip cycles done so far, that is the number of the next one. Meaningful only in the good condition and outside a run */

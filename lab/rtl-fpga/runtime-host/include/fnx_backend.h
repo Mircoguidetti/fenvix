@@ -49,7 +49,7 @@ typedef struct {
   int (*program)(void *x, const struct fnx_json *doc, const uint64_t *instructions, size_t n, char *err);
   /* what the backend has to say that is not an error, one line each. May be missing, or return NULL */
   const char *(*warnings)(void *x);
-  /* everything; then the cycle is 0. It does not have to know about images (isa 104): the memories may stay at 0, right after the core writes `immagini` with
+  /* everything; then the cycle is 0. It does not have to know about images (isa 104, 105): the memories may stay at 0, right after the core writes `immagini` with
    * write() and puts the derived registers right */
   int (*load)(void *x, char *err);
   int (*read)(void *x, uint32_t fpga, uint32_t a, uint32_t *d, uint32_t n, char *err);    /* n words in a row, with the engine stopped */
@@ -66,6 +66,10 @@ typedef struct {
   size_t (*outside)(void *x, uint32_t reg, uint32_t q, uint64_t k, fnx_place *out, size_t max);
   /* 1 if output number `output` arrives during the run. If missing: all of them */
   int (*arrives)(void *x, uint32_t output);
+
+  /* isa 5 and 105 only, once, right before program(): the words of the lane (NAME.fnxc.bin, corsia-v4/CORSIA-v4.md §7), n of them, each one two numbers of 64 bits,
+   * the low half first. Valid as long as the instructions. If missing: a program with the lane is refused as not suitable */
+  int (*lane)(void *x, const uint64_t *words, size_t n, char *err);
 } fnx_backend;
 
 #ifdef __cplusplus

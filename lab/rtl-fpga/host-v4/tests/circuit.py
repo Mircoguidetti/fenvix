@@ -1,6 +1,8 @@
 """Builds the whole CL with the bench of `machines/cl.cpp` as a library, for given sizes. The list of the files is that of
 `cl-v4-exchange/sources.txt`, never one of ours.
 
+The circuit has the lane if the sizes say `LANE=1`: `fnx4_sizes.vh` with that line changed, in a folder of its own, as a synthesis would (`lane-circuit/cl5.py`).
+
 With a clock of its own for the cores (cl-v4-clock) the top of the bench gets the wires of that clock from the bench of that circuit, never from here.
 
 HOST_V4_CIRCUIT: `lab/rtl-fpga` of another checkout, to try the circuit that is on the branch today. HOST_V4_SOURCES: another folder with our
@@ -10,6 +12,7 @@ import fcntl
 import hashlib
 import importlib.util
 import os
+import re
 import shutil
 import subprocess
 
@@ -52,6 +55,19 @@ def sources():
     return ([*m.cl_files(), top] if not two_clocks() else [os.path.join(CLOCK, 'jitter.sv'), os.path.join(CLOCK, 'xilinx_models.sv'), *m.cl_files(), top_with_clocks(top)]), inc
 
 
+def sizes_with_lane(path):
+    """the file of the sizes that says that there is a lane"""
+    with open(path, encoding='utf-8') as f:
+        text, n = re.subn(r'^`define FNX4_LANE 0$', '`define FNX4_LANE 1', f.read(), flags=re.M)
+    assert n == 1, 'fnx4_sizes.vh does not say FNX4_LANE 0'
+
+    def make(to):
+        with open(os.path.join(to, 'part'), 'w', encoding='utf-8') as f:
+            f.write(text)
+        os.replace(os.path.join(to, 'part'), os.path.join(to, 'fnx4_sizes.vh'))
+    return once(os.path.join(BUILD, 'lane-' + hashlib.sha256(text.encode()).hexdigest()[:16]), 'fnx4_sizes.vh', make)
+
+
 def two_clocks():
     return os.path.exists(CLOCK)
 
@@ -85,8 +101,11 @@ def once(folder, result, make):
 
 
 def verilator(sizes):
-    """(files, those that they include, sizes, options) for Verilator; `sizes`: a value for each of SIZES, and SENZA_MEM"""
+    """(files, those that they include, sizes, options) for Verilator; `sizes`: a value for each of SIZES, and SENZA_MEM; LANE"""
     files, inc = sources()
+    if sizes.get('LANE'):                                           # the first folder where it is looked for
+        inc = [x for k in (0, 1) for x in ([sizes_with_lane(y) for y in inc if y.endswith('/fnx4_sizes.vh')] if not k else [y for y in inc if not y.endswith('/fnx4_sizes.vh')])]
+        assert inc[0].endswith('/fnx4_sizes.vh')
     shell = os.path.join(AWS, 'hdk', 'common', 'shell_stable', 'design')
     stub = os.path.join(shell, 'sh_ddr', 'sh_ddr.stub.sv')
     folders = [os.path.join(shell, 'interfaces'), os.path.join(AWS, 'hdk', 'cl', 'examples', 'CL_TEMPLATE', 'design'), *dict.fromkeys(os.path.dirname(x) for x in inc)]

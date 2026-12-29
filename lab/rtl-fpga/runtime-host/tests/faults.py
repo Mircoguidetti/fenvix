@@ -28,7 +28,7 @@ ASAN = ['-g', '-fsanitize=address,undefined', '-fno-sanitize-recover=all']
 KNOWN = os.path.join(HERE, 'known-faults.txt')
 CHOICES = os.path.join(HERE, 'fault-choices.txt')
 # the tests, starting from the best suited to the broken file; few seeds, in a single process
-TARGETED_TESTS = ['programs', 'bounds', 'bench_errors', 'dirty', 'broken_backend', 'from_bench', 'conditions', 'backend_faults', 'memory', 'snap_file', 'accesses', 'limits', 'images']
+TARGETED_TESTS = ['programs', 'lane', 'bounds', 'bench_errors', 'dirty', 'broken_backend', 'from_bench', 'conditions', 'backend_faults', 'memory', 'snap_file', 'accesses', 'limits', 'images']
 ORDER = {'json.c': ['json', 'programs', 'memory'], 'sha256.c': ['sha256', 'conditions'], 'derived.c': ['operations', 'sequences'] + TARGETED_TESTS}
 # plausible mistakes that the automatic changes do not make: (file, as it is, as it becomes)
 TARGETED = [

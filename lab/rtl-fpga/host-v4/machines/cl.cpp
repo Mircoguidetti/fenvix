@@ -425,7 +425,11 @@ struct Bench {
         if (dead[f] && rng.chance(1, 4)) return errno = EIO, -1;
         // and in the middle: the driver says how many bytes have gone, and the error comes when it is asked for the rest (libxdma.c, `return done ? done : rv`)
         if (from_card && fail > 0) {
-            if (bytes <= 8 || part_gone || rng.chance(1, 4)) return fail--, part_gone = false, errno = EIO, -1;
+            if (bytes <= 8 || part_gone || rng.chance(1, 4)) {
+                // what was not given is rubbish, not what the memory of the program held before: that could be the right value, left there by another read
+                for (size_t i = 0; i < bytes / 8; i++) ((uint64_t *)data)[i] = ((address / 8 + i) * 0x9E37 + 0x5BAD) & 0xFFFF;
+                return fail--, part_gone = false, errno = EIO, -1;
+            }
             part_gone = true;
             bytes = 8 * (size_t)rng.between(1, bytes / 8 - 1);
         }

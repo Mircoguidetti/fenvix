@@ -36,7 +36,8 @@ FUNCTIONS = {'program': C.CFUNCTYPE(C.c_int, C.c_void_p, C.c_void_p, P(u64), C.c
             'run': C.CFUNCTYPE(C.c_int, C.c_void_p, P(Run), U32P, ERR),
             'place': C.CFUNCTYPE(u32, C.c_void_p, u32, u32, u32, u64),
             'outside': C.CFUNCTYPE(C.c_size_t, C.c_void_p, u32, u32, u64, P(Place), C.c_size_t),
-            'arrives': C.CFUNCTYPE(C.c_int, C.c_void_p, u32)}
+            'arrives': C.CFUNCTYPE(C.c_int, C.c_void_p, u32),
+            'lane': C.CFUNCTYPE(C.c_int, C.c_void_p, P(u64), C.c_size_t, ERR)}
 
 
 class Backend(C.Structure):

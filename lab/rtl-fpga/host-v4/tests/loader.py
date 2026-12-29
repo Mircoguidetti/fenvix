@@ -5,8 +5,10 @@
   rules     the violations written by hand in the tests of the contract, with V = 1 and as they are
   edges     programs made for the limits that none of those above reaches
   storms    programs with many batches, on machines with each size as big as they need and one less
-  images    programs with first contents for the memories (isa 104): both refuse them, and say why; nothing is written
-  pieces    programs with a memory cut in pieces (`pezzi`, ISA §6): the same
+  images    programs with first contents for the memories (isa 104), which only ours loads: the words of the Python loader for the program without them,
+            and then those of the images, each once and in its place
+  pieces    the same for programs with memories cut in pieces (`pezzi`, ISA §6), also over several cores and FPGAs
+  both      the two together
   machine   FPGAs that are not there, are different, or say that something went wrong; and each request of memory refused, one at a time
   broken    programs with one thing changed at random in the document or in the instructions: accepted and refused together, with the same
             kind of error (wrong, or right but not for this machine), and if accepted with the same image
@@ -43,7 +45,7 @@ u32, u64 = C.c_uint32, C.c_uint64
 
 class Recorder(C.Structure):
     _fields_ = [('sizes', u64 * 3), ('no_memory', u64), ('errors', u64), ('odd_one', u32), ('n', C.c_size_t * 8), ('cap', C.c_size_t * 8),
-                ('address', C.POINTER(u32) * 8), ('word', C.POINTER(u64) * 8), ('resets', u32)]
+                ('address', C.POINTER(u32) * 8), ('word', C.POINTER(u64) * 8), ('resets', u32), ('lane', u64)]
 
 
 class Port(C.Structure):
@@ -133,10 +135,11 @@ def packed(s):
                       s['NRAC'] | s['NCON'] << 16 | s['P'] << 32 | s['DT'] << 48 | s['DP'] << 56))
 
 
-def ours(path, s, fpgas=8, odd_one=0, errors=0, raw=False, fail=0, exhausted=0, later=None):
-    """like `python`; with `raw` the errors stay errors, and `fail` is the request of memory that is refused"""
+def ours(path, s, fpgas=8, odd_one=0, errors=0, raw=False, fail=0, exhausted=0, later=None, order=None):
+    """like `python`; with `raw` the errors stay errors, and `fail` is the request of memory that is refused. `order`: a list that gets, for each FPGA, all that
+    has been written, one word after the other; without it no word may be written twice"""
     before = lib.live.value
-    r, port, v, b = Recorder(sizes=packed(s), no_memory=s['SENZA_MEM'], odd_one=odd_one, errors=errors), Port(), C.c_void_p(), lib.Backend()
+    r, port, v, b = Recorder(sizes=packed(s), no_memory=s['SENZA_MEM'], odd_one=odd_one, errors=errors, lane=s.get('lane', 0)), Port(), C.c_void_p(), lib.Backend()
     L.recorder_port(C.byref(r), fpgas, C.byref(port))
     assert L.fnx_v4_open(C.byref(v), C.byref(port), None) == 0
     L.fnx_v4_backend(v, C.byref(b))
@@ -152,7 +155,7 @@ def ours(path, s, fpgas=8, odd_one=0, errors=0, raw=False, fail=0, exhausted=0, 
             assert not any(r.n), 'something has been written of a program that was refused'
             return KIND[e.code], e.text
         if later:
-            r.sizes = packed(later)
+            r.sizes, r.lane = packed(later), later.get('lane', 0)
         try:
             rt.load()
         except lib.LibError as e:
@@ -163,7 +166,10 @@ def ours(path, s, fpgas=8, odd_one=0, errors=0, raw=False, fail=0, exhausted=0, 
         out = []
         for f in range(8):
             w = dict(zip(r.address[f][:r.n[f]], r.word[f][:r.n[f]]))
-            assert len(w) == r.n[f], f'FPGA {f}: a word written twice'
+            if order is not None:
+                order.append(list(zip(r.address[f][:r.n[f]], r.word[f][:r.n[f]])))
+            else:
+                assert len(w) == r.n[f], f'FPGA {f}: a word written twice'
             if w:
                 out.append(w)
         return 'good', out, [x for x in warnings.split('\n') if x]
@@ -193,7 +199,7 @@ def malformed(doc):
     return type(names) is not list or any(type(x) is not str for x in names) or any(not 1 <= x['w'] <= 1 << 24 for x in doc['ingressi'].values())
 
 
-def compare(name, doc, istr, s, **k):
+def compare(name, doc, istr, s, reference=python, write=programs.write, **k):
     """the outcome of both; raises if they differ. What differs on purpose:
     - with two Vcycles in flight (voli = 2) our loader looks no further: it says at once that it only handles one
     - the names of the conditions must be a list of texts, and an input at least 1 bit wide and at most 2^24: the Python loader takes anything
@@ -202,10 +208,10 @@ def compare(name, doc, istr, s, **k):
         big = max(x['w'] for x in doc['ingressi'].values()) > 1 << 24
     except (TypeError, KeyError, AttributeError, ValueError):
         big = False
-    a = ('too big for Python',) if big else python(doc, istr, s)        # it makes the list of the words of an input
+    a = ('too big for Python',) if big else reference(doc, istr, s)     # it makes the list of the words of an input
     with tempfile.TemporaryDirectory(prefix='host-v4-') as d:
         path = os.path.join(d, 'p')
-        programs.write(path, doc, istr)
+        write(path, doc, istr)
         b = ours(path, s, **k)
     if doc.get('voli') == 2 and b == ('unsuitable', 'voli = 2: this library only handles 1'):
         return 'two in flight'
@@ -332,10 +338,8 @@ def job(x):
                 out = out or got
             if not out:
                 return kind, 'no program', None, dict(FIRED)
-        elif kind == 'images':
-            out = images(name, doc, istr, lim, random.Random(f'images {name}'))
-        elif kind == 'pieces':
-            out = pieces(name, doc, istr, lim, random.Random(f'pieces {name}'))
+        elif kind in ('images', 'pieces', 'both'):
+            out = filled(name, doc, istr, lim, random.Random(f'{kind} {name}'), kind)
         elif kind == 'rules':
             out = compare(name, doc, istr, sizes_of(doc, lim))
         elif kind == 'broken':
@@ -454,49 +458,89 @@ def storm(seed):
             yield doc, istr, dict(lim, **need) | {k: less}, 'unsuitable'
 
 
-def images(name, doc, istr, lim, r):
-    """a program that both load, then the same with images: a machine that starts from 0 without a word would be the worst error"""
-    s = sizes_of(doc, lim)
-    assert (out := compare(name, doc, istr, s)) == 'good', f'{name}: without images both say {out}'
-    new = programs.with_images(doc, r)
-    p = MV.Programma(new, istr, images=True)                    # it is a right program
+def filled_words(name, new, contents, words, s, write):
+    """`new`: a program with images (`contents`, as `programs.with_images` gives them), or with memories cut in pieces; `words`: for each FPGA those that the Python
+    loader writes for the same program without images and with its memories whole. Ours writes them, each once, and then the images over the zeros of the memories:
+    each word once, where `split_memories.place` says, and nothing else"""
+    order = []
     with tempfile.TemporaryDirectory(prefix='host-v4-') as d:
-        programs.write(os.path.join(d, 'p'), new, istr)
-        got = ours(os.path.join(d, 'p'), s)
-    assert got[0] == 'unsuitable' and 'isa 104' in got[1] and '(images)' in got[1], f'{name}, with images: ours says {got[:2]!r:.300}'
-    good = carica4.Caricatore(doc, istr, dict(carica4.LIMITI, **lim))
-    opened = copy.copy(good)
-    opened.p = p                                                # opened by somebody who knows of images
-    for what, f in (('to open it', lambda: MV.Programma(new, istr)), ('the memories', lambda: p.memorie), ('the words', lambda: opened.scritture(0)),
-                    ('the block for the C++ model', lambda: opened.blocco()), ('another image in a program without', lambda: good.p.load_image(min(doc['memorie']), 'none'))):
+        write(os.path.join(d, 'p'), new)
+        got = ours(os.path.join(d, 'p'), s, order=order)
+    assert got[0] == 'good', f'{name}: ours says {got[:2]!r:.300}'
+    assert len(got[1]) == len(words), f'{name}: {len(got[1])} FPGAs written instead of {len(words)}'
+    want = [{} for _ in words]
+    for n, entries in contents.items():
+        for i, v in enumerate(entries):
+            for q in range(new['memorie'][n]['parole_per_voce']):
+                x, a = MV.split_memories.place(new['memorie'][n], i, q)
+                a |= x['core'] << 20 | 1 << 18
+                assert words[x['fpga']][a] == 0 and a not in want[x['fpga']], f'{name}: the test itself is wrong at {a:08x}'
+                want[x['fpga']][a] = v >> 16 * q & 0xffff
+    for f, (plain, image) in enumerate(zip(words, want)):
+        first = order[f][:len(order[f]) - len(image)]
+        there = dict(first)
+        assert len(there) == len(first) and all(there.get(k) == v for k, v in plain.items()), f'{name}, FPGA {f}: the words before the images are not those of the Python loader'
+        assert not any(v for k, v in first if k not in plain), f'{name}, FPGA {f}: a word that the Python loader does not know, and it is not 0'
+        last = order[f][len(first):]
+        assert len(dict(last)) == len(last) and dict(last) == image, f'{name}, FPGA {f}: the images: {len(last)} words, {len(image)} wanted; different ' \
+            f'{[(hex(k), v, image.get(k)) for k, v in last if image.get(k) != v][:3]}'
+    return got
+
+
+def filled(name, doc, istr, lim, r, kind):
+    """a program that both load, then the same with images, with memories cut in pieces, or both. The Python loader still refuses those"""
+    s = sizes_of(doc, lim)
+    plain = python(doc, istr, s)
+    assert plain[0] == 'good' and compare(name, doc, istr, s) == 'good', f'{name}: as it was, both say {plain[:2]}'
+    new, contents = doc, {}
+    if kind != 'images':
+        new = programs.cut_in_place(new, r) if r.random() < .3 else programs.cut_and_mixed(new, r, s['SENZA_MEM'])
+        if new is None:
+            return 'nothing to cut'
+        MV.Programma(new, istr)                                 # it is a right program
+        refused(name, new, istr, lim, MV.split_memories.SplitError, 'here it is not supported')
+    if kind != 'pieces':
+        new = narrow(new, r)
+        new, contents = programs.with_images(new, r)
+        p = MV.Programma(new, istr, images=True)
+        refused(name, new, istr, lim, MV.ErroreV4, 'immagin')
+        good = carica4.Caricatore(doc, istr, dict(carica4.LIMITI, **lim))
+        opened = copy.copy(good)
+        opened.p = p                                            # opened by somebody who knows of images
+        for what, f in (('the memories', lambda: p.memorie), ('the words', lambda: opened.scritture(0)), ('the block for the C++ model', lambda: opened.blocco()),
+                        ('another image in a program without', lambda: good.p.load_image(min(doc['memorie']), 'none'))):
+            try:
+                f()
+            except (MV.ErroreV4, carica4.NonAdatto) as e:
+                assert 'immagin' in str(e), f'{name}, {what}: {e}'
+            else:
+                raise AssertionError(f'{name}, with images: Python goes on, {what}')
+    filled_words(name, new, contents, plain[1], s, lambda path, d: programs.write(path, d, istr))
+    cores = lambda memories: {y['core'] for x in memories.values() for y in x.get('pezzi', [x])}
+    without = max(cores(new['memorie']) - cores(doc['memorie']) or cores(new['memorie']))       # better one that only the host uses
+    if without < 64:                                            # a core built without its memory
         try:
-            f()
-        except (MV.ErroreV4, carica4.NonAdatto) as e:
-            assert 'immagin' in str(e), f'{name}, {what}: {e}'
-        else:
-            raise AssertionError(f'{name}, with images: Python goes on, {what}')
-    return 'refused'
+            with tempfile.TemporaryDirectory(prefix='host-v4-') as d:
+                programs.write(os.path.join(d, 'p'), new, istr)
+                got = ours(os.path.join(d, 'p'), dict(s, SENZA_MEM=s['SENZA_MEM'] | 1 << without))
+        except lib.LibError as e:
+            got = e.code, e.text
+        assert got[0] == 'unsuitable', f'{name}: core {without} has no memory, and ours says {got[:2]!r:.300}'
+    return 'loaded, ' + ('across FPGAs' if any(len({y['fpga'] for y in x.get('pezzi', ())}) > 1 for x in new['memorie'].values()) else 'in one FPGA')
 
 
-def pieces(name, doc, istr, lim, r):
-    """a program that both load, then the same with a memory cut in pieces: it is right, and this loader does not know where its words are"""
-    s = sizes_of(doc, lim)
-    assert (out := compare(name, doc, istr, s)) == 'good', f'{name}: whole, both say {out}'
-    new = programs.in_pieces(doc, r)
-    if new is None:
-        return 'only memories of one word'
-    MV.Programma(new, istr)                                     # it is a right program
-    with tempfile.TemporaryDirectory(prefix='host-v4-') as d:
-        programs.write(os.path.join(d, 'p'), new, istr)
-        got = ours(os.path.join(d, 'p'), s)
-    assert got[0] == 'unsuitable' and 'a memory cut in pieces' in got[1], f'{name}, in pieces: ours says {got[:2]!r:.300}'
+def narrow(doc, r):
+    """the widths of some memories are not a multiple of 16: no word written by the loader depends on them, and the last slice of an image is shorter"""
+    return dict(doc, memorie={n: dict(x, w=x['w'] - r.choice([0, 1, 4, 15])) for n, x in doc['memorie'].items()})
+
+
+def refused(name, new, istr, lim, error, text):
     try:
         carica4.Caricatore(new, istr, dict(carica4.LIMITI, **lim))
-    except MV.split_memories.SplitError as e:
-        assert 'here it is not supported' in str(e), f'{name}, in pieces: {e}'
+    except error as e:
+        assert text in str(e), f'{name}: {e}'
     else:
-        raise AssertionError(f'{name}, in pieces: Python goes on')
-    return 'refused'
+        raise AssertionError(f'{name}: Python goes on')
 
 
 def machine():
@@ -585,7 +629,7 @@ def jobs(a):
 
 def all_jobs(a):
     small = []
-    for name, doc, istr, lim in programs.sources(a.programs) if not a.only or {'good', 'sizes', 'images', 'pieces', 'broken'} & set(a.only) else ():
+    for name, doc, istr, lim in programs.sources(a.programs) if not a.only or {'good', 'sizes', 'images', 'pieces', 'both', 'broken'} & set(a.only) else ():
         yield 'good', name, doc, istr, lim, None
         n = sum(map(len, istr.values())) + 40 * len(doc['lotti'])
         if n < 1500 and doc['NX'] * doc['NY'] * doc['F'] <= 24 and doc['W'] <= 2048:
@@ -595,6 +639,7 @@ def all_jobs(a):
                     yield 'sizes', name, doc, istr, lim, c
                 if doc['memorie'] and not doc.get('derivati') and doc['Rn'] == carica4.RN:
                     yield 'images', name, doc, istr, lim, None
+                    yield 'both', name, doc, istr, lim, None
                 if doc['memorie'] and doc['Rn'] == carica4.RN:
                     yield 'pieces', name, doc, istr, lim, None
     for i in range(a.first, a.first + a.storms):

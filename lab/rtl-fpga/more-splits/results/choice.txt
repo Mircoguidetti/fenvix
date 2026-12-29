@@ -1,0 +1,20 @@
+instructions: cycles = -645.783 + 4.540 ... error 63.7 cycles, left out 72.9
+instructions inside, outside: cycles = 434.680 + 3.057 + 1.925 ... error 19.4 cycles, left out 23.0
+time-2-0.005   slowest 2000, mean 1995; exchange weight 7968; 1996 1991 1997 1999 1997 1996 2000 1986
+time-1-0.005   slowest 2001, mean 1995; exchange weight 7650; 1996 1996 2001 1995 1979 2001 2001 1991
+time-3-0.005   slowest 2003, mean 1995; exchange weight 8179; 2001 1973 2001 1992 2001 2003 1994 1996
+time-4-0.005   slowest 2003, mean 1995; exchange weight 7977; 2002 1997 1973 2003 2001 1986 1998 2001
+time-6-0.005   slowest 2004, mean 1995; exchange weight 7916; 1997 1992 2001 1976 2004 1996 2001 1994
+time-5-0.005   slowest 2006, mean 1995; exchange weight 7794; 2000 1984 2002 2006 1989 1990 1997 1994
+time-4-0.01    slowest 2007, mean 1995; exchange weight 7877; 2003 1979 2004 1990 2003 1991 1984 2007
+time-3-0.01    slowest 2008, mean 1995; exchange weight 7741; 1988 2003 1987 2008 2000 1995 1991 1989
+time-1-0.01    slowest 2009, mean 1995; exchange weight 7685; 2005 1988 1997 2003 2001 1991 2009 1967
+time-2-0.01    slowest 2009, mean 1995; exchange weight 7790; 2009 2002 1999 2009 1923 2009 2008 2001
+time-5-0.01    slowest 2010, mean 1995; exchange weight 7770; 2007 1992 2009 1969 1960 2004 2010 2009
+time-6-0.01    slowest 2012, mean 1995; exchange weight 7749; 2012 2009 2009 1947 1971 2007 2008 1998
+words-1-0.03   slowest 2058, mean 1995; exchange weight 7815; 2010 2058 1978 2034 1881 2019 2045 1936
+cost-6-0.01    slowest 2071, mean 1995; exchange weight 7757; 1743 2034 2062 2071 2068 1958 2024 2001
+words-2-0.01   slowest 2111, mean 1995; exchange weight 7941; 2029 2015 2045 2038 2071 1969 2111 1684
+words-2-0.03   slowest 2141, mean 1995; exchange weight 7616; 2034 1998 2141 1943 1977 1913 1816 2141
+ops-2-0.03     slowest 2148, mean 1995; exchange weight 7990; 1874 2019 2016 2000 2148 1892 2056 1956
+ops-1-0.03     slowest 2166, mean 1995; exchange weight 7885; 1929 2148 2148 1935 2166 1552 2148 1935

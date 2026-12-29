@@ -1,0 +1,49 @@
+/tmp/lr10p/lr10/lane.all.hex: code 1072 bytes, 97 cores, 2 laps, 1024 repetitions, total 9797
+RUN OF lane 09a74c3e49ec073fa0182c1f68b8e6e7a8891e661270228d77157333d6eb9e22 58509c84324843f077b8398141e5ffbe835c5898e6aea2952e6a0423ba3cdf53 e8c55c1f446dfc0b8328dadf8919283b79fbd2d248fcd945fb0405d096827040 
+loaded in 1.0 s: isa 5, 2064 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 0
+12000 cycles in 117.5 s, 102.1 per second; registers changed 56212 of 172243, memories changed 3406 of 9773
+EQUAL at every cycle: the first 10000 of 11765 cycles after the reset
+marks 0-9999 296eef9662df4a632059cd2a1073fb5d046bce75201f3205f77fb0933bfdcce3
+marks 10000-11999 7970b2021dd4bccb72ff382584abdaf2d76f20f2c83d768429e4251e3e79888f
+marks of 12000 cycles 29acb88ecc6b6d3aee2cd6e40e91df5210175b4a14e5b1b60950f53694e3a851
+A TRIAL: only the first 12000 cycles
+Sat Dec 26 10:06:59 UTC 2026
+== faults that have to be seen
+DIFFERENT: block 0-9999
+a changed line of expected.txt: seen
+bit 0 of word 125335 after cycle 10258: seen in the marks of that cycle
+bit 0 of word 166999 after cycle 10576: seen in the marks of that cycle
+bit 0 of word 121398 after cycle 11854: seen in the marks of that cycle
+THE FIRST CYCLES OF lr10 ARE RIGHT: lane
+/tmp/lr10p/lr10/lane.all.hex: code 1072 bytes, 97 cores, 2 laps, 1024 repetitions, total 9797
+RUN OF lane 09a74c3e49ec073fa0182c1f68b8e6e7a8891e661270228d77157333d6eb9e22 58509c84324843f077b8398141e5ffbe835c5898e6aea2952e6a0423ba3cdf53 e8c55c1f446dfc0b8328dadf8919283b79fbd2d248fcd945fb0405d096827040 
+goes on from cycle 12000
+loaded in 0.8 s: isa 5, 2064 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 12000
+20000 cycles in 222.1 s, 90.1 per second; registers changed 79155 of 172243, memories changed 5701 of 9773
+EQUAL at every cycle: the first 30000 of 31765 cycles after the reset
+loaded in 0.9 s: isa 5, 2064 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 32000
+8000 cycles in 100.2 s, 79.8 per second; registers changed 86622 of 172243, memories changed 6613 of 9773
+EQUAL at every cycle: the first 30000 of 39765 cycles after the reset
+EQUAL at every cycle: the first 30000 of 39765 cycles after the reset
+marks 0-9999 296eef9662df4a632059cd2a1073fb5d046bce75201f3205f77fb0933bfdcce3
+marks 10000-19999 ba3b49a2cf7978c67164a6dca6c80970cbd797cfc55df80ecff4632c3d301254
+marks 20000-29999 8c9346418c0b4973a485ac42e2a55a4445101f6a4292450bfcde427bf8486c23
+marks 30000-39999 6bd3a9d8a10b9cfbe10ee6d05872347e9991c7a5d2c165a833806ac974925a8b
+marks of 40000 cycles 6af4293c6053d4a4e8a25e79318b071c8523afb216fb945a4ac8fb86266ee6d7
+A TRIAL: only the first 40000 cycles
+/tmp/lr10p/lr10/none.all.hex: code 1072 bytes, 97 cores, 2 laps, 1024 repetitions, total 9797
+RUN OF none aeac6b71a6319b88419c6719b9b05e03e7515d587a9d630a00a830781928202d 58509c84324843f077b8398141e5ffbe835c5898e6aea2952e6a0423ba3cdf53 e8c55c1f446dfc0b8328dadf8919283b79fbd2d248fcd945fb0405d096827040 
+goes on from cycle 12000
+loaded in 0.9 s: isa 4, 2228 cycles, 8 FPGAs, 2592 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 12000
+20000 cycles in 209.9 s, 95.3 per second; registers changed 79155 of 172243, memories changed 5701 of 9773
+EQUAL at every cycle: the first 30000 of 31765 cycles after the reset
+loaded in 0.8 s: isa 4, 2228 cycles, 8 FPGAs, 2592 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 32000
+8000 cycles in 79.4 s, 100.8 per second; registers changed 86622 of 172243, memories changed 6613 of 9773
+EQUAL at every cycle: the first 30000 of 39765 cycles after the reset
+EQUAL at every cycle: the first 30000 of 39765 cycles after the reset
+marks 0-9999 296eef9662df4a632059cd2a1073fb5d046bce75201f3205f77fb0933bfdcce3
+marks 10000-19999 ba3b49a2cf7978c67164a6dca6c80970cbd797cfc55df80ecff4632c3d301254
+marks 20000-29999 8c9346418c0b4973a485ac42e2a55a4445101f6a4292450bfcde427bf8486c23
+marks 30000-39999 6bd3a9d8a10b9cfbe10ee6d05872347e9991c7a5d2c165a833806ac974925a8b
+marks of 40000 cycles 6af4293c6053d4a4e8a25e79318b071c8523afb216fb945a4ac8fb86266ee6d7
+A TRIAL: only the first 40000 cycles

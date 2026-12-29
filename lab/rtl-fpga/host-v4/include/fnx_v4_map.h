@@ -12,18 +12,26 @@ enum { V4_CORE_SHIFT = 20, V4_SPACE_SHIFT = 18, V4_ZONE_SHIFT = 28 };
 enum { V4_SP_REG = 0, V4_SP_MEM = 1, V4_SP_PROG = 2, V4_SP_CTL = 3 };
 /* the control space of a core: the table of LUT at 0-31, then */
 enum { V4_CTL_LENGTH = 32, V4_CTL_RD = 33, V4_CTL_MEMORY = 34, V4_CTL_MAILBOX = 8192 };       /* mailbox: + 2 * place + copy */
+/* the lane is core number NX * NY: its registers in V4_SP_REG, its table where the others have it, then the lengths of its programs, one for each slot */
+#define V4_LANE_WORD(slot, word, half) ((uint32_t)(slot) << 13 | (uint32_t)(word) << 1 | (uint32_t)(half))     /* in V4_SP_PROG; half 0: bits 63-0, 1: bits 71-64 */
+enum { V4_CTL_LANE_LENGTHS = 32 };
 enum { V4_Z_REG = 0, V4_Z_AGENDA = 1, V4_Z_COLLECT = 2, V4_Z_DELIVER = 3, V4_Z_ARRIVALS = 4, V4_Z_DEPARTURES = 5 };
 /* collect and deliver: 4 words for each step; arrivals and departures: 2 for each batch, and 2 * batch of the departures reads the
  * copies on their way */
 enum {
   V4_R_VCPL = 0, V4_R_START = 1, V4_R_STATE = 2, V4_R_ERRORS = 3, V4_R_CYCLE = 4, V4_R_J = 6, V4_R_N = 7, V4_R_MASK = 8, V4_R_RUN = 9,
   V4_R_HELD = 10, V4_R_HAS_STOP = 12, V4_R_NAGENDA = 13, V4_R_NCOLLECT = 14, V4_R_NSTATE = 15, V4_R_RND = 16, V4_R_Q = 17,
-  V4_R_SIZES = 18               /* and the two after it; the errors, V4_R_ERRORS, are written at 1 to clear them: v4_errors() has their names */
+  V4_R_SIZES = 18,              /* and the two after it */
+  V4_R_LANE = 21                /* latency, crossing and words for each slot of the lane; 0: there is none. The errors, V4_R_ERRORS, are written at 1 to clear them: v4_errors() has their names */
 };
 enum { V4_STOPPED = 0, V4_RUNNING = 2, V4_DRAINING = 3 };       /* V4_R_STATE; 1 is the preparation, 4 cycles that nobody sees from outside */
 
 /* ---- what no register tells ---- */
 #define V4_REGISTERS 2048u      /* registers of a core, */
+#define V4_LANE_REGISTERS 4096u /* of the lane */
+#define V4_LANE_SLOTS 8u        /* programs that run together; slot s writes in bank V4_LANE_PORTS + s */
+#define V4_LANE_PORTS 8u        /* the first banks: one arrival for each at every cycle */
+#define V4_LANE_BANK 256u
 #define V4_NET 256u             /* the last ones written by the network */
 #define V4_MAX_VCPL 65535u
 #define V4_MAX_Q 4u             /* two bits for the number of a copy */

@@ -21,7 +21,7 @@ ROWS = [
     ('wire', NOT_THERE, 0, UNTOUCHED), ('port', NOT_THERE, 0, UNTOUCHED), ('removed', NOT_THERE, 0, UNTOUCHED),
     ('removed_read', NOT_THERE, 0, UNTOUCHED), ('empty', 'empty path', 0, UNTOUCHED),
     ('outside', 'not inside a chip that the engine runs', 0, UNTOUCHED), ('chip_only', 'not inside a chip', 0, UNTOUCHED),
-    ('memory_write', 'a memory cannot be written from outside', 0, UNTOUCHED),
+    ('memory_write', None, 1, UNTOUCHED),
     ('memory_whole', 'a whole memory, give one word', 0, UNTOUCHED),
     ('memory_index', 'must be a number from 0 to 15', 0, UNTOUCHED), ('memory_negative', 'must be a number from 0 to 15', 0, UNTOUCHED),
     ('memory_name', 'must be a number from 0 to 15', 0, UNTOUCHED),
