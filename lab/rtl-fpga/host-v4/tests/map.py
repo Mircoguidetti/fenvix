@@ -596,6 +596,16 @@ def group_clock():
         x.m.open()
 
 
+def group_lane():
+    """the lane: its place in the map, how many registers and slots it has, the bank of each port and slot"""
+    sys.path.insert(0, os.path.join(HOST, '..', 'host-lane'))
+    import cl_lane
+    cl_lane.limits(V['V4_LANE_REGISTERS'], V['V4_LANE_SLOTS'])
+    for i in range(3):
+        _tally, bad = cl.many((i, 2, cl_lane.sequence))
+        assert not bad, bad
+
+
 GROUPS = {n[6:]: f for n, f in list(globals().items()) if n.startswith('group_')}
 
 
@@ -603,7 +613,8 @@ GROUPS = {n[6:]: f for n, f in list(globals().items()) if n.startswith('group_')
 # who must see a number: `runs`, if it is not here
 SEEN_BY = dict(V4_RUNNING='states', V4_DRAINING='states', V4_R_CYCLE='cycle', V4_MAX_VCPL='vcpl', V4_MAX_Q='q', V4_MAX_ROWS='rows', V4_ROW='rows', V4_MAX_BATCHES='built',
                V4_MAX_LANES='built', V4_QUEUE_MARGIN='queue', V4_BATCH_CYCLES='deliver', V4_X_REREADS='rereads', V4_CL_ALL_ERRORS='cl', V4_R_ERRORS='errors', V4_R_RUN='number', V4_CL_CLOCK='clock', V4_CL_NO_CLOCK='clock',
-               V4_CLOCK_THERE='clock', V4_CLOCK_LOST='clock', V4_CLOCK_SHIFT='clock')
+               V4_CLOCK_THERE='clock', V4_CLOCK_LOST='clock', V4_CLOCK_SHIFT='clock',
+               **dict.fromkeys(('V4_R_LANE', 'V4_CTL_LANE_LENGTHS', 'V4_LANE_REGISTERS', 'V4_LANE_SLOTS', 'V4_LANE_PORTS', 'V4_LANE_BANK'), 'lane'))
 # not one more and one less: those that are not a number of the circuit, or that count by bits or by bytes
 INSTEAD = dict(V4_THE_MACHINE=(0, 1 << 30), V4_CL_ALL_ERRORS=(0x0F, 0x1E, 0x20), V4_DMA_BYTES=(4, 16), V4_CLOCK_LOST=(1, 4),
                V4_X_REREADS=(21, 23, 24, 31), V4_DMA_MOST=(16384,))                                # how much the driver takes in one call: with less there are only more calls

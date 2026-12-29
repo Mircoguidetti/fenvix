@@ -327,7 +327,7 @@ def machines(tree):
 
 
 def host(tree, old):
-    """the library in C, in front of isa 104, 105 and of a `loadable` that is not there"""
+    """the library in C, in front of isa 104, 105 and of a `loadable` that is not there. Since it knows the lane it loads isa 105 too, on a backend with the lane"""
     use(tree, 'runtime-host/tests')
     import lib
     s = lib.Backend(x=None)
@@ -337,7 +337,19 @@ def host(tree, old):
         stops('host 104', lambda: lib.Rt(f'{ROM}/lane0', s), 'isa 104')
         stops('host 105', lambda: lib.Rt(f'{ROM}/lane1', s), 'isa 105')
         return
-    stops('host 105', lambda: lib.Rt(f'{ROM}/lane1', s), 'isa 105')
+    if 'lane' not in lib.FUNCTIONS:                                 # the tree made from patches/: its library is older than the lane
+        stops('host 105', lambda: lib.Rt(f'{ROM}/lane1', s), 'isa 105')
+    else:
+        stops('host 105 without a lane', lambda: lib.Rt(f'{ROM}/lane1', s), 'does not take a program with the lane')
+        written = {}
+        s.lane = lib.FUNCTIONS['lane'](lambda *_a: 0)
+        s.write = lib.FUNCTIONS['write'](lambda _x, f, a, v, n, _e: written.update({(f, a + i): v[i] for i in range(n)}) or 0)
+        rt = lib.Rt(f'{ROM}/lane1', s)
+        rt.load()
+        rt.close()
+        doc, _words = program(f'{ROM}/lane1')
+        first, m = min(written), doc['memorie']['rom_reg.mem']
+        equal('host 105: the words of its image', written, {(m['fpga'], first[1] + i): int(v, 16) for i, v in doc['immagini']['rom_reg.mem']['words']})
     import fake
     doc, words = program(f'{ROM}/lane0')
     for k in 'immagini', 'loadable':

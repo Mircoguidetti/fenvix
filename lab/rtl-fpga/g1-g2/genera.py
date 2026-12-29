@@ -63,6 +63,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, QUI)
 import cone as CO  # noqa: E402
 import deposit_check as DC  # noqa: E402
+import early_reads as ER  # noqa: E402
 import confronto_casuale as CC  # noqa: E402
 import directives as D  # noqa: E402
 import multi_clock as MC  # noqa: E402
@@ -2013,9 +2014,9 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
           ''.join(f', {x}' for x in a_in + a_out) + ');',
           f'  import "DPI-C" function void fnxg_{top}_chiudi(input chandle fnx_g);',
           *([f'  import "DPI-C" context function int fnxg_{top}_names(input chandle fnx_g, input string fnx_path);',
-             *[f'  export "DPI-C" function fnxg_{top}_{x};' for x in ('moment', 'refresh', 'stop', *(['covered'] if multi else []))],
+             *[f'  export "DPI-C" function fnxg_{top}_{x};' for x in ('moment', 'refresh', 'stop', *(['covered'] if multi else []), *(['word'] if cone and cone.memories else []))],
              *([f'  import "DPI-C" context function int fnxg_{top}_reset(input chandle fnx_g, input int fnx_i);'] if multi else [])]
-            if backdoor else []),
+            if backdoor else [f'  import "DPI-C" function int fnxg_{top}_reset(input chandle fnx_g, input int fnx_i);'] if multi and multi.starts else []),
           '  chandle fnx_g;',
           '  string fnx_file;',
           f'  {"longint" if multi else "int"} unsigned fnx_edges = 0, fnx_edges_done = 0;']
@@ -2118,6 +2119,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
               f'    if (fnxg_{top}_iniziali(fnx_g{t_out}) != 0) return 1;',
               *[f"    {value[n]} = {cast(n, 'fnx_t_' + n)};{f' {MC.expected(n)} = fnx_t_{n};' if multi else ''}" for n, _w in reg_out], *[f'    {n} = fnx_t_{n};' for n, *_x in copies],
               '    fnx_written = $realtime; fnx_was_written = 1;', '    return 0;', '  endfunction',
+              *(cone.word(f'fnxg_{top}_word') if cone and cone.memories else []),
               f'  function void fnxg_{top}_stop(input string fnx_text);',
               f'    $fatal(1, "guscio {top}: %s", fnx_text);', '  endfunction']
     r += ['  initial begin',
@@ -2159,7 +2161,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
               f'    if (fnx_edges != fnx_edges_done) $fatal(1, "guscio {top}: two rising edges of {clock} in '
               f'the same time step: the chip reads its registers before the update of the first edge, the wrapper cannot '
               f'(form not proven)");',
-              *([f'    if (fnx_was_written && fnx_written == $realtime) $fatal(1, "guscio {top}: a register written by the bench at the '
+              *([f'    if (fnx_was_written && fnx_written == $realtime) $fatal(1, "guscio {top}: a register or a memory written by the bench at the '
                  f'same instant as a rising edge of {clock}: the chip would mix old and new values there. Write it at another '
                  f'moment, for example one time unit after the falling edge");', '    fnx_was_written = 0;'] if backdoor else []),
               '    fnx_edges = fnx_edges + 1; fnx_edges_done <= fnx_edges;' + (' fnx_high = 1;' if backdoor else ''),
@@ -2203,10 +2205,12 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
 OTHER = 'FNX_OTHER_SIMULATOR'
 
 
-def testo_cpp(top, ingressi, uscite, sha, hidden=(), names=None, multi=None, registers=()):
+def testo_cpp(top, ingressi, uscite, sha, hidden=(), names=None, multi=None, registers=(), early='', copied=()):
+    """early: early_reads.text; copied: the memories that the wrapper has a copy of, by their name in the engine (cone.py)"""
     passati = [(n, w) for n, w, x in ingressi if x]
     from_engine = [x for x in uscite if x[2] == 'reg'] + list(hidden)
     reg_out = [(n, w, v) for n, w, _t, v in from_engine]
+    starts = names is None and multi and multi.starts      # with names the same table is below
     kinds = ['FNXN_OUT' if t == 'out' else 'FNXN_REG' for _n, _w, t, _v in from_engine]
 
     def tabella(tipo, nome, xs):
@@ -2226,10 +2230,13 @@ def testo_cpp(top, ingressi, uscite, sha, hidden=(), names=None, multi=None, reg
          tabella('int', 'TIPO_OUT', kinds),
          f'static const int N_IN = {len(passati)}, N_OUT = {len(reg_out)};',
          '',
+         *([*MC.cpp(multi, top, registers), ''] if starts else []),
          'extern "C" {',
          f'void *fnxg_{top}_apri(const char *file) {{',
-         f'    return fnxg_apri(file, {testo_c(top)}, SHA, N_IN, NOMI_IN, W_IN, N_OUT, NOMI_OUT, W_OUT, TIPO_OUT);',
+         f'    {"void *g =" if starts else "return"} fnxg_apri(file, {testo_c(top)}, SHA, N_IN, NOMI_IN, W_IN, N_OUT, NOMI_OUT, W_OUT, TIPO_OUT);',
+         *(['    if (g && fnxg_resets(g, RESETS, nullptr)) return nullptr;', '    return g;'] if starts else []),
          '}',
+         *([f'int fnxg_{top}_reset(void *g, int k) {{ return fnxg_reset(g, k); }}'] if starts else []),
          f'const char *fnxg_{top}_errore(void *g) {{ return fnxg_errore(g); }}',
          f'void fnxg_{top}_x_ferma(void *g) {{ fnxg_x_ferma(g, 1); }}',
          f'void fnxg_{top}_chiudi(void *g) {{ fnxg_chiudi(g); }}']
@@ -2258,9 +2265,13 @@ def testo_cpp(top, ingressi, uscite, sha, hidden=(), names=None, multi=None, reg
               'static const FnxgName NAMES[] = {', *[row(*x[:-2], why=x[-2], note=x[-1]) for x in names],
               '    {nullptr, nullptr, 0, 0, 0, 0, 0, 0, 0, 0, nullptr, nullptr}};', *(MC.cpp(multi, top, registers) if multi else []), 'extern "C" {',
               *[f'{t} fnxg_{top}_{n};' for t, n in
-                (('int', 'moment()'), ('int', 'refresh()'), ('void', 'stop(const char *)'), *([('int', 'covered(int)')] if multi else []))],
+                (('int', 'moment()'), ('int', 'refresh()'), ('void', 'stop(const char *)'), *([('int', 'covered(int)')] if multi else []), *([('int', 'word(int, int, int, int)')] if copied else []))],
               *([f'int fnxg_{top}_reset(void *g, int k) {{ return fnxg_reset(g, k); }}'] if multi else []),
               f'int fnxg_{top}_names(void *g, const char *path) {{',
+              # one word of a memory written by the bench: the reads done one cycle before, and the copies of the wrapper
+              *([f'    static const char *const COPIED[] = {{{", ".join([*map(testo_c, copied), "nullptr"])}}};', '    static const char *const EARLY =',
+                 *(f'        {testo_c(x)}' for x in early.splitlines(keepends=True) or ['']), '        ;',
+                 f'    if (fnxg_memories(g, EARLY, COPIED, {f"fnxg_{top}_word" if copied else "nullptr"})) return 1;'] if early or copied else []),
               *([f'    if (fnxg_resets(g, RESETS, fnxg_{top}_covered)) return 1;'] if multi else []),
               f'    return fnxg_names(g, path, NAMES, {len(names)}, fnxg_{top}_moment, fnxg_{top}_refresh, fnxg_{top}_stop);',
               '}', '}  // extern "C"']
@@ -2318,8 +2329,9 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
         hidden += [(n, w, 'out', n) for _m, writes in cone.write_names() for write in writes for n, w, _x in write]
     per_nome = {d['nome']: d for d in f.regs.values()}
     inizi = {n: per_nome[r]['init'] for n, _w, t, r in uscite if t == 'reg'}
+    compiled = cone.with_writes() if cone else f
     try:
-        p, fnxm, info = PR.prepara(cone.with_writes() if cone else f, cartella, top, F=F)
+        p, fnxm, info = PR.prepara(compiled, cartella, top, F=F)
     except ErroreGuscio:     # passa così com'è, non riscritto come errore del compilatore qui sotto
         raise
     except Exception as e:      # errori del compilatore della fase 2: un messaggio, non un traceback (revisore esterno
@@ -2340,11 +2352,12 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
                                               {n for n, c in (interni or {}).get('continuous', {}).items() if c},
                                               {n for n, _w, t, _v in uscite if t == 'const'}),
                           ErroreGuscio) if chip else None
-    names, names_report = None, 'not made (without --backdoor): uvm_hdl_* stops with a message'
+    names, early, names_report = None, '', 'not made (without --backdoor): uvm_hdl_* stops with a message'
     if backdoor is not None:
         try:
-            names, names_report = DC.table(chip, top, f, p, fnxm, *backdoor, warnings=[*(rapporto or {}).get('avvisi', ()), *albero])
-        except DC.DepositError as e:
+            early = ER.text(compiled, p, info)
+            names, names_report = DC.table(chip, top, f, p, fnxm, *backdoor, warnings=[*(rapporto or {}).get('avvisi', ()), *albero], early=early)
+        except (DC.DepositError, ER.EarlyError) as e:
             raise ErroreGuscio(f'--backdoor: {e}')
 
     def wrapper(late=(), kept=(), reduced=()):
@@ -2371,7 +2384,8 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     with open(os.path.join(cartella, f'guscio_{top}.sv'), 'w', errors='surrogateescape') as fh:
         fh.write(testo_g)
     with open(os.path.join(cartella, f'guscio_{top}.cpp'), 'w') as fh:
-        fh.write(testo_cpp(top, ingressi, uscite, sha, engine_hidden, names, multi, p.registri))
+        fh.write(testo_cpp(top, ingressi, uscite, sha, engine_hidden, names, multi, p.registri, early,
+                           [f.mems[m]['nome'] for m in cone.memories] if cone else ()))
     if names is not None:       # the same table for other programs
         with open(os.path.join(cartella, f'names_{top}.json'), 'w') as fh:
             json.dump([dict(zip(('path', 'engine', 'memory', 'width', 'left', 'right', 'first', 'last', 'reversed', 'blocking', 'no_write', 'note'), x))

@@ -1,0 +1,5 @@
+delays.py on lr10, words-1, 2 cycles from cycle 600, one process, in the container (26/12/2026); the last line of each: seconds and peak of the memory (ru_maxrss)
+isa 5, from cycle 600, 2 cycles, transport longest (2023, 2023) with 1919 asked and 2023 tolerated: values EQUAL; pauses [0, 0, 0, 0, 0, 0, 0, 0]; 5874 cycles of the engine, 4128 without pauses, start and end apart; 179 + 323 s
+515.2806470394135 s 7.389412 GB
+isa 4, from cycle 600, 2 cycles, transport longest (1965, 1965) with 1919 asked and 1965 tolerated: values EQUAL; pauses [0, 0, 0, 0, 0, 0, 0, 0]; 5976 cycles of the engine, 4456 without pauses, start and end apart; 110 + 272 s
+398.1039047241211 s 7.644292 GB

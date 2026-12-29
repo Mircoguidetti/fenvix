@@ -8,6 +8,8 @@
 #include <string.h>
 
 #define MAX_WIDTH (1u << 24)
+#define LANE_SLOTS 8u
+#define LANE_REGISTERS 4096u
 #define MAX_NODE_WIDTH (1u << 16)       /* in the cones: a division costs the square of the width, here a quarter of a second */
 
 int fnx_error(fnxrt *rt, int code, const char *f, ...) {
@@ -102,16 +104,20 @@ static int inside(struct set *s, fnx_place p, int put) {
 struct map {                    /* what is needed only while opening */
   uint32_t F, core, R, W;
   uint8_t *present;             /* present[f * core + c]: the core exists */
+  uint8_t *lane;                /* lane[f]: FPGA f has a lane, which is core number `core`. NULL if the program is not isa 5 or 105 */
   struct set state;
 };
 
 /* [FPGA, core, register] */
 static int read_place(fnxrt *rt, const struct map *m, uint32_t i, const char *name, fnx_place *p) {
   uint32_t v[3], k = fnx_json_child(D, i);
+  int here = 0;                 /* 1: in the lane */
   if (X(i).type != J_LIST || X(i).n != 3) return INVALID("%.300s: a place is [FPGA, core, register]", name);
-  for (int z = 0; z < 3; z++, k = X(k).next)
-    if (integer(rt, k, name, 0, (int64_t)(z == 0 ? m->F : z == 1 ? m->core : m->R) - 1, &v[z])) return -1;
-  if (!m->present[v[0] * m->core + v[1]]) return INVALID("%.300s: core %u of FPGA %u does not exist", name, v[1], v[0]);
+  for (int z = 0; z < 3; z++, k = X(k).next) {
+    if (integer(rt, k, name, 0, (int64_t)(z == 0 ? m->F : z == 1 ? m->core + !!m->lane : here ? LANE_REGISTERS : m->R) - 1, &v[z])) return -1;
+    here = z && v[1] == m->core;
+  }
+  if (here ? !m->lane[v[0]] : !m->present[v[0] * m->core + v[1]]) return INVALID("%.300s: core %u of FPGA %u does not exist", name, v[1], v[0]);
   *p = (fnx_place){v[0], FNX_ADDRESS(v[1], FNX_SP_REG, v[2])};
   return 0;
 }
@@ -321,15 +327,15 @@ static int one_image(fnxrt *rt, uint32_t o) {
   }
   return 0;
 }
-/* `loadable` and `immagini`. Before isa 104 there are no images, and a missing `loadable` says that no memory may be written from outside */
+/* `loadable` and `immagini`. Under isa 100 there are no images, and a missing `loadable` says that no memory may be written from outside */
 static int images(fnxrt *rt) {
   uint32_t o = fnx_json_find(D, 0, "immagini"), l = fnx_json_find(D, 0, "loadable"), der;
   const char *s;
   int h;
-  if (!rt->with_images && o) return INVALID("immagini: only with isa 104");
+  if (!rt->with_images && o) return INVALID("immagini: only with isa 104 or 105");
   if (rt->with_images && (find_typed(rt, 0, "program", "immagini", J_OBJECT, &o) || find_typed(rt, 0, "program", "loadable", J_LIST, &l) ||
                           find_typed(rt, 0, "program", "derivati", J_LIST, &der))) return -1;
-  if (rt->with_images && !X(o).n) return INVALID("immagini: isa 104 without images");
+  if (rt->with_images && !X(o).n) return INVALID("immagini: isa 104 or 105 without images");
   if (l && X(l).type != J_LIST) return INVALID("loadable: a list is needed");
   for (uint32_t k = l ? fnx_json_child(D, l) : 0; k; k = X(k).next) {
     if (text(rt, k, "loadable", &s)) return -1;
@@ -665,6 +671,25 @@ static int read_file(fnxrt *rt, const char *program, const char *suffix, char **
   return e;
 }
 
+static void sum_of(const char *t, size_t n, char *hex) {        /* 65 characters */
+  struct sha256 h;
+  uint8_t sum[32];
+  fnx_sha256_start(&h);
+  fnx_sha256_add(&h, t, n);
+  fnx_sha256_finish(&h, sum);
+  for (int i = 0; i < 32; i++) snprintf(hex + 2 * i, 3, "%02x", sum[i]);
+}
+static uint64_t *words64(fnxrt *rt, const char *t, size_t n) {  /* 64-bit words, lowest byte first, on any machine */
+  uint64_t *x = malloc(n + 8);
+  if (!x) fnx_no_memory(rt);
+  for (size_t k = 0; x && k < n / 8; k++) {
+    uint64_t w = 0;
+    for (int b = 7; b >= 0; b--) w = w << 8 | (uint8_t)t[8 * k + (size_t)b];
+    x[k] = w;
+  }
+  return x;
+}
+
 /* the cores, and the programs one after the other in the binary file (ISA §8) */
 static int core(fnxrt *rt, struct map *m, uint32_t o, size_t ninstr) {
   size_t expected = 0;
@@ -681,22 +706,59 @@ static int core(fnxrt *rt, struct map *m, uint32_t o, size_t ninstr) {
   return 0;
 }
 
-static int document(fnxrt *rt, struct map *m, size_t ninstr) {
+/* the lanes of isa 5 and 105 (corsia-v4/CORSIA-v4.md §7): their words are in a third file, eight programs for each lane, one after the other */
+static int lanes(fnxrt *rt, struct map *m, const char *program) {
+  uint32_t list, slots, x, f, i, k;
+  size_t n, expected = 0;
+  const char *s;
+  char *t = NULL, hex[65];
+  int e;
+  if (find_typed(rt, 0, "program", "Lf", J_INTEGER, &x) || find_typed(rt, 0, "program", "Sc", J_INTEGER, &x) || find_typed(rt, 0, "program", "Pc", J_INTEGER, &x) ||
+      find_typed(rt, 0, "program", "corsie", J_LIST, &list) || text(rt, fnx_json_find(D, 0, "corsia_sha256"), "corsia_sha256", &s)) return -1;
+  if (!(m->lane = calloc(m->F, 1))) return fnx_no_memory(rt), -1;
+  if (!(e = read_file(rt, program, ".fnxc.bin", &t, &n))) {
+    sum_of(t, n, hex);
+    e = !(rt->lane = words64(rt, t, n));
+  }
+  free(t);
+  if (e) return -1;
+  if (n % 16 || strcmp(s, hex)) return INVALID("the file of the lane is not the one written with this JSON (corsia_sha256)");
+  rt->nlane = n / 16;
+  for (uint32_t l = fnx_json_child(D, list); l; l = X(l).next) {
+    if (field(rt, l, "lane", "fpga", 0, (int64_t)m->F - 1, &f) || find_typed(rt, l, "lane", "posti", J_LIST, &slots)) return -1;
+    if (m->lane[f]) return INVALID("FPGA %u has two lanes", f);
+    m->lane[f] = 1;
+    if (X(slots).n != LANE_SLOTS) return INVALID("lane of FPGA %u: %u slots instead of %u", f, X(slots).n, LANE_SLOTS);
+    for (x = fnx_json_child(D, slots); x; x = X(x).next) {
+      if (X(x).type != J_LIST || X(x).n != 2) return INVALID("lane of FPGA %u: a slot is [start, words]", f);
+      if (integer(rt, k = fnx_json_child(D, x), "a slot of the lane", 0, UINT32_MAX, &i) || integer(rt, X(k).next, "a slot of the lane", 0, UINT32_MAX, &k)) return -1;
+      if (i != expected || k > rt->nlane - expected) return INVALID("lane of FPGA %u: a program does not follow the previous one, or goes past the end of the file", f);
+      expected += k;
+    }
+  }
+  if (expected != rt->nlane) return INVALID("the file of the lane has %zu extra words", rt->nlane - expected);
+  return 0;
+}
+
+static int document(fnxrt *rt, struct map *m, const char *program, size_t ninstr) {
   static const char *const required[] = {"registri", "uscite", "memorie", "ingressi"};
-  uint32_t v, nx, ny, k, o[4], p = fnx_json_find(D, 0, "pacchi"), list;
+  uint32_t v, isa, nx, ny, k, o[4], p = fnx_json_find(D, 0, "pacchi"), list;
   size_t nplaces = 0, mt = 16, ms = 16;
   if (X(0).type != J_OBJECT) return INVALID("the document is not an object");
-  if (field(rt, 0, "program", "isa", 0, INT32_MAX, &v)) return -1;
-  if (v != 4 && v != 104) return INVALID("isa %u: 4 is needed, or 104", v);
-  rt->with_images = v == 104;
+  if (field(rt, 0, "program", "isa", 0, INT32_MAX, &isa)) return -1;
+  if (isa != 4 && isa != 5 && isa != 104 && isa != 105) return INVALID("isa %u: 4 is needed, or 5, or one of them + 100", isa);
+  rt->with_images = isa >= 100;
+  isa %= 100;
   if (field(rt, 0, "program", "voli", 1, 2, &v)) return -1;
   if (v != 1) return fnx_error(rt, FNXRT_EUNSUITABLE, "voli = %u: this library only handles 1", v), -1;
   if (field(rt, 0, "program", "F", 1, 8, &m->F) || field(rt, 0, "program", "NX", 1, 2048, &nx) || field(rt, 0, "program", "NY", 1, 2048, &ny) ||
       field(rt, 0, "program", "R", 1, 2048, &m->R) || field(rt, 0, "program", "W", 1, 32768, &m->W)) return -1;
   if (nx * ny > 2048) return INVALID("NX x NY = %u: more than 2048 cores", nx * ny);
   m->core = nx * ny;
+  if (isa == 5 && m->core > 2047) return INVALID("NX x NY = %u: with the lane at most 2047 cores", m->core);
   if (!(m->present = calloc((size_t)m->F * m->core, 1))) return fnx_no_memory(rt), -1;
   if (find_typed(rt, 0, "program", "core", J_LIST, &list) || core(rt, m, list, ninstr)) return -1;
+  if (isa == 5 && lanes(rt, m, program)) return -1;
   for (int i = 0; i < 4; i++)
     if (find_typed(rt, 0, "program", required[i], J_OBJECT, &o[i])) return -1;
   if (p && X(p).type != J_OBJECT) return INVALID("pacchi: an object is needed");
@@ -723,7 +785,6 @@ static int document(fnxrt *rt, struct map *m, size_t ninstr) {
 static int open_program(fnxrt *rt, const char *program) {
   struct map m = {0};
   struct sha256 h;
-  uint8_t bin[32];
   char *t = NULL, err_text[FNX_TEXT + 1] = "", hex[65];
   const char *s;
   size_t n, nbin;
@@ -733,32 +794,24 @@ static int open_program(fnxrt *rt, const char *program) {
     free(t);
     return e;
   }
-  rt->instr = (uint64_t *)malloc(nbin + 8);
-  if (!rt->instr) {
-    free(t);
-    return fnx_no_memory(rt);
-  }
-  for (size_t k = 0; k < nbin / 8; k++) {       /* 64-bit words, lowest byte first, on any machine */
-    uint64_t w = 0;
-    for (int b = 7; b >= 0; b--) w = w << 8 | (uint8_t)t[8 * k + (size_t)b];
-    rt->instr[k] = w;
-  }
-  fnx_sha256_start(&h);
-  fnx_sha256_add(&h, t, nbin);
-  fnx_sha256_finish(&h, bin);
+  sum_of(t, nbin, hex);
+  rt->instr = words64(rt, t, nbin);
   free(t);
+  if (!rt->instr) return rt->code;
   fnx_sha256_start(&h);                             /* the fingerprint of the program: the JSON holds the sha256 of the binary */
   fnx_sha256_add(&h, rt->json, n);
   fnx_sha256_finish(&h, rt->fingerprint);
   if ((e = fnx_json_parse(D, rt->json, n, err_text, sizeof err_text)))
     return e == 2 ? fnx_no_memory(rt) : fnx_error(rt, FNXRT_EPROGRAM, "%s", err_text);
-  for (i = 0; i < 32; i++) snprintf(hex + 2 * i, 3, "%02x", bin[i]);
   if (nbin % 8 || !(i = fnx_json_find(D, 0, "bin_sha256")) || text(rt, i, "bin_sha256", &s) || strcmp(s, hex))
     return fnx_error(rt, FNXRT_EPROGRAM, "the binary file is not the one written with this JSON (bin_sha256)");
-  e = document(rt, &m, nbin / 8) ? 1 : 0;
+  e = document(rt, &m, program, nbin / 8) ? 1 : 0;
   free(m.present);
+  free(m.lane);
   free(m.state.x);
   if (e) return rt->code;
+  if (rt->lane && !rt->s.lane) return fnx_error(rt, FNXRT_EUNSUITABLE, "isa 5 or 105: this backend does not take a program with the lane");
+  if (rt->lane && (e = rt->s.lane(rt->s.x, rt->lane, rt->nlane, err_text))) return fnx_backend_failed(rt, e, "the backend does not accept the lane", err_text);
   if ((e = rt->s.program(rt->s.x, D, rt->instr, nbin / 8, err_text))) return fnx_backend_failed(rt, e, "the backend does not accept the program", err_text);
   for (i = 0; i < rt->nouts; i++) {
     rt->outs[i].bench = rt->s.arrives && !rt->s.arrives(rt->s.x, i) ? FNXRT_NO_PLACE : rt->nwout;
@@ -790,7 +843,7 @@ int fnxrt_open(fnxrt **out, const char *program, const fnx_backend *backend) {
 void fnxrt_close(fnxrt *rt) {
   if (!rt || rt->inside) return;
   fnx_json_free(&rt->doc);
-  free(rt->json); free(rt->warnings); free(rt->instr);
+  free(rt->json); free(rt->warnings); free(rt->instr); free(rt->lane);
   for (uint32_t i = 0; rt->mem && i < rt->nmem; i++) free(rt->mem[i].image), free(rt->mem[i].pieces);
   free(rt->reg); free(rt->parts); free(rt->mem); free(rt->outs); free(rt->ins); free(rt->places); free(rt->names); free(rt->tab);
   free(rt->der); free(rt->order); free(rt->nodes); free(rt->args); free(rt->fetch); free(rt->constants); free(rt->calc); free(rt->cache);

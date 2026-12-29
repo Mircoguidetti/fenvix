@@ -1,0 +1,25 @@
+1. one ResNet50 image
+ours_min=6.7 ours_with_compilation_min=48.2
+verilator_4_tiles_h=4.2-4.6
+verilator_8_tiles_h=9.9-10.4
+best_verilator_min=37
+firesim_s=4.4
+4_tiles_million_gates=1.7-2.2
+8_tiles_million_gates=3.4-4.4
+one_layer_s=0.28-1.11
+2. external memory seen from the engine
+chip_cycle_us=9.1 read_us=0.29 reads_in_a_row_per_cycle=31 needed_MB_s=90
+memory_8_fpgas_MB=42 biggest_single_memory_MB=5.3
+3. value of one month, million dollars
+team_small=0.56
+team_mid=1.44
+burn=8
+team_small_average_salary=0.22
+team_mid_average_salary=0.57
+months_over_price=34-476
+4. what we would earn, one machine always on
+month_revenue=16790 month_margin=5227 campaign_revenue=100740 campaign_margin=31361
+5. minutes for the first three runs on one compilation
+1: ours=48 best_verilator_without_its_compilation=37
+2: ours=55 best_verilator_without_its_compilation=73
+3: ours=62 best_verilator_without_its_compilation=110

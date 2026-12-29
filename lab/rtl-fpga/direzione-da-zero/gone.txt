@@ -1,0 +1,9 @@
+# Companies bought, closed or absorbed, when the census file does not say so. company;what;source
+LeapMind;closed 31/07/2024;https://eetimes.itmedia.co.jp/ee/spv/2407/29/news094.html
+GrAI Matter Labs;bought by Snap 2023;https://bits-chips.com/artikel/grai-matter-labs-quietly-snapped-up-by-snap/
+Perceive;sale to Amazon announced 08/2024, closing not checked;https://www.geekwire.com/2024/amazon-to-acquire-perceive-for-80m-from-xperi-expanding-its-ai-technology-for-edge-devices/
+GreenWaves Technologies;liquidation since 14/01/2025;https://www.pappers.fr/entreprise/greenwaves-technologies-808076582
+Ventana Micro Systems;bought by Qualcomm 12/2025;docs/rtl-fpga/aziende-ai-revisione/dati/emulatore-usa-canada.csv
+Kinara;bought by NXP;docs/rtl-fpga/aziende-ai-revisione/dati/emulatore-usa-canada.csv
+NeuroBlade;bought by AWS 10/2025;https://www.storagenewsletter.com/2025/10/23/aws-swallows-neuroblade/
+SimpleMachines;closed early 2021;https://karu.sites.cs.wisc.edu/wiki/index.php/Main/SimpleMachinesWikiPage

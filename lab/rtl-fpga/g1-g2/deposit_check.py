@@ -10,10 +10,13 @@ Writing: a register can be written if
   FPGAs): the value read in advance would stay the old one. This is decided from the FNX-IR, for every register, because
   random inputs do not find it when the memory is empty (reviewers of the plan, CRITICAL);
 - it has no part in the choice of a `case` whose full_case the converter keeps (kept_cases, not_safe). genera.py asks for the
-  fewest of them;
+  fewest of them. If the selector can come by itself to a value without a branch, the first write of any name says it (without_a_branch), on stderr:
+  it is about the chip, not about that name, so it is not a report of the bench (`whole chip: `, guscio_comune.cpp);
 - deposit_check.cpp finds no difference: the chip in Verilator and the engine, run together with random inputs, with random
   values written in that register. It finds what the converter translates in another way for a state that the chip never
   reaches by itself. As every random check, it can miss a rare one.
+One word of a memory can be written with the same last two rules: the reads done one cycle before are done again after the write
+(early_reads.py, nomi.cpp), and no word of a memory filled from a file is written, which the engine says at the write.
 A register that cannot be written can be read, and the reason is in the table and in the report."""
 import json
 import os
@@ -163,37 +166,66 @@ def _constant(x):
     return int(m.group(2).replace('_', ''), {'b': 2, 'o': 8, 'd': 10, 'h': 16}[m.group(1)]) if m else None
 
 
-def not_safe(f, cases, engine):
-    """The registers of f that a bench must not write because of the cases of kept_cases: all the ones that can have a part, at
+def not_safe(f, cases, engine, memories=False):
+    """The registers of f (with memories, its memories too) that a bench must not write because of the cases of kept_cases: all the ones that can have a part, at
     once or after any number of cycles, in the choice of a branch. One exception, with a proof: if the only values that ever
-    enter the selector (first value, and every arm of the muxes in front of it) are constants with a branch or the selector
-    itself, no other register can give it a value without a branch, and only the selector is in the list. The rule was wider
+    enter the selector (first value, and every arm of the muxes in front of it) are the selector itself, constants with a branch, or constant
+    bits put together with bits that can be anything (_possible) where every value that comes out has a branch, no other register can give it a value without a branch, and only the selector is in the list. The rule was wider
     three times and every time a chip was found that broke it: what has no proof is not written.
     engine: {path: name in f}. A variable that is not a register: every register."""
-    every, of = {r['nome'] for r in f.regs.values()}, {r['nome']: i for i, r in f.regs.items()}
+    every, of = {r['nome'] for r in [*f.regs.values(), *(f.mems.values() if memories else ())]}, {r['nome']: i for i, r in f.regs.items()}
     if cases is None or any(n not in engine for names, _v in cases for n in names):
         return every
     got = set()
     for names, values in cases:
         for sel in (of[engine[n]] for n in names):
-            seen, todo, constant = set(), [f.regs[sel]['next']], values is not None and f.regs[sel]['init'] in values
-            while todo and constant:
-                x = todo.pop()
-                if x in seen or x == sel:
-                    continue
-                seen.add(x)
-                op, _w, arguments, numbers = f.nodi.get(x, ('', 0, (), ()))
-                if op == 'mux':
-                    todo += arguments[1:]
-                else:
-                    constant = op == 'const' and numbers[0] in values
+            constant = _always_a_branch(f, sel, values)
             got |= {f.regs[sel]['nome']} if constant else _behind(f, sel)
+    return got if memories else got & {r['nome'] for r in f.regs.values()}
+
+
+def without_a_branch(f, cases, engine):
+    """True if there is no proof that the selector of every one of kept_cases always has a value with a branch, whatever a bench writes in what not_safe
+    leaves open. With such a value the variables that the branches give keep their old value in the chip, and in the engine they go on having the one of the last branch: a write
+    in anything that this branch reads can be seen in the engine alone."""
+    of = {r['nome']: i for i, r in f.regs.items()}
+    return cases is None or any(engine.get(n) not in of or not _always_a_branch(f, of[engine[n]], values) for names, values in cases for n in names)
+
+
+def _always_a_branch(f, sel, values):
+    """the proof of not_safe: only values with a branch (`values`, None if they are not known) enter the register sel"""
+    seen, todo, constant = set(), [f.regs[sel]['next']], values is not None and f.regs[sel]['init'] in values
+    while todo and constant:
+        x = todo.pop()
+        if x in seen or x == sel:
+            continue
+        seen.add(x)
+        op, _w, arguments, numbers = f.nodi.get(x, ('', 0, (), ()))
+        if op == 'mux':
+            todo += arguments[1:]
+        else:
+            constant = _possible(f, x) <= values if op == 'concat' else op == 'const' and numbers[0] in values
+    return constant
+
+
+def _possible(f, x):
+    """the values that node x can have if the ones that are not constants can have any, or more than those; for a wide one {None}"""
+    op, w, arguments, numbers = f.nodi.get(x, ('', f.larghezze[x], (), ()))
+    if op == 'const':
+        return {numbers[0]}
+    if w > 6:
+        return {None}
+    if op != 'concat':
+        return set(range(1 << w))
+    got = {0}
+    for a in arguments:         # the first one has the high bits
+        got = {v << f.larghezze[a] | y for v in got for y in _possible(f, a)}
     return got
 
 
 def _behind(f, x):
-    """every register from which something arrives in x, after any number of cycles"""
-    seen, todo = set(), [x]
+    """every register and every memory from which something arrives in x, after any number of cycles"""
+    seen, todo, read = set(), [x], set()
     while todo:
         x = todo.pop()
         if x in seen:
@@ -203,18 +235,19 @@ def _behind(f, x):
             todo.append(f.regs[x]['next'])
         elif x in f.nodi:
             op, _w, arguments, _k = f.nodi[x]
+            read |= {f.mems[arguments[0]]['nome']} if op == 'memr' else set()
             todo += [y for w in f.mems[arguments[0]]['scritture'] for y in w] + [arguments[1]] if op == 'memr' else arguments
-    return {f.regs[x]['nome'] for x in seen if x in f.regs}
+    return {f.regs[x]['nome'] for x in seen if x in f.regs} | read
 
 
-def indexes(f, warnings):
-    """-> ({register: [memories]}, [other warnings]). The registers from which something arrives in an index of a memory for which
+def indexes(f, warnings, memories=False):
+    """-> ({register (with memories, memory too): [memories]}, [other warnings]). The registers from which something arrives in an index of a memory for which
     the converter warns that the index can go out of the memory (H6); and the warnings on an index of a vector or of an array
     (genera.controlla_albero, H6-ter), which do not say the register: they count for all of them. In the chip alone it may never
     happen; with a write from outside it can, and then Verilator takes or writes another bit or word than the engine. It cannot be
     stopped without stopping almost every register of a processor, and it needs --accetta-rapporto, so the first write says it."""
     names = {m['nome']: i for i, m in f.mems.items()}
-    got, others = {}, []
+    wanted, got, others = {r['nome'] for r in f.regs.values()} | (set(names) if memories else set()), {}, []
     for x in warnings:
         m = re.match(r'memoria (.+?): .*\(H6\)', x)
         if m and m.group(1) in names:
@@ -224,19 +257,19 @@ def indexes(f, warnings):
                     got.setdefault(r, set()).add(m.group(1))
         elif re.search(r'indice|può differire', x):         # a form that this program does not know counts for all, too
             others.append(x)
-    return {r: sorted(x) for r, x in got.items()}, list(dict.fromkeys(others))
+    return {r: sorted(x) for r, x in got.items() if r in wanted}, list(dict.fromkeys(others))
 
 
-def table(chip, top, f, program, fnxm, given, kept=(), rounds=4, writes=8, seed=11, warnings=()):
-    """-> ([(path, engine name, memory, width, left, right, first, last, reversed, written with `=`,
+def table(chip, top, f, program, fnxm, given, kept=(), rounds=4, writes=8, seed=11, warnings=(), early=''):
+    """early: early_reads.text. -> ([(path, engine name, memory, width, left, right, first, last, reversed, written with `=`,
     reason not to write or None, warnings at the first write or None)], report). warnings: the ones of the converter's report.
     kept: see kept_cases; given: None if the FNX-IR comes from the converter's Verilog way, which turns over the order of the
     words of a memory declared [0:N]."""
     with tempfile.TemporaryDirectory(prefix='fnx_deposit_') as d:
-        return _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warnings, d)
+        return _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warnings, early, d)
 
 
-def _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warnings, d):
+def _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warnings, early_text, d):
     tree, paths, names = _tree(chip, top)
     path_of = {e: p for p, e in names.items()} if given is None else {e: p for e, p in given.items() if p in names}
     inputs = [(n, w) for _i, n, w in f.ingressi]
@@ -301,11 +334,12 @@ def _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warni
     if twice:
         raise DepositError(f'two registers of the engine for {", ".join(twice)}')
     early = early_addresses(f, program)
-    cases = not_safe(f, kept_cases(chip, top, kept), {_plain(n): e for n, e, _w in known})
+    which, by_path = kept_cases(chip, top, kept), {_plain(n): e for n, e, _w in known}
+    cases, open_case = not_safe(f, which, by_path, True), without_a_branch(f, which, by_path)
     never = {e: 'a memory is read one cycle before with an address that depends on it' if e in early else
              'a `full_case` that the converter needs depends on it: a value without a branch goes to the last one'
-             for _n, e, _w in known if e in early or e in cases}
-    (wide, others), now = indexes(f, warnings), blocking(tree, paths)
+             for _n, e, *_w in [*known, *words] if e in early or e in cases}
+    (wide, others), now = indexes(f, warnings, True), blocking(tree, paths)
     resets = set(CC.ingressi_reset(inputs))
     spec = [('SO', *sos), ('FNXM', fnxm), ('SEED', seed), ('ROUNDS', rounds, writes, 300)]
     if multi:       # every clock port with its calendar (0: the chip does not use it) and the edges that are ticks
@@ -321,7 +355,11 @@ def _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warni
     at = {n: k for k, (n, _w) in enumerate(inputs)}
     spec += [('IN', n, w, int(n in resets), *([ways[n]] if n in ways else [])) for n, w in inputs] + [('OUT', n, w) for n, w in outputs]
     spec += [('REG', pre + n, e, w, int(e in never), *([at[high[e]]] if e in high else [])) for n, e, w in known]
-    spec += [('MEM', pre + n, e, w, abs(a - b) + 1, x) for n, e, w, a, b, x in words]
+    spec += [('MEM', pre + n, e, w, abs(a - b) + 1, x, int(e in never)) for n, e, w, a, b, x in words]
+    if early_text:
+        spec.append(('EARLY', os.path.join(d, 'early')))
+        with open(spec[-1][1], 'w') as fh:
+            fh.write(early_text)
     with open(os.path.join(d, 'spec'), 'w') as fh:
         fh.write('\n'.join('\t'.join(map(str, x)) for x in spec) + '\n')
     exe, include = os.path.join(d, 'check'), subprocess.run([V._verilator(), '--getenv', 'VERILATOR_ROOT'], capture_output=True,
@@ -341,15 +379,22 @@ def _table(chip, top, f, program, fnxm, given, kept, rounds, writes, seed, warni
         left, right = next((int(x[2]), int(x[3])) for x in lines if x[0] == kind and int(x[1]) == k)
         return (left, right) if abs(left - right) + 1 == w and min(left, right) >= 0 else (-1, -1)
     bad = {int(x[1]): x[2] for x in lines if x[0] == 'BAD'}
+    bad_words = {int(x[1]): x[2] for x in lines if x[0] == 'BADMEM'}
     got = []
-    for k, (n, e, w) in enumerate(known):
+
+    def rest(e, k, bad, what):
+        """the reason not to write, and the warnings"""
         why = never.get(e) or (f'the chip and the engine then give different values ({bad[k][:200]})' if k in bad else None)
-        notes = [f'the index of the memory {m} depends on this register and can go out of the memory (H6, accepted with --accetta-rapporto): '
+        notes = [f'the index of the memory {m} depends on this {what} and can go out of the memory (H6, accepted with --accetta-rapporto): '
                  f'there the chip in Verilator can use another word than the engine. Said once for each memory' for m in wide.get(e, ())]
         notes += [f'after a write from outside an index of the chip can go out of its vector or array, and there the chip in Verilator can give '
                   f'another value than the engine (accepted with --accetta-rapporto): {x}. Said once' for x in others]
-        got.append((n, e, 0, w, *bits('NAME', k, w), 0, 0, 0, int(_plain(n) in now), why, None if why else '\n'.join(notes) or None))
-    got += [(n, e, 1, w, *bits('WORD', k, w), a, b, x, int(_plain(n) in now), None, None) for k, (n, e, w, a, b, x) in enumerate(words)]
+        if open_case:
+            notes.append('whole chip: the converter keeps a `full_case` of the chip, and its selector can come to a value without a branch: while it has one, the chip in Verilator keeps '
+                         'the old value of what the case gives and the engine follows the last branch, with what is written from outside too (accepted with --accetta-rapporto). Said once')
+        return why, None if why else '\n'.join(notes) or None
+    got += [(n, e, 0, w, *bits('NAME', k, w), 0, 0, 0, int(_plain(n) in now), *rest(e, k, bad, 'register')) for k, (n, e, w) in enumerate(known)]
+    got += [(n, e, 1, w, *bits('WORD', k, w), a, b, x, int(_plain(n) in now), *rest(e, k, bad_words, 'memory')) for k, (n, e, w, a, b, x) in enumerate(words)]
     stops = [(n, why) for n, _e, m, *_x, why, _note in got if why]
     return got, (f'{len(known)} registers and {len(words)} memories by name; {done[0]}; only to read: '
                  f'{"; ".join(f"{n} ({why})" for n, why in stops) or "none"}; with a warning at the first write, an index can go out: '

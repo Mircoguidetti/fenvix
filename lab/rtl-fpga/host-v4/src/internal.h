@@ -10,9 +10,12 @@
 
 /* ---- instructions (isa.c) ---- */
 struct isa_op { const char *name; uint64_t mask, value, used; uint8_t n; struct { uint8_t field, low, bits; } piece[8]; };
+struct lane_op { uint32_t op, code; uint64_t used[2]; uint8_t n; struct { uint8_t field, low, bits; } piece[8]; };
 struct instr { uint32_t op, present; uint16_t v[16]; };         /* present: bit f = the instruction has field f */
 /* 0, or what is wrong with the word */
 const char *v4_decode(uint64_t word, struct instr *i);
+/* the same for a word of the lane: 72 bits, the low half first */
+const char *v4_decode_lane(const uint64_t *word, struct instr *i);
 
 /* ---- the program, checked (check.c) ---- */
 enum { P_STATE = 1, P_OUTPUT = 2, P_CONSTANT = 4, P_WRITTEN = 8 };              /* what a register of a core is */
@@ -31,6 +34,10 @@ struct core {
   struct xsend *x;              /* in order of cycle */
   uint32_t nx;
 };
+struct fast_lane {              /* of one FPGA (corsia-v4/CORSIA-v4.md): for whoever looks at registers and XSENDs it is one more core, number `cores`, */
+  struct core core;             /* with V4_LANE_REGISTERS registers, no memory and no mailbox; `words` is empty */
+  struct lane_slot { const uint64_t *words; uint32_t n; } slot[V4_LANE_SLOTS];       /* two numbers for each word, the low half first */
+};
 enum { T_STATE = 0, T_INPUT = 1, T_STOP = 2, T_OUTPUT = 3 };                    /* the numbers of the tables of the machine */
 struct mail { uint32_t core, place; };
 struct entry { uint32_t slot, name, word; struct mail *m; uint32_t nm; };       /* name: number in document order */
@@ -45,7 +52,10 @@ struct names { struct one_name { const char *s; uint32_t i, w, words; size_t off
 struct program {
   uint32_t F, NX, NY, cores, R, Rn, Rnd, net, W, P, Cp;
   int64_t L, X, Q, vcpl;
-  struct core *core;            /* [f * cores + c] */
+  int fast;                     /* isa 5 or 105: the program is for a machine with the lane, and the three below hold */
+  int64_t Lf, Sc, Pc;
+  struct core *core;            /* [f * cores + c]: only through v4_core() */
+  struct fast_lane *lane;       /* [f]; it exists if lane[f].core.exists */
   struct batch *b;
   uint32_t nb;
   int has_stop;
@@ -64,7 +74,7 @@ struct tables {
   uint32_t nin, nout, nagenda, ncollect, ndeliver, nstate;
   uint64_t *agenda, *collect, *deliver;                 /* 1, 4 and 4 words for each entry */
 };
-struct sizes { uint32_t L, NX, NY, W, CP, CN, NLOT, NAG, XF, ROWS, NCOLLECT, NDELIVER, P, DT, DP; };    /* of the machine, read from it */
+struct sizes { uint32_t L, NX, NY, W, CP, CN, NLOT, NAG, XF, ROWS, NCOLLECT, NDELIVER, P, DT, DP, LF, SC, LPC; };       /* of the machine, read from it. LF 0: no lane */
 
 struct pool { struct block { struct block *next; max_align_t x[]; } *first; };
 
@@ -83,6 +93,9 @@ struct fnx_v4 {
   fnx_port port;
   fnx_v4_options o;
   char *err;                    /* where the function in progress writes its text */
+
+  const uint64_t *lane;         /* the words of the lane, from lane() to the end of program() */
+  size_t nlane;
 
   /* the program that is open: all set back to 0 by program() */
   struct pool pool;             /* what lives as long as it */
@@ -115,6 +128,10 @@ int v4_warn(fnx_v4 *v, const char *f, ...) __attribute__((format(printf, 2, 3)))
 
 int v4_check(fnx_v4 *v, const struct fnx_json *doc, const uint64_t *instructions, size_t n);
 int v4_double(const struct program *p, const struct core *c, uint32_t r);
+static inline struct core *v4_core(const struct program *p, uint32_t f, uint32_t c) { return c == p->cores ? &p->lane[f].core : &p->core[f * p->cores + c]; }
+static inline uint32_t v4_registers(const struct program *p, uint32_t c) { return c == p->cores ? V4_LANE_REGISTERS : p->R; }
+/* flight.c: the rules about two instructions of FPGA f at once, with isa 5 */
+int v4_in_flight(fnx_v4 *v, uint32_t f);
 int v4_read_sizes(fnx_v4 *v, uint32_t f, struct sizes *s);
 int v4_tables(fnx_v4 *v);
 int v4_write_image(fnx_v4 *v, uint32_t f, uint16_t run);

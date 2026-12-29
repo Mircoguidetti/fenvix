@@ -1,0 +1,159 @@
+ready in /home/runner/lr10p
+FnxTop: 2456120 operazioni, 184875 registri, 9775 memorie, 4 ingressi, 43 uscite
+  rapporto di pulizia e annotazioni (S2, S8d, S8l): {'chiamate_vuote_tolte': 0}
+MISURA_ALBERO: uscita 0, 446 s, picco della memoria di tutti i processi insieme 5.19 GB, picco della macchina 6.22 GB (campioni ogni 0,2 s)
+warnings: 3276
+219896a3809b71b9cf6b730f72e26f31716dfad6209186f36535a98c65c507b2  /home/runner/lr10p/10x10/chip.fnx
+Sat Dec 26 17:01:54 UTC 2026
+split words 1: words 7815.0, operations [336459, 335363, 345667, 304592, 311128, 341622, 325567, 337422]
+Sat Dec 26 17:12:39 UTC 2026
+front end: words between the FPGAs 2790; 405 s
+FPGA 0: seed 4, 1989 cycles without the exchange, 10160 instructions in the lane; 829 s
+FPGA 1: seed 4, 2042 cycles without the exchange, 9995 instructions in the lane; 845 s
+FPGA 2: seed 4, 1972 cycles without the exchange, 10879 instructions in the lane; 856 s
+FPGA 3: seed 4, 2028 cycles without the exchange, 11458 instructions in the lane; 1194 s
+FPGA 4: seed 4, 1851 cycles without the exchange, 9833 instructions in the lane; 1290 s
+FPGA 5: seed 4, 2023 cycles without the exchange, 9363 instructions in the lane; 1319 s
+FPGA 6: seed 4, 2018 cycles without the exchange, 11389 instructions in the lane; 1568 s
+FPGA 7: seed 4, 1958 cycles without the exchange, 10252 instructions in the lane; 1697 s
+3 levels, deadlines: [(None, 2963), (0.25, 2051), (0.15, 2046), (0.35, 2046), (0.5, 2116), (0.75, 2464)]
+PROGRAM words-1 seed 4 torus 18x17 {'isa': 5, 'cycles': 2046, 'exchange': 1919, 'exchange_tolerated': 1992, 'exchange_bound': 2585, 'early_reads': 0, 'dead_state_removed': 12634, 'torus': [18, 17]}
+/home/runner/lr10p/lr10/lane.run: isa 5, 8 FPGAs, 2046 cycles, 4106463 instructions, 172243 registers (0 of them early reads), 9773 memories
+bfb3fb4aef28b5b647cd2124198cb435c37951801908cb8e6246c5247aab1af8  lr10/split-words-1.json
+b1469feef9e60add2d6112cf671778cbe6694ae32698d85e97550840d02a6139  lr10/lane.fnxc.bin
+afc432c7659dcceeba59a2d6af3add1ed90ed6363d102b290b2bfb25f1620347  lr10/lane.fnxp.bin
+3230cd884153f302c604e34790b89f78fa8f3d53ccd6addb29e7c5632ecef790  lr10/lane.fnxp.json
+6f1bfa6e877b9d2588425847031f3c0ce03667d46533c857c353c88d58cc982a  lr10/lane.run
+Sat Dec 26 17:47:18 UTC 2026
+/home/runner/lr10p/lr10/lane.all.hex: code 1072 bytes, 97 cores, 2 laps, 1024 repetitions, total 9797
+RUN OF lane 6f1bfa6e877b9d2588425847031f3c0ce03667d46533c857c353c88d58cc982a 58509c84324843f077b8398141e5ffbe835c5898e6aea2952e6a0423ba3cdf53 898bc2a44711309cfbfb42c59b2d8e9a58b6bb83273c5e3d7ba2292eb81f3867 
+loaded in 0.7 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 0
+20000 cycles in 269.0 s, 74.3 per second; registers changed 65442 of 172243, memories changed 4339 of 9773
+EQUAL at every cycle: the first 10000 of 19765 cycles after the reset
+loaded in 0.8 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 20000
+20000 cycles in 255.9 s, 78.2 per second; registers changed 86622 of 172243, memories changed 6613 of 9773
+EQUAL at every cycle: the first 30000 of 39765 cycles after the reset
+loaded in 0.8 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 40000
+20000 cycles in 259.0 s, 77.2 per second; registers changed 89382 of 172243, memories changed 6707 of 9773
+EQUAL at every cycle: the first 50000 of 59765 cycles after the reset
+loaded in 0.7 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 60000
+20000 cycles in 257.5 s, 77.7 per second; registers changed 89383 of 172243, memories changed 6707 of 9773
+EQUAL at every cycle: the first 70000 of 79765 cycles after the reset
+loaded in 0.7 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 80000
+20000 cycles in 258.7 s, 77.3 per second; registers changed 89383 of 172243, memories changed 6707 of 9773
+EQUAL at every cycle: the first 90000 of 99765 cycles after the reset
+loaded in 0.8 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 100000
+20000 cycles in 264.5 s, 75.6 per second; registers changed 89383 of 172243, memories changed 6707 of 9773
+EQUAL at every cycle: the first 110000 of 119765 cycles after the reset
+loaded in 0.7 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 120000
+20000 cycles in 261.8 s, 76.4 per second; registers changed 89383 of 172243, memories changed 6707 of 9773
+EQUAL at every cycle: the first 130000 of 139765 cycles after the reset
+loaded in 0.8 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 140000
+20000 cycles in 260.1 s, 76.9 per second; registers changed 89383 of 172243, memories changed 6707 of 9773
+EQUAL at every cycle: the first 150000 of 159765 cycles after the reset
+loaded in 0.8 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 160000
+20000 cycles in 255.8 s, 78.2 per second; registers changed 90903 of 172243, memories changed 6861 of 9773
+EQUAL at every cycle: the first 170000 of 179765 cycles after the reset
+loaded in 0.7 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 180000
+20000 cycles in 254.8 s, 78.5 per second; registers changed 93121 of 172243, memories changed 7069 of 9773
+EQUAL at every cycle: the first 190000 of 199765 cycles after the reset
+loaded in 0.8 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 200000
+20000 cycles in 256.3 s, 78.0 per second; registers changed 94425 of 172243, memories changed 7223 of 9773
+EQUAL at every cycle: the first 210000 of 219765 cycles after the reset
+loaded in 0.7 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 220000
+20000 cycles in 259.8 s, 77.0 per second; registers changed 94622 of 172243, memories changed 7845 of 9773
+EQUAL at every cycle: the first 230000 of 239765 cycles after the reset
+loaded in 0.8 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 240000
+20000 cycles in 258.4 s, 77.4 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+EQUAL at every cycle: the first 250000 of 259765 cycles after the reset
+loaded in 0.7 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 260000
+20000 cycles in 254.8 s, 78.5 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+EQUAL at every cycle: the first 270000 of 279765 cycles after the reset
+loaded in 0.7 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 280000
+20000 cycles in 274.1 s, 73.0 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+EQUAL at every cycle: the first 290000 of 299765 cycles after the reset
+loaded in 0.8 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 300000
+20000 cycles in 268.9 s, 74.4 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+EQUAL at every cycle: the first 310000 of 319765 cycles after the reset
+loaded in 0.7 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 320000
+20000 cycles in 257.5 s, 77.7 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+EQUAL at every cycle: the first 330000 of 339765 cycles after the reset
+loaded in 0.8 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 340000
+20000 cycles in 255.7 s, 78.2 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+EQUAL at every cycle: the first 350000 of 359765 cycles after the reset
+loaded in 0.7 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 360000
+20000 cycles in 260.5 s, 76.8 per second; registers changed 94726 of 172243, memories changed 7895 of 9773
+EQUAL at every cycle: the first 370000 of 379765 cycles after the reset
+loaded in 0.8 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 380000
+20000 cycles in 260.3 s, 76.8 per second; registers changed 95227 of 172243, memories changed 7912 of 9773
+EQUAL at every cycle: the first 390000 of 399765 cycles after the reset
+loaded in 0.8 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 400000
+20000 cycles in 264.8 s, 75.5 per second; registers changed 95512 of 172243, memories changed 7919 of 9773
+EQUAL at every cycle: the first 410000 of 419765 cycles after the reset
+loaded in 0.7 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 420000
+20000 cycles in 263.4 s, 75.9 per second; registers changed 95906 of 172243, memories changed 8039 of 9773
+EQUAL at every cycle: the first 430000 of 439765 cycles after the reset
+loaded in 0.7 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 440000
+20000 cycles in 261.9 s, 76.4 per second; registers changed 102661 of 172243, memories changed 8397 of 9773
+EQUAL at every cycle: the first 450000 of 459765 cycles after the reset
+loaded in 0.7 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 460000
+20000 cycles in 272.7 s, 73.3 per second; registers changed 108121 of 172243, memories changed 8645 of 9773
+EQUAL at every cycle: the first 470000 of 479765 cycles after the reset
+loaded in 0.8 s: isa 5, 2046 cycles, 8 FPGAs, 2456 cores, 172243 registers, 9773 memories; 236 words to load; from cycle 480000
+test_done at cycle 491634 (491398 after the reset fell)
+11639 cycles in 151.0 s, 77.1 per second; registers changed 108786 of 172243, memories changed 8675 of 9773
+EQUAL at every cycle: buses 491400 cycles, 19 of 40 signals change, 82d9bfda4a8ef06a60ef4dd2430df6ec4e2636306e783612f51d36bbbf1d5f16
+EQUAL memory: fingerprint bdb5fa17a8b3710f, 8192 words, 638 changed by the program
+marks 0-9999 296eef9662df4a632059cd2a1073fb5d046bce75201f3205f77fb0933bfdcce3
+marks 10000-19999 ba3b49a2cf7978c67164a6dca6c80970cbd797cfc55df80ecff4632c3d301254
+marks 20000-29999 8c9346418c0b4973a485ac42e2a55a4445101f6a4292450bfcde427bf8486c23
+marks 30000-39999 6bd3a9d8a10b9cfbe10ee6d05872347e9991c7a5d2c165a833806ac974925a8b
+marks 40000-49999 c972d052ced4ed0c9d2a4e606301874d8b8ca8f2e0e4693ff1a077164bf06f6f
+marks 50000-59999 2235fa8a3066f00efba77297ffc5ff7b1bec6b633a8f92bac99d05c871c03ebe
+marks 60000-69999 c601fb252f9278395a56098901a32a1161f87d83628ec4bb7252f0709bcd2c44
+marks 70000-79999 70ef371fb622b77bd72fd1d9dd18f9db6674cec82c0c0ab27aa18c5d84a49d32
+marks 80000-89999 dc76b765baa470b658ba90ac302096d579bebb72c18dd44cc20f0ae62f21f3e6
+marks 90000-99999 ad18b7cde82a2813c6eadd3d2534050909fca9fef6a0ca0e4716eda4165190cc
+marks 100000-109999 4d7ee148646ba63f2f5459416bb33738571b39e9b0a7e130fd2f97d607e653ff
+marks 110000-119999 c2680c1018ddb7494a3eb5fd5c540e8fed9191ce696e78feb6a2f66d33e8c0e3
+marks 120000-129999 f41b48bb9bd5dbfd4d26992fc55cf7ff22cafb1bbae013947987fa3ebe540a05
+marks 130000-139999 cc0ae0f4de461c34661c85459477e069c424b9ae22099998331e7c2387ca5eea
+marks 140000-149999 2bdc22689cbe66a9c38422352becff16812fed82c38d7ecc1fc73d93aa05f671
+marks 150000-159999 3abfbc79a9c489aac85fd8a387734ac931d722bedeacc8d8b1e87e6dbabf798a
+marks 160000-169999 a2603d08fb15159d1f37290f070d1a250f37a2e53f3db00f77ee8d87554a102d
+marks 170000-179999 18c023c4eb9aabe6cc880ffbdd6713b25cd9218f4087df4b51c911333173095d
+marks 180000-189999 0e3abbfeabeb8d96fa7695d7fcc86448c51aa11c37559031e524ac237e285e95
+marks 190000-199999 f3aae89a70ac578f1984e69a58f441e5e75b1bd6fbb41e37060dd575db26d7f7
+marks 200000-209999 3de284e2198b81f3e7186e18832ac35d42e2b4a81eaf149b649643bc3cf24a0a
+marks 210000-219999 6bb9f4b3b250e8b1dc26267d61d9770609c4b44520bab4088c7de1331772b084
+marks 220000-229999 f250d06cf61c65356e5be049ddecc51224dd2d3be47fec9270b6f95bc525ac2a
+marks 230000-239999 86c61bfe96ddd60045560bb8e3430eb6451cbad0330aa94d714e134c052a9930
+marks 240000-249999 0fcbed32d9c0d548618a5949dc1d2dab0b628356ccaa551916b146d6a0dc728f
+marks 250000-259999 e14ddf0d380148c0fc44e4cb70d5b5788a48a77113673f739a64eab5c9704eba
+marks 260000-269999 03e00ea860780516a7ba606ea516f0cc2374d44a26a7d108a97646b291ac83b5
+marks 270000-279999 748502ae7bfa2b51a5d5f27b97fc9235f2a7d8899d0a337ea57bd39e70a52a7c
+marks 280000-289999 c398af0c31517c62d0db510b339d4940fa169d9587f78277fb4bab340d18a06d
+marks 290000-299999 d018bb51f06d602285bbcbd6cc023eb62cbbb20885ca5bd2604073ba7afbaaf8
+marks 300000-309999 f3ae10c2a98ee52424e6ccd7d42cbc9ff12846822360a658f6911707a1ce2bb6
+marks 310000-319999 c2a41275ad7f0e2715abf18aa33e338eb3e02b5f265efddfdd92a2ada885f85e
+marks 320000-329999 34acfac6e2a4214e0e09d3aa6c410381ba887dd564c576558ae8f84f9dbeddc9
+marks 330000-339999 b7d300f49e05863bdb8c501805ebb3c977be4e28781a01b9abc3200f44ecd0ab
+marks 340000-349999 c4f006b89f9c3fd7e2f5b1bb59304af1fc6a063259ef6f31c0c18a46aae4ffa5
+marks 350000-359999 16c870476b69b050922839f244677baa6b223416ae66745f7de539fa98e292cc
+marks 360000-369999 eb602de71ae29cf0f4ea25a8d1fe5ce605d292ffebc41983f436c0f8480ba749
+marks 370000-379999 f6dbc4f91199fcb2632b5ba7b38f897eec8db51d5227b135bf068c1840feba5b
+marks 380000-389999 e30678103276d69aac7ab1cb5256e1f3d5397b1dfd15c57cbc18a1cc5f7aebff
+marks 390000-399999 fc133d13fd79eeb649968a5643ec688af0c4a1c04137e071b061cdb8e42a4bed
+marks 400000-409999 af19a6aecddb8844b75cee809b4bb19ce983a27702e33a3133575de9c5644347
+marks 410000-419999 66a2d2cebcc25e2696d093cd3e186c74a89ac39acbe631cc3d7fdd57390c6b6a
+marks 420000-429999 f54519bcf34ae34d5c475747ec781db04d639fee71c345fd5eb059a4fec5c0bc
+marks 430000-439999 0b2c52120c1d819fa5c040124f61efbc318c9ffaf27fd6b31fb9594d1af8a99f
+marks 440000-449999 aa2f728b605fcfe0d3b2ebdf9c41f0f827d6e8d7b54e8eb3216157a2218b681e
+marks 450000-459999 9a35610127070881dde4109f4e66a52bc7b95cfffd908ea63d17447ad772bc98
+marks 460000-469999 7393c574129200b50137c4ec2af5810522c6395e755cde606472a58c8c3df757
+marks 470000-479999 7468fc864fbb95c37631c4b28f6cfd91ec0fb5247eba4c415b16f78604b5eda3
+marks 480000-489999 6e71b83fe61e16eb40a3012e5c43c3ecb271683a3a003aaba01dc3a88cbce631
+marks 490000-491638 bbe139ac6850d7265c474060f192674a4a4ccce3ad0bbe2464d5dffcd10f82ec
+marks of 491639 cycles 3ec4e30acaf004dd15e413430eb9422b82b22201cf67ef57f060b6b487bb03ef
+THE WHOLE RUN IS RIGHT
+Sat Dec 26 19:35:30 UTC 2026

@@ -62,7 +62,8 @@ def library(sizes):
 def sizes_of(car):
     """as the parameters of the circuit; a program does not say how deep the registers of the pipeline are"""
     d, m = car.p.doc, car.lim
-    return dict({k: d[k] for k in ('NX', 'NY', 'L', 'W')}, DP=car.p.doc.get('DP', 2), **{k: m[k] for k in circuit.SIZES if k in m}, SENZA_MEM=m['SENZA_MEM'])
+    return dict({k: d[k] for k in ('NX', 'NY', 'L', 'W')}, DP=car.p.doc.get('DP', 2), **{k: m[k] for k in circuit.SIZES if k in m}, SENZA_MEM=m['SENZA_MEM'],
+                **({'LANE': 1} if m.get('LF') else {}))
 
 
 def random_times(r):
@@ -204,6 +205,10 @@ class Machine:
                 x = [*self.read(f, c << 20, 2048), *self.read(f, c << 20 | 1 << 18, p.W), *self.read(f, c << 20 | 3 << 18 | 8192, 2 * self.p.car.lim['CP'])]
                 if not runs.SO.model_core(ref.m.m, f, c, (u64 * len(x))(*x), t, 300):
                     return t.value.decode()
+            if self.p.car.lim.get('LF'):                            # the lane, also when the program has none
+                x = self.read(f, p.NX * p.NY << 20, 4096)
+                if not runs.SO.model_core(ref.m.m, f, p.NX * p.NY, x, t, 300):
+                    return t.value.decode()
         return ''
 
     def trouble(self, kind, countdown):
@@ -310,7 +315,7 @@ class Scenario(chip.Scenario):
         raise AssertionError('the clock of the cores has gone away, and nobody has seen it')
 
 
-def life(seed, r, conf):
+def life(seed, r, conf):                                            # `host-lane/cl_lane.py` has another one
     if conf is SMALL:
         name, doc, istr, _lim, cir = chip.life(seed, r, kinds=('small',))
         return name, dict(doc, W=max(doc['W'], 64)), istr, chip.programs.prove4.limiti(conf), cir
@@ -318,7 +323,10 @@ def life(seed, r, conf):
 
 
 def program(seed, r, conf):
-    p = chip.Program(*life(seed, r, conf))
+    return with_sizes(chip.Program(*life(seed, r, conf)), conf)
+
+
+def with_sizes(p, conf):
     return p, dict(sizes_of(p.car), DP=conf['DP'])
 
 
@@ -350,7 +358,7 @@ def dead_state(s):
         m.lose(2, 0, r.randrange(4))
     else:
         d = m.p.doc                                                 # one that has something to read
-        holds = {x['padrone'][0][0] for x in d['registri'].values()} | {x['fpga'] for x in d['memorie'].values()} | {w[0] for x in d['uscite'].values() for w in x['parole'] if s.ref.j}
+        holds = {x['padrone'][0][0] for x in d['registri'].values()} | {y['fpga'] for x in d['memorie'].values() for y in x.get('pezzi', [x])} | {w[0] for x in d['uscite'].values() for w in x['parole'] if s.ref.j}
         m.cl.bench_trouble(m.b, DEAD, 0, r.choice(sorted(holds)))
         m.cl.bench_relax(m.b)
     names = [(lib.STATE, n, 1, lambda n=n: s.ref.register(n)) for n in c.registers]
@@ -575,20 +583,20 @@ def goes_wrong(s, r, load=True):
               {TROUBLES[kind][0]}, TROUBLES[kind][1], load=load)
 
 
-def sequence(seed, steps):
+def sequence(seed, steps, program=program, confs=(*CONFS, *CONFS, SMALL), most_programs=2, before_steps=None):
     r, tally, machine, before = random.Random(f'cl {seed}'), collections.Counter(), None, lib.live.value
     title, i, t0 = '', None, time.time()
-    conf = [*CONFS, *CONFS, SMALL][seed % 5]
+    conf = confs[seed % len(confs)]
     with tempfile.TemporaryDirectory(prefix='host-v4-') as folder:
         try:
-            how_many = r.choice([1, 2])
+            how_many = r.randint(1, most_programs)
             chosen = [program(seed * 10 + n, r, conf) for n in range(how_many)]
             most = max(p.p.F for p, _ in chosen)
             W = max(s['W'] for _, s in chosen)
             for n, (p, sizes) in enumerate(chosen):
                 title = p.title
                 if sizes['W'] != W:                                 # the machine is one: its memory is that of the program that wants more
-                    p = chip.Program(p.title, dict(p.doc, W=W), p.instructions, chip.programs.prove4.limiti(conf), p.circuit)
+                    p = type(p)(p.title, dict(p.doc, W=W), p.instructions, p.car.lim, p.circuit)
                     sizes['W'] = W
                 if machine is None:
                     machine = Machine(r, r.randint(most, 3) if r.random() < .3 else most, sizes)
@@ -600,7 +608,9 @@ def sequence(seed, steps):
                     s.check_same()
                     tally['programs'] += 1
                     tally[f'programs with {p.p.F} FPGAs'] += 1
-                    tally['programs ' + title.split()[0]] += 1
+                    tally['programs ' + title.split(':' if ':' in title else None)[0]] += 1
+                    if before_steps:
+                        before_steps(s)
                     if r.random() < .15:
                         s.run()
                         if not s.broken:
@@ -694,7 +704,7 @@ def tell(tally, bad, t0):
     return bool(bad)
 
 
-def main():
+def main(sequence=sequence):
     a = argparse.ArgumentParser()
     a.add_argument('--sequences', type=int, default=200)
     a.add_argument('--first', type=int, default=0)

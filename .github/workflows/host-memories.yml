@@ -1,0 +1,62 @@
+# lab/rtl-fpga/host-v4: the long tests of the host program with memories filled from files and memories cut in pieces. Each line of github/memories.txt is
+# for one machine: free standard runners, at most 4 together, also between two starts, no artifacts, no secrets; the results are in the printed lines. Starts only when
+# github/memories.txt changes, on the branch of this work.
+name: host-memories
+on:
+  push:
+    branches: [claude/project-thread-08j99f]
+    paths:
+      - lab/rtl-fpga/host-v4/github/memories.txt
+permissions:
+  contents: read
+concurrency:
+  group: host-memories
+jobs:
+  tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: p
+        run: |
+          echo "parts=$(python3 -I -c "import json;print(json.dumps([x.strip() for x in open('lab/rtl-fpga/host-v4/github/memories.txt') if x.strip() and x[0] != '#']))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: c
+        with:
+          path: &tools |
+            ~/strumenti
+            !~/strumenti/src-verilator
+            !~/strumenti/flex-2.6.4
+          key: &key host-memories-${{ runner.os }}-${{ hashFiles('lab/rtl-fpga/installa.sh') }}-numpy-2.2.6-kahypar-1.3.7
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q autoconf bison
+          bash lab/rtl-fpga/host-v4/github/memories.sh tools
+  part:
+    needs: tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: ${{ fromJSON(needs.tools.outputs.parts) }}
+    name: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: *tools
+          key: *key
+      - run: sudo apt-get update -q && sudo apt-get install -y -q autoconf bison clang lld llvm > /dev/null
+      - run: |
+          set -o pipefail
+          git fetch -q origin 30076969185abff7b826da055830a3013c2cd6d5
+          bash lab/rtl-fpga/host-v4/github/memories.sh "${{ matrix.part }}" 2>&1 | cut -c1-900
