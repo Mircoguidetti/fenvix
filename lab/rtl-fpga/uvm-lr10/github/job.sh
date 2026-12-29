@@ -2,6 +2,7 @@
 # One job of run.txt on a free standard machine. The chip has no license: every machine downloads it and builds it; only numbers, counts and fingerprints come out.
 #   cycles AGENTS lane|none SEEDS...     lr10 with the logic for that many agents, compiled and checked against the chip: one line "RESULT ..." for each seed
 #   near AGENTS lane|none EXCHANGES SEEDS...     the same on the chip of near.py, one program for each seed and exchange (EXCHANGES: with commas, 1919,2240)
+#   like AGENTS lane|none EXCHANGES SEEDS...     as near, with the partition of the chip alone and the packet logic beside what it watches (split_like.py)
 #   runs good|faulty lane|none AGENTS    chip of 6 cores attached to UVM: the seeds 1 2 3 of the good chip, or the 7 faults, against today's bench (check.sh of uvm-attach)
 #   links lane|none old|new              the faults of the link, with 8 agents
 set -euo pipefail
@@ -13,10 +14,12 @@ bash "$LAB/installa.sh" > "$W/tools.log" 2>&1 || { tail -20 "$W/tools.log"; exit
 source "$U/pinned.sh"; source "$FNX_STRUMENTI/ambiente.sh"; what=$1; shift
 date -u
 case $what in
-  cycles|near) agents=$1 kind=$2 exchanges=1919; shift 2; [ "$what" = cycles ] || { exchanges=$1; shift; }; LAB10=BigRocket10x10CoreMeshConfig
+  cycles|near|like) agents=$1 kind=$2 exchanges=1919; shift 2; [ "$what" = cycles ] || { exchanges=$1; shift; }; LAB10=BigRocket10x10CoreMeshConfig
     if [ "$agents" = 0 ]; then LIMIT=14 bash "$LAB/lr10-program/convert.sh" $LAB10 "$W/c" | grep -v AVVISO | cut -c1-300; sha256sum "$W/c/chip.fnx" | grep -q ^219896a3 || { echo "another chip"; exit 1; }
     else bash "$U/chip.sh" $LAB10 "$W/c" $((agents > 2 ? agents - 2 : 0)); fi
     C=$W/c; [ "$what" = cycles ] || { C=$W/near; "$FNX_STRUMENTI/venv-o8/bin/python" -B "$U/near.py" "$W/c" "$C"; }
+    [ "$what" != like ] || { xz -dc "$LAB/speed-ideas/results/split-words.json.xz" > "$W/alone.json"; sha256sum "$W/alone.json" | grep -q ^bfb3fb4aef28b5b6     # words-1, the partition of the programs already measured
+      "$FNX_STRUMENTI/venv-o8/bin/python" -B "$U/split_like.py" "$W/alone.json" "$C/trim.fnx" "$C/split-trim.json"; }
     for s in "$@"; do for x in ${exchanges//,/ }; do date -u; EXCHANGE=$x bash "$U/cycles.sh" "$C" "$agents" "$s" "$kind" "$W/cycles.csv"; echo "RESULT $what $x $(tail -1 "$W/cycles.csv")"; done; done;;
   runs|links) [ "$what" = runs ] && sort=$1 kind=$2 more=$3 || { sort=good kind=$1 more=$2; }
     F=; [ "$sort" = good ] || F=faulty

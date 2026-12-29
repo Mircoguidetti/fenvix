@@ -3,8 +3,8 @@ was, the logic that watches a core goes with that core, the logic of the two bus
 
     python split_like.py CHIP_ALONE.json CHIP.fnx OUT.json
 
-KaHyPar counts words, not loops: with the logic inside it cuts through the routers next to the watched cores, and a loop of registers that crosses two FPGAs cannot be
-shorter than the exchange. What reads the same memory has to stay together: there the FPGA with most of the weight wins. What has no place follows the words it is tied to.
+CHIP.fnx: trim.fnx of near.py. KaHyPar counts words, not loops: with the logic inside it puts the logic of the mmio bus and the port of that bus in two FPGAs, or cuts through the
+routers next to the watched cores, and a loop of registers that crosses two FPGAs cannot be shorter than the exchange. What reads the same memory has to stay together: there the FPGA with most of the weight wins. What has no place follows the words it is tied to.
 """
 import collections
 import json
@@ -51,9 +51,10 @@ bus = collections.Counter(b for (_t, n), b in place.items() if n.startswith('sub
 def hint(key):
     t, n = key
     if t == 'o':
-        return bus
+        m = re.match(r'(?:stop|busy)_next_(\d+)$', outputs[n])                    # near.py; agents: mem, mmio, then core 0, 1...
+        return core[int(m[1]) - 2] if m and int(m[1]) > 1 else bus
     n = common(str(n))
-    m = re.match(r'u_logic/t(\d+)/', n)
+    m = re.match(r'u_logic/(?:copy/)?t(\d+)/', n)
     return core[int(m[1])] if m else bus if n.startswith('u_logic/') else place.get((t, n))
 
 
@@ -105,6 +106,7 @@ dividi_fpga.WEIGHT, dividi_fpga.VOTE = weight, vote
 with open(chip, encoding='utf-8') as h:
     f = fnx.leggi_testo(h.read())
 g, _reads = anticipa.anticipa(catene_mux.catene_mux(f)[0])                      # the steps of `fronte.prepara` before the partition, as in split_all.py
+outputs = [n for n, _v in g.uscite]
 d = dividi_fpga.dividi_fpga(g, 8, fissa={})
 fronte.salva_divisione(d, out)
 print(f'split like the chip alone: words {d.km1}, operations {[len(x) for x in d.ops]}; cores {[core[k] for k in sorted(core)][:20]}, bus {bus}')
