@@ -8,11 +8,12 @@ of the PROGRAM. After every cycle each of them has to hold the word that its add
 --fault: a mistake put in on purpose, that must be seen. stale: the early reads are left as they were at one random state (one alone is often
 not looked at by the chip in that cycle); bit: one bit of one register after cycle 5; write: one word of a memory that a write changed in the last state is put back.
 A chip made by trim.py or near.py is itself compared with the whole chip by same_circuit.py, for every state; here the program is compared with it, copies and parts of stop_next one by one.
-Every memory starts with random words. After `--cycles`, more states are added, one a cycle, made by reach.py, until every write of every memory of the chip has changed a word: if one never
-does, the run is refused, because a program without that write would look right. If there is packet logic, every part of stop_next has to take both values.
+Every memory starts with random words. After `--cycles`, more states are added, one a cycle, made by reach.py, until every write of every memory of the chip has changed every piece of 16 bits
+of a word: if one never does, the run is refused, because a program without that store would look right. If there is packet logic, every part of stop_next has to take both values.
 Says also which memories are read early: one of the packet logic, that UVM writes while the engine stands still, is refused.
 """
 import argparse
+import hashlib
 import multiprocessing
 import os
 import pickle
@@ -61,6 +62,11 @@ def first_words(seed, name, w, depth):
     return [r.getrandbits(w) for _ in range(depth)]
 
 
+def fingerprint(name):
+    with open(name, 'rb') as h:
+        return hashlib.file_digest(h, 'sha256').hexdigest()
+
+
 def chip(name, out, cycles, seed, every):
     """the run of the chip; at its end the states made by reach.py: {cycle: ({register: value}, {input: value}, {memory: [(address, word)]})}"""
     directed(every)
@@ -70,7 +76,7 @@ def chip(name, out, cycles, seed, every):
     for i, d in f.mems.items():
         it.M[i] = first_words(seed, d['nome'], d['larghezza'], d['profondita'])
     search, made, idle, c = reach.Reach(f, it.M), {}, 0, 0
-    left, last = set(search.writes), None
+    left, last = search.pieces(), None
     with open(out, 'wb') as h:
         pickle.dump(({n: w for n, (_i, w) in inputs.items()}, {n: w for n, (_i, w) in registers.items()}), h)
         while c < cycles or left:
@@ -95,19 +101,20 @@ def chip(name, out, cycles, seed, every):
                 k = count[m] = count.get(m, -1) + 1
                 if en and a < len(it.M[m]):
                     now[m, a] = k, v
-            seen = {(m, k): (f.mems[m]['nome'], a, it.M[m][a]) for (m, a), (k, v) in now.items() if it.M[m][a] != v}
+            seen = {(m, k, p): (f.mems[m]['nome'], a, it.M[m][a]) for (m, a), (k, v) in now.items() for p in range((v.bit_length() | it.M[m][a].bit_length()) // 16 + 1)
+                    if (it.M[m][a] ^ v) >> 16 * p & 0xFFFF}
             new = left & seen.keys()
             left, idle, last = left - new, 0 if new or c < cycles else idle + 1, seen[min(new)] if new else last
             it.fronte()
             pickle.dump((put, outputs, {**it.stato(), **{n: it.R[i] for n, (i, _w) in registers.items()}}), h, protocol=4)
             c += 1
             if c == cycles:
-                plain = len(search.writes) - len(left)
+                plain = len(search.pieces()) - len(left)
             if idle == 40:
-                raise SystemExit(f'{len(left)} writes of memories never change a word, for example {[f.mems[m]["nome"] for m, _k in sorted(left)[:3]]}: the run would say nothing about them')
+                raise SystemExit(f'{len(left)} pieces of writes of memories never change, for example {[f.mems[m]["nome"] for m, _k, _p in sorted(left)[:3]]}: the run would say nothing about them')
     with open(out + '.states', 'wb') as h:
-        pickle.dump((c, made, last), h)
-    print(f'chip: {len(f.nodi)} operations, {len(f.regs)} registers, {len(f.mems)} memories; all {len(search.writes)} writes of memories change a word, {plain} in the first {cycles} cycles, '
+        pickle.dump((c, made, last, fingerprint(name)), h)
+    print(f'chip: {len(f.nodi)} operations, {len(f.regs)} registers, {len(f.mems)} memories; the {len(search.writes)} writes of memories change all their {len(search.pieces())} pieces of 16 bits, {plain} in the first {cycles} cycles, '
           f'the others in {c - cycles} more made on purpose', flush=True)
 
 
@@ -165,7 +172,7 @@ def program(chip, name, work, out, states, cycles, seed, every, fault, trimmed):
     m = fast_multi.Machine.from_files(name)
     early, state = Early(chip, work, m, trimmed), {'cycle': 0, 'set': False, 'stale': False}
     with open(states, 'rb') as h:
-        total, made, last = pickle.load(h)
+        total, made, last, _chip = pickle.load(h)
     parts = {}
     for n, x in m.doc['memorie'].items():
         for a, v in enumerate(first_words(seed, n, x['w'], x['profondita'])):
@@ -250,7 +257,9 @@ def main():
                 os.replace(theirs + '.new.states', theirs + '.states')
                 os.replace(theirs + '.new', theirs)
         with open(theirs + '.states', 'rb') as h:
-            total = pickle.load(h)[0]
+            total, _made, _last, of = pickle.load(h)
+        if of != fingerprint(x.chip):
+            sys.exit(f'{theirs} is the run of another chip')
         try:
             print('EQUAL to the interpreter at every cycle:', big.confronta(ours, theirs, total, removed))
         except esegui.Diverso as e:

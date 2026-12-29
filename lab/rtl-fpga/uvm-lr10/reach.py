@@ -1,4 +1,4 @@
-"""States of the registers and inputs in which a given write of a memory really changes the memory. With plain random states most writes of a big chip happen in 30 cycles, but some hundreds
+"""States of the registers and inputs in which a given write of a memory really changes the memory, in each piece of 16 bits: the instructions of a program store one piece each. With plain random states most writes of a big chip happen in 30 cycles, but some hundreds
 do not, and a program that lost one of those would look right. Used by run_early.py.
 
 A local search: from a random state, follow the write enable (then the address, then the data) back to registers and inputs, change what stands in the way, look again. It proves nothing by
@@ -14,7 +14,11 @@ class Reach:
         self.f, self.M, self.tries, self.order, self.cones = f, M, tries, {i: k for k, i in enumerate(f.nodi)}, {}
         self.writes = {(m, k): w for m, d in f.mems.items() for k, w in enumerate(d['scritture'])}
 
+    def pieces(self):
+        return {(m, k, p) for m, k in self.writes for p in range((self.f.mems[m]['larghezza'] + 15) // 16)}
+
     def cone(self, write):
+        write = write[:2]
         if write not in self.cones:
             seen, stack = set(), list(self.writes[write])
             while stack:
@@ -41,13 +45,14 @@ class Reach:
         return v
 
     def misses(self, write, v, state):
-        """None if the write changes the memory, else (node, mask, value) that it wants"""
-        (en, at, data), m = self.writes[write], self.M[write[0]]
+        """`write`: (memory, which of its writes, piece). None if it changes that piece of the memory, else (node, mask, value) that it wants"""
+        (en, at, data), m = self.writes[write[:2]], self.M[write[0]]
         if not v[en]:
             return en, 1, 1
         if v[at] >= len(m):
             return at, maschera(self.f.larghezze[at]), self.r.randrange(len(m))
-        return (data, 1, ~v[data] & 1) if v[data] == state.get((write[0], v[at]), m[v[at]]) else None
+        low = 1 << 16 * write[2]
+        return (data, low, ~v[data] & low) if not (v[data] ^ state.get((write[0], v[at]), m[v[at]])) >> 16 * write[2] & 0xFFFF else None
 
     def want(self, i, mask, value, v, new, depth=0):
         """put in `new` a change of registers and inputs that brings the bits `mask` of node i nearer to `value`"""
@@ -129,13 +134,16 @@ class Reach:
                 goal = self.misses(write, v, now)
                 if not goal:
                     break
-                new = {}
-                self.want(*goal, v, new)
+                new, (en, at, data) = {}, self.writes[write[:2]]
+                if goal[0] == data and v[at] < len(self.M[write[0]]) and v[en] and self.r.random() < .5:
+                    new[write[0], v[at]] = v[data] ^ goal[1]                # the data may be a constant that the memory holds already: another word there
+                else:
+                    self.want(*goal, v, new)
                 changed.update(new)
             else:
                 continue
             both = _Over(state, changed)
-            if all(self.misses(x, self.values(x, both), both) is None for x in done if any(i in self.cones[x][1] or i.__class__ is tuple for i in changed)):
+            if all(self.misses(x, self.values(x, both), both) is None for x in done if any(i in self.cones[x[:2]][1] or i.__class__ is tuple for i in changed)):
                 state.update(changed)
                 done.append(write)
         return done

@@ -15,7 +15,7 @@ Piano e regole scritte prima: `PIANO.md`. Codice e numeri: `lab/rtl-fpga/uvm-lr1
 - **NON verificato:**
   - **il clock.** 250 MHz non è mai stato ottenuto. 229,9 MHz è di Vivado, ma con 64 core e 14 stadi, non con 306 core e 5 stadi;
   - **quanto dura lo scambio su FPGA vere.** 1.919 è una stima, 2.240 viene da una simulazione con un viaggio fisso di 2.032 cicli. Per questo i cicli sono dati per tre scambi;
-  - il limite prudente dello scambio (`exchange_bound`, circa 2.700): nessun programma è garantito a quel valore;
+  - il limite prudente dello scambio (`exchange_bound`): per la seconda divisione sta fra 2.674 e 2.823 cicli secondo il programma, quasi sempre sopra i 2.700 provati. Nessun programma delle tabelle è garantito al suo limite;
   - fermare tutte le FPGA nello stesso ciclo (`stop_next`): sulla FPGA può allungare il ciclo, e il compilatore non lo conta;
   - UVM su lr10: il suo costo è misurato sul chip a 22 core. Il motore è un modello, non una FPGA.
 
@@ -44,7 +44,7 @@ Mediana di 22 agenti; fra parentesi i tre numeri. MISURATO (`results/first-*.csv
 | 2.700, il più lento provato | 3.092 e 3.052 (semi 1 e 2) | **2.442** (2.405, 2.442, 2.472) | **2.486** (2.360, 2.486, 2.583) |
 
 La prima divisione senza corsia, a 2.700, fa 3.070 (solo il seme 1). I semi che mancano non servono: era già sopra ogni soglia.
-Con 8 agenti la seconda divisione dà, a 1.919 e a 2.240: @OTTO@.
+Con 8 agenti la seconda divisione dà, a 1.919 e a 2.240: 2.100 e 2.160 con la corsia, 2.443 e 2.469 senza.
 
 
 - **Perché saliva.** Un giro di registri che passa da due FPGA non può essere più corto dello scambio più il suo calcolo. Con la prima divisione il compilatore tagliava proprio lì: tutta la logica dei pacchetti stava in un pezzo solo.
@@ -57,18 +57,19 @@ Con 8 agenti la seconda divisione dà, a 1.919 e a 2.240: @OTTO@.
 ## 3. I programmi fanno quello che fa il chip
 - **Il chip ridotto è il chip intero:** `same_circuit.py` confronta le espressioni di ogni registro, memoria e uscita. Su lr10 con 22 agenti: 184.674 uguali, 12.631 tolti e nessuno della logica dei pacchetti.
 - **Ogni programma è uguale al chip** da stati a caso, letture anticipate comprese (`run_early.py`). Nessuna lettura anticipata tocca le memorie dove UVM scrive.
-- **La prova è diventata più severa due volte,** perché due revisori hanno trovato cose che in 30 cicli non succedevano mai (`gstack/07`, `08`). Adesso le memorie partono piene di parole a caso, e `reach.py` cerca gli stati in cui **ogni scrittura di ogni memoria** cambia davvero una parola: su lr10 10.002 su 10.002 (7.953 nei 30 cicli, le altre in 8 stati fatti apposta).
+- **La prova è diventata più severa due volte,** perché due revisori hanno trovato cose che in 30 cicli non succedevano mai (`gstack/07`, `08`). Adesso le memorie partono piene di parole a caso, e `reach.py` cerca gli stati in cui **ogni scrittura di ogni memoria** cambia ogni suo pezzo di 16 bit (un pezzo = un'istruzione): @PEZZI@.
 - **Chi ha passato la prova più severa:** @RIFATTI@. Gli altri (0, 1 e 8 agenti, e i programmi provati su GitHub) hanno passato solo quella di prima.
-- Guasti messi apposta, tutti visti: lettura anticipata vecchia, un bit girato, una scrittura di memoria persa, copie non scritte, un pezzo di `stop_next` fermo.
+- **Che cosa questa prova non vede sempre:** un'istruzione di calcolo sbagliata che conta solo in stati rari. Il revisore ha rotto un'istruzione alla volta nel chip a 6 core: circa metà delle rotture non cambia niente nei 39 stati (tante sono innocue), e 21 di 205 si vedono solo con altri 158 stati. Le corse intere del §4 aggiungono 316.253 cicli veri, ma solo per tre programmi. Una prova con più stati su lr10 costa circa 7 secondi a stato per programma: non fatta.
+- Guasti scelti apposta, tutti visti: lettura anticipata vecchia, un bit girato, una scrittura di memoria persa, copie non scritte, un pezzo di `stop_next` fermo.
 
 ## 4. UVM attaccato al motore nuovo
-MISURATO, solo conteggi e impronte in `results/runs.txt`.
+MISURATO, solo conteggi e impronte in `results/runs.txt` (cicli finali, bit girato e prova delle scritture compresi).
 
 | Prova | Esito |
 | --- | --- |
 | 6 core, chip buono, con e senza corsia | 24 corse su 24 uguali al banco di oggi |
 | 6 core, 7 guasti con 1, 2, 4, 8 agenti, con e senza corsia | 56 su 56 uguali |
-| 6 core, Verilator accanto, 171.084 cicli | registri e uscite uguali a ogni ciclo: programma buono e guasto, con e senza corsia, e seconda divisione. Un bit girato è visto |
+| 6 core, Verilator accanto, 171.084 cicli | registri e uscite uguali a ogni ciclo: programma buono e guasto, con e senza corsia, e il chip di `near.py` con la corsia. Un bit girato è visto |
 | Guasti del collegamento | 128 su 128 visti con la corsia, 128 su 128 senza; le 95 nuove, con la corsia, 95 su 95 |
 | **lr10 intero, 22 agenti, corsia** | **uguale a Verilator: 316.253 cicli, 9.019 operazioni, 0 errori** |
 | lr10 intero, 22 agenti, corsia, seconda divisione | **uguale:** gli stessi numeri |
@@ -90,8 +91,8 @@ CALCOLATO su un modello, 22 agenti, numero basso con il caso peggiore del costo 
 | Seconda, senza, 2.240 | 2.439 | 4,01; 4,13 | 4,29; 4,43 | 229,1; 221,6 |
 | Seconda, senza, 2.700 | 2.486 | **3,95**; 4,06 | 4,23; 4,36 | 233,5; 225,9 |
 
-- `cost_lr10.py` e `cost_lr10.sh` danno gli stessi numeri in tutti i 48 casi (24 della prima divisione, 24 della seconda).
-- Due righe stanno sul filo a 229,9 MHz (4,01): lì un clock poco più basso basta a perdere il 4×.
+- `cost_lr10.py` e `cost_lr10.sh` danno gli stessi numeri in tutti i 64 casi (24 della prima divisione, 40 della seconda, 8 agenti compresi).
+- Due righe stanno sul filo a 229,9 MHz (4,01): lì un clock poco più basso basta a perdere il 4×. Con la corsia e lo scambio di 2.700 il margine sulla regola è di 5 cicli (2.442 contro 2.447).
 
 ## 6. Revisione
 La tabella dei giri è in `PIANO.md` §9, i fogli in `gstack/`. @REVISIONE@
