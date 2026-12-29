@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [3:0] y); always_ff @(posedge clk) y <= {d inside {[8'h10:8'h1f], 8'h8?, 8'b1x00_0001}, d ==? 8'b1x0x_1111, d !=? 8'h?3, d inside {8'd3, 8'd5}}; endmodule

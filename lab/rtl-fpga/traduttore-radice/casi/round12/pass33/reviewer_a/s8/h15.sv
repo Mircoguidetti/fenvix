@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [7:0] y); logic [7:0] m[16], n[16]; initial begin for (int i=0;i<16;i++) m[i] = i*i; for (int i=0;i<16;i++) n[i] = m[15-i] ^ m[i]; end always_ff @(posedge clk) begin y <= n[a]; m[a] <= y; end endmodule

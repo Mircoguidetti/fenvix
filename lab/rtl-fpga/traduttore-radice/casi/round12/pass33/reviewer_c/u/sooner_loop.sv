@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] y, output logic [3:0] z); logic [3:0] p; always_comb begin y = 0; for (int i = 0; i < 4; i++) begin y[i] = i == 0 ? 1'b0 : p[i]; p[(i+1)%4] = d[i]; end end assign z = p; endmodule

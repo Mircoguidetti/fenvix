@@ -1,0 +1,2 @@
+module icg(input clk, en, output g); logic l; always_latch if (!clk) l = en; assign g = clk & l; endmodule
+module t(input clk, input en, input rst, input [15:0] a, output logic [15:0] c, output logic hit, output logic [7:0] y); wire g; icg u(clk, en|rst, g); always_ff @(posedge g) if (rst) begin c<=0; hit<=0; y<=0; end else begin c<=c+1; hit <= c==16'd1000; if (hit && a > c) y<=a[7:0]; end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, input [199:0] e, output logic [15:0] y); logic [15:0] v; always_comb begin v = a; for (int i=0;i<200;i++) if (e[i] && v > 16'(i)) v = v - 16'(i); else if (v == 16'(i*5)) v = v + 1; end always_ff @(posedge clk) y <= v; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] b, input signed [3:0] i1, output logic signed [8:0] a, output [31:0] o); typedef struct packed { logic signed [8:0] a; logic [1:0][2:0] b; logic v; } s; s x; always_ff @(posedge clk) begin x.b[1] <= b; if (i1 != x) x.a <= signed'((-x.b[1])); end assign a = x.a; assign o = 32'd3 & {2{(i1 != x.a)}}; endmodule

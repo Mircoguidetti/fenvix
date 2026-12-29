@@ -1,0 +1,1 @@
+module t(input clk, input [3:0][31:0] k, input [31:0] x, input [1:0] s, output logic y, output logic [1:0] f); always_ff @(posedge clk) begin y <= k[s] == x; f <= 0; for (int i=0;i<4;i++) if (k[i] >= x && k[i] - x < 16) f <= i; end endmodule

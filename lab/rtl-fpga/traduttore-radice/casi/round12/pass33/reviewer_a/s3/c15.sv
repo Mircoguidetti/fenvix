@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] i, output logic [7:0] y); wire [7:0] w[0:3]; for (genvar g=0;g<4;g++) assign w[g] = 8'd7*g; logic [7:0] m[0:3]; initial for (int k=0;k<4;k++) m[k] = w[k]; always_ff @(posedge clk) begin y <= m[i]; m[i] <= y; end endmodule

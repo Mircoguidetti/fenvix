@@ -1,0 +1,4 @@
+module mul4(input [3:0] a, b, output [7:0] p); wire [3:0] pp [3:0]; wire [3:0] c1, c2, c3, s1, s2; genvar i; generate for (i = 0; i < 4; i = i + 1) assign pp[i] = a & {4{b[i]}}; endgenerate
+ assign p[0] = pp[0][0]; assign {c1, p[1]} = {1'b0, pp[0][3:1]} + pp[1]; assign {c2, p[2]} = c1 + pp[2]; assign {c3, p[3]} = c2 + pp[3]; assign p[7:4] = c3; endmodule
+module mul #(parameter W = 16)(input [W-1:0] a, b, output [2*W-1:0] p); generate if (W == 4) mul4 m(a, b, p); else begin localparam H = W / 2; wire [W-1:0] ll, lh, hl, hh; mul #(H) m0(a[H-1:0], b[H-1:0], ll); mul #(H) m1(a[H-1:0], b[W-1:H], lh); mul #(H) m2(a[W-1:H], b[H-1:0], hl); mul #(H) m3(a[W-1:H], b[W-1:H], hh); assign p = {hh, ll} + ({{H{1'b0}}, {1'b0, lh} + hl} << H); end endgenerate endmodule
+module t(input clk, en, input [15:0] a, b, output reg [31:0] p, output ok); wire [31:0] w; mul m(a, b, w); always @(posedge clk) if (en) p <= w; assign ok = w == a * b; endmodule

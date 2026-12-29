@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, b, c, d, e, input signed [15:0] x, z, w, input [7:0] k, output logic q);  wire [18:0] s = a + b + c + d + e; always_ff @(posedge clk) q <= s > 19'd300001; endmodule

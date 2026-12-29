@@ -1,0 +1,1 @@
+module t(input clk, rst, en, input [511:0] d, output reg [31:0] c); function automatic [31:0] f(input [31:0] ci, input [511:0] x); f = ci; for (int i = 511; i >= 0; i--) f = {f[30:0], 1'b0} ^ ((f[31] ^ x[i]) ? 32'h04C11DB7 : 32'h0); endfunction always_ff @(posedge clk) if (rst) c <= '1; else if (en) c <= f(c, d); endmodule

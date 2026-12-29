@@ -20,6 +20,7 @@ sys.path.insert(0, HERE)
 sys.setrecursionlimit(20000)
 import bench  # noqa: E402
 import netlist  # noqa: E402
+import solver  # noqa: E402
 import tree  # noqa: E402
 
 CACHE = os.environ.get("FRONT_CACHE", os.path.join(tempfile.gettempdir(), "front-cache"))
@@ -85,8 +86,8 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
     try: net, fnx = translation(False, True)
     except tree.Stop as e: return "stop", str(e)
     except RecursionError: return "stop", DEEP
-    net.asked(fnx); mistake = spoil(fnx) if spoil else ""; outside = {net.port(n): x for n, x in given.items()}   # also those that the translation has not kept as clocks
-    ref = bench.Reference(folder, net, fnx, outside, CACHE); resets = {net.port(n) for n in resets or ()}
+    limits = solver.Limits(net, net.asked(fnx)); runs = [(bench.LIMITS, True, False), *runs]; mistake = spoil(fnx) if spoil else ""; outside = {net.port(n): x for n, x in given.items()}   # also those that the translation has not kept as clocks
+    ref = bench.Reference(folder, net, fnx, outside, CACHE, limits); resets = {net.port(n) for n in resets or ()}
     if sum(m["profondita"] for m in fnx.mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
 
     unknown, where = set(), []   # names of the values that the C++ of the first model does not define; [(model, names of what is different there)]
@@ -102,9 +103,9 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
 
     def outputs_of(folder, tidy=False, loose=False):
         """the differences of the outputs with the model in this folder, whose registers are not looked at. tidy: but the bits past their width are taken away, as in the first comparison. loose: without the values that the C++ does not define, also if none has come out so far"""
-        second = bench.Reference(folder, net, fnx, outside, CACHE); second.unseen = tidy
+        second = bench.Reference(folder, net, fnx, outside, CACHE, limits); second.unseen = tidy
         if not tidy: second.state = []
-        return [(*x, False) for seed in (3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False, free=translation(True, True) if undefined or net.empty or loose else None) if x[1] == "output"]
+        return [(*x, False) for seed in (bench.LIMITS, 3, 9) for x in bench.compare(second, net, fnx, seed, ticks, resets, False, free=translation(True, True) if undefined or net.empty or loose else None) if x[1] == "output"]
 
     def outputs_only(options, public):
         """the same with a model made in another way, from the same inputs"""
@@ -150,7 +151,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         for options, public in ((["-O0"], True), ([], False), (["-fno-dfg"], True)):
             other = tempfile.mkdtemp(prefix="front_"); names = lambda xs: {x[2] for x in xs[0]}   # noqa: E731
             try:
-                tree.verilator(files, top, other, defines, options, None, public); second = bench.Reference(other, net, fnx, outside, CACHE); can = second.shows(ref, left)
+                tree.verilator(files, top, other, defines, options, None, public); second = bench.Reference(other, net, fnx, outside, CACHE, limits); can = second.shows(ref, left)
                 if can: left -= can - names(compare(second, sure=True))
                 can = {n for n in left & alone if re.sub(r"\[\d+\]$", "", n) not in second.missing}   # it cannot follow the states chosen at random, but it shows them, and they are different also without
                 if can: left -= can - names(compare(second, runs=[x for x in runs if not x[1]]))
@@ -160,12 +161,12 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
             if not left: break
         again = [x for x in found if x[2] in left]
         try:
-            hidden = lambda n: any(models and CUSTOMER not in models | {None} and re.sub(r"\[\d+\]$", "", n) in {net.names[v] for v in vs} for _, vs, models in net.remarks())   # noqa: E731   a note names this register, not only something before it, and says that the model of a customer is right: no output shows it (a copy whose inputs never change), or only from a state chosen at random
+            hidden = lambda n: any(models and CUSTOMER not in models | {None} and re.sub(r"\[\d+\]$", "", n) in {x for v in vs for x in (net.names[v], net.outputs.get(v))} for _, vs, models in net.remarks())   # noqa: E731   a note names this register or output, not only something before it, and says that the model of a customer is right: no output shows it (a copy whose inputs never change), or only from a state chosen at random
             if again and all(n in alone or hidden(n) for n in left) and (not undefined or net.notes() and net.explained(unknown, PUBLIC)):   # the values that the C++ does not define are left out one by one, and a note says so
                 wrong = {x[2] for x in outputs_only([], True)}; seen = lambda n: net.affected({v for v, x in net.names.items() if x == re.sub(r"\[\d+\]$", "", n)} | {v for v, x in net.outputs.items() if x == n}) & wrong   # noqa: E731
-                if {x[2] for x in found if x[1] == "output"} & left <= wrong and all(seen(n) or hidden(n) for n in left) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not. It has nothing to say about a register that no output shows, unless the note does
+                if all(x[2] not in left or x[2] in wrong or hidden(x[2]) for x in found if x[1] == "output") and all(seen(n) or hidden(n) for n in left) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not. It has nothing to say about a register that no output shows, unless the note does
         except tree.NoReference: pass
-    elif net.views or net.late_writes: found, more = compare(ref, False, runs[:2], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
+    elif net.views or net.late_writes: found, more = compare(ref, False, runs[:3], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
     theirs = None   # the outputs where the model of a customer, once it has been looked at, is not worth what ours is
     for options, wanted in (([], PLAIN or ref.cleaned), (["-O0"], WITHOUT)):   # does the model of a customer give the same outputs? Not always, when this one had bits past the width of a register. Also when there are differences already: the reason of one does not explain another
         if wanted and not again:
@@ -182,7 +183,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil):
         if again and not spoil and net.unwitnessed(asked := {x[2] for x in again}): return "no witness", f"{text}; NOBODY SAYS {', '.join(sorted(asked))}"   # witness.py asks another simulator for these
         return "different" if again else "two answers" if warned and all(net.explained(names & lines.keys(), model) for model, names in where) and not loose else "unwarned", text
     if loose: return "unwarned", f"0 differenze{note}"
-    moved, bits = ref.moved(); note = f", {moved * 100 // max(bits, 1)}% of the bits moved{note}"   # first too: exam.py looks for it
+    moved, bits = ref.moved(); note = f", {moved * 100 // max(bits, 1)}% of the bits moved{limits.said()}{note}"   # first too: exam.py looks for it
     text = f"0 differenze ({len(fnx.regs)} registers, {len(fnx.mems)} memories, {len(fnx.nodi)} operations{note})"
     return ("partial", f"{text} NOT COMPARED {len(ref.missing)}: {', '.join(ref.missing[:3])}") if ref.missing else ("same", text)
 

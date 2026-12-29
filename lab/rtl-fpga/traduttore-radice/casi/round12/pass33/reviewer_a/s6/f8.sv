@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, b, output logic [3:0] n, output [7:0] s); logic [7:0] p, q; always_ff @(posedge clk) begin p <= a; q <= b; end wire w = (p + q) != 5; assign s = ((p + q)!=5) + p; always @(posedge clk or negedge w) if (!w) n <= 3; else n <= n + 1; endmodule

@@ -159,7 +159,7 @@ class Shape:
 
 
 class Tree:
-    forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = casts = turns = loops = places = copies = outlines = inner = given = None   # what is worked out only when it is needed
+    forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = casts = turns = loops = places = copies = outlines = inner = given = made = sized = None   # what is worked out only when it is needed
     powers = {}   # see last
 
     def __init__(self, root, last=False):

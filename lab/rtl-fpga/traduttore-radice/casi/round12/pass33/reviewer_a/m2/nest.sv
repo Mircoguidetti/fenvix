@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [31:0] a, b, c, d, input go, output logic [3:0] y); logic [1:0] st; always_ff @(posedge clk) if (rst) begin st<=0; y<=0; end else case (st) 0: if (go && a==b+1) st<=1; 1: if (c==(d<<1)) st<=2; else if (a[7:0]=="q") st<=0; 2: if (a+b==c+d) begin st<=3; y<=y+1; end 3: if (a>=c && c>=b) st<=0; endcase endmodule

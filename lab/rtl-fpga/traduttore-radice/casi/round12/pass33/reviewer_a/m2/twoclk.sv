@@ -1,0 +1,1 @@
+module t(input clk, ck2, input [15:0] a, b, output logic [15:0] p, q, output logic h, g); always_ff @(posedge clk) begin p<=a; h <= p + 16'd3 == q; end always_ff @(posedge ck2) begin q<=b; g <= q - p > 16'h100; end endmodule

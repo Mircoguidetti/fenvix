@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, b, c, d, e, input signed [15:0] x, z, w, input [7:0] k, output logic q);  logic [15:0] rom [1024]; initial for (int i = 0; i < 1024; i++) rom[i] = 16'(i * 577 ^ i * i * 11); always_ff @(posedge clk) q <= rom[b[9:0]] <= a; endmodule

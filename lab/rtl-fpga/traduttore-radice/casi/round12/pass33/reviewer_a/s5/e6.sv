@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] a, b, c); logic dv; always_ff @(posedge clk) begin dv <= ~dv; a <= d; end always_ff @(posedge dv) b <= a; always_ff @(negedge dv) c <= b + a; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input signed [7:0] a, input [7:0] c, input [2:0] n, output logic [15:0] w, x, y, z); assign w = (a >>> n) + 1; assign x = (a >>> n) + c; assign y = {a >>> n}; assign z = c[0] ? a >>> n : c; endmodule

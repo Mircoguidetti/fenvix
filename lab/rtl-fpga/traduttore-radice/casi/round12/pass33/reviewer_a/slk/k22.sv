@@ -1,0 +1,1 @@
+module t(input clk, input w, input [3:0] at, input [31:0] x, a, b, input [7:0] c, d, input e, output y, output reg [31:0] q); reg [31:0] ra, me [0:15], m0[0:15], m1[0:15]; wire [31:0] v = a >> c[4:0]; wire hit = v[31:8] == 24'h23; assign y = hit; always @(posedge clk) begin ra <= a; if (w) m0[at] <= x; if (hit) q <= x; end endmodule

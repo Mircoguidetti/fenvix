@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, b, c, d, input [8:0] th, output logic y); function automatic [7:0] ab(input [7:0] p,q); return p>q ? p-q : q-p; endfunction always_ff @(posedge clk) y <= ab(a,b) + ab(c,d) > th; endmodule

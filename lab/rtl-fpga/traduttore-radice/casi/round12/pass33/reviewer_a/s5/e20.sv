@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] n, output logic [3:0] m); wire r = n == 9; always_ff @(posedge clk or posedge r) if (r) n <= 0; else n <= n + 1; always_ff @(posedge clk) m <= n; endmodule

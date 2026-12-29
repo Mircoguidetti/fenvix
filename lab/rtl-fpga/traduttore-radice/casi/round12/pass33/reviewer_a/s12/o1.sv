@@ -1,0 +1,2 @@
+module s(input clk, input [3:0] d, output logic [3:0] q); always_ff @(posedge clk) q <= d; endmodule
+typedef struct packed {logic [3:0] w;} T; typedef struct {logic [3:0] w; logic k;} U; module t(input clk, input [3:0] d, output [3:0] y, output [7:0] o); logic [3:0] w = 5; logic [7:0] w8 = 8'h77; logic z = 1; logic [0:0][3:0] m1; T a = 4'd6; logic [3:0] m[2] = '{4'd1,4'd2}; s x(clk, d, {w}); assign y = w ^ a.w ^ m[0] ^ m[1]; assign o = w8 ^ z; endmodule

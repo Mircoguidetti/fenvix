@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] a,b,e); logic c1, c2; always_ff @(posedge clk) c1 <= ~c1; always_ff @(posedge c1) c2 <= ~c2; always_ff @(posedge c2) a <= d; always_ff @(posedge c1) b <= a; always_ff @(posedge clk) e <= b ^ a ^ {3'b0,c2}; endmodule

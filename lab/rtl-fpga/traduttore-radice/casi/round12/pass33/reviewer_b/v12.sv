@@ -1,0 +1,1 @@
+module t(input clk, rst, input [3:0] a, input we, input [7:0] d, output logic [7:0] o); logic [7:0] m [16]; always_ff @(posedge clk) if (rst) for (int i = 0; i < 16; i++) m[4'(i)] <= 8'h11; else if (we) m[a] <= d; assign o = m[a]; endmodule

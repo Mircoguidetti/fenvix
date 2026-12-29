@@ -1,0 +1,2 @@
+module s(input clk, input [3:0] d, output logic [3:0] q); always_ff @(negedge clk) q <= q + d; endmodule
+module t(input clk, input [3:0] d, output [3:0] o, output logic [3:0] n); logic [3:0] w; initial w = 4'd6; s u(.clk, .d, .q(w)); assign o = w; always @(w) n = n + 1; endmodule

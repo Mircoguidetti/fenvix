@@ -1,0 +1,1 @@
+module t(input clk, input [3:0][11:0] d, input v, input [11:0] th, output logic [1:0] i, output logic [11:0] m, output logic hit); logic [1:0] bi; logic [11:0] b; always_comb begin b=d[0]; bi=0; for (int k=1;k<4;k++) if (d[k]<b) begin b=d[k]; bi=k; end end always_ff @(posedge clk) if (v) begin i<=bi; m<=b; hit<= b < th && bi != 0; end endmodule

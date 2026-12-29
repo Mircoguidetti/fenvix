@@ -1,0 +1,22 @@
+module s(input clk, input logic [2:0] x = 3'd3, y, output logic [3:0] n, output [2:0] v); wire z = x == y; wire [2:0] g = x ^ y; assign v = g; always @(x) n = n + 1; endmodule
+module t(input clk, input [2:0] a, b, output [2:0] o_r0, output [2:0] o_r1, output [2:0] o_p0, output [3:0] o_n0, output [2:0] o_v0, output [3:0] o_n1, output [2:0] o_w1, output [3:0] o_n2, output [2:0] o_v2);
+  logic [2:0] r0;
+  logic [2:0] r1;
+  wire [2:0] p0 = ((b ^ r0) >> 1);
+  wire [3:0] n0; wire [2:0] v0; s u0(clk, a, r1, n0, v0);
+  wire [2:0] w1 = (p0 & (a ^ r1));
+  logic [3:0] n1 = 4'd3;
+  wire [3:0] n2; wire [2:0] v2; s u2(clk, (p0 >> 1), (a & p0), n2, v2);
+  always_ff @(negedge clk) r1 <= r1 + 1;
+  always_ff @(posedge clk) r0 <= a ^ r0;
+  always @(w1) n1 = n1 + a[0];
+  assign o_r0 = r0;
+  assign o_r1 = r1;
+  assign o_p0 = p0;
+  assign o_n0 = n0;
+  assign o_v0 = v0;
+  assign o_n1 = n1;
+  assign o_w1 = w1;
+  assign o_n2 = n2;
+  assign o_v2 = v2;
+endmodule

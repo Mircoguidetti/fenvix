@@ -1,0 +1,1 @@
+module t(input clk, input rst, output logic hs, vs, de, output logic [10:0] x, y); always_ff @(posedge clk) if (rst) begin x<=0; y<=0; end else if (x==1055) begin x<=0; y <= y==627 ? 0 : y+1; end else x<=x+1; assign hs = x>=840 && x<968; assign vs = y>=601 && y<605; assign de = x<800 && y<600; endmodule

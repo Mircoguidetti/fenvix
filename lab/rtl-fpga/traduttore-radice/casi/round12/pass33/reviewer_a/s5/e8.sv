@@ -1,0 +1,1 @@
+module t(input clk, ck2, input p, output logic q, output logic [3:0] n); logic tg; logic [2:0] s; always_ff @(posedge clk) if (p) tg <= ~tg; always_ff @(posedge ck2) begin s <= {s[1:0], tg}; q <= s[2]^s[1]; if (s[2]^s[1]) n <= n+1; end endmodule

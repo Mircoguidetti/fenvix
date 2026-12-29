@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, b, output logic [23:0] m, output logic [7:0] e, output logic sw); wire [7:0] ea=a[30:23], eb=b[30:23]; wire s = {ea,a[22:0]} < {eb,b[22:0]}; wire [7:0] df = s ? eb-ea : ea-eb; wire [23:0] mb = {1'b1, s ? a[22:0] : b[22:0]}; always_ff @(posedge clk) begin sw<=s; e <= s?eb:ea; m <= df > 24 ? 0 : mb >> df; end endmodule

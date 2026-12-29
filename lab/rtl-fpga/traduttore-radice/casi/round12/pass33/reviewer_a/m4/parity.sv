@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] d, input [7:0] p, output logic ok); logic [7:0] s; always_comb for (int i=0;i<8;i++) begin s[i] = 0; for (int j=0;j<64;j++) if ((j+1) & (1<<i)) s[i] ^= d[j]; end always_ff @(posedge clk) ok <= s == p; endmodule

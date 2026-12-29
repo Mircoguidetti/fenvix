@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, output logic [4:0] y, z); function automatic [4:0] f(input [15:0] x); for (int i=15;i>=0;i--) begin if (!x[i]) continue; if (i == 7) return 31; return i; end return 16; endfunction assign y = f(a); always_comb begin z = 0; for (int i=0;i<16;i++) begin if (a[i] & a[15-i]) break; if (i[0]) continue; z = z + 1; end end endmodule

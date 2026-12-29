@@ -1,0 +1,1 @@
+module t(input clk, input [47:0] a, b, output [47:0] y); logic [47:0][47:0] q; for (genvar i=0;i<48;i++) for (genvar j=0;j<48;j++) always_ff @(posedge clk) q[i][j] <= (j==0 ? a[i] : q[i][j-1]) ^ (i==0 ? b[j] : q[i-1][j]); assign y = q[47]; endmodule

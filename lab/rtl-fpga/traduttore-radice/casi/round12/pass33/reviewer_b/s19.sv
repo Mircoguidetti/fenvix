@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, b, c, d, e, input signed [15:0] x, z, w, input [7:0] k, output logic q);  wire signed [16:0] dd = x - z; wire [16:0] ab = dd < 0 ? -dd : dd; always_ff @(posedge clk) q <= ab * ab >= 34'd1000000; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] d, input [15:0] th, output logic hot, eq); logic [15:0] p, q, r; wire [17:0] s = p + q + r + d; always_ff @(posedge clk) begin p<=d; q<=p; r<=q; hot <= s[17:2] > th; eq <= s[17:2] == 16'd1234; end endmodule

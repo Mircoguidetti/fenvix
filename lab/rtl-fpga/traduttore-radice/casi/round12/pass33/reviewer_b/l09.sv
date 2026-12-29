@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] a, input we, input [7:0] d, output logic [15:0] c, output hit); logic [7:0] lm [4]; logic wl; always_latch if (!clk) wl = we; always_latch if (clk && wl) lm[a] = d; always @(posedge clk) c <= c + lm[a]; assign hit = c == 16'h1234; endmodule

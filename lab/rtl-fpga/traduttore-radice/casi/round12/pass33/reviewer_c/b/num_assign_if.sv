@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output [3:0] o, output logic [3:0] n); wire [3:0] w; assign w = 4'd5; logic [3:0] r; initial if (w == 5) r = 3; else r = 12; always_ff @(posedge clk) if (d == 4) r <= d; assign o = r; always_ff @(posedge clk) n <= n + r; endmodule

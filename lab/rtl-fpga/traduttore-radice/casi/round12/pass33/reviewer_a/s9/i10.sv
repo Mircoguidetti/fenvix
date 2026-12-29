@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [7:0] y); always_ff @(posedge clk) begin automatic int k = 3; logic [7:0] v; v = a; repeat (k) v = {v[6:0], v[7]^v[5]}; while (k > 0) begin v ^= k; k--; end y <= v; end endmodule

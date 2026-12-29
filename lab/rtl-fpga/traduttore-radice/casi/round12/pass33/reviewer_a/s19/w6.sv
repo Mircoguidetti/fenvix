@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] op, input [3:0][3:0] a, output logic [3:0][3:0] y); always_ff @(posedge clk) for (int r=0;r<4;r++) for (int c=0;c<4;c++) unique case (op) 0: y[r][c] <= a[c][3-r]; 1: y[r][c] <= a[3-c][r]; 2: y[r][c] <= y[c][r]; 3: y[r] <= y[3-r]; endcase endmodule

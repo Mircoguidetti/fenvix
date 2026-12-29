@@ -1,0 +1,1 @@
+module t(input clk, input [23:0] m, input [7:0] e, output logic [23:0] y, output logic [7:0] f, output logic uf); logic [4:0] lz; always_comb begin lz = 24; for (int i=0;i<24;i++) if (m[i]) lz = 5'(23-i); end always_ff @(posedge clk) if (e > lz) begin y <= m << lz; f <= e - lz; uf <= 0; end else begin y <= m << e; f <= 0; uf <= 1; end endmodule

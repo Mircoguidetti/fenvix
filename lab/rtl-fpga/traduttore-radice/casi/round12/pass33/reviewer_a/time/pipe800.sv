@@ -1,0 +1,1 @@
+module s(input clk, input d, output logic q); always_ff @(posedge clk) q <= d; endmodule module t(input clk, input a, output y); wire [799:0] q; for (genvar i=0;i<800;i++) s u(clk, i==0 ? a : q[i-1], q[i]); assign y = q[799]; endmodule

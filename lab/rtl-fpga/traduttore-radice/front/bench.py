@@ -164,7 +164,7 @@ ENDLESS = 45   # seconds of processor for one evaluation of a model
 
 
 class Reference:
-    def __init__(self, folder, net, fnx, clocks, cache):
+    def __init__(self, folder, net, fnx, clocks, cache, limits=None):
         self.net = net; self.unseen = False
         tree = net.tree; members = Members(folder)
         self.clocks = clocks; self.inputs = [(n, net.shape(v)) for v, n in net.inputs.items()]; self.outputs = [(n, net.shape(v)) for v, n in net.outputs.items()]
@@ -185,7 +185,7 @@ class Reference:
                           "inputs": " ".join(f"in(p, {members_of[n]});" for n, _ in self.inputs), "outputs": " ".join(f"out(p, {members_of[n]});" for n, _ in self.outputs),
                           "state": " ".join(f"out(p, {where[v]});" for v in self.state), "latches": " ".join(f"out(p, {where[v]});" for v in self.unkept), "set": " ".join(f"in(p, {where[v]});" for v in self.state)}
         self.registers = {(v, k): net.shape(v).width for v, k in net.live if v in self.state}
-        self.aims, self.numbers = Aims(net.asked(fnx)), written_numbers(net)
+        self.aims, self.numbers, self.limits = Aims(net.asked(fnx)), written_numbers(net), limits   # limits: solver.Limits, the same one for every model
         path = os.path.join(folder, "bench-" + hashlib.sha1(text.encode()).hexdigest()[:10])
         if not os.path.exists(path + ".so"):   # the same circuit with other periods has the same model
             with open(path + ".cpp", "w") as h: h.write(text)
@@ -390,6 +390,7 @@ class Aims:
         op, _, args, numbers = fnx.nodi.get(i, (None, 0, (), ()))
         if i in self.leaves or op == "memr":
             leaf = self.leaf(i); mask, bits = found.get(leaf, (0, 0)); here = all_ << low
+            if value >> w: return False   # an input never has more bits than its port
             if (bits ^ value << low) & mask & here: return False
             found[leaf] = mask | here, bits | value << low; return True
         if op == "const": return (numbers[0] >> low & all_) == value
@@ -465,12 +466,12 @@ class Aims:
         if value >= top: return False
         if op == "mul":
             if a is not None: args, a, b = args[::-1], b, a
-            some_ = [b] if b is not None else [x for x in (*range(1, 200), *(1 << k for k in range(8, w)), *(chance.randrange(1, top) for _ in range(20))) if value % x == 0]; chance.shuffle(some_)
+            some_ = [b] if b is not None else [x for x in (*range(1, 200), *(1 << k for k in range(8, w)), *(chance.randrange(top) for _ in range(20))) if 0 < x < top and value % x == 0]; chance.shuffle(some_)
             pairs = [(value // y, y) for y in some_[:6] if y and value % y == 0]
             if b: n = (b & -b).bit_length() - 1; pairs += [((value >> n) * pow(b >> n, -1, 1 << w) & (1 << w - n) - 1, b)] if value % (1 << n) == 0 else []   # as the product goes past the end
         else:
             rest = op[:3] == "mod"; most = top - 1 if rest else (top - 1) // max(value, 1)
-            for y in [b] if b is not None else [chance.randint(1, min(most, 1 << k)) for k in (3, 7, w)]:
+            for y in [b] if b is not None else [chance.randint(1, max(1, min(most, 1 << k))) for k in (3, 7, w)]:
                 if not y or rest and y <= value or not rest and value * y >= top: continue
                 x = value + y * chance.randint(0, (top - 1 - value) // y) if rest else min(value * y + chance.randrange(y), top - 1)
                 if a is None or (a % y if rest else a // y) == value: pairs.append((x if a is None else a, y))
@@ -709,6 +710,9 @@ class Side:
         self.v2.i.imposta({}); self.settle()
 
 
+LIMITS = 13   # the seed of the comparison that shows the scenes of solver.Limits, one in each tick
+
+
 def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=None, late=(), follow=False, free=None):
     """[(tick, kind, name, ours, theirs)]. junk: a second translation (net, fnx) made with Runner.junk; when all the bits that differ depend on its extra inputs, the kind
     of the difference is "undefined". late: registers (variable, element) and memories that are not compared (see Netlist.watch); follow: every tick starts from the state of
@@ -717,13 +721,16 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
     out = []; ref.start()
     data = [(x, s.width) for n, s in ref.inputs if n not in fnx.clocks and n not in ref.clocks for x in ports(n, s)]
     still = [n for _, n, _ in fnx.ingressi if n in ref.clocks]   # clocks that the translation does not need: they go on with their period, never at random
+    scenes = [({}, False), *ref.limits.ticks(ticks if ticks < 100 else 1 << 30)] if seed == LIMITS and ref.limits else []   # few ticks: a large memory
+    if seed == LIMITS: ticks = len(scenes) if len(scenes) > 1 else 0
     ours = Side(ref, net, fnx, lowered); second = Side(ref, *junk, lowered) if junk else None; twins = [Side(ref, *free, lowered) for _ in range(TWINS)] if free else []; other = random.Random(seed + 1); loose = {}
 
     def given(k):
-        d = {}; r = random.Random(f"{seed} {k}"); scene = ref.aims.scene(seed, k)   # the same inputs for every model of the circuit, however many registers it shows
+        d = {}; r = random.Random(f"{seed} {k}"); scene, exact = ({}, scenes[k][0]) if scenes else (ref.aims.scene(seed, k), {})   # the same inputs for every model of the circuit, however many registers it shows
         for n in still: d[n] = ref.now[n]
         for n, w in data:
-            if n in resets: d[n] = ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter or 2 * k > ticks else 0.05))   # a reset changes rarely, so that the circuit also runs, then often
+            if n in exact: d[n] = exact[n]
+            elif n in resets: d[n] = ref.now[n] ^ int(k > 0 and r.random() < (0.25 if scatter or 2 * k > ticks else 0.05))   # a reset changes rarely, so that the circuit also runs, then often
             else: d[n] = ref.now[n] if k % 3 and n not in scene and r.random() < 0.7 else chosen_value(r, w, ref.aims.alone.get(n), ref.numbers, scene.get(n))   # two ticks out of three most inputs stay as they are: what is wrong because of one that has changed alone is seen only there
         return d
 
@@ -736,6 +743,12 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
         theirs = ref.read_outputs()
         for n, v in theirs.items(): ref.note(n, v)
         found = [("undefined" if not (v ^ a[n]) & ~loose.get(n, 0) else "output", n, n, a[n], v) for n, v in theirs.items() if v != a[n]]; loose.clear(); return found
+
+    def seen(k, x):
+        """tells the limits what the circuit has in this tick"""
+        if not ref.limits or lowered or net is not ref.limits.net or ref.unseen or not ref.state and fnx.regs: return
+        v = ours.v2; get = lambda m, at: v.inner.M[v.mems[m]][at] if at < fnx.mems[m]["profondita"] else 0   # noqa: E731
+        ref.limits.look(k, {i: x.get(n, 0) for i, n, _ in fnx.ingressi} | ({i: v.inner.R[v.regs[i]] for i in fnx.regs} if v else {}), get)
 
     def state(k):
         """the same for registers and memories; after a difference our translation goes on from the state of Verilator"""
@@ -761,24 +774,29 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
             if k >= 0: second.step(x)
             second.align(theirs)
     if not ours.v2:
-        for k in range(ticks): ref.send(**{n: level(p, f, k) for n, (p, f) in ref.clocks.items()}); x = given(k); ref.send(**x); report(k, x, outputs(x))
+        for k in range(ticks): ref.send(**{n: level(p, f, k) for n, (p, f) in ref.clocks.items()}); x = given(k); ref.send(**x); seen(k, x); report(k, x, outputs(x))
         return out
     report(-1, {}, *state(-1))
     used = {x for x, _ in fnx.dom_reg.values()} | {x for l in fnx.dom_memw.values() for x, _ in l}; last = -1; i = ours.v2.i
     for k in range(ticks):
         t = i.tick_reale()
-        if scatter and k:   # the circuit goes on from a state chosen at random, with the clocks still where the last tick has left them
-            old = ref.read_state(); held = net.held(ours.everything(old), ref.now, t); new = {}; scene = ref.aims.scene(seed, k)   # the one that the inputs have
+        if scenes: x = given(k)
+        if scatter and k and (not scenes or scenes[k][1]):   # the circuit goes on from a state chosen at random, with the clocks still where the last tick has left them
+            if scenes: ref.send(**x)   # the scene is at rest: nothing starts because these inputs have changed
+            old = ref.read_state(); held = net.held(ours.everything(old), ref.now, t); new = {}; scene, exact = ({}, scenes[k][0]) if scenes else (ref.aims.scene(seed, k), {})   # the one that the inputs have
             for v, (_, _, words, w) in zip(ref.state, ref.layout.fields):
                 r = random.Random(f"{seed} {k} {net.names[v]}"); leaf = [("mem", ref.net.memory_ids[v])] * words if v in ref.net.memory_ids else [ref.net.state_ids.get((v, j)) for j in range(words)]   # as the aims call them: `net` may be another translation, with other numbers. The same values for every model that has this variable
                 if v in net.memory_ids and words > LARGE: new[v] = [r.getrandbits(w) for _ in range(words)] if k == 1 else old[v]
                 else: new[v] = [old[v][j] if (v, j) in held or v not in net.memory_ids and (v, j) not in net.live or r.random() < (0 if leaf[j] in scene and v not in net.memory_ids else 0.2) else chosen_value(r, w, ref.aims.alone.get(leaf[j]), ref.numbers, scene.get(leaf[j]) if v not in net.memory_ids or r.random() < 0.7 else None) for j in range(words)]
+            new = {v: list(words) for v, words in new.items()}
+            for where, value in exact.items():
+                if where[0] in new and where not in held: new[where[0]][where[1]] = value
             ref.write_state(new); new = ref.read_state()
             for side in (ours, second) if second else (ours,): side.align(new)
         for u in range(last + 1, t):
             if edges(ref.clocks, u) & used: out.append((k, "clock", f"tick {u}", 0, 1)); return out
             ref.send(**{n: level(p, f, u) for n, (p, f) in ref.clocks.items()})
-        x = given(k); ref.send(**x); found = outputs(x); ours.v2.i.fronte()
+        x = x if scenes else given(k); ref.send(**x); seen(k, x); found = outputs(x); ours.v2.i.fronte()
         ref.send(**{n: level(p, f, t) for n, (p, f) in ref.clocks.items()}); last = t
         more, theirs = state(k); report(k, x, found + more, theirs)
     return out

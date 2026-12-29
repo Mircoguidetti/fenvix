@@ -18,6 +18,8 @@ Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rt
 | `python3 -I test_bounds.py [QUANTI] [SEME]` | i limiti che `graph.py` legge dalle condizioni, contro tutti i valori possibili |
 | `python3 -I test_graph.py [QUANTI] [SEME]` | le semplificazioni di `graph.py` contro le operazioni semplici, su espressioni a caso |
 | `python3 -I blind.py [PARTE/PARTI] [PROCESSI] [FORMA...]` | ogni forma di confronto con ogni altra, sbagliata al limite o persa: dice quali sbagli il banco non vede |
+| `python3 -I unseen.py QUANTI SEME [PARTE/PARTI] [PROCESSI]` | uno sbaglio in ogni confronto dei circuiti noti: dice quali il banco non vede e in che stato si vedrebbero |
+| `bash solver_install.sh` | il risolutore che dice al banco che cosa provare, in una cartella sua |
 | `python3 -I starts.py [PARTE/PARTI] [PROCESSI]` | ogni modo di dare un valore all'accensione, di guidare quel filo e di leggerlo: nessuna doppia risposta senza avviso |
 | `python3 -I past_end.py QUANTI SEME [PARTE/PARTI] [PROCESSI]` | scritture a posizioni a caso: dice se manca l'avviso su una che può finire oltre la fine (qui il confronto con Verilator non può vedere niente) |
 | `python3 -I other_simulator.py known [PARTE/PARTI] [PROCESSI]`, o `fuzz GENERATORE DA A`, o `FILE.sv:TOP` | il circuito tradotto contro Icarus 12, un secondo simulatore (`ICARUS=CARTELLA`, scompattato dal .deb): dove il valore è un altro ci deve essere un avviso, o una riga con il motivo in `casi/other_known.tsv` |

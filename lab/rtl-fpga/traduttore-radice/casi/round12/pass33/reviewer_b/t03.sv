@@ -1,0 +1,3 @@
+module t #(parameter N = 64)(input clk, rst, input [N-1:0] wr, input [N-1:0][5:0] src, input [5:0] tag, input tv, output logic [N-1:0] rdy, output logic [5:0] sel, output logic any); logic [N-1:0][5:0] t0; logic [N-1:0] v; // wakeup/select queue with shifting
+ always_ff @(posedge clk) if (rst) v <= 0; else for (int i = 0; i < N; i++) begin if (wr[i]) begin t0[i] <= src[i]; v[i] <= 1; end else if (tv && v[i] && t0[i] == tag) v[i] <= 0; else if (any && i >= sel && i < N - 1) begin t0[i] <= t0[i+1]; v[i] <= v[i+1]; end end
+ always_comb begin rdy = ~v; any = 0; sel = 0; for (int i = 0; i < N; i++) if (!any && rdy[i]) begin any = 1; sel = 6'(i); end end endmodule

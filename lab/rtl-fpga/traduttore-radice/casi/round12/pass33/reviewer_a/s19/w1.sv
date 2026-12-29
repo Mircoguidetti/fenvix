@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] r, output logic [2:0] y, output logic v); always_comb begin v = 1; priority casez (r) 8'b1???????: y=7; 8'b01??????: y=6; 8'b001?????: y=5; 8'b0001????: y=4; 8'b00001???: y=3; 8'b000001??: y=2; 8'b0000001?: y=1; 8'b00000001: y=0; default: begin y=0; v=0; end endcase end endmodule

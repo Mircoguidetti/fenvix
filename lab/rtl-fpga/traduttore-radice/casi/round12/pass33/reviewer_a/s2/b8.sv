@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, b, output logic [7:0] x, y); task automatic sw(inout logic [7:0] p, q, input logic c); logic [7:0] z; if (c) begin z = p; p = q; q = z; end endtask always_ff @(posedge clk) begin logic [7:0] u, v; u = a; v = b; sw(u, v, a > b); x <= u; y <= v; end endmodule

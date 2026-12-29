@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, b, c, d, output logic hit); function automatic [15:0] m(input [15:0] x, y); return x > y ? x : y; endfunction always_ff @(posedge clk) hit <= m(m(a,b),m(c,d)) == 16'd4321; endmodule

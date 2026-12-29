@@ -30,7 +30,13 @@ DRIVERS = {"register": ("module s(input clk, input [3:0] d, output logic [3:0] q
            "latch": ("module s(input clk, input [3:0] d, output logic [3:0] q); always_latch if (clk) q = d; endmodule\n", "s u(.clk, .d, .q({0}));"),
            "assign": ("", "assign {0} = ~d;"), "assign of a number": ("", "assign {0} = 4'd5;"), "assign of a register": ("", "logic [3:0] k; always_ff @(posedge clk) k <= k + d; assign {0} = k;"),
            "port with a default": ("module s(input [3:0] e = 4'd9, output [3:0] z); assign z = e; endmodule\n", "always_ff @(posedge clk) {0} <= {0} + d; s u(.e({0}), .z(z));"),
-           "two levels": ("module s2(input clk, input [3:0] d, output logic [3:0] q); always_ff @(posedge clk) q <= q + d; endmodule\nmodule s(input clk, input [3:0] d, output logic [3:0] q); s2 u(.clk, .d, .q(q)); endmodule\n", "s u(.clk, .d, .q({0}));")}
+           "two levels": ("module s2(input clk, input [3:0] d, output logic [3:0] q); always_ff @(posedge clk) q <= q + d; endmodule\nmodule s(input clk, input [3:0] d, output logic [3:0] q); s2 u(.clk, .d, .q(q)); endmodule\n", "s u(.clk, .d, .q({0}));"),
+           "nothing, port with a default": ("module s(input [3:0] e = 4'd9, output [3:0] z); assign z = e; endmodule\n", "s u(.e({0}), .z(z));"),
+           "nothing, default that is used": ("module s(input clk, input [3:0] e = 4'd9, output logic [3:0] z); always_ff @(posedge clk) z <= z + e; endmodule\n", "s u(.clk, .e({0}), .z(z));"),
+           "output that nobody writes": ("module s(output logic [3:0] q = 4'd3); endmodule\n", "s u(.q({0}));"), "output that nobody writes, no value": ("module s(output logic [3:0] q); endmodule\n", "s u(.q({0}));"),
+           "clock that never moves": ("module s(input [3:0] e = 4'd9, output [3:0] z); assign z = e; endmodule\n", "wire c0 = 1'b0; always_ff @(posedge c0) {0} <= d; s u(.e({0}), .z(z));"),
+           "two ports with defaults": ("module s2(input [3:0] e = 4'd2, output [3:0] z); assign z = e; endmodule\nmodule s(input [3:0] e = 4'd9, output [3:0] z); s2 u(.e, .z); endmodule\n", "s u(.e({0}), .z(z));"),
+           "some of the bits": ("", "assign {0}[1:0] = d[1:0];"), "some of the bits of a register": ("", "always_ff @(posedge clk) {0}[1:0] <= d[1:0];")}
 READERS = {"output": "assign o = {0};", "initial": "logic [3:0] r; initial r = {0}; always_ff @(posedge clk) if (d == 4) r <= d; assign o = r;", "declared": "logic [3:0] r = {0}; always_ff @(posedge clk) if (d == 4) r <= d; assign o = r;",
            "latch": "logic [3:0] r; always_latch if (!clk) r = {0}; assign o = r;", "list": "logic [3:0] r; always @({0}) r = r + 1; assign o = r;", "register": "logic [3:0] r; always_ff @(posedge clk) r <= r ^ {0}; assign o = r;",
            "clock": "logic [3:0] r; wire c = {0}[0]; always_ff @(posedge c) r <= r + d; assign o = r;"}

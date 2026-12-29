@@ -1,0 +1,1 @@
+module t(input clk, input rst, input go, input [15:0] len, max, input v, output logic last, ovf); logic [15:0] cnt, l, m; always_ff @(posedge clk) if (rst) begin cnt<=0; last<=0; ovf<=0; l<=0; m<=0; end else begin last<=0; if (go) begin l<=len; m<=max; cnt<=0; end else if (v) begin cnt<=cnt+1; if (cnt == l) begin cnt<=0; if (cnt < m) last<=1; else ovf<=1; end end end endmodule

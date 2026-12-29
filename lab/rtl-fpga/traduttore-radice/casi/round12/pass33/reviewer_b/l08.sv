@@ -1,0 +1,1 @@
+module t(input clk, en, input [7:0] d, output logic [15:0] c, output hit); logic l; assign l = clk ? l : en; logic [7:0] r; wire g = l & clk; always @(posedge g) r <= d; always @(posedge clk) c <= c + r; assign hit = c == 16'h1234; endmodule

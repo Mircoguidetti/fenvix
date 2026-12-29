@@ -1,0 +1,1 @@
+module s #(parameter type T=logic [3:0])(input clk, input T a, output T y); always_ff @(posedge clk) y <= a; endmodule module t(input clk, input [7:0] a, output [7:0] y); typedef struct packed {logic [2:0] x; logic [4:0] y;} p; s #(p) u(clk, a, y); endmodule

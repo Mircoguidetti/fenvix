@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] en, input [7:0] d, output logic [15:0] c, output hit); logic [3:0] l; for (genvar i = 0; i < 4; i++) always_latch if (!clk) l[i] = en[i]; wire [3:0] g = {4{clk}} & l; logic [7:0] r [4]; for (genvar i = 0; i < 4; i++) always_ff @(posedge g[i]) r[i] <= d; always_ff @(posedge clk) c <= c + r[en[1:0]]; assign hit = c == 16'h1234; endmodule

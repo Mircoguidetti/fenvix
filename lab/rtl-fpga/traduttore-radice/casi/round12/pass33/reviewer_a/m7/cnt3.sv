@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, b, c, input en, output logic hit, output logic [7:0] y); wire [9:0] s = a + b + c; always_ff @(posedge clk) begin hit <= en && s == 10'd30; if (en && s < 10'd12) y <= a; end endmodule

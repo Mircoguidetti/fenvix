@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, b, c, d, e, input signed [15:0] x, z, w, input [7:0] k, output logic q);  logic [9:0] s; always_comb begin s = 0; for (int i = 0; i < 4; i++) s += {2'b0, {a, b}[8*i +: 8]}; end always_ff @(posedge clk) q <= s >= 10'd1000; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y); logic por = 1; logic [2:0] c = 0; always_ff @(posedge clk) begin c <= c + (c != 7); por <= c < 5; end always_ff @(posedge clk or posedge por) if (por) y <= 9; else y <= y + a; endmodule

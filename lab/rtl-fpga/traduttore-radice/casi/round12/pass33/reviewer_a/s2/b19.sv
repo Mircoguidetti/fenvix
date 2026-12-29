@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [2:0] y); always_comb begin y = 0; unique0 casez (a) 4'b1???: y = 1; 4'b01??: y = 2; 4'b001?: y = 3; endcase priority if (a == 5) y = 4; else if (a[0]) y = y + 1; else y = y; end endmodule

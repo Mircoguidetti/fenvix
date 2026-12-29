@@ -1,0 +1,1 @@
+module t(input clk, rst_n, input [7:0] sw, output reg [7:0] q); reg [15:0] div; always @(posedge clk or negedge rst_n) if (!rst_n) div <= 0; else div <= div + 1; always @(posedge div[15] or negedge rst_n) if (!rst_n) q <= 0; else q <= q + sw; endmodule

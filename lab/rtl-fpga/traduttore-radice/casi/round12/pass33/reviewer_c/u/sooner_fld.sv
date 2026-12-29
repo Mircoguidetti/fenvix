@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] y, output logic [3:0] z); struct packed { logic e; logic [2:0] r; } s; always_comb begin s.r = {3{s.e}}; s.e = d[0]; end assign y = s; assign z = 0; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, b, c, d, input [31:0] f, h, output logic q);  reg [15:0] x, y, z; always_ff @(posedge clk) begin x <= a; y <= x; z <= y; end wire [17:0] m = a + x + y + z; always_ff @(posedge clk) q <= m[17:2] >= 16'd50001; endmodule

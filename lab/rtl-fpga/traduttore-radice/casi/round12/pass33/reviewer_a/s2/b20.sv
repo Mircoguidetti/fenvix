@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] be, input [4:0] wa, ra, input [31:0] d, output logic [31:0] q); logic [3:0][7:0] m [32]; always_ff @(posedge clk) begin for (int i = 0; i < 4; i++) if (be[i]) m[wa][i] <= d[8*i +: 8]; q <= m[ra]; if (ra == wa && be[2]) q[23:16] <= d[23:16]; end endmodule

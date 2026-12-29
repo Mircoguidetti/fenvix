@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, b, output logic [3:0] n, output [7:0] s, m); logic [7:0] p, q; always_ff @(posedge clk) begin p <= a; q <= b; end wire [7:0] w = ~(p + q); assign s = (p + q) + 1; assign m = (p+q) & p; always @(w) n = n + 1; endmodule

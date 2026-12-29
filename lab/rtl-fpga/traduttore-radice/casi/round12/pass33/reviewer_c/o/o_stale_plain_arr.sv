@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] o, output logic [3:0] n); logic [3:0] g [0:1]; assign g[1] = d; logic [3:0] x; assign g[0] = x + 1; always_ff @(posedge clk) begin x = d; n <= g[d[0]]; o <= x; end endmodule

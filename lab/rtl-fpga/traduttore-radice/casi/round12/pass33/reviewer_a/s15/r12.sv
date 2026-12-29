@@ -1,0 +1,1 @@
+module t(input clk, input rn, input [3:0] a, output logic [2:0] j, output logic [3:0] x, y); always_ff @(posedge clk or negedge rn) if (!rn) j <= 0; else j <= {j[1:0], ~j[2]}; always_ff @(posedge j[0]) x <= a; always_ff @(posedge j[2]) y <= x; endmodule

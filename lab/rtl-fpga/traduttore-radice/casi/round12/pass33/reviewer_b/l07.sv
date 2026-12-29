@@ -1,0 +1,1 @@
+module t(input clk, en, set, clr, input [7:0] d, output logic [15:0] c, output q, qn, hit); assign q = ~(clr | qn), qn = ~(set | q); reg [7:0] r; always @(posedge clk) begin if (q) r <= d; c <= c + r; end assign hit = c == 16'h1234; endmodule

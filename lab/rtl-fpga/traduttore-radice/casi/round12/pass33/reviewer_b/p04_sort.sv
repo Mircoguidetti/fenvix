@@ -1,0 +1,1 @@
+module t #(parameter N = 32, W = 16)(input clk, input [N-1:0][W-1:0] d, output logic [N-1:0][W-1:0] q); logic [N-1:0][W-1:0] s; always_comb begin s = d; for (int i = 0; i < 6; i++) for (int j = i % 2; j < N - 1; j += 2) if (s[j] > s[j+1]) {s[j], s[j+1]} = {s[j+1], s[j]}; end always_ff @(posedge clk) q <= s; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [4:0] h, input signed [4:0] of, input [15:0] d, input [1:0] a, output logic [15:0] o); logic [15:0] q [4]; always_ff @(posedge clk) q[2'(of + 5'sd1)] <= d; assign o = q[a]; endmodule

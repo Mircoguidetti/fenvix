@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] o, output logic [3:0] n); logic [3:0] x; wire [3:0] w = x + 1; function automatic [3:0] f(input [3:0] q); return q ^ 4'd5; endfunction always_comb begin x = d; n = f(w); x = ~d; o = x; end endmodule

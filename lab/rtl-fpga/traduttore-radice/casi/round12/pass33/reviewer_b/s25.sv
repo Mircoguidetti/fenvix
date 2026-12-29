@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, b, c, d, e, input signed [15:0] x, z, w, input [7:0] k, output logic q);  wire [15:0] v = (a >> k[3:0]) + (b << k[7:4]); always_ff @(posedge clk) q <= v == 16'habcd; endmodule

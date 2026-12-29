@@ -1,0 +1,1 @@
+module t(input clk, ck2, input wa, wb, input [1:0] a, b, input [7:0] da, db, output logic [7:0] qa, qb); logic [7:0] m [0:3]; always @(posedge clk) begin if (wa) m[a] <= da; qa <= m[a]; end always @(posedge ck2) begin if (wb) m[b] <= db; qb <= m[b]; end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [23:0] cmp, per, output logic irq, pwm); logic [23:0] c; always_ff @(posedge clk) if (rst) begin c<=0; irq<=0; end else begin c <= c >= per ? 0 : c+1; irq <= c == cmp && cmp < per; end assign pwm = c < cmp; endmodule

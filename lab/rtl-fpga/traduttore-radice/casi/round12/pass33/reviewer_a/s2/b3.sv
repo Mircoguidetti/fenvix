@@ -1,0 +1,1 @@
+module t(input clk, input [23:0] d, input [1:0] i, input [2:0] j, output logic [3:0] y, output logic z); logic [0:2][7:0] q; always_ff @(posedge clk) q <= d; assign y = i < 3 ? q[i][3 -: 4] : 0; assign z = i<3 ? q[i][j] : 0; endmodule

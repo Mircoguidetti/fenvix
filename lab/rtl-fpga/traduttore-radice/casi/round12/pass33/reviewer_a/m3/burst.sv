@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] cnt, len, max, input v, output logic last, output logic [15:0] n); always_ff @(posedge clk) if (v) begin last <= cnt == len - 1 && cnt < max; if (cnt == len - 1 && cnt < max) n <= n + 1; end endmodule

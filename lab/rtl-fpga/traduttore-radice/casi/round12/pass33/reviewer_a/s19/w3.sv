@@ -1,0 +1,1 @@
+module t(input clk, input signed [15:0] a, b, output logic signed [31:0] p); always_comb begin logic signed [31:0] s; logic [16:0] e; e = {b,1'b0}; s = 0; for (int i=0;i<8;i++) case (e[2*i+:3]) 1,2: s += 32'(a) <<< (2*i); 3: s += 32'(a) <<< (2*i+1); 4: s -= 32'(a) <<< (2*i+1); 5,6: s -= 32'(a) <<< (2*i); default: ; endcase p = s; end endmodule

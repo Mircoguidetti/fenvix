@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic [7:0] w, x, y, z); wire [3:0] k = 4'd9; wire [7:0] o = 8'hff, e = 0; assign w = a << k; assign x = a | o; assign y = (a * e) + (a % 1); assign z = e / a; endmodule

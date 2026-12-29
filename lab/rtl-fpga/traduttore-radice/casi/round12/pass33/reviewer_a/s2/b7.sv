@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [3:0] y, output logic [3:0] n); always_comb begin y = 8; begin : L for (int i = 0; i < 8; i++) if (d[i]) begin y = i; disable L; end end end always_comb begin int k; k = 0; n = 0; do begin n += d[k]; k++; end while (k < 8); end endmodule

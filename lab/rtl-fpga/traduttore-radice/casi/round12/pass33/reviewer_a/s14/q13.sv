@@ -1,0 +1,1 @@
+module t(input clk, input rn, input [6:0] op, input [31:0] d, output logic [2:0] k); always_ff @(posedge clk or negedge rn) if (!rn) k <= '0; else unique case (op) inside [7'h00:7'h0f]: k <= 1; 7'b1??0011: k <= 2; {3'd3,4'h?}: k <= 3; default: k <= d[2:0]; endcase endmodule

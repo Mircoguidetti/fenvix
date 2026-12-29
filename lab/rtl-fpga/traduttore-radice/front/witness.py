@@ -1,5 +1,6 @@
 """Where every model of Verilator has the same mistake (outcome "no witness" of check.py) our value is asked to someone else, for a circuit of one module, or with others in it (those of the file that are not in it are left out). The pieces of `{<<N{x}}`, that Icarus does not read and Verilator gets wrong when N
-is wider than x, are written out one by one: Icarus runs that text, with the variables in question brought out as outputs; where it cannot, Verilator runs it, next to the translation of the text as it was.
+is wider than x, are written out one by one: Icarus runs that text, with the variables in question brought out as outputs; where it cannot, Verilator runs it, next to the translation of the text as it was, and then
+the text as it was, in a program whose memory is all zeros.
 
   ICARUS=FOLDER python3 -I witness.py FILE TOP CLOCKS|- NAME,NAME...        0: it knows them, and has the same values as ours, on them; the others have a model of Verilator that agrees"""
 import os
@@ -29,12 +30,14 @@ def pieces(text, top, widths):
     return re.sub(r"\{<<\s*(\d*)\s*\{(\s*\w+\s*(?:,\s*\w+\s*)*)\}\}", written, text)
 
 
-def beside(path, top, clocks, other):
-    """the differences between the translation of this circuit and the model that Verilator makes of the other text"""
+def beside(path, top, clocks, other=None):
+    """the differences between the translation of this circuit and the model that Verilator makes of the other text; without one, of the same text, in a program whose memory is all zeros: there nothing is left past the
+    width of a variable that the C++ never clears, and a model that then has our values had only that against us"""
+    if not other: bench.FLAGS[-1] = "-ftrivial-auto-var-init=zero"; bench.LIBRARY = bench.LIBRARY.replace("0xaa", "0")
     folder = tempfile.mkdtemp(prefix="witness_")
     try:
         os.mkdir(folder + "/a"); tree.verilator([path], top, folder + "/a"); t = tree.load(folder + "/a", ([path], top, ())); given = check.clocks(clocks) if clocks != "-" else check.periods(netlist.clocks_of(t)[0])[0]
-        fnx, net = netlist.translate(t, given, lambda: tree.divisions([path], top)); os.mkdir(folder + "/b"); tree.verilator([other], top, folder + "/b")
+        fnx, net = netlist.translate(t, given, lambda: tree.divisions([path], top)); os.mkdir(folder + "/b"); tree.verilator([other or path], top, folder + "/b")
         ref = bench.Reference(folder + "/b", net, fnx, {net.port(n): x for n, x in given.items()}, check.CACHE); return [x for seed, scatter in ((3, False), (9, False), (3, True)) for x in bench.compare(ref, net, fnx, seed, check.TICKS, set(), scatter and not ref.hidden)]
     finally: shutil.rmtree(folder, ignore_errors=True)
 
@@ -62,11 +65,18 @@ def shown(path, top, names, folder):
     return out, wanted, plain
 
 
+def zeroed(path, top, clocks, names, said):
+    """("same", why) if Verilator has our values for these names when its memory is all zeros, otherwise what has been said until now"""
+    try: bad = {x[2] for x in beside(os.path.abspath(path), top, clocks)} & set(names.split(","))
+    except (tree.Stop, tree.NoReference): return said
+    return ("same", f"Verilator, in a program whose memory is all zeros ({said[1][:100]})") if not bad else (said[0], f"{said[1]}; Verilator with a memory of zeros is still different: {', '.join(sorted(bad))[:200]}")
+
+
 def main(a):
     path, top, clocks, names = a; folder = tempfile.mkdtemp(prefix="witness_")
     try:
         found = shown(os.path.abspath(path), top, names.split(","), folder)
-        if not found: print("not a circuit of one module with plain names"); return 1
+        if not found: outcome, text = zeroed(path, top, clocks, names, ("norun", "not a circuit of one module with plain names")); print(outcome, "|", text); return int(outcome != "same")
         other_simulator.ready()
         for turn in range(5):   # with other inputs where these leave one of the variables still
             _, outcome, text = other_simulator.one((f"{path} {turn}", [found[0]], top, [], "" if clocks == "-" else clocks, []), found[1], turn > 0)
@@ -74,6 +84,7 @@ def main(a):
         else:
             if "too little" in text: outcome, text = "same", f"{text}, with other inputs too: it never moves, and neither does ours"
         if outcome in ("norun", "unknown", "noted") and found[2]: bad = beside(os.path.abspath(path), top, clocks, found[2]); outcome, text = ("same", "Verilator, with the pieces of the streams written out") if not bad else ("different", f"with the pieces of the streams written out: {bad[:3]}")
+        if outcome in ("norun", "unknown", "noted"): outcome, text = zeroed(path, top, clocks, names, (outcome, text))
         print(outcome, "|", text); return int(outcome != "same")
     finally: shutil.rmtree(folder, ignore_errors=True)
 

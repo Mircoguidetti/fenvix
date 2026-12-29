@@ -1,0 +1,1 @@
+module t(input clk, input s, input [3:0] a, output logic [3:0] y, z); logic d; always_ff @(posedge clk) d <= ~d; wire c = s ? d : clk; always_ff @(posedge c) y <= a; always_ff @(posedge clk) z <= {4{c}} ^ y; endmodule

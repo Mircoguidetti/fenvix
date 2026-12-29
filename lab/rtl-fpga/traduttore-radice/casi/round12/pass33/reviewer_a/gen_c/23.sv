@@ -1,0 +1,26 @@
+module t(input clk, input [3:0] a, b, output [3:0] o_r0, output [3:0] o_p0, output [3:0] o_p1, output [3:0] o_p2, output [3:0] o_n0, output [0:0] o_w0, output [3:0] o_n1, output [3:0] o_w1, output [3:0] o_n2, output [3:0] o_w2);
+  logic [3:0] r0 = 4'd9;
+  wire [3:0] p0 = (~(~b));
+  wire [3:0] p1 = ((p0 & a) + (a >> 1));
+  wire [3:0] p2 = ((p1 == p0 ? p1 : p0) == (a + b) ? (p1 == p0 ? p1 : p0) : (a + b));
+  wire  w0 = (p1 | r0);
+  logic [3:0] n0;
+  wire [3:0] w1 = ((b ^ b) & (~p1));
+  logic [3:0] n1;
+  wire [3:0] w2 = ((p1 == r0 ? p1 : r0) | (a | r0));
+  logic [3:0] n2 = 4'd3;
+  always @(w2) n2 = n2 + a[0];
+  always @(w1) n1 <= n1 + 1;
+  always_ff @(posedge clk) r0 <= r0 + 1;
+  always @(w0) n0 <= n0 + a[0];
+  assign o_r0 = r0;
+  assign o_p0 = p0;
+  assign o_p1 = p1;
+  assign o_p2 = p2;
+  assign o_n0 = n0;
+  assign o_w0 = w0;
+  assign o_n1 = n1;
+  assign o_w1 = w1;
+  assign o_n2 = n2;
+  assign o_w2 = w2;
+endmodule

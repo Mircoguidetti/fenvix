@@ -1,0 +1,2 @@
+module t(input clk, rst_n, input [7:0] sw, output reg [7:0] led, output reg [3:0] dig); reg [23:0] cnt; always @(posedge clk or negedge rst_n) if (!rst_n) cnt <= 0; else cnt <= cnt + 1; wire slow = cnt[23]; reg [3:0] s;
+  always @(posedge slow or negedge rst_n) if (!rst_n) begin s <= 0; led <= 1; end else begin s <= s == 9 ? 0 : s + 1; led <= s[0] ? led ^ sw : {led[6:0], led[7]}; end always @(posedge cnt[16]) dig <= dig + 1; endmodule

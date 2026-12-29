@@ -1,0 +1,1 @@
+module t(input clk, input signed [15:0] a, b, output logic signed [15:0] y); wire signed [31:0] m = a * b; wire signed [17:0] r = 18'(m >>> 14) + 18'(m[13] & (m[14] | |m[12:0])); always_ff @(posedge clk) y <= r > 32767 ? 16'sh7fff : r < -32768 ? 16'sh8000 : r[15:0]; endmodule

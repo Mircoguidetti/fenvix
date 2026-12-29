@@ -1,0 +1,1 @@
+module t(input clk, input rst, output [3:0] q); for (genvar i=0;i<4;i++) begin : g logic r; wire c; if (i==0) assign c = clk; else assign c = ~g[i-1].r; always_ff @(posedge c or posedge rst) if (rst) r <= 0; else r <= ~r; assign q[i] = r; end endmodule

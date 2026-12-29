@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] w, h, input [31:0] c, input [15:0] x0, x1, y0, y1, output logic l, ov, big); always_ff @(posedge clk) begin l <= c == w*h - 1; ov <= x0 < x1 + w && x1 < x0 + w && y0 < y1 + h && y1 < y0 + h; big <= x0*x0 + y0*y0 <= 32'd10000; end endmodule

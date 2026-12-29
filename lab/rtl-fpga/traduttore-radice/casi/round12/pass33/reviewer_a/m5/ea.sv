@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] rs1, input [11:0] imm, input ls, output logic io, output logic ram); wire [31:0] ea = rs1 + {{20{imm[11]}}, imm}; assign io = ls && ea[31:16] == 16'h4000; assign ram = ls && ea[31:28] == 4'h8; endmodule

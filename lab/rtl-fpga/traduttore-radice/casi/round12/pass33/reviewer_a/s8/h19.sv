@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y); logic [2:0] c = 0; wire rn = c == 7; always_ff @(posedge clk) c <= c + (c != 7); always_ff @(posedge clk or negedge rn) if (!rn) y <= 9; else y <= y + a; endmodule

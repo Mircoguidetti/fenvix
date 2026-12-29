@@ -1,0 +1,1 @@
+module t(input clk, input rst, output logic [3:0] a, b, c, d, output logic co); always_ff @(posedge clk) if (rst) {a,b,c,d,co}<=0; else begin co<=0; if (a==9) begin a<=0; if (b==5) begin b<=0; if (c==9) begin c<=0; if (d==5) begin d<=0; co<=1; end else d<=d+1; end else c<=c+1; end else b<=b+1; end else a<=a+1; end endmodule

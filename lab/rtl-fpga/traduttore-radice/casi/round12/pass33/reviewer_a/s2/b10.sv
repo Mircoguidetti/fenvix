@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, input we, input [1:0] i, output logic [7:0] y); logic [7:0] m[0:7]; always_ff @(posedge clk) if (we) begin m[0:3] <= m[4:7]; m[4 + i] <= a; end else m[7:7] <= '{a}; assign y = m[i]; endmodule

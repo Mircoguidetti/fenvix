@@ -1,0 +1,1 @@
+module t(input clk, input signed [15:0] a, b, output logic signed [15:0] y, output logic o); wire signed [16:0] s = a + b; always_ff @(posedge clk) begin o<=0; if (s > 32767) begin y<=32767; o<=1; end else if (s < -32768) begin y<=-32768; o<=1; end else y<=s; end endmodule

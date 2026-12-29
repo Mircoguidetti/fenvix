@@ -1,0 +1,1 @@
+module t(input c0, c1, input sel, input [3:0] d, output logic [3:0] y, output o); logic a0,a1,b0,b1; always_ff @(posedge c0) a0 <= ~sel & ~b1; always_ff @(negedge c0) b0 <= a0; always_ff @(posedge c1) a1 <= sel & ~b0; always_ff @(negedge c1) b1 <= a1; assign o = (c0&b0)|(c1&b1); always_ff @(posedge o) y <= y + d; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] addr, base, top, input [15:0] off, input we, input [31:0] d, output logic hit, output logic [31:0] q); always_ff @(posedge clk) begin hit <= 0; if (we && addr == base + off && addr < top) begin hit<=1; q<=d; end end endmodule

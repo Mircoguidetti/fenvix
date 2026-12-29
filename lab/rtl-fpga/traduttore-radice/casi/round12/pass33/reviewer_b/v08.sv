@@ -1,0 +1,1 @@
+module t(input clk, input signed [11:0] i, input [15:0] d, output logic [15:0] o, output logic [3:0] y); logic [15:0] q [4]; int k; always_comb k = i; always_ff @(posedge clk) begin q[k[1:0]] <= d; y[2'(k)] <= d[0]; end assign o = q[2'(k)]; endmodule

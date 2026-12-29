@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] y, output logic [3:0] z); logic [3:0] p; function automatic [3:0] f(input [3:0] x); return p ^ x; endfunction always_comb begin y = f(d); p = ~d; end assign z = p; endmodule

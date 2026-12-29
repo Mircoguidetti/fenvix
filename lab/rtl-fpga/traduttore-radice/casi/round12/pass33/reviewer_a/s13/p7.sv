@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] a, input push, input [7:0] d, output logic [7:0] y); logic [7:0] m[0:7]; logic [2:0] p; always_ff @(posedge clk) if (push) begin m[p + a] <= d; p <= p + 1; end assign y = m[p - 3'd1]; endmodule

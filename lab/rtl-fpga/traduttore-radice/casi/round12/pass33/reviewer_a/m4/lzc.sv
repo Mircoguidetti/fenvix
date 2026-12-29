@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, input [31:0] b, output logic h, g); function automatic [5:0] lz(input [31:0] x); lz = 32; for (int i=0;i<32;i++) if (x[i]) lz = 31-i; endfunction always_ff @(posedge clk) begin h <= lz(a) == lz(b); g <= lz(a) > 6'd20; end endmodule

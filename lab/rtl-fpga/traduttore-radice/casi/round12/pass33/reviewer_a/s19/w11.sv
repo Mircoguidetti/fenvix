@@ -1,0 +1,1 @@
+typedef union packed {logic [3:0][7:0] b; logic [1:0][15:0] h; logic [31:0] w;} u; module t(input clk, input [1:0] s, input [31:0] d, output u y); always_ff @(posedge clk) case (s) 0: y.b[d[1:0]] <= d[15:8]; 1: y.h[d[0]] <= y.h[~d[0]]; 2: y.w <= d; default: y.b <= {<<8{y.w}}; endcase endmodule

@@ -1,0 +1,1 @@
+module t(input clk, ck2, input arst_n, input [3:0] d, output logic [3:0] y); logic [1:0] s; always_ff @(posedge ck2 or negedge arst_n) if (!arst_n) s <= 0; else s <= {s[0],1'b1}; always_ff @(posedge clk or negedge s[1]) if (!s[1]) y <= 0; else y <= y + d; endmodule

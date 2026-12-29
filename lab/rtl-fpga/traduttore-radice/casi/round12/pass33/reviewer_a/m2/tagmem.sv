@@ -1,0 +1,1 @@
+module t(input clk, input we, input [31:0] ad, input [31:0] d, output logic [31:0] q, output logic h); logic [31:0] m[256]; logic [21:0] tg[256]; logic v[256]; wire [7:0] i=ad[9:2]; always_ff @(posedge clk) begin h<=0; if (we) begin m[i]<=d; tg[i]<=ad[31:10]; v[i]<=1; end else if (v[i] && tg[i]==ad[31:10]) begin h<=1; q<=m[i]; end end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [3:0] y, z); logic [3:0] g; function automatic [3:0] f(input [3:0] x, output [3:0] o); o = x + 1; return x ^ 5; endfunction always_ff @(posedge clk) begin logic [3:0] p; g = f(a, p); y <= g + p; z <= p; end endmodule

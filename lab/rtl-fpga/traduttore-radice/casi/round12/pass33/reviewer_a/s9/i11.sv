@@ -1,0 +1,1 @@
+module t #(parameter string S="ABC", parameter int P[3]='{1,2,3})(input clk, input [1:0] i, output logic [7:0] y); localparam N = $size(P); always_ff @(posedge clk) y <= i < N ? P[i] + S.len() : S == "ABC"; endmodule

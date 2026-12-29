@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [31:0] inc, output logic tick, output logic [31:0] acc); always_ff @(posedge clk) if (rst) begin acc<=0; tick<=0; end else begin acc<=acc+inc; tick <= 1'((acc+inc)>>20 == 12'hABC); end endmodule

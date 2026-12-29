@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output [3:0] o, output logic [3:0] r); logic [3:0] k; always_ff @(posedge clk) k <= k + d; logic [3:0] w = 4'd6; always_comb w = k; assign o = w; always @(w) r = r + 1; endmodule

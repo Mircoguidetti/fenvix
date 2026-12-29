@@ -1,0 +1,2 @@
+// DDR input/output with an ODDR like mux and phase accumulation
+module t(input ck, rst, input [1:0] d, output q, output reg [7:0] w, output reg p); reg r0, r1, n1; always @(posedge ck) {r1, r0} <= d; always @(negedge ck) n1 <= r1; assign q = ck ? r0 : n1; reg a, b, b1; always @(posedge ck) a <= q; always @(negedge ck) b <= q; always @(posedge ck) begin b1 <= b; if (rst) begin w <= 0; p <= 0; end else begin w <= {w[5:0], a, b1}; p <= p ^ a ^ b; end end endmodule

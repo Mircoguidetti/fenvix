@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [31:0] base, input [15:0] off, input we, input [31:0] d, output logic [31:0] gpio, tim, output logic err); wire [31:0] ea = base + off; always_ff @(posedge clk) if (rst) begin gpio<=0; tim<=0; err<=0; end else if (we) case (ea[31:12]) 20'h10012: gpio<=d; 20'h02004: tim<=d; default: err<=1; endcase endmodule

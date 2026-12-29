@@ -1,0 +1,1 @@
+module t(input clk, input signed [10:0] x, y, cx, cy, input [9:0] r, output logic in); wire signed [11:0] dx = x - cx, dy = y - cy; always_ff @(posedge clk) in <= 24'(dx*dx) + 24'(dy*dy) <= r*r; endmodule

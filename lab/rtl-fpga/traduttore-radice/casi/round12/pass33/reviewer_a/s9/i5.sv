@@ -1,0 +1,1 @@
+module t(input clk, input signed [7:0] a, b, input [7:0] c, output logic [31:0] w, x, y, z); assign w = 32'((64'(signed'(a)) * 64'(signed'(b))) >> 4); assign x = signed'(a >>> 1) + c; assign y = 16'(a) >>> 3; assign z = int'(a) / int'(b); endmodule

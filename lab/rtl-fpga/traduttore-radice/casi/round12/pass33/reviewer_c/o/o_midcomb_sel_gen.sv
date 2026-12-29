@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] o, output logic [3:0] n); for (genvar i = 0; i < 1; i++) begin : k logic [3:0] x; wire [3:0] w = {x[1:0], x[3:2]}; always_comb begin x = d; n = w; x = ~d; o = x; end end endmodule

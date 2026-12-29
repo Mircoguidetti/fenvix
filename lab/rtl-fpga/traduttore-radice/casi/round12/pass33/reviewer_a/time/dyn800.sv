@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] a, b, output logic [799:0] y); wire [15:0] k[0:799]; for (genvar i=0;i<800;i++) assign k[i] = 16'(i*3); always_ff @(posedge clk) for (int i=0;i<800;i++) y[i] <= (a >> k[i][3:0]) == b || (a & k[i]) != 0 && a + b > k[i]; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input we, input [4:0] wa, ra, rb, input [31:0] d, output [31:0] a, b); logic [31:0] r[1:31]; always_ff @(posedge clk) if (we && wa != 0) r[wa] <= d; assign a = ra == 0 ? 0 : we && wa == ra ? d : r[ra]; assign b = rb == 0 ? 0 : we && wa == rb ? d : r[rb]; endmodule

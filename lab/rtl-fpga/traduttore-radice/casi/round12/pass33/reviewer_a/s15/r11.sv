@@ -1,0 +1,1 @@
+module t(input clk, ck2, output logic u, d); wire r = u & d; always_ff @(posedge clk or posedge r) if (r) u <= 0; else u <= 1; always_ff @(posedge ck2 or posedge r) if (r) d <= 0; else d <= 1; endmodule

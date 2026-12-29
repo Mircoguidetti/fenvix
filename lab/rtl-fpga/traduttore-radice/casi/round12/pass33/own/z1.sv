@@ -1,0 +1,1 @@
+module t(input signed [2:0] p, input [2:0] q, input c, input [4:0] s, input [1:0] y, output logic [6:2] v); logic signed [2:0] z [2]; assign z[0] = p; assign z[1] = q; always_comb begin v = s; v[2'(z[c]) +: 2] = y; end endmodule

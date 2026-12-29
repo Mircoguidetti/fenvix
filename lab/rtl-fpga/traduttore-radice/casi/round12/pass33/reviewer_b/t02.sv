@@ -1,0 +1,2 @@
+module t(input clk, input [1023:0] d, input [9:0] s, input [6:0] n, output reg [1023:0] q, output reg [10:0] ones, output reg [9:0] first); wire [2047:0] w = {d, d} >> s; always_ff @(posedge clk) begin q <= w[1023:0] & ((1024'd1 << (n * 8)) - 1); end
+ always_comb begin first = '1; for (int i = 1023; i >= 0; i--) if (d[i]) first = i; ones = 0; for (int i = 0; i < 1024; i++) ones += d[i]; end endmodule

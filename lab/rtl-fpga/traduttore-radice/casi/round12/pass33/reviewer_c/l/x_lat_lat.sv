@@ -1,0 +1,2 @@
+module s(input clk, input [3:0] d, input e = 1'b1, output logic [3:0] q); always_latch if (e) q = d; endmodule
+module t(input clk, input [3:0] d, output [3:0] o, output logic [3:0] o2); logic k; always_latch if (clk) k = d[0]; s u(.clk, .d, .e(k), .q(o)); always_ff @(posedge clk) o2 <= o2 ^ o; endmodule

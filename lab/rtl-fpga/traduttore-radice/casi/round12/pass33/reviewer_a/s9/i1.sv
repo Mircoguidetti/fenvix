@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, output logic [7:0] y); function automatic [7:0] f(input signed [3:0] s); case (s) 4'hf: f = 1; -4'sd2: f = 2; 5'd13: f = 3; default: f = 9; endcase endfunction localparam [7:0] A = f(-1), B = f(-2), C = f(-3); always_ff @(posedge clk) y <= f(a) + A + (B << 2) + (C << 4); endmodule

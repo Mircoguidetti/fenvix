@@ -11,6 +11,7 @@ bash "$RTL/installa.sh" > "$RACC_LAVORO/installa.log" 2>&1 || tail -3 "$RACC_LAV
 source "$DEST/ambiente.sh"
 verilator --version | grep -F "5.054"            # se manca si ferma qui
 circt-verilog --version | grep -F "1.165.0"
+bash "$RADICE/front/solver_install.sh"              # without it the judge would try less: the run stops here
 echo "TEMPO strumenti $(( $(date +%s) - t0 )) s"
 icarus() {   # Icarus 12, only unpacked: nothing is installed
   export ICARUS="$RACC_LAVORO/icarus"
@@ -34,6 +35,7 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == past ]]; then python3 -I "$RADICE/front/past_end.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == blind || "$elenco" == starts ]]; then python3 -I "$RADICE/front/$elenco.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == scale ]]; then python3 -I "$RADICE/front/scale.py" "$1/$2" 2 || esito=1; continue; fi
+  if [[ "$elenco" == unseen ]]; then python3 -I "$RADICE/front/unseen.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi   # "unseen COUNT SEED"
   if [[ "$elenco" == mutants ]]; then python3 -I "$RADICE/front/mutants.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == variants ]]; then python3 -I "$RADICE/front/variants.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == standard ]]; then python3 -I "$RADICE/front/standard_check.py" "$modo" "$(( quanti + $1 * seme ))" "$(( quanti + $1 * seme + seme - 1 ))" || esito=1; continue; fi

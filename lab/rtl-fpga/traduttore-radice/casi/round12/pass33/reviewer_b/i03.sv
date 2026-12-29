@@ -1,0 +1,2 @@
+module asym #(parameter A = 6)(input wclk, rclk, we, input [A-1:0] wa, input [7:0] wd, input [A-3:0] ra, input re, output logic [31:0] rd); logic [31:0] m [0:2**(A-2)-1]; always_ff @(posedge wclk) if (we) m[wa[A-1:2]][8*wa[1:0] +: 8] <= wd; always_ff @(posedge rclk) if (re) rd <= m[ra]; endmodule
+module t(input wclk, rclk, we, re, input [5:0] wa, input [7:0] wd, input [3:0] ra, output [31:0] rd, output logic [31:0] r2, output logic par); asym u(.*); always_ff @(posedge rclk iff re) begin r2 <= rd; par <= ^rd; end endmodule

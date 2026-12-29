@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] addr, input [7:0] len, input [2:0] size, input v, output logic err, output logic [31:0] nxt); wire [15:0] by = (len + 16'd1) << size; always_ff @(posedge clk) if (v) begin err <= addr[11:0] + by > 4096; nxt <= (addr & ~32'((1<<size)-1)) + (1<<size); end endmodule

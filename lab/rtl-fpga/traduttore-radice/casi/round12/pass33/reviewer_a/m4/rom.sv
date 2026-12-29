@@ -1,0 +1,1 @@
+module t(input clk, input [4:0] a, input [15:0] b, output logic h, g); logic [15:0] r; always_comb case (a) 0: r=16'h1234; 1: r=16'h4321; 5: r=16'habcd; 9: r=16'h0f0f; 17: r=16'h8001; default: r = {11'd37, a}; endcase always_ff @(posedge clk) begin h <= r == b; g <= b > r; end endmodule

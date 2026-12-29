@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] i, output reg [7:0] y, output reg [7:0] z); reg [7:0] tab[0:3]; initial begin tab[0]=8'h11; tab[1]=8'h22; tab[2]=8'h33; tab[3]=8'h44; end always @* y = tab[i]; always @(posedge clk) z <= tab[~i]; endmodule

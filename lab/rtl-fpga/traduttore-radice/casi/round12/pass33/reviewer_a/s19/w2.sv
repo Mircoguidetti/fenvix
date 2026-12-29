@@ -1,0 +1,1 @@
+module t(input clk, input rst, input inc, dec, input [3:0] n, output logic [5:0] c, output logic z); always_ff @(posedge clk) if (rst) c <= 32; else case ({inc,dec}) 2'b10: c <= c + n; 2'b01: c <= c >= n ? c - n : 0; 2'b11: c <= c; endcase assign z = c == 0; endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] i, output [15:0] o); typedef struct packed { logic signed [8:0] a; logic [1:0][2:0] b; logic v; } s; s x; always_ff @(posedge clk) begin if (i != 4'd3) x.a <= {i, i}; x.v <= ($countones(x.a) != x.a); end assign o = x; endmodule

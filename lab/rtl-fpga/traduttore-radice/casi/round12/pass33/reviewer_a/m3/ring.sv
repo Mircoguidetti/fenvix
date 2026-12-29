@@ -1,0 +1,1 @@
+module t(input clk, input [11:0] wp, rp, depth, input push, output logic full, output logic wrap); assign full = wp + 12'd1 == rp && rp < depth; assign wrap = push && (wp == depth && rp <= wp); endmodule

@@ -554,3 +554,27 @@ round12/pass31/reviewer_c/txt/quiet_q22.sv:t	start: the order at time 0, or a pr
 round12/pass31/reviewer_c/txt/quiet_q23.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass31/reviewer_c/txt/quiet_q5.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass31/reviewer_c/txt/quiet_q7.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass32/reviewer_c/a3/q3two.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass32/reviewer_c/a3/q4call.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass32/reviewer_c/a3/q5arr.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass32/reviewer_c/a3/q6inst.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass30/reviewer_b/h/ic3268.sv:t	Icarus: $countones of two bits chosen with an index that moves (`r[i*2 +: 2]`) says 8; `$countones(x) == 4` is true there
+round12/pass30/reviewer_b/big3/rng500.sv:t	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+round12/pass30/reviewer_b/j/pe32v.sv:t	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+round12/pass30/reviewer_b/j/pe512.sv:t	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+round12/pass32/reviewer_c/a3/q8reg.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass32/reviewer_a/o/o2.sv:t	race: a latch whose value and whose opening come from the same signal: in one instant the standard lets each simulator choose what comes first
+round12/pass28/reviewer_a/b/b4.sv:b4	race: a register whose reset is taken away by a latch in the same instant as its clock
+round12/pass30/reviewer_c/h092.sv:mcase_1800060092	Icarus: the default of a port (`input [69:0] p0 = ~D`) is worked out with the D of the module that is around; 23.2.2.4 says with the one of the module where it is written
+round12/pass30/reviewer_b/j/pe64.sv:t	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+round12/pass30/reviewer_b/s/e4.sv:t	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+round12/pass30/reviewer_b/s/e5.sv:t	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+round12/pass32/reviewer_a/a/a1.sv:t	race: at the very beginning, an `initial` and an `always @(a)` write the same register; Icarus runs the second one only when `a` changes
+giro8/b/gf/gf1119.sv:gf1119	Icarus: an expression given to a port is worked out with its own width and then made wider (it gives 00006 there, and ffffe for the same expression in an `assign`); 23.3.3 says as in an assignment
+round12/pass26/reviewer_c/lat4.sv:lat4	race: a clock made by two latches, one after the other, whose inputs change in the same instant as what opens them
+round12/pass28/reviewer_c/d1/p10.sv:p10	Icarus: `-1 ** -3` is 0 with 64 bits; table 11-4 says -1 for an odd exponent
+round12/pass30/reviewer_b/c/casexdec.sv:t	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
+round12/pass32/reviewer_a/b/b11.sv:t	race: `logic r = e;` with e a port that has a default and nothing connected: at the very beginning nobody says which of the two gets its value first
+round12/pass32/reviewer_a/h/h5.sv:t	Icarus: a wire that is always the same number never changes, and `always @(w)` never starts; for the standard it gets its value at the beginning, and that is a change
+round12/pass32/reviewer_c/a3/q1.sv:t	Icarus: a wire that is always the same number never changes, and `always @(w)` never starts; for the standard it gets its value at the beginning, and that is a change
+round12/run35/case_404650001.sv:case_404650001	race: a memory written on the edge where the latch that makes its address opens

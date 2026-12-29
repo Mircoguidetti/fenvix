@@ -1,0 +1,1 @@
+module t(input clk, input rst, input ev, input [31:0] now, input [15:0] to, output logic exp_, output logic [31:0] last); always_ff @(posedge clk) if (rst) begin last<=0; exp_<=0; end else begin if (ev) last<=now; exp_ <= !ev && now - last >= to; end endmodule

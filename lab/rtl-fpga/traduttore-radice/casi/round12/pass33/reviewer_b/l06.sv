@@ -1,0 +1,1 @@
+module t(input clk, en, rst_n, input [7:0] d, output logic [15:0] c, output hit); reg \l@t ; always @* if (!clk) \l@t = en; wire g = clk & \l@t ; reg [7:0] r; always @(posedge g or negedge rst_n) if (!rst_n) r <= 0; else r <= d; always @(posedge clk) c <= c + r; assign hit = c == 16'h1234; endmodule

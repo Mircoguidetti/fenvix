@@ -411,7 +411,7 @@ class Runner:
             v = known.get(x["loc"]); return v if v is None or not signed or v[1] < 1 << w - 1 else (v[0] - (1 << w), v[1] - (1 << w)) if v[0] >= 1 << w - 1 else None
         for w, always in standard.fitting(self.tree, n["loc"], standard.number(index), leaf, tuple(sorted(known.items())), standard.outline(self.tree, n)):
             if here and (bits := standard.signed_bits(self.tree, n["loc"])):   # a field with a sign (`m[f.i]`): it has no bits that are cut, and what is less than 0 is not there for the standard
-                a = self.expr(here, st) if here["type"] == "VARREF" and bits == (low := standard.number(index["lsbp"][0]), bits[1]) else None
+                a = self.expr(here, st) if here["type"] == "VARREF" and bits[0] is not None and bits == (low := standard.number(index["lsbp"][0]), bits[1]) else None
                 if a and low + bits[1] <= g.width(a) and g.within(st.path, g.extract(a, low, bits[1]))[1] < 1 << min(w, bits[1] - 1): continue
                 places.add(place(n)); return
             if here and not always and standard.number(index["lsbp"][0]) == 0 and standard.intact(self.tree, n["loc"], here):   # Verilator may have simplified what it cuts (`4 + x` is x for an array of 4), and nothing of it is left to look at

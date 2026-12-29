@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] d, output logic [3:0] o, output logic [3:0] n); logic [7:0] k; always_ff @(posedge clk) k <= k + d; wire z = (d != 8'd0) ^ d[7]; wire w = d != 8'd0; always @(negedge clk iff w) o <= o + 1; always_ff @(posedge clk) n <= n + 4'((d != 8'd0) ? 3 : 1) + 4'(z); endmodule

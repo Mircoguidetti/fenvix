@@ -1,0 +1,1 @@
+module t(input clk, rst_n, input [7:0] d, output reg [7:0] q); reg [19:0] n; reg en, l; always @(posedge clk or negedge rst_n) if (!rst_n) begin n <= 0; en <= 0; end else begin n <= n + 1; en <= n == 20'd777777; end always @* if (!clk) l = en; wire g = clk & l; always @(posedge g or negedge rst_n) if (!rst_n) q <= 0; else q <= q + d; endmodule

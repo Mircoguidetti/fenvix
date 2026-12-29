@@ -1,0 +1,1 @@
+module t(input clk, input we, input [2:0] wa, ra, input [7:0] d, output [7:0] q, output logic [7:0] q2); (* ram_style="block" *) reg [7:0] m [7:0]; assign q = m[ra]; always @(negedge clk) q2 <= q; always @(posedge clk) if (we) m[wa] <= d + q; endmodule

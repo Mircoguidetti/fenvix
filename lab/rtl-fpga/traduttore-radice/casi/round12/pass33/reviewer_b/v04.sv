@@ -1,0 +1,1 @@
+module t(input clk, input signed [8:0] i, output logic v, output [31:0] n, output w, u); logic signed [8:0] a; always_ff @(posedge clk) begin a <= i; v <= ($countones(a) != a); end assign n = $countones(i); assign w = $countones(i) != i; assign u = $countones(i) == 32'd3; endmodule
