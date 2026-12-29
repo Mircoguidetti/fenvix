@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: l
-        run: echo "jobs=$(grep -E '^(cycles|runs|links) ' lab/rtl-fpga/uvm-lr10/github/run.txt | python3 -I -c 'import json,sys; print(json.dumps(sys.stdin.read().splitlines()))')" >> "$GITHUB_OUTPUT"
+        run: echo "jobs=$(grep -E '^(cycles|near|runs|links) ' lab/rtl-fpga/uvm-lr10/github/run.txt | python3 -I -c 'import json,sys; print(json.dumps(sys.stdin.read().splitlines()))')" >> "$GITHUB_OUTPUT"
   run:
     needs: list
     name: ${{ matrix.job }}

@@ -1,6 +1,7 @@
 #!/bin/bash
 # One job of run.txt on a free standard machine. The chip has no license: every machine downloads it and builds it; only numbers, counts and fingerprints come out.
 #   cycles AGENTS lane|none SEEDS...     lr10 with the logic for that many agents, compiled and checked against the chip: one line "RESULT ..." for each seed
+#   near AGENTS lane|none EXCHANGES SEEDS...     the same on the chip of near.py, one program for each seed and exchange (EXCHANGES: with commas, 1919,2240)
 #   runs good|faulty lane|none AGENTS    chip of 6 cores attached to UVM: the seeds 1 2 3 of the good chip, or the 7 faults, against today's bench (check.sh of uvm-attach)
 #   links lane|none old|new              the faults of the link, with 8 agents
 set -euo pipefail
@@ -12,10 +13,11 @@ bash "$LAB/installa.sh" > "$W/tools.log" 2>&1 || { tail -20 "$W/tools.log"; exit
 source "$U/pinned.sh"; source "$FNX_STRUMENTI/ambiente.sh"; what=$1; shift
 date -u
 case $what in
-  cycles) agents=$1 kind=$2; shift 2; LAB10=BigRocket10x10CoreMeshConfig
+  cycles|near) agents=$1 kind=$2 exchanges=1919; shift 2; [ "$what" = cycles ] || { exchanges=$1; shift; }; LAB10=BigRocket10x10CoreMeshConfig
     if [ "$agents" = 0 ]; then LIMIT=14 bash "$LAB/lr10-program/convert.sh" $LAB10 "$W/c" | grep -v AVVISO | cut -c1-300; sha256sum "$W/c/chip.fnx" | grep -q ^219896a3 || { echo "another chip"; exit 1; }
     else bash "$U/chip.sh" $LAB10 "$W/c" $((agents > 2 ? agents - 2 : 0)); fi
-    for s in "$@"; do date -u; bash "$U/cycles.sh" "$W/c" "$agents" "$s" "$kind" "$W/cycles.csv"; echo "RESULT $(tail -1 "$W/cycles.csv")"; done;;
+    C=$W/c; [ "$what" = cycles ] || { C=$W/near; "$FNX_STRUMENTI/venv-o8/bin/python" -B "$U/near.py" "$W/c" "$C"; }
+    for s in "$@"; do for x in ${exchanges//,/ }; do date -u; EXCHANGE=$x bash "$U/cycles.sh" "$C" "$agents" "$s" "$kind" "$W/cycles.csv"; echo "RESULT $what $x $(tail -1 "$W/cycles.csv")"; done; done;;
   runs|links) [ "$what" = runs ] && sort=$1 kind=$2 more=$3 || { sort=good kind=$1 more=$2; }
     F=; [ "$sort" = good ] || F=faulty
     bash "$U/six.sh" "$W/six" $F "$kind"
