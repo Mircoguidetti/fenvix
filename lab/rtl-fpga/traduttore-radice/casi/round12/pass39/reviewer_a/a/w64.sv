@@ -1,0 +1,6 @@
+module w62(input logic clk, en, input logic [61:0] a, b, input logic [15:0] d, output logic y); logic [16:1] v; always_ff @(posedge clk) v<=d; assign y = en ? v[4'(a - b)] : 1'b0; endmodule
+module w63(input logic clk, en, input logic [62:0] a, b, input logic [15:0] d, output logic y); logic [16:1] v; always_ff @(posedge clk) v<=d; assign y = en ? v[4'(a - b)] : 1'b0; endmodule
+module w64z(input logic clk, en, input logic [63:0] a, b, input logic [15:0] d, output logic y); logic [15:0] v; always_ff @(posedge clk) v<=d; assign y = en ? v[4'(a - b)] : 1'b0; endmodule
+module w64u(input logic clk, en, input logic [63:0] a, b, input logic [15:0] d, output logic y); logic [0:15] v; always_ff @(posedge clk) v<=d; assign y = v[4'(a - b)]; endmodule
+module w64p(input logic clk, en, input logic [63:0] a, b, input logic [15:0] d, output logic [3:0] y); logic [15:0] v; always_ff @(posedge clk) v<=d; assign y = en ? v[4'(a) - 4'(b) -: 4] : 0; endmodule
+module trace(input logic clk, rst_n, push, input logic [31:0] d, input logic [3:0] back, output logic [31:0] q); logic [63:0] wr, ofs; logic [31:0] m [1:16]; assign ofs = 64'(back); always_ff @(posedge clk or negedge rst_n) if (!rst_n) wr<=0; else if (push) wr<=wr+1; always_ff @(posedge clk) if (push) m[wr[3:0]+1]<=d; assign q = wr > ofs ? m[5'(4'(wr - ofs)) + 1] : '0; endmodule

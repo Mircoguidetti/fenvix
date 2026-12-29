@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] a, input logic en, input logic [2:0] s, output logic [7:0] y, output logic [7:0] w [7:0]); assign w[7] = a; for (genvar i=0;i<7;i++) if (i==3) assign w[3]=w[4]^w[7]; else always_ff @(posedge clk) if(en) w[i]<=w[i+1]; assign y = w[s]; endmodule

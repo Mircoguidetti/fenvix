@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [63:0] x, output logic [191:0] q); logic [191:0] r; assign r[191:160]=x[31:0]; always_ff @(posedge clk) begin r[31:0]<=r[63:32]; r[63:32]<=r[95:64]^r[31:0]; r[95:64]<=r[127:96]+r[31:0]; r[159:96]<={r[191:160],r[31:0]}; end assign q=r; endmodule

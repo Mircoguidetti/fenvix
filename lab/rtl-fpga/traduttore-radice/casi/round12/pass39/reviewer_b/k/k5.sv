@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [11:0] d, output logic [11:0] q); localparam N=9; logic [N:0][11:0] p; assign p[N]=d; for(genvar i=0;i<N;i++) always_ff @(posedge clk) p[i]<=p[i+1]; assign q=p[0]; endmodule

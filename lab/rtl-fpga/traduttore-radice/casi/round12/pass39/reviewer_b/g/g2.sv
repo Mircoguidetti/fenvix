@@ -1,0 +1,1 @@
+module t(input logic clk, rst_n, en, input logic [7:0] d, input logic [6:0] s, output logic [7:0] y, z); logic [7:0] sr [0:100]; assign sr[0]=d; for(genvar i=0;i<100;i++) always_ff @(posedge clk or negedge rst_n) if(!rst_n) sr[i+1]<=8'(i); else if(en) sr[i+1]<=sr[i]+1; assign y=sr[100]; assign z = s<=100 ? sr[s] : 0; endmodule

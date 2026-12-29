@@ -1,0 +1,3 @@
+module sub #(type T=logic[7:0], parameter int N=2, parameter T D[N]='{default:T'(5)})(input logic clk, input T a[N], output T y[N]); always_ff @(posedge clk) foreach(a[i]) y[i] <= a[i] ^ D[i]; endmodule
+module t(input logic clk, input logic [3:0][3:0] a, output logic [3:0][3:0] y, output logic [1:0][11:0] z); typedef logic [3:0] n_t; n_t i[4], o[4]; always_comb foreach(i[k]) begin i[k]=a[k]; y[k]=o[k]; end sub #(.T(n_t),.N(4),.D('{4'd1,4'd2,4'd3,4'd9})) u(.clk,.a(i),.y(o));
+ typedef struct packed {logic [3:0] x; logic signed [7:0] s;} p_t; p_t pi[2], po[2]; assign pi[0]='{x:a[0],s:-8'(a[1])}; assign pi[1]='{default:'1}; sub #(.T(p_t)) v(.clk,.a(pi),.y(po)); assign z={po[0],po[1]}; endmodule

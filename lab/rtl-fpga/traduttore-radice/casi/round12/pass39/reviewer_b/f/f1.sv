@@ -1,0 +1,2 @@
+`timescale 1ns/1ps
+module t(input clk, rst_n, input [7:0] d, output reg [7:0] q, output [7:0] z); reg [7:0] r; always @(posedge clk or negedge rst_n) if (!rst_n) begin q <= #1 0; r <= #1 8'h3; end else begin q <= #1 d; r <= #1 q; end assign #0 z = r ^ q; endmodule

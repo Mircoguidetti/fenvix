@@ -1,0 +1,1 @@
+module sg(input logic clk, input logic [63:0] a, input logic signed [2:0] b, output logic [63:0] s, output logic [7:0] e, input logic [7:0] c, output logic [63:0] u); assign s = a + b; assign e = c + b; assign u = a == 5 ? a + b : 0; endmodule

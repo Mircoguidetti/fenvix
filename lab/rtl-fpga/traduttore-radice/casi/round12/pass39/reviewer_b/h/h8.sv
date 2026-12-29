@@ -1,0 +1,2 @@
+module ff #(parameter W=1, parameter logic [W-1:0] R='0)(input logic clk, rst_n, e, input logic [W-1:0] d, output logic [W-1:0] q); always_ff @(posedge clk or negedge rst_n) if(!rst_n) q<=R; else if(e) q<=d; endmodule
+module t(input logic clk, rst_n, input logic [11:0] d, input logic e, output logic [11:0] q, output logic [2:0] c); logic [11:0] n; ff #(12,12'hABC) a(clk,rst_n,e,d^q,n); ff #(.W(12)) b(.clk,.rst_n,.e(1'b1),.d(n),.q); ff #(3,3'b101) k(clk,rst_n,e,{c[1:0],c[2]},c); endmodule

@@ -1,0 +1,8 @@
+// pipelined fp32 multiplier + int/fp convert, ftz, rounding modes
+module m3(input clk, input [31:0] a,b, input [1:0] rm, output logic [31:0] z, output logic [4:0] fl, input signed [31:0] i, output logic [31:0] f);
+ typedef struct packed {logic s; logic [7:0] e; logic [22:0] m;} f_t; f_t x,y; assign x=a,y=b; logic [47:0] p; logic signed [9:0] e; logic s,nv,inf,nan,zr; logic [1:0] r1;
+ always_ff @(posedge clk) begin r1<=rm; s<=x.s^y.s; p<=48'({|x.e,x.m})*{|y.e,y.m}; e<=$signed({2'b0,x.e})+$signed({2'b0,y.e})-10'sd127; nan<=(&x.e&|x.m)|(&y.e&|y.m)|(&x.e&~|y.e)|(&y.e&~|x.e); inf<=&x.e|&y.e; zr<=~|x.e|~|y.e; end
+ logic [23:0] m; logic g,st,rup; logic signed [9:0] e1; logic [24:0] mr; always_comb begin if (p[47]) begin m=p[47:24]; g=p[23]; st=|p[22:0]; e1=e+1; end else begin m=p[46:23]; g=p[22]; st=|p[21:0]; e1=e; end case (r1) 0:rup=g&(st|m[0]); 1:rup=0; 2:rup=(g|st)&~s; 3:rup=(g|st)&s; endcase mr=m+25'(rup); end
+ always_ff @(posedge clk) begin fl<={nan,1'b0,~inf&e1>=255,~zr&e1<=0,g|st}; if (nan) z<=32'h7fc00000; else if (inf) z<={s,8'hff,23'h0}; else if (zr||e1+$signed({9'b0,mr[24]})<=0) z<={s,31'h0}; else if (e1+$signed({9'b0,mr[24]})>=255) z<={s,(r1==1||(r1==2&&s)||(r1==3&&!s))?31'h7f7fffff:31'h7f800000}; else z<={s,8'(e1+$signed({9'b0,mr[24]})),mr[24]?mr[23:1]:mr[22:0]}; end
+ logic [31:0] ab,nm; logic [4:0] lz; logic up; logic [24:0] rr; always_comb begin ab=i<0?-i:i; lz='0; for (int k=0;k<32;k++) if (ab[k]) lz=5'(31-k); nm=ab<<lz; up=nm[7]&(nm[8]|(|nm[6:0])); rr={1'b0,nm[31:8]}+25'(up); end always_ff @(posedge clk) f<=i==0?0:{i[31],8'(158-lz)+8'(rr[24]),rr[24]?rr[23:1]:rr[22:0]};
+endmodule

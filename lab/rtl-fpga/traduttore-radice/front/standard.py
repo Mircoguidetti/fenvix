@@ -2104,8 +2104,14 @@ BIT_COMPARED = {"EQ", "NEQ", "LT", "LTE", "GT", "GTE", "EQCASE", "NEQCASE"}
 
 
 def loses(t, x):
-    """x: a power of a number with a sign. It is another one if the sign of its base is taken away: its bits are made wider in another way, or -1, that to a negative power is 1 or -1, becomes a large number, that gives 0"""
-    any_ = lambda *_: None; low, high = span(t, x["lhsp"][0], any_)   # noqa: E731
+    """x: a power of a number with a sign. It is another one if the sign of its base is taken away: its bits are made wider in another way, or a shift to the right or a division in it is another one, or -1, that to a negative power is 1 or -1,
+    becomes a large number, that gives 0"""
+    any_ = lambda *_: None; low, high = span(t, x["lhsp"][0], any_); todo = [x["lhsp"][0]]   # noqa: E731
+    while todo:   # what takes its sign from the base
+        y = todo.pop(); op = y["type"]; inside = [y[k][0] for k in ("lhsp", "rhsp", "thenp", "elsep") if y.get(k)]
+        if op in ("SHIFTRS", "DIVS", "MODDIVS") and any(span(t, z, any_)[0] < 0 for z in (inside[:1] if op == "SHIFTRS" else inside)) and not (op == "SHIFTRS" and span(t, inside[1], any_) == (0, 0)): return True
+        if op in SHIFTS or op in ("SHIFTRS", "POWSS", "POWSU"): todo += inside[:1]
+        elif op in ("ADD", "SUB", "MUL", "MULS", "DIVS", "MODDIVS", "NEGATE", "NOT", "AND", "OR", "XOR", "XNOR", "COND"): todo += inside
     return any(y["type"] == "EXTENDS" for y in walk(x["lhsp"][0])) or x["type"] == "POWSS" and span(t, x["rhsp"][0], any_)[0] < 0 and low <= -1 <= high
 
 
@@ -2248,9 +2254,9 @@ def scaled(t, n):
 
 def moved(n):
     """the index that Verilator has turned into a position, because the vector does not begin at 0 (n is `index - 1`) or because it goes up (`15 - index`); None if n is something that the source writes. The number that it puts there has no
-    size and no sign: one of the source without a size has a sign"""
+    size and no sign: one of the source without a size has a sign. With an index of more than 32 bits it has that size (position.falls looks whether it is one of the source)"""
     if n["type"] not in ("SUB", "ADD"): return None   # ADD: a vector that begins below 0
-    return next((n[b][0] for a, b in (("rhsp", "lhsp"), ("lhsp", "rhsp")) if n[a][0]["type"] == "CONST" and re.match(r"\?32\?h", n[a][0].get("name", ""))), None)
+    return next((n[b][0] for a, b in (("rhsp", "lhsp"), ("lhsp", "rhsp")) if n[a][0]["type"] == "CONST" and re.match(r"\?32\?h|(3[3-9]|[4-9]\d|\d{3,})'h", n[a][0].get("name", ""))), None)
 
 
 TURNED = "an index made of a sum, or of a difference, in a vector that does not begin at 0 or that goes up, or before a `-:` (`q[i + n]` with a `logic [8:1] q`): for the standard it has only its own bits, and after the last number it starts again from 0; Verilator, and this circuit, work it out with more bits, and take it for one past the end"
@@ -2384,8 +2390,10 @@ def span(t, n, leaf):
     elif op == "CLOG2" and a >= 0: low, high = (max(x - 1, 0).bit_length() for x in (a, b))
     elif op == "SUB": low, high = a - d, b - c
     elif op in ("MUL", "MULS"): low, high = min(a * c, a * d, b * c, b * d), max(a * c, a * d, b * c, b * d)
-    elif op == "EXTEND" and a < 0: all_ = ones(width(t, n["lhsp"][0])); low, high = (a & all_, b & all_) if b < 0 else (0, all_)   # zeros in front of a negative number
-    elif op in ("EXTEND", "EXTENDS", "SIGNED", "UNSIGNED"): low, high = a, b
+    elif op == "EXTEND" and a < 0:   # zeros in front of a negative number
+        if a < b or n["lhsp"][0]["type"] != "CONST": return whole   # an index that may be less than 0 is known by this: the place where it falls has all these bits
+        low = high = a & ones(width(t, n["lhsp"][0]))
+    elif op in ("EXTEND", "EXTENDS", "SIGNED", "UNSIGNED", "CASTWRAP"): low, high = a, b
     elif op == "NEGATE": low, high = -b, -a
     elif op == "REDOR": low, high = int(a > 0 or b < 0), int(not a == b == 0)
     elif op == "COND": low, high = (a, b) if chosen[0] > 0 or chosen[1] < 0 else (c, d) if chosen == (0, 0) else (min(a, c), max(b, d))

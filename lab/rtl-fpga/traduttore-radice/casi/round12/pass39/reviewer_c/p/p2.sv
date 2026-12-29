@@ -1,0 +1,1 @@
+module p2(input clk, input v, input [511:0] d, output logic [31:0] c); function automatic [31:0] f(input [31:0] c0, input [511:0] x); f=c0; for (int i=0;i<512;i++) f=(f>>1)^((f[0]^x[i])?32'hEDB88320:0); endfunction always_ff @(posedge clk) if (v) c<=f(c,d); endmodule

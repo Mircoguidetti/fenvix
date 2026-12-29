@@ -1,0 +1,3 @@
+interface axl; logic [7:0] a; logic [31:0] d; logic v,r; modport m(output a,d,v, input r); modport s(input a,d,v, output r); endinterface
+module regs(input logic clk, rst_n, axl.s p, output logic [3:0][31:0] c); assign p.r=1; always_ff @(posedge clk or negedge rst_n) if(!rst_n) c<='0; else if(p.v&&p.r) case(p.a[7:2]) 0,1,2,3: c[p.a[3:2]]<=p.d; 4: c[0][7:0]<=p.d[7:0]; default:; endcase endmodule
+module t(input logic clk, rst_n, input logic [1:0][7:0] a, input logic [1:0][31:0] d, input logic [1:0] v, output logic [1:0] r, output logic [1:0][3:0][31:0] c); axl b[2](); for(genvar g=0;g<2;g++) begin:G assign b[g].a=a[g]; assign b[g].d=d[g]; assign b[g].v=v[g]; assign r[g]=b[g].r; regs u(clk,rst_n,b[g],c[g]); end endmodule

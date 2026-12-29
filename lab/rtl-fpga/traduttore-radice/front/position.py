@@ -171,7 +171,7 @@ class Index:
                     if one != other and b - a > 1 and turn < CHANGES: c = (a + b) // 2; there = at(c); todo += (a, one, c, there), (c, there, b, other)
             for k, l in itertools.combinations(range(len(all_)) if near is not None else (), 2):
                 both = {*all_[k]} & {*all_[l]} if max(sizes[k], sizes[l]) <= EXHAUSTIVE else range(min(sizes[k], sizes[l])); both = sorted(both) if isinstance(both, set) else both
-                for x in {both[0], both[-1], *r.choices(both, k=2 * STEPS)} if both else (): out |= run(*(x if j in (k, l) else y for j, y in enumerate(start)))
+                for x in {both[0], both[-1], *(both[r.randrange(min(sizes[k], sizes[l]) if isinstance(both, range) else len(both))] for _ in range(2 * STEPS))} if both else (): out |= run(*(x if j in (k, l) else y for j, y in enumerate(start)))
         return out, False
 
 
@@ -199,7 +199,9 @@ def falls(wide, positive, x, source, moved, numbers, budget, sure=True, guards=(
             scale *= number(k["lhsp"][0])
         elif k["type"] == "SEL" and number(k["lsbp"][0]) != 0: return None
         k = k["fromp"][0] if k["type"] == "SEL" else k["lhsp"][0] if k["type"] == "EXTEND" else k["rhsp"][0]
-    y = moved(k); plain = y is None; s = wide.shape(x["fromp"][0].get("dtypep"))
+    y = moved(k); own = source["bitp"][0] if source.get("bitp") else {}
+    if y is not None and own.get("type") in ("SUB", "ADD") and (c := k["rhsp" if y is k["lhsp"][0] else "lhsp"][0])["name"][0] != "?" and any(own[x][0]["type"] == "CONST" and number(own[x][0]) == number(c) for x in ("lhsp", "rhsp")): y = None   # `64'd7 - a`, written so
+    plain = y is None; s = wide.shape(x["fromp"][0].get("dtypep"))
     if plain:   # it begins at 0: Verilator only loses the bits that are inside when the first ones are before it (`v[n +: 2]` with n = -1)
         if source["type"] not in ("SELPLUS", "SELMINUS") or x["type"] != "SEL" or k["type"] == "CONST": return None   # a number is looked at by itself (standard.PART_READ and the one next to it)
         y = bare(k)
@@ -213,6 +215,13 @@ def falls(wide, positive, x, source, moved, numbers, budget, sure=True, guards=(
     for c, yes in guards:
         try: seen.append((index.holds(c), yes))
         except (Unknown, KeyError, IndexError): pass   # then it may be looked at with any value
+    todo = [c for c, yes in guards if yes]
+    while todo:   # `i == 8 ? v[i +: 4] : 0`: i is only 8 there, a value that a few places by chance would hardly find
+        c = todo.pop(); sides = [c[k][0] for k in ("lhsp", "rhsp")] if c["type"] in ("LOGAND", "EQ", "EQCASE") else []
+        if c["type"] == "LOGAND": todo += sides; continue
+        for a, b in (sides, sides[::-1]) if sides else ():
+            while a["type"] == "EXTEND": a = a["lhsp"][0]
+            if (leaf := index.leaves.get(written_as(a))) and b["type"] == "CONST" and number(b) is not None: index.leaves[written_as(a)] = (leaf[0], leaf[1], [number(b)] if number(b) == number(b) & ones(leaf[1]) else leaf[2])
     away = 0 if plain else signed(number(k["rhsp" if y is k["lhsp"][0] else "lhsp"][0]) & ones(32), 32); many = s.dims[0] if x["type"] == "ARRAYSEL" else s.width // scale; work = index.function(first, there, whole, *(c for c, _ in seen)); wanted = tuple(yes for _, yes in seen); nothing = frozenset(); met = []
     kinds = {x: frozenset({x}) for x in ("part", "sign", "bits", "negative", "wrapped", "outside")}
 

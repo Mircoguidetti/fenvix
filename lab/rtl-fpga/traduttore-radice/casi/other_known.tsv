@@ -665,3 +665,10 @@ round12/pass36/reviewer_b/c/j2.sv:j2	Icarus: `foreach` over a packed vector goes
 round12/pass28/reviewer_a/f/f4.sv:f4	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
 round12/pass32/reviewer_a/a/a19.sv:t	Icarus: `always @*` does not run before one of its inputs changes; the inputs start as they are
 round12/pass36/reviewer_b/c/k5.sv:k5	x: a value that nobody has written, or that is x for the standard, is 0 for Verilator and here
+round12/pass38/reviewer_c/crash/c2.sv:c2	Icarus: an index past the end of one dimension of an array reads the next row, the standard says x (11.5.1), and here it is 0 as for Verilator
+round12/pass38/reviewer_b/k/k5.sv:k5	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass30/reviewer_b/h/x28.sv:t	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass37/reviewer_a/ai/scan.sv:scan	race: a clock chosen by an input that changes in the same instant as the data; the standard lets each simulator choose
+round12/pass37/reviewer_b/gen2/k122.sv:k122	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass37/reviewer_b/gen2/k35.sv:k35	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/run41/case_500002299.sv:case_500002299	Icarus: `foreach` over a packed vector goes from the last place to the first

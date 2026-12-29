@@ -1,0 +1,2 @@
+interface pf(input logic clk); logic [7:0] h [0:3]; logic [7:0] o; always_ff @(posedge clk) for(int i=0;i<3;i++) h[i+1]<=h[i]; assign o=h[3]; endinterface
+module t(input logic clk, input logic [1:0][7:0] a, output logic [1:0][7:0] y); for(genvar g=0;g<2;g++) begin:G pf b(clk); assign b.h[0]=a[g]; assign y[g]=b.o; end endmodule

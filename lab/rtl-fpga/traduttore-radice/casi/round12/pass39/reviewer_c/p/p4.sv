@@ -1,0 +1,1 @@
+module p4 #(parameter N=64,W=16)(input clk, input [N-1:0][W-1:0] d, output logic [N-1:0][W-1:0] q); logic [W-1:0] a [N]; always_comb begin for (int i=0;i<N;i++) a[i]=d[i]; for (int s=0;s<N;s++) for (int i=s%2;i<N-1;i+=2) if (a[i]>a[i+1]) begin automatic logic [W-1:0] t=a[i]; a[i]=a[i+1]; a[i+1]=t; end end always_ff @(posedge clk) for (int i=0;i<N;i++) q[i]<=a[i]; endmodule

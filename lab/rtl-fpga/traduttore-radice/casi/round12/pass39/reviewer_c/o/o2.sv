@@ -1,0 +1,6 @@
+// dram-ish write buffer: struct array memory with byte mask merge, forwarding, coalescing, partial resets
+module o2(input clk, rst_n, input wv, input [9:0] wa, input [63:0] wd, input [7:0] wm, input rv, input [9:0] ra, output logic hit, output logic [63:0] rd, output logic [7:0] rm, input dr, output logic dv, output logic [9:0] da, output logic [63:0] dd, output logic fu);
+ typedef struct packed {logic v; logic [9:0] a; logic [7:0] m; logic [7:0][7:0] d;} e_t; e_t b [4]; logic [1:0] h,t; logic [3:0] mh,mr;
+ always_comb begin for (int i=0;i<4;i++) begin mh[i]=b[i].v&&b[i].a==wa&&!(dv&&dr&&2'(i)==h); mr[i]=b[i].v&&b[i].a==ra; end hit=rv&|mr; rd='0; rm='0; for (int i=0;i<4;i++) if (mr[2'(h+i)]) for (int k=0;k<8;k++) if (b[2'(h+i)].m[k]) begin rd[8*k+:8]=b[2'(h+i)].d[k]; rm[k]=1'b1; end dv=b[h].v; da=b[h].a; dd=b[h].d; fu=&{b[0].v,b[1].v,b[2].v,b[3].v}; end
+ always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin h<='0;t<='0; for (int i=0;i<4;i++) b[i].v<=1'b0; end else begin if (dv&&dr) begin b[h].v<=1'b0; h<=h+1'b1; end if (wv) if (|mh) begin for (int i=0;i<4;i++) if (mh[i]) begin b[i].m<=b[i].m|wm; for (int k=0;k<8;k++) if (wm[k]) b[i].d[k]<=wd[8*k+:8]; end end else if (!fu) begin b[t]<='{v:1'b1,a:wa,m:wm,d:wd}; t<=t+1'b1; end end
+endmodule

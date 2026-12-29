@@ -1,0 +1,1 @@
+module t(input logic clk, ar_n, input logic [7:0] d, input logic v, output logic [7:0] q, output logic [3:0] c); logic [1:0] s; always_ff @(posedge clk or negedge ar_n) if(!ar_n) s<=0; else s<={s[0],1'b1}; wire rn=s[1]; always_ff @(posedge clk or negedge rn) if(!rn) begin q<=8'h11; c<=0; end else begin if(v) q<=q+d; c++; end endmodule

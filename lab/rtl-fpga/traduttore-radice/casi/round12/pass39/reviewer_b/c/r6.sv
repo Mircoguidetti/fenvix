@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [15:0] a, input logic [3:0] be, input logic [3:0] k, output logic [79:0] y); logic [79:0] w; assign w[79:64]=a; always_ff @(posedge clk) begin for(int i=0;i<4;i++) if(be[i]) w[16*i +: 16] <= w[16*(i+1) +: 16]; if (k<8) w[k*8 +: 8] <= a[7:0]; end assign y=w; endmodule

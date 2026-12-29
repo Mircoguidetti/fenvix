@@ -1,0 +1,3 @@
+module t(input logic clk, rst_n, input logic start, input logic [1023:0] din, input logic [9:0] pos, input logic [2:0] op, output logic [1023:0] y, output logic [10:0] pc, output logic par);
+ logic [1023:0] r; always_ff @(posedge clk or negedge rst_n) if(!rst_n) r<='0; else if (start) r<=din; else case(op) 0: r<=r<<pos; 1: r<=r>>pos; 2: r<={r[0],r[1023:1]}; 3: r[pos]<=1; 4: r<=r+din; 5: r[pos[9:3]*8 +: 8]<=din[7:0]; default: r<=r^din; endcase
+ assign y=r; assign par=^r; always_comb begin pc=0; for(int i=0;i<1024;i++) pc+=11'(r[i]); end endmodule

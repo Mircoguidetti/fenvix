@@ -1,0 +1,1 @@
+module t(input logic clk, rst, input logic [31:0] x, input logic v, output logic [31:0] y); logic [31:0] st [0:2048]; logic [2048:0] vl; assign st[0]=x; assign vl[0]=v; for(genvar i=0;i<2048;i++) always_ff @(posedge clk) if(rst) vl[i+1]<=0; else begin vl[i+1]<=vl[i]; if(vl[i]) st[i+1]<=st[i]+32'(i); end assign y=st[2048]; endmodule

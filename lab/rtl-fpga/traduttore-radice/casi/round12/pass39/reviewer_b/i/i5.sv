@@ -1,0 +1,2 @@
+module t(input logic clk, clkb, input logic [7:0] a, output logic [7:0] y, output logic f); typedef struct packed {logic [2:0] g1,g2; logic [3:0] bin; logic full;} s_t; s_t s; always_ff @(posedge clk) begin s.g1<=a[2:0]; s.g2<=s.g1; end assign s.full = s.bin==4'(s.g2); always_ff @(posedge clkb) s.bin<=s.bin+4'(!s.full); assign y={s.bin,s.g2,s.full}; assign f=s.full; endmodule
+//C clk=2,clkb=6@1

@@ -1,0 +1,1 @@
+module t(input logic clk, rst, input logic [7:0] d, input logic wr, rd, output logic [7:0] q); logic [7:0] m[8]; logic [2:0] w,r; always_ff @(posedge clk) if(rst) begin w<=0;r<=0; m<='{default:0}; q<=0; end else begin if(wr) begin m[w]<=d; w<=w+1; end if(rd) begin q<=m[r]; r<=r+1; end end endmodule

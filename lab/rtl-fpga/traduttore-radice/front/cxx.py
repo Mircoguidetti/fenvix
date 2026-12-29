@@ -269,7 +269,7 @@ class Reader:
     def stains(self, n, own):
         """the bits of this expression that hold what was in memory. own: the word that it goes into, that nothing has written if it is not known"""
         w, t = self.word(n), n["type"]
-        if w: return self.dirty.get(w, FULL["u"][1] if w == own else 0)
+        if w: v = self.tree.at[w[0]]; return self.dirty.get(w, FULL["u"][1] if w == own and (v.get("noReset") or v.get("noCReset") or v.get("varType") == "STMTTEMP") else 0)   # the C++ clears the others where it declares them (AstVar::needsCReset)
         sides = [x for v in n.values() if isinstance(v, list) for x in v if isinstance(x, dict)]
         if t in ("AND", "OR") and len(sides) == 2:
             for x, y in (sides, sides[::-1]):

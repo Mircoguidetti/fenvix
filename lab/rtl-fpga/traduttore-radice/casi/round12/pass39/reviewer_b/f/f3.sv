@@ -1,0 +1,4 @@
+module t(input logic clk, input logic [15:0] a, input logic signed [7:0] s, output logic [15:0] y0,y1,y2,y3, output logic f); typedef union packed {logic [15:0] w; logic [1:0][7:0] b; struct packed {logic [3:0] h; logic [11:0] l;} f;} u_t; u_t u; assign u.w=a; assign y0={u.b[0],u.f.h,u.b[1][3:0]};
+ always_comb begin y1=0; for (int i=15;i>=0;i--) begin if (a[i]) begin y1=16'(i); break; end end end
+ always_comb casez(a[7:0]) 8'b1???????: y2=1; 8'b01??????: y2=2; 8'b0?1?????: y2=3; default: y2={<<{a}}; endcase
+ assign y3 = s >>> a[2:0]; assign f = a inside {[16'h10:16'h20], 16'hffff, 16'h7?0} || $onehot(a) || $countones(a)>12; endmodule

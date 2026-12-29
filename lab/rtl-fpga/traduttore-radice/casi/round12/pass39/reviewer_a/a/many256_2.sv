@@ -1,0 +1,3 @@
+package pk; typedef struct packed {logic valid; logic ready; logic [7:0] data;} ch_t; endpackage
+module st(input logic clk, rst_n, input logic iv, input logic [7:0] id, input logic rdy, output pk::ch_t o); pk::ch_t r; assign o.valid=r.valid; assign o.data=r.data; assign o.ready = rdy | ~o.valid; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin r.valid<=0; r.data<=0; end else if (o.ready) begin r.valid<=iv; r.data<=id; end endmodule
+module g(input logic clk, rst_n, input logic [255:0] iv, rdy, input logic [255:0][7:0] d, output logic [255:0][9:0] o); for (genvar k=0;k<256;k++) st u(.clk,.rst_n,.iv(iv[k]),.id(d[k]),.rdy(rdy[k]),.o(o[k])); endmodule

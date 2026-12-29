@@ -1,0 +1,2 @@
+module d #(parameter N=3)(input logic clk, en, input logic [7:0] i, output logic [7:0] o, output logic [N:0] vo); /* verilator no_inline_module */ logic [7:0] p [0:N]; logic [N:0] v; assign p[0]=i; assign v[0]=en; for(genvar g=0;g<N;g++) begin always_ff @(posedge clk) begin v[g+1]<=v[g]; if(v[g]) p[g+1]<=p[g]+1; end end assign o=p[N]; assign vo=v; endmodule
+module t(input logic clk, en, input logic [7:0] a, output logic [7:0] y, output logic [3:0] v1, output logic [5:0] v2); logic [7:0] m; d u(clk,en,a,m,v1); d #(5) w(clk,v1[3],m,y,v2); endmodule

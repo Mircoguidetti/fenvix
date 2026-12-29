@@ -1,0 +1,5 @@
+module e1(input logic clk, en, input logic [63:0] a, b, input logic [15:0] d, output logic y); logic [16:1] v; always_ff @(posedge clk) v<=d; assign y = a == b ? v[32'(a) - 32'(b) + 1] : 1'b0; endmodule
+module e2(input logic clk, en, input logic [63:0] head, tail, input logic [15:0] d, output logic y); logic [16:1] v; always_ff @(posedge clk) v<=d; assign y = en ? v[4'(head - tail)] : 1'b0; endmodule
+module e3(input logic clk, en, input logic [63:0] head, tail, input logic [15:0] d, output logic y); logic [0:15] v; always_ff @(posedge clk) v<=d; assign y = en ? v[4'(head) - 4'(tail)] : 1'b0; endmodule
+module e4(input logic clk, en, input logic [63:0] a, b, input logic [15:0] d, output logic [7:0] y); logic [15:0] v; always_ff @(posedge clk) v<=d; assign y = en ? v[7'(a + b) -: 8] : 8'b0; endmodule
+module e5(input logic clk, en, input logic [63:0] a, b, input logic [15:0] d, output logic [7:0] y); logic [7:0] v [1:16]; always_ff @(posedge clk) v[d[3:0]]<=d[15:8]; assign y = a > b ? v[4'(a - b)] : 8'b0; endmodule

@@ -1,0 +1,3 @@
+module t #(parameter N=8,W=64)(input logic clk, input logic [N-1:0][W-1:0] d, input logic [N-1:0][2:0] dst, input logic [N-1:0] v, input logic [N-1:0] cr, output logic [N-1:0][W-1:0] q, output logic [N-1:0] vo, rdy);
+ logic [N-1:0][N-1:0] g; logic [N-1:0][2:0] p; always_comb begin rdy='0; for(int o=0;o<N;o++) begin logic hit; hit=0; g[o]='0; for(int k=0;k<N;k++) begin automatic logic [2:0] i=p[o]+3'(k); if(!hit&&v[i]&&dst[i]==o&&cr[o]) begin hit=1; g[o][i]=1; rdy[i]=1; end end end end
+ always_ff @(posedge clk) for(int o=0;o<N;o++) begin vo[o]<=|g[o]; for(int i=0;i<N;i++) if(g[o][i]) begin q[o]<=d[i]; p[o]<=3'(i+1); end end endmodule

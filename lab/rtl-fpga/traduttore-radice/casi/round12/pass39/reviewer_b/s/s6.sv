@@ -1,0 +1,2 @@
+module t(input logic clk, input logic [63:0][15:0] a, b, output logic [37:0] y); logic signed [31:0] p[64]; logic signed [37:0] tr[0:6][0:63]; for(genvar i=0;i<64;i++) begin always_ff @(posedge clk) p[i]<=$signed(a[i])*$signed(b[i]); assign tr[0][i]=38'(p[i]); end
+ for(genvar l=0;l<6;l++) for(genvar i=0;i<(64>>(l+1));i++) always_ff @(posedge clk) tr[l+1][i]<=tr[l][2*i]+tr[l][2*i+1]; assign y=tr[6][0]; endmodule

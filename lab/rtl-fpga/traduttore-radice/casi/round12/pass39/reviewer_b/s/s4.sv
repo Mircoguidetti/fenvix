@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [2047:0] a, input logic [7:0] sh, input logic v, output logic [2047:0] y, output logic [18:0] s); logic [2047:0] r; always_ff @(posedge clk) if(v) for(int i=0;i<256;i++) r[8*i+:8] <= a[8*((i+int'(sh))%256)+:8]; assign y=r; always_comb begin s=0; for(int i=0;i<256;i++) s+=19'(r[8*i+:8]); end endmodule

@@ -1,0 +1,3 @@
+module dp(input clka,clkb, input wea,web, input [5:0] aa,ab, input [15:0] da,db, output reg [15:0] qa,qb); reg [15:0] m[0:63]; always @(posedge clka) begin if(wea) m[aa]<=da; qa<=m[aa]; end always @(posedge clkb) begin if(web) m[ab]<=db; qb<=m[ab]; end endmodule
+module t(input clk, clkb, input [1:0] we, input [11:0] a, input [31:0] d, output [31:0] q); dp u(clk,clkb,we[0],we[1],a[5:0],a[11:6],d[15:0],d[31:16],q[15:0],q[31:16]); endmodule
+//C clk=2,clkb=6@1

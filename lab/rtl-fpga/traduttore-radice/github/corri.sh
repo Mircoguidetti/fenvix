@@ -37,6 +37,7 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == blind || "$elenco" == starts ]]; then python3 -I "$RADICE/front/$elenco.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == scale ]]; then python3 -I "$RADICE/front/scale.py" "$1/$2" 2 || esito=1; continue; fi
   if [[ "$elenco" == unseen ]]; then python3 -I "$RADICE/front/unseen.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi   # "unseen COUNT SEED"
+  if [[ "$elenco" == misread ]]; then python3 -I "$RADICE/front/misread.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi   # "misread COUNT SEED"
   if [[ "$elenco" == mutants ]]; then python3 -I "$RADICE/front/mutants.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == variants ]]; then python3 -I "$RADICE/front/variants.py" "$1/$2" 4 ${modo:+"$modo" "$quanti" "$seme"} || esito=1; continue; fi   # "variants" or "variants memory COUNT SEED"
   if [[ "$elenco" == standard ]]; then python3 -I "$RADICE/front/standard_check.py" "$modo" "$(( quanti + $1 * seme ))" "$(( quanti + $1 * seme + seme - 1 ))" || esito=1; continue; fi

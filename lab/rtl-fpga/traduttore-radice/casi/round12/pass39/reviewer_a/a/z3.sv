@@ -1,0 +1,8 @@
+module z1(input logic clk, input logic [7:0] a, b, output logic [7:0] y); function automatic logic [7:0] g(input logic [7:0] x); logic [7:0] k = 0; return (x / k) + x; endfunction assign y=g(a); endmodule
+module z2(input logic clk, input logic [7:0] a, b, output logic [7:0] y); function automatic logic [7:0] g(input logic [7:0] x, input logic [7:0] z); logic [7:0] k = z; return (x / k) + x; endfunction assign y=g(a,0); endmodule
+module z3(input logic clk, input logic [7:0] a, b, output logic [7:0] y); function automatic logic [7:0] g(input logic [7:0] x, input logic [7:0] z); logic [7:0] k = z & 8'hf0; return (x / k) + x; endfunction assign y=g(a,8'h0f); endmodule
+module z4(input logic clk, input logic [7:0] a, b, output logic [7:0] y); function automatic logic [7:0] g(input logic [7:0] x, input int i); logic [7:0] k = i==0 ? 0 : 3; return (x / k) + x; endfunction assign y=g(a,0)^g(b,1); endmodule
+module z5(input logic clk, input logic [7:0] a, b, output logic [7:0] y); function automatic logic [7:0] g(input logic [7:0] x, input int i); logic [7:0] k = 8'(i); logic [7:0] m = k >> 1; return (x / m) + x; endfunction assign y=g(a,1); endmodule
+module z6(input logic clk, input logic [7:0] a, b, output logic [7:0] y); always_comb begin logic [7:0] k; k = b & 0; y = (a / k) + a; end endmodule
+module z7(input logic clk, input logic [7:0] a, b, output logic [7:0] y); always_comb begin automatic logic [7:0] k = b & 0; y = (a / k) + a; end endmodule
+module z8(input logic clk, input logic [7:0] a, b, output logic [7:0] y); function automatic logic [7:0] g(input logic [7:0] x, z); logic [7:0] k = z & 0; return x + (x % k) * 3; endfunction always_ff @(posedge clk) y<=g(a,b); endmodule

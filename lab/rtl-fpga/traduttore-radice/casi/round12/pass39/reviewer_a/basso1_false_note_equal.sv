@@ -1,0 +1,7 @@
+module f1(input logic clk, input logic [15:0] cnt, input logic [15:0] d, output logic [3:0] y); logic [16:1] v; always_ff @(posedge clk) v<=d; assign y = cnt == 16'd8 ? v[cnt +: 4] : 4'd0; endmodule
+module f2(input logic clk, input logic [7:0] cnt, input logic [15:0] d, output logic [3:0] y); logic [16:1] v; always_ff @(posedge clk) v<=d; assign y = cnt == 8'd8 ? v[cnt +: 4] : 4'd0; endmodule
+module f3(input logic clk, input logic [31:0] cnt, input logic [31:0] d, output logic [7:0] y); logic [0:31] v; always_ff @(posedge clk) v<=d; assign y = cnt == 8 ? v[cnt +: 8] : cnt == 16 ? v[cnt +: 8] : 8'd0; endmodule
+module f4(input logic clk, input logic [15:0] cnt, base, input logic [31:0] d, output logic [7:0] y); logic [0:31] v; always_ff @(posedge clk) v<=d; assign y = cnt == base && cnt < 24 ? v[cnt +: 8] : 8'd0; endmodule
+module f5(input logic clk, input logic signed [31:0] i, input logic [31:0] d, output logic [7:0] y); logic [31:0] v; always_ff @(posedge clk) v<=d; assign y = i == 8 ? v[i +: 8] : 8'd0; endmodule
+module f6(input logic clk, input logic signed [31:0] i, input logic [31:0] d, output logic [7:0] y); logic [31:0] v; always_ff @(posedge clk) v<=d; assign y = i >= 0 && i <= 24 ? v[i +: 8] : 8'd0; endmodule
+module f7(input logic clk, input logic [31:0] i, input logic [31:0] d, output logic [7:0] y); logic [31:0] v; always_ff @(posedge clk) v<=d; assign y = i[4:0] == 31 ? v[31 - i[4:0] +: 8] : 8'd0; endmodule

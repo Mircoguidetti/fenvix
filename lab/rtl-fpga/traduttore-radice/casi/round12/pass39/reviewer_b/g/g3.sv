@@ -1,0 +1,1 @@
+module t(input logic clk, input logic we, input logic [2:0] be, input logic [6:0] a,b, input logic [23:0] d, output logic [23:0] q, output logic [7:0] x); logic [23:0] m [0:127]; always_ff @(posedge clk) begin if(we) for(int i=0;i<3;i++) if(be[i]) m[a][8*i+:8]<=d[8*i+:8]; if(we&&b==7) m[5]<=~d; q<=m[b]; end assign x=m[5][7:0]^m[127][23:16]; endmodule

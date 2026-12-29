@@ -23,7 +23,7 @@ import fnx2  # noqa: E402
 from early import early  # noqa: E402
 from execute import SMALLEST, Runner, State, Values, after, overflows  # noqa: E402
 from graph import DECIDED, Graph, ones  # noqa: E402
-from moment import MAX_ARRAY_BITS, Loop, Moment, Views  # noqa: E402
+from moment import MAX_ARRAY_BITS, MAX_CHOICES, MAX_REGISTERS, Loop, Moment, Views  # noqa: E402
 from schedule import TEMPORARY, Schedule  # noqa: E402
 import mixed  # noqa: E402
 import standard  # noqa: E402
@@ -922,19 +922,49 @@ class Netlist:
             for v in self.written(n): yield v, 0, self.shape(v).width * self.shape(v).words()
 
     def in_other_bits(self, p, v):
-        """process p reads only fixed bits of v, and it never writes these: the node of a tree in a vector, `t[k] = t[2 * k + 1] + t[2 * k + 2]`"""
-        size = lambda n: (s := self.tree.shape(n.get("dtypep"))) and s.width * s.words(); todo, read = [(p.node, 0, None)], []; fixed = lambda n: standard.number(n) if n["type"] == "CONST" else None   # noqa: E731
-        while todo:
-            n, low, w = todo.pop()
-            if n["type"] in ("FUNCREF", "TASKREF", "CCALL", "METHODCALL"): return False
-            if n["type"] == "VARREF":
-                if v in (n["varp"], n.get("varScopep")) and n.get("access") != "WR": read.append((low, w or size(n)))
-                continue
-            if n["type"] in ("SEL", "ARRAYSEL"):
-                at = n["lsbp" if n["type"] == "SEL" else "bitp"][0]; k = fixed(at)
-                if k is not None and size(n): todo.append((n["fromp"][0], low + k * (1 if n["type"] == "SEL" else size(n)), w or size(n))); continue
-            todo += [(x, 0, None) for y in n.values() if isinstance(y, list) for x in y if isinstance(x, dict) and "type" in x]
-        return bool(read) and all(w and (low + w <= a or a + b <= low) for low, w in read for a, b in p.runner.writes[v])
+        """process p reads only fixed bits of v, and none that it writes, but where it has already written them: the node of a tree in a vector, `t[k] = t[2 * k + 1] + t[2 * k + 2]`, and `s.ready = r | ~s.valid; s.fire = s.valid & s.ready;`"""
+        size = lambda n: (s := self.tree.shape(n.get("dtypep"))) and s.width * s.words(); fixed = lambda n: standard.number(n) if n["type"] == "CONST" else None; found = [0, 0]   # noqa: E731   the bits that it reads, and those that it reads before it writes them
+        own = functools.reduce(lambda x, y: x | (1 << y[1]) - 1 << y[0], p.runner.writes[v], 0)
+
+        inside = lambda n: [x for y in n.values() if isinstance(y, list) for x in y if isinstance(x, dict) and "type" in x]   # noqa: E731
+
+        def place(n):
+            """(first bit, how many) of a selection at fixed places of v, or None"""
+            low, w = 0, size(n)
+            while n["type"] in ("SEL", "ARRAYSEL"):
+                k = fixed(n["lsbp" if n["type"] == "SEL" else "bitp"][0])
+                if k is None or not size(n): return None
+                low += k * (1 if n["type"] == "SEL" else size(n)); n = n["fromp"][0]
+            return (low, w) if w and n["type"] == "VARREF" and v in (n["varp"], n.get("varScopep")) else None
+
+        def look(n, done):
+            """goes through n as it runs; done: the bits that are certainly written there. Returns those that are after it"""
+            kind = n["type"]
+            if kind in ("FUNCREF", "TASKREF", "CCALL", "METHODCALL"): raise Stop(kind)
+            if kind in ("SEL", "ARRAYSEL", "VARREF"):
+                where = place(n)
+                if where: x = (1 << where[1]) - 1 << where[0]; found[0] |= x; found[1] |= x & own & ~done
+                elif kind == "VARREF": found[1] |= own if v in (n["varp"], n.get("varScopep")) else 0
+                else:
+                    for x in inside(n): look(x, done)
+                return done
+            if kind.startswith("ASSIGN") and n.get("lhsp"):
+                to = n["lhsp"][0]; where = place(to)
+                for x in n.get("rhsp", []): look(x, done)
+                if where: return done | (1 << where[1]) - 1 << where[0]
+                for x in walk(to):
+                    if x["type"] in ("SEL", "ARRAYSEL"): look(x["lsbp" if x["type"] == "SEL" else "bitp"][0], done)
+                return done
+            now = done
+            for y in n.values():
+                if not isinstance(y, list): continue
+                if kind not in ("BEGIN", "ALWAYS", "ALWAYSPOST", "ACTIVE"): now = done   # one of the ways that it may go
+                for x in y:
+                    if isinstance(x, dict) and "type" in x: now = look(x, now)
+            return now if kind in ("BEGIN", "ALWAYS", "ACTIVE") else done
+        try: look(p.node, 0)
+        except Stop: return False
+        return bool(found[0]) and not found[1]
 
     def driven_bits(self, v, k):
         """the bits of the element k of v that some process writes, as a mask. Not those that a process without a clock always makes the same number: Verilator writes them only once, at the beginning"""
@@ -1251,7 +1281,7 @@ class Netlist:
                 else: self.latches.add(v)
         for v in p.end.array_now:   # an array of latches (a register file made of latches): the elements that some path leaves alone keep their value
             s = self.shape(v)
-            if s.words() * s.width > MAX_ARRAY_BITS: continue
+            if s.words() > MAX_REGISTERS: continue
             for low, w in self.pieces(p, v):
                 x = self.driven(p, v, low, w); own = [i for i in g.support(x) if g.nodes[i][0] == "ref" and g.nodes[i][3][0] == v]
                 if own and self.keeps(x, own, v, low) and not g.never(self.reached(x, set(own), {})): self.latches.add(v); break
@@ -1283,7 +1313,7 @@ class Netlist:
 
     def differs(self, p, held):
         """a variable that has another value when process p runs a second time and finds in `held` what the first time has left"""
-        g, end = self.g, p.end; small = lambda v: self.shape(v).words() * self.shape(v).width <= MAX_ARRAY_BITS   # noqa: E731
+        g, end = self.g, p.end; small = lambda v: self.shape(v).words() <= MAX_REGISTERS   # noqa: E731
 
         def again(i):
             """a leaf of a variable in `held`, as the second time finds it; None if it is not known"""
@@ -1424,7 +1454,7 @@ class Netlist:
             addresses = [x.address for l in logs for x in l]; ports = 1 + sum(a != b for a, b in zip(addresses, addresses[1:]))
             moving = any(self.g.value(x.address) is None for l in logs for x in l); big = s.words() * s.width > MAX_ARRAY_BITS
             if (moving or big) and ports <= MAX_PORTS and v not in self.tree.halves and not any(self.init_array.get(v, {}).values()): self.memories[v] = ps
-            elif big: raise Stop(f"{self.names[v]}: array of {s.words()} x {s.width} bits " + ("written in too many ways" if ports > MAX_PORTS else "whose first contents are not all 0 (FNX-IR has no place for them)"))
+            elif big and (s.words() > MAX_REGISTERS or moving and (ports <= MAX_PORTS or s.words() * ports > MAX_CHOICES)): raise Stop(f"{self.names[v]}: array of {s.words()} x {s.width} bits " + ("written in too many ways" if ports > MAX_PORTS else "whose first contents are not all 0 (FNX-IR has no place for them)"))
         self.live = {(v, k) for v, ps in owners.items() if v not in self.memories for p in ps for k in self.elements(p, v)}   # the elements that some process writes
 
     def nodes_of(self, p, known=None):
@@ -2402,7 +2432,7 @@ def ports(name, shape):
 
 def clocks_of(tree):
     """(clocks, resets), with the names of the source"""
-    n = Netlist(tree, {}); source = {x: n.names[v].strip() for v, x in n.inputs.items()}; return tuple({source.get(x, x) for x in found} for found in n.attempt(n.find_clocks))
+    n = made(tree, {}); source = {x: n.names[v].strip() for v, x in n.inputs.items()}; return tuple({source.get(x, x) for x in found} for found in n.attempt(n.find_clocks))
 
 
 def made(tree, *given):

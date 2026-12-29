@@ -1,0 +1,3 @@
+typedef struct packed {logic v; logic [3:0] tag; logic [1:0][7:0] d;} e_t;
+module bank(input logic clk, input e_t i [4], input logic [1:0] sel, output e_t o, output e_t all [4]); always_ff @(posedge clk) begin all<=i; o<=i[sel]; if(i[sel].v) o.d[1]<=i[sel].d[0]+1; end endmodule
+module t(input logic clk, input e_t [3:0] x, input logic [1:0] s, output e_t y, output logic [83:0] z); e_t a[4], b[4]; always_comb for(int k=0;k<4;k++) begin a[k]='{default:0}; a[k].v=x[k].v; a[k].tag=x[3-k].tag; a[k].d=x[k].d; end bank u(.clk,.i(a),.sel(s),.o(y),.all(b)); assign z={b[3],b[2],b[1],b[0]}; endmodule

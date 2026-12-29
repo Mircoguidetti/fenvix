@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a,b, output logic [3:0] o, output logic ck, output logic [3:0] n); logic [3:0] p,q; always_ff @(posedge clk) begin p<=a; q<=b; end logic [3:0] qn; always_ff @(negedge clk) begin qn<=q; n<=a^p; end assign o = clk ? p : qn; assign ck = clk & a[0]; endmodule

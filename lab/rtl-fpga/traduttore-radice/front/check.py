@@ -47,16 +47,18 @@ def periods(names):
     return [{**one, **{n: x[k % len(x)] for k, n in enumerate(names[1:])}} for x in (((6, 1), (10, 3), (6, 2)), ((2, 0),), ((4, 0), (6, 0), (10, 1)))] if len(names) > 1 else [one]
 
 
-def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUNS, spoil=None):
+def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUNS, spoil=None, misread=None):
     """(outcome, details); without `clock` the clocks and the resets are looked for in the circuit. The outcomes: same; partial (nothing is different, but some registers
     could not be compared); different; two answers (Verilator with other options gives our values, and the translator has written a note, Netlist.notes); unwarned (the same without a note); no witness (every model of Verilator is different from us, and all of them have the same mistake of their C++ there, cxx.py: only a calculation by hand can say who is right); stop (not translated); no reference (Verilator refuses the file).
-    spoil: function that puts a mistake in the translation and says which one (mutants.py)"""
+    spoil: function that puts a mistake in the translation and says which one (mutants.py)
+    misread: key of a mistake to put in the tree that the translator reads (misread.py)"""
     folder = tempfile.mkdtemp(prefix="front_"); results = []
     try:
         try:
             tree.verilator(files, top, folder, defines); t = tree.load(folder, (files, top, defines))
             if clock is None: found, resets = netlist.clocks_of(t); tried = periods(found)
             else: tried = [clocks(clock)]
+            if misread: import misread as wrong_reading; wrong_reading.spoil(t, misread)   # noqa: E702, PLC0415
         except tree.Stop as e: return "stop", str(e)
         except RecursionError: return "stop", DEEP
         ports = {n.strip() for n, d in t.variables.values() if d.get("isPrimaryIO") and d.get("direction") == "INPUT"}; wrong = {*tried[0], *(resets or ())} - ports
@@ -70,7 +72,7 @@ def judge(files, top, resets=None, clock=None, defines=(), ticks=TICKS, runs=RUN
     finally: shutil.rmtree(folder, ignore_errors=True)
 
 
-ORDER = ["different", "unwarned", "no witness", "two answers", "stop", "partial", "same"]
+ORDER = ["broken", "different", "unwarned", "no witness", "two answers", "stop", "partial", "same"]
 FAILED = {"different", "unwarned", "no witness", "broken", "slow"}   # no proof is over while one of these is there: `slow` has to be done again with more time, and `no witness` has to be worked out by hand
 CUSTOMER, PUBLIC, PLAINEST = "", "only with public variables", "only with -O0"   # the models, as Tree.doubts calls them
 
@@ -92,6 +94,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil, 
     if solver.available: limits.prove(proof.Proof(net, fnx, folder, outside, time.process_time() + proof.SECONDS / share))
     if sum(m["profondita"] for m in fnx.mems.values()) > LARGE: ticks = min(ticks, 30)   # every tick reads, changes and compares all the words
 
+    wrong = limits.proof.wrong if limits.proof else set()   # what only our own translation reads past the end of something: the tree of Verilator has a value of its own there, so it is not "a value that the C++ does not define"
     unknown, where = set(), []   # names of the values that the C++ of the first model does not define; [(model, names of what is different there)]
 
     def compare(ref, watch=True, runs=runs, late=(), follow=False, sure=False):
@@ -100,7 +103,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil, 
         free = sure or not ref.hidden
         def go(junk): return [(*x, scatter and free) for seed, scatter, lowered in runs if not lowered or fnx.regs or fnx.mems for x in bench.compare(ref, *translation(False, watch), seed, ticks, resets, scatter and free, lowered, junk, late, follow)]
         found = go(None)
-        if found and not spoil: found = go(translation(True, watch)); unknown.update(x[2] for x in found if x[1] == "undefined")
+        if found and not spoil: found = [(k, "register" if kind == "undefined" and n in wrong else kind, n, *x) for k, kind, n, *x in go(translation(True, watch))]; unknown.update(x[2] for x in found if x[1] == "undefined")
         return [x for x in found if x[1] != "undefined"], sum(x[1] == "undefined" for x in found)
 
     def outputs_of(folder, tidy=False, loose=False):
@@ -163,10 +166,10 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil, 
             if not left: break
         again = [x for x in found if x[2] in left]
         try:
-            hidden = lambda n: limits.proof and limits.proof.sure(n) and net.explained({n}, PUBLIC) or any(models and CUSTOMER not in models | {None} and re.sub(r"\[\d+\]$", "", n) in {x for v in vs for x in (net.names[v], net.outputs.get(v))} for _, vs, models in net.remarks())   # noqa: E731   a note names this register or output, not only something before it, and says that the model of a customer is right: no output shows it (a copy whose inputs never change), or only from a state chosen at random. Or it is proved that the program of Verilator, as its tree says it, does what we do: only its C++ is different, and the note says why
+            hidden = lambda n: limits.proof and limits.proof.sure(n) and net.explained({n}, PUBLIC) or n not in wrong and any(models and CUSTOMER not in models | {None} and re.sub(r"\[\d+\]$", "", n) in {x for v in vs for x in (net.names[v], net.outputs.get(v))} for _, vs, models in net.remarks())   # noqa: E731   a note names this register or output, not only something before it, and says that the model of a customer is right: no output shows it (a copy whose inputs never change), or only from a state chosen at random. Or it is proved that the program of Verilator, as its tree says it, does what we do: only its C++ is different, and the note says why
             if again and all(n in alone or hidden(n) for n in left) and (not undefined or net.notes() and net.explained(unknown, PUBLIC)):   # the values that the C++ does not define are left out one by one, and a note says so
-                wrong = {x[2] for x in outputs_only([], True)}; seen = lambda n: net.affected({v for v, x in net.names.items() if x == re.sub(r"\[\d+\]$", "", n)} | {v for v, x in net.outputs.items() if x == n}) & wrong   # noqa: E731
-                if all(x[2] not in left or x[2] in wrong or hidden(x[2]) for x in found if x[1] == "output") and all(seen(n) or hidden(n) for n in left) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not. It has nothing to say about a register that no output shows, unless the note does
+                apart_ = {x[2] for x in outputs_only([], True)}; seen = lambda n: net.affected({v for v, x in net.names.items() if x == re.sub(r"\[\d+\]$", "", n)} | {v for v, x in net.outputs.items() if x == n}) & apart_   # noqa: E731
+                if all(x[2] not in left or x[2] in apart_ or hidden(x[2]) for x in found if x[1] == "output") and all(seen(n) or hidden(n) for n in left) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not. It has nothing to say about a register that no output shows, unless the note does
         except tree.NoReference: pass
     elif net.views or net.late_writes: found, more = compare(ref, False, runs[:3], {*net.views, *net.late_writes}, undefined > 0); again = found; undefined += more   # what the engine gets: without the outputs that only the bench needs
     theirs = None   # the outputs where the model of a customer, once it has been looked at, is not worth what ours is

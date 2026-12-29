@@ -1,0 +1,2 @@
+module d(input logic clk, input logic [7:0] i, output logic [7:0] o [0:2]); assign o[0]=i; always_ff @(posedge clk) begin o[1]<=o[0]; o[2]<=o[1]; end endmodule
+module t(input logic clk, input logic [7:0] a, output logic [7:0] y); logic [7:0] p [0:2], q [0:2]; d u(clk,a,p); d v(clk,p[2],q); assign y=q[2]+p[1]+u.o[2]; endmodule

@@ -1,0 +1,2 @@
+module t(input logic clk, input logic [3:0][15:0] a, output logic [15:0] mx, output logic [1:0] ix, output logic [3:0][15:0] so); function automatic void sw(inout logic [15:0] x,y); if (x>y) begin logic [15:0] t; t=x; x=y; y=t; end endfunction
+ always_comb begin so=a; for(int i=0;i<3;i++) for(int j=0;j<3-i;j++) sw(so[j],so[j+1]); mx=a[0]; ix=0; for(int i=1;i<4;i++) if(a[i]>mx) begin mx=a[i]; ix=2'(i); end end endmodule

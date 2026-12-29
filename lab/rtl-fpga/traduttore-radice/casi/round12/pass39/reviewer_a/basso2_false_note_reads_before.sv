@@ -1,0 +1,6 @@
+module s1(input logic clk, rst_n, v, r, input logic [7:0] x, output logic [7:0] y, output logic ov); typedef struct packed {logic v; logic rdy; logic fire; logic [7:0] d;} t; t s,q; assign s.v=q.v; assign s.d=q.d; always_comb begin s.rdy = r | ~s.v; s.fire = v & s.rdy; end always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin q.v<=0; q.d<=0; end else if (s.rdy) begin q.v<=v; if (s.fire) q.d<=x; end assign y=s.d, ov=s.v; endmodule
+module s2(input logic clk, r, a, v, output logic [2:0] y); logic [2:0] s; assign s[0]=a; always_comb begin s[1] = r | ~s[0]; s[2] = v & s[1]; end assign y=s; endmodule
+module s3(input logic clk, r, a, v, output logic [2:0] y); logic [2:0] s; always_ff @(posedge clk) s[0]<=a; always_comb begin s[1] = r | ~s[0]; s[2] = v & s[1]; end assign y=s; endmodule
+module s4(input logic clk, r, a, v, output logic [2:0] y); logic [2:0] s; always_ff @(posedge clk) s[0]<=a; always_comb begin s[1] = r | ~s[0]; end assign y=s; endmodule
+module s5(input logic clk, r, a, v, output logic [2:0] y); logic [2:0] s; always_ff @(posedge clk) s[0]<=a; always_comb begin s[2] = r | ~s[0]; s[1] = v & s[0]; end assign y=s; endmodule
+module s6(input logic clk, r, a, v, output logic [2:0] y); logic [2:0] s; always_comb begin s[0]=a; s[1] = r | ~s[0]; s[2] = v & s[1]; end assign y=s; endmodule

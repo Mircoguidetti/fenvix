@@ -1,0 +1,1 @@
+module k5(input clk, input rst_n, input [7:0] a, output logic [7:0] q); always @(posedge clk, negedge rst_n) begin if (~rst_n) q <= #1 8'h0; else q <= #1 a; end initial begin $dumpfile("x.vcd"); $dumpvars; end specify (clk => q) = 1; endspecify endmodule

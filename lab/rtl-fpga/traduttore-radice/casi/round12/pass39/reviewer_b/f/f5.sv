@@ -1,0 +1,2 @@
+module t(input logic clk, input logic [511:0] a, input logic [8:0] i, input logic [5:0] j, output logic [63:0] y, output logic [31:0] z, output logic [7:0][15:0] m); logic [15:0][31:0] v; assign v=a; always_ff @(posedge clk) begin y<=a[i -: 64]; z<=v[j[3:0]] + v[~j[3:0]]; end
+ always_comb for(int k=0;k<8;k++) m[k]=a[(k+j)*8 +: 16]; endmodule

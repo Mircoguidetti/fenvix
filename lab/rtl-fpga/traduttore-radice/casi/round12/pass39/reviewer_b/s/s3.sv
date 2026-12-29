@@ -1,0 +1,3 @@
+module t(input logic clk, rst_n, input logic we, input logic [5:0] wa, ra, rb, input logic [63:0] d, output logic [63:0] qa,qb, input logic [47:0] key, input logic cw, output logic hit, output logic [5:0] idx); logic [63:0] rf[64]; logic [47:0] tag[64]; logic [63:0] val;
+ always_ff @(posedge clk or negedge rst_n) if(!rst_n) begin for(int i=0;i<64;i++) rf[i]<='0; val<='0; end else begin if(we) rf[wa]<=d; if(cw) begin tag[wa]<=key; val[wa]<=1; end end assign qa=rf[ra], qb=rf[rb];
+ always_comb begin hit=0; idx=0; for(int i=0;i<64;i++) if(val[i]&&tag[i]==key) begin hit=1; idx=6'(i); end end endmodule

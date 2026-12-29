@@ -1,0 +1,3 @@
+module t(input logic clk, rst_n, input logic se, si, input logic [7:0] d, output logic so, output logic [7:0] q, output logic [7:0] lf);
+ logic [7:0] q2; always_ff @(posedge clk or negedge rst_n) if(!rst_n) q<=8'h5a; else q <= se?{q[6:0],si}:d; always_ff @(negedge clk or negedge rst_n) if(!rst_n) so<=0; else so<=q[7];
+ always_ff @(posedge clk or negedge rst_n) if(!rst_n) lf<=8'h1; else lf<={lf[6:0], lf[7]^lf[5]^lf[4]^lf[3]}^(se?q:8'h0); endmodule

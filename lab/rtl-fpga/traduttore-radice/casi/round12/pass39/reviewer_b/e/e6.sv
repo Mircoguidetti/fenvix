@@ -1,0 +1,5 @@
+module spram #(parameter W=64,D=256)(input logic clk, cs, we, input logic [W/8-1:0] be, input logic [$clog2(D)-1:0] a, input logic [W-1:0] d, output logic [W-1:0] q);
+ logic [W-1:0] m [D]; always_ff @(posedge clk) if (cs) begin if (we) begin for(int i=0;i<W/8;i++) if(be[i]) m[a][i*8+:8]<=d[i*8+:8]; end else q<=m[a]; end endmodule
+module t(input logic clk, rst_n, input logic wv, input logic [7:0] wa, ra, input logic [63:0] wd, input logic [7:0] wb, input logic sw, output logic [63:0] q, output logic bank);
+ logic [1:0][63:0] rd; logic b1; for (genvar i=0;i<2;i++) spram u(.clk,.cs(1'b1),.we(wv&&(bank==i)),.be(wb),.a(bank==i?wa:ra),.d(wd),.q(rd[i]));
+ always_ff @(posedge clk or negedge rst_n) if(!rst_n) begin bank<=0; b1<=0; end else begin if(sw) bank<=~bank; b1<=~bank; end assign q=rd[b1]; endmodule

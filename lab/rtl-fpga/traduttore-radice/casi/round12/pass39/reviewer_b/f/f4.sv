@@ -1,0 +1,3 @@
+module t(input logic clk, rst, input logic [7:0] x, input logic v, output logic [7:0] y, output logic b, output logic [2:0] st); typedef enum logic [2:0] {I=1,A=2,B=4} s_t; s_t s,n; logic [3:0] c;
+ always_comb begin n=s; y='x; b=0; unique case(1'b1) s[0]: begin y=0; if(v) n=A; end s[1]: begin y=x; b=1; if (c==9) n=B; end s[2]: begin y=~x; n=I; end endcase end
+ always_ff @(posedge clk) if(rst) begin s<=I; c<=0; end else begin s<=n; c<= s==A ? c+1 : 0; end assign st=s; endmodule

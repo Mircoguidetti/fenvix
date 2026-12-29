@@ -1,0 +1,2 @@
+module lf(input logic clk, input logic [7:0] i, output logic [7:0] o); always_ff @(posedge clk) o<=i; endmodule
+module t(input logic clk, rst, input logic [3:0][7:0] a, output logic [7:0] y, output logic [2:0][7:0] tap); logic [7:0] g [0:3][0:4]; for(genvar r=0;r<4;r++) begin assign g[r][0]=a[r]; for(genvar c=0;c<4;c++) if(c==2) lf u(clk,g[r][c],g[r][c+1]); else if(r==3) assign g[r][c+1]=g[r][c]^g[r-1][c+1]; else always_ff @(posedge clk) if(rst) g[r][c+1]<=0; else g[r][c+1]<=g[r][c]+g[r+1][c]; end assign y=g[0][4]; assign tap={g[1][4],g[2][3],g[3][4]}; endmodule

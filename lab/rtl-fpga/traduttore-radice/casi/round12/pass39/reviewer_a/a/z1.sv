@@ -1,0 +1,8 @@
+module z1(input logic clk, input logic [7:0] a, b, output logic [7:0] y); function automatic logic [7:0] g(input logic [7:0] x, z); logic [7:0] k = z & 0; return (x / k) + 8'd5; endfunction assign y=g(a,b); endmodule
+module z2(input logic clk, input logic [7:0] a, b, output logic [7:0] y); function automatic logic [7:0] g(input logic [7:0] x, z); logic [7:0] k; k = z & 0; return (x / k) + 8'd5; endfunction assign y=g(a,b); endmodule
+module z3(input logic clk, input logic [7:0] a, b, output logic [7:0] y); logic [7:0] k; assign k = b & 0; assign y=(a/k)+8'd5; endmodule
+module z4(input logic clk, input logic [7:0] a, b, output logic [7:0] y); function automatic logic [7:0] g(input logic [7:0] x, z); logic [7:0] k = z & 0; k = k | 0; return (x / k) + 8'd5; endfunction assign y=g(a,b); endmodule
+module z5(input logic clk, input logic [7:0] a, b, output logic [7:0] y); wire [7:0] zero = b & 0; function automatic logic [7:0] g(input logic [7:0] x, z); logic [7:0] k = z; return (x / k) + 8'd5; endfunction assign y=g(a,zero); endmodule
+module z6(input logic clk, input logic [7:0] a, b, output logic [7:0] y); function automatic logic [7:0] g(input logic [7:0] x, z); logic [7:0] k = z ^ z; return (x % k) ^ 8'd5; endfunction assign y=g(a,b); endmodule
+module z7(input logic clk, input logic [7:0] a, b, output logic [7:0] y); function automatic logic [7:0] g(input logic [7:0] x, z); logic [7:0] k = z > 8'd255 ? 8'd3 : 8'd0; return (x / k) ^ 8'd5; endfunction assign y=g(a,b); endmodule
+module z8(input logic clk, input logic [7:0] a, b, output logic [7:0] y); function automatic logic [7:0] g(input logic [7:0] x, z); logic [7:0] k = z - z; for (int i=0;i<2;i++) k = k * 2; return (x / k) ^ 8'd5; endfunction assign y=g(a,b); endmodule

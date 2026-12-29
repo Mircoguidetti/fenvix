@@ -655,6 +655,13 @@ class Model(Machine):
         k = (len(elements) - 1).bit_length() - 1; low, up = elements[:1 << k], elements[1 << k:]
         return self.choice(self.part(at, k, 1), self.chosen(at, up), self.chosen(at, low))
 
+    def word(self, a, k):
+        """the word number `k` of a value with more of them. V3Expand looks at the bounds of the first bit that is taken, not of the last one: the word after may be the one past the end"""
+        if k.number is not None and 32 * k.value < a.w: return self.part(a, 32 * k.value, 32)
+        words = [self.part(a, x, 32) for x in range(0, a.w, 32)]; most = k.value | ones(k.w) ^ k.known; past = lambda: self.unread(32, "a word past the end of a vector")   # noqa: E731
+        if k.number is not None: return past()
+        return self.chosen(k, words) if most < len(words) else self.choice(self.compared("LT", k, self.bits(k.w, len(words))), self.chosen(k, words), past())
+
     def value_of(self, v, k=None):
         """what a variable, or an element of it, is worth now"""
         s = self.shape(self.tree.at[v])
@@ -758,7 +765,7 @@ class Model(Machine):
         if op.startswith("SHIFTRS"): return self.shifted(op, self.with_sign(n["lhsp"][0], w), inside("rhsp"), w)
         if op in SHIFTED: return self.shifted(op, inside("lhsp"), inside("rhsp"), w)
         if op == "COND": c = self.any(inside("condp")); return self.wider(inside("thenp" if c.value else "elsep"), w) if c.number is not None else self.choice(c, *(self.wider(inside(k), w) for k in ("thenp", "elsep")))
-        if op == "WORDSEL": a, k = inside("fromp"), inside("bitp"); return self.part(a, 32 * k.value, 32) if k.number is not None else self.chosen(k, [self.part(a, x, 32) for x in range(0, a.w, 32)])
+        if op == "WORDSEL": a, k = inside("fromp"), inside("bitp"); return self.word(a, k)
         if op == "SEL": a, k, own = inside("fromp"), inside("lsbp"), min(self.least.get(n["addr"], w), w); return self.wider(self.part(a, k.value, own) if k.number is not None else self.part(self.shifted("SHIFTR", a, k, a.w), 0, own), w)
         if op == "CONCAT": return self.wider(self.joined(inside("lhsp"), inside("rhsp")), w)
         if op == "REPLICATE":
@@ -1446,7 +1453,7 @@ class Rest(Written):
 
 
 class Proof:
-    """same: how many outputs, registers and memories can never differ, in one of the ticks of the pattern of the clocks; differ: {name: (ours, theirs)} for those where the solver has found that they do, open: {name: why} for those where
+    """same: how many outputs, registers and memories can never differ, in one of the ticks of the pattern of the clocks; differ: {name: (ours, theirs)} for those where the solver has found that they do, wrong: those of them where what Verilator gives has nothing in it that is not known, open: {name: why} for those where
     it has not answered, or that have something in them that is not read. scenes: [(number of the tick, {leaf: value})], where they differ, as solver.Limits calls the leaves; ("old", name): what an input was worth before.
     reason: why something has not been asked at all.
 
@@ -1481,7 +1488,7 @@ class Proof:
         random.Random(0).shuffle(out); return out
 
     def run(self, tree, folder, clocks):
-        fnx = self.fnx; self.left_out = False; self.same, self.differ, self.open, self.scenes, self.effort = 0, {}, {}, [], EFFORT; used = fnx.domini_usati(); names = {n for _, n, _ in fnx.ingressi}
+        fnx = self.fnx; self.left_out = False; self.same, self.differ, self.wrong, self.open, self.scenes, self.effort = 0, {}, set(), {}, [], EFFORT; used = fnx.domini_usati(); names = {n for _, n, _ in fnx.ingressi}
         levels = lambda t: {n: int(t >= f and (t - f) // (p // 2) % 2 == 0) for n, (p, f) in clocks.items()}   # noqa: E731
         if any(n.startswith("junk~") for n in names): raise Enough("a translation with values that nobody knows")
         if not used and clocks: pattern, used = clocks, {x for n in clocks for x in (n, n + "~")}   # our circuit follows no clock: Verilator may, if something has been lost
@@ -1567,18 +1574,21 @@ class Proof:
         idle = {v for p in net.edge + net.comb if not p.runner for v in net.written(p.node)}   # nothing that is compared needs them, and the translator has not looked at what writes them
         read = {v for p in net.edge + net.comb for v in net.written(p.node, "RD")}; idle |= {v for v, n in net.names.items() if n.split(".")[-1].startswith("__V") and v not in read}   # what Verilator adds for an assertion (Netlist.drop)
         rules, fixed = [], []; zero = lambda w: model.bits(w, 0)   # noqa: E731   fixed: [(variable of Verilator, ours, element, the bits that nobody writes)]
+        late = {v for p in net.initial if p.runner for v, how in p.runner.kinds.items() if "<=" in how}   # an `initial` writes it with <=: `started` has the value from before, and the last one is there only at the end of time 0. If ours is wrong, the bench sees it from the beginning
         for v, n in net.names.items():   # a bit that nobody writes never changes
             if (to := names.get(n)) not in model.moving or v in net.memory_ids or not (s := net.shape(v)).width or s.dims and not model.split(to, s): continue
             for j in range(s.words()):
                 left = ones(s.width) ^ net.driven_bits(v, j); x = (to, j) if s.dims else to
                 if not left or v in net.inputs or v in idle or v in halves: continue
-                first_ = model.calculated("AND", y if isinstance(y := started.get(x), Bits) else zero(s.width), model.bits(s.width, left)); now = model.now.get(x); fixed.append((x, v, j, left))
+                first_ = model.calculated("AND", model.bits(s.width, net.initial_value(v, j)) if v in late else y if isinstance(y := started.get(x), Bits) else zero(s.width), model.bits(s.width, left)); now = model.now.get(x); fixed.append((x, v, j, left))
                 if now is None: model.now[x] = model.calculated("OR", model.calculated("AND", model.fresh(s.width), model.bits(s.width, ones(s.width) ^ left)), first_)
                 else: rules.append(same(model.term(model.calculated("AND", now, model.bits(s.width, left))), model.term(first_)))
         for v, n in net.names.items():   # the same for the elements of an array that is one term
             if (to := names.get(n)) not in model.moving or v in net.memory_ids or v in idle or v in net.inputs or v in halves or not self.array(net, v, model, to): continue
             s = net.shape(v); wide = model.array(s).array_index().bv_size(); full = ones(s.width); left = [full ^ net.driven_bits(v, j) for j in range(s.words())]; begin = started.get(to); some = [j for j, x in enumerate(left) if x != full]; few = 2 * len(some) <= len(left)
-            begin = begin if begin is not None and not isinstance(begin, Bits) else m.mk_const_array(model.array(s), number(s.width, 0)); now = begin if few else m.mk_const(model.array(s), f"any{to}")
+            begin = begin if begin is not None and not isinstance(begin, Bits) else m.mk_const_array(model.array(s), number(s.width, 0))
+            for j, x in sorted(net.init_array.get(v, {}).items()) if v in late else (): begin = m.mk_term(Kind.ARRAY_STORE, [begin, number(wide, j), number(s.width, x)])
+            now = begin if few else m.mk_const(model.array(s), f"any{to}")
             if not any(left) or min(len(some), len(left) - len(some)) > LARGE // 4: continue
             for j in range(s.words()):
                 at = number(wide, j); first_ = Bits(s.width, m.mk_term(Kind.ARRAY_SELECT, [begin, at]))
@@ -1691,6 +1701,17 @@ class Proof:
                 worth = m.mk_bv_value(m.mk_bv_sort(1), x); answers.append(different(*(m.substitute_term(t, {ways[0]: worth}) for t in (a, b)), ways[1:], (*known, m.mk_term(Kind.EQUAL, [ways[0], worth]))))
                 if answers[-1] != bitwuzla.Result.UNSAT: break
             return answers[-1]
+
+        def sure(a, b):
+            """is ours different from what Verilator gives also where this does not follow from the values that nobody knows? A bit that is the same with all of them at 0, at 1 and at two values made by chance does not"""
+            lost, todo, seen, r = [], [b], set(), random.Random(0)
+            while todo:
+                if (x := todo.pop()) not in seen: seen.add(x); todo += x.children(); lost += [x] * (x in model.lost)
+            if any(x.sort().is_array() for x in lost): return False
+            tried = [m.substitute_term(b, {x: m.mk_bv_value(x.sort(), y(x.sort().bv_size())) for x in lost}) for y in (lambda w: 0, ones, r.getrandbits, r.getrandbits)]
+            if not b.sort().is_bv(): return False
+            moves = functools.reduce(lambda x, y: m.mk_term(Kind.BV_OR, [x, y]), [m.mk_term(Kind.BV_XOR, [tried[0], x]) for x in tried[1:]]); found = m.mk_term(Kind.BV_AND, [m.mk_term(Kind.BV_XOR, [a, tried[0]]), m.mk_term(Kind.BV_NOT, [moves])])
+            count[0] = 0; answer = solver.check_sat(m.mk_term(Kind.DISTINCT, [found, m.mk_bv_value(b.sort(), 0)])); self.effort -= count[0] + 1; return answer == bitwuzla.Result.SAT
         begin()
         if solver.check_sat() != bitwuzla.Result.SAT: raise Enough("no state at rest has been found")
         for values, stored in visits:
@@ -1716,6 +1737,7 @@ class Proof:
                     for k in {value(x) for x in spots[j]} | set(range(n if n <= SMALL else 0)):
                         if k < n: scene[v, k] = value(m.mk_term(Kind.ARRAY_SELECT, [memory, m.mk_bv_value(at, k)]))
                 self.scenes.append((turn if self.fnx.domini_usati() else None, scene))   # without a clock in our circuit the bench does not count the ticks
+            if name not in self.wrong and (not model.reason(b) or sure(a, b)): self.wrong.add(name)
 
 
 def main(a):

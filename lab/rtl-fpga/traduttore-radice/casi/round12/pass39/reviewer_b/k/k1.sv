@@ -1,0 +1,1 @@
+module t(input logic clk, rst_n, v, st, output logic vo, output logic [6:0] n); localparam N=80; logic [N:0] vl; assign vl[0]=v; always_ff @(posedge clk or negedge rst_n) if(!rst_n) vl[N:1]<='0; else if(!st) vl[N:1]<=vl[N-1:0]; assign vo=vl[N]; endmodule

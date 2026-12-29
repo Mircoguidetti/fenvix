@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [63:0] x, output logic [128:0] q); logic [128:0] r; assign r[128]=x[0]; for(genvar i=0;i<128;i++) always_ff @(posedge clk) r[i] <= r[128-i] ^ x[i%64]; assign q=r; endmodule

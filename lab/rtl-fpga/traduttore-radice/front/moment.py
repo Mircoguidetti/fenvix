@@ -8,7 +8,9 @@ import bisect
 from execute import Write, after
 from tree import Stop
 
-MAX_ARRAY_BITS = 1 << 16   # above this an array is never turned into single registers
+MAX_ARRAY_BITS = 1 << 16   # above this an array is a memory whenever it can be one
+MAX_REGISTERS = 1 << 14    # words of an array that is turned into single registers: a grid of adders, a line of registers
+MAX_CHOICES = 1 << 18      # words times the places that write them, for one written where an index says and too often to be a memory: 64 lanes with their own 64 words
 
 
 class Loop(Exception):
@@ -138,7 +140,7 @@ class Moment:
         g, s = self.g, self.net.shape(v); a = g.value(address)
         if v in self.net.memories: return self.element(v, address)
         if a is not None: return g.make("ref", w, (), (v, a * s.width)) if a < s.words() else g.const(0, w)
-        if s.words() * s.width > MAX_ARRAY_BITS: raise Stop(f"{self.net.names[v]}: array of {s.words()} x {s.width} bits that cannot be a memory, read with an index that changes")
+        if s.words() > MAX_REGISTERS and s.words() * s.width > MAX_ARRAY_BITS: raise Stop(f"{self.net.names[v]}: array of {s.words()} x {s.width} bits that cannot be a memory, read with an index that changes")
 
         def pick(low, bits):
             """the element, where the first bits of its number are known already; None if it cannot be any of these"""

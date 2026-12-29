@@ -1,0 +1,1 @@
+module t(input logic clk, rst_n, input logic [15:0] d, output logic [15:0] q); localparam N=8; logic [N:0][15:0] p; assign p[0]=d; always_ff @(posedge clk or negedge rst_n) if(!rst_n) p[N:1]<='0; else p[N:1]<=p[N-1:0]; assign q=p[N]; endmodule

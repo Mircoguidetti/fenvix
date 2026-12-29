@@ -1,0 +1,2 @@
+module t2(input clk, input [3:0] d, input [6:0] a, output logic [3:0] o); logic [3:0] w [0:127]; initial for (int i=0;i<128;i++) w[i] <= i[3:0]; always_ff @(posedge clk) begin w[5] <= d; o <= w[a]; end endmodule
+module t3(input clk, input [3:0] d, input [1:0] a, output logic [3:0] o); logic [3:0] w [0:3]; initial begin w[2] = 9; w[2] <= 4'd6; w[1] <= 3; end always_ff @(posedge clk) begin w[a[0]][1:0] <= d[1:0]; o <= w[a]; end endmodule

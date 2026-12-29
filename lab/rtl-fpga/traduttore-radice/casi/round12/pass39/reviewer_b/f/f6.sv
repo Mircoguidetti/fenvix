@@ -1,0 +1,3 @@
+module mul #(parameter A=8,B=8,S=1)(input logic clk, input logic [A-1:0] a, input logic [B-1:0] b, output logic [A+B-1:0] p); generate if (S) begin:g logic signed [A+B-1:0] r; always_ff @(posedge clk) r<=$signed(a)*$signed(b); assign p=r; end else begin:g logic [A+B-1:0] r; always_ff @(posedge clk) r<=a*b; assign p=r; end endgenerate endmodule
+module t(input logic clk, input logic [7:0][7:0] a,b, output logic [18:0] y, output logic [15:0] q); logic [7:0][15:0] p; mul #(.S(1)) u[7:0](.clk(clk),.a(a),.b(b),.p(p)); logic signed [18:0] l [0:3];
+ for (genvar i=0;i<4;i++) always_ff @(posedge clk) l[i] <= $signed(p[2*i])+$signed(p[2*i+1]); always_comb begin y=0; for(int i=0;i<4;i++) y+=l[i]; end defparam v.S=0; mul v(clk,a[0],b[7],q); endmodule

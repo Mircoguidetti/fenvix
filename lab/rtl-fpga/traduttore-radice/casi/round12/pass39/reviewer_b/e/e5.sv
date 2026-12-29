@@ -1,0 +1,4 @@
+module t(input logic clk, rst_n, input logic s_v, input logic [31:0] s_d, input logic s_l, output logic s_r, output logic m_v, output logic [127:0] m_d, output logic [15:0] m_k, output logic m_l, input logic m_r);
+ logic [1:0] c; logic [3:0][31:0] b; logic full, last; logic [3:0] k; assign s_r=!full||m_r; assign m_v=full; assign m_d=b; assign m_l=last;
+ always_comb for (int i=0;i<4;i++) m_k[4*i+:4]={4{k[i]}};
+ always_ff @(posedge clk or negedge rst_n) if(!rst_n) begin c<=0;full<=0;last<=0;k<=0;b<='0; end else begin if (full&&m_r) begin full<=0; k<=0; end if (s_v&&s_r) begin b[c]<=s_d; k[c]<=1; c<=s_l?0:c+1; if (s_l||c==3) begin full<=1; last<=s_l; end end end endmodule

@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] a, input logic en, input logic [1:0] s, output logic [7:0] y); logic [7:0] l; logic [7:0] w [1:3]; wire [7:0] f [0:3]; assign f[0]=l; assign f[1]=w[1]; assign f[2]=w[2]; assign f[3]=w[3]; always_latch if (!clk && en) l = a + w[3]; always_ff @(posedge clk) begin w[1] <= l; w[2] <= w[1]; w[3]<=w[2]^a; end assign y = f[s]; endmodule

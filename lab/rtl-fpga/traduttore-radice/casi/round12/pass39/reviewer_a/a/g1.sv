@@ -1,0 +1,9 @@
+module icg(input logic clk, en, te, output logic g); logic l; always_latch if (!clk) l = en | te; assign g = clk & l; endmodule
+module icn(input logic clk, en, te, output logic g); logic l; always_latch if (clk) l = en | te; assign g = clk | ~l; endmodule
+module k1(input logic clk, te, input logic [3:0] c, d, output logic [3:0] q, p); logic en; always_comb begin en=0; if (c[0]|c[1]) en=1; end wire g; icg u(clk,en,te,g); always_ff @(posedge g) q<=d; always_ff @(negedge g) p<=q; endmodule
+module k2(input logic clk, rst_n, input logic [3:0] c, d, output logic [3:0] q, p); logic en; always_comb begin en=0; case (c) 1: en=1; 2: en=d[0]; default:; endcase end wire g; icg u(clk,en,1'b0,g); always_ff @(posedge g or negedge rst_n) if (!rst_n) q<=0; else q<=d; always_ff @(posedge clk) p<=q; endmodule
+module k3(input logic clk, input logic [3:0] c, d, output logic [3:0] q, p); logic en; always_comb begin en=0; if (c[0]|c[1]) en=1; end wire g; icn u(clk,en,1'b0,g); always_ff @(negedge g) q<=d; always_ff @(posedge g) p<=q; endmodule
+module k4(input logic clk, input logic [3:0] c, d, output logic [3:0] q); logic en; always_comb begin en=0; if (c[0]|c[1]) en=1; end logic l; always_latch if (!clk) l<=en; wire g=clk&l; always_ff @(posedge g) q<=d; endmodule
+module k5(input logic clk, te, input logic [3:0] c, d, output logic [3:0] q); logic en; always_comb begin en=0; if (c[0]|c[1]) en=1; end logic l; always_latch if (!clk) l=en; wire g= te ? clk : (clk&l); always_ff @(posedge g) q<=d; endmodule
+module k6(input logic clk, input logic [3:0] c, d, output logic [3:0] q, p); logic en; always_comb begin en=0; if (c[0]|c[1]) en=1; end wire g,g2; icg u(clk,en,1'b0,g); icg u2(g,c[2],1'b0,g2); always_ff @(posedge g2) q<=d; always_ff @(posedge g) p<=d; endmodule
+module k7(input logic clk, input logic [3:0] c, d, output logic [3:0] q); logic en, e2; always_ff @(negedge clk) begin e2<=0; if (c[0]) e2<=1; end wire g= clk & e2; always_ff @(posedge g) q<=d; endmodule

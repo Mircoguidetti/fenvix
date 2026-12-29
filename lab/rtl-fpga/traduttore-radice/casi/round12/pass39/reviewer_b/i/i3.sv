@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] a, output logic [7:0] y); for(genvar g=0;g<2;g++) begin:G logic [7:0] h [0:3]; if(g==0) assign h[0]=a; else assign h[0]=G[g-1].h[3]; always_ff @(posedge clk) begin h[1]<=h[0]; h[2]<=h[1]; h[3]<=h[2]^h[0]; end end assign y=G[1].h[3]; endmodule

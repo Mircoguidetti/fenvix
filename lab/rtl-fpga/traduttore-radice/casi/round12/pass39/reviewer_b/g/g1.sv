@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [127:0][3:0] a, output logic [10:0] y); logic [10:0] tr [0:254]; for(genvar i=0;i<128;i++) assign tr[127+i]=11'(a[i]); for(genvar i=0;i<127;i++) if(i%8==3) always_ff @(posedge clk) tr[i]<=tr[2*i+1]+tr[2*i+2]; else assign tr[i]=tr[2*i+1]+tr[2*i+2]; assign y=tr[0]; endmodule

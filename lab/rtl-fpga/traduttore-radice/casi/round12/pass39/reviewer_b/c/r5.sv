@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] a, input logic [1:0] s, output logic [7:0] y); logic [7:0] w [0:3]; assign w[0] = a; always_ff @(posedge clk) begin w[1] <= w[0]; w[1][0] <= w[2][1]; for (int i=2;i<4;i++) w[i] <= w[i-1]; if (s==3) w[s] <= 8'hff; end assign y=w[s]; property p; @(posedge clk) w[1]==$past(w[0]) || 1; endproperty assert property(p); endmodule

@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] x, input logic [7:0] s, output logic [7:0] q, z); logic [7:0] r [0:100]; assign r[100]=x; always_ff @(posedge clk) for(int i=0;i<100;i++) r[i] <= r[100-i] + 8'(i); assign q=r[s<100?s:0]; assign z=r[50]^r[1]; endmodule

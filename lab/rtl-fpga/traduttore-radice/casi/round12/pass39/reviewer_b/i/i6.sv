@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, input logic en, output logic [3:0] y, output logic [15:0] z); wire logic x; logic [3:0][3:0] m; always_comb begin m[0]=a; if(en) m[0]=~a; m[2]=m[1]^m[0]; end always_ff @(posedge clk) begin m[1]<=m[0]; m[3]<=m[2]; end assign y=m[3]; assign z=m; assign x=en; endmodule

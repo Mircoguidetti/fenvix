@@ -1,0 +1,1 @@
+module t(input logic clk, input logic signed [7:0] a, input logic en, input logic [1:0] s, output logic signed [15:0] y); logic signed [3:0][1:0][7:0] w; assign w[0] = {a,~a}; always_ff @(posedge clk) begin for(int i=0;i<3;i++) begin w[i+1][0] <= w[i][1]; if(en) w[i+1][1] <= w[i][0]>>>1; end end assign y = w[s][0]*w[3][1]; endmodule

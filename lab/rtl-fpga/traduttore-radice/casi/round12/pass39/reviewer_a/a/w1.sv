@@ -1,0 +1,10 @@
+module w1(input logic clk, input logic [2:0] s, input logic [7:0] d, output logic [31:0] y); logic [7:0] h [0:3]; assign h[0]=d; always_ff @(posedge clk) if (s!=0) h[s]<=d+1; assign y={h[3],h[2],h[1],h[0]}; endmodule
+module w2(input logic clk, input logic [3:0] s, input logic d, output logic [7:0] y); logic [7:0] h; assign h[0]=d; always_ff @(posedge clk) if (s!=0) h[s]<=~d; assign y=h; endmodule
+module w3(input logic clk, input logic [2:0] s, input logic [7:0] d, output logic [31:0] y); logic [7:0] h [1:4]; assign h[1]=d; always_ff @(posedge clk) if (s>1) h[s]<=d+1; assign y={h[3],h[2],h[1],h[4]}; endmodule
+module w4(input logic clk, input logic [2:0] s, input logic [7:0] d, output logic [31:0] y); logic [3:0][7:0] h; assign h[0]=d; always_ff @(posedge clk) if (s!=0) h[s]<=d+1; assign y=h; endmodule
+module w5(input logic clk, input logic [1:0] s, input logic [7:0] d, output logic [31:0] y); logic [7:0] h [0:3]; assign h[3]=d; always_ff @(posedge clk) h[s*2'd2]<=d+1; assign y={h[3],h[2],h[1],h[0]}; endmodule
+module w6(input logic clk, input logic [2:0] s, input logic [7:0] d, output logic [23:0] y); logic [7:0] h [0:2]; assign h[0]=d; always_ff @(posedge clk) if (s!=0) h[s]<=d+1; assign y={h[2],h[1],h[0]}; endmodule
+module w7(input logic clk, input logic [2:0] s, input logic [7:0] d, output logic [31:0] y); logic [7:0] h [0:1][0:1]; assign h[0][0]=d; assign h[1][0]=~d; always_ff @(posedge clk) h[s[0]][1]<=d+1; assign y={h[1][1],h[1][0],h[0][1],h[0][0]}; endmodule
+module w8(input logic clk, input logic [2:0] s, input logic [7:0] d, output logic [31:0] y); logic [7:0] h [0:1][0:1]; assign h[0][0]=d; assign h[1][0]=~d; always_ff @(posedge clk) if (s!=0) h[s[0]][s[2:1]]<=d+1; assign y={h[1][1],h[1][0],h[0][1],h[0][0]}; endmodule
+module w9(input logic clk, input logic [2:0] s, input logic [7:0] d, output logic [31:0] y); logic [31:0] h; assign h[7:0]=d; always_ff @(posedge clk) if (s!=0) h[s*8 +: 8]<=d+1; assign y=h; endmodule
+module w10(input logic clk, input logic [1:0] s, input logic [7:0] d, output logic [39:0] y); logic [7:0] h [0:4]; assign h[0]=d; always_ff @(posedge clk) h[s-1]<=d+1; assign y={h[4],h[3],h[2],h[1],h[0]}; endmodule

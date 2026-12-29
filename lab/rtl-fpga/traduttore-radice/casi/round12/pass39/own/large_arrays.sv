@@ -1,0 +1,3 @@
+module bl(input we, input [11:0] a, r, input [31:0] d, output [31:0] q); logic [31:0] m [4096]; always_latch if (we) m[a] = d; assign q = m[r]; endmodule
+module bw(input clk, input [63:0] we, input [63:0][5:0] a, input [31:0] d, input [11:0] r, output logic [31:0] q); logic [31:0] m [64][64]; always_ff @(posedge clk) begin for (int i=0;i<64;i++) if (we[i]) m[i][a[i]] <= d ^ i; q <= m[r[11:6]][r[5:0]]; end endmodule
+module bg(input clk, rst, en, input [63:0][7:0] a, b, input [11:0] r, output logic [31:0] q); logic signed [31:0] s [64][64]; always_ff @(posedge clk) begin for (int i=0;i<64;i++) for (int j=0;j<64;j++) if (rst) s[i][j] <= 0; else if (en) s[i][j] <= s[i][j] + $signed(a[i])*$signed(b[j]); q <= s[r[11:6]][r[5:0]]; end endmodule
