@@ -1,0 +1,1 @@
+module t(input [15:0] a, input signed [3:0] m, input [2:0] n, input c, output logic [15:0] y); logic v [15:0]; always_comb begin for (int j=0;j<16;j++) v[j] = 0; v[$signed({c,n})] = 1; end assign y = {v[0],v[15]}; endmodule

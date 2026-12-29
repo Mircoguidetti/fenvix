@@ -89,6 +89,7 @@ class Netlist:
         """fate: function that says what Verilator has made of the divisions, {place: word} (tree.divisions); it is called only if needed.
         junk: see Runner.junk. watch: adds outputs that show what registers and memories are worth at the end of a tick, also when a clock or a reset made inside is
         about to change them (Verilator has done it already, here it is the beginning of the next tick)"""
+        self.known_driven = {}
         self.known_reads = None; self.given, self.known_remarks, self.known_needs, self.known_same, self.kept_cones, self.ringed, self.known_plainest, self.known_flow, self.known_carried = clocks, None, None, None, {}, None, None, None, {}
         self.by_place = None; self.dropped, self.kept_clocks = set(), set()   # clocks that a translation did not need and that are ordinary inputs in the next one; those that have to be looked at as clocks all the same, though nothing comes from them (see emit)
         self.watch, self.general = watch, general   # general: the way that can do every circuit, but whose registers have no clock of their own
@@ -292,6 +293,8 @@ class Netlist:
         loose = self.undriven()
         if loose: out.append((f"a wire, or some of its bits, that nothing gives a value to: it is z, or x, for the standard, 0 for Verilator and here: {first(self.names[v] for v in loose)}", set()))
         twice = set().union(*(p.runner.rewritten for p in self.edge + self.comb if p.runner)); pulses = twice & self.starters() if twice else set()
+        again = set().union(*(p.runner.rewritten_later for p in self.edge if p.runner)); flashes = again & self.starters() if again else set()
+        if flashes: out.append((f"a signal that starts processes and that a process writes with <= more than once (`p <= 0; if (a) p <= 1;` and `always @(posedge p)`): for the standard it takes the values one after the other, and that may be one more edge; Verilator, and this circuit, see only the last one: {first(self.names[v] for v in flashes)}", set()))
         sooner = [(p, v) for p in self.comb if p.runner and p.node.get("keyword") != "cont_assign" for v in p.runner.writes.keys() & self.names.keys() if self.shape(v) and v in (p.runner.sooner if self.shape(v).dims else p.runner.reads)]
         waits = {x["loc"] for x in walk(self.tree.written()) if x["type"] == "ASSIGNDLY"} if self.comb else set()
         late = [(p, v) for p in self.comb for x in (walk(p.node) if waits else ()) if x["type"] == "ASSIGN" and x["loc"] in waits for v in self.tree.touches(x["lhsp"][0], "WR")]; woken = self.starters() if late else ()
@@ -626,7 +629,7 @@ class Netlist:
         for p in self.comb:
             for x in p.node.get("stmtsp", []) if p.node.get("keyword") == "cont_assign" else ():
                 a, b = (side(x.get(k)) for k in ("lhsp", "rhsp"))
-                if x["type"].startswith("ASSIGN") and a and b and above(a) != above(b) and self.tree.variables[max(a, b, key=lambda v: len(above(v)))][1].get("loc") in ports: sources[a] = b   # the port is the one of the module below
+                if x["type"].startswith("ASSIGN") and a and b and self.of_bits(a) and self.of_bits(b) and above(a) != above(b) and self.tree.variables[max(a, b, key=lambda v: len(above(v)))][1].get("loc") in ports: sources[a] = b   # the port is the one of the module below
         groups = {}
         for v in sources:
             path = [v]
@@ -727,8 +730,8 @@ class Netlist:
 
     def foreign(self, p, others=False):
         """others: only those of which it uses bits that another process writes. Otherwise the variables that process p writes and then reads, for Verilator only its own business (see written_first), of which it uses bits that belong to others, or to nobody. And those that
-        it reads as a whole when it has written only some of their bits: the pass `dfg` of Verilator 5.054 may read a copy of them that it never fills"""
-        g, end, seen, out = self.g, p.end, set(), set() if others else {*p.runner.partly}; mine = self.written_first(p) & {*end.now, *end.array_now} & self.written(p.node, "RD")
+        it reads as a whole when it has written only some of their bits: the pass `dfg` of Verilator 5.054 may read a copy of them that it never fills. When it has written all those that it reads (`rq[2] = a; y = rq[2][p]`), only if it writes them again later"""
+        g, end, seen, out = self.g, p.end, set(), set() if others else {*p.runner.partly, *(v for v, low, x in p.runner.read_parts if v not in p.end.now or self.g.extract(p.end.now[v], low, self.g.width(x)) != x)}; mine = self.written_first(p) & {*end.now, *end.array_now} & self.written(p.node, "RD")
         nodes = [g.extract(x, low, w) for v, x in end.now.items() for low, w in p.runner.writes.get(v, ())] + [y for log in end.array_now.values() for x in log for y in (x.cond, x.address, x.data)] if mine else []
         whole = {v: self.joined(p.runner.writes.get(v, ())) for v in mine}
         for i in {i for x in nodes for i in g.support(x, seen)}:
@@ -767,7 +770,7 @@ class Netlist:
     def lets_through(self, v):
         """True if something that latch v reads is written with = by a clocked process, and something that closes it with <= by a process that may start at the same time"""
         g, s = self.g, self.shape(v); kinds = lambda x, k: [p for p in self.owners.get(x, ()) if p.senses and p.runner and k in p.runner.kinds.get(x, ())]   # noqa: E731
-        states = lambda nodes: {g.nodes[i][3][0] for i in nodes if g.nodes[i][0] == "state"}; late = [p for x in states(self.closers(v)) for p in kinds(x, "<=")]   # noqa: E731
+        states = lambda nodes: {g.nodes[i][3][0] for i in nodes if g.nodes[i][0] in ("state", "memr")}; late = [p for x in states(self.closers(v)) for p in kinds(x, "<=")]   # noqa: E731
         return bool(late) and any(self.may_meet(p, q) for x in states(g.support(self.free.latch(v, 0, s.width * s.words()))) for p in kinds(x, "=") for q in late)
 
     def may_meet(self, p, q):
@@ -880,11 +883,20 @@ class Netlist:
         return x
 
     def places_of(self, n):
-        """(variable, first bit, how many) of what is on the left of a continuous assignment, from the start of the variable; all of the variable where the place is not a number"""
+        """(variable, first bit, how many) of what is on the left of a continuous assignment, from the start of the variable; all of the variable where the place is not a number; nothing for what is not made of bits (a struct that is not packed, a `real`)"""
+        if not all(map(self.of_bits, self.written(n))): return
         if n["type"] == "VARREF": s = self.shape(v := n["varScopep"]); yield v, 0, s.width * s.words()
         elif n["type"] in ("SEL", "ARRAYSEL") and (x := n["fromp"][0])["type"] == "VARREF" and (k := number(n["lsbp" if n["type"] == "SEL" else "bitp"][0])) is not None: w = self.tree.shape(n["dtypep"]); yield x["varScopep"], k * (1 if n["type"] == "SEL" else w.width), w.width * w.words()
         else:
             for v in self.written(n): yield v, 0, self.shape(v).width * self.shape(v).words()
+
+    def driven_bits(self, v, k):
+        """the bits of the element k of v that some process writes, as a mask. Not those that a process without a clock always makes the same number: Verilator writes them only once, at the beginning"""
+        if (v, k) not in self.known_driven:
+            w = self.shape(v).width; low, out = k * w, 0; still = lambda p, a, n: p in self.comb and p.end and v in p.end.now and self.g.value(self.g.extract(p.end.now[v], a, n)) is not None   # noqa: E731
+            for a, n in {x for p in self.edge + self.comb if p.runner for x in p.runner.writes.get(v, ()) if not still(p, *x)}: first, last = max(a, low), min(a + n, low + w); out |= (1 << last - low) - (1 << first - low) if first < last else 0
+            self.known_driven[v, k] = out
+        return self.known_driven[v, k]
 
     def start(self):
         """value of every variable after the `initial` blocks, which Verilator runs in the order of its tree; the `<=` come after all of them"""
@@ -1021,6 +1033,8 @@ class Netlist:
         """variables that a process may write (or read, with "RD"), without running it"""
         if (n["addr"], access) not in self.touched: self.touched[n["addr"], access] = self.tree.touches(n, access)
         return self.touched[n["addr"], access]
+
+    def of_bits(self, v): return self.tree.shape(self.tree.variables[v][1]["dtypep"]) is not None   # not a `real`, a string, a struct that is not packed
 
     def shape(self, v):
         s = self.tree.shape(self.tree.variables[v][1]["dtypep"])
@@ -2230,12 +2244,12 @@ class Netlist:
         has added: node}, what it is worth when nothing is left to finish"""
         if self.wide is None:
             g, ids = self.g, dict(self.ids); self.wide = f = copy(fnx); f.nodi, f.larghezze, f.uscite = dict(fnx.nodi), dict(fnx.larghezze), list(fnx.uscite); f._nomi_uscite = set(fnx._nomi_uscite)
-            lost = [*g.folded, *(g.nodes[i][::2] for i, never in g.nevers.items() if never and g.nodes[i][2]), *(n[::2] for i, n in enumerate(g.nodes) if n[0] in DECIDED - {"and", "or"} and i not in ids)]
-            for op, args in lost[::len(lost) // limit + 1]:
+            lost = [*((op, args, ()) for op, args in g.folded), *((op, args, numbers) for op, _, args, numbers in (g.nodes[i] for i, never in g.nevers.items() if never and g.width(i) == 1) if args), *((n[0], n[2], ()) for i, n in enumerate(g.nodes) if n[0] in DECIDED - {"and", "or"} and i not in ids)]
+            for op, args, numbers in lost[::len(lost) // limit + 1]:
                 try: parts = [self.free.resolve(a) for a in args]
                 except (Stop, Loop, RecursionError): continue
                 if all(g.value(a) is not None for a in parts): continue
-                x = g.make(op, 1, parts)
+                x = g.make(op, 1, parts, numbers)
                 if x not in ids and self.put(x, f, ids) is not None: f.uscita(f"asked~{x}", ids[x])
             self.levels = [(x, int(s.kind == "POS")) for s in self.senses.values() if s.level and (x := self.put(s.free, f, ids)) is not None]; self.rests = {}
             for i, r in self.added_ids.items():

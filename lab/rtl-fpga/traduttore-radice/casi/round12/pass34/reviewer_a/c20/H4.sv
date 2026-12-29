@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] a, b, input [7:0] d, output logic [7:0] q, p); logic [7:0] m [0:7]; wire [7:0] w = m[b] ^ 8'h5a; logic [7:0] x; always @(posedge clk) begin x = w; m[a] = d; q <= x + w; end assign p = w; endmodule

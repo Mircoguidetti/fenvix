@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [2:0] a, input logic [1:0] z, input logic d, input logic [15:0] w, output logic [15:0] y);  logic v [11:-4]; always_comb for (int i=-4;i<12;i++) v[i] = w[i+4]; assign y = v[$signed(a)]; endmodule

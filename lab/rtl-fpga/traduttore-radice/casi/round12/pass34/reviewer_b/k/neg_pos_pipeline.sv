@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [3:0] d, output reg [3:0] a, b, c); always @(posedge clk or posedge rst) if (rst) a <= 0; else a <= d; always @(negedge clk or posedge rst) if (rst) b <= 0; else b <= a; always @(posedge clk or posedge rst) if (rst) c <= 0; else c <= b + a; endmodule

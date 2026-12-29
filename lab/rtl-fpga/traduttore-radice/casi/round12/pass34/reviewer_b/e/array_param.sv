@@ -1,0 +1,1 @@
+module t #(parameter int T [4] = '{3, 5, -7, 11}, parameter logic [7:0] R [0:1][0:2] = '{'{1,2,3},'{4,5,6}})(input logic clk, input logic [1:0] i, input logic r, output logic signed [15:0] y, output logic [7:0] z); always_ff @(posedge clk) begin y <= T[i] * 3; z <= i < 3 ? R[r][i] : R[1][2]; end endmodule

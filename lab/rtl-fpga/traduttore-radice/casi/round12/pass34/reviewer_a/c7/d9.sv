@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] q, output logic [7:0] n); integer fd; initial fd = 0; always_ff @(posedge clk) begin $fdisplay(32'h80000002, "%d", n++); q <= n[3:0] ^ d; end endmodule

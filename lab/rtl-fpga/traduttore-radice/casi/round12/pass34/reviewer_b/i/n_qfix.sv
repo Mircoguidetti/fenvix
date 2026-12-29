@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:-8] a, b, input logic signed [3:0] k, output logic [7:-8] y, output logic f, output logic g); always_ff @(posedge clk) begin y <= a + b; f <= a[-1]; g <= a[k]; end endmodule

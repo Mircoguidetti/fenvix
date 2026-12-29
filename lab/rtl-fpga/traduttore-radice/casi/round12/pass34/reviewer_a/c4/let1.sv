@@ -1,0 +1,1 @@
+module t(input [7:0] a, b, output [7:0] y, output logic z); let mx(p, q) = p > q ? p : q; let av(p, q) = (p + q) >> 1; assign y = mx(a, b) - av(a, b); always_comb z = a inside {[8'd3:8'd9], 8'h80, [b:8'hff]}; endmodule

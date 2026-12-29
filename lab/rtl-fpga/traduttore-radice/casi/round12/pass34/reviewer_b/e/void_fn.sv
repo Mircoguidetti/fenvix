@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] a, output logic [7:0] y, z); logic [7:0] g; function automatic void st(input logic [7:0] v); g = v ^ 8'h55; if (v[0]) y = v; else y = g; endfunction always_comb begin st(a); z = g + 1; end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] d, input s, output logic [15:0] q); logic [15:0] m [2][2][2]; logic [2:0] p; always_ff @(posedge clk) begin p <= p + 1; m[p[2]][p[1]][p[0]] <= d; q <= m[s][p[0]][p[2]] ^ m[p[1]][s][1'b0]; end endmodule

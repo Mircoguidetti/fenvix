@@ -1,0 +1,1 @@
+primitive mx(o, s, a, b); output o; input s, a, b; table 0 1 ? : 1; 0 0 ? : 0; 1 ? 1 : 1; 1 ? 0 : 0; x 1 1 : 1; x 0 0 : 0; endtable endprimitive module t(input clk, s, a, b, output o); mx m(o, s, a, b); endmodule

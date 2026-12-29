@@ -120,6 +120,8 @@ class Runner:
         self.against = {}     # {where Verilator, and we with it, do not do what the standard says: places}: see standard.py
         self.spots = {}         # array -> the elements written with =, on any path; None: one that changes
         self.rewritten = set()   # variables written with = again after the same path had already written them
+        self.rewritten_later = set()   # the same bits, with <=
+        self.found, self.read_parts = {}, []   # found: the bits that has_written has found, for each node (first bit, value); read_parts: (variable, first bit, value) of those of a variable that is written only in part
         self.odd = set()      # forms where the C++ of Verilator may give another value: Netlist.notes
         self.logic = False    # it runs a combinational process
         self.leaving = {}     # `if` -> it has a jump out of itself
@@ -359,7 +361,9 @@ class Runner:
         elif var not in self.halfway and any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var], self.clean.setdefault(var, set()))):
             if self.settled and (x := self.settled(var, st.now[var])) is not None: st.now[var] = x
             else: self.halfway.add(var)
-        if self.logic and var in self.halfway and var not in self.partly and id(n) not in self.pieces and (var not in st.now or any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var]))): self.partly.add(var)
+        if self.logic and var in self.halfway and var not in self.partly and (var not in st.now or any(self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var for i in self.g.support(st.now[var]))):   # only some of its bits are written
+            if id(n) not in self.pieces: self.partly.add(var)
+            elif found := self.found.pop(id(n), None): self.read_parts.append((var, *found))
         return self.value(st, var)
 
     def seen(self, var):
@@ -456,8 +460,8 @@ class Runner:
         return i
 
     def select(self, n, st):
-        low = self.expr(n["lsbp"][0], st); (self.pieces.discard if self.g.value(low) is None else self.pieces.add)(id(n["fromp"][0]))   # the index of a loop is a constant too
-        g, w = self.g, n.get("widthConst") or self.width(n)
+        g, w = self.g, n.get("widthConst") or self.width(n); low = self.expr(n["lsbp"][0], st)
+        (self.pieces.add if g.value(low) is not None or self.has_written(n["fromp"][0], g.lowest(low), g.highest(low) + w, st) else self.pieces.discard)(id(n["fromp"][0]))   # the index of a loop is a constant too
         if self.settled and g.value(low) is not None and n["fromp"][0]["type"] == "VARREF" and (var := self.variable(n["fromp"][0])) in st.now: self.settle_part(st, var, g.value(low), w)
         a = self.expr(n["fromp"][0], st); wa = g.width(a); self.outside(n, low, st, "read")
         if not self.tree.folder: self.risks.append((n, "sel", low, w, wa, st.path))
@@ -469,6 +473,14 @@ class Runner:
         wide = g.concat([self.unknown(w), a]) if beyond else g.fit(a, max(w, wa))
         r = g.extract_at(wide, low, w)
         return g.mux(g.op("ult", 1, [low, g.const(wa, g.width(low))]), r, self.unknown(w)) if beyond and g.highest(low) > wa else r   # further on nothing of `a` is left
+
+    def has_written(self, n, low, end, st):
+        """the process has already written the bits of the variable n from `low` to `end`: `rq[2][p]`, when it has written only rq[2]"""
+        now = st.now.get(self.variable(n)) if n["type"] == "VARREF" else None; g = self.g
+        if now is None or not low < end <= g.width(now): return False
+        part = g.extract(now, low, end - low); found = not any(g.nodes[i][0] == "ref" and g.nodes[i][3][0] == self.variable(n) for i in g.support(part))
+        if found: self.found[id(n)] = (low, part)
+        return found
 
     def here(self, st):
         """the path of a process, with the conditions of the `?:`, `&&` and `||` that lead to the expression that is worked out: `i < 6 ? f[i] : 0`"""
@@ -708,6 +720,9 @@ class Runner:
             if not later and var in st.now: self.rewritten.add(var)
             if s.dims: raise Stop(f"{place(n)}: whole array {n['name']} written at once")
             old = (st.later if later else st.now).get(var)
+            if old is not None and later and (at is None or g.value(at) is not None):
+                first = g.value(at) if at is not None else 0; size = min(g.width(value), s.width - first)
+                if size > 0 and g.extract(old, first, size) != g.extract(self.before(var, later), first, size): self.rewritten_later.add(var)
             if old is None: old = self.before(var, later) if at is not None or not isinstance(var, Local) else value
             if at is None: new, known = value, True
             else: new, low, known = g.insert_at(old, value, at), g.value(at) or 0, g.value(at) is not None
@@ -746,7 +761,9 @@ class Runner:
                 if later: self.placed.add(var)
                 old = after(g, self.element(st, var, address), address, st.array_later.get(var, ())) if later else self.element(st, var, address)
                 value, position = g.insert_at(old, value, at), 0
-            else: position = 0 if at is None else g.value(at)
+            else:
+                position = 0 if at is None else g.value(at)
+                if at is not None and not inside and position + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector")
             if position < s.width: log[var] = log.get(var, NOTHING).add(Write(st.path, address, position, g.extract(value, 0, min(w if position else g.width(value), s.width - position))))
         else: raise Stop(f"{place(n)}: assignment to a {t}")
 

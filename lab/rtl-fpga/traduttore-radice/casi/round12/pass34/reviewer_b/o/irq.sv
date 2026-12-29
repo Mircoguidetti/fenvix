@@ -1,0 +1,2 @@
+module t(input logic clk, rst, input logic [7:0] irq, en, input logic [7:0][2:0] lvl, input logic [2:0] thr, input logic ack, output logic [2:0] id, l, output logic v); logic [7:0] p; always_ff @(posedge clk) if (rst) p <= 0; else p <= (p | irq) & ~(ack ? 8'd1 << id : 8'd0);
+ always_comb begin id = 0; l = thr; v = 0; for (int i=0;i<8;i++) if (p[i] && en[i] && lvl[i] > l) begin l = lvl[i]; id = i; v = 1; end end endmodule

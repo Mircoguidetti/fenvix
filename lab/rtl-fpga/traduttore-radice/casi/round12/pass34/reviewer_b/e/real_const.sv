@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); localparam real F = 3.7; localparam int G = F * 2; localparam [7:0] H = $rtoi(F); always_ff @(posedge clk) y <= a * G + H; endmodule

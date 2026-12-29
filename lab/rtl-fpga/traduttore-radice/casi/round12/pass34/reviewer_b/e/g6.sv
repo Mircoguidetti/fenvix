@@ -1,0 +1,1 @@
+module s(input logic [15:0] x, input logic signed [15:0] y, output logic [31:0] z); assign z = {x, y}; endmodule module t(input logic clk, input logic signed [7:0] a, input logic [7:0] b, output logic [31:0] z, z2, z3); s u(a, b, z); s u2(a + b, a - 8'sd1, z2); s u3(-a, {a}, z3); endmodule

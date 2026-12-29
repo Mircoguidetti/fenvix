@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] we, input [5:0] a, b, input [31:0] d, output logic [31:0] q, r); logic [3:0][7:0] m [64]; initial for (int i=0;i<64;i++) m[i] = i * 32'h01010101; always_ff @(posedge clk) begin for (int k=0;k<4;k++) if (we[k]) m[a][k] <= d[8*k+:8]; q <= m[a]; end assign r = m[b]; endmodule

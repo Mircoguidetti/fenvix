@@ -1,0 +1,1 @@
+module t(input [7:0] a, b, output logic [8:0] s); logic [8:0] c; always_comb begin c[0] = 0; for (int i=0;i<8;i++) begin s[i] = a[i]^b[i]^c[i]; c[i+1] = (a[i]&b[i])|(c[i]&(a[i]^b[i])); end s[8] = c[8]; end endmodule

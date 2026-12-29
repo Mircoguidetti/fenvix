@@ -1,0 +1,5 @@
+module t(input clk, input [3:0] a, b, output reg [7:0] q);
+wire [7:0] z;
+reg t=0; always @(posedge clk) begin t = 1; t <= a[0]; end
+always @(t or b) q = q + 1;
+endmodule

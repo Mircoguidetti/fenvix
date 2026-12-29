@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); always_ff @(posedge clk) begin {y[a[2:0] +: 4], y[{2'b10,b[2:0]}]} <= {b, d[0]}; end endmodule

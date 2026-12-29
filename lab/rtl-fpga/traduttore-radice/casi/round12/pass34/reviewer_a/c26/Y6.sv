@@ -1,0 +1,3 @@
+module t(input clk, input e, input [1:0] a, input [2:0] b, output [3:0] w);
+  reg [3:0][3:0] m; always_latch if (e) m[a][2:0] = b; assign w = m[a];
+endmodule

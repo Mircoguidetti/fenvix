@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] a, output logic [3:0] y); always_ff @(posedge clk) begin : o y <= 0; for (int i=0;i<4;i++) begin : in for (int j=0;j<2;j++) begin if (a[i*2+j]) disable in; end y <= y | (4'd1 << i); if (i == 3 && a[7]) disable o; y[i] <= 1; end end endmodule

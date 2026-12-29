@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] q, output o); always_ff @(posedge clk) casex (d) 4'b1xx0: q <= 1; 4'bx1x1: q <= q ^ 3; 4'b00zz: q <= 4; default: q <= 'x; endcase assign o = q === 4'd3; endmodule

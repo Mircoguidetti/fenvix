@@ -1,0 +1,1 @@
+module t(input clk, input [255:0] a, b, output logic [255:0] q, r, output logic e); always_ff @(posedge clk) begin if (b != 0) begin q <= a / b; r <= a % b; end e <= (a / (b | 1)) == 256'd77 && a % (b | 1) > 256'd99; end endmodule

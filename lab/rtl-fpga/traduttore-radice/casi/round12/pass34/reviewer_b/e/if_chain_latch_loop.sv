@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); logic q; always_latch if (a[0] && !clk) q = d[0]; else if (a[1] && !clk) q = ~q; assign y = q; endmodule

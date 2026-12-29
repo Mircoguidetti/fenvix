@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [2:0] off, input logic [63:0] d, output logic [31:0] y); always_comb begin y = 0; if (off == 0) y = d[0 +: 32]; else if (off == 1) y = d[8 +: 32]; else if (off == 5) y = d[40 +: 32]; else if (off == 7) y = d[56 +: 32]; end endmodule

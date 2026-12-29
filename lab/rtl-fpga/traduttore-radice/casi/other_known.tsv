@@ -578,3 +578,70 @@ round12/pass32/reviewer_a/b/b11.sv:t	race: `logic r = e;` with e a port that has
 round12/pass32/reviewer_a/h/h5.sv:t	Icarus: a wire that is always the same number never changes, and `always @(w)` never starts; for the standard it gets its value at the beginning, and that is a change
 round12/pass32/reviewer_c/a3/q1.sv:t	Icarus: a wire that is always the same number never changes, and `always @(w)` never starts; for the standard it gets its value at the beginning, and that is a change
 round12/run35/case_404650001.sv:case_404650001	race: a memory written on the edge where the latch that makes its address opens
+round12/pass33/reviewer_a/ica/z2.sv:t	Icarus: $countones of a comparison between more than one bit counts bits that are not there (0 >= 0 gives 10)
+round12/pass33/reviewer_a/ica/1055.sv:t	Icarus: in a `case` with a number without a sign the other expressions keep their sign (12.5.1: one without a sign makes all of them so)
+round12/pass32/reviewer_c/a3/q16wide.sv:t	Icarus: a wire that is always the same number never changes, and `always @(w)` never starts; for the standard it gets its value at the beginning, and that is a change
+round12/pass12/reviewer_b/findings/fz_g3/c_520000156.sv:c_520000156	race: a latch whose value and whose opening come from the same signal: in one instant the standard lets each simulator choose what comes first
+round12/pass33/reviewer_a/s3/c21.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/i/q_regp_chg.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_a/ica/1073.sv:t	Icarus: in a `case` with a number without a sign the other expressions keep their sign (12.5.1: one without a sign makes all of them so)
+round12/pass33/reviewer_a/ica/1078.sv:t	Icarus: $countones of a comparison, or of a function, counts bits that are not there
+round12/pass33/reviewer_a/ica/1086.sv:t	Icarus: $countones of a comparison, or of a function, counts bits that are not there
+round12/pass33/reviewer_a/s2/b2.sv:t	Icarus: a field of a packed struct inside another one
+round12/pass33/reviewer_a/s4/d11.sv:t	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
+round12/pass33/reviewer_a/s4/d13.sv:t	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
+round12/pass33/reviewer_a/s6/f15.sv:t	race: more signals that change in the same instant; the standard lets each simulator look at them one after the other
+round12/pass33/reviewer_b/a05_gate.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_b/c01.sv:t	Icarus: a field of a packed struct inside another one
+round12/pass33/reviewer_c/b/num_and_fn.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/b/num_and_if.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/b/num_and_init.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/b/num_and_mem.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/b/num_and_task.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/b/numhier_and_fn.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/b/numhier_and_init.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/b/numif_and_fn.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/b/numif_and_init.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/c/st_and3_arst.sv:t	Icarus: a wire made of more than one operation is worked out piece by piece, and passes through a value that it never has when all the bits of its inputs change together
+round12/pass33/reviewer_c/c/st_and3_neg.sv:t	Icarus: a wire made of more than one operation is worked out piece by piece, and passes through a value that it never has when all the bits of its inputs change together
+round12/pass33/reviewer_c/c/st_sharedreg_arst.sv:t	Icarus: a wire made of more than one operation is worked out piece by piece, and passes through a value that it never has when all the bits of its inputs change together
+round12/pass33/reviewer_c/c/st_sharedreg_neg.sv:t	Icarus: a wire made of more than one operation is worked out piece by piece, and passes through a value that it never has when all the bits of its inputs change together
+round12/pass33/reviewer_c/i/q_case_ars.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/i/q_comb_ars.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/i/q_orp_ars.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/i/q_regp_both.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/i/q_regp_chgv.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/i/q_regp_neg.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/i/q_xorx_ars.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/k/again_u.sv:t	x: an index that has been divided by zero is x, and nothing is written; 0 for Verilator and here
+round12/pass33/reviewer_c/q/e_xor_ini.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/reviewer_c/q/e_xor_ini2.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/run36/quiet/e7.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/run36/quiet/e8.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass33/run36/quiet/e10.sv:t	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass34/reviewer_a/c10/clkgen.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass34/reviewer_a/c10/latpipe.sv:t	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass34/reviewer_a/c10/rstsync.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass34/reviewer_a/c20/H11.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass34/reviewer_a/c4/rip.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass34/reviewer_b/d/ripple.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass34/reviewer_b/d/rstsync.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass34/reviewer_b/e/g6.sv:t	Icarus: what is connected to a port is not made as wide as the port before it is worked out
+round12/pass34/reviewer_b/i/neg3cast.sv:t	Icarus: an index without a sign is taken for one less than 0, in a vector that begins below 0
+round12/pass34/reviewer_b/i/neg3var.sv:t	Icarus: an index without a sign is taken for one less than 0, in a vector that begins below 0
+round12/pass34/reviewer_c/con/cb2.sv:t	`{x[a], x[b]} = ` with a = b, or `{i, x[i]} = `: the standard does not say which piece is written first
+round12/pass34/reviewer_c/con/cb3.sv:t	`{x[a], x[b]} = ` with a = b, or `{i, x[i]} = `: the standard does not say which piece is written first
+round12/pass34/reviewer_c/con/cb4.sv:t	`{x[a], x[b]} = ` with a = b, or `{i, x[i]} = `: the standard does not say which piece is written first
+round12/pass34/reviewer_c/con/cb5.sv:t	`{x[a], x[b]} = ` with a = b, or `{i, x[i]} = `: the standard does not say which piece is written first
+round12/pass34/reviewer_c/con/cb6.sv:t	`{x[a], x[b]} = ` with a = b, or `{i, x[i]} = `: the standard does not say which piece is written first
+round12/pass34/reviewer_c/con/cl5.sv:t	`{x[a], x[b]} = ` with a = b, or `{i, x[i]} = `: the standard does not say which piece is written first
+round12/pass34/reviewer_c/con/cl6.sv:t	`{x[a], x[b]} = ` with a = b, or `{i, x[i]} = `: the standard does not say which piece is written first
+round12/pass34/reviewer_c/con/concb.sv:t	`{x[a], x[b]} = ` with a = b, or `{i, x[i]} = `: the standard does not say which piece is written first
+round12/pass34/reviewer_c/con/concl.sv:t	`{x[a], x[b]} = ` with a = b, or `{i, x[i]} = `: the standard does not say which piece is written first
+round12/pass34/reviewer_c/con/cx.sv:t	`{x[a], x[b]} = ` with a = b, or `{i, x[i]} = `: the standard does not say which piece is written first
+round12/pass34/reviewer_c/ex/concb.sv:t	`{x[a], x[b]} = ` with a = b, or `{i, x[i]} = `: the standard does not say which piece is written first
+round12/pass34/reviewer_c/ex/concl.sv:t	`{x[a], x[b]} = ` with a = b, or `{i, x[i]} = `: the standard does not say which piece is written first
+round12/pass34/reviewer_c/gx/g145.sv:t	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass34/reviewer_c/sl/cat_inc.sv:t	race: more signals that change in the same instant; the standard lets each simulator look at them one after the other
+round12/pass34/reviewer_c/start/sq_edg_c.sv:t	Icarus: a wire made of more than one operation is worked out piece by piece, and passes through a value that it never has when all the bits of its inputs change together
+round12/pass33/own/ic.sv:t	Icarus: $countones of some bits of a vector counts bits that are not there (2 bits give 4)

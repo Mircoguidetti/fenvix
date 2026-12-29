@@ -1,0 +1,1 @@
+module t(input clk, rst_n, req, gnt, input [3:0] d, output logic [3:0] q); always_ff @(posedge clk) begin q <= d; a: assert #0 (q != 3); if (req) b: assert final (d != 5); end always_comb assert (!(req & gnt)) else $error("x"); endmodule

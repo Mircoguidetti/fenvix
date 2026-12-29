@@ -37,7 +37,7 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == scale ]]; then python3 -I "$RADICE/front/scale.py" "$1/$2" 2 || esito=1; continue; fi
   if [[ "$elenco" == unseen ]]; then python3 -I "$RADICE/front/unseen.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi   # "unseen COUNT SEED"
   if [[ "$elenco" == mutants ]]; then python3 -I "$RADICE/front/mutants.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
-  if [[ "$elenco" == variants ]]; then python3 -I "$RADICE/front/variants.py" "$1/$2" 4 || esito=1; continue; fi
+  if [[ "$elenco" == variants ]]; then python3 -I "$RADICE/front/variants.py" "$1/$2" 4 ${modo:+"$modo" "$quanti" "$seme"} || esito=1; continue; fi   # "variants" or "variants memory COUNT SEED"
   if [[ "$elenco" == standard ]]; then python3 -I "$RADICE/front/standard_check.py" "$modo" "$(( quanti + $1 * seme ))" "$(( quanti + $1 * seme + seme - 1 ))" || esito=1; continue; fi
   if [[ "$elenco" == table ]]; then python3 -I "$RADICE/front/table.py" "$1/$2" 4 $([[ "$modo" == copies ]] && echo -copies) || esito=1; continue; fi   # "table copies": the lines with a number, in two copies of a module
   if [[ "$elenco" == value ]]; then [[ "$modo" == constants ]] && export EXTRA=1 || unset EXTRA; J=4 python3 -I "$RADICE/front/by_value/$modo.py" "$(( quanti + $1 * seme ))" "$(( quanti + $1 * seme + seme ))" || esito=1; continue; fi

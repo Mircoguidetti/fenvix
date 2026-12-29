@@ -1,0 +1,1 @@
+module t(input logic clk, rst, input logic signed [3:0] x, output logic [15:0] y); logic [3:0] h [-10:10]; always_ff @(posedge clk) if (rst) foreach (h[i]) h[i] <= 0; else h[x] <= h[x] + 1; assign y = {h[-8], h[-1], h[0], h[7]}; endmodule

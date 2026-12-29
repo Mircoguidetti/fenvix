@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] a, b, input [7:0] d, output logic [7:0] q, r); logic [7:0] m [0:3]; always @(posedge clk) m[a] <= d; logic [7:0] l; always_latch if (m[b][0]) l = m[a]; assign q = l; always_ff @(negedge m[b][1]) r <= l; endmodule

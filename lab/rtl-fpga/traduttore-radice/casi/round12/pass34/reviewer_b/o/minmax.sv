@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0][7:0] d, output logic [7:0] mx, mn, output logic [2:0] ix, in); always_ff @(posedge clk) begin automatic logic [7:0] a = 0, b = 255; for (int i=0;i<8;i++) begin if (d[i] > a) begin a = d[i]; ix <= i; end if (d[i] <= b) begin b = d[i]; in <= i; end end mx <= a; mn <= b; end endmodule

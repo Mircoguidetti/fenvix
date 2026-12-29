@@ -1,0 +1,1 @@
+module t(input logic clk_i, input logic rst_ni, input logic [1:0][3:0] d_i [2], output logic [1:0][3:0] q_o [2]); always_ff @(posedge clk_i or negedge rst_ni) if (!rst_ni) q_o <= '{default: '0}; else q_o <= d_i; endmodule

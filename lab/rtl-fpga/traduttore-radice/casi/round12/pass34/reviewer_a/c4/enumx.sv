@@ -1,0 +1,1 @@
+module t(input clk, rst, input [1:0] s, output logic [3:0] y, output logic l); typedef enum logic [3:0] {A=1, B=4, C=9, D=12} e_t; e_t e; always_ff @(posedge clk) if (rst) e <= e.first; else case (s) 0: e <= e.next; 1: e <= e.prev(); 2: e <= e_t'(4'd9); 3: e <= e.last; endcase assign y = e, l = e == e.last(); endmodule

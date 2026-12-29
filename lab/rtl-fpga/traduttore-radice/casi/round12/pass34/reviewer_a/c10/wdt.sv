@@ -1,0 +1,1 @@
+module t(input clk, por_n, kick, output logic sys_n, output logic [3:0] n); logic [3:0] w; wire r = por_n & sys_n; always_ff @(posedge clk or negedge por_n) if (!por_n) begin w <= 0; sys_n <= 1; end else if (kick) w <= 0; else begin w <= w + 1; sys_n <= w != 4'd12; end always_ff @(posedge clk or negedge r) if (!r) n <= 0; else n <= n + 1; endmodule

@@ -1,0 +1,1 @@
+module t(input logic clk, input byte a, input shortint b, input bit [3:0] c, output longint y, output int z, output byte unsigned u); always_ff @(posedge clk) begin y <= a * b * longint'(c) - 64'sd1; z <= a / 8'sd3 + b % 7; u <= a; end endmodule

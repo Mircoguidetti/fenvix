@@ -1,0 +1,1 @@
+module t(input clk, rst, input [3:0] d, output logic [3:0] q, output o); logic [1:0] p, n; always_ff @(posedge clk) if (rst) p <= 0; else p <= p == 2 ? 0 : p + 1; always_ff @(negedge clk) n <= p; assign o = p[1] | n[1]; always_ff @(posedge o) q <= q + d; endmodule

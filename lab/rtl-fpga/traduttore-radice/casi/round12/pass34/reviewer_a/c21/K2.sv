@@ -1,0 +1,1 @@
+module t(input clk, we, input [39:0] a, input [7:0] d, output logic [7:0] q); logic [7:0] m [0:99]; always_ff @(posedge clk) begin if (we && a < 100) m[a] <= d; q <= a < 100 ? m[a] : 8'd1; end endmodule

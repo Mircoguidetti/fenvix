@@ -1,0 +1,1 @@
+module t(input clk, we, input [9:0] wa, ra, input [31:0] d, output logic [31:0] q, output logic eq); logic [31:0] m [0:767]; always_ff @(posedge clk) begin if (we) m[wa] <= d; q <= m[ra]; eq <= m[ra] == m[wa] + 32'd12345; end endmodule

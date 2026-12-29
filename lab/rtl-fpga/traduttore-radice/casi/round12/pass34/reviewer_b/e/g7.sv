@@ -1,0 +1,1 @@
+module t(input logic clk, input logic signed [7:0] a, output logic [15:0] y, z, w); function automatic logic signed [15:0] f(input logic [15:0] x); return $signed(x) >>> 1; endfunction assign y = f(a); assign z = a >>> 1; assign w = 16'(a) >>> 1; endmodule

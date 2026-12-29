@@ -1,0 +1,1 @@
+module t(input clk, input [15:0] d, output logic y); logic [15:0] a, b, c, e; always_ff @(posedge clk) begin a <= d; b <= a * a; c <= b + a; e <= c ^ 16'h1234; if (e == 16'hBEEF) y <= ~y; end endmodule

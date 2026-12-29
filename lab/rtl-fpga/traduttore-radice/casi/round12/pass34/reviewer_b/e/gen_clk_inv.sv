@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); wire nc = ~clk; logic [7:0] r; always_ff @(posedge nc) r <= d; always_ff @(posedge clk) y <= r; endmodule

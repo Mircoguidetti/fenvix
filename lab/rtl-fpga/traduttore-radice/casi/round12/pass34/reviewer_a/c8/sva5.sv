@@ -1,0 +1,1 @@
+module t(input clk, rst_n, req, gnt, input [3:0] d, output logic [3:0] q); sequence s; req ##1 gnt; endsequence a1: assert property (@(posedge clk) disable iff (!rst_n) s |=> !req); always_ff @(posedge clk or negedge rst_n) if (!rst_n) q <= 0; else q <= d; endmodule

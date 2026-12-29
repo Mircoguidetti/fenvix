@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] q, output logic [7:0] n); function int f(input int k, output logic [7:0] o); o = 8'(k)+1; return k; endfunction always_ff @(posedge clk) begin $display("%d", f(int'(d), n)); q <= n[3:0] ^ d; end endmodule

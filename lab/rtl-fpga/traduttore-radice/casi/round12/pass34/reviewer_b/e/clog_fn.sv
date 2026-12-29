@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); function automatic int cl(input int v); for (cl = 0; v > 1; cl++) v = (v + 1) >> 1; endfunction logic [cl(17)-1:0] z; always_ff @(posedge clk) begin z <= d; y <= z + $clog2(17) + $bits(z); end endmodule

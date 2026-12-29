@@ -1,0 +1,1 @@
+module t(input logic [7:0][7:0] v, input logic [7:0][2:0] p, output logic [7:0] g); logic [7:0][7:0] rq; for (genvar j=0;j<8;j++) begin : o always_comb begin for (int i=0;i<8;i++) rq[j][i] = ~v[j][i]; g[j] = 0; for (int k=0;k<8;k++) begin automatic int i = (p[j] + k) % 8; if (rq[j][i]) g[j] = k; end end end endmodule

@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); logic [7:0] u, w; always_comb u = w + a; always_comb w = d ^ b; always @* y = u << s[1:0]; endmodule

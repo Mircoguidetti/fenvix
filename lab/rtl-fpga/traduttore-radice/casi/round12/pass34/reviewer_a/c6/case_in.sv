@@ -1,0 +1,1 @@
+module t(input [7:0] a, input signed [7:0] b, output logic [2:0] y, z); always_comb begin case (a) inside [0:9], 8'b1?1?_0000: y = 1; 8'h2?: y = 2; [8'hf0:$]: y = 3; default: y = 0; endcase case (b) inside [-5:5]: z = 1; [-128:-100]: z = 2; default: z = 0; endcase end endmodule

@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, output logic [3:0] y); logic [3:0] w; module inner(input logic [3:0] i, output logic [3:0] o); assign o = i ^ 4'h9; endmodule inner n(.i(a), .o(w)); always_ff @(posedge clk) y <= w; endmodule

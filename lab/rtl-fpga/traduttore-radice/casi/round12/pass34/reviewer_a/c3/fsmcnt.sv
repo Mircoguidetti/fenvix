@@ -1,0 +1,1 @@
+module t(input clk, rst, input s, output logic o); typedef enum {A,B,C,D} e; e st; logic [15:0] w; always_ff @(posedge clk) if (rst) begin st <= A; w <= 0; end else case (st) A: if (s) st <= B; B: begin w <= w + 1; if (w >= 16'd50000) st <= C; end C: begin w <= w - 16'd3; if (w[15:4] == 0) st <= D; end D: st <= A; endcase assign o = st == D; endmodule

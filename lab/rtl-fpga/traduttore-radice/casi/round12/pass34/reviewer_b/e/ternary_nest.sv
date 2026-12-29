@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); always_ff @(posedge clk) y <= a > b ? s > 0 ? d : -d : a == b ? 32'(s) : {s,s}; endmodule

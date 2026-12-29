@@ -1,0 +1,3 @@
+
+module pe(input clk, rst, input signed [7:0] a, b, output logic signed [7:0] ao, bo, output logic signed [23:0] s); always_ff @(posedge clk) if (rst) begin ao <= 0; bo <= 0; s <= 0; end else begin ao <= a; bo <= b; s <= s + a * b; end endmodule
+module t(input clk, rst, input signed [7:0] a [8], b [8], input [2:0] i, j, output signed [23:0] o); wire signed [7:0] h [8][9], v [9][8]; wire signed [23:0] s [8][8]; for (genvar r=0;r<8;r++) begin : R assign h[r][0] = a[r]; assign v[0][r] = b[r]; for (genvar c=0;c<8;c++) begin : C pe p(.clk, .rst, .a(h[r][c]), .b(v[r][c]), .ao(h[r][c+1]), .bo(v[r+1][c]), .s(s[r][c])); end end assign o = s[i][j]; endmodule

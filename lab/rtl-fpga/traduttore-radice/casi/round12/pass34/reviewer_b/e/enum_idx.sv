@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); typedef enum logic [1:0] {R0,R1,R2=3} e; logic [7:0] q [0:3]; always_ff @(posedge clk) begin q[R2] <= d; q[e'(a[1:0])] <= b; y <= {q[R0],q[R1],q[2],q[R2]}; end endmodule

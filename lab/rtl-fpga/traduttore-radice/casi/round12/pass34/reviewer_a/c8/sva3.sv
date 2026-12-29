@@ -1,0 +1,1 @@
+module t(input clk, rst, req, gnt, input [3:0] d, output logic [3:0] q); a1: assert property (@(posedge clk) disable iff (rst) req |-> ##2 gnt) else $error("no"); a2: assert property (@(posedge clk) $rose(req) |-> $stable(d)); c1: cover property (@(posedge clk) req ##1 gnt); always_ff @(posedge clk) q <= d; endmodule

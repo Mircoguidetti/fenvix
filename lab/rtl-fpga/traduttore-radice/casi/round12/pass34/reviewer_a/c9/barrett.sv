@@ -1,0 +1,1 @@
+module t(input clk, input [31:0] a, b, output logic [31:0] y); localparam [31:0] Q = 32'd4293918721; logic [63:0] p, r, u; logic [31:0] t2; always_ff @(posedge clk) begin p <= a * 64'(b); u <= 64'((128'(p) * 128'd18446744078004518913) >> 64); r <= p; t2 <= 32'(r - u * Q); y <= t2 >= Q ? t2 - Q : t2; end endmodule

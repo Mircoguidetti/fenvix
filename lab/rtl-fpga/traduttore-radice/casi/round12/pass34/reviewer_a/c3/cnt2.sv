@@ -1,0 +1,1 @@
+module t(input clk, rst, input d, output logic q, output logic [3:0] z); logic [25:0] c; logic [3:0] n; always_ff @(posedge clk) c <= c + 1; wire ck = c[25]; always_ff @(posedge ck or posedge rst) if (rst) n <= 0; else n <= n + 1; always_ff @(negedge ck) q <= d; assign z = n; endmodule

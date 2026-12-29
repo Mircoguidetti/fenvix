@@ -1,0 +1,3 @@
+module t(input logic clk, input logic signed [15:0] a, b, output logic signed [15:0] y, z);
+ always_ff @(posedge clk) begin y <= a / b; z <= a % b; end
+endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] i, input signed [3:0] m, input [7:0] a, input signed [2:0] n, input d, output logic [15:0] y); logic [0:5][1:0] v; assign y = v; always_ff @(posedge clk) v[$signed(a[2:0])] <= a[1:0]; endmodule

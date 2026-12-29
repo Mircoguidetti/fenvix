@@ -1,0 +1,1 @@
+module t(input clk, we, input [17:0] a, b, input [63:0] d, output logic [63:0] q, output logic h); logic [63:0] m [0:262143]; logic [63:0] t2; always_ff @(posedge clk) begin if (we) m[a] <= d; t2 <= m[b]; q <= t2; h <= t2 == 64'hdeadbeefcafef00d; end endmodule

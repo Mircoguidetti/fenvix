@@ -1,0 +1,1 @@
+module t(input clk, rst, input d, output logic q); logic [19:0] c; always_ff @(posedge clk) if (rst) c <= 0; else c <= c + 1; wire tick = c == 20'd999_999; always_ff @(posedge clk) if (tick) q <= d; endmodule

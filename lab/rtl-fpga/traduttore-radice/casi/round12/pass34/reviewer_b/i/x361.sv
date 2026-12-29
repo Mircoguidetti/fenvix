@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [2:0] a, input logic [3:0] d, output logic [31:0] y); logic [3:0] v [3:-4]; initial for (int i=-4;i<=3;i++) v[i] = 0; always @(posedge clk) v[$signed(2'(a))] <= d; assign y = {v[3],v[2],v[1],v[0],v[-1],v[-2],v[-3],v[-4]}; endmodule

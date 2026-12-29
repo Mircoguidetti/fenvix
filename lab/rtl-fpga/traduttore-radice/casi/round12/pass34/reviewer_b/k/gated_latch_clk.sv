@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] e, input [3:0] d, output reg [3:0] q0, q1); reg [1:0] l; always @(clk or e) if (!clk) l <= e[1:0]; wire [1:0] g = {2{clk}} & l; always @(posedge g[0]) q0 <= d; always @(posedge g[1]) q1 <= q0; endmodule

@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [15:0] a, b, output logic y, output logic [7:0] n); logic [3:0] e; for (genvar i=0;i<4;i++) assign e[i] = a[4*i+:4] == b[4*i+:4]; assign y = &e; always_ff @(posedge clk) if (y) n <= n + 1; endmodule

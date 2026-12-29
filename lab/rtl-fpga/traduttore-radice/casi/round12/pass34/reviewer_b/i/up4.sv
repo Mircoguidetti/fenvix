@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [15:0] y); logic [4:19] v = 0; always_ff @(posedge clk) v[a] <= d[0]; assign y = v; endmodule

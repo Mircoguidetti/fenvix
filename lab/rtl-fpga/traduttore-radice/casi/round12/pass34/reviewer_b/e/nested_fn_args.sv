@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); function automatic logic [7:0] f(input logic [7:0] x, input logic [3:0] n = 4); return n == 0 ? x : x ^ (8'h1 << n); endfunction always_ff @(posedge clk) y <= f(f(d, .n(a)), 0) + f(d); endmodule

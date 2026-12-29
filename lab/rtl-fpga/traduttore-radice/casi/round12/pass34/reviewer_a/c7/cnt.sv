@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] q, output logic [7:0] n); int k; always_ff @(posedge clk) begin k = $countbits(d, '1, 1'bx); q <= 4'(k) + 4'($countbits(d,'0)); n <= $isunknown(d) ? 3 : n + $onehot0(d); end endmodule

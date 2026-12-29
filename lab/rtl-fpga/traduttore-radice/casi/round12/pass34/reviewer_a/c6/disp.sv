@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] q); int n; function int f(); n++; return n; endfunction always_ff @(posedge clk) begin if (d == 15) $display("%d", f()); q <= q + d + n[0]; end endmodule

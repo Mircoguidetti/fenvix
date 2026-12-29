@@ -1,0 +1,1 @@
+module sub #(parameter K=1)(input logic clk, input logic [3:0] a, input logic e, output logic [3:0] q); always_ff @(posedge clk) if (e) q <= a + K; endmodule module t(input logic clk, input logic [15:0] a, input logic [3:0] e, input logic g, output logic [15:0] q, output logic [1:0][3:0] z); sub u[3:0](.clk(clk), .a(a), .e(e), .q(q)); sub #(3) v[0:1](clk, a[3:0], g, z); endmodule

@@ -790,8 +790,10 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
                 else: new[v] = [old[v][j] if (v, j) in held or v not in net.memory_ids and (v, j) not in net.live or r.random() < (0 if leaf[j] in scene and v not in net.memory_ids else 0.2) else chosen_value(r, w, ref.aims.alone.get(leaf[j]), ref.numbers, scene.get(leaf[j]) if v not in net.memory_ids or r.random() < 0.7 else None) for j in range(words)]
             new = {v: list(words) for v, words in new.items()}
             for where, value in exact.items():
-                if where[0] in new and where not in held: new[where[0]][where[1]] = value
-            ref.write_state(new); new = ref.read_state()
+                if where[0] in new and where not in held: bits = net.driven_bits(where[0], where[1]); new[where[0]][where[1]] = value & bits | old[where[0]][where[1]] & ~bits   # a bit that nobody writes never changes
+            asked = new; ref.write_state(asked); new = ref.read_state()
+            if exact and any(new[v][j] != old[v][j] for v in new if v not in net.memory_ids for j in range(len(new[v])) if (v, j) not in net.state_ids and (v, j) not in net.views):
+                ref.write_state({v: old[v] if v in net.latches or v not in net.memory_ids and not any((v, j) in net.state_ids for j in range(len(x))) else x for v, x in asked.items()}); new = ref.read_state()   # something that never changes has changed: a latch had a value that it cannot have, and a clock made of it has moved
             for side in (ours, second) if second else (ours,): side.align(new)
         for u in range(last + 1, t):
             if edges(ref.clocks, u) & used: out.append((k, "clock", f"tick {u}", 0, 1)); return out

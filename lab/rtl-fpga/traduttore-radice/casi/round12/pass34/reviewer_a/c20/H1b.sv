@@ -1,0 +1,1 @@
+module t(input clk, input d, output o, output logic [1:0] q); logic x [0:1]; logic n; always_ff @(posedge clk) n <= ~n; assign x[0] = n; always_latch if (x[0]) x[1] = d ^ q[0]; assign o = x[1]; always_ff @(posedge clk) q <= {q[0], x[1]}; endmodule

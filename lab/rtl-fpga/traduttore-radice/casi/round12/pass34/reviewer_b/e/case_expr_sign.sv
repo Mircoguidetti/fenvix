@@ -1,0 +1,1 @@
+module t(input logic clk, input logic signed [3:0] a, input logic [5:0] b, output logic [3:0] y, z); always_ff @(posedge clk) begin case (a) 6'sd60, -3: y <= 1; -6'sd4: y <= 2; b: y <= 3; default: y <= 4; endcase z <= (a == 6'd62) + (a < b); end endmodule

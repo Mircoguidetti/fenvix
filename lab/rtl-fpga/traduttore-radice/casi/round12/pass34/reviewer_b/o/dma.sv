@@ -1,0 +1,2 @@
+module t(input logic clk, rst, input logic [31:0] addr, wd, input logic we, input logic done, err, input logic [15:0] n, output logic [31:0] src, len, st);
+ always_ff @(posedge clk) if (rst) begin src <= 0; len <= 0; st <= 0; end else begin if (we && addr == 32'h4000_0000) src <= wd; else if (st[0] && done) src <= src + n; if (we && addr == 32'h4000_0004) len <= wd; else if (st[0] && done) len <= len > n ? len - n : 0; if (we && addr == 32'h4000_0008) st <= st & ~wd; else if (err) st[1] <= 1; else if (st[0] && done && len <= n) st <= 32'h4; end endmodule

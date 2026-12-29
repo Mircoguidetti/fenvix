@@ -1,0 +1,1 @@
+module t(input logic clk, input logic signed [7:0] a, input logic [7:0] b, input logic c, output logic signed [15:0] y, z, w, v, u); assign y = c ? a : 8'sd1; assign z = c ? a : 8'd1; assign w = a + $signed(b); assign v = a * $signed({1'b0, b}); assign u = $signed(a[7:0]); endmodule

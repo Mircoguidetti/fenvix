@@ -2,6 +2,9 @@
 same value for random leaves.
 
   python3 -I test_graph.py [COUNT] [SEED]"""
+import ast
+import collections
+import glob
 import os
 import random
 import sys
@@ -76,8 +79,19 @@ class Pair:
         return plain, g.insert_at(old[1], new[1], low[1])
 
 
+def twice():
+    """names that a module of this folder gives twice at its first level: the second hides the first, and a note comes out with the text of another"""
+    out = []
+    for path in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "*.py"))):
+        with open(path) as h: body = ast.parse(h.read()).body
+        names = [n.name for n in body if isinstance(n, (ast.FunctionDef, ast.ClassDef))] + [t.id for n in body if isinstance(n, ast.Assign) for t in n.targets if isinstance(t, ast.Name)]
+        out += [f"{os.path.basename(path)}: {name}" for name, k in collections.Counter(names).items() if k > 1]
+    return out
+
+
 def main(a):
     count, seed = int(a[0]) if a else 2000, int(a[1]) if len(a) > 1 else 1; steps = wrong = 0
+    for x in twice(): wrong += 1; print("WRONG name given twice", x)
     for s in range(seed, seed + count):
         r = random.Random(s); g = graph.Graph(); p = Pair(g, r)
         for _ in range(25): p.pool.append(p.step())

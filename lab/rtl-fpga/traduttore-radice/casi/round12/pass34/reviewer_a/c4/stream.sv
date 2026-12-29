@@ -1,0 +1,1 @@
+module t(input [31:0] a, input [2:0] n, output [31:0] b, c, output [31:0] d, output [7:0] p); assign b = {<<8{a}}; assign c = {<<{a}}; assign d = {<<4{a[15:0], a[31:16]}}; assign p = {<<2{a[9:2]}}; endmodule

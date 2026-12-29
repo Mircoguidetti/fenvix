@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); always_ff @(posedge clk) y <= 32'(signed'({a,b})) + 6'(s) + unsigned'(s) + 5'(signed'(a)); endmodule

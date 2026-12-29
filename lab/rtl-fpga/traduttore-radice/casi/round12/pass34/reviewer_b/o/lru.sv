@@ -1,0 +1,1 @@
+module t(input logic clk, rst, input logic [3:0] v, input logic [3:0][7:0] age, output logic [1:0] w); always_comb begin automatic logic [7:0] o = 0; w = 0; for (int i=0;i<4;i++) if (!v[i]) begin w = i; o = 8'hff; end else if (age[i] > o) begin o = age[i]; w = i; end end endmodule

@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [1:0] a, output logic [31:0] y, output logic [7:0] c); localparam [8*4-1:0] S = "WXYZ"; always_ff @(posedge clk) begin y <= a[0] ? "AB" : "abcde"; c <= S[8*a +: 8]; end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input d, output reg q, output reg [3:0] n); initial begin q = 0; n = 0; end always @(posedge clk or posedge q) if (q) q <= 0; else q <= d; always @(posedge q) n <= n + 1; endmodule

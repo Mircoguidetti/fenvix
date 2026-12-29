@@ -1,0 +1,1 @@
+module t(input clk, wa, input [2:0] aa, ab, input [7:0] da, output logic [7:0] qa, qb); logic [7:0] m [8]; logic [2:0] r; always @(posedge clk) begin if (wa) m[aa] = da; qa = m[aa]; r <= ab; end assign qb = m[r]; endmodule

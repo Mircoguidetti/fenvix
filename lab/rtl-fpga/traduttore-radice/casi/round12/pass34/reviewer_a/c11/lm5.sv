@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] q, output logic en); logic [3:0] x; always @(posedge clk) x = d; always @(posedge clk) en <= !en; logic [3:0] p; always_latch if (en) p = x; always_latch if (en | d[0]) q = p; endmodule

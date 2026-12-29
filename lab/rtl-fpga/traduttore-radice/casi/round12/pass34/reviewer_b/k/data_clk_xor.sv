@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output reg [3:0] q, output o); reg p, n; always @(posedge clk) p <= d[0] ^ n; always @(negedge clk) n <= d[1] ^ p; assign o = p ^ n; always @(posedge o) q <= d; endmodule

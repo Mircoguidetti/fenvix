@@ -1,0 +1,1 @@
+module t(input logic clk, rst_n, input logic [3:0] d, output logic [3:0] q); typedef struct packed {logic c; logic r;} cr; cr x; assign x = '{clk, rst_n}; always_ff @(posedge x.c or negedge x.r) if (!x.r) q <= 4'h3; else q <= q ^ d; endmodule

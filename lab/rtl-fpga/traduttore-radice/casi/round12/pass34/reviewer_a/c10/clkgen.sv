@@ -1,0 +1,1 @@
+module t(input clk, rst, output logic c2, c4, c8, output logic [7:0] n); always_ff @(posedge clk or posedge rst) if (rst) c2 <= 0; else c2 <= ~c2; always_ff @(posedge c2 or posedge rst) if (rst) c4 <= 0; else c4 <= ~c4; always_ff @(negedge c4 or posedge rst) if (rst) c8 <= 0; else c8 <= ~c8; always_ff @(posedge c8) n <= n + {7'd0,c2} + 1; endmodule

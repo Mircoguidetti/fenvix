@@ -1,0 +1,1 @@
+module t(input logic clk, input logic b, input logic [1:0] c, input logic [7:0] w, output logic y, output logic [2:0] j); logic [0:7] v; assign v = w; logic signed s; assign s = b; assign j = 3'sd1 - s; assign y = v[3'sd1 - s]; endmodule

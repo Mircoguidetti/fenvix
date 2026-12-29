@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [4:0] rs, input logic [2:0][4:0] rd, input logic [2:0] w, input logic [2:0][31:0] v, input logic [31:0] rf, output logic [31:0] o, output logic h); always_comb begin o = rf; for (int i=2;i>=0;i--) if (w[i] && rd[i] == rs && rs != 0) o = v[i]; h = w[0] && rd[0] == rs; end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output reg [3:0] c, output reg [3:0] n); initial begin c = 0; n = 0; end wire r = c == 5; always @(posedge clk or posedge r) if (r) c <= 0; else c <= c + 1; always @(posedge r) n <= n + d; endmodule

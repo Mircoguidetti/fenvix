@@ -1,0 +1,1 @@
+module t(input clk, input [2:0] a, b, input [7:0] d, output logic [7:0] q, p); logic [7:0] m [0:7]; wire [7:0] w = m[b] + 1; always_comb begin for (int i=0;i<8;i++) m[i] = d + i; q = w; m[a] = ~d; end assign p = w; endmodule

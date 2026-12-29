@@ -1,0 +1,1 @@
+module t(input clk, input [63:0] a, b, input [6:0] n, output logic [63:0] y, output logic [6:0] lz, output logic [63:0] mx); always_ff @(posedge clk) begin y <= (a >> n) | (a << (64 - n)); lz <= 64; for (int i=0;i<64;i++) if (a[i]) lz <= 7'(63-i); mx <= $signed(a) > $signed(b) ? a : b; end endmodule

@@ -1,0 +1,1 @@
+module t(input clk, rst_n, input [3:0] d, output o, output reg [3:0] q); reg [1:0] p, n; always @(posedge clk or negedge rst_n) if (!rst_n) p <= 0; else p <= p == 2 ? 0 : p + 1; always @(negedge clk or negedge rst_n) if (!rst_n) n <= 0; else n <= p; assign o = (p == 1) | (n == 1); always @(posedge o or negedge rst_n) if (!rst_n) q <= 0; else q <= q + d; endmodule

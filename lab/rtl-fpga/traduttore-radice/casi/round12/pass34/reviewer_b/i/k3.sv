@@ -1,0 +1,1 @@
+module t(input logic clk, input logic we, input logic signed [3:0] wi, ri, input logic signed [11:0] d, output logic signed [11:0] q); logic signed [11:0] w [-7:7]; always_ff @(posedge clk) begin if (we) w[wi] <= d; q <= w[ri]; end endmodule

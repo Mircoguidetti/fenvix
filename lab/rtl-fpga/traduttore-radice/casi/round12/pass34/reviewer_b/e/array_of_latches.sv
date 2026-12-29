@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); logic [7:0] l [3]; always_latch for (int i=0;i<3;i++) if (a[i] & ~clk) l[i] = d + i; assign y = {l[0],l[1],l[2]}; endmodule

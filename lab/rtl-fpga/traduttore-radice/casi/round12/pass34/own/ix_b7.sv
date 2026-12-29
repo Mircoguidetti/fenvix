@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] i, input signed [3:0] m, input [7:0] a, input signed [2:0] n, input d, output logic [15:0] y); logic [1:0] v [-4:4]; assign y = v[n]; always_ff @(posedge clk) v[m][i[0]] <= a[1]; endmodule

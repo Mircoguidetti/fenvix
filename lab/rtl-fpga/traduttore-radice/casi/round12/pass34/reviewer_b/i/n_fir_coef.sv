@@ -1,0 +1,1 @@
+module t(input logic clk, input logic we, input logic signed [2:0] i, j, input logic signed [7:0] d, output logic signed [7:0] y); logic signed [7:0] c [-4:4]; initial for (int k=-4;k<=4;k++) c[k] = k; always_ff @(posedge clk) if (we) c[i] <= d; assign y = c[j]; endmodule

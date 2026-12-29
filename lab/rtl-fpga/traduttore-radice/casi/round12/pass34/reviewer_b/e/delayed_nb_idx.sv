@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); logic [7:0] m [16]; int i; always_ff @(posedge clk) begin i = a; m[i] <= d; i = b; m[i] <= ~d; y <= m[i]; end endmodule

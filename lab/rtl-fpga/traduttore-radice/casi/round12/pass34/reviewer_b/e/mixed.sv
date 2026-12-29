@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [31:0] d, output logic [31:0] y); logic [7:0] a [0:3], b [3:0]; assign a = '{d[31:24], d[23:16], d[15:8], d[7:0]}; always_ff @(posedge clk) b <= a; assign y = {b[0],b[1],b[2],b[3]}; endmodule

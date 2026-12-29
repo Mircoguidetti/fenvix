@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [2:0] a, input logic [1:0] z, input logic d, input logic [15:0] w, output logic [15:0] y);  logic [-3:12] v = 0; always @(posedge clk) v[$signed(z) + 1] <= d; assign y = v; endmodule

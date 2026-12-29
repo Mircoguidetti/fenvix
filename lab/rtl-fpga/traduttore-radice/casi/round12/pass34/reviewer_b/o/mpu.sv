@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [31:0] a, input logic [3:0][31:0] base, lim, input logic [3:0][1:0] pm, input logic wr, output logic [1:0] r, output logic f); always_comb begin r = 0; for (int i=0;i<4;i++) if (a >= base[i] && a < lim[i]) r = pm[i]; f = wr ? !r[1] : !r[0]; end endmodule

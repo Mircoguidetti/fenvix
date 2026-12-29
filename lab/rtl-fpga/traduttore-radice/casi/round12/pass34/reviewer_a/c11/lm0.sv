@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] a, r, input [7:0] d, output logic [7:0] q); logic [7:0] m [0:15]; logic en; always @(posedge clk) m[a] = d; always @(posedge clk) en <= !en; always @* if (en) q = m[r]; endmodule

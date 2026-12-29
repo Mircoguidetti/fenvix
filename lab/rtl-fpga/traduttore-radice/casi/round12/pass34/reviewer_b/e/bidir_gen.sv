@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [7:0] a, output logic [7:0] g, output logic [2:0] n); for (genvar i=7;i>=0;i--) begin : l if (i == 7) assign g[i] = a[i]; else assign g[i] = g[i+1] ^ a[i]; end always_ff @(posedge clk) begin n <= '0; for (int i=0;i<8;i++) if (g[i]) n <= n + 1; end endmodule

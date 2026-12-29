@@ -1,0 +1,1 @@
+module t(input clk, input e, input [3:0] d, output reg [3:0] q, output reg [3:0] r); reg en; always @(posedge clk) en <= e; wire g = clk & en; always @(posedge g) q <= d; always @(negedge g) r <= q + d; endmodule

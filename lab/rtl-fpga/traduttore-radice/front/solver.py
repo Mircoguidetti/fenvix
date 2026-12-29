@@ -39,7 +39,8 @@ CALCULATION = {"and": "BV_AND", "or": "BV_OR", "xor": "BV_XOR", "add": "BV_ADD",
 
 def goals(fnx):
     """[(what has to be so on the way there, what is asked, node)], each one as (kind, node, node or number): "is" a node has this value, "same" two nodes are equal, "next" the first one is the second one plus 1, "from" a node is
-    not less than a number. The way only helps to find an answer: it is the first one that leads from there to what the circuit gives. node: the bit that a mistake there would turn, None if there is not one"""
+    not less than a number, "both" a node has this value and another one has that. The way only helps to find an answer: it is the first one that leads from there to what the circuit gives. node: the bit that a mistake there would turn, or (a node, the
+    one whose value a mistake would put in its place, or a number less than 0: ~0, ~1), None if there is not one"""
     nodes, wide, out, seen = fnx.nodi, fnx.larghezze, dict.fromkeys(()), set(); todo = collections.deque((i, ()) for i in [i for _, i in fnx.uscite] + [d["next"] for d in fnx.regs.values()])
     for d in fnx.mems.values(): todo += [x for on, at, value in d["scritture"] for x in ((on, ()), (at, (("is", on, 1),)), (value, (("is", on, 1),)))]
 
@@ -54,10 +55,32 @@ def goals(fnx):
         elif op in ("divu", "divs", "modu", "mods"): put(way, None, "is", args[1], 0)
         elif op in ("shl", "shru", "shrs") and 1 << wide[args[1]] > w: put(way, None, "from", args[1], w)
         elif op == "memr" and fnx.mems[args[0]]["profondita"] < 1 << wide[args[1]]: put(way, None, "from", args[1], fnx.mems[args[0]]["profondita"])
+
+    def choices(i):
+        """[(condition, what it chooses when it is 1, when it is 0)]: a node as a choice between two others, also one of 1 bit written with `and` and `or`; ~0 and ~1: these numbers"""
+        op, w, args, _ = nodes.get(i, ("", 0, (), ()))
+        if op == "mux": return [tuple(args)]
+        if w != 1 or op not in ("and", "or"): return []
+        opposite = lambda x: args_[0] if nodes.get(x, ("",))[0] == "xor" and nodes.get((args_ := nodes[x][2])[1], ("",))[0] == "const" else None   # noqa: E731
+        if op == "or" and all(nodes.get(a, ("",))[0] == "and" for a in args):   # c & x | ~c & y
+            for (c, x), (d, y) in itertools.product(*((z, z[::-1]) for z in (nodes[a][2] for a in args))):
+                if opposite(d) == c: return [(c, x, y)]
+                if opposite(c) == d: return [(d, y, x)]
+        return [(a, b, ~0) if op == "and" else (a, ~1, b) for a, b in (args, args[::-1])]
+
+    def order(i, way):
+        """who wins when two conditions are so together, and each one chooses something else"""
+        for c, *sides in choices(i):
+            for x, inside in enumerate(sides):   # x: the value of c that does not lead there
+                for d, one, zero in choices(inside):
+                    if d != c and nodes.get(d, ("",))[0] != "const": put(way, (i, one), "both", c, (x, d, 1)); put(way, (i, zero), "both", c, (x, d, 0))
+    for d in fnx.mems.values():
+        for (a, at, _), (b, to, _) in itertools.pairwise(d["scritture"]):   # the same word written twice: the second one stays
+            if wide[at] == wide[to]: put((("is", a, 1), ("is", b, 1)), None, "same", at, to)
     while todo and len(out) < GOALS:
         i, way = todo.popleft()
         if i in seen or i not in nodes: continue
-        seen.add(i); op, w, args, _ = nodes[i]; more = lambda n, x: (*way, ("is", n, x)) if nodes.get(n, ("",))[0] != "const" and len(way) < DEEP else way; limits(i, way)   # noqa: E731
+        seen.add(i); op, w, args, _ = nodes[i]; more = lambda n, x: (*way, ("is", n, x)) if nodes.get(n, ("",))[0] != "const" and len(way) < DEEP else way; limits(i, way); order(i, way)   # noqa: E731
         if op == "mux":
             for x in (1, 0): put(way, args[0], "is", args[0], x)
             todo += [(args[0], way), (args[1], more(args[0], 1)), (args[2], more(args[0], 0))]
@@ -89,7 +112,9 @@ class Effects:
     def matters(self, bit, v, word):
         """the clock edges ("*": all of them) where something would be different, with these values of the nodes, were this bit the other one"""
         from ops import OPS
-        new, wide, seen, left, out = {bit: v[bit] ^ 1}, self.fnx.larghezze, set(), [(-1, bit)], set()
+        bit, value = bit if isinstance(bit, tuple) else (bit, None); value = v[bit] ^ 1 if value is None else v[value] if value in v else ~value
+        if value == v[bit]: return set()
+        new, wide, seen, left, out = {bit: value}, self.fnx.larghezze, set(), [(-1, bit)], set()
         while left and "*" not in out:
             _, i = heapq.heappop(left)
             if i != bit:
@@ -132,7 +157,7 @@ def runner(fnx, wanted):
 
 def holds(x, v):
     """what is asked is so, with these values of the nodes"""
-    kind, a, b = x; return v[a] == b if kind == "is" else v[a] == v[b] if kind == "same" else v[a] == v[b] + 1 if kind == "next" else v[a] >= b
+    kind, a, b = x; return v[a] == b if kind == "is" else v[a] == v[b] if kind == "same" else v[a] == v[b] + 1 if kind == "next" else v[a] == b[0] and v[b[1]] == b[2] if kind == "both" else v[a] >= b
 
 
 class Formula:
@@ -164,6 +189,7 @@ class Formula:
     def asked(self, x, when=0):
         kind, a, b = x; m = self.manager; t = self.term(a, when); w = self.fnx.larghezze[a]; number = lambda k, w=w: m.mk_bv_value(m.mk_bv_sort(w), k)   # noqa: E731
         if kind == "is": return m.mk_term(Kind.EQUAL, [t, number(b)])
+        if kind == "both": return m.mk_term(Kind.AND, [self.asked(("is", a, b[0]), when), self.asked(("is", *b[1:]), when)])
         if kind == "from": return m.mk_term(Kind.BV_UGE, [t, number(b)])
         if kind == "same": return m.mk_term(Kind.EQUAL, [t, self.term(b, when)])
         return m.mk_term(Kind.AND, [m.mk_term(Kind.EQUAL, [t, m.mk_term(Kind.BV_ADD, [self.term(b, when), number(1)])]), m.mk_term(Kind.DISTINCT, [self.term(b, when), number((1 << w) - 1)])])
@@ -253,7 +279,7 @@ class Limits(Formula):
 
     def __init__(self, net, fnx):
         super().__init__(net, fnx, bitwuzla.TermManager() if available else None); self.scenes, self.impossible, self.effort, self.turned = [], 0, WHOLE, {}; self.goals = goals(fnx) if available else []; self.effects = Effects(fnx)
-        self.under = {}; self.goals = [(way, asked, bit if bit in self.effects.alive else None) for way, asked, bit in self.goals if self.depends(self.nodes((asked,))) not in (0, PHASE)]; self.open = set(range(len(self.goals)))   # what only depends on the time is not a question
+        self.under = {}; self.goals = [(way, asked, bit if (bit[0] if isinstance(bit, tuple) else bit) in self.effects.alive else None) for way, asked, bit in self.goals if self.depends(self.nodes((asked,))) not in (0, PHASE)]; self.open = set(range(len(self.goals)))   # what only depends on the time is not a question
         used = fnx.domini_usati(); self.active = [edges for _, edges in calendario.tick_attivi(fnx.clocks, used)[1]] if used else [frozenset()]   # the edges of each tick of the comparison, that then begin again
         if not self.goals: return
         self.run = runner(fnx, [*self.names, *fnx.nodi]); self.chance = random.Random("scenes"); self.solve(); regs, mems = ({i: x for x, i in d.items()} for d in (net.state_ids, net.memory_ids))   # by variable: another translation of the same circuit has other numbers
@@ -280,7 +306,7 @@ class Limits(Formula):
         while len(out) < min(150, 3 * n): play(next(again), 0)
         return out[:most]
 
-    def nodes(self, asked): return [n for kind, a, b in asked for n in ((a, b) if kind in ("same", "next") else (a,))]
+    def nodes(self, asked): return [n for kind, a, b in asked for n in ((a, b) if kind in ("same", "next") else (a, b[1]) if kind == "both" else (a,))]
 
     def depends(self, nodes):
         """REAL if one of the nodes is made from an input, a memory or a register, PHASE if from the place in the pattern of the clocks, REST if from a register that `rests` knows"""
@@ -330,7 +356,8 @@ class Limits(Formula):
     def wrong(self, bit, when):
         """([that something is different if this bit is the other one], [the nodes that say so])"""
         if (bit, when) in self.turned: return self.turned[bit, when]
-        m, reached, effects = self.manager, self.effects.reached(bit), self.effects; self.effort -= len(reached) // 4; new = {bit: m.mk_term(Kind.BV_NOT, [self.term(bit, when)])}; nodes, out = [bit], []
+        key, (bit, value) = (bit, when), bit if isinstance(bit, tuple) else (bit, None); m, reached, effects = self.manager, self.effects.reached(bit), self.effects; self.effort -= len(reached) // 4; nodes, out = [bit], []; self.term(bit, when)
+        new = {bit: m.mk_term(Kind.BV_NOT, [self.term(bit, when)]) if value is None else self.term(value, when) if value in self.fnx.larghezze else m.mk_bv_value(m.mk_bv_sort(1), ~value)}
         for i in reached:
             op, w, args, numbers = self.fnx.nodi[i]; self.term(i, when); terms = self.terms[when]; new[i] = self.made(op, w, args, numbers, when, lambda a: new.get(a, terms.get(a)))
         for i in new:
@@ -338,8 +365,8 @@ class Limits(Formula):
             other = m.mk_term(Kind.DISTINCT, [self.term(i, when), new[i]]); nodes.append(i)
             if i in effects.roots: out.append(other); continue
             nodes += [on for on, _ in effects.data[i]]; out += [m.mk_term(Kind.AND, [other, m.mk_term(Kind.EQUAL, [self.term(on, when), self.one])]) for on, _ in effects.data[i]]
-        self.turned = {k: x for k, x in self.turned.items() if k[0] == bit} | {(bit, when): ([m.mk_term(Kind.OR, out) if len(out) > 1 else out[0]], nodes)}   # the next questions are often about the same bit
-        return self.turned[bit, when]
+        self.turned = {k: x for k, x in self.turned.items() if k[0] == key[0]} | {key: ([m.mk_term(Kind.OR, out) if len(out) > 1 else out[0]], nodes)}   # the next questions are often about the same bit
+        return self.turned[key]
 
     def answered(self, values, word, among):
         """{question that these values answer (what is asked is so, and a mistake there would change something): the clock edges where the bench sees it}"""
@@ -382,4 +409,4 @@ class Limits(Formula):
         """for the result of the comparison"""
         if not available: return ", limits not worked out: the solver is not there"
         missed, more = len(self.open), len(self.goals) >= GOALS   # more: the circuit has others, and they are not in the list
-        return f", {len(self.goals) - self.impossible} limits{f' of which {missed} NOT TRIED' if missed else ' all tried'}{' and others NOT TRIED' if more else ''}" if self.goals else ""
+        many = len(self.goals) - self.impossible; return "" if not many and not more else f", {many} limits{f' of which {missed} NOT TRIED' if missed else ' tried' if more else ' all tried'}{' and others NOT TRIED' if more else ''}"

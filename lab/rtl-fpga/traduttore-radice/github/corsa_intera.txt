@@ -11,6 +11,7 @@ unseen 6000 40
 starts
 past 2400 310700000
 variants
+variants memory 6000 40
 other known
 other 400 311100000 r_forms
 standard all 311200000 3

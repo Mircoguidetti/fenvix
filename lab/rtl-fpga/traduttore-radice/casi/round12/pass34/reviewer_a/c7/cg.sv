@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output logic [3:0] q); covergroup c @(posedge clk); coverpoint d; endgroup c x = new; cover property (@(posedge clk) d == 3); always_ff @(posedge clk) q <= d; endmodule

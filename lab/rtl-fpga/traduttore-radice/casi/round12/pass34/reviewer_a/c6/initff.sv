@@ -1,0 +1,1 @@
+module t(input clk, output logic [7:0] q, output logic [3:0] a [0:3]); logic [7:0] l = 8'hA5; assign q = l; always_ff @(posedge clk) l <= {l[6:0], l[7]^l[5]^l[4]^l[3]}; initial begin a[0] = 1; a[1] = a[0] + 1; for (int i=2;i<4;i++) a[i] = a[i-1]*2 + a[i-2]; end always_ff @(posedge clk) a[l[1:0]] <= a[l[3:2]]; endmodule

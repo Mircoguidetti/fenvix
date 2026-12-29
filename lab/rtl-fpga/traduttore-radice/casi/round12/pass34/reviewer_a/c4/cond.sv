@@ -1,0 +1,1 @@
+module t(input signed [7:0] a, input [7:0] b, input signed [3:0] c, input s, output [15:0] w, x, output signed [15:0] y, z); assign w = s ? a : b, x = s ? a : c, y = -c * a, z = (a + c) >>> 1; endmodule

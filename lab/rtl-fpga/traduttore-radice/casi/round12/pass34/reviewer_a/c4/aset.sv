@@ -1,0 +1,1 @@
+module t(input clk, rst, set, input d, en, output logic q, qn); always_ff @(posedge clk or posedge rst or posedge set) if (rst) q <= 0; else if (set) q <= 1; else if (en) q <= d; assign qn = ~q; endmodule

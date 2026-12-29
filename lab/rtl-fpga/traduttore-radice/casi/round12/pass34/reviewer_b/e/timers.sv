@@ -1,0 +1,1 @@
+module t(input logic clk, rst, input logic [23:0] ld, input logic l, output logic [23:0] c, output logic p, w); always_ff @(posedge clk) if (rst) c <= 0; else if (l) c <= ld; else if (c == 24'd9_999_999) c <= 0; else c <= c + 1; assign p = c == 24'd9_999_999, w = c > 24'd5_000_000 && c < 24'd5_000_100; endmodule

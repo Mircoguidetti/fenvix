@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); logic [7:0] p; always_comb begin p = d; p[a[2:0]] = ~p[b[2:0]]; p = p + {p[0],p[7:1]}; y = p * p; end endmodule

@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [39:0] a, output logic [39:0] y, z, output logic c); always_ff @(posedge clk) begin y <= a + 'hff_ffff_ffff; z <= a[0] ? '1 : ~'0 >> 3; c <= a == '1; end endmodule

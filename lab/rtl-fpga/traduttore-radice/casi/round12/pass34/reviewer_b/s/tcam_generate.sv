@@ -1,0 +1,2 @@
+module cell_(input logic clk, we, input logic [15:0] d, output logic [15:0] q); always_ff @(posedge clk) if (we) q <= d; endmodule
+module t(input logic clk, we, input logic [8:0] a, input logic [15:0] d, input logic [8:0] r, output logic [15:0] q, output logic [31:0] x); wire [15:0] qq [512]; for (genvar i=0;i<512;i++) begin : g cell_ c(clk, we && a==i, d, qq[i]); end assign q = qq[r]; always_comb begin x = 0; for (int i=0;i<512;i++) x = {x[30:0],x[31]} ^ qq[i]; end endmodule

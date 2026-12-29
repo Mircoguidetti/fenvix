@@ -1,0 +1,1 @@
+module t(input logic clk, we, input logic [4:0] a, input logic [12:0] d, output logic [3:0] f, output logic [8:0] g, output logic v); typedef struct packed {logic v; logic [2:0][3:0] n;} e; e m [32]; always_ff @(posedge clk) begin if (we) m[a] <= d; else m[a].n[a[0]] <= d[3:0]; {v, g} <= {m[a].v, m[a].n[2:1], 1'b1}; end assign f = m[~a].n[d[0]]; endmodule

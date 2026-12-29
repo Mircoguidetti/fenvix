@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] d, output reg [2:0] j, output reg [3:0] a, b); initial j = 0; always @(posedge clk) j <= {j[1:0], ~j[2]}; always @(posedge j[1]) a <= d; always @(negedge j[1]) b <= a; endmodule

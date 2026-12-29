@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [31:0] a, output logic h, output logic [3:0] w); assign h = a[31:24] == 8'h80 && a[23:16] == 8'h01 && a[15:8] == 8'h7f && a[1:0] == 0; always_ff @(posedge clk) if (h) w <= a[5:2]; endmodule

@@ -1,0 +1,1 @@
+module drv(inout wire [3:0] b, input logic oe, input logic [3:0] d, output logic [3:0] r); assign b = oe ? d : 'z; assign r = b; endmodule module t(input logic clk, input logic [3:0] d, e, input logic s, output logic [3:0] x, y); wire [3:0] b; drv a(b, s, d, x), c(b, ~s, e, y); endmodule

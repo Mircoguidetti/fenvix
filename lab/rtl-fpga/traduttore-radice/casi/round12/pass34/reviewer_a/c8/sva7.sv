@@ -1,0 +1,1 @@
+module t(input clk, rst_n, req, gnt, input [3:0] d, output logic [3:0] q); a1: assert property (@(posedge clk) disable iff (!rst_n) $onehot(d) |-> ##1 $past(req, 2)); assume property (@(posedge clk) not (req && gnt)); always_ff @(posedge clk) q <= d; endmodule

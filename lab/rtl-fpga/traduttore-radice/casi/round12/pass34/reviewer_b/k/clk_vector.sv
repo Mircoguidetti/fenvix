@@ -1,0 +1,1 @@
+module t(input [1:0] ck, input [7:0] d, output reg [7:0] q); genvar i; generate for (i=0;i<2;i=i+1) begin always @(posedge ck[i]) q[4*i +: 4] <= d[4*i +: 4] + q[4*(1-i) +: 4]; end endgenerate endmodule

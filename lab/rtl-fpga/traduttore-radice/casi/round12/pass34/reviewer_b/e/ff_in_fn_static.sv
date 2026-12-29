@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [3:0] a, b, input logic signed [3:0] s, input logic [7:0] d, output logic [31:0] y); function int cnt(input int x); static int n = 5; n = n + x; return n; endfunction always_ff @(posedge clk) y <= cnt(a); endmodule

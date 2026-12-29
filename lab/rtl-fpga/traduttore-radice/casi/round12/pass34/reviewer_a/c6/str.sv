@@ -1,0 +1,1 @@
+module t(input clk, input [7:0] a, output logic y); parameter MODE = "FAST"; localparam [31:0] S = "ab"; generate if (MODE == "FAST") always_ff @(posedge clk) y <= a == "a"; else always_ff @(posedge clk) y <= a == S[7:0]; endgenerate endmodule

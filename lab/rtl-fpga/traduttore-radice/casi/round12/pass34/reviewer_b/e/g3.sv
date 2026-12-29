@@ -1,0 +1,1 @@
+module t(input logic clk, input logic signed [3:0] a, output logic [7:0] y, z); always_comb begin case (a) inside [-4:-1]: y = 1; [0:3]: y = 2; default: y = 3; endcase z = a[3:0] > -1 ? 4 : 5; end endmodule

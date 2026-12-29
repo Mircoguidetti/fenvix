@@ -1,0 +1,1 @@
+module t(input logic [1:0][1:0] v, input logic [1:0] p, output logic [1:0][1:0] g); logic [1:0][1:0] rq; for (genvar j=0;j<2;j++) begin : o always_comb begin rq[j] = v[j] ^ 2; g[j] = 0; if (rq[j][1]) g[j] = 1; end end endmodule

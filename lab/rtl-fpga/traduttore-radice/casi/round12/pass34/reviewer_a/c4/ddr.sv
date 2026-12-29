@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] d, output y, output logic [1:0] r); logic a, b, bb; always_ff @(posedge clk) {a, bb} <= d; always_ff @(negedge clk) b <= bb; assign y = clk ? a : b; always_ff @(posedge clk) r <= {r[0], y}; endmodule
