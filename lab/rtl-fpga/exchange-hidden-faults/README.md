@@ -16,7 +16,7 @@ Here each of them has a class, given by a run, and those that do harm have a dri
 | `formal.py` | the same faults inside the proofs of branch `claude/extra-exchange-formal` |
 | `check.py` | makes the table of the 106, and stops if a rule is broken |
 
-How to do everything again (4 processors, about two hours, plus the circuits to build; needs what `f2-exchange-prep` needs, and `F2X_BUILD` for the 115 circuits it builds):
+How to do everything again (4 processors, about two and a half hours, plus the circuits to build; needs what `f2-exchange-prep` needs, and `F2X_BUILD` for the 115 circuits it builds):
 
     python3 build_all.py
     python3 run_drills.py --right --cut --places --out right.jsonl

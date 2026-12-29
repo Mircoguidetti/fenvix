@@ -63,7 +63,7 @@ Per ognuno c'è la ragione, letta nel circuito, e prove fatte apposta per smenti
 | apertura prima del tempo | si rompe la proprietà che dice in che ciclo deve arrivare l'apertura |
 | raccolta: vuota con un passo in viaggio | il programma trova un caso contrario, ma si ferma per un errore suo prima di dire quale proprietà si rompe |
 | consegna: decide coi confronti di prima (j), e (j, ingressi) | come sopra |
-| `stopped` con scritture a metà | si rompe la proprietà che dice che da fermo nessun indirizzo sta uscendo (ciclo 5): è il primo ciclo dopo lo spegnimento, quello che la ragione già ammette. Il circuito giusto passa quel ciclo, ma la sua prova intera non finisce in 15 minuti |
+| `stopped` con scritture a metà | si rompe la proprietà che dice che da fermo nessun indirizzo sta uscendo (ciclo 5): è il primo ciclo dopo lo spegnimento, quello che la ragione già ammette. Il circuito giusto passa quel ciclo, ma la sua prova intera non finisce in 15 minuti (lanciata a parte, non da `formal.py`) |
 | host: fermo un ciclo prima dei core | non provato: quel ramo non ha una prova per quel modulo |
 
 Una proprietà rotta non vuol dire un danno: parlano di ogni segnale in ogni ciclo, e il guasto cambia proprio quel segnale. Dice però che per quei guasti la matematica non aiuta, e restano la ragione e le prove fatte per smentirla.
@@ -97,4 +97,4 @@ Ogni giro: skill gstack `review` completa, con tutti gli specialisti, e un revis
 | 8 | **pulito: 0 / 0 / 0 / 1** | **pulito: 0 / 0 / 0 / 2** |
 | 9, solo risultati e ultime modifiche | **pulito: 0 / 0 / 1 / 2** | **pulito: 0 / 0 / 1 / 4** |
 
-Tutti corretti o scritti nei limiti. Il metodo è cambiato tre volte, quando tornava lo stesso tipo di problema: corse incrociate (dopo il giro 2), corse a sorte (dopo il 4), tempi misurati sulla scheda (dopo il 5 e il 6). Le correzioni del giro 9 sono state rilette da un revisore nuovo: @LAST@.
+Tutti corretti o scritti nei limiti. Il metodo è cambiato tre volte, quando tornava lo stesso tipo di problema: corse incrociate (dopo il giro 2), corse a sorte (dopo il 4), tempi misurati sulla scheda (dopo il 5 e il 6). Le correzioni del giro 9 sono state rilette da un revisore nuovo: pulito, 0 / 0 / 0 / 2, e i due bassi sono corretti.
