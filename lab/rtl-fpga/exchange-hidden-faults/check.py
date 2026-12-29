@@ -8,7 +8,7 @@ Rules: 1. every fault of not_shown.txt has a row, and nobody else;
        3. a fault that is silent or mute has a drill that sees it on one FPGA among fakes and that a program on the board can do. The drills `bus_` ask for something that only the shell
           can do: they do not count, and their faults go in the exceptions;
        4. a fault that changes only the times has a reason too, and stimuli that have not proved it wrong (TIMED in refute.py); one that stops has a reason why it cannot be silent (LOUD), read in the circuit;
-       5. that drill sees it in every run, except those `timing_`: these go by attempts, and the table says in how many runs out of how many;
+       5. that drill has been run in every place and from both starts, and sees it in every run, except those `timing_`: these go by attempts, and the table says in how many runs out of how many;
        6. without its ingredient the drill does not see the fault, in any run;
        7. the runs are of the drills and of the circuit that are in the repository now;
        8. the runs of `run_drills.py --cross` are all there, and none shows something worse than the class of its fault; those that have not reached their moment (`missed`) say nothing, and are counted apart.
@@ -36,8 +36,8 @@ EXCEPTIONS = {
     'exchange, a poll with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
     'exchange, a header with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
     'exchange, a line with SLVERR believed': 'solo il guscio può rispondere SLVERR con dati giusti',
-    'exchange, `idle` with lines queued for itself': 'il falso dura poche decine di cicli, e una lettura sulla scheda circa 240: quando la risposta arriva è già vero; si vede solo confrontando ciclo per ciclo con il circuito giusto (`clocks_half_status_while_lines_for_itself_wait`)',
     'exchange, writes in flight without a limit': 'serve che il guscio tenga in sospeso 64 scritture senza confermarle',
+    'exchange, `idle` with lines queued for itself': 'il falso dura poche decine di cicli, e una lettura sulla scheda circa 240: quando la risposta arriva è già vero; si vede solo confrontando ciclo per ciclo con il circuito giusto (`clocks_half_status_while_lines_for_itself_wait`)',
 }
 
 # a fault that stops, or lights an error: why it cannot give a wrong value and say nothing. Read in the circuit; the crossed runs look for the contrary
@@ -48,7 +48,7 @@ LOUD = {
     'exchange, false error 6: who went ahead stays marked': 'il guasto accende soltanto un errore: nessun valore cambia',
     'exchange, outgoing buffer without margin': 'le righe riscritte prima di uscire non tornano con il loro CRC: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge',
     'exchange, a wrong lot starts again halfway': "la prima riga sbagliata accende l'errore 4 in ogni caso, prima che il guasto conti",
-    'exchange, the lines of a discarded lot stay in the buffer': "c'è già l'errore 4 del lotto scartato, e il lotto dopo parte con righe non sue: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge",
+    'exchange, the lines of a discarded lot stay in the buffer': "c'è già l'errore 4 (o 3, se il destinatario è spento) del lotto scartato, e il lotto dopo parte con righe non sue: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge",
     'exchange, message without room in the ring': 'riscrive righe non ancora lette: il CRC è calcolato quando la riga entra, e la testata porta sessione e posizione: chi riceve rifiuta il messaggio e lo rilegge',
     'exchange, the credits alone leave only when there are no lots': 'i crediti partono più tardi o mai: può solo far aspettare',
     'exchange, the credits for who has no room stop the others': 'i crediti partono più tardi o mai: può solo far aspettare',
@@ -116,8 +116,10 @@ def table(rows, tries):
             if f in d.sees:
                 with_it, without = ([x for x in rows if x['fault'] == f and x['drill'] == name and x['kind'] == k] for k in ('faults', 'cut'))
                 hits = [x for x in with_it if x['seen'] not in (None, 'missed')]
-                if not with_it or not without:
-                    stop(f'{f}: {name} has never been run on it, or never without its ingredient')
+                for x, blind in ((with_it, d.blind), (without, ())):
+                    missing = {(r, s) for r in range(d.F) for s in run_drills.STARTS if r not in blind} - {(z['real'], z['run']) for z in x}
+                    if missing:
+                        stop(f'{f}: {name} ({"faults" if x is with_it else "cut"}) has never been run on it with (real FPGA, first run) = {sorted(missing)}')
                 if any(x['seen'] for x in without):
                     stop(f'{f}: {name} sees it even without its ingredient')
                 if not hits or len(hits) < len(with_it) and not name.startswith('timing_'):
