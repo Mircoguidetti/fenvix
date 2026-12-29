@@ -1,8 +1,17 @@
-# I 106 guasti che la prova dello scambio non vedeva: risultati (26/12/2026)
+# I 106 guasti che la prova dello scambio non vedeva: risultati (29/12/2026)
 
-**Sì: adesso ognuno dei 106 ha una classe decisa da una corsa, e nessun guasto che sbaglia in silenzio, o che tace, resta senza una prova.** Le prove nuove sono 84 e usano una sola FPGA "vera" fra FPGA finte, come si farà sulla scheda. Qui la FPGA "vera" è ancora simulata: nessuna prova è mai girata su una scheda. Spesa 0 €, nessuna macchina GitHub.
+**Sì: adesso ognuno dei 106 ha una classe decisa da una corsa, e ogni guasto che sbaglia in silenzio, o che tace, ha una prova che lo vede con una sola FPGA vera. Fanno eccezione 5 che tacciono e che su una scheda nessun programma può provocare o notare.** Le prove nuove sono 84 e usano una sola FPGA "vera" fra FPGA finte, come si farà sulla scheda. Qui la FPGA "vera" è ancora simulata: nessuna prova è mai girata su una scheda. Spesa 0 €, nessuna macchina GitHub.
 
-@TABLE@
+| classe | guasti | |
+|---|---|---|
+| valore sbagliato in silenzio | 36 | tutti con una prova nuova |
+| tace quando dovrebbe dare un errore | 38 | tutti con una prova nuova, tranne 5 eccezioni spiegate sotto |
+| si blocca o accende un errore | 18 | tutti con una prova nuova che lo vede |
+| cambia solo i tempi | 12 | 6 con una prova che misura i tempi, 6 solo con una ragione |
+| non cambia niente che si possa vedere | 2 | solo con una ragione |
+| totale | 106 | |
+
+Uno per uno, con la corsa e quello che si vede: [`TABELLA.md`](TABELLA.md).
 
 **La cosa più importante trovata: l'orologio dei core.** Due guasti non fanno danni se core e scambio hanno lo stesso orologio, come nella prova di oggi, che quindi non poteva accorgersene:
 - "`rx_pronto` ignorato": con i core a 4/5 dell'orologio dello scambio (200 MHz contro 250; `small-cl` prevede 210) **perde righe e dà valori sbagliati in silenzio**;
@@ -19,9 +28,9 @@ Per tutti e due c'è una prova apposta (`clocks_...`): va usata ogni volta che i
 - la classe di ogni guasto: `TABELLA.md`, scritta da `check.py`, con la corsa, il seme e quello che si vede;
 - la regola dell'incarico: `check.py` si ferma se manca un guasto, se una classe non viene da una corsa salvata, se un guasto silenzioso non ha una prova, se il circuito giusto non passa;
 - il controllo di ogni prova: senza il suo ingrediente non vede più il guasto;
-- nessun guasto fa di peggio della sua classe in una delle prove degli altri guasti (@CROSS@ corse incrociate; restano fuori le prove lunghe e quelle con due orologi), né in corse a caso che nessuno ha scelto guardando un guasto (@STORMS@, `storm.py`: programmi, traffico, tempi e spegnimenti presi a sorte, sempre dentro il contratto, tranne l'attesa di 1 ms prima di riaccendere, qui molto più corta). Anche il circuito giusto le passa tutte;
+- nessun guasto fa di peggio della sua classe in una delle prove degli altri guasti (4.843 corse incrociate; restano fuori le prove lunghe e quelle con due orologi; in 1 la prova non è arrivata al suo momento e non dice niente), né in corse a caso che nessuno ha scelto guardando un guasto (1.278, `storm.py`: programmi, traffico, tempi e spegnimenti presi a sorte, sempre dentro il contratto, tranne l'attesa di 1 ms prima di riaccendere, qui molto più corta). Anche il circuito giusto le passa tutte;
 - la velocità della memoria: tutte le prove sono rifatte anche con la memoria e i registri lenti come misurati sulla scheda nella fase 3a (letture da 288 a 416 cicli, un registro circa 240). Il circuito giusto le passa, e ogni guasto silenzioso o che tace, tolte le eccezioni, si vede ancora;
-- i valori attesi delle prove: uguali a quelli del modello C++ del core (`drills_test.py`).
+- i valori attesi delle prove: uguali a quelli del modello C++ del core (`drills_test.py`, 229 programmi, 2,1 milioni di parole).
 
 **NON verificato:**
 - niente su una FPGA vera. Manca anche il collegamento fra queste prove (in Python) e la scheda: il banco usa solo cose che sulla scheda si possono fare, ma il programma che lo fa là non è scritto;
@@ -33,14 +42,31 @@ Per tutti e due c'è una prova apposta (`clocks_...`): va usata ogni volta che i
 ## Le eccezioni: guasti che su una FPGA vera nessuno può provocare
 Cinque guasti "tacciono", ma un programma su una FPGA vera non può provocarli o accorgersene. Quattro chiedono al guscio di AWS un comportamento che un programma non può chiedere; il quinto dice il falso per poche decine di cicli, meno di quanto dura una lettura. I primi quattro li vede una prova simulata; il quinto si vede solo confrontando ciclo per ciclo con il circuito giusto:
 
-@EXCEPTIONS@
+- exchange, a poll with SLVERR believed: solo il guscio può rispondere SLVERR con dati giusti;
+- exchange, a header with SLVERR believed: solo il guscio può rispondere SLVERR con dati giusti;
+- exchange, a line with SLVERR believed: solo il guscio può rispondere SLVERR con dati giusti;
+- exchange, writes in flight without a limit: serve che il guscio tenga in sospeso 64 scritture senza confermarle;
+- exchange, `idle` with lines queued for itself: il falso dura poche decine di cicli, e una lettura sulla scheda circa 240: quando la risposta arriva è già vero; si vede solo confrontando ciclo per ciclo con il circuito giusto (`clocks_half_status_while_lines_for_itself_wait`).
 
 Altri quattro si fermano o si segnalano solo con il guscio di mezzo: più di 8 letture dei campanelli insieme, letture dei campanelli sempre davanti alle righe, indirizzo del campanello, e in parte `WLAST`.
 
 ## I nove che non si vedono
 Per ognuno c'è la ragione, letta nel circuito, e prove fatte apposta per smentirla (25, `refute.py`), con lo stesso stimolo sul circuito giusto e su quello guasto, confrontati ciclo per ciclo. Le nove di oggi hanno resistito; una decima, scritta all'inizio per la coda verso sé stessa, è stata smentita durante le revisioni e il guasto adesso ha la sua prova. Due ragioni valgono solo per la forma di oggi: `DT = 2`, per due guasti del core.
 
-@FORMAL@
+**Anche le prove matematiche** del ramo `claude/extra-exchange-formal`, rifatte con il guasto dentro (`formal.py`), per i primi 12-22 cicli dopo il reset. Valgono come argomento in più, non come dimostrazione. Prima, il circuito giusto: passa in tutti e quattro i moduli provati (consegna, raccolta, passo, scambio).
+
+| guasto | con il guasto dentro |
+|---|---|
+| `idle` con righe per sé stessa in coda | passa ancora |
+| consegna: ferma non guarda i registri verso i core | passa ancora |
+| righe alla macchina da spento | si rompono tre proprietà interne: una dice proprio che da spento non deve uscire niente |
+| apertura prima del tempo | si rompe la proprietà che dice in che ciclo deve arrivare l'apertura |
+| raccolta: vuota con un passo in viaggio | il programma trova un caso contrario, ma si ferma per un errore suo prima di dire quale proprietà si rompe |
+| consegna: decide coi confronti di prima (j), e (j, ingressi) | come sopra |
+| `stopped` con scritture a metà | non provato: il modulo che spedisce non finisce in 15 minuti, nemmeno il circuito giusto |
+| host: fermo un ciclo prima dei core | non provato: quel ramo non ha una prova per quel modulo |
+
+Una proprietà rotta non vuol dire un danno: parlano di ogni segnale in ogni ciclo, e il guasto cambia proprio quel segnale. Dice però che per quei guasti la matematica non aiuta, e restano la ragione e le prove fatte per smentirla.
 
 ## Limiti delle prove
 - **La classe è la peggiore che ho visto, non la peggiore possibile.** Durante le revisioni una quindicina di guasti è passata da "si blocca", "tace" o "niente" a "sbaglia in silenzio", con un programma diverso. Per questo ho aggiunto le corse incrociate e quelle a caso; un programma ancora diverso potrebbe spostarne altri, fra quelli che tacciono e fra quelli che bloccano. La regola resta coperta: anche questi hanno una prova che li vede.
@@ -57,4 +83,17 @@ Per ognuno c'è la ragione, letta nel circuito, e prove fatte apposta per smenti
 - L'innesto in `f2-exchange-prep` è un lavoro a parte.
 
 ## Revisioni
-@REVIEWS@
+Ogni giro: skill gstack `review` completa, con tutti gli specialisti, e un revisore esterno nuovo (un'altra istanza di Claude, con solo i file e la domanda; Codex non è installato). Rilievi provati: critici / alti / medi / bassi.
+
+| giro | gstack | revisore esterno |
+|---|---|---|
+| 1 | 0 / 2 / 3 / 1 | 0 / 1 / 0 / 2 |
+| 2 | 0 / 2 / 3 / 3 | 0 / 2 / 1 / 2 |
+| 3 | 0 / 3 / 3 / 0 | 0 / 3 / 1 / 1 |
+| 4 | 0 / 1 / 1 / 5 | 0 / 1 / 0 / 2 |
+| 5 | 0 / 2 / 1 / 1 | pulito: 0 / 0 / 0 / 2 |
+| 6 | 0 / 1 / 2 / 1 | 0 / 1 / 0 / 1 |
+| 7 | 0 / 2 / 1 / 1 | 0 / 1 / 0 / 1 |
+| 8 | **pulito: 0 / 0 / 0 / 1** | **pulito: 0 / 0 / 0 / 2** |
+
+Tutti corretti. Il metodo è cambiato tre volte, quando tornava lo stesso tipo di problema: corse incrociate (dopo il giro 2), corse a sorte (dopo il 4), tempi misurati sulla scheda (dopo il 5 e il 6). Le correzioni ai bassi del giro 8 e questo foglio sono stati riletti da un revisore nuovo: @LAST@.

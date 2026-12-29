@@ -30,4 +30,8 @@ How to do everything again (4 processors, about an hour and a half; needs what `
     python3 drills_test.py runs.jsonl refute.jsonl storms.jsonl
     python3 check.py runs.jsonl refute.jsonl cross.jsonl storms.jsonl measured.jsonl --table ../../../docs/rtl-fpga/exchange-hidden-faults/TABELLA.md
 
+The runs of the table are in `results/`, compressed; `check.py` and `drills_test.py` read them as they are:
+
+    cd results && python3 ../check.py runs.jsonl.gz refute.jsonl.gz cross.jsonl.gz storms.jsonl.gz measured.jsonl.gz
+
 The text of a fault always comes from `circuit_faults.all_faults()`: if the circuit changes and a fault no longer applies, nothing here hides it.

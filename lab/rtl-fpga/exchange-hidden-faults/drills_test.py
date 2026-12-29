@@ -1,6 +1,7 @@
 """The expected values of the drills are the few lines of numpy of family.py. Here they are compared with the C++ model of the core, which executes the instructions of the same programs:
 all those that are in the results. Usage: drills_test.py results.jsonl..."""
 import concurrent.futures
+import gzip
 import json
 import sys
 
@@ -39,7 +40,7 @@ def compare(text):
 
 
 if __name__ == '__main__':
-    programs = {json.dumps(p, sort_keys=True) for name in sys.argv[1:] for line in open(name, encoding='utf-8') for p in json.loads(line)['programs']}
+    programs = {json.dumps(p, sort_keys=True) for name in sys.argv[1:] for line in (gzip.open if name.endswith('.gz') else open)(name, 'rt', encoding='utf-8') for p in json.loads(line)['programs']}
     with concurrent.futures.ProcessPoolExecutor(4) as e:
         total = sum(words for _, words in e.map(compare, sorted(programs)))
     print(f'ok: {len(programs)} programs, {total} words equal to those of the C++ model of the core')

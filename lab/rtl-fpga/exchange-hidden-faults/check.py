@@ -19,7 +19,9 @@ Rules: 1. every fault of not_shown.txt has a row, and nobody else;
           sees anything; the runs are those of all the drills, and none is worse than the class."""
 import argparse
 import collections
+import gzip
 import json
+import re
 import sys
 
 import board as B
@@ -143,9 +145,16 @@ def table(rows, tries):
     return out
 
 
+def kind_of(x):
+    """a register that says something false is not `mute` if in that run an error is lit (Play.errors): somebody has been told"""
+    lit = re.search(r'machine errors (0x[0-9a-f]+), exchange errors (0x[0-9a-f]+)', x['text'] or '')
+    return 'stops' if x['seen'] == 'mute' and lit and any(int(e, 16) for e in lit.groups()) else x['seen']
+
+
 def no_worse(t, x):
-    if x['seen'] not in (None, 'missed') and ORDER.index(x['seen']) < ORDER.index(t[x['fault']]['kind']):
-        stop(f'{x["fault"]} is `{t[x["fault"]]["kind"]}`, and in {x["drill"]} it is worse: {x["seen"]}, {x["text"]}')
+    kind = kind_of(x)
+    if kind not in (None, 'missed') and ORDER.index(kind) < ORDER.index(t[x['fault']]['kind']):
+        stop(f'{x["fault"]} is `{t[x["fault"]]["kind"]}`, and in {x["drill"]} it is worse: {kind}, {x["text"]}')
 
 
 def as_on_the_board(t, rows):
@@ -213,7 +222,7 @@ def markdown(t):
 
 
 def read(name):
-    with open(name, encoding='utf-8') as f:
+    with (gzip.open if name.endswith('.gz') else open)(name, 'rt', encoding='utf-8') as f:
         return [json.loads(x) for x in f]
 
 
