@@ -2,14 +2,16 @@
 
     python near.py CHIP_DIR OUT_DIR        CHIP_DIR/chip.fnx -> OUT_DIR/chip.fnx, OUT_DIR/trim.fnx, OUT_DIR/trim.fnx.removed.txt       then: cycles.sh OUT_DIR ... trim
 
+cycles.sh proves first that trim.fnx is chip.fnx (same_circuit.py).
+
 The partition keeps in one FPGA everything that one output needs in the same cycle, and everything that reads the same memory. Three things made that the whole packet logic:
 - the outputs `hr_data` and `hr_head`, a read port over the rings of all agents. Nobody uses it: UVM and the shell read the rings by name (uvm-packets/tb/ports_test.sv, line 1).
   OUT_DIR/chip.fnx is the chip without the lines of these two outputs, and nothing else is different;
 - `u_mmio/head`, that each core reads in the cycle in which its result is taken. In trim.fnx each core has its own copy, `u_logic/copy/tN/u_mmio/head`, with the writes of the first
-  one, so always the same words. run_early.py wants every copy equal to the first after each cycle, and then leaves it out: the chip does not have it;
+  one, so always the same words;
 - `stop_next`, that needs the errors of every agent as they will be after this cycle. In trim.fnx there is one output for each agent instead, `stop_next_N`, one that says that it is
-  still busy, `busy_next_N`, and `stop_next_rest`; stop_next is (one of stop_next_*) or (draining and none of busy_next_*). The engine puts them together (engine_v4.cpp), and
-  run_early.py checks the result against stop_next of the chip. On the FPGAs each one says its own bits to the others, where before one had to say the result to all: one trip in both.
+  still busy, `busy_next_N`, and `stop_next_rest`; stop_next is (one of stop_next_*) or (draining and none of busy_next_*). The engine puts them together (engine_v4.cpp).
+  On the FPGAs each one says its own bits to the others, where before one had to say the result to all: one trip in both.
 """
 import os
 import re

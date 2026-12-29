@@ -12,7 +12,7 @@ C=$D/$S; mkdir -p "$C" "$D/bin"; quiet() { local log=$1; shift; "$@" > "$log" 2>
 [ -x "$C/both/obj/Vtb" ] || quiet "$C/both.log" bash "$BASE/uvm-packets/build.sh" both "$C/chip" "$C/both"
 [ -s "$C/shadow.so" ] || bash "$BASE/uvm-attach/shadow.sh" "$C"
 for k in "$@"; do P=$C/p-$k; mkdir -p "$P"
-  { [ -s "$C/kept-$k-1.fnxp.json" ] && grep -qs "^EQUAL" "$C/kept-$k-1.check"; } || TORUS=6x6 KEEP=1 bash "$HERE/cycles.sh" "$C" 8 1 "$k" "$C/cycles.csv"
+  { [ -s "$C/kept-$k-1.fnxp.json" ] && grep -qs "^EQUAL" "$C/kept-$k-1.check"; } || TORUS=6x6 KEEP=1 bash "$HERE/cycles.sh" "$C" 8 1 "$k" "$C/cycles.csv" kept
   "$FNX_STRUMENTI/venv-o8/bin/python" -B "$HERE/names.py" "$V4RUN_DIR" "$C/chip.fnx" "$C/kept-$k-1" --work "$C/work-kept" "$P/prog"
   ln -sf prog.run "$P/prog.fnxm"; ln -sf prog.names "$P/native.so"; ln -sf ../shadow.so "$P/shadow.so"            # the names that run.sh and check.sh of uvm-attach know
 done

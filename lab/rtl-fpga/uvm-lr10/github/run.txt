@@ -1,5 +1,5 @@
 # jobs of .github/workflows/uvm-lr10.yml, one for each line (see job.sh)
-like 22 lane 1919,2240,2700 1 2 3
-like 22 none 1919,2240,2700 1 2 3
-like 8 lane 1919,2240 1 2 3
-like 8 none 1919,2240 1 2 3
+like 22 lane 2240,1919,2700 1 2 3
+like 22 none 2240,1919,2700 1 2 3
+like 8 lane 2240,1919 1 2 3
+like 8 none 2240,1919 1 2 3

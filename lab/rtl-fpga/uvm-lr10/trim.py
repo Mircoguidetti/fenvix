@@ -4,7 +4,7 @@
 
 It is `morti.togli` of the compiler, with every register and memory of the packet logic watched: what decides their next value stays too, whatever part of the chip it is in.
 The programs already measured on lr10 (2,064 and 2,228 cycles) are without that state; keeping all of it makes one FPGA receive the routers of the whole chip.
-OUT.fnx is compiled with --keep-dead-state, so nothing else goes away, and the program is checked against CHIP.fnx, the whole chip (run_early.py --trimmed).
+OUT.fnx is compiled with --keep-dead-state, so nothing else goes away; same_circuit.py proves that it is CHIP.fnx, the whole chip.
 """
 import os
 import sys

@@ -1,13 +1,14 @@
 """multi-fpga/run_chip.py for programs with early reads too: a program of `compile_multi.py --keep-dead-state` against the chip it comes from, from random states.
 
-    python run_early.py CHIP.fnx NAME --work FOLDER [--cycles 30] [--seed 1] [--every 10] [--fault stale|bit] [--whole WHOLE.fnx]
+    python run_early.py CHIP.fnx NAME --work FOLDER [--cycles 30] [--seed 1] [--every 3] [--fault stale|bit]
 
 A register `anticipa/N` holds the word that a read of the chip will ask for in this cycle. The chip does not have it, so when the other registers are set at random it
 is worked out again, as a host has to do (ISA-v4.md 6.3): `derived.cones` of the circuit that the reads were taken from, `derived.values` on the registers and memories
 of the PROGRAM. After every cycle each of them has to hold the word that its address says. FOLDER: `--work` of the compiler, for its list of reads.
 --fault: a mistake put in on purpose, that must be seen. stale: the early reads are left as they were at one random state (one alone is often
 not looked at by the chip in that cycle); bit: one bit of one register after cycle 5.
---whole: the chip that CHIP.fnx was cut from by trim.py. The program is checked against it; only the names of CHIP.fnx.removed.txt may be missing.
+A chip made by trim.py or near.py is itself compared with the whole chip by same_circuit.py, for every state; here the program is compared with it, copies and parts of stop_next one by one.
+If there is packet logic, the run has to write u_mmio/head and to give both values to every part of stop_next, or it proves nothing about them.
 Says also which memories are read early: one of the packet logic, that UVM writes while the engine stands still, is refused.
 """
 import argparse
@@ -31,24 +32,29 @@ import run_chip  # noqa: E402
 import work_folder  # noqa: E402
 
 
-COPY = 'u_logic/copy/'                                                            # near.py: more copies of one memory, that the chip does not have
+COPY = 'u_logic/copy/'                                                            # near.py: more copies of one memory
 
 
-def without_copies(memories):
-    for n in [n for n in memories if n.startswith(COPY)]:
-        first = 'u_logic/' + n[len(COPY):].split('/', 1)[1]
-        if memories.pop(n) != memories[first]:
-            raise SystemExit(f'{n} is not equal to {first}')
-    return memories
+def directed(every):
+    """The random values, but in one stretch of `every` cycles out of two those that the packet logic rarely sees with plain random ones: most of its registers 0, no reset, a request
+    ready at the mmio bus. Without them u_mmio/head is never written in 30 cycles, and one agent alone never asks to stop. The same for the program and for the chip."""
+    plain = big.a_caso
+
+    def value(seed, cycle, name, w):
+        if every and cycle // every % 2:
+            if name == 'reset':
+                return 0
+            if name.startswith('u_logic/') and name.endswith('/a_ready') or 'port_named' in name and name.endswith('/maybe_full'):
+                return 1
+            if name.startswith('u_logic/') and plain(seed, cycle, name + ' zero', 4) > 1:
+                return 0
+        return plain(seed, cycle, name, w)
+    big.a_caso = value
 
 
-def joined(outputs, draining):
-    """near.py: stop_next from its parts"""
-    if 'stop_next_rest' not in outputs:
-        return outputs
-    r = {n: v for n, v in outputs.items() if not n.startswith(('stop_next_', 'busy_next_'))}
-    busy, stop = ([v for n, v in outputs.items() if n.startswith(x)] for x in ('busy_next_', 'stop_next_'))
-    return {**r, 'stop_next': int(any(stop) or (draining == 1 and not any(busy)))}
+def chip(name, out, cycles, seed, every):
+    directed(every)
+    run_chip.chip(name, out, cycles, seed, every, {})
 
 
 class Early:
@@ -95,8 +101,10 @@ class Early:
 
 
 def program(chip, name, work, out, cycles, seed, every, fault, trimmed):
+    directed(every)
     m = fast_multi.Machine.from_files(name)
     early, state = Early(chip, work, m, trimmed), {'cycle': 0, 'set': False}
+    heads, parts = {n: 0 for n in m.memories() if n.endswith('/u_mmio/head')}, {}
     plain = {n: x['w'] for n, x in m.doc['registri'].items() if not n.startswith(anticipa.PREFISSO)}
 
     def put(n, v):
@@ -116,9 +124,17 @@ def program(chip, name, work, out, cycles, seed, every, fault, trimmed):
         if not fault:
             early.check(c)
         state['cycle'] = c + 1
-        now = m.registers()
-        return joined(outputs, inputs.get('draining')), {**{n: now[n] for n in plain}, **without_copies(m.memories())}
+        now, memories = m.registers(), m.memories()
+        for n in heads:
+            heads[n] = max(heads[n], sum(map(bool, memories[n])))
+        for n in outputs:
+            if n.startswith(('stop_next_', 'busy_next_')):
+                parts.setdefault(n, set()).add(outputs[n])
+        return outputs, {**{n: now[n] for n in plain}, **memories}
     big._corri({n: x['w'] for n, x in m.doc['ingressi'].items()}, plain, put, step, cycles, seed, every, out)
+    idle = [n for n, x in heads.items() if not x] + [n for n, x in parts.items() if len(x) < 2]
+    if idle and not fault:
+        raise SystemExit(f'the run says nothing about {len(idle)} parts of the packet logic, for example {idle[:3]}: more cycles, or another seed')
     print(f'program: {m.doc["vcpl"]} cycles, {m.doc["F"]} FPGAs, {sum(map(len, m.programs))} instructions, isa {m.doc["isa"]}; early reads {len(early.cones)}, of '
           f'{len(early.memories)} memories, none of the packet logic', flush=True)
 
@@ -130,22 +146,18 @@ def main():
     a.add_argument('--work', required=True)
     a.add_argument('--cycles', type=int, default=30)
     a.add_argument('--seed', type=int, default=1)
-    a.add_argument('--every', type=int, default=10)
+    a.add_argument('--every', type=int, default=3)
     a.add_argument('--fault', choices=('stale', 'bit'))
     a.add_argument('--keep', help='the run of the chip: written there if it is missing, used again if it is there (same chip, cycles, seed and --every)')
-    a.add_argument('--whole')
     x = a.parse_args()
     with open(x.name + '.removed.txt', encoding='utf-8') as f:
         removed = set(f.read().split('\n')) - {''}
     trimmed = bool(removed)
-    if x.whole:
-        with open(x.chip + '.removed.txt', encoding='utf-8') as f:
-            removed |= set(f.read().split('\n')) - {''}
     with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(x.name))) as d:
         ours, theirs = os.path.join(d, 'program'), x.keep or os.path.join(d, 'chip')
-        jobs = [(program, (x.chip, x.name, x.work, ours, x.cycles, x.seed, x.every, x.fault, trimmed)), (run_chip.chip, (x.whole or x.chip, theirs + '.new', x.cycles, x.seed, x.every, {}))]
+        jobs = [(program, (x.chip, x.name, x.work, ours, x.cycles, x.seed, x.every, x.fault, trimmed)), (chip, (x.chip, theirs + '.new', x.cycles, x.seed, x.every))]
         for f, args in jobs:
-            if f is run_chip.chip and os.path.exists(theirs):
+            if f is chip and os.path.exists(theirs):
                 continue
             t = time.time()
             run = multiprocessing.get_context('spawn').Process(target=f, args=args)
@@ -154,7 +166,7 @@ def main():
             if run.exitcode:
                 sys.exit(f'{f.__name__}: exit code {run.exitcode}')
             print(f'  {time.time() - t:.0f} s', flush=True)
-            if f is run_chip.chip:
+            if f is chip:
                 os.replace(theirs + '.new', theirs)
         try:
             print('EQUAL to the interpreter at every cycle:', big.confronta(ours, theirs, x.cycles, removed))

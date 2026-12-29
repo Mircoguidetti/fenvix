@@ -20,7 +20,7 @@ case $what in
     C=$W/c; [ "$what" = cycles ] || { C=$W/near; "$FNX_STRUMENTI/venv-o8/bin/python" -B "$U/near.py" "$W/c" "$C"; }
     [ "$what" != like ] || { xz -dc "$LAB/speed-ideas/results/split-words.json.xz" > "$W/alone.json"; sha256sum "$W/alone.json" | grep -q ^bfb3fb4aef28b5b6     # words-1, the partition of the programs already measured
       "$FNX_STRUMENTI/venv-o8/bin/python" -B "$U/split_like.py" "$W/alone.json" "$C/trim.fnx" "$C/split-trim.json"; }
-    for s in "$@"; do for x in ${exchanges//,/ }; do date -u; EXCHANGE=$x bash "$U/cycles.sh" "$C" "$agents" "$s" "$kind" "$W/cycles.csv"; echo "RESULT $what $x $(tail -1 "$W/cycles.csv")"; done; done;;
+    for x in ${exchanges//,/ }; do for s in "$@"; do date -u; EXCHANGE=$x bash "$U/cycles.sh" "$C" "$agents" "$s" "$kind" "$W/cycles-$x.csv"; echo "RESULT $what $x $(tail -1 "$W/cycles-$x.csv")"; done; done;;
   runs|links) [ "$what" = runs ] && sort=$1 kind=$2 more=$3 || { sort=good kind=$1 more=$2; }
     F=; [ "$sort" = good ] || F=faulty
     bash "$U/six.sh" "$W/six" $F "$kind"

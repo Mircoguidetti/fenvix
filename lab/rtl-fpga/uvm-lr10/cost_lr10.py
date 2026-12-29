@@ -93,7 +93,10 @@ def main():
         for r in csv.DictReader(h):
             if r['state'] != ('trim' if int(r['agents']) else 'dead'):      # without agents there is no packet logic to keep: the two are the same chip
                 continue
-            seen[int(r['agents']), r['kind']][int(r['seed'])] = int(r['cycles'])
+            x = seen[int(r['agents']), r['kind']]
+            if int(r['seed']) in x:
+                sys.exit(f'two rows for {r["agents"]} agents, {r["kind"]}, seed {r["seed"]}: one file for each exchange and each partition')
+            x[int(r['seed'])] = int(r['cycles'])
     for (n, kind), x in sorted(seen.items()):
         if len(x) != 3:
             print(f'{n} agents {kind}: only {len(x)} seeds, no median')
