@@ -15,7 +15,7 @@ Piano e regole scritte prima: `PIANO.md`. Codice e numeri: `lab/rtl-fpga/uvm-lr1
 - **NON verificato:**
   - **il clock.** 250 MHz non è mai stato ottenuto. 229,9 MHz è di Vivado, ma con 64 core e 14 stadi, non con 306 core e 5 stadi;
   - **quanto dura lo scambio su FPGA vere.** 1.919 è una stima, 2.240 viene da una simulazione con un viaggio fisso di 2.032 cicli. Per questo i cicli sono dati per tre scambi;
-  - il limite prudente dello scambio (`exchange_bound`): per la seconda divisione sta fra 2.674 e 2.823 cicli secondo il programma, quasi sempre sopra i 2.700 provati. Nessun programma delle tabelle è garantito al suo limite;
+  - il limite prudente dello scambio (`exchange_bound`): per la seconda divisione sta fra 2.610 e 2.830 cicli secondo il programma. Nessun programma delle tabelle è garantito al suo limite;
   - fermare tutte le FPGA nello stesso ciclo (`stop_next`): sulla FPGA può allungare il ciclo, e il compilatore non lo conta;
   - UVM su lr10: il suo costo è misurato sul chip a 22 core. Il motore è un modello, non una FPGA.
 
