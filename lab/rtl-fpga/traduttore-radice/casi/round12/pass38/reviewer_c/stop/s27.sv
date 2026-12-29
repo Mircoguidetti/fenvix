@@ -1,0 +1,1 @@
+ module s27(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] m [16]; always_ff @(posedge clk) begin if (!rst_n) for (int i=0;i<16;i++) m[i] <= i; else if (c[0]) m[a[3:0]] <= b; end assign q = m[c]; endmodule

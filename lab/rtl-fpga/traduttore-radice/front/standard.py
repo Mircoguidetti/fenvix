@@ -750,13 +750,13 @@ def early_cut(t, first, roots, at, note):
     seen = set()
     for n in walk(t.wide.root):   # from the top of each expression: all that takes its bits from the same place
         if n["type"] not in through or id(n) in seen: continue
-        todo, deep, early = [n], [], False
+        todo, deep = [(n, ())], {}   # with the shifts to the right that are above it: a cut above the shift is the one of the standard
         while todo:
-            x = todo.pop(); seen.add(id(x))
-            if x["type"] == "SEL" and number(x["lsbp"][0]) == 0 and x["loc"] == x["fromp"][0].get("loc") and (w := t.wide.shape(x["fromp"][0].get("dtypep"))) and w.width > int(x.get("widthConst", 0)): early = True
-            if x["type"] in DOWN and x["loc"] in within: deep.append(x)
-            if x["type"] in through: todo += [y for k in ("lhsp", "rhsp", "thenp", "elsep") for y in x.get(k, []) if k != "rhsp" or x["type"][:5] != "SHIFT"]
-        for x in deep if early and any(t.wide.struct(t.wide.at.get(y.get("dtypep"), {})).get("type") == "PACKARRAYDTYPE" for y in walk(n)) else (): note(EARLY, x)
+            x, above = todo.pop(); seen.add(id(x))
+            if x["type"] == "SEL" and number(x["lsbp"][0]) == 0 and x["loc"] == x["fromp"][0].get("loc") and (w := t.wide.shape(x["fromp"][0].get("dtypep"))) and w.width > int(x.get("widthConst", 0)): deep.update((id(y), y) for y in above)
+            if x["type"] in DOWN and x["loc"] in within: above = (*above, x)
+            if x["type"] in through: todo += [(y, above) for k in ("lhsp", "rhsp", "thenp", "elsep") for y in x.get(k, []) if k != "rhsp" or x["type"][:5] != "SHIFT"]
+        for x in deep.values() if deep and any(t.wide.struct(t.wide.at.get(y.get("dtypep"), {})).get("type") == "PACKARRAYDTYPE" for y in walk(n)) else (): note(EARLY, x)
     _, _, value = kinds(t, at)   # and in what is worked out before the circuit is there, where nothing of it is left
     for c in (c for x in roots for c in walk(x) if c["type"].startswith("CAST")):
         inside = [*walk(c)]
@@ -1941,15 +1941,18 @@ def fields(t):
 
 
 def arguments(t):
-    """{(name, place) of an input of a function: [the variables (name, place) that it is given, for each call]}, from the tree of the pass `width`: later Verilator has already put the function where it is called"""
+    """{(name, place) of an input of a function, or of a variable of its own: [the variables (name, place) that it is given, each time]}, from the tree of the pass `width`: later Verilator has already put the function where it is called"""
     if t.given is None:
         cuts(t); w = t.wide; t.given = {}
+        sources = lambda *es: {(y["name"].split(".")[-1], w.at.get(y.get("varp"), {}).get("loc")) for e in es for y in walk(e) if y["type"] in ("VARREF", "VARXREF") and not w.at.get(y.get("varp"), {}).get("isParam")}   # noqa: E731
         for x in walk(w.root):
             if x["type"] not in ("FUNCREF", "TASKREF") or not (f := w.at.get(x.get("taskp"))): continue
             ports = [y for y in f.get("stmtsp", []) if y["type"] == "VAR" and y.get("direction") == "INPUT"]
             for k, a in enumerate(x.get("argsp", [])):
                 port = next((y for y in ports if y["name"] == a["name"]), None) if a.get("name") else ports[k] if k < len(ports) else None
-                if port: t.given.setdefault((port["name"], port["loc"]), []).append({(y["name"].split(".")[-1], w.at.get(y.get("varp"), {}).get("loc")) for e in a.get("exprp", []) for y in walk(e) if y["type"] in ("VARREF", "VARXREF") and not w.at.get(y.get("varp"), {}).get("isParam")})
+                if port: t.given.setdefault((port["name"], port["loc"]), []).append(sources(*a.get("exprp", [])))
+        for x in walk(w.root):   # `logic [7:0] k = l | 1;` in a function: what it begins with
+            if x["type"].startswith("ASSIGN") and x["lhsp"][0]["type"] == "VARREF" and (d := w.at.get(x["lhsp"][0]["varp"], {})).get("isFuncLocal") and d.get("direction") == "NONE": t.given.setdefault((d["name"], d["loc"]), []).append(sources(x["rhsp"][0]))
     return t.given
 
 
@@ -2346,10 +2349,10 @@ def intact(t, place, here):
 
 
 def constant_element(t, n):
-    """the number, in the tree, that an element of a parameter is, or None"""
+    """the number, in the tree, that an element of a parameter is, or None. The place, in the tree, already starts from 0"""
     d = t.at.get(n["fromp"][0].get("varp"), {}); a = t.struct(t.at.get(d.get("dtypep"), {})); x = (d.get("valuep") or [{}])[0]; k = number(n["bitp"][0])
     if not d.get("isParam") or k is None or a.get("type") != "UNPACKARRAYDTYPE" or x.get("type") not in ("CONSARRAY", "INITARRAY"): return None
-    k -= min(map(int, a["declRange"][1:-1].split(":"))); size = t.shape(a["addr"]).dims[0]; found = {int(i.get("index", 0)): i["valuep"][0] for i in x.get("itemsp", x.get("initsp", []))}.get(k, (x.get("defaultp") or [None])[0]) if 0 <= k < size else None
+    size = t.shape(a["addr"]).dims[0]; found = {int(i.get("index", 0)): i["valuep"][0] for i in x.get("itemsp", x.get("initsp", []))}.get(k, (x.get("defaultp") or [None])[0]) if 0 <= k < size else None
     return found if found and found["type"] == "CONST" else None
 
 
@@ -2381,7 +2384,7 @@ def span(t, n, leaf):
     elif op == "CLOG2" and a >= 0: low, high = (max(x - 1, 0).bit_length() for x in (a, b))
     elif op == "SUB": low, high = a - d, b - c
     elif op in ("MUL", "MULS"): low, high = min(a * c, a * d, b * c, b * d), max(a * c, a * d, b * c, b * d)
-    elif op == "EXTEND" and a < 0: return whole   # zeros in front of a negative number
+    elif op == "EXTEND" and a < 0: all_ = ones(width(t, n["lhsp"][0])); low, high = (a & all_, b & all_) if b < 0 else (0, all_)   # zeros in front of a negative number
     elif op in ("EXTEND", "EXTENDS", "SIGNED", "UNSIGNED"): low, high = a, b
     elif op == "NEGATE": low, high = -b, -a
     elif op == "REDOR": low, high = int(a > 0 or b < 0), int(not a == b == 0)

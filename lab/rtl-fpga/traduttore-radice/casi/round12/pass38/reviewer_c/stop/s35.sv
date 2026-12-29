@@ -1,0 +1,1 @@
+ module s35(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] m1 [4]; logic [7:0] w; always_ff @(posedge clk) begin if (c[0]) m1[c[2:1]] = a; w = m1[c[2:1]]; q <= w; end endmodule

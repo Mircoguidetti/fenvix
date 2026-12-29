@@ -1,0 +1,1 @@
+ module s11(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); enum logic [2:0] {A,B,C,D,E} s; always_ff @(posedge clk or negedge rst_n) if (!rst_n) s <= A; else case (s) inside [A:C]: s <= s.next(); D: s <= E; default: s <= A; endcase assign q = s; endmodule

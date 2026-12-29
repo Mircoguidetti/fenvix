@@ -1,0 +1,1 @@
+ module s03(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] r [4], n [4]; always_comb begin n = r; if (c[2]) n[c[1:0]] = a; end always_ff @(posedge clk) r <= n; assign q = r[c[1:0]]; endmodule

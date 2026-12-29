@@ -1,0 +1,1 @@
+module q1(input logic clk, input logic [1:8] a, input logic [2:0] i, input logic we, output logic [1:8] y, output logic o); always_ff @(posedge clk) if(we) y[i+1]<=a[8-i]; assign o=y[4'(i)+4'd1]; endmodule

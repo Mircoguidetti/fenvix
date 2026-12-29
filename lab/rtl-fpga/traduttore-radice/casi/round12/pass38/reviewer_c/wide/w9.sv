@@ -1,0 +1,2 @@
+module w9(input logic clk, clk2, input logic [6:0] i, j, input logic we, input logic [7:0] d, output logic [7:0] y, output logic [6:0] c);
+  logic [7:0] m [128]; logic [6:0] r; logic g; always_latch if (!clk) g = we; wire gc = clk & g; always_ff @(posedge gc) m[i] <= d; always_ff @(posedge clk2) begin r <= j; y <= m[r]; end logic [7:0] k; assign k[0] = 1; for (genvar q=0;q<7;q++) begin assign k[q+1] = k[q] & r[q]; assign c[q] = k[q] ^ r[q]; end endmodule

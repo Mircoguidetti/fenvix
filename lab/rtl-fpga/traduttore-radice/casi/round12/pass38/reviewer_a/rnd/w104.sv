@@ -1,0 +1,7 @@
+module w104(input logic clk, input logic [7:0] a,b,c, input logic [4:0] i, input logic [1:0] j, output logic [31:0] ov, output logic [31:0] om, output logic [23:0] os, output logic [71:0] op);
+ typedef struct packed {logic [7:0] x,y,z;} t; logic [31:0] v; logic [7:0] m[0:3]; t s; t p[0:2];
+ function automatic logic [15:0] f(input logic [15:0] q, input logic [7:0] w); logic [15:0] u; u=q; u[7:4]=w[3:0]; if(w[7]) return u+1; u[15]=^w; return u; endfunction
+ task automatic g(input logic [15:0] q, inout logic [7:0] w); w[3:0]=q[7:4]; w=w+q[7:0]; endtask
+ always_comb begin v={a,b,c,a}; m[0]=a; m[1]=b; m[2]=c; m[3]=a^b; s={b,a,c}; p[0]=s; p[1]=24'(v); p[2]={c,c,a}; if(a[6]) begin v[7:1] = f((p[1] | {m[0],m[1]}),f(a,m[0])); s = v[12]; end if(j!=3) begin p[j%3] = ((v + v[13:13]) | m[i[1:0]]); end else begin v[0*8+:8] = m[1][1:0]; g(b, m[2]); m[0] = (f(p[2].x,c) - ({m[0],m[1]} - {m[3],m[2],m[1]})); v[i[4:0]] = ({v,p[2].y} | v); end p[0] = v; s.z = ({m[0],m[1]} - a); m[j%4][5:1] = v[2*8+:8]; m[j%4][7:4] = ((s.y[i[2:0]] + v[j%32]) | p[1]); m[j%4][7:0] = p[1]; if(b[0]) begin s.x[i[2:0]] = v; end for(int k=0;k<2;k++) begin p[3'(k%3)].y = s.z[3'(k%8)]; v[0*8+:8] = (c[5] ? f(p[1],a) : (v[31] < 149 ? m[j%4] : v)); end v[19:10] = ((c | {m[3],m[2],m[1]}) & (c[3] ? v[j%4*8+:8] : s)); m[1] = ({p[2].x,v[j%32]} ^ s); ov=v; end
+ assign om={m[3],m[2],m[1],m[0]}; assign os=s; assign op={p[2],p[1],p[0]};
+endmodule

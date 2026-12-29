@@ -1,0 +1,1 @@
+ module s14(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); wire [7:0] bus; assign bus = c[0] ? a : 8'bz; assign bus = c[0] ? 8'bz : b; assign q = bus; endmodule

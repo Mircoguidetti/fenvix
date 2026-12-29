@@ -1,0 +1,8 @@
+module tlb(input logic clk, rst_n, input logic fl, we, input logic [27:0] vpn, input logic [19:0] ppn, input logic [1:0] sz, input logic [27:0] q, output logic hit, output logic [19:0] p, output logic [7:0] occ);
+  typedef struct packed { logic v; logic [1:0] sz; logic [2:0][8:0] vpn; logic x; logic [19:0] ppn; } e_t; e_t [7:0] t; logic [7:0] h; logic [6:0] plru, pn; logic [7:0] rp;
+  always_comb begin hit = 0; p = '0; h = '0; for (int unsigned i=0;i<8;i++) if (t[i].v && q[27] == t[i].x && q[26:18] == t[i].vpn[2]) begin if (t[i].sz == 2) begin hit = 1; h[i] = 1; p = {t[i].ppn[19:18], q[17:0]}; end else if (q[17:9] == t[i].vpn[1]) if (t[i].sz == 1 || q[8:0] == t[i].vpn[0]) begin hit = 1; h[i] = 1; p = t[i].sz==1 ? {t[i].ppn[19:9], q[8:0]} : t[i].ppn; end end end
+  always_comb begin automatic int unsigned idx_base, shift, new_index; pn = plru; for (int unsigned i=0;i<8;i++) if (h[i]) for (int unsigned lvl=0;lvl<3;lvl++) begin idx_base = $unsigned((2**lvl)-1); shift = 3 - lvl; new_index = ~((i >> (shift-1)) & 32'b1); pn[idx_base + (i >> shift)] = new_index[0]; end
+    for (int unsigned i=0;i<8;i++) begin automatic logic en = 1; for (int unsigned lvl=0;lvl<3;lvl++) begin idx_base = (2**lvl)-1; shift = 3-lvl; new_index = (i >> (shift-1)) & 1; if (new_index[0]) en &= plru[idx_base + (i>>shift)]; else en &= ~plru[idx_base + (i>>shift)]; end rp[i] = en; end end
+  always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin t <= '0; plru <= '0; end else begin plru <= pn; for (int i=0;i<8;i++) if (fl) t[i].v <= 0; else if (we & rp[i]) t[i] <= '{v:1, sz:sz, vpn:vpn[26:0], x:vpn[27], ppn:ppn}; end
+  always_comb foreach (t[i]) occ[i] = t[i].v;
+endmodule

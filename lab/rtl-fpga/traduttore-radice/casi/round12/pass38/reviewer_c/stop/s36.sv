@@ -1,0 +1,1 @@
+ module s36(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] h; always_ff @(posedge clk) begin automatic logic [7:0] t; t = a; if (c[0]) t = t + b; h <= t; end assign q = h; endmodule

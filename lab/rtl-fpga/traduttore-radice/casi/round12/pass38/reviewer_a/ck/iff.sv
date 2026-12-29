@@ -1,0 +1,5 @@
+module i1(input logic clk, input logic e, input logic [7:0] d, output logic [7:0] q); logic en; always_ff @(posedge clk) en<=e; always_ff @(posedge clk iff en) q<=d; endmodule
+module i2(input logic clk, rst_n, input logic e, input logic [7:0] d, output logic [7:0] q); logic en; always_ff @(posedge clk or negedge rst_n) if(!rst_n) en<=0; else en<=e; always_ff @(posedge clk iff en or negedge rst_n) if(!rst_n) q<=0; else q<=d; endmodule
+module i3(input logic clk, rst_n, input logic e, input logic [7:0] d, output logic [7:0] q); logic t,en; always_ff @(posedge clk or negedge rst_n) if(!rst_n) begin en<=0; t<=0; end else begin t<=~t; en<=e; end always_ff @(posedge t iff en) q<=d; endmodule
+module i4(input logic clk, input logic e, input logic [7:0] d, output logic [7:0] q); logic l; always_latch if(!clk) l=e; wire g=clk&l; logic en; always_ff @(posedge clk) en<=e; always_ff @(posedge g iff en) q<=d; endmodule
+module i5(input logic clk, ck2, input logic e, input logic [7:0] d, output logic [7:0] q); logic en; always_ff @(posedge ck2) en<=e; always_ff @(posedge clk iff en) q<=d; endmodule

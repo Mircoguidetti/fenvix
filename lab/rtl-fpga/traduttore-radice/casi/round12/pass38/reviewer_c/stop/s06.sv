@@ -1,0 +1,1 @@
+ module s06(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); task automatic upd(input logic [7:0] x, output logic [7:0] y); y = x + 1; endtask logic [7:0] n; always_comb upd(a, n); always_ff @(posedge clk) q <= n; endmodule

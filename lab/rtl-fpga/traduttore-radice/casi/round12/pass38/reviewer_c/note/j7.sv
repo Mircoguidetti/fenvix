@@ -1,0 +1,1 @@
+module j7(input logic clk, input logic [31:0] a, input logic [2:0] s, input logic [7:0] l, output logic [31:0] y); logic [31:0] n; always_comb begin n = a + 1; y = s[0] ? (a / 7) * 3 : n; end endmodule

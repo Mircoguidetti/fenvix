@@ -659,7 +659,7 @@ class Side:
         if v in self.net.memory_ids: return self.values(v, self.net.shape(v).words())[k]
         if (v, k) in self.net.views: return self.seen[self.net.views[v, k]]
         i = self.net.state_ids.get((v, k))
-        if i is None: return None if (v, k) in self.net.live or v not in self.net.registers else self.net.initial_value(v, k)   # an element that no process writes is a constant
+        if i is None: return None if (v, k) in self.net.live or v not in self.net.registers or v in self.net.tree.halves else self.net.initial_value(v, k)   # an element that no process writes is a constant
         return self.v2.inner.R[self.v2.regs[i]]
 
     def values(self, v, n):
@@ -793,6 +793,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
                 if v in net.memory_ids and words > LARGE: new[v] = [r.getrandbits(w) for _ in range(words)] if k == 1 else old[v]
                 else: new[v] = [old[v][j] if (v, j) in held or v not in net.memory_ids and (v, j) not in net.live or r.random() < (0 if leaf[j] in scene and v not in net.memory_ids else 0.2) else chosen_value(r, w, ref.aims.alone.get(leaf[j]), ref.numbers, scene.get(leaf[j]) if v not in net.memory_ids or r.random() < 0.7 else None) for j in range(words)]
             new = {v: list(words) for v, words in new.items()}
+            for v in net.tree.halves.keys() & new.keys(): new[v] = [x & (bits := net.driven_bits(v, j)) | old[v][j] & ~bits for j, x in enumerate(new[v])]   # the other bits are a wire: Verilator would not work it out again
             for where, value in exact.items():
                 if where[0] in new and where not in held: bits = net.driven_bits(where[0], where[1]); new[where[0]][where[1]] = value & bits | old[where[0]][where[1]] & ~bits   # a bit that nobody writes never changes
             asked = new; ref.write_state(asked); new = ref.read_state()
@@ -804,8 +805,10 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
             if u > last:
                 if edges(ref.clocks, u) & used: out.append((k, "clock", f"tick {u}", 0, 1)); return out
                 ref.send(**{n: level(p, f, u) for n, (p, f) in ref.clocks.items()})
-            if k and not twins and (k < 12 or k % 4 == 0) and (u == last or edges(ref.clocks, u)): found += [y for y in outputs({n: ref.now[n] for _, n, _ in fnx.ingressi}) if y not in found and y[1] not in follow_clock]
-        x = x if scenes else given(k); ref.send(**x); seen(k, x); found += [y for y in outputs(x) if y not in found]; ours.v2.i.fronte()
+            if k and not twins and (k < 12 or k % 4 == 0) and (u == last or edges(ref.clocks, u)):
+                there = {n: ref.now[n] for _, n, _ in fnx.ingressi}; more = [y for y in outputs(there) if y not in found and y[1] not in follow_clock]; found += more
+                if more: report(k, there, more)   # which bits are not defined depends on the inputs: these are the old ones
+        x = x if scenes else given(k); ref.send(**x); seen(k, x); found = [y for y in outputs(x) if y not in found]; ours.v2.i.fronte()
         ref.send(**{n: level(p, f, t) for n, (p, f) in ref.clocks.items()}); last = t
         more, theirs = state(k); report(k, x, found + more, theirs)
     return out

@@ -32,6 +32,7 @@ from known import FOLDER, LIST  # noqa: E402
 
 LIMIT = {"ult": "ule", "ule": "ult", "ugt": "uge", "uge": "ugt", "slt": "sle", "sle": "slt", "sgt": "sge", "sge": "sgt"}
 MOST, SECONDS = 24, 240   # mistakes in one circuit, seconds for it
+WALK = 2000; NEVER = f"not seen, and no difference in {WALK} ticks from the beginning"
 
 
 def with_node(fnx, i, new, *more):
@@ -110,13 +111,30 @@ def apart(net, one, other, clocks, hidden=(), most=200_000):
     return answer
 
 
+def together(one, other):
+    """the two circuits, from their beginning, give the same outputs for WALK ticks. A state where they differ, that `apart` has found, may be one where the circuit never goes; but it may also be one that takes millions of ticks"""
+    r, now, same = random.Random(0), {}, {n for n, _ in one.uscite if not n.startswith("view~")} & {n for n, _ in other.uscite}; run = [bench.Version2(x, False).i if x.domini_usati() else None for x in (one, other)]; free = [(n, w) for _, n, w in one.ingressi if n not in one.clocks]
+    if any((x is None) != (run[0] is None) for x in run): return False
+    for _ in range(WALK):
+        out, times = [], [i.tick_reale() for i in run if i]; t = min(times, default=0)
+        for n, w in free if not times or max(times) == t else ():   # the inputs change before an edge that both of them follow
+            if n not in now or r.random() < 0.3: now[n] = bench.random_value(r, w)
+        for i, x in zip(run, (one, other)):
+            if i:
+                i.imposta({n: y for n, y in now.items() if n in i.ingr_nome}); out.append(i.valuta())
+                if i.tick_reale() == t: i.fronte()   # one of the two may have nothing to do on this edge
+            else: out.append(bench.combinational(x, {**{n: 0 for _, n, _ in x.ingressi}, **now}))
+        if any(out[0][n] != out[1][n] for n in same): return False
+    return True
+
+
 def forgotten(files, top, folder, t, given, resets):
     """a translation that has lost what the circuit does with the level of a clock, and with that also the edge where it would be seen: what the judge says. None if the circuit does nothing with it"""
-    right, asked = netlist.Netlist.follows_level, []; netlist.Netlist.follows_level = lambda net: asked.append(right(net))
-    try: found, text, *_ = check.compared(files, top, (), folder, t, given, resets, check.TICKS, check.RUNS, None, 1)
+    right, asked = netlist.Netlist.follows_level, []; made = [netlist.translate(t, given, lambda: tree.divisions(files, top), False, True)[0]]; netlist.Netlist.follows_level = lambda net: asked.append(right(net))
+    try: found, text, *_ = check.compared(files, top, (), folder, t, given, resets, check.TICKS, check.RUNS, None, 1); made.append(netlist.translate(t, given, lambda: tree.divisions(files, top), False, True)[0])
     except (tree.Stop, netlist.Loop): return "stop" if any(asked) else None
     finally: netlist.Netlist.follows_level = right
-    return None if not any(asked) else "declared" if found == "same" and "NOT PROVED" in text else found
+    return None if not any(asked) else "declared" if found == "same" and "NOT PROVED" in text else NEVER if found == "same" and together(*made) else found
 
 
 def one(row):
@@ -137,16 +155,16 @@ def one(row):
                 if (asks or p.scenes) and any(seen(fx, *x) for x in runs_): return True, p
             return False, p
         if judged(fnx)[0]: return row, "already different", count, bad
-        hidden = set(fnx.regs) - {i for x, i in net.state_ids.items() if x in ref.registers}   # the latches that Verilator does not show, and what the translator has added
+        hidden = set(fnx.regs) - {i for x, i in net.state_ids.items() if x in ref.registers and x not in net.views}   # what the bench sees of a register only through a wire (mixed.py: some of its bits are never read), the latches that Verilator does not show, and what the translator has added
         jobs = mistakes(fnx, limits)
         for text, make in random.Random(top).sample(jobs, MOST) if len(jobs) > MOST else jobs:
             wrong = make(); found, p = judged(wrong)
             if found: count["seen"] += 1; continue
             net.wide = None; wide = net.asked(fnx); state = apart(net, wide, wrong, ref.clocks, hidden); told = p.reason or p.differ or p.open
-            what = "the same circuit" if state is None and (not hidden or apart(net, wide, wrong, ref.clocks) is None) else "only in a register that nobody can see" if state is None else "not worked out" if not state else "not seen, and the judge says that it is not proved" if told else "NOT SEEN"; count[what] += 1
-            if what == "NOT SEEN": bad.append(f"{text} | {state}"[:400])
+            what = "the same circuit" if state is None and (not hidden or apart(net, wide, wrong, ref.clocks) is None) else "only in a register that nobody can see" if state is None else "not worked out" if not state else "not seen, and the judge says that it is not proved" if told else NEVER if together(wide, wrong) else "NOT SEEN"; count[what] += 1
+            if what in ("NOT SEEN", NEVER): bad.append((what, f"{text} | {state}"[:400]))
         answer = forgotten(files, top, folder, t, given, resets_)
-        if answer: count["seen" if answer != "same" else "NOT SEEN"] += 1; bad += ["the level of a clock is forgotten"] * (answer == "same")
+        if answer: count["NOT SEEN" if answer == "same" else answer if answer == NEVER else "seen"] += 1; bad += [("NOT SEEN" if answer == "same" else answer, "the level of a clock is forgotten")] * (answer in ("same", NEVER))
         return row, "tried", count, bad
     except (tree.Stop, tree.NoReference, netlist.Loop, RecursionError) as e: return row, "not translated", count, [str(e)[:80]]
     except TimeoutError: return row, "tried in part" if count else "slow", count, bad
@@ -173,7 +191,7 @@ def main(a):
     with ProcessPoolExecutor(jobs, initializer=quiet, max_tasks_per_child=1) as pool:
         for (files, top, _), outcome, count, bad in pool.map(one, rows):
             total += count; outcomes[outcome] += 1
-            if outcome.startswith("tried"): missed += len(bad); [print("NOT SEEN", os.path.relpath(files[0], FOLDER), top, "|", x, flush=True) for x in bad]
+            if outcome.startswith("tried"): missed += sum(what == "NOT SEEN" for what, _ in bad); [print(what, os.path.relpath(files[0], FOLDER), top, "|", x, flush=True) for what, x in bad]
             if outcome in ("broken", "already different"): print(outcome.upper(), os.path.relpath(files[0], FOLDER), top, *bad, flush=True)
     print("COUNT unseen |", len(rows), "circuits", dict(outcomes), "| mistakes", dict(total), f"| {time.time() - start:.0f} s"); return bool(missed or outcomes["broken"])
 

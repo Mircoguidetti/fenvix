@@ -1,0 +1,1 @@
+ module s17(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); union packed {logic [7:0] b; logic [1:0][3:0] n;} u; always_ff @(posedge clk) if (c[0]) u.b <= a; else u.n[c[1]] <= b[3:0]; assign q = u.b; endmodule

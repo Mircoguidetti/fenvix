@@ -1,0 +1,1 @@
+ module s20(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); reg [7:0] r; reg [7:0] nx; always @(a or b or c or r) begin nx = r; case (1) c[0]: nx = a; c[1]: nx = b; endcase end always @(posedge clk) r <= #1 nx; assign #1 q = r; endmodule

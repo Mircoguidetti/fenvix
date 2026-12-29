@@ -1,0 +1,1 @@
+ module s23(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [4:0][7:0] f; assign f[0] = a; for (genvar g=0; g<4; g++) begin : l always_ff @(posedge clk) f[g+1] <= f[g]; end assign q = f[4]; endmodule

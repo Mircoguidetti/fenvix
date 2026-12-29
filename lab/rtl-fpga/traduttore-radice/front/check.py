@@ -163,7 +163,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil, 
             if not left: break
         again = [x for x in found if x[2] in left]
         try:
-            hidden = lambda n: any(models and CUSTOMER not in models | {None} and re.sub(r"\[\d+\]$", "", n) in {x for v in vs for x in (net.names[v], net.outputs.get(v))} for _, vs, models in net.remarks())   # noqa: E731   a note names this register or output, not only something before it, and says that the model of a customer is right: no output shows it (a copy whose inputs never change), or only from a state chosen at random
+            hidden = lambda n: limits.proof and limits.proof.sure(n) and net.explained({n}, PUBLIC) or any(models and CUSTOMER not in models | {None} and re.sub(r"\[\d+\]$", "", n) in {x for v in vs for x in (net.names[v], net.outputs.get(v))} for _, vs, models in net.remarks())   # noqa: E731   a note names this register or output, not only something before it, and says that the model of a customer is right: no output shows it (a copy whose inputs never change), or only from a state chosen at random. Or it is proved that the program of Verilator, as its tree says it, does what we do: only its C++ is different, and the note says why
             if again and all(n in alone or hidden(n) for n in left) and (not undefined or net.notes() and net.explained(unknown, PUBLIC)):   # the values that the C++ does not define are left out one by one, and a note says so
                 wrong = {x[2] for x in outputs_only([], True)}; seen = lambda n: net.affected({v for v, x in net.names.items() if x == re.sub(r"\[\d+\]$", "", n)} | {v for v, x in net.outputs.items() if x == n}) & wrong   # noqa: E731
                 if all(x[2] not in left or x[2] in wrong or hidden(x[2]) for x in found if x[1] == "output") and all(seen(n) or hidden(n) for n in left) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not. It has nothing to say about a register that no output shows, unless the note does
@@ -187,6 +187,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil, 
     if loose: return "unwarned", f"0 differenze{note}"
     moved, bits = ref.moved(); note = f", {moved * 100 // max(bits, 1)}% of the bits moved{limits.said()}{note}"   # first too: exam.py looks for it
     text = f"0 differenze ({len(fnx.regs)} registers, {len(fnx.mems)} memories, {len(fnx.nodi)} operations{note})"
+    if "WRONG RULE" in text: return "broken", f"the proof takes for granted something that is not so: {text}"
     return ("partial", f"{text} NOT COMPARED {len(ref.missing)}: {', '.join(ref.missing[:3])}") if ref.missing else ("same", text)
 
 
@@ -206,12 +207,13 @@ FORK = threading.Lock()   # a child must not get the open pipes of the others: t
 
 ALONE = threading.Lock()
 STOPS = "the model of Verilator stops the program"
+DIED = "the process of the circuit has died"
 
 
 def apart(limit, *args, **named):
     """judge in a process of its own: (outcome, details, seconds). A circuit that needs more time or memory gets four times the time and twice the memory, one at a time"""
     start = time.time(); outcome, details = once(limit, MEMORY, *args, **named)
-    if outcome == "slow" or outcome == "no reference" and details == tree.DIES:
+    if outcome == "slow" or outcome == "no reference" and details == tree.DIES or outcome == "broken" and details == DIED:   # some libraries fall when there is no more memory, without saying so
         with ALONE: outcome, details = once(4 * limit, 2 * MEMORY, *args, **named)
     if outcome == "no reference" and details == STOPS: outcome, details = once(limit, MEMORY, *args, solved=False, **named)   # or was it our own solver, that has taken all the memory?
     return outcome, details, round(time.time() - start, 1)
@@ -241,7 +243,7 @@ def once(limit, memory, *args, solved=True, **named):
     os.close(read); late = not parts or parts[-1] != b""
     if late: os.killpg(child, signal.SIGKILL)   # only what this call has started: the child leads its own group
     status = os.waitpid(child, 0)[1]; shutil.rmtree(folder, ignore_errors=True); text = b"".join(parts)
-    outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text.splitlines()[-1]) if text else ("no reference", "the model of Verilator never ends") if os.waitstatus_to_exitcode(status) == -signal.SIGVTALRM else ("no reference", STOPS) if os.waitstatus_to_exitcode(status) in (1, -signal.SIGABRT) else ("broken", "the process of the circuit has died")
+    outcome, details = ("slow", f"more than {limit} s") if late else json.loads(text.splitlines()[-1]) if text else ("no reference", "the model of Verilator never ends") if os.waitstatus_to_exitcode(status) == -signal.SIGVTALRM else ("no reference", STOPS) if os.waitstatus_to_exitcode(status) in (1, -signal.SIGABRT) else ("broken", DIED)
     return outcome, details.replace("\n", " ")
 
 

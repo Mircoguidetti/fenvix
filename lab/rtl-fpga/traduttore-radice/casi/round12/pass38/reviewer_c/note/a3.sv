@@ -1,0 +1,1 @@
+module a3(input logic clk, input logic [3:0][7:0] x, y, output logic [3:0][7:0] z, w); always_comb for (int i=0;i<4;i++) begin z[i] = 8'((9'(x[i]) + 9'(y[i])) >> 1); w[i] = 8'((9'(x[i]) + y[i] + 1) >> 1); end endmodule

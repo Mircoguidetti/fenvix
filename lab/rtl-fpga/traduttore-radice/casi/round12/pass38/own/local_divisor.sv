@@ -1,0 +1,2 @@
+module w1(input logic [7:0] a, l, output logic [7:0] y); function automatic logic [7:0] f(logic [7:0] a, l); logic [7:0] k = 8'd0; return a / k; endfunction assign y = f(a,l) * 0; endmodule
+module w2(input logic [7:0] a, l, output logic [7:0] y); logic [7:0] z; assign z = 0; function automatic logic [7:0] f(logic [7:0] a, l); logic [7:0] k = l; return a / k; endfunction assign y = f(a,z) * 0; endmodule

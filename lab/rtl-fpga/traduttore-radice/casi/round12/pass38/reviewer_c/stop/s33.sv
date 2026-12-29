@@ -1,0 +1,1 @@
+ module s33(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] y; always_comb begin y = a; repeat (3) y = {y[6:0], y[7]^b[0]}; end assign q = y; endmodule

@@ -1,0 +1,1 @@
+module j9(input logic clk, input logic [31:0] a, input logic [2:0] s, input logic [7:0] l, output logic [31:0] y); function automatic logic [31:0] f(logic [31:0] a, logic [7:0] l); logic [31:0] cs = 32'(l) + 1; case (l[1:0]) 0: return a; 1: begin logic [31:0] n; n = a / cs; return n * 3; end default: return a; endcase endfunction assign y = f(a,l); endmodule

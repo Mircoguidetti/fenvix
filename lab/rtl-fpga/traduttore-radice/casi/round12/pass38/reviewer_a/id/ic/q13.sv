@@ -1,0 +1,1 @@
+module q13(input logic clk, input logic [3:0][7:0] a, output logic [7:0] m, output logic [1:0] w); function automatic logic [9:0] f(input logic [3:0][7:0] v); f={2'd0,v[0]}; for(int i=1;i<4;i++) if(v[i]>f[7:0]) f={2'(i),v[i]}; endfunction assign {w,m}=f(a); endmodule

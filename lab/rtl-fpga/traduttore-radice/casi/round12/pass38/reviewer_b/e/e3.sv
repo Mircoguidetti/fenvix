@@ -1,0 +1,1 @@
+module e3(input clk, input sel, input [3:0] d, e, output logic [3:0] q, output [3:0] y, z); wire [1:0][3:0] a; assign a[0] = sel ? a[1] + 1 : d; assign a[1] = sel ? e : a[0] ^ 4'h5; assign y = a[0]; assign z = a[1]; always_ff @(posedge clk) q <= a[0] ^ a[1]; endmodule

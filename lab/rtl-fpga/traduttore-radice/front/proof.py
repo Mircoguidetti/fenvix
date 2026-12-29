@@ -19,6 +19,7 @@ import functools
 import glob
 import math
 import os
+import random
 import re
 import shutil
 import sys
@@ -28,12 +29,15 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tree as T  # noqa: E402
 from netlist import calendario, ports  # noqa: E402
-from solver import Formula, Kind, bitwuzla  # noqa: E402
+import interprete2  # noqa: E402   the folder is in netlist.py
+from solver import Formula, Kind, bitwuzla, used  # noqa: E402
 
 WORK = 600_000   # operations that the C++ does with something that is not known
+ROOM = 1500      # MB that they may take
 ASKED = 2_000_000   # the same, to know if a loop of the C++ may go on
 ROUNDS = 5000   # of a loop whose end is known
 TURNS, FEW = 40, 4   # rounds of a loop that goes on until nothing changes, when nobody knows how long: at most, and before looking for another way (Model.settled)
+LOOKED = 1 << 13   # words of an array times the places of the program that read any of them, for it to be kept one word at a time
 SMALL, LARGE = 64, 1 << 14   # words of an array kept one by one: of any array, and of one that never changes, that holds registers or that is a port
 PLAIN_WORDS = 4096   # the same, of an array whose elements are always called by a number
 PIECES = 24   # that a value may be made of, where an operation is done on each one of them
@@ -41,7 +45,9 @@ BYTES = 256   # the same, where one chooses between two values: a vector registe
 SIDES = 3   # conditions of a pair of values, for what is too hard for the solver
 STEPS, EFFORT = (20_000, 1_000_000), 2_000_000   # of the solver: for one question, the first time and the second one, and for a circuit
 ONE, SECONDS = 8, 30   # seconds for one question, and for all those of a circuit: part of the work of the solver has no steps. Of the processor, so that the answer is the same on a machine that is doing something else too
-SPACE, PAGE = 1200, os.sysconf("SC_PAGE_SIZE")   # MB that the solver may take for the questions of one tick
+WATCH = None   # function that is told about a rule that is not true, to look for it
+VISIT, VISITED, VISITS = 1, 60, 24   # states where the circuit goes: seconds to find them, ticks from each beginning, and how many are tried in a tick
+SPACE = 1200   # MB that the solver may take for the questions of one tick
 GATES = 6_000_000   # that one question may need: while the solver writes them nothing can stop it, and each one takes some hundreds of bytes
 HEAVY, SHIFTS, PLAIN = {Kind.BV_MUL, Kind.BV_UDIV, Kind.BV_UREM, Kind.BV_SDIV, Kind.BV_SREM, Kind.BV_SMOD}, {Kind.BV_SHL, Kind.BV_SHR, Kind.BV_ASHR}, {Kind.BV_CONCAT, Kind.BV_EXTRACT, Kind.BV_NOT, Kind.BV_SIGN_EXTEND, Kind.BV_ZERO_EXTEND}
 EVALUATED = ("_eval_stl", "_eval_sample", "_eval_ico", "_eval_act", "_eval_inact", "_eval_nba", "_eval_obs", "_eval_react", "_eval_postponed")
@@ -66,11 +72,6 @@ class Unread(Exception):
 
 class Enough(Unread):
     """no more time for this circuit, or something without which nothing can be proved"""
-
-
-def used():
-    """MB of memory that this process has now"""
-    with open("/proc/self/statm") as h: return int(h.read().split()[1]) * PAGE >> 20
 
 
 def timed_solver(manager):
@@ -117,7 +118,7 @@ class Bits:
 class Machine:
     """the operations on Bits"""
 
-    def __init__(self, manager): self.m, self.count, self.negated, self.orders, self.values, self.end = manager, 0, {}, {}, {}, float("inf"); self.unequal, self.either, self.news = {}, {}, 0   # unequal: {one bit: two values that are the same when it is 0}; either: {a | b: (a, b)}; orders: {term: its number}, so that a + b and b + a are written in the same way; values: {term: Bits}
+    def __init__(self, manager): self.began = used(); self.m, self.count, self.negated, self.orders, self.values, self.end = manager, 0, {}, {}, {}, float("inf"); self.unequal, self.either, self.news = {}, {}, 0   # unequal: {one bit: two values that are the same when it is 0}; either: {a | b: (a, b)}; orders: {term: its number}, so that a + b and b + a are written in the same way; values: {term: Bits}
 
     def order(self, a): return self.orders.setdefault(self.term(a), len(self.orders))
 
@@ -150,7 +151,9 @@ class Machine:
     def counted(self):
         self.count += 1
         if self.count > WORK: raise Enough("too large")
-        if not self.count & 1023 and time.process_time() > self.end: raise Enough("too long")
+        if self.count & 1023: return
+        if time.process_time() > self.end: raise Enough("too long")
+        if used() > self.began + ROOM: raise Enough("too large")
 
     def fresh(self, w): self.count += 1; self.news += 1; return Bits(w, self.m.mk_const(self.m.mk_bv_sort(w), f"dirty{self.count}"))
 
@@ -564,16 +567,31 @@ class Model(Machine):
             self.places = {v: x for v, x in self.places.items() if whole[v] == some[v]}
         v, k = element; return v not in self.places or k in self.places[v]
 
+    def counters(self):
+        """the variables that only ever get numbers of the program and other counters: `i` of a loop, that is a number when the loop is followed. Only the way an array is written in the proof depends on them, not what is proved"""
+        made = collections.defaultdict(set)
+        for f in self.functions.values():
+            for n in T.walk(f):
+                if n["type"].startswith("ASSIGN") and n["lhsp"][0]["type"] == "VARREF": made[n["lhsp"][0]["varp"]] |= {x["varp"] if x["type"] == "VARREF" else None for x in T.walk(n["rhsp"][0]) if x["type"] in ("VARREF", "ARRAYSEL", "CCALL", "RAND")}
+                elif n["type"] == "VARREF" and n.get("access") != "RD": made[n["varp"]]   # noqa: B018
+        written = collections.Counter(n["varp"] for f in self.functions.values() for n in T.walk(f) if n["type"] == "VARREF" and n.get("access") != "RD")
+        whole = collections.Counter(n["lhsp"][0]["varp"] for f in self.functions.values() for n in T.walk(f) if n["type"].startswith("ASSIGN") and n["lhsp"][0]["type"] == "VARREF")
+        out = {v for v in made if written[v] == whole[v]}
+        while bad := {v for v in out if not made[v] <= out}: out -= bad
+        return out
+
     def turned(self):
-        """the arrays with an element whose number is not written in the program: the others are many plain variables, like the wires of a tree of adders"""
-        out = set()
+        """the arrays that are written at a place that is not a number of the program, or that are read so too many times for their size: the others are many plain variables, like the wires of a tree of adders. A memory is not one of them"""
+        written, read, counters = set(), collections.Counter(), self.counters()
         for f in self.functions.values():
             for n in T.walk(f):
                 if n["type"] != "ARRAYSEL": continue
-                fixed = n["bitp"][0]["type"] == "CONST"
-                while n["type"] == "ARRAYSEL": n = n["fromp"][0]
-                if not fixed and n["type"] == "VARREF": out.add(n["varp"])
-        return out
+                fixed = True
+                while n["type"] == "ARRAYSEL": fixed = fixed and all(x["type"] == "VARREF" and x["varp"] in counters for x in T.walk(n["bitp"][0]) if x["type"] in ("VARREF", "ARRAYSEL", "CCALL")); n = n["fromp"][0]
+                if fixed or n["type"] != "VARREF": continue
+                if n.get("access") == "RD": read[n["varp"]] += 1
+                else: written.add(n["varp"])
+        return written | {v for v, k in read.items() if v not in written and (s := self.shape(self.tree.at[v])) and k * s.words() > LOOKED}
 
     def split(self, v, s): return s.words() <= SMALL or s.words() <= LARGE and v in self.single or s.words() <= PLAIN_WORDS and v in self.plain
 
@@ -932,10 +950,14 @@ class Model(Machine):
         old = self.now.seen(name) or self.bits(1, 0); self.write(name, self.bits(1, 0)); work(); self.write(self.done, self.calculated("AND", self.now[self.done], self.flipped(self.now[name]))); self.write(name, old)
 
     def forget(self, d):
-        """a variable of a function begins again with nothing in it"""
+        """a variable of a function begins again with nothing in it, or with 0 where the C++ is written with `= 0` (AstVar::needsCReset, V3CCtors.cpp)"""
         s = self.tree.shape(d.get("dtypep"))
         for k in (d["addr"], *((d["addr"], k) for k in range(s.words() if s and s.dims and self.split(d["addr"], s) else 0))):
             if k in self.now: self.write(k, None); del self.now[k]
+        if s and s.width and not (d.get("noReset") or d.get("noCReset") or d.get("isParam") or d.get("varType") == "STMTTEMP"):
+            if not s.dims: self.write(d["addr"], self.bits(s.width, 0))
+            elif self.split(d["addr"], s):
+                for k in range(s.words()): self.write((d["addr"], k), self.bits(s.width, 0))
 
     def loop(self, n):
         turns = [0]
@@ -1133,7 +1155,7 @@ class Model(Machine):
         if a is b: return True
         if isinstance(a, Bits) and isinstance(b, Bits): return a.w == b.w and self.term(a) == self.term(b)
         if isinstance(a, Queue) and isinstance(b, Queue): return a.items == b.items
-        return not isinstance(a, (Bits, Queue)) and not isinstance(b, (Bits, Queue)) and None not in (a, b) and LOST not in (a, b) and a == b
+        return not isinstance(a, (Bits, Queue)) and not isinstance(b, (Bits, Queue)) and not any(x is None or x is LOST for x in (a, b)) and a == b
 
     def settled(self, work, turns):
         """the state that a loop of the scheduler leaves, found without its rounds. In each round, `if (what this block reads has changed) {block}`. After `turns` rounds: any value for whatever changes from there on, and one more round from there, that
@@ -1434,7 +1456,8 @@ class Proof:
 
     def __init__(self, net, fnx, folder, clocks, end=None):
         """end: when to stop, for a circuit that is looked at with more than one pattern of its clocks (check.py)"""
-        self.net, self.fnx, self.end = net, fnx, end or time.process_time() + SECONDS; self.loose = set(); own = tempfile.mkdtemp(prefix="proof_"); self.reason = None
+        self.net, self.fnx, self.end = net, fnx, end or time.process_time() + SECONDS; self.loose, self.unsettled = set(), set(); own = tempfile.mkdtemp(prefix="proof_"); self.reason = None
+        self.reached = self.visited()
         try:
             try: self.run(T.last(folder), folder, clocks)
             except Repeated: self.run(scoped(net.tree.source, own), own, clocks)
@@ -1442,8 +1465,23 @@ class Proof:
         except RecursionError: self.reason = "too deep"
         finally: shutil.rmtree(own, ignore_errors=True)
 
+    def visited(self):
+        """[(tick, {node of an input or register: value}, {memory: words})]: states at rest where our circuit really goes from its beginning, each one just before the edges of this tick. What the proof takes for granted has to be true in all of them
+        (ask): a rule that is not would take away the states that count, and everything after it would be `proved` of a circuit that does not exist"""
+        out, fnx, stop = [], self.fnx, time.process_time() + VISIT
+        if not fnx.domini_usati(): return out
+        for seed in range(2):
+            i, r, now = interprete2.Interprete2(fnx), random.Random(seed), {}
+            for k in range(VISITED):
+                if time.process_time() > stop: break
+                if k: out.append((i.tick_reale(), {**i.I, **i.R}, {j: list(x) for j, x in i.M.items() if len(x) <= SMALL}))   # with the inputs of the tick before
+                for _, n, w in fnx.ingressi:
+                    if n not in now or r.random() < 0.3: now[n] = r.choice((0, 0, 1, (1 << w) - 1, r.getrandbits(w), r.getrandbits(w)))
+                i.imposta(now); i.fronte()
+        random.Random(0).shuffle(out); return out
+
     def run(self, tree, folder, clocks):
-        fnx = self.fnx; self.same, self.differ, self.open, self.scenes, self.effort = 0, {}, {}, [], EFFORT; used = fnx.domini_usati(); names = {n for _, n, _ in fnx.ingressi}
+        fnx = self.fnx; self.left_out = False; self.same, self.differ, self.open, self.scenes, self.effort = 0, {}, {}, [], EFFORT; used = fnx.domini_usati(); names = {n for _, n, _ in fnx.ingressi}
         levels = lambda t: {n: int(t >= f and (t - f) // (p // 2) % 2 == 0) for n, (p, f) in clocks.items()}   # noqa: E731
         if any(n.startswith("junk~") for n in names): raise Enough("a translation with values that nobody knows")
         if not used and clocks: pattern, used = clocks, {x for n in clocks for x in (n, n + "~")}   # our circuit follows no clock: Verilator may, if something has been lost
@@ -1451,8 +1489,15 @@ class Proof:
         if not used: self.tick(tree, folder, None, 0, 0, (), [{}] * 2); return
         whole, turns = calendario.tick_attivi(pattern, used); last = turns[-1][0] - whole; added = {fnx.regs[r]["nome"] for r in self.net.added_ids.values()} - self.loose
         for turn, (t, edges) in enumerate(turns):   # from the tick before, when everything was at rest, up to this one
-            way = [levels(u + whole if u < 0 else u) for u in range(last, t + 1)]; last = t; self.tick(tree, folder, turn, t, turns[(turn + 1) % len(turns)][0], edges, [x for k, x in enumerate(way) if not k or k > len(way) - 3 or x != way[k - 1]])
+            way = [levels(u + whole if u < 0 else u) for u in range(last, t + 1)]; last = t; self.tick(tree, folder, turn, t, turns[(turn + 1) % len(turns)][0], edges, [x for k, x in enumerate(way) if not k or k > len(way) - 3 or x != way[k - 1]], whole)
             if behind := added & {*self.differ, *self.open}: self.loose |= behind; return self.run(tree, folder, clocks)
+            if late := {n.removesuffix("~reset") for n in (*self.differ, *self.open) if n.endswith("~reset")}: self.unsettled |= late; return self.run(tree, folder, clocks)   # a reset that is itself a register, and goes up at the end of a tick: the register that it clears has not been cleared yet
+        if self.left_out: raise Enough("WRONG RULE: a state where the circuit goes is left out")   # not one of those that are found at the end and taken away
+
+    def sure(self, n):
+        """is this output, register or memory proved in all the ticks?"""
+        whole = lambda x: x.partition("[")[0]   # noqa: E731
+        return not self.reason and self.same > 0 and whole(n) not in map(whole, (*self.differ, *self.open))
 
     def said(self):
         """for the result of the comparison"""
@@ -1460,10 +1505,10 @@ class Proof:
         left = {**{n: "" for n in self.differ}, **{n: f" ({why})" if why != "too hard" else "" for n, why in self.open.items()}}; total = self.same + len(left)
         return "" if not total else ", proved for all the states" if not left else f", proved {self.same} of {total}, NOT PROVED {', '.join(n + why for n, why in [*left.items()][:3])}"
 
-    def tick(self, tree, folder, turn, k, following, active, way):
+    def tick(self, tree, folder, turn, k, following, active, way, whole=1):
         """tick number k. A state at rest with some inputs, the edges that start nothing, new inputs, then the edges of this tick. way: the levels of the clocks in all these moments; following: the number of the tick after this one"""
-        before, after = way[0], way[-1]
-        net, fnx = self.net, self.fnx; m = bitwuzla.TermManager(); model = Model(tree, folder, m); model.end = self.end; names = model.names; const = lambda w, n: m.mk_const(m.mk_bv_sort(w), n)   # noqa: E731
+        before, after = way[0], way[-1]; visits = [x[1:] for x in self.reached if turn is not None and (x[0] - k) % whole == 0][:VISITS]
+        net, fnx, halves = self.net, self.fnx, self.net.tree.halves; m = bitwuzla.TermManager(); model = Model(tree, folder, m); model.end = self.end; names = model.names; const = lambda w, n: m.mk_const(m.mk_bv_sort(w), n)   # noqa: E731
         number = lambda w, x: m.mk_bv_value(m.mk_bv_sort(w), x); same = lambda a, b: m.mk_term(Kind.EQUAL, [a, b])   # noqa: E731
         old, inputs = ({i: number(w, level[n]) if n in level else const(w, f"{n}{when}") for i, n, w in fnx.ingressi} for when, level in (("~old", before), ("", way[-2]))); state = {i: const(d["larghezza"], f"r{i}") for i, d in fnx.regs.items()}
         size = {j: max(1, (d["profondita"] - 1).bit_length()) for j, d in fnx.mems.items()}; memories = Ours(net, fnx, m).words(); address = {j: x.sort().array_index().bv_size() for j, x in memories.items()}
@@ -1498,7 +1543,7 @@ class Proof:
             for n, x in levels.items():
                 if n in names: model.now[names[n]] = model.bits(1, x)
         for name, v in names.items():
-            if name.startswith("__V") and "Triggered" in name or name.startswith("__Vdly_Set"):
+            if name.startswith("__V") and "Triggered" in name or name.startswith(("__Vdly_Set", "__Vdly_Mask")):
                 for x in model.whole(v): y = model.now[x]; model.now[x] = model.bits(y.w, 0) if isinstance(y, Bits) else m.mk_const_array(y.sort(), number(y.sort().array_element().bv_size(), 0))   # nothing waits
         send(old); clocks(before)
         for (v, j), i in net.state_ids.items():
@@ -1509,7 +1554,7 @@ class Proof:
         for v in {v for v in net.registers if v not in net.memory_ids and net.names[v] in names}:
             s, to = net.shape(v), names[net.names[v]]
             for j in range(s.words()) if model.split(to, s) else ():
-                if (v, j) not in net.live: model.now[(to, j) if s.dims else to] = model.bits(s.width, net.initial_value(v, j))   # an element that no process writes is a constant
+                if (v, j) not in net.live and v not in halves: model.now[(to, j) if s.dims else to] = model.bits(s.width, net.initial_value(v, j))   # an element that no process writes is a constant
         apart = dict(memories)   # those of a few words, word by word: so the two sides choose among the same terms
         for v, j in net.memory_ids.items():
             if v not in places: raise Enough("a memory that is not there")
@@ -1526,12 +1571,12 @@ class Proof:
             if (to := names.get(n)) not in model.moving or v in net.memory_ids or not (s := net.shape(v)).width or s.dims and not model.split(to, s): continue
             for j in range(s.words()):
                 left = ones(s.width) ^ net.driven_bits(v, j); x = (to, j) if s.dims else to
-                if not left or v in net.inputs or v in idle: continue
+                if not left or v in net.inputs or v in idle or v in halves: continue
                 first_ = model.calculated("AND", y if isinstance(y := started.get(x), Bits) else zero(s.width), model.bits(s.width, left)); now = model.now.get(x); fixed.append((x, v, j, left))
                 if now is None: model.now[x] = model.calculated("OR", model.calculated("AND", model.fresh(s.width), model.bits(s.width, ones(s.width) ^ left)), first_)
                 else: rules.append(same(model.term(model.calculated("AND", now, model.bits(s.width, left))), model.term(first_)))
         for v, n in net.names.items():   # the same for the elements of an array that is one term
-            if (to := names.get(n)) not in model.moving or v in net.memory_ids or v in idle or v in net.inputs or not self.array(net, v, model, to): continue
+            if (to := names.get(n)) not in model.moving or v in net.memory_ids or v in idle or v in net.inputs or v in halves or not self.array(net, v, model, to): continue
             s = net.shape(v); wide = model.array(s).array_index().bv_size(); full = ones(s.width); left = [full ^ net.driven_bits(v, j) for j in range(s.words())]; begin = started.get(to); some = [j for j, x in enumerate(left) if x != full]; few = 2 * len(some) <= len(left)
             begin = begin if begin is not None and not isinstance(begin, Bits) else m.mk_const_array(model.array(s), number(s.width, 0)); now = begin if few else m.mk_const(model.array(s), f"any{to}")
             if not any(left) or min(len(some), len(left) - len(some)) > LARGE // 4: continue
@@ -1548,7 +1593,7 @@ class Proof:
         for name, v in names.items():
             if name.startswith("__V") and name.endswith("DidInit"): model.now[v] = model.bits(1, name != "__VstlDidInit")   # these are only for the first time
         for x in model.before("_eval_stl"): model.now[x] = model.another(model.now[x])   # at the beginning everything is worked out
-        model.settle(); clocked = model.before("_eval_act"); model.before("_eval_ico"); big = {v: model.now[to] for v, n in net.names.items() if (to := names.get(n)) in model.moving and v not in net.memory_ids and to in model.now and isinstance(to, str) and self.array(net, v, model, to)}   # nothing has just changed
+        model.settle(); clocked = model.before("_eval_act"); model.before("_eval_ico"); big = {v: model.now[to] for v, n in net.names.items() if (to := names.get(n)) in model.moving and v not in net.memory_ids and v not in halves and to in model.now and isinstance(to, str) and self.array(net, v, model, to)}   # nothing has just changed
         fixed = [(x, v, j, left, model.calculated("AND", model.now[x], model.bits(model.now[x].w, left))) for x, v, j, left in fixed]
 
         def resets(term, worth, state):
@@ -1556,7 +1601,7 @@ class Proof:
             out = [(i, same(term(on), number(1, 1)), term(value)) for i, (_, value, on) in fnx.areset.items()]
             for s in [s for s in net.senses.values() if s.level]:
                 for i in {i for p in net.edge if s in p.senses for v in p.runner.writes for j in net.elements(p, v) if v not in net.memory_ids and (i := net.state_ids.get((v, j))) is not None}: out.append((i, same(worth(s.free), number(1, int(s.kind == "POS"))), term(fnx.regs[i]["next"])))
-            return out
+            return [x for x in out if fnx.regs[x[0]]["nome"] not in self.unsettled]
         rules += [m.mk_term(Kind.IMPLIES, [on, same(state[i], x)]) for i, on, x in resets(first, worth, state)]
         there = lambda v, j: model.term_of_value(model.value_of(places[v], j if net.shape(v).dims else None)); worn = {(v, j): there(v, j) for v, j in net.state_ids if v in places}   # noqa: E731
         rules += [same(first(outs[net.views[x]]) if x in net.views else state[i], worn[x]) for x, i in net.state_ids.items() if x in worn and (x in net.views or x[0] in net.latches)]   # a latch that is open has the value of what enters. Where there is a view, the register of the netlist may have anything as long as the view is right
@@ -1587,28 +1632,28 @@ class Proof:
         pairs += [(label(v, j), model.term(x), model.term(model.calculated("AND", model.now[to], model.bits(x.w, left)))) for to, v, j, left, x in fixed if (v, j) not in net.state_ids]
         for v in {v for v in net.registers if v not in net.memory_ids and net.names[v] in names}:
             s, to = net.shape(v), names[net.names[v]]
-            pairs += [(label(v, j), number(s.width, net.initial_value(v, j)), model.term_of_value(model.value_of(to, j if s.dims else None))) for j in (range(s.words()) if model.split(to, s) and v not in idle else ()) if (v, j) not in net.live and (v, j) not in net.state_ids]
+            pairs += [(label(v, j), number(s.width, net.initial_value(v, j)), model.term_of_value(model.value_of(to, j if s.dims else None))) for j in (range(s.words()) if model.split(to, s) and v not in idle and v not in halves else ()) if (v, j) not in net.live and (v, j) not in net.state_ids]
         for v, x in big.items():   # only the elements that nobody writes
             still = [j for j in range(net.shape(v).words()) if not net.driven_bits(v, j)] if v not in idle else []; runs = [(k, len([*same_])) for k, same_ in ((next(z), [0, *z]) for _, z in itertools.groupby(still, key=lambda j, c=itertools.count(): j - next(c)))]
             if still and model.now[names[net.names[v]]] != x:
                 any_ = const(x.sort().array_index().bv_size(), f"any{v}"); rules.append(functools.reduce(lambda a, b: m.mk_term(Kind.OR, [a, b]), [m.mk_term(Kind.BV_ULT, [m.mk_term(Kind.BV_SUB, [any_, number(any_.sort().bv_size(), k)]), number(any_.sort().bv_size(), n)]) if n < 1 << any_.sort().bv_size() else m.mk_true() for k, n in runs])); pairs.append((net.names[v], *(m.mk_term(Kind.ARRAY_SELECT, [y, any_]) for y in (x, model.now[names[net.names[v]]]))))
         ids = {fnx.regs[r]["nome"][1:]: r for r in net.added_ids.values()}; marks = {x: y for up, _, down, _, n in toggles for x, y in ((up, later[ids[up]]), (down, flip(later[ids[up]], n, after)))}
         worth = Rest(net, fnx, model, following, after, inputs, later, stored, marks).term; pairs += [(fnx.regs[r]["nome"], later[r], worth(i)) for i, r in net.added_ids.items() if fnx.regs[r]["nome"] not in self.loose]
-        pairs += [(fnx.regs[i]["nome"], later[i], m.mk_term(Kind.ITE, [on, x, later[i]])) for i, on, x in resets(end, worth, later)]
+        pairs += [(fnx.regs[i]["nome"] + "~reset", later[i], m.mk_term(Kind.ITE, [on, x, later[i]])) for i, on, x in resets(end, worth, later)]
         spots = {j: {term(a[1]) for op, _, a, _ in fnx.nodi.values() if op == "memr" and a[0] == j} | {term(a) for _, a, _ in d["scritture"]} for j, d in fnx.mems.items()}   # the words that a scene has to say
         for v, j in net.memory_ids.items():
             s = net.shape(v)
             words = shown(ours, end, stored, v)
             if model.split(places[v], s): pairs += [(f"{net.names[v]}[{x}]", model.term(words[x]), model.term(model.now[places[v], x])) for x in range(s.words())]; continue
             any_ = const(address[j], f"any{j}"); spots[j].add(any_); rules.append(m.mk_term(Kind.BV_ULE, [any_, number(address[j], s.words() - 1)])); pairs.append((net.names[v], *(m.mk_term(Kind.ARRAY_SELECT, [x, any_]) for x in (words, model.now[places[v]]))))
-        self.ask(m, model, rules, pairs, turn, memories, spots, {**{("old", n): old[i] for i, n, _ in fnx.ingressi if n not in before}, **{n: inputs[i] for i, n, _ in fnx.ingressi if n not in before}, **{x: worn.get(x, state[i]) for x, i in net.state_ids.items()}})
+        self.ask(m, model, rules, pairs, turn, memories, spots, {**{("old", n): old[i] for i, n, _ in fnx.ingressi if n not in before}, **{n: inputs[i] for i, n, _ in fnx.ingressi if n not in before}, **{x: worn.get(x, state[i]) for x, i in net.state_ids.items()}}, {**{i: old[i] for i, n, _ in fnx.ingressi if n not in before}, **state}, visits)
 
     @staticmethod
     def array(net, v, model, to):
         """a variable that is one term of the solver: an array too large to be looked at word by word"""
         s = net.shape(v); return bool(s and s.width and s.dims) and not model.split(to, s)
 
-    def ask(self, m, model, rules, pairs, turn, memories, spots, leaves):
+    def ask(self, m, model, rules, pairs, turn, memories, spots, leaves, known, visits):
         """can one of these pairs be different? leaves: {name: term} of what a scene has to say"""
         solver, least, sizes = None, used(), {}; count = [0]; most = STEPS[1]; words = [(v, j) for v, j in self.net.memory_ids.items()]
 
@@ -1648,6 +1693,12 @@ class Proof:
             return answers[-1]
         begin()
         if solver.check_sat() != bitwuzla.Result.SAT: raise Enough("no state at rest has been found")
+        for values, stored in visits:
+            if self.effort <= 0 or time.process_time() > self.end: break
+            eq = lambda x, y: m.mk_term(Kind.EQUAL, [x, m.mk_bv_value(x.sort(), y)])   # noqa: E731
+            count[0] = 0; facts = [eq(x, values[i]) for i, x in known.items()] + [eq(m.mk_term(Kind.ARRAY_SELECT, [memories[j], m.mk_bv_value(memories[j].sort().array_index(), k)]), y) for j, w in stored.items() for k, y in enumerate(w)]
+            answer = solver.check_sat(*facts); self.effort -= count[0]
+            if answer == bitwuzla.Result.UNSAT: self.left_out = True; WATCH and WATCH(solver, rules, facts, values); break
         hard = [x for x in pairs if x[1] != x[2]]; self.same += len(pairs) - len(hard); left = [(most, x) for most in STEPS for x in hard]; done = set()
         for most, x in left:
             if id(x) in done: continue

@@ -1,0 +1,1 @@
+ module s31(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic v; logic [7:0] y; always_comb begin y = 0; v = 0; for (int i=0;i<8 && !v;i++) if (a[i]) begin y = 8'(i); v = 1; end end assign q = y; endmodule

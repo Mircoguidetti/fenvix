@@ -1,0 +1,3 @@
+module stg #(parameter W=8)(input logic clk, rst_n, iv, output logic ir, input logic [W-1:0] id, output logic ov, input logic ordy, output logic [W-1:0] od); assign ir = !ov | ordy; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin ov <= 0; od <= 0; end else if (ir) begin ov <= iv; od <= id + 1; end endmodule
+module l3 #(parameter D=6)(input logic clk, rst_n, iv, output logic ir, input logic [7:0] id, output logic ov, input logic ordy, output logic [7:0] od, output logic [D:0] occ);
+  logic [D:0] v, r; logic [D:0][7:0] d; assign v[0] = iv; assign d[0] = id; assign ir = r[0]; for (genvar i=0;i<D;i++) stg u(clk, rst_n, v[i], r[i], d[i], v[i+1], r[i+1], d[i+1]); assign ov = v[D]; assign od = d[D]; assign r[D] = ordy; assign occ = v; endmodule

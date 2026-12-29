@@ -1,0 +1,1 @@
+ module s09(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [3:0][7:0] m; always_ff @(posedge clk) m <= {m[2:0], a}; assign q = m[3] ^ m[c[1:0]]; endmodule

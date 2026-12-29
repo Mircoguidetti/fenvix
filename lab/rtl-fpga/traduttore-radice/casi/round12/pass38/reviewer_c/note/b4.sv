@@ -1,0 +1,1 @@
+module b4(input logic clk, input logic [3:0] c, input logic [3:0][3:0] x, y, output logic [3:0][3:0] z); for (genvar i=0;i<4;i++) begin : g assign z[i] = 4'($signed(x[i]) >>> y[i][1:0]) ^ x[i]; end endmodule

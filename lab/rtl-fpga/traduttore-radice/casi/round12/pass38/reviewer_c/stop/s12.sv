@@ -1,0 +1,1 @@
+ module s12(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic en; always_latch if (!clk) en <= c[0]; wire g; assign g = clk & en; always_ff @(posedge g or negedge rst_n) if (!rst_n) q <= 0; else q <= a; endmodule

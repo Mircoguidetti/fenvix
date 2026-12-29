@@ -1,0 +1,7 @@
+module g1(input logic clk, input logic [7:0] a, output logic [3:0][7:0] o); localparam int AT [1:3] = '{0, 12, 4}; wire [15:0] k = 16'hffff; always_comb for(int l=0;l<4;l++) o[l] = k[AT[2]+l +: 8] + 1; endmodule
+module g2(input logic clk, input logic [7:0] a, output logic [3:0][7:0] o); localparam int AT [1:3] = '{0, 12, 4}; logic [15:0] k; always_ff @(posedge clk) k<={a,a}; always_comb for(int l=0;l<4;l++) o[l] = k[AT[2]+l +: 8] + 1; endmodule
+module g3(input logic clk, input logic [7:0] a, output logic [3:0][15:0] o); localparam bit EN [1:3] = '{0, 1, 1}; wire [15:0] n = 0; always_comb for(int l=0;l<4;l++) o[l] = EN[2] ? n / n + 3 : 16'(a)+l; endmodule
+module g4(input logic clk, input logic [7:0] a, output logic [3:0][15:0] o); localparam int EN [1:3] = '{0, 1, 1}; wire [15:0] n = 0; always_comb for(int l=0;l<4;l++) if (EN[2]>l) o[l] = n / n + 3; else o[l]= 16'(a)+l; endmodule
+module g5(input logic clk, input logic [7:0] a, output logic [3:0][15:0] o); localparam int EN [1:3] = '{4, 0, 1}; wire [15:0] n = 9; always_comb for(int l=0;l<4;l++) o[l] = n / 16'(EN[2]*l) + 3; endmodule
+module g6(input logic clk, input logic [7:0] a, output logic [3:0][15:0] o); localparam int EN [1:3] = '{0, 1, 1}; wire [15:0] n = 9; wire [15:0] k = 0; always_comb for(int l=0;l<4;l++) o[l] = (EN[2]*l==1) ? n / k + 3 : 16'(l); endmodule
+module g7(input logic clk, input logic [7:0] a, output logic [15:0] o); localparam int EN [1:3] = '{0, 1, 1}; wire [15:0] n = 9; wire [15:0] k = 0; always_ff @(posedge clk) for(int l=0;l<EN[2]+1;l++) o <= n / k + 3; endmodule

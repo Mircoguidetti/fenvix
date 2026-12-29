@@ -1,0 +1,1 @@
+ module s41(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] m [8]; logic [2:0] p; always_ff @(posedge clk) begin p <= p + 1; m[p] <= a; q <= m[p - 3'd5]; end endmodule

@@ -1,0 +1,1 @@
+ module s26(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] r; always_ff @(posedge clk) begin if (!rst_n) r <= 0; else begin r <= r + 1; if (c[0]) r[3:0] <= 0; if (c[1]) r[7] <= ~r[7]; end end assign q = r; endmodule

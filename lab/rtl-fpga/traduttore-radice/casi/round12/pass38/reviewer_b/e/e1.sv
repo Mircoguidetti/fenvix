@@ -1,0 +1,1 @@
+module e1(input clk, input en, input [3:0] d, output logic [3:0] q, output [1:0] y); wire [1:0] a; assign a[0] = ~a[1] & en; assign a[1] = a[0]; assign y = a; always_ff @(posedge clk) q <= d + a[0]; endmodule

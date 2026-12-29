@@ -1,0 +1,1 @@
+module j1(input logic clk, input logic [31:0] a, input logic [2:0] s, input logic [7:0] l, output logic [31:0] y); wire [31:0] nb = 32'd1 << s; wire [31:0] cs = nb * (32'(l) + 1); assign y = (a / cs) * cs; endmodule

@@ -1,0 +1,1 @@
+module eb(input logic clk, input logic [3:0] c, d, output logic [3:0] q); logic en, l; always_comb begin en = 0; if (c[0]|c[1]) en = 1; end always_latch if (!clk) l = en; always_ff @(posedge l) q <= d; endmodule

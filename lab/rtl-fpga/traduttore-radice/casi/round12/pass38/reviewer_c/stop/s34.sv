@@ -1,0 +1,1 @@
+ module s34(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] y; always_comb begin y = 0; do y = y + 1; while (y < 5); end assign q = y ^ a; endmodule

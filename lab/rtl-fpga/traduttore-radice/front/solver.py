@@ -30,7 +30,8 @@ GOALS = 6000        # questions about one circuit
 EFFORTS = 300, 2000, 10000  # for one question, in the steps that the solver counts by itself: the same on every machine
 WHOLE = 300_000     # for all of them
 REAL, PHASE, REST = 1, 2, 4
-ONE, SECONDS = 8, 60   # seconds for one question, and for all of them: a part of the work of the solver has no steps. On ordinary circuits neither is ever reached
+ONE, SECONDS = 8, 60   # seconds for one question, and for all of them: a part of the work of the solver has no steps. A large circuit, or one with many wide multiplications, may reach them: then the text says how many questions have not been asked
+SPACE, PAGE = 1000, os.sysconf("SC_PAGE_SIZE")   # MB that one solver may take before another one takes its place
 PRICE = 60          # of a question, on top of its steps
 FRESH = 20          # questions for one solver: it keeps all those that it has had, and each one would take longer than the one before
 FOLLOWED = 2_000_000   # nodes looked at, in one comparison, to know what a wrong bit would change: afterwards what is not answered yet stays NOT TRIED
@@ -251,6 +252,11 @@ class Formula:
 def new_solver(manager): options = bitwuzla.Options(); options.set(bitwuzla.Option.PRODUCE_MODELS, True); options.set(bitwuzla.Option.TIME_LIMIT_PER, 1000 * ONE); return bitwuzla.Bitwuzla(manager, options)
 
 
+def used():
+    """MB of memory that this process has now"""
+    with open("/proc/self/statm") as h: return int(h.read().split()[1]) * PAGE >> 20
+
+
 class Limits(Formula):
     """scenes: [[(core, whole, {question that it answers: edges of the clocks where the bench sees it}), ...]], one or two ticks for each. whole: {leaf: value} for all the inputs (by name), the registers (variable, element) and the words of memory (variable, address) that are read; core: only
     those that the question needs. The first tick starts from a state at rest; there is a second one for what only starts when a signal made inside the circuit changes, like a clock taken from the bit 23 of a counter.
@@ -308,14 +314,14 @@ class Limits(Formula):
         return functools.reduce(int.__or__, (under[i] for i in nodes), 0)
 
     def solve(self):
-        end = time.process_time() + SECONDS; m = self.manager; solver, asks = new_solver(m), 0; self.most = EFFORTS[0]; count = [0]
-        def enough(): count[0] += 1; return count[0] > self.most
+        end = time.process_time() + SECONDS; m = self.manager; solver, asks, least = new_solver(m), 0, used(); self.most = EFFORTS[0]; count = [0]
+        def enough(): count[0] += 1; return count[0] > self.most or not count[0] % 256 and used() > least + 2 * SPACE
         solver.configure_terminator(enough); rest = [m.mk_term(Kind.EQUAL, [self.term(a), self.term(b)]) for a, b in self.net.rests.items()]
         quiet = [self.asked(("is", x, 1 - v)) for x, v in self.net.levels]; no, yes = bitwuzla.Result.UNSAT, bitwuzla.Result.SAT
 
         def ask(*terms):
-            nonlocal solver, asks
-            if asks == FRESH: solver, asks = new_solver(m), 0; solver.configure_terminator(enough)
+            nonlocal solver, asks, least
+            if asks == FRESH or used() > least + SPACE: solver = None; solver, asks, least = new_solver(m), 0, used(); solver.configure_terminator(enough)
             asks += 1; count[0] = 0; result = solver.check_sat(*terms); self.effort -= count[0] + PRICE + len(self.fnx.nodi) // 20; return result
         self.quiet = self.leaves(solver, [x for x, _ in self.net.levels], 0) if quiet and ask(*quiet, *rest) == yes else {}
         known, impossible = self.by_chance(), set()   # known: those that a scene answers already

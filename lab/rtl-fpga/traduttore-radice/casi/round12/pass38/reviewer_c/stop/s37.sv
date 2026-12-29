@@ -1,0 +1,1 @@
+ module s37(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [31:0] cnt; always_ff @(posedge clk) cnt <= cnt + 1; wire ck2 = cnt[2]; always_ff @(posedge ck2) q <= a; endmodule

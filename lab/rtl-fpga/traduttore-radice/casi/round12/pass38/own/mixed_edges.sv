@@ -1,0 +1,4 @@
+module n1(input logic clk, input logic [1:0] x, output logic [1:0] y); logic [1:0] o [0:1]; assign o[0]=x; always_ff @(negedge clk) o[1]<=o[0]+1; assign y=o[1]; endmodule
+module n2(input logic clk, input logic [1:0] x, output logic [1:0] y); logic [1:0] r; logic [1:0] o [0:1]; assign o[0]=x; assign o[1]=r; always_ff @(negedge clk) r<=o[0]+1; assign y=o[1]; endmodule
+module n3(input logic clk, rst_n, input logic [1:0] x, output logic [1:0] y); logic [1:0] r; always_ff @(negedge clk or negedge rst_n) if (!rst_n) r<=0; else r<=x+1; assign y=r; endmodule
+module n4(input logic clk, input logic [1:0] x, input logic [2:0] s, output logic [1:0] y); struct packed {logic v; logic [1:0] d; logic p;} t; assign t.p=t.v&s[0]; always_ff @(negedge clk) begin t.v<=s[1]; t.d<=x-t.d; end assign y=2'(t); endmodule

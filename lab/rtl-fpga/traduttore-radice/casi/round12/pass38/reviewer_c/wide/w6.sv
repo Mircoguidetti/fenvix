@@ -1,0 +1,2 @@
+module sb #(parameter D=70)(input logic clk, input logic [6:0] a, output logic [7:0] q, input logic [7:0] d, input logic w); logic [7:0] m [D]; always_ff @(posedge clk) if (w && a < D) m[a] <= d; assign q = a < D ? m[a] : 0; endmodule
+module w6(input logic clk, input logic [3:0][6:0] a, input logic [3:0][7:0] d, input logic [3:0] w, output logic [3:0][7:0] q, output logic [7:0] s); logic [7:0] t [5]; assign t[0] = 0; for (genvar i=0;i<4;i++) begin sb u(clk, a[i], q[i], d[i], w[i]); assign t[i+1] = t[i] + q[i]; end assign s = t[4]; endmodule

@@ -1,0 +1,5 @@
+module b1(input logic clk, a, output logic [3:0] n); logic p, l; initial begin p=0; n=0; l=0; end always @(posedge clk) begin p<=0; if(a) p<=1; end always_latch if(clk) l=p; always @(posedge l) n<=n+1; endmodule
+module b2(input logic clk, a, output logic [3:0] n); logic p, l; initial begin p=0; n=0; end always @(posedge clk) begin p<=0; if(a) p<=1; end assign l=p; always @(posedge l) n<=n+1; endmodule
+module b3(input logic clk, a, output logic [3:0] n); logic p; initial begin p=0; n=0; end always @(posedge clk) begin p<=0; if(a) p<=1; end always @(posedge p) n<=n+1; endmodule
+module b4(input logic clk, a, output logic [3:0] n); logic p, l; initial begin p=0; n=0; l=0; end always @(posedge clk) begin p=0; if(a) p=1; end always_latch if(clk) l=p; always @(posedge l) n<=n+1; endmodule
+module b5(input logic clk, a, output logic [3:0] n); logic p; wire l; assign l = clk ? p : l; initial begin p=0; n=0; end always @(posedge clk) begin p<=0; if(a) p<=1; end always @(posedge l) n<=n+1; endmodule

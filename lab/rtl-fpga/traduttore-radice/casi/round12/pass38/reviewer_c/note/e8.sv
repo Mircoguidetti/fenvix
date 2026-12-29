@@ -1,0 +1,1 @@
+module e8(input logic clk, input logic [3:0] c, d, output logic [3:0] q); logic en,l; wire g; always_comb begin en = 0; if (c[0] | c[1]) en = 1; end always_latch if (!clk) l = en; assign g = clk & l; always_ff @(negedge g) q <= d; endmodule

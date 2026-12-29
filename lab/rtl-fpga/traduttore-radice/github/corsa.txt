@@ -1,126 +1,132 @@
 # one run per line: known | fuzz COUNT|all SEED [GENERATOR] | fuzz again FILE | public LIST | sample PLACES FROM-TO SEED | regress | scale | past COUNT SEED | variants | other known | other COUNT SEED GENERATOR | standard KIND SEED FILES | typed KIND SEED COUNT | mutants COUNT SEED | graph COUNT SEED | plain on|off|all | (first version) elenco modo, a-caso modo QUANTI SEME, casi modo GRUPPO
-# forty-first run (29/12/2026), quick: the corrections of the thirty-seventh reading. The outputs are compared after every edge, also those that our circuit does not use; vectors that depend on themselves and memories on a clock made inside are proved; two new generators (ze_wait, ze_flat)
+# forty-second run (29/12/2026), quick: the corrections of the thirty-eighth reading. The proof checks the rules it starts from on the states where the circuit really goes; a variable written partly by a clocked process and partly by logic is read (mixed.py); three new generators (zf_wires, zf_reset, zf_mixed)
 plain all
 known
 scale
 blind
-unseen 1500 41
+unseen 1500 42
 starts
-past 480 480000000
+past 480 540000000
 variants
-variants memory 1200 41
+variants memory 1200 42
 other known
-other 200 480100000 r_forms
-standard all 480200000 2
-standard place 480250000 6
-standard name 480260000 6
-standard path 480270000 4
-standard cast 480280000 6
-standard early 480290000 6
-standard default 480295000 12
-standard twice 480220000 12
-standard truth 480230000 12
+other 200 540100000 r_forms
+standard all 540200000 2
+standard place 540250000 6
+standard name 540260000 6
+standard path 540270000 4
+standard cast 540280000 6
+standard early 540290000 6
+standard default 540295000 12
+standard twice 540220000 12
+standard truth 540230000 12
 table all
 table copies
 rules 300 1
-value constants 483000000 12
-value running 483100000 12
-value functions 483200000 12
-typed all 482000000 80
-fuzz 3000 500000000 ze_ai
-fuzz 3000 501000000 ze_units
-fuzz 3000 502000000 ze_forms
-fuzz 3000 503000000 ze_acc
-fuzz 3000 504000000 ze_pipes
-fuzz 400 505000000 ze_wait
-fuzz 400 506000000 ze_flat
-fuzz 4000 480300000 r_empty
-fuzz 2000 480400000 r_whole
-fuzz 1000 480500000 r_forms
-fuzz 1500 480600000 r_const
-fuzz 1000 480700000 w16b
-fuzz 1000 480800000 p_ring
-fuzz 2000 480900000 p_start
-fuzz 1000 481000000 p_same
-fuzz 1000 481100000 p_soc
-fuzz 1000 481200000 p_begin
-fuzz 1000 481300000 init
-fuzz 1000 481400000 p_div
-fuzz 1000 481500000 p_mem
-fuzz 1000 481600000
-fuzz 1000 481800000 first
-fuzz 3000 484000000 idle
-fuzz 3000 484500000 given
-fuzz 1000 484510000 n_pow
-fuzz 1000 484520000 hb
-fuzz 1000 484530000 hc
-fuzz 1000 484540000 hd
-fuzz 1000 484550000 hs
-fuzz 1000 484560000 hz
-fuzz 1000 484570000 g_d
-fuzz 1000 484580000 g_e
-fuzz 600 484600000 ka
-fuzz 600 484610000 kb
-fuzz 600 484620000 kc
-fuzz 600 484630000 kd
-fuzz 600 484640000 ke
-fuzz 600 484650000 kf
-fuzz 600 484660000 kg
-fuzz 600 484670000 kh
-fuzz 600 484680000 ki
-fuzz 600 484690000 km
-fuzz 600 484700000 kc_a
-fuzz 600 484710000 i_port
-fuzz 600 484720000 i_guard
-fuzz 600 484730000 i_enum
-fuzz 600 484740000 i_early
-fuzz 600 484750000 i_mixed
-fuzz 600 484760000 i_clk2
-fuzz 600 484770000 i_pw
-fuzz 600 484800000 m_lat
-fuzz 600 484810000 m_rows
-fuzz 600 484820000 m_idx
-fuzz 600 484830000 m_hier
-fuzz 600 484840000 m_glob
-fuzz 600 484850000 m_cdc
-fuzz 600 484860000 m_sig
-fuzz 600 484870000 m_old
-fuzz 600 484880000 m_oldw
-fuzz 600 484890000 m_fsm
-fuzz 600 484900000 m_wrap
-fuzz 600 484910000 n_lat
-fuzz 600 484920000 n_lat2
-fuzz 600 484930000 n_lanes
-fuzz 600 484940000 n_argc
-fuzz 600 484950000 n_selc
-fuzz 600 484960000 za_f
-fuzz 600 484961000 za_g
-fuzz 600 484962000 za_p
-fuzz 600 484963000 za_r
-fuzz 600 484964000 za_w
-fuzz 600 484965000 zb_mod
-fuzz 600 484966000 zc_const
-fuzz 600 484967000 zc_fp
-fuzz 600 484968000 zc_hier
-fuzz 600 484969000 zc_sel
-fuzz 600 484970000 zc_two
-fuzz 600 484971000 zc_x
-fuzz 600 484972000 zd_ini
-fuzz 600 484973000 zd_ini2
-fuzz 600 484974000 zd_mix
-fuzz 600 484975000 zd_lat
-fuzz 600 484976000 zd_blk
-fuzz 600 484977000 zd_ff
-fuzz 600 484978000 zd_set
-fuzz 600 484979000 zd_hier
-fuzz 600 484980000 zd_full
-fuzz 600 484981000 zd_quiet
-fuzz 600 484982000 zd_fn
-fuzz 3000 485000000 beyond
-fuzz 1000 485100000 s_core
-fuzz 1000 485200000 s_idle
-fuzz 1000 485300000 s_still
-fuzz 1000 485400000 s_wide
+value constants 543000000 12
+value running 543100000 12
+value functions 543200000 12
+typed all 542000000 80
+fuzz 3000 550000000 ze_ai
+fuzz 3000 551000000 ze_units
+fuzz 3000 552000000 ze_forms
+fuzz 3000 553000000 ze_acc
+fuzz 3000 554000000 ze_pipes
+fuzz 400 555000000 ze_wait
+fuzz 400 556000000 ze_flat
+fuzz 2000 557000000 zf_mixed
+fuzz 1500 558000000 zf_reset
+fuzz 600 559000000 zf_wires
+fuzz 2000 557000000 zf_mixed
+fuzz 1500 558000000 zf_reset
+fuzz 600 559000000 zf_wires
+fuzz 4000 540300000 r_empty
+fuzz 2000 540400000 r_whole
+fuzz 1000 540500000 r_forms
+fuzz 1500 540600000 r_const
+fuzz 1000 540700000 w16b
+fuzz 1000 540800000 p_ring
+fuzz 2000 540900000 p_start
+fuzz 1000 541000000 p_same
+fuzz 1000 541100000 p_soc
+fuzz 1000 541200000 p_begin
+fuzz 1000 541300000 init
+fuzz 1000 541400000 p_div
+fuzz 1000 541500000 p_mem
+fuzz 1000 541600000
+fuzz 1000 541800000 first
+fuzz 3000 544000000 idle
+fuzz 3000 544500000 given
+fuzz 1000 544510000 n_pow
+fuzz 1000 544520000 hb
+fuzz 1000 544530000 hc
+fuzz 1000 544540000 hd
+fuzz 1000 544550000 hs
+fuzz 1000 544560000 hz
+fuzz 1000 544570000 g_d
+fuzz 1000 544580000 g_e
+fuzz 600 544600000 ka
+fuzz 600 544610000 kb
+fuzz 600 544620000 kc
+fuzz 600 544630000 kd
+fuzz 600 544640000 ke
+fuzz 600 544650000 kf
+fuzz 600 544660000 kg
+fuzz 600 544670000 kh
+fuzz 600 544680000 ki
+fuzz 600 544690000 km
+fuzz 600 544700000 kc_a
+fuzz 600 544710000 i_port
+fuzz 600 544720000 i_guard
+fuzz 600 544730000 i_enum
+fuzz 600 544740000 i_early
+fuzz 600 544750000 i_mixed
+fuzz 600 544760000 i_clk2
+fuzz 600 544770000 i_pw
+fuzz 600 544800000 m_lat
+fuzz 600 544810000 m_rows
+fuzz 600 544820000 m_idx
+fuzz 600 544830000 m_hier
+fuzz 600 544840000 m_glob
+fuzz 600 544850000 m_cdc
+fuzz 600 544860000 m_sig
+fuzz 600 544870000 m_old
+fuzz 600 544880000 m_oldw
+fuzz 600 544890000 m_fsm
+fuzz 600 544900000 m_wrap
+fuzz 600 544910000 n_lat
+fuzz 600 544920000 n_lat2
+fuzz 600 544930000 n_lanes
+fuzz 600 544940000 n_argc
+fuzz 600 544950000 n_selc
+fuzz 600 544960000 za_f
+fuzz 600 544961000 za_g
+fuzz 600 544962000 za_p
+fuzz 600 544963000 za_r
+fuzz 600 544964000 za_w
+fuzz 600 544965000 zb_mod
+fuzz 600 544966000 zc_const
+fuzz 600 544967000 zc_fp
+fuzz 600 544968000 zc_hier
+fuzz 600 544969000 zc_sel
+fuzz 600 544970000 zc_two
+fuzz 600 544971000 zc_x
+fuzz 600 544972000 zd_ini
+fuzz 600 544973000 zd_ini2
+fuzz 600 544974000 zd_mix
+fuzz 600 544975000 zd_lat
+fuzz 600 544976000 zd_blk
+fuzz 600 544977000 zd_ff
+fuzz 600 544978000 zd_set
+fuzz 600 544979000 zd_hier
+fuzz 600 544980000 zd_full
+fuzz 600 544981000 zd_quiet
+fuzz 600 544982000 zd_fn
+fuzz 3000 545000000 beyond
+fuzz 1000 545100000 s_core
+fuzz 1000 545200000 s_idle
+fuzz 1000 545300000 s_still
+fuzz 1000 545400000 s_wide
 fuzz 600 490000000 ya_arr
 fuzz 600 490010000 ya_ck
 fuzz 600 490020000 ya_h
@@ -132,5 +138,5 @@ fuzz 600 490070000 yb_lanes
 fuzz 600 490080000 yb_forms
 fuzz 600 490090000 yc_shared
 plain on
-graph 1500 481700000
-bounds 20000 481750000
+graph 1500 541700000
+bounds 20000 541750000

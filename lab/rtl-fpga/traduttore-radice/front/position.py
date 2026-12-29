@@ -8,6 +8,7 @@ import random
 import re
 
 from graph import ones
+from tree import walk
 
 SUMS = {"ADD": "+", "SUB": "-", "MUL": "*", "AND": "&", "OR": "|", "XOR": "^"}
 BEYOND = {"FUNCREF", "METHODCALL", "ARRAYSEL"}   # their sign is the one of what they give
@@ -155,20 +156,23 @@ class Index:
     def function(self, *given):
         code = "\n ".join([f"def run({', '.join(x[0] for x in self.leaves.values())}):", *self.lines, f"return {', '.join(given)}"]); names = {"divided": divided, "min": min}; exec(code, names); return names["run"]   # noqa: S102
 
-    def tried(self, run, budget):
-        """what `run` gives for the values of the leaves: for all of them when they are few, otherwise from some places by chance, one leaf at a time, and on both sides of where it starts to give something else"""
+    def tried(self, run, budget, near=None):
+        """(what `run` gives for the values of the leaves, True if it has been tried with all of them). near: numbers that are tried in any case, where a condition has to be true: there two leaves are also given the same value. With all the values when they are few, otherwise from some places by chance, one leaf at a time, and on both sides of where it starts to give something else"""
         all_ = [[v & ones(w) for v in turns] if turns is not None else range(1 << w) for _, w, turns in self.leaves.values()]; sizes = [x.stop if isinstance(x, range) else len(x) for x in all_]; many = math.prod(sizes); out = set()   # len() of a range stops at 63 bits
-        if many <= EXHAUSTIVE and budget[0] >= many: budget[0] -= many; return {x for v in itertools.product(*all_) for x in run(*v)}
+        if many <= EXHAUSTIVE and budget[0] >= many: budget[0] -= many; return {x for v in itertools.product(*all_) for x in run(*v)}, True
         r = random.Random("index")
         for _ in range(STARTS):
             start = [x[r.choice((0, n - 1, n // 2, r.randrange(n), r.randrange(n), r.randrange(min(n, 16))))] for x, n in zip(all_, sizes, strict=True)]
             for k, (x, n) in enumerate(zip(all_, sizes, strict=True)):
                 def at(i): return run(*start[:k], x[i], *start[k + 1:])   # noqa: B023
-                places = sorted({0, n - 1, *(n * i // STEPS for i in range(STEPS)), *(r.randrange(n) for _ in range(STEPS)), *range(min(n, 4))}); todo = [(a, at(a), b, at(b)) for a, b in itertools.pairwise(places)] or [(0, at(0), 0, at(0))]
+                places = sorted({0, n - 1, *(n * i // STEPS for i in range(STEPS)), *(r.randrange(n) for _ in range(STEPS)), *range(min(n, 4)), *(i for i in near or () if i < n)}); todo = [(a, at(a), b, at(b)) for a, b in itertools.pairwise(places)] or [(0, at(0), 0, at(0))]
                 for turn, (a, one, b, other) in enumerate(todo):   # the widest places first: with many bits it could start to give something else in every one of them
                     out |= one | other
                     if one != other and b - a > 1 and turn < CHANGES: c = (a + b) // 2; there = at(c); todo += (a, one, c, there), (c, there, b, other)
-        return out
+            for k, l in itertools.combinations(range(len(all_)) if near is not None else (), 2):
+                both = {*all_[k]} & {*all_[l]} if max(sizes[k], sizes[l]) <= EXHAUSTIVE else range(min(sizes[k], sizes[l])); both = sorted(both) if isinstance(both, set) else both
+                for x in {both[0], both[-1], *r.choices(both, k=2 * STEPS)} if both else (): out |= run(*(x if j in (k, l) else y for j, y in enumerate(start)))
+        return out, False
 
 
 def path_of(k):
@@ -209,13 +213,16 @@ def falls(wide, positive, x, source, moved, numbers, budget, sure=True, guards=(
     for c, yes in guards:
         try: seen.append((index.holds(c), yes))
         except (Unknown, KeyError, IndexError): pass   # then it may be looked at with any value
-    away = 0 if plain else signed(number(k["rhsp" if y is k["lhsp"][0] else "lhsp"][0]) & ones(32), 32); many = s.dims[0] if x["type"] == "ARRAYSEL" else s.width // scale; work = index.function(first, there, whole, *(c for c, _ in seen)); wanted = tuple(yes for _, yes in seen); nothing = frozenset()
+    away = 0 if plain else signed(number(k["rhsp" if y is k["lhsp"][0] else "lhsp"][0]) & ones(32), 32); many = s.dims[0] if x["type"] == "ARRAYSEL" else s.width // scale; work = index.function(first, there, whole, *(c for c, _ in seen)); wanted = tuple(yes for _, yes in seen); nothing = frozenset(); met = []
     kinds = {x: frozenset({x}) for x in ("part", "sign", "bits", "negative", "wrapped", "outside")}
 
     def run(*v):
         i, there, whole, *here = work(*v)
-        if (*map(bool, here),) != wanted: return nothing
+        if (*map(bool, here),) != wanted and met is not None: return nothing
+        if met is not None: met.append(1)
         first = i if plain else away + i if k["type"] == "ADD" else away - i if y is k["rhsp"][0] else i - away
         if -size < first < many: return nothing if there == first * scale else kinds["part" if not 0 <= first <= many - size else "sign" if i < 0 else "bits"]
         return nothing if there >= many * scale else kinds["negative" if i < 0 and own < 32 else "wrapped" if (whole ^ i) & wide_ or first & ones(32) < many else "outside"]
-    out = index.tried(run, budget); return (out & {"part"}, []) if plain else (out, path_of(at))
+    near = {y for c, _ in guards for n in walk(c) if n["type"] == "CONST" and (x := number(n)) is not None for y in (x - 1, x, x + 1) if y >= 0} if guards else None; out, all_ = index.tried(run, budget, near)
+    if not all_ and guards and len(met) < STEPS: met = None; out, _ = index.tried(run, budget)   # the conditions have been true in too few of the places that have been tried (`i == k` with 32 bits): as if they were not there
+    return (out & {"part"}, []) if plain else (out, path_of(at))

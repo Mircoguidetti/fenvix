@@ -1,0 +1,1 @@
+ module s05(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] d1, d2; always_ff @(posedge clk) begin d1 = a + b; d2 = d1 ^ b; q <= d2; end endmodule

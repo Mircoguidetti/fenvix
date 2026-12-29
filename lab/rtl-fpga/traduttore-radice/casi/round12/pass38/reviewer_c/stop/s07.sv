@@ -1,0 +1,1 @@
+ module s07(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] r; always_ff @(posedge clk) begin for (int i=0;i<8;i++) begin if (i == c) continue; r[i] <= a[i]; if (i > 5 && b[i]) break; end end assign q = r; endmodule

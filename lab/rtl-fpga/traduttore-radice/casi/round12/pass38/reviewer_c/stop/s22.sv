@@ -1,0 +1,1 @@
+ module s22(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] f [5]; assign f[0] = a; for (genvar g=0; g<4; g++) begin : l logic [7:0] w; always_ff @(posedge clk) w <= f[g]; assign f[g+1] = w; end assign q = f[4]; endmodule

@@ -25,6 +25,7 @@ from execute import SMALLEST, Runner, State, Values, after, overflows  # noqa: E
 from graph import DECIDED, Graph, ones  # noqa: E402
 from moment import MAX_ARRAY_BITS, Loop, Moment, Views  # noqa: E402
 from schedule import TEMPORARY, Schedule  # noqa: E402
+import mixed  # noqa: E402
 import standard  # noqa: E402
 from tree import Stop, children, forgotten, number, place, walk  # noqa: E402
 
@@ -160,7 +161,7 @@ class Netlist:
         reads, self.makers = {}, {}
         for p in self.edge + self.comb:
             for v in self.written(p.node): self.makers.setdefault(v, []).append(p)
-        steps = {v for v, ps in self.makers.items() if any(p.senses for p in ps)}; self.several = {v for v, ps in self.makers.items() if len(ps) > 1}   # several: written by more than one process
+        steps = {v for v, ps in self.makers.items() if any(p.senses for p in ps)}; self.several = {v for v, ps in self.makers.items() if len(ps) > 1} | {*self.tree.halves}   # several: written by more than one process
         for p in self.comb:
             made = self.written(p.node)
             for v in self.written(p.node, "RD"): reads.setdefault(v, []).append(made)
@@ -188,7 +189,7 @@ class Netlist:
         if quiet: out.append((f"a process with a list of signals that never change (`wire w = a & !a; always @(w) ...`): the usual Verilator runs it once at the beginning (V3Const.cpp), with -O0 or with public variables it never does, and nor does this circuit: {some(place(p.node) for p in quiet)}", written(quiet), {""}))
         waits = [p for p in self.edge if p.senses and id(p) not in self.begun_ids and p not in quiet and all(s.kind == "CHANGED" and self.quiet(s) for s in p.senses)]
         if waits: out.append((f"a process with a list of signals that never change (`wire w = a & !a; always @(w) ...`): for the standard it runs once at the beginning, when they get their value; for Verilator and here it never does: {some(place(p.node) for p in waits)}", set()))
-        hasty = [p for p in self.edge if id(p) not in self.begun_ids and any(s.kind != "POS" and self.worked_out(s) for s in p.senses)] if self.tree.hasty else ()
+        hasty = [p for p in self.edge if id(p) not in self.begun_ids and any(s.kind != "POS" and self.worked_out(s) and self.g.nodes[s.free][0] not in ("clock", "in") for s in p.senses)] if self.tree.hasty else ()
         if hasty: out.append((f"a process that starts when a signal made by logic changes, or goes down (`wire w = a != 0; always @(w) ...`): the usual Verilator may start it once more at the very beginning, because it looks at the signal before it has worked out all of it: {some(place(p.node) for p in hasty)}", written(hasty), {""}))
         if self.defaulted: out.append((f"a variable that where it is declared (`logic r = e;`) reads a port that is connected and has a default, or a variable that an instance drives: it starts from that default, or from the value written there, for Verilator and here; for the standard it never can: {first(self.defaulted)}", set()))
         shared = self.shared_starts()
@@ -345,7 +346,7 @@ class Netlist:
     def plainest(self):
         """the circuit made from the tree of -O0, as far as the first evaluation, or None if it stops: the wires that never change are still there, where the usual Verilator has already put their value"""
         if self.known_plainest is None:
-            try: other = Netlist(self.tree.plain, self.given, None, False, False, True); other.attempt(other.prepare); self.known_plainest = [other]
+            try: other = made(self.tree.plain, self.given, None, False, False, True); other.attempt(other.prepare); self.known_plainest = [other]
             except (Stop, Loop, RecursionError): self.known_plainest = [None]
         return self.known_plainest[0]
 
@@ -498,11 +499,12 @@ class Netlist:
         if s is None: return False
         try: x = self.free.resolve(self.definition(v, 0, s.width * s.words()))
         except (Stop, Loop): return False
-        own = lambda i: g.nodes[i][0] == "state" and g.nodes[i][3][0] == v; enters = self.reached(x, {i for i in g.support(x) if not own(i) and g.nodes[i][0] != "clock"}, {}, True)   # noqa: E731
+        own = lambda i: g.nodes[i][0] == "state" and g.nodes[i][3][0] == v; inside = {i for i in g.support(x) if not own(i) and g.nodes[i][0] != "clock"}; enters = self.reached(x, inside, {}, True)   # noqa: E731
         for q in self.senses.values():
             if v not in self.seen_through({g.nodes[i][3][0] for n in q.nodes for i in g.support(n) if g.nodes[i][0] in ("ref", "aref")}): continue
             held = {i for i in g.support(q.free) if own(i)}   # nothing: where the process looks at it the latch is open, and lets everything through
             if not held or not g.never(g.both(enters, self.reached(q.free, held, {}, True))): return False
+            if (straight := inside & g.support(q.free)) and not g.never(g.both(enters, self.reached(q.free, straight, {}, True))): return False   # the process starts on the latch itself: what enters goes straight to it
         return True
 
     def meanwhile(self, p):
@@ -1421,7 +1423,7 @@ class Netlist:
             logs = [p.end.array_later.get(v, ()) or p.end.array_now.get(v, ()) for p in ps]
             addresses = [x.address for l in logs for x in l]; ports = 1 + sum(a != b for a, b in zip(addresses, addresses[1:]))
             moving = any(self.g.value(x.address) is None for l in logs for x in l); big = s.words() * s.width > MAX_ARRAY_BITS
-            if (moving or big) and ports <= MAX_PORTS and not any(self.init_array.get(v, {}).values()): self.memories[v] = ps
+            if (moving or big) and ports <= MAX_PORTS and v not in self.tree.halves and not any(self.init_array.get(v, {}).values()): self.memories[v] = ps
             elif big: raise Stop(f"{self.names[v]}: array of {s.words()} x {s.width} bits " + ("written in too many ways" if ports > MAX_PORTS else "whose first contents are not all 0 (FNX-IR has no place for them)"))
         self.live = {(v, k) for v, ps in owners.items() if v not in self.memories for p in ps for k in self.elements(p, v)}   # the elements that some process writes
 
@@ -2084,7 +2086,7 @@ class Netlist:
         """what is the same function of the tick for all kinds of circuit; pair(f): the node f(tick), whatever the tick is; start: moment where every tick starts"""
         self.late = start.logs   # writes that the tick before has left to do
         self.outs = {x: pair(lambda t: t.before.resolve(self.g.make("ref", self.shape(v).width, (), (v, k * self.shape(v).width)))) for v, n in self.outputs.items() for k, x in enumerate(ports(n, self.shape(v)))}   # noqa: B023
-        self.view = lambda v, k: pair(lambda t: t.start.value(v, k) if v in self.owners else self.latch_word(t.start, v, k))
+        self.view = lambda v, k: pair(lambda t: t.start.resolve(self.definition(self.tree.halves[v], 0, self.shape(v).width)) if v in self.tree.halves and not self.shape(v).dims else t.start.value(v, k) if v in self.owners else self.latch_word(t.start, v, k))   # of a variable in two halves: all of it
         self.next_edge = lambda s: (domain, pair(lambda t: t.now[s]))
         self.next_latch = lambda v, k: (domain, pair(lambda t: self.latch_word(t.edge, v, k)))
         self.next_past = lambda node: (domain, pair(lambda t: t.last.sampled(node)))
@@ -2403,9 +2405,14 @@ def clocks_of(tree):
     n = Netlist(tree, {}); source = {x: n.names[v].strip() for v, x in n.inputs.items()}; return tuple({source.get(x, x) for x in found} for found in n.attempt(n.find_clocks))
 
 
+def made(tree, *given):
+    """a Netlist, not yet built; where a variable is written both by a clocked process and by logic, that of the tree with two variables in its place"""
+    n = Netlist(tree, *given); return Netlist(tree, *given) if n.mixed and mixed.split(tree, n) else n
+
+
 def translate(tree, clocks, fate=None, junk=False, watch=False):
     """(FNX-IR 2 of a tree, its Netlist); clocks: {input: (period, phase)}"""
     for general in (False, True):   # the second time from the beginning: what is left of a translation that has stopped is not to be trusted
-        try: n = Netlist(tree, clocks, fate, junk, watch, general); return n.build(), n
+        try: n = made(tree, clocks, fate, junk, watch, general); return n.build(), n
         except Stop:
             if general: raise

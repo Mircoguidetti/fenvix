@@ -1,0 +1,1 @@
+module ec(input logic clk, input logic [3:0] c, d, output logic [3:0] q); logic en; wire g; always_comb begin en = 0; if (c[0]|c[1]) en = 1; end assign g = en; always_ff @(posedge g) q <= d; endmodule

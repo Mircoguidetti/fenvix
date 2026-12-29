@@ -1,0 +1,1 @@
+ module s25(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); struct packed {logic v; logic [7:0] d;} s; assign s.v = c[0]; always_ff @(posedge clk) s.d <= a; assign q = s.v ? s.d : 0; endmodule

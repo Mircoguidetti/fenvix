@@ -1,6 +1,6 @@
 """Where every model of Verilator has the same mistake (outcome "no witness" of check.py) our value is asked to someone else, for a circuit of one module, or with others in it (those of the file that are not in it are left out). The pieces of `{<<N{x}}`, that Icarus does not read and Verilator gets wrong when N
 is wider than x, are written out one by one: Icarus runs that text, with the variables in question brought out as outputs; where it cannot, Verilator runs it, next to the translation of the text as it was, and then
-the text as it was, in a program whose memory is all zeros. In these programs of Verilator the powers are cut at their width.
+the text as it was, in a program whose memory is all zeros. In these programs of Verilator the powers are cut at their width, and their base is brought to the width of the result.
 
   ICARUS=FOLDER python3 -I witness.py FILE TOP CLOCKS|- NAME,NAME...        0: it knows them, and has the same values as ours, on them; the others have a model of Verilator that agrees"""
 import os
@@ -18,7 +18,8 @@ import other_simulator  # noqa: E402
 import tree  # noqa: E402
 
 
-# the powers of not more than 32 bits with an exponent of more than 32: the library of Verilator 5.054 gives back 64 bits (verilated_funcs.h), and those past the width go into what is made of them
+# the powers of not more than 32 bits with an exponent of more than 32: the library of Verilator 5.054 gives back 64 bits (verilated_funcs.h), and those past the width go into what is made of them. With a sign it looks for a base of -1 with the bits of the result, but gets it with its own:
+# it does not find it, and gives back 0 where the standard says 1 or -1 (table 11-4)
 POWERS = """
 #include "verilated.h"
 #undef VL_POW_IIQ
@@ -27,8 +28,11 @@ POWERS = """
 #undef VL_POWSS_IIW
 #define VL_POW_IIQ(o, l, r, a, b) static_cast<IData>(VL_POW_QQQ(o, l, r, a, b) & VL_MASK_Q(o))
 #define VL_POW_IIW(o, l, r, a, b) static_cast<IData>(VL_POW_QQW(o, l, r, a, b) & VL_MASK_Q(o))
-#define VL_POWSS_IIQ(o, l, r, a, b, x, y) static_cast<IData>(VL_POWSS_QQQ(o, l, r, a, b, x, y) & VL_MASK_Q(o))
-#define VL_POWSS_IIW(o, l, r, a, b, x, y) static_cast<IData>(VL_POWSS_QQW(o, l, r, a, b, x, y) & VL_MASK_Q(o))
+#undef VL_POWSS_III
+static inline QData fnx_base(int o, int l, QData a, bool x) { return (x ? VL_EXTENDS_QQ(64, l, a) : a) & VL_MASK_Q(o); }
+#define VL_POWSS_III(o, l, r, a, b, x, y) (VL_POWSS_III)(o, l, r, static_cast<IData>(fnx_base(o, l, a, x)), b, x, y)
+#define VL_POWSS_IIQ(o, l, r, a, b, x, y) static_cast<IData>(VL_POWSS_QQQ(o, l, r, fnx_base(o, l, a, x), b, x, y) & VL_MASK_Q(o))
+#define VL_POWSS_IIW(o, l, r, a, b, x, y) static_cast<IData>(VL_POWSS_QQW(o, l, r, fnx_base(o, l, a, x), b, x, y) & VL_MASK_Q(o))
 """
 
 

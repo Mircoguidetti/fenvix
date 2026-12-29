@@ -1,0 +1,1 @@
+module wb(input logic clk, input logic [6:0] s, input logic [7:0] a, output logic [7:0] q); logic [7:0] m [128]; function automatic logic [7:0] f(int i, logic [7:0] x); return x * i[7:0]; endfunction always_comb foreach (m[i]) m[i] = f(i, a); assign q = m[s]; endmodule

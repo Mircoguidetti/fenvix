@@ -1,0 +1,1 @@
+module f4(input logic clk, input logic [3:0] c, d, output logic [3:0] q); logic en, g; always_ff @(posedge clk) en <= c[0]; always_ff @(posedge clk) g <= c[1]; always_ff @(posedge g iff (en && c[2])) q <= d; endmodule

@@ -1,0 +1,1 @@
+ module s32(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] y; always_comb begin int i; i = 0; y = 0; while (i < 8 && !a[i]) begin y++; i++; end end assign q = y; endmodule

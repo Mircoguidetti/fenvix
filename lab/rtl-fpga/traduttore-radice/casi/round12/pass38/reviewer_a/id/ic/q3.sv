@@ -1,0 +1,1 @@
+module q3(input logic clk, input logic [31:0] a, input logic [1:0] i, output logic [7:0] y, output logic [0:31] z); wire [0:31] b=a; assign y=b[i*8+:8]; always_ff @(posedge clk) z[(3-i)*8+:8]<=b[i*8+:8]; endmodule

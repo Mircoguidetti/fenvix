@@ -1,0 +1,1 @@
+ module s21(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] f [$clog2(16)]; for (genvar g=0; g<4; g++) begin : l if (g==0) begin always_ff @(posedge clk) f[g] <= a; end else begin always_ff @(posedge clk) f[g] <= f[g-1] + g; end end assign q = f[3]; endmodule

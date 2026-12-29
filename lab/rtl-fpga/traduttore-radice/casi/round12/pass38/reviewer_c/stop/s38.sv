@@ -1,0 +1,1 @@
+ module s38(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [2:0] rq; always_ff @(posedge clk or negedge rst_n) if (!rst_n) rq <= 0; else rq <= {rq[1:0], 1'b1}; wire r2 = c[3] ? rst_n : rq[2]; always_ff @(posedge clk or negedge r2) if (!r2) q <= 0; else q <= a; endmodule

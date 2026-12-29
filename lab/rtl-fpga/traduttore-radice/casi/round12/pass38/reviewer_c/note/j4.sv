@@ -1,0 +1,1 @@
+module j4(input logic clk, input logic [31:0] a, input logic [2:0] s, input logic [7:0] l, output logic [31:0] y); function automatic logic [31:0] f(logic [31:0] a, logic [2:0] s, logic [7:0] l); logic [31:0] cs; cs = 32'(l) + 1; return (a / cs) * cs; endfunction assign y = f(a,s,l); endmodule

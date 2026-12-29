@@ -1,0 +1,1 @@
+ module s10(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); logic [7:0] m [4][4]; always_ff @(posedge clk) begin foreach (m[i,j]) if (c == {i[1:0],j[1:0]}) m[i][j] <= a; end assign q = m[c[3:2]][c[1:0]]; endmodule

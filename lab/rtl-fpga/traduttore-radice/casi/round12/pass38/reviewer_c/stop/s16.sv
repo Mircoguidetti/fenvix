@@ -1,0 +1,1 @@
+ module s16(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); function automatic logic [7:0] g(input logic [7:0] x [2]); return x[0] ^ x[1]; endfunction logic [7:0] t [2]; assign t = '{a,b}; assign q = g(t); endmodule

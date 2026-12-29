@@ -1,0 +1,1 @@
+module a4(input logic clk, input logic [3:0][7:0] x, y, output logic [3:0][7:0] z, w, u); for (genvar i=0;i<4;i++) begin assign z[i] = 8'({x[i],y[i]} >> 4); assign w[i] = 8'(({8'h0,x[i]} * y[i]) >> 8); assign u[i] = 8'(16'(x[i]) * 16'(y[i]) >> 7); end endmodule

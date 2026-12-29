@@ -1,0 +1,1 @@
+ module s43(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); typedef struct packed {logic [3:0] x, y;} pt; pt p [2]; always_ff @(posedge clk) begin p[c[0]].y <= a[3:0]; if (c[1]) p[0] <= '{x:1, y:2}; end assign q = {p[1].y, p[0].x}; endmodule

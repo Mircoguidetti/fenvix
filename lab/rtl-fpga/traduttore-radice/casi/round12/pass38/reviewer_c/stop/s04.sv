@@ -1,0 +1,1 @@
+ module s04(input logic clk, rst_n, input logic [3:0] c, input logic [7:0] a, b, output logic [7:0] q); typedef struct {logic v; logic [7:0] d;} t; t s, n; always_comb begin n = s; n.v = c[0]; if (c[1]) n.d = a; end always_ff @(posedge clk) s <= n; assign q = s.v ? s.d : 0; endmodule

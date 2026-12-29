@@ -234,5 +234,8 @@ fuzz 5000 340000000 ze_acc
 fuzz 5000 341000000 ze_pipes
 fuzz 1500 342000000 ze_wait
 fuzz 1500 343000000 ze_flat
+fuzz 6000 344000000 zf_mixed
+fuzz 4000 345000000 zf_reset
+fuzz 1500 346000000 zf_wires
 sample chimera/database 0-4000 20261223
 sample yosys/tests,verilator/test_regress,iverilog/ivtest,sv-tests/tests,vtr/vtr_flow/benchmarks,chimera/3k_programs_for_bugs/vloghammer,chimera/3k_programs_for_bugs/verismith,chimera/3k_programs_for_bugs/transfuzz 0-99999 20261223
