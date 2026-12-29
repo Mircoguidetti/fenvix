@@ -1,0 +1,10 @@
+module g1(input logic clk, input logic [15:0] c, input logic [15:0] d, output logic [3:0] y); logic [16:1] v; always_ff @(posedge clk) v<=d; logic [15:0] i; always_comb begin i = c; y = 0; if (i == 8) begin i = i - 8; y = v[i +: 4]; end end endmodule
+module g2(input logic clk, input logic [15:0] c, input logic [15:0] d, output logic [3:0] y); logic [16:1] v; always_ff @(posedge clk) v<=d; assign y = c == 0 ? v[c +: 4] : 0; endmodule
+module g3(input logic clk, input logic [15:0] c, input logic [15:0] d, output logic [3:0] y); logic [16:1] v; always_ff @(posedge clk) v<=d; assign y = (c == 8 || d == 0) ? v[c +: 4] : 0; endmodule
+module g4(input logic clk, input logic signed [15:0] c, input logic [15:0] d, output logic [3:0] y); logic [16:1] v; always_ff @(posedge clk) v<=d; assign y = c == -1 ? v[c +: 4] : 0; endmodule
+module g5(input logic clk, input logic [15:0] c, input logic [15:0] d, output logic [3:0] y); logic [16:1] v; always_ff @(posedge clk) v<=d; assign y = 8 == c[7:0] ? v[c +: 4] : 0; endmodule
+module g6(input logic clk, input logic signed [15:0] c, input logic [15:0] d, output logic [3:0] y); logic [16:1] v; always_ff @(posedge clk) v<=d; assign y = c == 0 ? v[c - 1 +: 4] : 0; endmodule
+module g7(input logic clk, input logic signed [3:0] c, input logic [15:0] d, output logic [3:0] y); logic [16:1] v; always_ff @(posedge clk) v<=d; assign y = 8'(c) == 8'hff ? v[c +: 4] : 0; endmodule
+module g8(input logic clk, input logic signed [15:0] c, input logic [15:0] d, output logic [1:0] y); logic [12:-3] v; always_ff @(posedge clk) v<=d; assign y = c == 16'hfffc ? v[c +: 2] : 0; endmodule
+module g9(input logic clk, input logic signed [15:0] c, input logic [15:0] d, output logic [1:0] y); logic [12:-3] v; always_ff @(posedge clk) v<=d; always_comb case (c) -4: y = v[c +: 2]; 5: y = v[c +: 2]; default: y = 0; endcase endmodule
+module gb(input logic clk, input logic [15:0] c,e, input logic [15:0] d, output logic [3:0] y); logic [16:1] v; always_ff @(posedge clk) v<=d; assign y = c == e && e == 0 ? v[c +: 4] : 0; endmodule

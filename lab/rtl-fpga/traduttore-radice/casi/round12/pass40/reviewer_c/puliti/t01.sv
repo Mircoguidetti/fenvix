@@ -1,0 +1,3 @@
+// activation memory with zero-skipping writer: 512 bit line, elements packed at a bit offset, tail padded with ones; table of 128 words
+module t01 (input logic clk, rst_n, input logic v, input logic [255:0] bus, input logic [7:0] pos, input logic [2:0] sew, input logic [6:0] wa, ra, output logic [31:0] q, output logic ov); logic [31:0] ram [128]; logic [31:0] e; logic nx;
+ assign nx = pos > 8'd224; always_comb begin e = bus[pos +: 32]; if (nx) e = '1; end always_ff @(posedge clk) begin if (v) ram[wa] <= e; q <= ram[ra]; end always_ff @(posedge clk or negedge rst_n) if (!rst_n) ov<=0; else if (v) ov<=ov|nx; endmodule

@@ -1,0 +1,2 @@
+module t8 #(parameter N=64)(input clk, rst, input [N-1:0] we, input [N-1:0][5:0] wa, input [N-1:0][15:0] wd, input [5:0] ra, output logic [15:0] rd, output logic [N-1:0] hit); logic [15:0] m [N]; logic [N-1:0] v;
+ always_ff @(posedge clk) if (rst) v<='0; else for (int i=0;i<N;i++) if (we[i]) begin m[wa[i]]<= v[wa[i]] ? m[wa[i]]+wd[i] : wd[i]; v[wa[i]]<=1; end assign rd=m[ra]; assign hit=v; endmodule

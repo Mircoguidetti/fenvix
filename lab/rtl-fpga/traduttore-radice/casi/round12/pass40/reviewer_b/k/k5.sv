@@ -1,0 +1,3 @@
+module k5(input clk, input [15:0] a, input [2:0] s, output logic [15:0] o, output logic [7:0] m, output logic signed [15:0] n, output logic [4:0] f); let mn(x,y)=x<y?x:y; typedef logic [3:0] nib_t; nib_t [3:0] v; assign v=a;
+ always_comb begin o={<<4{a}}; o[s+:4]=mn(v[0],v[1]); {>>{m}}={v[3],v[2]}; casex (a[7:0]) 8'b1xxx_xxxx: m[0]=1; 8'b01xx_xx11: m[1]=~m[1]; 8'h0?: m=~m; endcase end
+ always_ff @(posedge clk) begin n <= signed'(a) / 16'sd3 + signed'(16'(a[7:0])) % 16'sd7 - 16'(signed'(v[2]))**2; f<={a inside {[16'd5:16'd90],16'hffff,16'h8???},$onehot(a),$onehot0(a),$isunknown(a),$countones(a[3:0])==2}; end endmodule

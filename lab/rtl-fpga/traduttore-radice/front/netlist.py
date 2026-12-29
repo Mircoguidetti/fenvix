@@ -1281,7 +1281,7 @@ class Netlist:
                 else: self.latches.add(v)
         for v in p.end.array_now:   # an array of latches (a register file made of latches): the elements that some path leaves alone keep their value
             s = self.shape(v)
-            if s.words() > MAX_REGISTERS: continue
+            if s.words() > MAX_REGISTERS and s.words() * s.width > MAX_ARRAY_BITS: continue   # it is a memory, or nothing can read it (Moment.read_array)
             for low, w in self.pieces(p, v):
                 x = self.driven(p, v, low, w); own = [i for i in g.support(x) if g.nodes[i][0] == "ref" and g.nodes[i][3][0] == v]
                 if own and self.keeps(x, own, v, low) and not g.never(self.reached(x, set(own), {})): self.latches.add(v); break
@@ -1313,7 +1313,7 @@ class Netlist:
 
     def differs(self, p, held):
         """a variable that has another value when process p runs a second time and finds in `held` what the first time has left"""
-        g, end = self.g, p.end; small = lambda v: self.shape(v).words() <= MAX_REGISTERS   # noqa: E731
+        g, end = self.g, p.end; small = lambda v: (s := self.shape(v)).words() <= MAX_REGISTERS or s.words() * s.width <= MAX_ARRAY_BITS   # noqa: E731
 
         def again(i):
             """a leaf of a variable in `held`, as the second time finds it; None if it is not known"""

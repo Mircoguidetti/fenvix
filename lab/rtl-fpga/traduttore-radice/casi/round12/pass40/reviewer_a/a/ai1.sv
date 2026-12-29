@@ -1,0 +1,28 @@
+package p; typedef struct packed {logic valid; logic last; logic signed [7:0] a; logic [3:0] tag;} beat_t; typedef enum logic [1:0] {IDLE, LOAD, RUN, DRAIN} st_t;
+ function automatic logic signed [7:0] sat(input logic signed [23:0] x); if (x > 127) return 127; else if (x < -128) return -128; else return x[7:0]; endfunction
+ function automatic logic [4:0] lzc(input logic [15:0] x); lzc = 16; for (int i=0;i<16;i++) if (x[i]) lzc = 5'(15-i); endfunction endpackage
+interface vr #(parameter W=8) (input logic clk); logic v, r; logic [W-1:0] d; modport m(output v, d, input r); modport s(input v, d, output r); endinterface
+module pe import p::*; (input logic clk, rst_n, en, clr, input beat_t i, output beat_t o, input logic signed [7:0] w, output logic signed [23:0] acc);
+ logic signed [15:0] m; logic v1; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin o <= '0; acc <= '0; m <= '0; v1 <= 0; end else if (en) begin o <= i; m <= i.a * w; v1 <= i.valid; if (clr) acc <= 24'(m); else if (v1) acc <= acc + m; end endmodule
+module c1 import p::*; (input logic clk, rst_n, en, clr, input beat_t [2:0] i, input logic signed [2:0][7:0] w, output logic signed [7:0] q [3][3], output logic [2:0] lst);
+ beat_t h [3][4]; logic signed [23:0] acc [3][3]; for (genvar r=0;r<3;r++) begin : R assign h[r][0] = i[r]; assign lst[r] = h[r][3].last & h[r][3].valid; for (genvar c=0;c<3;c++) begin : C pe u(.clk, .rst_n, .en, .clr, .i(h[r][c]), .o(h[r][c+1]), .w(w[c]), .acc(acc[r][c])); assign q[r][c] = sat((acc[r][c] + 24'sd8) >>> 4); end end endmodule
+module c2 import p::*; (input logic clk, input logic [15:0] a, b, output logic [15:0] y, output logic inx);
+ // bfloat16 add
+ logic sa,sb,ss; logic [7:0] ea,eb,ex; logic [7:0] ma,mb; logic [15:0] fa,fb; logic [16:0] sum; logic [4:0] lz; logic [15:0] nrm; logic [7:0] sh; logic [15:0] hi, lo; logic signed [9:0] en;
+ always_ff @(posedge clk) begin hi <= a[14:0] >= b[14:0] ? a : b; lo <= a[14:0] >= b[14:0] ? b : a; end
+ always_comb begin {sa,ea} = hi[15:7]; {sb,eb} = lo[15:7]; ma = {|ea, hi[6:0]}; mb = {|eb, lo[6:0]}; sh = ea - eb; fa = {ma, 8'b0}; fb = sh > 15 ? 16'(|mb) : ({mb,8'b0} >> sh[3:0]) | 16'(|(({mb,8'b0} << (5'd16 - 5'(sh[3:0])))));
+  ss = sa ^ sb; sum = ss ? {1'b0,fa} - {1'b0,fb} : {1'b0,fa} + {1'b0,fb}; lz = lzc(sum[15:0]); if (sum[16]) begin nrm = sum[16:1]; en = 10'(ea) + 1; end else begin nrm = sum[15:0] << lz; en = $signed({2'b0,ea}) - $signed({5'b0,lz}); end
+  inx = |nrm[7:0]; if (en <= 0) ex = 0; else if (en >= 255) ex = 255; else ex = en[7:0]; end
+ always_ff @(posedge clk) y <= {sa, ex, 7'(nrm[14:8] + 7'(nrm[7] & (nrm[8] | |nrm[6:0])))}; endmodule
+module sf #(parameter W=8, D=6) (input logic clk, rst, vr.s i, vr.m o); logic [W-1:0] m[D]; logic [$clog2(D)-1:0] w, r; logic [$clog2(D+1)-1:0] n; assign i.r = n < D; assign o.v = n != 0; assign o.d = m[r];
+ always_ff @(posedge clk) if (rst) begin w<=0; r<=0; n<=0; end else begin if (i.v & i.r) begin m[w] <= i.d; w <= w == D-1 ? 0 : w+1; end if (o.v & o.r) r <= r == D-1 ? '0 : r+1'b1; n <= n + (i.v&i.r) - (o.v&o.r); end endmodule
+module c3(input logic clk, rst, input logic [3:0] v, input logic [3:0][11:0] d, output logic [3:0] rdy, output logic ov, input logic ordy, output logic [11:0] od, output logic [1:0] who);
+ vr #(12) a[4](clk); vr #(12) b[4](clk); logic [3:0] rq, g; logic [1:0] ptr; for (genvar i=0;i<4;i++) begin assign a[i].v = v[i]; assign a[i].d = d[i]; assign rdy[i] = a[i].r; sf #(12, 3+i) f(clk, rst, a[i], b[i]); assign rq[i] = b[i].v; assign b[i].r = g[i] & ordy; end
+ logic [3:0][11:0] bd; for (genvar i=0;i<4;i++) assign bd[i] = b[i].d; always_comb begin g = 0; who = 0; for (int k=3;k>=0;k--) if (rq[2'(ptr+k)]) begin g = 4'b1 << 2'(ptr+k); who = 2'(ptr+k); end end assign ov = |rq; assign od = bd[who]; always_ff @(posedge clk) if (rst) ptr <= 0; else if (ov & ordy) ptr <= who + 1; endmodule
+module c4(input logic clk, cs, input logic [15:0] be, input logic we, input logic [5:0] a, ra, input logic [127:0] d, output logic [127:0] q, q2); (* ram_style="block" *) logic [127:0] m[64]; always_ff @(posedge clk) if (cs) begin for (int i=0;i<16;i++) if (we && be[i]) m[a][i*8 +: 8] <= d[i*8 +: 8]; q <= m[a]; end always_ff @(posedge clk) q2 <= m[ra] ^ {16{be[7:0]}}; endmodule
+module c5(input logic clk, rst_n, sel, input logic v, input logic [3:0] a, input logic [31:0] d, output logic [31:0] q, output logic full); // ping pong
+ logic b; logic [31:0] m[2][16]; logic [4:0] n; always_ff @(posedge clk, negedge rst_n) if (!rst_n) begin b<=0; n<=0; end else if (v) begin m[b][n[3:0]] <= d; n <= n+1; if (n[3:0]==15) begin b <= ~b; n<=0; end end always_ff @(posedge clk) q <= m[~b][a]; assign full = n[4]; endmodule
+module c6(input logic clk, input logic en, te, input logic [7:0] d, output logic [7:0] q, output logic [7:0] r); logic l, g; always_latch if (!clk) l = en | te; assign g = clk & l; always_ff @(posedge g) q <= q + d; always_ff @(posedge clk) r <= te ? {r[6:0], d[0]} : q; endmodule
+module c7(input logic clk, input logic signed [31:0][7:0] x, output logic signed [15:0] s); // adder tree
+ logic signed [15:0] t[63]; for (genvar i=0;i<32;i++) always_ff @(posedge clk) t[31+i] <= 16'($signed(x[i])); for (genvar i=0;i<31;i++) if (i>=7 && i<15) always_ff @(posedge clk) t[i] <= t[2*i+1] + t[2*i+2]; else assign t[i] = t[2*i+1] + t[2*i+2]; assign s = t[0]; endmodule
+module c8(input logic clk, input logic [1023:0] d, input logic [6:0] sh, input logic [63:0] keep, output logic [1023:0] q, output logic [6:0] n); logic [1023:0] r; always_comb begin n = 0; r = '0; for (int i=0;i<64;i++) if (keep[i]) begin r[n[5:0]*16 +: 16] = d[i*16 +: 16]; n++; end end always_ff @(posedge clk) q <= r << (sh*8); endmodule

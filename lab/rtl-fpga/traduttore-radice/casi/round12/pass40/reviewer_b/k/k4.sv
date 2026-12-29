@@ -1,0 +1,2 @@
+module bnk #(parameter ID=0)(input clk, input [7:0] d, output logic [7:0] q); logic [7:0] c; always_ff @(posedge clk) begin c<=d+ID; q<=c^k4.key; end endmodule
+module k4(input clk, input [7:0] d, input [7:0] kk, output logic [7:0] key, output [3:0][7:0] q, output [7:0] x); always_ff @(posedge clk) key<=kk; for (genvar i=0;i<4;i++) begin:g if (i%2) begin:o bnk #(i) u(clk,d,q[i]); end else begin:e bnk #(i*3) u(clk,~d,q[i]); end end assign x=g[1].o.u.c+g[2].e.u.c; endmodule

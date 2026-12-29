@@ -10,6 +10,7 @@ import collections
 import copy
 import os
 import random
+import re
 import shutil
 import signal
 import sys
@@ -115,10 +116,12 @@ def together(one, other):
     """the two circuits, from their beginning, give the same outputs for WALK ticks. A state where they differ, that `apart` has found, may be one where the circuit never goes; but it may also be one that takes millions of ticks"""
     r, now, same = random.Random(0), {}, {n for n, _ in one.uscite if not n.startswith("view~")} & {n for n, _ in other.uscite}; run = [bench.Version2(x, False).i if x.domini_usati() else None for x in (one, other)]; free = [(n, w) for _, n, w in one.ingressi if n not in one.clocks]
     if any((x is None) != (run[0] is None) for x in run): return False
-    for _ in range(WALK):
+    resets = {n for n, w in free if w == 1 and re.search("rst|reset|clr|clear", n.lower())}
+    for tick in range(WALK):
         out, times = [], [i.tick_reale() for i in run if i]; t = min(times, default=0)
         for n, w in free if not times or max(times) == t else ():   # the inputs change before an edge that both of them follow
             if n not in now or r.random() < 0.3: now[n] = bench.random_value(r, w)
+            if n in resets and WALK // 4 <= tick < WALK * 3 // 4: now[n] = int(tick < WALK // 2)   # off for a while, whichever way it works: a reset that comes by chance every few ticks would never let the circuit go on
         for i, x in zip(run, (one, other)):
             if i:
                 i.imposta({n: y for n, y in now.items() if n in i.ingr_nome}); out.append(i.valuta())

@@ -3,6 +3,7 @@ Verilator: every operation has its own node there, with the widths and the signs
 import collections
 import functools
 import heapq
+import itertools
 import re
 
 import standard
@@ -20,6 +21,7 @@ MAX_DEPTH = 100     # functions inside functions
 MAX_COLUMN = 1 << 14   # bits of a vector where the places of a column are looked for one by one
 MAX_LANES = 1 << 10   # elements of an array of latches whose parts are written by different processes
 SMALLEST = "the smallest number divided by -1: Verilator gives it back when it does the division by itself, and 0 when the circuit does it"
+SHORT = 32          # writes that are copied when another path goes on from the same Log
 MAX_WHOLE = 1 << 12   # elements of an array that is written or read all at once
 
 
@@ -30,53 +32,111 @@ class Write:
     def __init__(self, cond, address, low, data, roots=None): self.cond, self.address, self.low, self.data = cond, address, low, data; self.roots = roots or frozenset((self,))
 
 
-class Log:
-    """writes one after the other. Adding one gives a new Log, but the list behind is the same one: a loop over a whole memory costs a step for each element"""
-    __slots__ = ("items", "size", "index")   # index: [how many of the items are in it, {address: the places of those that may be there}, {n: {r: places of the others, at an address that is r more than a multiple of n}}, how many are in the last one, {address, or None if it changes: the first of those that say so}], shared by those that have the same list behind
+class Segment:
+    """a list of writes that only grows, with what has been looked for in it. Whoever uses it knows how many of its items are his"""
+    __slots__ = ("items", "size", "fixed", "moving", "seen", "first", "whole")   # size: how many of the items are in fixed, {address: the places of those that may be there}, and moving, {n: {r: places of the others, at an address that is r more than a multiple of n}}; seen: how many are in first, {address, or None if it changes: place of the first one}; whole: the last one that has been made of this and of another
 
-    def __init__(self, items=(), size=None, index=None): self.items = items if isinstance(items, list) else list(items); self.size = len(self.items) if size is None else size; self.index = index or [0, {}, {}, 0, {}]
+    def __init__(self, items): self.items = items; self.size, self.fixed, self.moving, self.seen, self.first, self.whole = 0, {}, {}, 0, {}, None
 
-    def add(self, x):
-        if len(self.items) != self.size: return Log([*self.items[:self.size], x])   # somebody else has already gone on from here
-        self.items.append(x); return Log(self.items, self.size + 1, self.index)
-
-    def touching(self, g, k):
+    def touching(self, g, k, size):
         """the writes that may change the element at the constant address k"""
-        done, fixed, moving, _, _ = self.index
-        for j in range(done, len(self.items)):
+        fixed, moving = self.fixed, self.moving
+        for j in range(self.size, len(self.items)):
             a = self.items[j].address; n, r = g.steady(a); some = (r,) if g.value(a) is not None or not n else g.values_of(a)
             if some is None or len(some) > MAX_COLUMN // 16: moving.setdefault(n, {}).setdefault(r, []).append(j)
             else:
                 for x in some: fixed.setdefault(x, []).append(j)
-        self.index[0] = len(self.items); own = [x for x in (fixed.get(k), *(rows.get(k % n) for n, rows in moving.items())) if x]
-        return [self.items[j] for j in (heapq.merge(*own) if len(own) > 1 else own[0] if own else ()) if j < self.size]
+        self.size = len(self.items); own = [x for x in (fixed.get(k), *(rows.get(k % n) for n, rows in moving.items())) if x]
+        return [self.items[j] for j in (heapq.merge(*own) if len(own) > 1 else own[0] if own else ()) if j < size]
+
+    def named(self, g, k, size):
+        first = self.first
+        for j in range(self.seen, len(self.items)): first.setdefault(g.value(self.items[j].address), j)
+        self.seen = len(self.items); return size > 0 if k is None else min(first.get(k, size), first.get(None, size)) < size
+
+    def joined(self, size, other, more):
+        """the first `size` of this one and the first `more` of the other. The paths of an `if` ask for the same one"""
+        if not self.whole or self.whole[0] != size or self.whole[1] is not other or self.whole[2] != more: self.whole = size, other, more, Segment([*self.items[:size], *other.items[:more]])
+        return self.whole[3]
+
+
+class Log:
+    """writes one after the other. Adding one gives a new Log, but what is behind is the same: a loop over a whole memory costs a step for each element. When two paths go on from the same Log the first one keeps the list and the other starts a new
+    piece after it: with an `if` inside the loop, copying what is behind at each round would take a time that grows with the square of the array. A piece as long as the one before is put together with it, so the pieces are few"""
+    __slots__ = ("closed", "last", "base", "size")   # closed: ((Segment, how many of its items), ...), base of them in all; and then the first `size` of `last`
+
+    def __init__(self, items=(), closed=(), base=0, last=None, size=None): self.closed, self.base, self.last = closed, base, last or Segment(list(items)); self.size = len(self.last.items) if size is None else size
+
+    def add(self, x):
+        items = self.last.items
+        if len(items) == self.size and (self.size or self.base): items.append(x); return Log((), self.closed, self.base, self.last, self.size + 1)
+        if not self.base and self.size <= SHORT: return Log([*items[:self.size], x])   # somebody else has already gone on from here
+        closed = [*self.closed, (self.last, self.size)] if self.size else [*self.closed]
+        while len(closed) > 1 and closed[-1][1] >= closed[-2][1]: (a, n), (b, m) = closed[-2:]; closed[-2:] = [(a.joined(n, b, m), n + m)]
+        return Log((x,), tuple(closed), self.base + self.size)
+
+    def parts(self): return *self.closed, (self.last, self.size)
+
+    def key(self):
+        """the same for the logs that one more write at a time makes from this one, as long as nobody else goes on from it. It holds as long as this log is kept"""
+        return *((id(x), n) for x, n in self.closed), id(self.last)
+
+    def touching(self, g, k):
+        """the writes that may change the element at the constant address k"""
+        return [y for x, n in self.parts() for y in x.touching(g, k, n)] if self.closed else self.last.touching(g, k, self.size)
 
     def named(self, g, k):
         """there is a write at the constant address k, or at one that changes; with None, any write"""
-        first = self.index[4]
-        for j in range(self.index[3], len(self.items)): first.setdefault(g.value(self.items[j].address), j)
-        self.index[3] = len(self.items); return self.size > 0 if k is None else min(first.get(k, self.size), first.get(None, self.size)) < self.size
+        return any(x.named(g, k, n) for x, n in self.parts())
 
     def common(self, other):
         """how many writes the two have in common at the beginning"""
-        low, high = 0, min(self.size, other.size)
-        if self.items is other.items: return high
+        one, two, done = self.parts(), other.parts(), 0
+        for (x, n), (y, m) in zip(one, two):
+            if x is not y: break
+            done += min(n, m)
+            if n != m: break
+        a, b = self[done:], other[done:]; low, high = 0, min(len(a), len(b))
         while low < high:   # comparing two lists of the same objects is quick, going through them is not
             k = (low + high + 1) // 2
-            if self.items[low:k] == other.items[low:k]: low = k
+            if a[low:k] == b[low:k]: low = k
             else: high = k - 1
-        return low
+        return done + low
 
-    def __add__(self, other): return Log([*self, *other])
+    def upto(self, k):
+        """the first k"""
+        closed, base = [], 0
+        for x, n in self.parts():
+            if base + n >= k: return Log((), tuple(closed), base, x, k - base)
+            closed.append((x, n)); base += n
+        return self
 
-    def __len__(self): return self.size
+    def __add__(self, other):
+        out = self
+        for x in other: out = out.add(x)
+        return out
 
-    def __iter__(self): return iter(self.items[:self.size])
+    def __len__(self): return self.base + self.size
 
-    def __getitem__(self, k): return self.items[slice(*k.indices(self.size))] if isinstance(k, slice) else self.items[k]
+    def __iter__(self): return itertools.chain.from_iterable(x.items[:n] for x, n in self.parts())
+
+    def __getitem__(self, k):
+        if isinstance(k, slice):
+            first, end, _ = k.indices(len(self)); out, at = [], len(self)
+            for x, n in reversed(self.parts()):
+                at -= n
+                if at < end: out.append(x.items[max(first - at, 0):min(end - at, n)])
+                if at <= first: break
+            return [y for z in reversed(out) for y in z] if len(out) != 1 else out[0]
+        if k < 0: k += len(self)
+        at = len(self)
+        for x, n in reversed(self.parts()):
+            at -= n
+            if at <= k: return x.items[k - at]
+        raise IndexError(k)
 
 
-NOTHING = Log([], 0)
+NOTHING = Log()
 
 
 def together(a, b):
@@ -221,7 +281,7 @@ class Runner:
         if v is None and len(log) >= s.words():
             values, log = self.all_written(log, state.path, s)
             if values: return after(g, self.choose(values, address), address, log)
-        items = log.items if v is not None and log else None
+        items = log if v is not None and log else None
         if items is not None: log = log.touching(g, v)
         for k in range(len(log) - 1, -1, -1) if v is not None else ():   # the last write of the whole element on this path: what it was worth before does not count any more
             x = log[k]
@@ -233,12 +293,12 @@ class Runner:
 
     def grown(self, items, k, value, address, log):
         """value after the writes from the k-th on. An element that a loop writes a bit at a time is read again after every bit: only what is new since the last time is worked out"""
-        key = id(items), k, value, address; known = self.asked.get(key); done, now = known[1:] if known and known[0] is items and known[1] <= len(log) else (k, value)
+        key = items.key(), k, value, address; known = self.asked.get(key); done, now = known[1:] if known and known[1] <= len(log) else (k, value)   # the log is kept, so that the ids in its key stay its own
         now = after(self.g, now, address, log[done:]); self.asked[key] = items, len(log), now; return now
 
     def all_written(self, log, path, shape):
         """(value of every element, writes that come after) if on this path every element of the array has been written: what it was worth before does not count any more"""
-        key = id(log.items), len(log), path
+        key = log.key(), len(log), path
         if key not in self.covered:
             g, last, k = self.g, {}, len(log)
             while k and len(last) < shape.words():
@@ -750,14 +810,14 @@ class Runner:
             x, y, z = getattr(a, name), getattr(b, name), getattr(s, name)
             for v in {**x, **y}:
                 p, q = x.get(v, NOTHING), y.get(v, NOTHING); k = p.common(q)
-                z[v] = self.joined(c, v, p[:k], (p[k:], a.path), (q[k:], b.path), path) or self.queued(p, q, k, b.path)
+                z[v] = self.joined(c, v, p.upto(k), (p[k:], a.path), (q[k:], b.path), path) or self.queued(p, q, k, b.path)
         return s
 
     def queued(self, p, q, k, path):
         """log p and then what q has after its first k writes, that p has too. The two exclude each other, so the order between them does not matter; but a write that was made before
         the paths parted may be in both without being among those k, because p has others before it: here it is made again, only for the path of q"""
         both = {y for x in p[k:] for y in x.roots}
-        return p + Log(Write(self.g.both(x.cond, path), x.address, x.low, x.data, x.roots) if x.roots & both else x for x in q[k:]) if k < len(q) else p
+        return p + (Write(self.g.both(x.cond, path), x.address, x.low, x.data, x.roots) if x.roots & both else x for x in q[k:]) if k < len(q) else p
 
     def joined(self, c, v, log, one, other, path):
         """`log` and then what two paths write, when both only write whole elements at constant positions: the elements that both have written become one write, that surely happens"""
@@ -770,8 +830,8 @@ class Runner:
                 last[a] = x; roots[a] = roots.get(a, frozenset()) | x.roots
             found.append((last, roots))
         (x, m), (y, n) = found
-        return Log([*log, *(Write(path, x[a].address, 0, g.mux(c, x[a].data, y[a].data), m[a] | n[a]) if a in y else Write(one[1], x[a].address, 0, x[a].data, m[a]) for a in x),
-                    *(Write(other[1], y[a].address, 0, y[a].data, n[a]) for a in y if a not in x)]) if x.keys() & y.keys() else None
+        return log + [*(Write(path, x[a].address, 0, g.mux(c, x[a].data, y[a].data), m[a] | n[a]) if a in y else Write(one[1], x[a].address, 0, x[a].data, m[a]) for a in x),
+                    *(Write(other[1], y[a].address, 0, y[a].data, n[a]) for a in y if a not in x)] if x.keys() & y.keys() else None
 
     def note(self, var, low, w, later):
         self.moves += 1

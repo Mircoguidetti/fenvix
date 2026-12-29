@@ -1,0 +1,1 @@
+module p8 #(parameter N=2048)(input clk, rst, en, input [N-1:0] d, output logic [N-1:0] q); logic [57:0] s; always_ff @(posedge clk) if (rst) s<='1; else if (en) begin logic [57:0] t; t=s; for (int i=0;i<N;i++) begin q[i]<=d[i]^t[57]^t[38]; t={t[56:0],t[57]^t[38]}; end s<=t; end endmodule

@@ -140,6 +140,12 @@ class Effects:
         return sorted(seen, key=self.place.get)
 
 
+def joined(parts):
+    """`a|b|c`, in brackets by groups when they are many: Python cannot read thousands of them in a row"""
+    while len(parts) > 100: parts = [f"({'|'.join(parts[k:k + 100])})" for k in range(0, len(parts), 100)]
+    return "|".join(parts)
+
+
 def runner(fnx, wanted):
     """a function (values of the inputs and of the registers, function (memory, address)) -> values of the nodes `wanted`: the whole circuit written as one function of Python, because it is worked out at every tick"""
     from ops import OPS
@@ -152,7 +158,7 @@ def runner(fnx, wanted):
         elif op in ("add", "sub", "mul"): x = f"({a[0]}{ {'add': '+', 'sub': '-', 'mul': '*'}[op]}{a[1]})&{all_}"
         elif op == "mux": x = f"{a[1]} if {a[0]} else {a[2]}"
         elif op == "extract": x = f"({a[0]}>>{numbers[0]})&{all_}"
-        elif op == "concat": at = 0; parts = []; [(parts.append(f"{b}<<{at}" if at else b), at := at + wide[n]) for b, n in zip(a[::-1], args[::-1])]; x = "|".join(parts)
+        elif op == "concat": at = 0; parts = []; [(parts.append(f"{b}<<{at}" if at else b), at := at + wide[n]) for b, n in zip(a[::-1], args[::-1])]; x = joined(parts)
         elif op == "memr": x = f"M({args[0]!r},v{args[1]})"
         else: table[i] = (OPS[op][2], w, [wide[n] for n in args], numbers); x = f"T[{i!r}][0](T[{i!r}][1],T[{i!r}][2],[{','.join(a)}],T[{i!r}][3])"
         lines.append(f"v{i}={x}")

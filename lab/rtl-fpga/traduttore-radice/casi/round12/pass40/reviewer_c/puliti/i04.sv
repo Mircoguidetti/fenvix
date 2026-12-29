@@ -1,0 +1,4 @@
+// deficit weighted round robin + leaky bucket, time stamps compare with wrap
+module i04 (input logic clk, rst_n, input logic [3:0] rq, input logic [3:0][5:0] len_, input logic [3:0][3:0] wt, output logic [3:0] g, input logic [7:0] rate, output logic ok); logic [3:0][8:0] def; logic [1:0] p; logic signed [15:0] bk; logic hit; logic [1:0] sel;
+ always_comb begin g='0; hit=0; sel=p; for (int k=0;k<4;k++) begin sel = p + 2'(k); if (rq[sel] && def[sel] >= 9'(len_[sel]) && ok) begin g[sel]=1; hit=1; break; end end end assign ok = bk > 0;
+ always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin def<='0;p<=0;bk<=0; end else begin if (hit) begin def[sel]<=def[sel]-9'(len_[sel]); p<=sel; bk<=bk+16'(rate)-16'(signed'({1'b0,len_[sel],3'b0})); end else begin for (int i=0;i<4;i++) if (rq[i]) def[i] <= def[i] > 9'd400 ? 9'd400 : def[i] + 9'({wt[i],2'b0}); else def[i]<='0; p<=p+1; if (bk < 16'sd2000) bk<=bk+signed'({8'b0,rate}); end end endmodule

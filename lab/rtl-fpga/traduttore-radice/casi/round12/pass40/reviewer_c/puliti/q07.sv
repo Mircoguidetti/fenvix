@@ -1,0 +1,3 @@
+// constants: 1024 entry sine rom by package function in fixed point, quarter wave
+package q07p; typedef logic [11:0] rom_t [256]; function automatic rom_t mk(); longint x; for (int i=0;i<256;i++) begin x = (i*2+1)*3217/1024; mk[i] = 12'(x*4096/1024 - (x*x*x)/(6*1024*1024) * 1); end endfunction localparam rom_t R = mk(); endpackage
+module q07 import q07p::*; (input logic clk, input logic [9:0] ph, output logic signed [12:0] s, c); function automatic logic signed [12:0] look(input logic [9:0] p); logic [7:0] i; i = p[8] ? ~p[7:0] : p[7:0]; return p[9] ? -$signed({1'b0,R[i]}) : $signed({1'b0,R[i]}); endfunction always_ff @(posedge clk) begin s<=look(ph); c<=look(ph+10'd256); end endmodule

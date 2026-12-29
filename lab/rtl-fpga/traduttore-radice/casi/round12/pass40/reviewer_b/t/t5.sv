@@ -1,0 +1,2 @@
+module t5 #(parameter N=8)(input clk, input v, input signed [N-1:0][N-1:0][7:0] a, b, output logic signed [N-1:0][N-1:0][19:0] c); logic signed [19:0] t [N][N];
+ always_comb for (int i=0;i<N;i++) for (int j=0;j<N;j++) begin t[i][j]=0; for (int k=0;k<N;k++) t[i][j] += $signed(a[i][k])*$signed(b[k][j]); end always_ff @(posedge clk) if (v) for (int i=0;i<N;i++) for (int j=0;j<N;j++) c[i][j]<=t[i][j]; endmodule

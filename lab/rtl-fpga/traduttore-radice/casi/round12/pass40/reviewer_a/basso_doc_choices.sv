@@ -1,0 +1,2 @@
+module b6(input logic clk, input logic [16:0] d, input logic [12:0] ra [70], output logic [16:0] q [70]); logic [16:0] m[4097]; always_ff @(posedge clk) begin m[0] <= d; for (int i=1;i<4097;i++) m[i] <= m[i-1]; end for (genvar k=0;k<70;k++) assign q[k] = m[ra[k]]; endmodule
+module b9(input logic clk, input logic [16:0] d, input logic [70:0] we, input logic [12:0] wa [70], output logic [16:0] q); logic [16:0] m[4097]; always_ff @(posedge clk) for (int i=0;i<70;i++) if (we[i]) m[wa[i]] <= d ^ i; assign q = m[7]; endmodule

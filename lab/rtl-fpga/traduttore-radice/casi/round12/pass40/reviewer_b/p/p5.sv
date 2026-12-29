@@ -1,0 +1,2 @@
+module p5 #(parameter N=512,W=32)(input clk, rst, we, input [8:0] wa, input [W-1:0] d, k, input inv, output logic hit, output logic [8:0] ix, output logic multi); logic [W-1:0] t [N]; logic [N-1:0] v, h;
+ always_ff @(posedge clk) for (int i=0;i<N;i++) if (rst) v[i]<=0; else if (we && wa==i) begin v[i]<=1; t[i]<=d; end else if (inv && h[i]) v[i]<=0; always_comb begin for (int i=0;i<N;i++) h[i]=v[i]&&t[i]==k; hit=|h; ix=0; for (int i=N-1;i>=0;i--) if (h[i]) ix=i; multi=|(h&(h-1)); end endmodule

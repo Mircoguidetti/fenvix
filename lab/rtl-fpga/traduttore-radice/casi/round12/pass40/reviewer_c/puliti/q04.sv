@@ -1,0 +1,2 @@
+// signed power of two division, modulo, abs, min of three, average rounding, mixed widths
+module q04 (input logic clk, input logic signed [15:0] a, b, input logic [3:0] u, output logic signed [15:0] d, m, av, mn, output logic [16:0] x, output logic signed [31:0] mx); always_ff @(posedge clk) begin d <= a / 16'sd8; m <= a % 16'sd8; av <= 16'((17'(a)+17'(b)+17'sd1)>>>1); mn <= a<b ? (a<$signed({12'b0,u}) ? a : $signed({12'b0,u})) : (b<$signed({12'b0,u}) ? b : $signed({12'b0,u})); x <= a+b; mx <= a*u; end endmodule

@@ -165,7 +165,7 @@ class Index:
             start = [x[r.choice((0, n - 1, n // 2, r.randrange(n), r.randrange(n), r.randrange(min(n, 16))))] for x, n in zip(all_, sizes, strict=True)]
             for k, (x, n) in enumerate(zip(all_, sizes, strict=True)):
                 def at(i): return run(*start[:k], x[i], *start[k + 1:])   # noqa: B023
-                places = sorted({0, n - 1, *(n * i // STEPS for i in range(STEPS)), *(r.randrange(n) for _ in range(STEPS)), *range(min(n, 4)), *(i for i in near or () if i < n)}); todo = [(a, at(a), b, at(b)) for a, b in itertools.pairwise(places)] or [(0, at(0), 0, at(0))]
+                places = sorted({0, n - 1, *(n * i // STEPS for i in range(STEPS)), *(r.randrange(n) for _ in range(STEPS)), *range(min(n, 4)), *range(max(0, n - 20), n), *(i for i in near or () if i < n)}); todo = [(a, at(a), b, at(b)) for a, b in itertools.pairwise(places)] or [(0, at(0), 0, at(0))]
                 for turn, (a, one, b, other) in enumerate(todo):   # the widest places first: with many bits it could start to give something else in every one of them
                     out |= one | other
                     if one != other and b - a > 1 and turn < CHANGES: c = (a + b) // 2; there = at(c); todo += (a, one, c, there), (c, there, b, other)
@@ -200,7 +200,7 @@ def falls(wide, positive, x, source, moved, numbers, budget, sure=True, guards=(
         elif k["type"] == "SEL" and number(k["lsbp"][0]) != 0: return None
         k = k["fromp"][0] if k["type"] == "SEL" else k["lhsp"][0] if k["type"] == "EXTEND" else k["rhsp"][0]
     y = moved(k); own = source["bitp"][0] if source.get("bitp") else {}
-    if y is not None and own.get("type") in ("SUB", "ADD") and (c := k["rhsp" if y is k["lhsp"][0] else "lhsp"][0])["name"][0] != "?" and any(own[x][0]["type"] == "CONST" and number(own[x][0]) == number(c) for x in ("lhsp", "rhsp")): y = None   # `64'd7 - a`, written so
+    if y is not None and own.get("type") in ("SUB", "ADD") and (c := k["rhsp" if y is k["lhsp"][0] else "lhsp"][0])["name"][0] != "?" and any(own[x][0]["type"] == "CONST" and number(own[x][0]) == number(c) and own[x][0]["loc"] == c["loc"] for x in ("lhsp", "rhsp")): y = None   # `64'd7 - a`, written so, and not a number of Verilator that is the same by chance: `v[31 - (a + b)]` of a `[0:31]`
     plain = y is None; s = wide.shape(x["fromp"][0].get("dtypep"))
     if plain:   # it begins at 0: Verilator only loses the bits that are inside when the first ones are before it (`v[n +: 2]` with n = -1)
         if source["type"] not in ("SELPLUS", "SELMINUS") or x["type"] != "SEL" or k["type"] == "CONST": return None   # a number is looked at by itself (standard.PART_READ and the one next to it)

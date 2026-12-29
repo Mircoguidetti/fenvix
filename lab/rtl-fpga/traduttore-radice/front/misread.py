@@ -3,11 +3,14 @@ the C++ of Verilator is made from the right one: that is what happens when the t
 the C++ does not define and all that may excuse a difference: `unseen.py` puts its mistakes later, in the netlist, and does not go through these. A mistake that changes the outputs in 2,000 ticks from the beginning has to be `different`.
 
   python3 -I misread.py COUNT SEED [PART/PARTS] [JOBS]          COUNT of the known circuits (casi/known.tsv), chosen by the seed, with EACH mistakes in each one
+  python3 -I misread.py memory COUNT SEED [PART/PARTS] [JOBS]   the same, only with circuits that have an array of more than 64 words: there the proof speaks of the whole array, and the bench of its words
   python3 -I misread.py FILE.sv:TOP...
-Prints the mistakes that are called something else; EXCUSED where the outcome is a good one and the text does not say NOT PROVED."""
+Prints the mistakes that are called something else; EXCUSED where the outcome is a good one and the text does not say NOT PROVED,
+or says it but has called the difference a value that the C++ does not define."""
 import collections
 import os
 import random
+import re
 import shutil
 import sys
 import tempfile
@@ -25,6 +28,14 @@ import unseen  # noqa: E402
 EACH, TIME = 4, 200
 OTHER = {"ADD": "SUB", "SUB": "ADD", "AND": "OR", "OR": "AND", "XOR": "OR", "LT": "LTE", "LTE": "LT", "GT": "GTE", "GTE": "GT", "LTS": "LT", "GTS": "GT", "GTES": "GTS", "LTES": "LTS", "EXTENDS": "EXTEND", "SHIFTRS": "SHIFTR", "EQ": "NEQ",
          "NEQ": "EQ", "MULS": "MUL", "LOGAND": "LOGOR", "LOGOR": "LOGAND", "REDOR": "REDXOR", "REDAND": "REDOR"}
+
+
+def large(files):
+    """there is an array of more than 64 words, with its size written as a number"""
+    for f in files:
+        with open(f, errors="replace") as h: text = h.read()
+        if any(max(int(a), int(b or 0)) > 64 for a, b in re.findall(r"\w\s*\[(\d+)(?::(\d+))?\]\s*[;,=)]", text)): return True
+    return False
 
 
 def spoil(t, key):
@@ -74,14 +85,14 @@ def one(row, turn, seed):
 
 
 def main(a):
-    start, total, bad = time.time(), collections.Counter(), 0; part, parts, jobs, seed = 0, 1, os.cpu_count(), 0
+    start, total, bad, wide = time.time(), collections.Counter(), 0, a[0] == "memory"; a = a[wide:]; part, parts, jobs, seed = 0, 1, os.cpu_count(), 0
     if ":" in a[0]: rows = [([os.path.abspath(f)], top, None, "") for f, _, top in (x.partition(":") for x in a)]
     else:
         seed = int(a[1])
         if len(a) > 2: part, parts = map(int, a[2].split("/"))
         if len(a) > 3: jobs = int(a[3])
         with open(unseen.LIST) as h: known = [x.split("\t") for x in h.read().splitlines() if x[0] != "#"]
-        known = [x for x in known if x[5] in ("same", "two answers") and not x[4]]
+        known = [x for x in known if x[5] in ("same", "two answers") and not x[4] and (not wide or large([os.path.join(unseen.FOLDER, f) for f in x[0].split(",")]))]
         rows = [([os.path.join(unseen.FOLDER, f) for f in x[0].split(",")], x[1], None if not x[2] or not x[3] else [] if x[2] == "-" else x[2].split(","), x[3]) for x in random.Random(seed).sample(known, int(a[0]))][part::parts]
     with ProcessPoolExecutor(jobs, initializer=unseen.quiet) as pool:
         todo = {pool.submit(one, x, k, seed): (x, k) for x in rows for k in range(EACH)}
@@ -89,7 +100,7 @@ def main(a):
             row, turn = todo[done]; outcome, what, text = done.result(); total[outcome] += 1
             if not sum(total.values()) % 20: print(dict(total), file=sys.stderr, flush=True)
             if outcome in ("different", "nothing to change", "stops", "no difference"): continue
-            word = "SEEN AS" if outcome in ("unwarned", "no witness") else "DECLARED" if "NOT PROVED" in text else "NOT DONE" if outcome in ("slow", "broken") else "EXCUSED"; bad += word == "EXCUSED"; total[word] += 1
+            word = "SEEN AS" if outcome in ("unwarned", "no witness") else "DECLARED" if "NOT PROVED" in text and "does not define" not in text else "NOT DONE" if outcome in ("slow", "broken") else "EXCUSED"; bad += word == "EXCUSED"; total[word] += 1
             print(word, os.path.relpath(row[0][0], unseen.FOLDER), row[1], turn, "|", what, "|", outcome, "|", text[:500], flush=True)
     print("COUNT misread |", len(rows), "circuits", dict(total), f"| {time.time() - start:.0f} s"); return bool(bad)
 

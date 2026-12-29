@@ -1,0 +1,5 @@
+module s1(input logic clk, input logic signed [2:0] e, input int a, input logic [15:0] d, output logic y, z, bad); logic [1:16] v; always_ff @(posedge clk) v <= d; wire signed [31:0] i = e - a; assign y = v[e - a]; assign z = v[i]; assign bad = i >= 1 && i <= 16 && y != z; endmodule
+module s2(input logic clk, input logic signed [2:0] e, input int a, input logic [15:0] d, output logic y); logic [1:16] v; always_ff @(posedge clk) v <= d;  assign y = v[e - a];  endmodule
+module s3(input logic clk, input logic signed [2:0] e, input longint a, input logic [15:0] d, output logic y, z, bad); logic [1:16] v; always_ff @(posedge clk) v <= d; wire signed [63:0] i = e - a; assign y = v[e - a]; assign z = v[i]; assign bad = i >= 1 && i <= 16 && y != z; endmodule
+module s4(input logic clk, input logic signed [3:0] e, input int a, input logic [15:0] d, output logic y); logic [15:0] v[1:16]; always_ff @(posedge clk) v[e - a][0] <= d[0]; assign y = v[d[3:0]+1][0];  endmodule
+module s5(input logic clk, input logic signed [3:0] e, input int a, input logic [15:0] d, output logic y); logic [1:16] v; always_ff @(posedge clk) v <= d; assign y = v[e + a];  endmodule

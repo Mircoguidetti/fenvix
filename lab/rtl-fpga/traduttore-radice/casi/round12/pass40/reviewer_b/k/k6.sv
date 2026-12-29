@@ -1,0 +1,3 @@
+module k6(input clk, rst, input [3:0] op, input [7:0] a, output logic [7:0] ac, output logic z, output logic [2:0] sp, output logic [7:0] tos); logic [7:0] st [8]; logic c;
+ task automatic push(input logic [7:0] v); st[sp]<=v; sp<=sp+1; endtask task alu(input [3:0] o, input [7:0] x, inout [7:0] y, output cy); cy=0; case(o[1:0]) 0: {cy,y}=y+x; 1: {cy,y}={1'b0,y}-x; 2: y=y&x; 3: begin y=y^x; end endcase endtask
+ logic [7:0] t; logic cc; always_ff @(posedge clk) if (rst) begin ac<=0; sp<=0; c<=0; end else begin t=ac; cc=c; if (op[3:2]==0) alu(op,a,t,cc); else if (op==4) push(ac); else if (op==5) begin sp<=sp-3'd1; t=st[sp-3'd1]; end else if (op==6) t=a; ac<=t; c<=cc; end assign z=ac==0; assign tos=st[sp-3'd1]^{8{c}}; endmodule

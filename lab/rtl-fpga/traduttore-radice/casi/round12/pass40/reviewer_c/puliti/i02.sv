@@ -1,0 +1,6 @@
+// reorder buffer: allocate, out of order complete, in order retire 2 per tick, exception flush, wrap
+module i02 #(parameter int D=16) (input logic clk, rst_n, input logic [1:0] av, output logic ar, output logic [1:0][3:0] aid, input logic [2:0] cv, input logic [2:0][3:0] cid, input logic [2:0][15:0] cd, input logic [2:0] cx, output logic [1:0] rv, output logic [1:0][15:0] rd, output logic fl, output logic [4:0] cnt); logic [D-1:0] dn, ex; logic [15:0] m [D]; logic [$clog2(D)-1:0] h, t; logic [1:0] na, nr;
+ assign ar = cnt <= D-2; assign aid = {t + 4'(av[0]), t}; assign na = ar ? 2'(av[0]) + 2'(av[1]) : 2'd0;
+ always_comb begin rv='0; rd='0; fl=0; if (cnt!=0 && dn[h]) begin if (ex[h]) fl=1; else begin rv[0]=1; rd[0]=m[h]; if (cnt>1 && dn[h+4'd1] && !ex[h+4'd1]) begin rv[1]=1; rd[1]=m[h+4'd1]; end end end nr = 2'(rv[0])+2'(rv[1]); end
+ always_ff @(posedge clk) for (int i=0;i<3;i++) if (cv[i]) m[cid[i]] <= cd[i];
+ always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin h<=0;t<=0;cnt<=0;dn<=0;ex<=0; end else if (fl) begin h<=0;t<=0;cnt<=0;dn<=0;ex<=0; end else begin h<=h+4'(nr); t<=t+4'(na); cnt<=cnt+5'(na)-5'(nr); for (int i=0;i<3;i++) if (cv[i]) begin dn[cid[i]]<=1; ex[cid[i]]<=cx[i]; end for (int i=0;i<2;i++) if (i<na) dn[t+4'(i)]<=0; end endmodule

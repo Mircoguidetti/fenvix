@@ -1,0 +1,3 @@
+module cn #(parameter W=4, parameter MODE="UP")(input clk, r, output reg [W-1:0] c); generate case (MODE) "UP": always @(posedge clk) if (r) c<=0; else c<=c+1; "DN": always @(posedge clk) if (r) c<={W{1'b1}}; else c<=c-1; default: always @(posedge clk) c<={c[W-2:0],~^c}; endcase endgenerate endmodule
+module mon(input clk, input [3:0] v, output reg [7:0] h); always @(posedge clk) h<={h[3:0],v}; endmodule
+module c19(input clk, r, output [15:0] o, output [7:0] z, output [3:0] t); wire [3:0] a; wire [6:0] b; wire [4:0] c; cn u0(clk,r,a); cn #(.MODE("DN")) u1(clk,r,b); defparam u1.W=7; cn #(5,"LF") u2(.clk(clk),.r(r),.c(c)); assign o={a,b,c}; assign t=u0.c^u1.c[3:0]; bind cn mon mm(.clk(clk),.v(c[3:0]),.h()); assign z=u1.mm.h^u2.mm.h; endmodule

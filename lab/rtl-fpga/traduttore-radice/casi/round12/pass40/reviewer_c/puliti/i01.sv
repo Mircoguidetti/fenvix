@@ -1,0 +1,4 @@
+// axi-stream width converter 512->128 with keep, tlast, unaligned
+module i01 (input logic clk, rst_n, input logic [511:0] sd, input logic [63:0] sk, input logic sv, sl, output logic sr, output logic [127:0] md, output logic [15:0] mk, output logic mv, ml, input logic mr); logic [511:0] d; logic [63:0] k; logic l; logic [1:0] n; logic v; 
+ assign mv=v, md=d[n*128 +: 128], mk=k[n*16 +: 16]; logic [3:0] seg; always_comb for (int i=0;i<4;i++) seg[i] = |k[i*16+:16]; wire lastseg = n==3 || (seg >> (n+1)) == 0; assign ml = l & lastseg; assign sr = !v || (mr && lastseg);
+ always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin v<=0; n<=0; l<=0; d<='0; k<='0; end else begin if (mv && mr) begin n <= lastseg ? 2'd0 : n+2'd1; if (lastseg) v<=0; end if (sv && sr) begin v<=1; d<=sd; k<=sk; l<=sl; n<=0; end end endmodule

@@ -5,7 +5,7 @@ convertitore (`lab/rtl-fpga/fase1/fnxir/converti.py`) traduce sbagliate senza av
 risultato giusto: non bastano né fermarsi con un messaggio né ripiegare su Verilator. 0 €. Non si toccano `converti.py`, `n5-clock/`,
 `g1-g2/`, `g0-u0/`, `fase1/`: il traduttore nuovo sta in `lab/rtl-fpga/traduttore-radice/front/`. L'innesto è un passo dopo, con il sì di Mirco.
 
-> **Stato al 26/12/2026: NON FINITO, mancano due letture di fila senza difetti nostri** (la regola è in `COME-FINIRE.md`, decisa il 26/12). Le prime trentanove letture del giro 12 non erano pulite; i loro rilievi, e quelli di una ricerca a parte, sono corretti. La quarantesima lettura e le corse su GitHub devono ancora dirlo.
+> **Stato al 26/12/2026: NON FINITO, mancano due letture di fila senza difetti nostri** (la regola è in `COME-FINIRE.md`, decisa il 26/12). Le prime quaranta letture del giro 12 non erano pulite; i loro rilievi, e quelli di una ricerca a parte, sono corretti. La quarantunesima lettura e le corse su GitHub devono ancora dirlo.
 > A che punto è ogni cosa: `CONSEGNA.md`. Finché il giro 12 non è pulito gli "0 sbagliati in silenzio" qui sotto valgono per i circuiti provati, non per il Verilog in generale.
 
 ## Cosa ha verificato / cosa NON ha verificato
@@ -79,18 +79,18 @@ nello stesso ordine in cui lo segue il modello di Verilator (`moment.py`) e scri
 | --- | --- | --- |
 | `tree.py` | lancia Verilator, legge l'albero, forme dei tipi, quali cicli restano nel Verilator di un cliente | 298 |
 | `cxx.py` | dove il C++ di Verilator non vale quello che dice il suo albero (dall'ottava lettura) | 334 |
-| `standard.py` | dove Verilator, e noi con lui, non fa quello che dice lo standard (dalla dodicesima lettura) | 2.487 |
+| `standard.py` | dove Verilator, e noi con lui, non fa quello che dice lo standard (dalla dodicesima lettura) | 2.499 |
 | `position.py` | dove cade un indice per lo standard e dove per Verilator, calcolato con i numeri (dalla trentaquattresima lettura) | 237 |
 | `early.py` | quali divisioni della sorgente Verilator ha tolto, processo per processo (dall'undicesima lettura) | 105 |
-| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 917 |
+| `execute.py` | un processo eseguito con i simboli: assegnamenti, `if`, cicli, funzioni, indici | 977 |
 | `graph.py` | le operazioni, con le semplificazioni (anche quelle che fanno costare meno il circuito nel motore) | 781 |
 | `schedule.py` | in che ordine Verilator fa partire i processi, letto dal suo albero | 132 |
 | `moment.py` | quanto valgono i fili in un momento del tick | 261 |
 | `netlist.py` | registri, latch, memorie, clock, reset, ordine dei fronti, scrittura del FNX-IR | 2.448 |
-| `bench.py`, `check.py` | il giudice: modello di Verilator e FNX-IR fianco a fianco | 1.076 |
+| `bench.py`, `check.py` | il giudice: modello di Verilator e FNX-IR fianco a fianco | 1.077 |
 | `mixed.py` | una variabile scritta in parte da un processo con clock e in parte da logica (le griglie di calcolo), divisa in due (dalla trentottesima lettura) | 67 |
 | `proof.py` | la dimostrazione: l'ultimo albero di Verilator contro la nostra rete, per tutti gli stati (dalla trentacinquesima lettura) | 1.752 |
-| `blind.py`, `by_hand.py`, `cost.py`, `test_proof.py`, `solver.py`, `unseen.py`, `covered.py`, `exam.py`, `fuzz.py`, `gen_beyond.py`, `gen_chain.py`, `gen_clocks.py`, `gen_corners.py`, `gen_first.py`, `gen_given.py`, `gen_idle.py`, `gen_init.py`, `gen_mix.py`, `gen_moments.py`, `gen_order.py`, `gen_rare.py`, `gen_twice.py`, `gen_zero.py`, `guarded.py`, `known.py`, `mutants.py`, `other_simulator.py`, `past_end.py`, `public.py`, `regress.py`, `sample.py`, `scale.py`, `starts.py`, `standard_check.py`, `table.py`, `test_bounds.py`, `test_graph.py`, `typed_check.py`, `variants.py`, `witness.py` | le prove | 4.571 |
+| `blind.py`, `by_hand.py`, `cost.py`, `test_log.py`, `test_proof.py`, `solver.py`, `unseen.py`, `covered.py`, `exam.py`, `fuzz.py`, `gen_beyond.py`, `gen_chain.py`, `gen_clocks.py`, `gen_corners.py`, `gen_first.py`, `gen_given.py`, `gen_idle.py`, `gen_init.py`, `gen_mix.py`, `gen_moments.py`, `gen_order.py`, `gen_rare.py`, `gen_twice.py`, `gen_zero.py`, `guarded.py`, `known.py`, `mutants.py`, `other_simulator.py`, `past_end.py`, `public.py`, `regress.py`, `sample.py`, `scale.py`, `starts.py`, `standard_check.py`, `table.py`, `test_bounds.py`, `test_graph.py`, `typed_check.py`, `variants.py`, `witness.py` | le prove | 4.623 |
 
 **Regole.**
 - R1. **Mai indovinare.** Un nodo dell'albero che il traduttore non conosce ferma con riga e motivo. Non c'è un ramo "altrimenti".
@@ -138,7 +138,7 @@ Fermate su forme comuni (dal giro 11, rifatte il 24/12): struct non impacchettat
 che cambia, clock che passano da una catena dentro un array o un vettore, `force`, eventi (`->`), `clocking`, array passati a funzioni che restano funzioni, due processi che scrivono lo stesso registro o
 memoria sullo stesso segnale con condizioni `iff` diverse (Verilator perde una delle scritture: errore suo, letto in `V3Const.cpp`), un latch, o una variabile che su una strada non è ancora stata scritta, letti e poi riscritti nello stesso processo.
 Un registro (struct, vettore o array) di cui una parte la fa un `assign` e un'altra un processo con clock, per esempio il primo posto di una catena `p[0] = d`: dalla trentottesima lettura si legge (`mixed.py`), quando le due parti non si toccano e il processo con clock scrive con `<=`. Ci si ferma ancora se scrive con `=`, se le due parti cadono negli stessi bit o in posti che cambiano, se un elemento di un array è metà registro e metà filo, se la variabile ha un valore iniziale o fa partire un processo.
-Un array di registri a posti fissi si legge anche sopra i 65.536 bit (dalla trentanovesima lettura: griglie 64x64 da 32 bit); ci si ferma sopra le 16.384 parole, o se le parole per i posti che le leggono con un indice sono più di 262.144.
+Un array di registri a posti fissi si legge anche sopra i 65.536 bit (dalla trentanovesima lettura: griglie 64x64 da 32 bit); ci si ferma sopra le 16.384 parole, o se le parole moltiplicate per i posti che le scrivono con un indice sono più di 262.144.
 Un latch e la logica che lo legge scritti nello stesso array: per Verilator la variabile è una sola, il messaggio dice "a loop of logic without a register". In due array diversi passa.
 Una porta di clock scritta con il latch e il clock nello stesso vettore: per Verilator la variabile è una sola e gira in tondo, il messaggio dice "loop".
 Un latch chiuso da sé stesso (`if (y[1]) y = a`), o che aggiunge al suo valore vecchio qualcosa che passa da un giro di logica (`y = y | t`, con `t` riscritto dopo). I metodi degli array (`reverse()`, `sum() with`, `xor()`),
@@ -364,3 +364,4 @@ Tutte STIMATE.
 | 12, trentasettesima lettura | `gstack/130`: 1 alto, 4 bassi; `gstack/132` (lettore a parte): 1 alto, 3 bassi | `gstack/131`: 2 alti, 1 medio, 3 bassi | non pulito: nessun critico e nessun valore nostro sbagliato; 4 alti, tutti nel giudice (3 buchi diversi: due lettori hanno trovato lo stesso). Corretti. **Metodo cambiato per i segnali che si rincorrono**: non si contano più i giri, si dimostra che un altro giro non cambia niente |
 | 12, trentottesima lettura | `gstack/133`: 1 alto, 2 bassi, 2 avvisi; `gstack/135` (lettore a parte): 1 alto, 5 bassi | `gstack/134`: 2 alti, 1 basso, 1 avviso | non pulito: nessun critico e nessun valore nostro sbagliato; 3 alti, tutti nel giudice (due lettori hanno trovato lo stesso). Corretti. **Metodo cambiato per la dimostrazione**: le regole da cui parte non si danno più per buone, si controllano sugli stati in cui il circuito passa davvero |
 | 12, trentanovesima lettura | `gstack/136`: 1 alto, 1 medio, 7 bassi, 1 avviso; `gstack/138` (lettore a parte): 2 alti, 2 medi, 5 bassi | `gstack/137`: 0 alti, 1 medio, 1 basso | non pulito: nessun critico e nessun valore nostro sbagliato; 3 alti: il traduttore si rompeva su un indice fatto con due contatori da 63 bit in su, e il giudice scusava uno sbaglio nostro in due modi. Corretti. **Metodo cambiato per le scuse del giudice**: `misread.py` mette sbagli nell'albero letto e passa da tutte |
+| 12, quarantesima lettura | `gstack/139`: 0 alti, 5 bassi, 4 avvisi (pulita); `gstack/141` (lettore a parte): 1 alto, 3 bassi | `gstack/140`: 2 alti, 1 basso | non pulito: nessun critico e nessun valore nostro sbagliato; 2 alti: il giudice scusava uno sbaglio nostro nelle memorie sopra 64 parole, e una griglia 128x128 con l'`if` dentro i cicli prendeva 9 minuti. Corretti. **Prova allargata**: `misread.py memory`, solo circuiti con array grandi |
