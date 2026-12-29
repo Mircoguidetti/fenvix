@@ -3,7 +3,7 @@
     python same_circuit.py CHIP.fnx TRIMMED.fnx        TRIMMED.fnx.removed.txt beside it; exit code 1 if anything is different
 
 Every value gets a number that depends only on its operation and on the numbers of what it reads, so two values with the same number are the same expression of the same registers,
-memories and inputs. Then: every register and memory left has the same next value and the same writes; what is missing is in the list, and nothing of the packet logic is;
+memories and inputs. Then: every register and memory left has the same size, first value, next value and writes; what is missing is in the list, and nothing of the packet logic is;
 the copies of near.py, that count as the memory they are copies of, have its writes, its size and its first words; the outputs are the same, and the parts of stop_next are its terms.
 """
 import re
@@ -32,7 +32,7 @@ def read(path):
         v[i] = number('mem', original(d['nome']), d['larghezza'], d['profondita'])
     for i, (op, w, args, more) in f.nodi.items():
         v[i] = number(op, w, tuple(v[a] for a in args), tuple(more))
-    state = {d['nome']: v[d['next']] for d in f.regs.values()}
+    state = {d['nome']: (v[i], v[d['next']]) for i, d in f.regs.items()}
     state.update({d['nome']: (v[i], [tuple(v[a] for a in w) for w in d['scritture']]) for i, d in f.mems.items()})
     return f, v, state, {n: v[i] for n, i in f.uscite}
 

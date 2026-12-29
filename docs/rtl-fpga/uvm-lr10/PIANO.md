@@ -27,11 +27,15 @@ L'esito con la corsia vale quando il suo circuito c'è: il 26/12 è su `claude/a
 Se la prova dello strumento non ridà gli stessi cicli ci si ferma e si cerca la causa. L'esito della regola si dice a Mirco appena c'è la riga 2, dicendo che le righe 3 e 4 mancano.
 **Se 22 agenti finiscono sopra una soglia di meno del 5%,** prima di dire di no si guarda quanto costa lo stato morto che UVM non legge: è l'unica cosa del programma che si può togliere senza cambiare niente al cliente. È un numero in più, non cambia la regola.
 
+**Seconda divisione, aggiunta il 28/12 dopo aver visto i cicli con lo scambio a 2.240 e 2.700** (saliti fino a 2.602 e 3.092). `near.py` toglie la porta `hr_*` che nessuno legge, dà a ogni core la sua copia di `u_mmio/head` e divide `stop_next` in un pezzo per agente; `split_like.py` prende la divisione del chip senza UVM e mette la logica di ogni agente accanto a quello che guarda. La regola resta applicata sulla prima divisione, scritta prima dei numeri; la seconda si riporta accanto.
+
 ## 3. Pezzo A: i programmi fanno quello che fa il chip (prova 2)
 `run_chip.py` rifiuta un programma con letture anticipate, perché un registro `anticipa/N` messo a caso non va d'accordo con la memoria. `run_early.py` usa le stesse funzioni e in più:
 - dopo ogni registro messo a caso rifà i registri `anticipa/N` con `derived.cones` e `derived.values` (il modo scritto nel contratto, `../isa-v4/ISA-v4.md` §6.3), leggendo le memorie **del programma**;
 - a ogni ciclo controlla che ognuno valga la parola di memoria che il suo indirizzo indica;
 - gira per 30 cicli su ogni programma, registri a caso ogni 10. Due guasti messi apposta devono essere visti: un registro anticipato non rifatto e un bit di registro cambiato.
+
+**Cambiato il 28 e 29/12, dopo le revisioni 4 e 5.** Prima il chip ridotto si confronta con quello intero per ogni stato, espressione per espressione (`same_circuit.py`, obbligatorio in `cycles.sh`). Poi `run_early.py` confronta il programma con il chip ridotto: le memorie partono piene di parole a caso, i registri a caso ogni 3 cicli, e dopo i 30 cicli `reach.py` cerca altri stati finché **ogni scrittura di ogni memoria** ha cambiato almeno una parola. Se una non avviene mai, la prova si rifiuta. Con i soli stati a caso, nel chip a 6 core ne avvenivano 680 su 846: un programma senza le altre sarebbe sembrato giusto. Terzo guasto apposta: una scrittura persa.
 
 `early_reads` sul compilatore nuovo: dal front end si prende quale memoria legge ogni registro anticipato. Nessuna deve stare in `u_logic`, dove UVM scrive a motore fermo. Se una c'è, il programma si rifiuta. Su lr10 senza pacchetti le letture anticipate sono 0: zero va bene se è anche il numero del rapporto, e allora il primo dei due guasti si prova solo sul chip a 6 core.
 
@@ -87,3 +91,6 @@ CALCOLATO il 26/12 con `cost_lr10.py --limits`, prima di compilare il primo prog
 | 2, codice | gstack `review`, tutti gli specialisti (`gstack/03`) | **pulito**: 0 / 0 / 2 / 1 | un programma bocciato dal controllo non si riusa; accanto ai cicli anche il limite prudente dello scambio; parole sbagliate rifiutate |
 | 2, codice | revisore esterno nuovo (`gstack/04`) | **non pulito**: 0 / 1 / 1 / 1 | l'alto: un tipo di lavoro per GitHub non sarebbe mai partito. Corretti tutti |
 | 3, correzioni del codice | revisore esterno nuovo (`gstack/05`) | **pulito**: 0 / 0 / 1 / 1 | `run_early.py` anche per i programmi senza stato morto; una riga di lavoro incompleta si ferma |
+| 4, seconda divisione e correzioni | gstack `review`, tutti gli specialisti (`gstack/06`) | **non pulito**: 0 / 1 / 2 / 1 | la prova debole dei pezzi nuovi; `six.sh` rotto dal nuovo valore di serie. Corretti tutti |
+| 4, seconda divisione e correzioni | revisore esterno nuovo (`gstack/07`) | **non pulito**: 0 / 1 / 3 / 1 | nasce `same_circuit.py`; ogni copia e ogni pezzo di `stop_next` da solo; impronte nei nomi delle corse |
+| 5, correzioni | revisore esterno nuovo (`gstack/08`) | **non pulito**: 0 / 1 / 0 / 1 | l'alto: 317 memorie su 837 non si scrivevano mai nei 30 cicli. Cambiato metodo: `reach.py` fa avvenire tutte le scritture |

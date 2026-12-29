@@ -17,7 +17,7 @@ if [ "$state" = trim ]; then
   now=$(cat "$C/chip.fnx" "$chip" "$chip.removed.txt" "$HERE/same_circuit.py" | sha256sum)
   grep -qsF "$now" "$C/same.txt" || { $PY "$HERE/same_circuit.py" "$C/chip.fnx" "$chip"; echo "$now" > "$C/same.txt"; }                     # trim.fnx is this chip, for every state
 fi
-run=$C/run-${CYCLES:-30}-$(cat "$chip" "$HERE/run_early.py" | sha256sum | cut -c1-12).pkl
+run=$C/run-${CYCLES:-30}-$(cat "$chip" "$HERE/run_early.py" "$HERE/reach.py" | sha256sum | cut -c1-12).pkl
 [ -s "$C/split-$state.json" ] || $PY "$HERE/split_all.py" 1 "$chip" "$C/split-$state.json" $without
 name=$C/$state-$kind-$seed; [ "$X" = 1919 ] || name=$name-$X
 rm -f "$name.check"
