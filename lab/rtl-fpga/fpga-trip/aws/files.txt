@@ -1,0 +1,8 @@
+lab/rtl-fpga/fpga-trip/aws/limits.sh
+lab/rtl-fpga/fpga-trip/trip.c
+lab/rtl-fpga/fpga-trip/boards.h
+lab/rtl-fpga/fpga-trip/boards_real.c
+lab/rtl-fpga/fase3a/misura/misura.c
+lab/rtl-fpga/fase3a/misura/piattaforma.h
+lab/rtl-fpga/fase3a/misura/atg_registri.h
+lab/rtl-fpga/fase3a/misura/piattaforma_vera.c

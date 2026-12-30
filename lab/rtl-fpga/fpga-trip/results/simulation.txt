@@ -1,0 +1,2 @@
+cases: 40, wrong: 0, distance from the true trip, one read in flight: 55 pairs, -5 to 19 ns; more, where it is AT MOST: 98 pairs, 2 to 541 ns; faults of the memory: 3
+all right

@@ -1,0 +1,1 @@
+mistakes in trip.c: 9, seen: 9
