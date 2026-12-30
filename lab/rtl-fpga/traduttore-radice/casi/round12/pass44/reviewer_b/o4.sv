@@ -1,0 +1,1 @@
+module kk(input [2:0] w, input rst, output logic [7:0] y); always @(posedge rst or w) if (rst) y = 1; else y = w + 5; endmodule module o4(input [1:0] a, output [7:0] y0); kk u0({1'b0, a} >> 2, 1'b0, y0); endmodule

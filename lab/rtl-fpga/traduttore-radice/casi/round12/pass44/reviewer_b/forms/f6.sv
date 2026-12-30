@@ -1,0 +1,1 @@
+module f6(input clk, input en1, en2, input [7:0] a, b, output [7:0] y); wire [7:0] bus; assign bus = en1 ? a : 'z; assign bus = en2 & ~en1 ? b : 'z; logic [7:0] q; always_ff @(posedge clk) if (en1|en2) q <= bus; assign y = q; endmodule

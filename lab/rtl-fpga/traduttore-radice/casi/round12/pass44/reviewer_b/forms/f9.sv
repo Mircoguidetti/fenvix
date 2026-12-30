@@ -1,0 +1,1 @@
+module f9(input clk, input signed [7:0] a, b, output logic signed [15:0] p, output logic signed [7:0] s, output logic [7:0] q, r); always_ff @(posedge clk) begin p <= a*b; s <= (a>>>2) + 8'sd1; q <= 8'(a/((b==0)?8'sd1:b)); r <= 8'(a%((b==0)?8'sd1:b)); end endmodule

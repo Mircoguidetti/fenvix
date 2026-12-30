@@ -1,0 +1,1 @@
+module f4(input clk, input [31:0] a, output logic [31:0] y, output logic [31:0] z, output logic [4:0] c); typedef union packed {logic [31:0] w; logic [3:0][7:0] b; struct packed {logic [15:0] h, l;} hl;} u_t; u_t u; always_comb begin u.w=a; u.b[1]=u.hl.h[7:0]; end always_ff @(posedge clk) begin y<=u; z<={<<8{a}}; c<=5'($countones(a[7:0]))+5'($onehot0(a)); end endmodule

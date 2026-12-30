@@ -24,6 +24,8 @@ MAX_LANES = 1 << 10   # elements of an array of latches whose parts are written 
 SMALLEST = "the smallest number divided by -1: Verilator gives it back when it does the division by itself, and 0 when the circuit does it"
 SHORT = 32          # writes that are copied when another path goes on from the same Log
 WIDE = int(os.environ.get("FRONT_WIDE") or 1 << 9)   # bits of a vector whose parts wait also when the paths of an `if` divide or come together; for a smaller one it is as quick to make it again each time. FRONT_WIDE=4 in the tests: the same way for small vectors
+LANE = 32    # bits of an element whose writes are kept in one list
+ROW = min(WIDE, 128)   # bits of an element of an array that is read and put together a piece at a time
 FEW = 256   # writes of an element that are looked at one by one, to know if the path that reads it has surely done them
 CELL = 0      # bits of such a vector whose parts are kept in one list; 0: it depends on how long the vector is (Row.empty)
 LONG = 1 << 10   # bits of the longest part
@@ -39,9 +41,9 @@ class Write:
 
 class Segment:
     """a list of writes that only grows, with what has been looked for in it. Whoever uses it knows how many of its items are his"""
-    __slots__ = ("items", "size", "fixed", "moving", "seen", "first", "whole")   # size: how many of the items are in fixed, {address: the places of those that may be there}, and moving, {n: {r: places of the others, at an address that is r more than a multiple of n}}; seen: how many are in first, {address, or None if it changes: place of the first one}; whole: the last one that has been made of this and of another
+    __slots__ = ("items", "size", "fixed", "moving", "seen", "first", "whole", "cells", "placed")   # cells: {(address, lane): places}, of the first `placed` items, None for one that changes and for a write of many lanes. size: how many of the items are in fixed, {address: the places of those that may be there}, and moving, {n: {r: places of the others, at an address that is r more than a multiple of n}}; seen: how many are in first, {address, or None if it changes: place of the first one}; whole: the last one that has been made of this and of another
 
-    def __init__(self, items): self.items = items; self.size, self.fixed, self.moving, self.seen, self.first, self.whole = 0, {}, {}, 0, {}, None
+    def __init__(self, items): self.items = items; self.size, self.fixed, self.moving, self.seen, self.first, self.whole, self.cells, self.placed = 0, {}, {}, 0, {}, None, {}, 0
 
     def touching(self, g, k, size):
         """the writes that may change the element at the constant address k"""
@@ -53,6 +55,23 @@ class Segment:
                 for x in some: fixed.setdefault(x, []).append(j)
         self.size = len(self.items); own = [x for x in (fixed.get(k), *(rows.get(k % n) for n, rows in moving.items())) if x]
         return [self.items[j] for j in (heapq.merge(*own) if len(own) > 1 else own[0] if own else ()) if j < size]
+
+    def around(self, g, k, size, low, end):
+        """those that may change the bits from `low` to `end` of the element at the constant address k"""
+        cells, items = self.cells, self.items
+        for j in range(self.placed, len(items)):
+            x = items[j]; a, first, last = g.value(x.address), x.low // LANE, (x.low + g.width(x.data) - 1) // LANE
+            for c in range(first, last + 1) if a is not None and last - first < 8 else (None,): cells.setdefault((a, c), []).append(j)
+        self.placed = len(items); own = [y for y in (cells.get((k, None)), cells.get((None, None)), *(cells.get((k, c)) for c in range(low // LANE, (end - 1) // LANE + 1))) if y]; found, last = [], -1
+        for j in heapq.merge(*own) if len(own) > 1 else own[0] if own else ():
+            if j >= size: break
+            if j != last and (x := items[j]).low < end and x.low + g.width(x.data) > low and (g.value(x.address) == k or self.reaches(g, x.address, k)): found.append(x)
+            last = j
+        return found
+
+    def reaches(self, g, a, k):
+        """the address a, that changes, may be k"""
+        n, r = g.steady(a); return (k % n == r if n else k == r) and ((some := g.values_of(a)) is None or k in some)
 
     def named(self, g, k, size):
         first = self.first
@@ -89,6 +108,8 @@ class Log:
     def touching(self, g, k):
         """the writes that may change the element at the constant address k"""
         return [y for x, n in self.parts() for y in x.touching(g, k, n)] if self.closed else self.last.touching(g, k, self.size)
+
+    def around(self, g, k, low, end): return [y for x, n in self.parts() for y in x.around(g, k, n, low, end)]
 
     def named(self, g, k):
         """there is a write at the constant address k, or at one that changes; with None, any write"""
@@ -395,6 +416,24 @@ class Runner:
         out = self.ref(var, v * s.width, s.width) if v is not None and v < s.words() else g.make("aref", s.width, (address,), (var,))
         return after(g, out, address, log) if items is None else self.grown(items, 0, out, address, log, state.path)
 
+    def element_part(self, state, var, address, low, w):
+        """w bits from `low` up of an element at a constant address: as `element`, but only the writes that touch those bits count. A loop that reads and writes the lanes of a wide row would otherwise make the whole row again at each lane"""
+        s, g, log = self.shape(var), self.g, state.array_now.get(var, ()); v = g.value(address); log = log.around(g, v, low, low + w) if log else log; over, tried, entire = [], 0, False
+        for k in range(len(log) - 1, -1, -1):
+            x = log[k]; a, n = max(x.low, low), g.width(x.data); end = min(x.low + n, low + w)
+            if a >= end: continue
+            part = g.extract(x.data, a - x.low, end - a) if end - a < n else x.data
+            if end - a == w and g.value(x.address) == v and tried < FEW:
+                tried += 1
+                if self.surely(x.cond, state.path): value, entire = part, n == s.width; break
+            over.append(Write(x.cond, address if g.value(x.address) == v else x.address, a - low, part))
+        else: value = None
+        if not entire and var in state.array_now and not any(self.entire(x, state.path, s) for x in log if g.value(x.address) == v): self.halfway.add(var)
+        if value is None:
+            if isinstance(var, Local) and not any(self.entire(x, state.path, s) for x in log if g.value(x.address) == v): raise Stop(f"{var.name}: an element of an array of a function, read before the whole array has a value")
+            value = self.ref(var, v * s.width + low, w)
+        return after(g, value, address, over[::-1], (lambda cond: self.surely(cond, state.path)) if len(over) <= FEW else None)
+
     def grown(self, items, k, value, address, log, path):
         """value after the writes from the k-th on. An element that a loop writes a bit at a time is read again after every bit: only what is new since the last time is worked out.
         A field that this path has surely written is worth that, whatever the element was worth before: `n[i].x = q[i].x; n[i].x = n[i].x + 1`"""
@@ -657,7 +696,9 @@ class Runner:
         if index["type"] == "SEL" and not any(y["type"] in ("CCALL", "EXPRSTMT", "SAMPLED") for y in walk(index)): here = index["fromp"][0]   # those would be run twice
         known = {}   # the variables that cannot have all their values here: the one that counts the rounds of a loop, or one that an `if` has looked at
         for y in walk(index):
-            if y["type"] == "VARREF" and y["loc"] not in known and (s := self.shape(self.variable(y))) and not s.dims and (v := g.within(st.path, self.expr(y, st))) != (0, ones(s.width)): known[y["loc"]] = v
+            if y["type"] == "VARREF" and y["loc"] not in known and (s := self.shape(self.variable(y))) and not s.dims and (v := g.within(st.path, self.expr(y, st))) != (0, ones(s.width)):
+                if s.width > 1 and v[0] < ones(s.width - 1) <= v[1] and (some := g.values_of(x := self.expr(y, st))) and len(some) <= FEW // 2 and (left := [k for k in some if v[0] <= k <= v[1] and (k < 1 << s.width - 1 or not g.never(g.both(st.path, g.op("eq", 1, [x, g.const(k, s.width)]))))]): v = min(left), max(left)   # -1 says that nothing was found, and an `if` has looked at it
+                known[y["loc"]] = v
 
         def leaf(x, w, signed):
             v = known.get(x["loc"]); return v if v is None or not signed or v[1] < 1 << w - 1 else (v[0] - (1 << w), v[1] - (1 << w)) if v[0] >= 1 << w - 1 else None
@@ -715,7 +756,16 @@ class Runner:
             if not self.tree.folder: self.risks.append((n, "sel", low, w, self.shape(self.variable(n["fromp"][0])).width, self.here(st)))
             return part
         if self.settled and g.value(low) is not None and n["fromp"][0]["type"] == "VARREF" and (var := self.variable(n["fromp"][0])) in st.now: self.settle_part(st, var, g.value(low), w)
-        a = self.expr(n["fromp"][0], st); wa = g.width(a); self.outside(n, low, st, "read")
+        a, wa, inside = None, 0, n["fromp"][0]
+        while inside["type"] == "ARRAYSEL": inside = inside["fromp"][0]
+        if g.value(low) is not None and inside is not n["fromp"][0] and inside["type"] == "VARREF" and self.variable(inside) in st.array_now and (wa := self.shape(self.variable(inside)).width) >= ROW and g.value(low) + w <= wa:
+            var, address = self.array(n["fromp"][0], st)
+            if g.value(address) is None or g.value(address) >= self.shape(var).words(): a = self.element(st, var, address)
+            else:   # a lane of a wide element that this process is still writing
+                part = self.element_part(st, var, address, g.value(low), w); self.outside(n, low, st, "read")
+                if not self.tree.folder: self.risks.append((n, "sel", low, w, wa, self.here(st)))
+                return part
+        a = self.expr(n["fromp"][0], st) if a is None else a; wa = g.width(a); self.outside(n, low, st, "read")
         if not self.tree.folder: self.risks.append((n, "sel", low, w, wa, self.here(st)))
         if g.value(low) is not None:   # `t.v[9:5]` with only 3 of them: with more than 64 bits the C++ gives all ones, also for the bits that are there (VL_SEL_WWII)
             beyond = g.value(low) + w > wa and self.strange(n, "bits that are read past the end of a vector")   # with less, V3Const.cpp may take them from what the vector has been cut from
@@ -1014,6 +1064,9 @@ class Runner:
             every, r = (0, low) if known else self.g.steady(at); self.strides.setdefault(var, set()).add((every, r, w))
             if self.logic and var in self.common and not known and w < every and last - first <= MAX_COLUMN:   # a column of a table: the bits in between may belong to other processes
                 for x in range(first + (r - first) % every, min(last, s.width), every): self.note(var, x, min(w, s.width - x), later)
+            elif spots and var in self.common:   # `x[i][bank][j]`: the same for the bits between one bank and the other
+                for x, y in ((max(p, first), min(p + w, last, s.width)) for p, _ in spots):
+                    if x < y: self.note(var, x, y - x, later)
             elif first < s.width: self.note(var, first, min(last, s.width) - first, later)
             if not waits and not spots: values[var] = new
             if not later: st.bound |= {var}
@@ -1121,6 +1174,19 @@ def after(g, value, address, log, sure=None):
         for k in range(len(log) - 1, -1, -1):   # what came before a write that always happens and changes all the bits does not count
             x = log[k]
             if g.value(x.cond) == 1 and g.value(x.address) == a and x.low == 0 and g.width(x.data) == g.width(value): value, log = x.data, log[k + 1:]; break
+    if a is not None and len(log) > 1 and g.width(value) >= ROW:   # what the writes leave is made of pieces: one inside the other, each of them would be as wide as the element
+        ends = sorted({0, g.width(value), *(x.low for x in log), *(x.low + g.width(x.data) for x in log)}); ends = ends[:bisect.bisect_left(ends, g.width(value)) + 1]
+        if len(ends) > 2:
+            found = [[] for _ in ends[1:]]
+            for x in log:
+                for k in range(bisect.bisect_left(ends, x.low), bisect.bisect_left(ends, min(x.low + g.width(x.data), ends[-1]))): found[k].append(x)
+            parts, k = [], 0
+            while k < len(found):
+                j = k + 1
+                while j < len(found) and len(found[j]) == len(found[k]) and all(x is y for x, y in zip(found[j], found[k])): j += 1
+                low, top = ends[k], ends[j]; k = j
+                parts.append(after(g, g.extract(value, low, top - low), address, [Write(x.cond, x.address, max(x.low - low, 0), g.extract(x.data, max(low - x.low, 0), min(top, x.low + g.width(x.data)) - max(low, x.low))) for x in found[j - 1]], sure))
+            return g.concat(parts[::-1])
     for x in log:
         w = max(g.width(address), g.width(x.address))
         hit = g.both(g.const(1, 1) if sure and sure(x.cond) else x.cond, g.op("eq", 1, [g.extend(address, w), g.extend(x.address, w)]))

@@ -592,6 +592,19 @@ class Graph:
         if i not in self.positions: self.positions[i] = self._values_of(i)
         return self.positions[i]
 
+    def values_of_chain(self, i):
+        """the same for a choice of choices: only the sets of what is chosen are kept. A table of 4,096 places is a chain of as many choices, and a set for each of them would take gigabytes"""
+        found, seen, todo = set(), {i}, [i]
+        while todo:
+            for a in self.nodes[todo.pop()][2][1:]:
+                if a in seen: continue
+                seen.add(a)
+                if self.nodes[a][0] == "mux" and a not in self.positions: todo.append(a); continue
+                if (some := self.values_of(a)) is None: return None
+                found |= some
+                if len(found) > MAX_PLACES: return None
+        return found
+
     def _values_of(self, i):
         op, w, args, numbers = self.nodes[i]; found = None
         if op == "const": return frozenset(numbers)
@@ -600,7 +613,7 @@ class Graph:
         elif op == "concat" and len(args) > 2 and None not in (sets := [self.values_of(a) for a in args]) and functools.reduce(lambda n, x: n * len(x), sets, 1) <= 4 * MAX_PLACES:
             found = {0}
             for a, x in zip(args, sets): found = {v << self.width(a) | y for v in found for y in x}
-        elif op == "mux" and None not in (sets := [self.values_of(a) for a in args[1:]]): found = sets[0] | sets[1]
+        elif op == "mux" and (x := self.values_of_chain(i)) is not None: found = x
         elif op == "extract" and (x := self.values_of(args[0])) is not None: found = {v >> numbers[0] & (1 << w) - 1 for v in x}
         elif (top := self.highest(i)) < MAX_PLACES: found = range(self.lowest(i), top + 1)
         return None if found is None or len(found) > MAX_PLACES else frozenset(found)

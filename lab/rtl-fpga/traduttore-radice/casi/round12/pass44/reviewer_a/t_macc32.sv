@@ -1,0 +1,2 @@
+module macc(input clk, rst, input signed [31:0][7:0] x, input signed [31:0][31:0][7:0] w, output logic signed [31:0][31:0] y);
+ logic signed [31:0][31:0] a; always_comb begin a='0; for (int i=0;i<32;i++) for (int j=0;j<32;j++) a[i] = $signed(a[i]) + $signed(w[i][j])*$signed(x[j]); for (int i=0;i<32;i++) if (a[i][31]) a[i]='0; else if (a[i][30:0]>31'd65535) a[i]=32'd65535; end always_ff @(posedge clk) if (rst) y<='0; else y<=a; endmodule

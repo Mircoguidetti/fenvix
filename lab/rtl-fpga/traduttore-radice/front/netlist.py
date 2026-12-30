@@ -106,6 +106,7 @@ class Netlist:
             taken |= set(mine(clean)); (self.inputs if d["direction"] == "INPUT" else self.outputs)[v] = clean
         self.clocks = {self.port(n): x for n, x in clocks.items()}
         for n, (period, phase) in self.clocks.items():
+            if n not in self.inputs.values(): raise Stop(f"clock {n}: it is not an input of the circuit")   # otherwise nothing would ever start on it, in silence
             if period < 2 or period % 2 or not 0 <= phase < period // 2: raise Stop(f"clock {n}: period {period} and phase {phase} (the period is even, the phase less than half of it: a clock does not start high)")
         for v, n in self.inputs.items():
             s = tree.shape(tree.variables[v][1]["dtypep"])
@@ -185,7 +186,7 @@ class Netlist:
         called = lambda names: {v for v, n in self.names.items() if n in names}   # noqa: E731
         if self.raced: out.append((f"{len(self.raced)} values that depend on the order that Verilator gives to the processes: {first(self.names[v] for v in self.raced)}", self.raced))
         if self.begun: out.append((f"processes that start before the first clock edge, because their signal is active from the beginning: {some(self.begun)}", written(p for p in self.edge if place(p.node) in self.begun)))
-        self.tree.doubts(); quiet = [p for p in self.edge if p.senses and id(p) not in self.begun_ids and all(s.kind == "CHANGED" and not self.moves(s) for s in p.senses) and any(x["type"].startswith("ASSIGN") and x["loc"] in self.tree.at_once or x["type"] == "CONST" and x["loc"] in self.tree.given_once for x in walk(p.node))]
+        self.tree.doubts(); quiet = [p for p in self.edge if p.senses and id(p) not in self.begun_ids and any(s.kind == "CHANGED" for s in p.senses) and all(not self.moves(s) if s.kind == "CHANGED" else self.stands(s) for s in p.senses) and any(x["type"].startswith("ASSIGN") and x["loc"] in self.tree.at_once or x["type"] == "CONST" and x["loc"] in self.tree.given_once for x in walk(p.node))]
         if quiet: out.append((f"a process with a list of signals that never change (`wire w = a & !a; always @(w) ...`): the usual Verilator runs it once at the beginning (V3Const.cpp), with -O0 or with public variables it never does, and nor does this circuit: {some(place(p.node) for p in quiet)}", written(quiet), {""}))
         waits = [p for p in self.edge if p.senses and id(p) not in self.begun_ids and p not in quiet and all(s.kind == "CHANGED" and self.quiet(s) for s in p.senses)]
         if waits: out.append((f"a process with a list of signals that never change (`wire w = a & !a; always @(w) ...`): for the standard it runs once at the beginning, when they get their value; for Verilator and here it never does: {some(place(p.node) for p in waits)}", set()))
@@ -196,7 +197,8 @@ class Netlist:
         if shared: out.append((f"variables connected through a port, and one of them has a value where it is declared, or in an `initial` (`logic w = 1'b1; sub u(.q(w));`, `input logic e = 1'b1`): for the usual Verilator, and with -O0, they are one variable, that starts from that value; with public variables, and here, each one starts from its own; for the standard the default of a port counts only when nothing is connected: {first(self.names[v] for v in shared)}", shared, {"", "only with -O0"}))
         lost, waiting = self.lost_starts()
         if lost: out.append((f"processes that start before the first clock edge with -O0, because their signal is active from the beginning; the usual Verilator knows that it never changes and takes them away: {first({x for x, _ in lost})}", {v for _, vs in lost for v in vs}, {"only with -O0"}))
-        if waiting: out.append((f"a process whose signals never change (`wire w = a & !a, z = 0; always @(w or posedge z) ...`): the usual Verilator, and this circuit, run it at the beginning, with -O0 it never runs: {first({x for x, _ in waiting})}", {v for _, vs in waiting for v in vs}, {"only with -O0"}))
+        if never := [(x, vs) for x, vs, late in waiting if not late]: out.append((f"a process whose signals never change (`wire w = a & !a, z = 0; always @(w or posedge z) ...`): the usual Verilator, and this circuit, run it at the beginning, with -O0 it never runs: {first({x for x, _ in never})}", {v for _, vs in never for v in vs}, {"only with -O0"}))
+        if later := [(x, vs) for x, vs, late in waiting if late]: out.append((f"a process with an edge of a signal that never changes in its list (`always @(a or posedge z) ...`, where z is tied to 0): the usual Verilator, and this circuit, take it for plain logic, worked out from the beginning; with -O0 it waits until one of the others changes: {first({x for x, _ in later})}", {v for _, vs in later for v in vs}, {"only with -O0"}))
         soon = self.early_reads()
         if soon: out.append((f"an `initial` that reads a wire that never changes: with -O0 it may run before the wire has its value: {first({x for x, _ in soon})}", {v for _, vs in soon for v in vs}, {"only with -O0"}))
         numbers = self.early_numbers()
@@ -444,6 +446,10 @@ class Netlist:
         g = self.g; x = self.signal(self.free, s); seen = {i for i in g.support(x)}
         return any(g.nodes[i][0] == "ref" and self.by_variable.get(g.nodes[i][3][0]) for i in g.support(s.node)) and g.never(g.op("ne", 1, [x, g.const(g.compute(x, dict.fromkeys(seen, 0), None), g.width(x))]))
 
+    def stands(self, s):
+        """a signal that starts processes on an edge is always worth the same: a reset that is not used, connected to 0"""
+        g = self.g; x = self.signal(self.free, s); seen = g.support(x); return all(g.nodes[i][0] == "in" for i in seen) and not self.moves(s)
+
     def moves(self, s):
         """a signal that starts processes, made only of inputs, has more than one value: another copy of the same process may have one that does not"""
         g = self.g; x = self.signal(self.free, s); seen = g.support(x); r = random.Random(1)
@@ -602,7 +608,7 @@ class Netlist:
         changes; and of those that here are plain logic, because none of their signals ever changes, and that with -O0 wait for those signals for ever). The tree of the same circuit with -O0 still has them, and there
         the same rules as for ours say which ones start"""
         self.tree.doubts(); plain = self.tree.plain
-        if plain is None: return [], []
+        if plain is None: return [], []   # the third thing in the second list: one of its signals does change
 
         def starts(t):
             out = {}
@@ -614,9 +620,10 @@ class Netlist:
         if not gone: return [], []
         still = {x for x in gone if 0 in ours.get(x, ()) and 0 not in theirs[x]}
         other = self.plainest(); begun = None if other is None else set(other.begun)   # None: it may be any of them
-        awake = {p.node.get("loc") for p in other.edge if any(other.moves(s) for s in p.senses)} if other else ()   # with -O0 it waits for something that does change: a list written by hand with the elements of an array, that here is plain logic
+        late = {p.node.get("addr") for p in other.edge if any(other.moves(s) for s in p.senses)} if other else set()   # with -O0 it waits for something that does change
+        awake = {p.node.get("addr") for p in other.edge if p.node.get("addr") in late and all(s.kind == "CHANGED" for s in p.senses)} if other else ()   # and it runs at the beginning too: a list written by hand with the elements of an array, that here is plain logic
         ps = [n for a in plain.active for n in a.get("stmtsp", []) if n.get("loc") in gone]; about = lambda ns: [(place(n), self.same_writes(n)) for n in ns]   # noqa: E731
-        return about(n for n in ps if begun is None or place(n) in begun), about(n for n in ps if n["loc"] in still and n["loc"] not in awake and (begun is None or place(n) not in begun))
+        return about(n for n in ps if begun is None or place(n) in begun), [(x, vs, n["addr"] in late) for n in ps if n["loc"] in still and n["addr"] not in awake and (begun is None or place(n) not in begun) for x, vs in about([n])]
 
     def carried(self, n):
         """what this process of the tree of -O0 writes, and what is made from it there: in this tree some of them are numbers by now, and nobody can see what they come from"""
@@ -1294,8 +1301,11 @@ class Netlist:
         for v in p.end.array_now:   # an array of latches (a register file made of latches): the elements that some path leaves alone keep their value
             s = self.shape(v)
             if s.words() > MAX_REGISTERS and s.words() * s.width > MAX_ARRAY_BITS: continue   # it is a memory, or nothing can read it (Moment.read_array)
+            known = {}
             for low, w in self.pieces(p, v):
-                x = self.driven(p, v, low, w); own = [i for i in g.support(x) if g.nodes[i][0] == "ref" and g.nodes[i][3][0] == v]
+                x = self.driven(p, v, low, w)
+                if not g.touches(x, lambda i: g.nodes[i][0] == "ref" and g.nodes[i][3][0] == v, known): continue   # noqa: B023
+                own = [i for i in g.support(x) if g.nodes[i][0] == "ref" and g.nodes[i][3][0] == v]
                 if own and self.keeps(x, own, v, low) and not g.never(self.reached(x, set(own), {})): self.latches.add(v); break
 
         self.check_again(p)
@@ -1478,9 +1488,10 @@ class Netlist:
             if not s.dims: continue
             logs = [p.end.array_later.get(v, ()) or p.end.array_now.get(v, ()) for p in ps]
             addresses = [x.address for l in logs for x in l]; ports = 1 + sum(a != b for a, b in zip(addresses, addresses[1:]))
+            changing = sum(self.g.value(a) is None and a != b for a, b in zip(addresses, (None, *addresses)))   # a write at a fixed place is only of its own element, the others are looked at by each element
             moving = any(self.g.value(x.address) is None for l in logs for x in l); big = s.words() * s.width > MAX_ARRAY_BITS
             if (moving or big) and ports <= MAX_PORTS and v not in self.tree.halves and not any(self.init_array.get(v, {}).values()): self.memories[v] = ps
-            elif big and (s.words() > MAX_REGISTERS or moving and (ports <= MAX_PORTS or s.words() * ports > MAX_CHOICES)): raise Stop(f"{self.names[v]}: array of {s.words()} x {s.width} bits " + ("written in too many ways" if ports > MAX_PORTS else "whose first contents are not all 0 (FNX-IR has no place for them)"))
+            elif big and (s.words() > MAX_REGISTERS or moving and (ports <= MAX_PORTS or s.words() * changing > MAX_CHOICES)): raise Stop(f"{self.names[v]}: array of {s.words()} x {s.width} bits " + ("written in too many ways" if ports > MAX_PORTS else "whose first contents are not all 0 (FNX-IR has no place for them)"))
         self.live = {(v, k) for v, ps in owners.items() if v not in self.memories for p in ps for k in self.elements(p, v)}   # the elements that some process writes
 
     def nodes_of(self, p, known=None, but=()):
@@ -2459,7 +2470,7 @@ def ports(name, shape):
 
 def clocks_of(tree):
     """(clocks, resets), with the names of the source"""
-    n = made(tree, {}); source = {x: n.names[v].strip() for v, x in n.inputs.items()}; return tuple({source.get(x, x) for x in found} for found in n.attempt(n.find_clocks))
+    n = made(tree, {}); source = {x: n.names[v].strip() for v, x in n.inputs.items()}; return tuple({source[x] for x in found if x in source} for found in n.attempt(n.find_clocks))   # an element of an array (`input clk [2]`) stays an input like the others, as a bit of a vector does
 
 
 def made(tree, *given):

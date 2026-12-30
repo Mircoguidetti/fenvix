@@ -1,0 +1,4 @@
+module ua1(input ck [2], input [1:0] d, output logic [1:0] q, output logic [1:0] p);
+ always_ff @(posedge ck[0]) q <= d;
+ always_ff @(posedge ck[1]) p <= d;
+endmodule

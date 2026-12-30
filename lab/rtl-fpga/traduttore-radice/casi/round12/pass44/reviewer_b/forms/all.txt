@@ -1,0 +1,48 @@
+@f1
+module f1(input clk, input [7:0] a, output logic [3:0] y); always_ff @(posedge clk) unique case (a) inside [0:9]: y<=1; [10:'h1f], 8'h80: y<=2; 8'b11??_0000: y<=3; default: y<=0; endcase endmodule
+@f2
+module f2 #(parameter type T=logic [7:0], parameter int N=4)(input clk, input T d [N], output T q [N], output T m); always_ff @(posedge clk) foreach (d[i]) q[i] <= d[N-1-i]; always_comb begin m=d[0]; foreach (d[i]) if (d[i]>m) m=d[i]; end endmodule
+@f3
+interface bus #(parameter W=8)(input logic clk); logic v, r; logic [W-1:0] d; modport m(output v, d, input r); modport s(input v, d, output r); function automatic logic fire(); return v & r; endfunction endinterface
+module prod(bus.m b, input clk, input [7:0] x); always_ff @(posedge clk) begin b.v <= x[0]; if (b.r || !b.v) b.d <= x; end endmodule
+module cons(bus.s b, input clk, output logic [7:0] y, input go); assign b.r = go; always_ff @(posedge clk) if (b.v && b.r) y <= b.d; endmodule
+module f3(input clk, input [7:0] x, input [2:0] go, output [7:0] y [3], output [2:0] f); bus b[3](clk); for (genvar i=0;i<3;i++) begin : g prod p(b[i],clk,x^8'(i)); cons c(.b(b[i].s),.clk,.y(y[i]),.go(go[i])); assign f[i]=b[i].fire(); end endmodule
+@f4
+module f4(input clk, input [31:0] a, output logic [31:0] y, output logic [31:0] z, output logic [4:0] c); typedef union packed {logic [31:0] w; logic [3:0][7:0] b; struct packed {logic [15:0] h, l;} hl;} u_t; u_t u; always_comb begin u.w=a; u.b[1]=u.hl.h[7:0]; end always_ff @(posedge clk) begin y<=u; z<={<<8{a}}; c<=5'($countones(a[7:0]))+5'($onehot0(a)); end endmodule
+@f5
+module f5(input clk, rst, input [7:0] a, output logic [7:0] y); function automatic void step(ref logic [7:0] x, input logic [7:0] k); x = x + k; endfunction task automatic t(input logic [7:0] i, output logic [7:0] o); o = i ^ 8'h5a; endtask logic [7:0] v; always_comb begin t(a, v); step(v, 3); do begin v = v + 1; end while (v[1:0] != 0); end always_ff @(posedge clk) y <= rst ? 0 : v; endmodule
+@f6
+module f6(input clk, input en1, en2, input [7:0] a, b, output [7:0] y); wire [7:0] bus; assign bus = en1 ? a : 'z; assign bus = en2 & ~en1 ? b : 'z; logic [7:0] q; always_ff @(posedge clk) if (en1|en2) q <= bus; assign y = q; endmodule
+@f7
+module f7(input clk, rst_n, input [7:0] a, output logic [7:0] y); logic v; assert property (@(posedge clk) disable iff (!rst_n) v |-> ##1 v || !v); cover property (@(posedge clk) v); always_ff @(posedge clk or negedge rst_n) if (!rst_n) {v,y} <= '0; else begin {v,y} <= {1'b1,a}; assert (a != 8'hff) else $error("x"); end final $display("done"); endmodule
+@f8
+package pk; typedef enum logic [1:0] {IDLE, RUN, DONE} st_t; typedef struct packed {st_t s; logic [5:0] c;} r_t; localparam r_t R0 = '{s: IDLE, c: '1}; function automatic r_t nx(r_t r, logic go); nx = r; unique case (r.s) IDLE: if (go) nx = '{s: RUN, default: '0}; RUN: begin nx.c++; if (r.c == 5) nx.s = DONE; end DONE: nx = R0; default: nx = R0; endcase endfunction endpackage
+module f8 import pk::*; (input clk, rst, go, output r_t o, output logic d); r_t r; always_ff @(posedge clk) if (rst) r <= R0; else r <= nx(r, go); assign o = r; assign d = r.s inside {DONE, 2'b11}; endmodule
+@f9
+module f9(input clk, input signed [7:0] a, b, output logic signed [15:0] p, output logic signed [7:0] s, output logic [7:0] q, r); always_ff @(posedge clk) begin p <= a*b; s <= (a>>>2) + 8'sd1; q <= 8'(a/((b==0)?8'sd1:b)); r <= 8'(a%((b==0)?8'sd1:b)); end endmodule
+@f10
+module f10(input clk, input [3:0] a, output logic [15:0] y); let mx(x,z) = x > z ? x : z; localparam logic [15:0] T [16] = '{0:1, 3:9, 5:16'hffff, default:7}; always_ff @(posedge clk) y <= T[mx(a,3)]; endmodule
+@f11
+module leaf #(parameter W=1)(input [W-1:0] a, output y); if (W==1) assign y=a[0]; else begin : r wire l,h; leaf #(W/2) u(a[W/2-1:0],l); leaf #(W-W/2) v(a[W-1:W/2],h); assign y=l^h; end endmodule
+module f11(input clk, input [12:0] a, output logic y); wire w; leaf #(13) u(a,w); always_ff @(posedge clk) y<=w; endmodule
+@f12
+module chk(input clk, input [3:0] c, output logic [3:0] n); always_ff @(posedge clk) n <= n + (c==3); endmodule
+module cnt(input clk, output logic [3:0] c); always_ff @(posedge clk) c <= c+1; endmodule
+module f12(input clk, output [3:0] c, n); cnt u(clk,c); bind cnt chk k(.clk(clk),.c(c),.n()); assign n = u.k.n; endmodule
+@f13
+module f13(input clk, input [63:0] a, input [5:0] s, output logic [63:0] y, output logic [6:0] lz); function automatic logic [6:0] clz(logic [63:0] x); for (int i=63;i>=0;i--) if (x[i]) return 7'(63-i); return 64; endfunction always_ff @(posedge clk) begin y <= {a,a} >> s; lz <= clz(a); end endmodule
+@f14
+module f14(input clk, input [7:0] a, output logic [7:0] y, z); logic [7:0] m [4]; int unsigned i; always_ff @(posedge clk) begin repeat (3) begin i = i + 1; end m[i[1:0]] <= a; y <= m.sum(); z <= m.or(); end endmodule
+@f15
+module f15(input clk, input [7:0] a, b, output logic [7:0] y); logic [7:0] x [2][3]; always_ff @(posedge clk) begin x[0] <= '{a,b,8'd1}; x[1] <= x[0]; y <= x[1][a[0]] ^ x[1][2]; end endmodule
+@f16
+module f16(input clk, input [31:0] f, output logic [31:0] y); always_ff @(posedge clk) y <= f ==? 32'b1???_0000_????_????_????_????_????_???1 ? {f[30:0],1'b0} : {{8{f[7]}}, f[7:0], 16'(f[15:0] ** 2)}; endmodule
+@f17
+module f17(input clk, input v, input [7:0] d, output logic [7:0] q); logic [7:0] f [$:7]; always_ff @(posedge clk) begin if (v) f.push_back(d); else if (f.size()>0) q <= f.pop_front(); end endmodule
+@f18
+module f18(input clk, input [7:0] d, output logic [7:0] q); default clocking cb @(posedge clk); endclocking logic [7:0] p; always_ff @(posedge clk) begin p <= d; if ($rose(d[0])) q <= $past(d, 2); else if ($stable(d)) q <= p; end endmodule
+@f19
+`define FF(q,d) always_ff @(posedge clk or negedge rst_n) if (!rst_n) q <= '0; else q <= d;
+module f19(input clk, rst_n, input [7:0] d, output logic [7:0] q); logic [7:0] a, b; `FF(a, d) `FF(b, a + 8'd1) `FF(q, a ^ b) endmodule
+@f20
+module f20(input clk, input [2:0] op, input [15:0] a, b, output logic [15:0] y); always_ff @(posedge clk) begin : blk automatic logic [16:0] t = {1'b0,a} + {1'b0,b}; automatic logic signed [15:0] sa = a; priority case (1'b1) op[0]: y <= t[16] ? '1 : t[15:0]; op[1]: y <= sa >>> b[3:0]; op[2]: y <= a <<< b[3:0]; default: y <= ~(a & b); endcase end endmodule

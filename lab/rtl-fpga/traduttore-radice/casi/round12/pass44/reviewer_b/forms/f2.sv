@@ -1,0 +1,1 @@
+module f2 #(parameter type T=logic [7:0], parameter int N=4)(input clk, input T d [N], output T q [N], output T m); always_ff @(posedge clk) foreach (d[i]) q[i] <= d[N-1-i]; always_comb begin m=d[0]; foreach (d[i]) if (d[i]>m) m=d[i]; end endmodule

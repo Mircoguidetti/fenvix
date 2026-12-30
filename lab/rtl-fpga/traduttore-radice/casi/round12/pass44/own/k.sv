@@ -1,0 +1,4 @@
+module k1(input clk, we, input [1:0] ra, wa, input [7:0] d, output logic [7:0] q); reg [7:0] m [4]; for (genvar i=0;i<4;i++) begin : g always @(*) if (we && wa==i) m[i] = d; end always @(ra or m[0] or m[1] or m[2] or m[3]) case (ra) 0: q = m[0]; 1: q = m[1]; 2: q = m[2]; default: q = m[3]; endcase endmodule
+module k2(input clk, we, input [1:0] ra, wa, input [7:0] d, output logic [7:0] q); reg [7:0] m [4]; for (genvar i=0;i<4;i++) begin : g always @(*) if (we && wa==i) m[i] = d; end always @(ra or m[0] or m[1] or m[2] or m[3]) case (ra) 0: q = m[0]+5; 1: q = m[1]; 2: q = m[2]; default: q = m[3]; endcase endmodule
+module k3(input clk, input [1:0] ra, output logic [7:0] q); wire [7:0] m [2]; assign m[0] = 3, m[1] = ra; always @(ra or m[0] or m[1]) q = ra + m[0]; endmodule
+module k4(input clk, input [1:0] ra, output logic [7:0] q); wire [7:0] m = 5; always @(ra or m) q = ra + m; endmodule

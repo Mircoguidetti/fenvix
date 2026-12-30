@@ -1,0 +1,1 @@
+module q3(input clk, input [1:0] sel, input [7:0] d, output logic [7:0] q); logic [3:0] dv; always_ff @(posedge clk) dv <= dv + 1; wire [3:0] cks; assign cks = {dv[2:0], clk}; always_ff @(posedge cks[1]) q <= d; endmodule

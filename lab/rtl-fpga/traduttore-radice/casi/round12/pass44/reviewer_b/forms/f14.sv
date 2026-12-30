@@ -1,0 +1,1 @@
+module f14(input clk, input [7:0] a, output logic [7:0] y, z); logic [7:0] m [4]; int unsigned i; always_ff @(posedge clk) begin repeat (3) begin i = i + 1; end m[i[1:0]] <= a; y <= m.sum(); z <= m.or(); end endmodule

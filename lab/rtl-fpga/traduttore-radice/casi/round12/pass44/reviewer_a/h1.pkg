@@ -1,0 +1,1 @@
+package h1p; typedef enum logic [1:0] {IDLE,RD,SEND,DONE} st_e; typedef struct packed {logic [15:0] a; logic [7:0] l; logic e;} desc_t; endpackage

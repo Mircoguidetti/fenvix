@@ -1,0 +1,1 @@
+module f13(input clk, input [63:0] a, input [5:0] s, output logic [63:0] y, output logic [6:0] lz); function automatic logic [6:0] clz(logic [63:0] x); for (int i=63;i>=0;i--) if (x[i]) return 7'(63-i); return 64; endfunction always_ff @(posedge clk) begin y <= {a,a} >> s; lz <= clz(a); end endmodule

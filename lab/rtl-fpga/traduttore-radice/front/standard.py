@@ -1442,6 +1442,7 @@ def defaults(t, first, at, note):
     for x, v, d in number_:   # a plain number as the default: exactly what V3Param.cpp asks, if the two are equal once they are both as wide as the wider one, each with its own sign
         (w, s), (before, signed) = now = kind(x), kind(d); a, b = value(x), value(d); done.add(id(x))
         if None not in (w, before, a, b) and a & ones(m := max(w, before)) != b & ones(m) and (x["type"] == "CONST" or a & ones(w) != b & ones(before)): continue   # what is worked out (`-3'sd1`) has lost its sign by then
+        if (v.get("childDTypep") or [{}])[0].get("keyword") == "string" or (v.get("childDTypep") or [{}])[0].get("name") == "string": continue   # two texts: `parameter string MODE = "RF"` that is given "RF"
         if untyped(v): (now[0] != now[1] or None in now[0]) and note(SAME, x)
         elif "'0" not in (x.get("name"), d.get("name")) and any((z := t.wide.shape(k)) is None or (a & ones(z.width) != b & ones(z.width) if None not in (a, b) else (s is not False and (w or 0) < z.width or (b is None or b < 0) and (before or 0) < z.width)) for k in declared(t, v)): note(MINUS, x)
     pairs = [(x, v["valuep"][0]) for x, v in at_parameters(first, False) if untyped(v) and v.get("valuep") and not (plain(x) and plain(v["valuep"][0])) and not real(x) and not real(v["valuep"][0])]
@@ -1941,7 +1942,9 @@ def unsigned_(t, every, at, note):
     """V3WidthSel.cpp takes the sign away from the type of a vector of vectors, and not only from the element that is read"""
     cast = {id(x): x for n in every if n["type"].startswith("CAST") for x in parts(n)[:1]}
     if not cast: return
-    cuts(t); kinds(t, at); right = {n["lhsp"][0]["loc"] for n in walk(t.wide.root) if n["type"] == "EXTENDS"}
+    cuts(t); _, kind, _ = kinds(t, at); right = {n["lhsp"][0]["loc"] for n in walk(t.wide.root) if n["type"] == "EXTENDS"}
+    for n in every:   # `t <= 32'(w)`, with a w of 32 bits: nothing is made wider
+        if n["type"].startswith("ASSIGN") and n.get("rhsp") and (c := n["rhsp"][0])["type"].startswith("CAST") and (x := next(iter(parts(c)), None)) and None not in (many := kind(x)[0], size := kind(c)[0], into := kind(n["lhsp"][0])[0]) and into <= size <= many: cast.pop(id(x), None)
     for x in cast.values():
         d = whole = at["typed"](x)[0]
         if x["loc"] in right or not isinstance(d, dict) or d["type"] != "PACKARRAYDTYPE": continue
@@ -2131,7 +2134,7 @@ def still(t, leaf=lambda *_: None):
         """the variables of n, without the parameters; none if one of them counts the rounds of a loop, or is written more than once by its process: it is worth always the same only at the end"""
         read = [x for x in walk(n) if x["type"] in ("VARREF", "VARXREF") and not w.at.get(x.get("varp"), {}).get("isParam")]
         return frozenset() if any(x.get("varp") in moving for x in read) else frozenset((x["name"].split(".")[-1], w.at.get(x.get("varp"), {}).get("loc")) for x in read)
-    near, known, kept, found_at, singles = {}, {}, {}, {}, {}
+    near, known, kept, found_at, singles, pulled = {}, {}, {}, {}, {}, {}
 
     def gather(n):
         """({places in `names` of the variables read in n} or None if one of them is moving, those of each condition inside of n), worked out once for each node, from the innermost"""
@@ -2142,7 +2145,6 @@ def still(t, leaf=lambda *_: None):
             todo.pop(); sets = {kept[i["addr"]] for i in inner}; read = join({r for r, _ in sets}) if y["type"] not in ("VARREF", "VARXREF") else None if y.get("varp") in moving and not w.at.get(y.get("varp"), {}).get("isParam") else named(y)
             deciding = [y["condp"][0]] if y["type"] == "COND" else decides(y)
             if deciding and y["type"] != "COND" and read != frozenset(): read = kept[deciding[0]["addr"]][0]   # 0 / a is 0 also when a changes
-            if y["type"] == "CONCAT": deciding = [*deciding, *inner]   # `x ^ {b, k}`: Verilator works out by itself the part whose value is always the same
             kept[y["addr"]] = read, join({c for _, c in sets} | ({frozenset(kept[i["addr"]][0] or frozenset() for i in deciding)} if deciding else set()))
         return kept[n["addr"]]
 
@@ -2205,13 +2207,16 @@ def still(t, leaf=lambda *_: None):
         return False
 
     def brought(z):
-        """the variables of what never changes in a chain of the same operator: Verilator brings it out, beside what is at the side of the whole chain (`(a | k) << x` is `a << x | k << x`, `(a >> k) >> x` is `a >> k + x`)"""
-        shifts = ("SHIFTL", "SHIFTR", "SHIFTRS"); kinds = shifts if z["type"] in shifts else (z["type"],); todo, out = [z] if z["type"] in ("AND", "OR", "XOR", "ADD", "SUB", "MUL", "MULS", *shifts) else [], set()
-        while todo:
-            for i in parts(todo.pop()):
-                if i["type"] in kinds: todo.append(i)
-                elif (read := gather(i)[0]): out.add(read)
-        return out
+        """the variables of what never changes in a chain of the same operator, or in a part of `{b, k}`: Verilator brings it out, beside what is at the side of the whole chain (`(a | k) << x` is `a << x | k << x`,
+        `(a >> k) >> x` is `a >> k + x`, `x ^ {b, k}` is `{x ^ b, x ^ k}`)"""
+        if z["addr"] not in pulled:
+            shifts = ("SHIFTL", "SHIFTR", "SHIFTRS"); kinds = {*(shifts if z["type"] in shifts else (z["type"],)), "CONCAT"}; todo, out = [z] if z["type"] in ("AND", "OR", "XOR", "ADD", "SUB", "MUL", "MULS", "CONCAT", *shifts) else [], set()
+            while todo:
+                for i in parts(todo.pop()):
+                    if i["type"] in kinds: todo.append(i)
+                    elif (read := gather(i)[0]): out.add(read)
+            pulled[z["addr"]] = frozenset(out)
+        return pulled[z["addr"]]
 
     def anywhere(n, above):
         """each of the variables of the whole expression that has n: what a division by a 0 written there does to it depends on every rule that Verilator has for each operator, too many to follow them one by one, and nobody writes one in a true circuit"""
@@ -2226,8 +2231,8 @@ def still(t, leaf=lambda *_: None):
         found = near.get(n["addr"], frozenset())
         for n, up in way[::-1]:
             for z in (z for z in parts(up) if z is not n):
-                if z["addr"] not in known: read, conditions = gather(z); known[z["addr"]] = (conditions | {read or frozenset()} | brought(z)) - {frozenset()}
-            found = near[n["addr"]] = join({found, *(known[z["addr"]] for z in parts(up) if z is not n)})
+                if z["addr"] not in known: read, conditions = gather(z); known[z["addr"]] = (conditions | {read or frozenset()}) - {frozenset()}
+            found = near[n["addr"]] = join({found, *(known[z["addr"]] for z in parts(up) if z is not n), *(brought(z) for z in parts(up) if z is not n and up["type"] != "COND")})   # nothing is done to a branch of a `?:`
         return found
     for m in t.wide.root.get("modulesp", []):
         todo = [(x, (), None) for v in m.values() if isinstance(v, list) for x in v if isinstance(x, dict)]
@@ -2339,7 +2344,7 @@ def signed_source(n, names):
     op = n["type"]; both = [n[k][0] for k in ("lhsp", "rhsp", "thenp", "elsep") if n.get(k)]
     if op == "CONST": return "s" in n.get("name", "").partition("'" if "'" in n.get("name", "") else "?")[2]
     if op in ("VARREF", "PARSEREF", "MEMBERSEL"): return n["name"].split(".")[-1] in names
-    if op in SHIFTS: return signed_source(n["lhsp"][0], names)
+    if op in SHIFTS or op == "CASTPARSE" and n["dtp"][0]["type"] == "CONST": return signed_source(n["lhsp"][0], names)   # `3'(u ^ x)` has the sign of what is in it
     return op == "SIGNED" or op in ("ADD", "SUB", "MUL", "DIV", "MODDIV", "AND", "OR", "XOR", "COND", "NEGATE", "NOT") and all(signed_source(x, names) for x in both)
 
 
@@ -2577,13 +2582,21 @@ def span(t, n, leaf):
         elif op in ("SHIFTR", "SHIFTRS"): low, high = a >> min(d, 64), b >> min(c, 64)
         elif op == "XOR" and a == b and c == d: low = high = a ^ c
         elif op == "AND" and a == b and c == d: low = high = a & c
-        elif op in ("OR", "XOR"): low, high = max(a, c) if op == "OR" else 0, (1 << max(b, d).bit_length()) - 1
+        elif op in ("OR", "XOR"): low, high = max(a, c) if op == "OR" else 0, max((1 << max(b, d).bit_length()) - (1 << min(zeros_below(n["lhsp"][0]), zeros_below(n["rhsp"][0]))), 0)
         elif op == "AND": low, high = 0, min(b, d, *(ones(width(t, n[k][0]["lhsp"][0])) for k in ("lhsp", "rhsp") if n[k][0]["type"] == "EXTEND"))   # `g & e` with a sign only in e: it has zeros on the left
         elif op in ("MODDIV", "MODDIVS") and c > 0: low, high = (a % c,) * 2 if a == b and c == d else (0, min(b, d - 1))
         elif op in ("DIV", "DIVS") and c > 0: low, high = a // d, b // c
         elif op == "CONCAT": m = t.shape(n["rhsp"][0]["dtypep"]).width; low, high = a << m | c, b << m | d
     if low == high and shape and not whole[0] <= low <= whole[1] and op in ("ADD", "SUB", "MUL", "MULS", "NEGATE", "SHIFTL"): low &= ones(w); low = high = low - (low >> w - 1 << w if signed else 0)   # a number, without the bits that come out
     return (low, high) if whole[0] <= low and high <= whole[1] else whole
+
+
+def zeros_below(n):
+    """how many bits at the bottom are 0 whatever the variables are worth: 6 for `p << 6`"""
+    if n["type"] == "CONST": x = number(n); return (x & -x).bit_length() - 1 if x else 64 if x == 0 else 0
+    if n["type"] == "EXTEND": return zeros_below(n["lhsp"][0])
+    if n["type"] == "SHIFTL" and (x := number(n["rhsp"][0])) is not None: return min(x + zeros_below(n["lhsp"][0]), 64)
+    return min(zeros_below(n["lhsp"][0]) + zeros_below(n["rhsp"][0]), 64) if n["type"] in ("MUL", "MULS") else 0
 
 
 MIRROR = {"LT": "GT", "GT": "LT", "LTE": "GTE", "GTE": "LTE", "EQ": "EQ"}

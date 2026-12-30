@@ -1,0 +1,1 @@
+interface ci(input logic clk); logic en; logic l; logic g; always_latch if (!clk) l = en; assign g = clk & l; endinterface module q2(input clk, input [2:0] en, input [7:0] d, output logic [7:0] q [3]); ci c[3](clk); for (genvar i=0;i<3;i++) begin : k assign c[i].en = en[i]; always_ff @(posedge c[i].g) q[i] <= d ^ 8'(i); end endmodule

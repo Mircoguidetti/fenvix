@@ -1,0 +1,1 @@
+module kk(input w, rst, output logic [7:0] y); always @(posedge rst or w) if (rst) y = 1; else y = w ? 9 : 5; endmodule module o3(input a, output [7:0] y0); wire w = a & ~a; kk u0(w, 1'b0, y0); endmodule

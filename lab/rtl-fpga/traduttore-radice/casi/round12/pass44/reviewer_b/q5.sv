@@ -1,0 +1,1 @@
+module q5(input clk, input [2:0] ck_en, input [7:0] d, output logic [2:0][7:0] q); wire [2:0] g; for (genvar i=0;i<3;i++) begin : k logic l; always @(clk or ck_en[i]) if (!clk) l <= ck_en[i]; assign g[i] = clk & l; always @(posedge g[i]) q[i] <= d; end endmodule

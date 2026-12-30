@@ -1,0 +1,1 @@
+module f7(input clk, rst_n, input [7:0] a, output logic [7:0] y); logic v; assert property (@(posedge clk) disable iff (!rst_n) v |-> ##1 v || !v); cover property (@(posedge clk) v); always_ff @(posedge clk or negedge rst_n) if (!rst_n) {v,y} <= '0; else begin {v,y} <= {1'b1,a}; assert (a != 8'hff) else $error("x"); end final $display("done"); endmodule

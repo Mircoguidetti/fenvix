@@ -1,0 +1,4 @@
+module x2a (input logic clk, output logic [39:0] t, output logic [39:0] z); logic signed [3:0][7:0] w; always_ff @(posedge clk) w <= 32'h80000001; always_ff @(posedge clk) t <= 40'(w) + 40'(w[0]); assign z = 40'(w[0]); endmodule
+module x2b (input logic clk, output logic [39:0] t, output logic [39:0] z); logic signed [3:0][7:0] w; always_ff @(posedge clk) w <= 32'h80000001; assign z = 40'(w[0]); always_ff @(posedge clk) t <= 40'(w) + 40'(w[0]); endmodule
+module x2c (input logic clk, output logic [39:0] t, output logic [39:0] z); logic signed [3:0][7:0] w; always_ff @(posedge clk) w <= 32'h80000001; always_ff @(posedge clk) t <= 40'(w); assign z = 0; endmodule
+module x2d (input logic clk, output logic [39:0] t, output logic [39:0] z); logic signed [3:0][7:0] w; always_ff @(posedge clk) w <= 32'h80000001; always_ff @(posedge clk) begin t <= 40'(w); z <= w[1]; end endmodule

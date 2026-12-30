@@ -1,0 +1,1 @@
+module f10(input clk, input [3:0] a, output logic [15:0] y); let mx(x,z) = x > z ? x : z; localparam logic [15:0] T [16] = '{0:1, 3:9, 5:16'hffff, default:7}; always_ff @(posedge clk) y <= T[mx(a,3)]; endmodule

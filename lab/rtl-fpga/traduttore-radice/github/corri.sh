@@ -30,6 +30,7 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == wide ]]; then if [[ "$modo" == off ]]; then unset FRONT_WIDE; else export FRONT_WIDE="$modo"; fi; continue; fi   # "wide 4": the lines after it keep the pieces of each vector from 4 bits up apart until somebody reads it (execute.WIDE); "wide off"
   if [[ "$elenco" == known ]]; then icarus || unset ICARUS; python3 -I "$RADICE/front/known.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == fuzz ]]; then icarus || unset ICARUS; python3 -I "$RADICE/front/fuzz.py" "$modo" "$quanti" "$1/$2" 4 $seme || esito=1; continue; fi
+  if [[ "$elenco" == lanes ]]; then python3 -I "$RADICE/front/test_lanes.py" "$modo" "$(( quanti + $1 * modo ))" "${seme:-lanes}" || esito=1; continue; fi
   if [[ "$elenco" == bounds ]]; then python3 -I "$RADICE/front/test_bounds.py" "$modo" "$(( quanti + $1 * modo ))" || esito=1; continue; fi
   if [[ "$elenco" == graph ]]; then python3 -I "$RADICE/front/test_graph.py" "$modo" "$(( quanti + $1 * modo ))" || esito=1; continue; fi
   if [[ "$elenco" == rules ]]; then python3 -I "$RADICE/front/test_proof.py" "$modo" "$(( quanti + $1 * 1000000 ))" || esito=1; continue; fi   # "rules SECONDS SEED": how the proof writes the two sides

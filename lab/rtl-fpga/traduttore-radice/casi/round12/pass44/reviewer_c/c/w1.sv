@@ -1,0 +1,5 @@
+module w1 (input logic clk, rst_n, input logic v, w, input logic [31:0] a, input logic [63:0] d, input logic [7:0] be, output logic [63:0] q, output logic qv, err, output logic [31:0] sat, output logic to, output logic [8:0] lvl, input logic [1:0] pr);
+  logic [63:0] m [256]; logic [7:0] tg [256]; logic hit, win; logic [23:0] tm; logic [7:0] ln; assign ln = a[10:3]; assign win = a >= 32'h8000_0000 && a < 32'h8010_0000; assign hit = tg[ln] == a[18:11] ^ {8{pr[0]}};
+  always_ff @(posedge clk) if (v && win && w) begin for (int i = 0; i < 8; i++) if (be[i]) m[ln][8*i +: 8] <= d[8*i +: 8]; if (&be) tg[ln] <= a[18:11] ^ {8{pr[0]}}; end
+  always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin q <= '0; qv <= 0; err <= 0; sat <= '0; tm <= '0; to <= 0; lvl <= 9'd256; end else begin qv <= v & win & ~w & hit; q <= m[ln]; err <= v && (!win || (!w && !hit)); if (err && sat != '1) sat <= sat + 32'd1; tm <= v ? '0 : tm + 24'd1; if (tm == 24'd9_999_999) to <= 1'b1; else if (pr == 2'd2) to <= 0; if (v && w && win && lvl != 0) lvl <= lvl - 1; else if (qv && lvl < 9'd256) lvl <= lvl + 1; end
+endmodule

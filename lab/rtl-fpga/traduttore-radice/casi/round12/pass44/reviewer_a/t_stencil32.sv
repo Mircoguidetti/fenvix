@@ -1,0 +1,2 @@
+module stencil(input clk, ld, en, input [4:0] r, input [31:0][15:0] d, output logic [31:0][15:0] q);
+ logic [31:0][31:0][15:0] g, h; always_comb begin h=g; for (int i=0;i<32;i++) for (int j=0;j<32;j++) begin automatic logic [17:0] s; s = g[(i+31)%32][j]+g[(i+1)%32][j]+g[i][(j+31)%32]+g[i][(j+1)%32]; if (en && g[i][j]!=s[17:2]) h[i][j]=s[17:2]; end if (ld) h[r]=d; q=g[r]; end always_ff @(posedge clk) g<=h; endmodule

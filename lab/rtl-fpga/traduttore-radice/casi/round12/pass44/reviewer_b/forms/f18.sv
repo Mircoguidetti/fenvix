@@ -1,0 +1,1 @@
+module f18(input clk, input [7:0] d, output logic [7:0] q); default clocking cb @(posedge clk); endclocking logic [7:0] p; always_ff @(posedge clk) begin p <= d; if ($rose(d[0])) q <= $past(d, 2); else if ($stable(d)) q <= p; end endmodule

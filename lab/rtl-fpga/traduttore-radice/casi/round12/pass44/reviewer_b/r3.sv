@@ -1,0 +1,1 @@
+module r3(input logic [1:0] clk, input rst_n, input [7:0] d, output logic [7:0] q, p); always_ff @(posedge clk[0] or negedge rst_n) if (!rst_n) q<=1; else q<=d; always_ff @(posedge clk[1]) p <= q; endmodule

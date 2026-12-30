@@ -1,0 +1,1 @@
+module q1(input clk, input en [3], input [7:0] d, output logic [7:0] q [3]); logic l [3]; wire gc [3]; for (genvar i=0;i<3;i++) begin : g always_latch if (!clk) l[i] = en[i]; assign gc[i] = clk & l[i]; always_ff @(posedge gc[i]) q[i] <= d + 8'(i); end endmodule

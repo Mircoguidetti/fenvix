@@ -1,0 +1,1 @@
+module f20(input clk, input [2:0] op, input [15:0] a, b, output logic [15:0] y); always_ff @(posedge clk) begin : blk automatic logic [16:0] t = {1'b0,a} + {1'b0,b}; automatic logic signed [15:0] sa = a; priority case (1'b1) op[0]: y <= t[16] ? '1 : t[15:0]; op[1]: y <= sa >>> b[3:0]; op[2]: y <= a <<< b[3:0]; default: y <= ~(a & b); endcase end endmodule
