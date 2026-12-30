@@ -1,0 +1,2 @@
+module p05(input clk, rst, input [7:0] d, input v, output logic [7:0] o, output logic ov); // 2 stage double buffer with bank select from a counter and write after read
+logic [7:0] b [2][8]; logic s; logic [2:0] w, r; always_ff @(posedge clk) if (rst) begin s <= 0; w <= 0; r <= 0; ov <= 0; end else begin if (v) begin b[s][w] <= d; w <= w + 1; if (w == 7) begin s <= ~s; r <= 0; end end if (!(v && w == 7)) r <= r + 1; ov <= 1; o <= b[~s][r]; end endmodule

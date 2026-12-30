@@ -1,0 +1,1 @@
+module c01m(input clk, we, input [7:0] a, input [2:0] ln, input [7:0] d, output logic [63:0] q); logic [63:0] m [256]; always_ff @(posedge clk) begin if (we) m[a][ln * 8 +: 8] <= d; q <= m[a]; end endmodule

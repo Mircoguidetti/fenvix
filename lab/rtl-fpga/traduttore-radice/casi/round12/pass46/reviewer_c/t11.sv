@@ -1,0 +1,5 @@
+module t11 #(parameter P = 8, B = 16, W = 512) (input logic clk, input logic [P-1:0] v, we, input logic [P-1:0][11:0] a, input logic [P-1:0][W-1:0] d, input logic [P-1:0][W/8-1:0] be, output logic [P-1:0] g, output logic [P-1:0][W-1:0] q); // 8 ports to 16 banks of 256 x 512, byte lanes
+  logic [B-1:0] en, w; logic [B-1:0][7:0] ad; logic [B-1:0][W-1:0] wd; logic [B-1:0][W/8-1:0] bw; logic [W-1:0] rd [B]; logic [P-1:0][3:0] sel;
+  always_comb begin en = '0; w = '0; ad = '0; wd = '0; bw = '0; g = '0; for (int p = 0; p < P; p++) if (v[p] && !en[a[p][3:0]]) begin en[a[p][3:0]] = 1; w[a[p][3:0]] = we[p]; ad[a[p][3:0]] = a[p][11:4]; wd[a[p][3:0]] = d[p]; bw[a[p][3:0]] = be[p]; g[p] = 1; end end
+  for (genvar b = 0; b < B; b++) begin : gb logic [W-1:0] m [256]; always_ff @(posedge clk) if (en[b]) begin if (w[b]) for (int i = 0; i < W/8; i++) begin if (bw[b][i]) m[ad[b]][8*i +: 8] <= wd[b][8*i +: 8]; end else rd[b] <= m[ad[b]]; end end
+  always_ff @(posedge clk) for (int p = 0; p < P; p++) sel[p] <= a[p][3:0]; always_comb for (int p = 0; p < P; p++) q[p] = rd[sel[p]]; endmodule

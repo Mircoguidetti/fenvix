@@ -1,0 +1,1 @@
+module f6(input clk, input [2:0] ae, ad, input [69:0] d, e, output logic [69:0] o); logic [69:0] m [8]; logic [69:0] c; always_ff @(posedge clk) begin c = d; if (ad[0]) c[c[2:0] +: 65] = e[64:0]; o <= c; end endmodule

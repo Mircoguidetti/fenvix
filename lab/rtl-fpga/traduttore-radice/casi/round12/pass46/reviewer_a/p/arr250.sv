@@ -1,0 +1,4 @@
+module arr250(input clk, input [2:0] c, input [2:0] ad, ae, input [69:0] d, e, output logic [69:0] o, o2);
+ logic [69:0] m [8]; logic [69:0] q [8];
+ always_ff @(posedge clk) begin o2 = '0; m[0] = q[0]; m[1] = e; m[2] = q[2]; m[3] = d; m[4] = e; m[5] = q[5]; m[6] = q[6]; m[7] = d; if (ad == 0) begin case (c[1:0]) 0: begin case (c[1:0]) 0: begin m[ad] = e; m[ad ^ 1'b1] = (c[1] ? m[5] : e); m[3'(m[3])] = (m[ae][69:66] ^ m[ad + 1'b1][69:65]); end 2: m[5] = (m[3] ^ m[ad ^ 1'b1][69:8]);  endcase m[0][42:38] = m[3'(m[1])]; m[ad][34:34] = (m[3][69:20] ^ m[ad + 1'b1][69:52]); end 2: m[6][25:10] = (m[4] ^ m[0][69:18]);  endcase end else begin for (int i = 0; i < 8; i++) begin if (m[i] > e) break; m[i] = e; end m[3'(m[3])] = (m[ae] ^ m[0]); m[ad ^ 1'b1] = m[6][30]; end if (m[1][35] > e) begin m[6][55:10] = m[4]; end m[ae] = (c[1] ? m[6] : e);  o <= m[ae]; for (int i = 0; i < 8; i++) if (c[1]) q[i] <= m[i]; end
+endmodule

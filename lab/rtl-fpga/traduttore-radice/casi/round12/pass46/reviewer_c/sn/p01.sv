@@ -1,0 +1,2 @@
+module p01(input clk, rst_n, input [3:0] v, input [3:0][11:0] a, output logic [3:0][11:0] q); // interface with parameter types and functions in a generate
+typedef logic [11:0] w_t; for (genvar g = 0; g < 4; g++) begin : l w_t nx; function automatic w_t f(w_t z); return z + w_t'(g * 3 + 1); endfunction assign nx = f(a[g]); always_ff @(posedge clk or negedge rst_n) if (!rst_n) q[g] <= w_t'(g); else if (v[g]) q[g] <= nx ^ (g > 0 ? q[(g + 3) % 4] : w_t'(0)); end endmodule

@@ -1,7 +1,7 @@
 """The rounds of the loops inside of a function, counted with numbers. Verilator unrolls them before the tree that the translator reads, and there an index is only a number that has already been cut (`s[i]` of 8 elements, 3 bits of i):
 nobody can see any more whether it was larger. Here the function runs in the tree of the pass `width`, where the index is still whole; what is not a number is not known, and nothing is said about an index made from it."""
 from graph import ones
-from position import number
+from position import OF_BITS, number
 from tree import walk
 
 def parts(n): return [x for v in n.values() if isinstance(v, list) for x in v if isinstance(x, dict) and "type" in x]
@@ -37,6 +37,7 @@ class Turns:
         if op == "LOGOR" and any(xs): return 1
         if not xs or None in xs or w is None: return None
         size = self.bits(both[0]); sign = lambda x, z: x - (1 << z) if z and x >> z - 1 & 1 else x   # noqa: E731
+        if op in OF_BITS: return int(OF_BITS[op](xs[0], size)) & ones(w)
         if op in ("EXTEND", "EXTENDS", "NOT", "NEGATE", "LOGNOT", "SIGNED", "UNSIGNED", "REDOR", "CASTWRAP"):
             x = xs[0]; return {"EXTENDS": sign(x, size), "NOT": ~x, "NEGATE": -x, "LOGNOT": not x, "REDOR": x != 0}.get(op, x) & ones(w)
         if len(xs) < 2: return None
@@ -53,7 +54,7 @@ class Turns:
         for n in ns: self.statement(n)
 
     def statement(self, n):
-        self.steps += 1; op = n["type"]
+        self.steps += 1; op = n["type"]; self.once = {}   # `if (y[k++])`: k goes on each time the statement is met
         if self.steps > STEPS: raise Lost
         if op in ("BEGIN", "INITIALAUTOMATICSTMT", "INITIALSTATICSTMT"): return self.block(n.get("stmtsp", []))
         if op == "JUMPBLOCK":
@@ -80,8 +81,8 @@ class Turns:
                 ends.append(self.now)
             self.now = {v: x for v, x in ends[0].items() if ends[1].get(v) == x}; return None
         if op.startswith("ASSIGN"):
-            before, self.once = self.once, {}; to = n["lhsp"][0]; x = self.value(n["rhsp"][0]) if n["rhsp"][0]["type"] != "CRESET" else 0; self.look(to)
-            self.lose(n); self.once = before
+            to = n["lhsp"][0]; x = self.value(n["rhsp"][0]) if n["rhsp"][0]["type"] != "CRESET" else 0; self.look(to)
+            self.lose(n)
             if to["type"] == "VARREF" and to["varp"] in self.mine and x is not None and self.bits(to): self.now[to["varp"]] = x & ones(self.bits(to))
             return None
         self.look(n); self.lose(n)
@@ -102,7 +103,11 @@ class Turns:
         inside = {id(y) for y in walk(n)}   # a cast may have a sign, that the tree of this pass has lost: nothing is said of it
         for y in walk(n):
             for x, w, *_ in self.t.selects.get(y["loc"], ()) if y["type"] in ("SEL", "ARRAYSEL") else ():
-                if id(x) in inside: v = self.value(x); self.fits[y["loc"]] = self.fits.get(y["loc"], True) and v is not None and v < 1 << w and not any(z["loc"] in self.wide.casts for z in walk(x))
+                if id(x) in inside: v = self.value(x); self.fits[y["loc"]] = self.fits.get(y["loc"], True) and v is not None and v < 1 << w and not self.below_0(x, v) and not any(z["loc"] in self.wide.casts for z in walk(x))
+
+    def below_0(self, x, v):
+        """an index with a sign that is less than 0: for the standard nothing is there"""
+        w = self.bits(x); return bool(w and v >> w - 1 & 1 and self.wide.struct(self.wide.at.get(x.get("dtypep"), {})).get("signed"))
 
     def run(self, f):
         self.now, self.once, self.mine = {}, {}, {y["addr"] for y in walk(f) if y["type"] == "VAR"}; places = {y["loc"] for y in walk(f) if y["type"] in ("SEL", "ARRAYSEL") and y["loc"] in self.t.selects}
@@ -118,5 +123,7 @@ def fits(t):
         x = Turns(t)
         for f in walk(t.wide.root):
             if f["type"] in ("FUNC", "TASK") and any(y["type"] == "LOOP" for y in walk(f)): x.run(f)
+        for group in t.joined:   # Verilator makes only one assignment of two, with the place of the first
+            if not all(x.fits.get(k, True) for k in group): x.fits.update(dict.fromkeys(group, False))
         t.fitting = x.fits
     return t.fitting

@@ -1,0 +1,2 @@
+module m13(input clk, input rst, input [3:0] w, input [31:0] d, input [9:0] a, output logic [31:0] q); // byte enable as in FPGA templates, two always blocks per lane
+reg [31:0] ram [0:1023]; reg [9:0] ar; genvar g; generate for (g = 0; g < 4; g = g + 1) begin : b always @(posedge clk) if (w[g]) ram[a][g*8+7:g*8] <= d[g*8+7:g*8]; end endgenerate always @(posedge clk) ar <= a; always @* q = ram[ar]; endmodule

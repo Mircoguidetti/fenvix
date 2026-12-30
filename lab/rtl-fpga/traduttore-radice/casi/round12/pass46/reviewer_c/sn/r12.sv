@@ -1,0 +1,1 @@
+module r12(input clk, input [11:0] a, input [20:0] c, output logic [11:0] y, output logic [20:0] z, output logic [23:0] w); always_ff @(posedge clk) begin y <= {<<8{a}}; z <= {<<5{c}}; w <= {<<8{a, a[3:0], 8'h12}}; end endmodule

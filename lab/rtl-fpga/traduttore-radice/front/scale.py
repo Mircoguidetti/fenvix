@@ -153,6 +153,45 @@ always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin gp <= '0; ap <= '0; 
  else begin v <= '0; for (int i = 0; i < {k}; i++) for (int o = 0; o < {k}; o++) if (a[i][o]) begin v[o] <= 1; q[o] <= d[i]; gp[o] <= (i + 1) % {k}; ap[i] <= (o + 1) % {k}; end end
 endmodule
 """)(side(n))),
+    "allocator, grants in arrays of bits": (128, lambda n: (lambda k: f"""module t(input clk, rst_n, input [{k-1}:0][{k-1}:0] rq, input [{k-1}:0][7:0] d, output logic [{k-1}:0][7:0] q, output logic [{k-1}:0] v); // one write for each bit, at a place that changes
+logic [7:0] gp [{k}], ap [{k}]; logic g [{k}][{k}], a [{k}][{k}], gd [{k}], ad [{k}];
+always_comb begin for (int o = 0; o < {k}; o++) begin gd[o] = 1'b0; ad[o] = 1'b0; for (int i = 0; i < {k}; i++) begin g[o][i] = 1'b0; a[o][i] = 1'b0; end end
+ for (int o = 0; o < {k}; o++) for (int j = 0; j < {k}; j++) if (!gd[o] && rq[(gp[o] + j) % {k}][o]) begin g[o][(gp[o] + j) % {k}] = 1'b1; gd[o] = 1'b1; end
+ for (int i = 0; i < {k}; i++) for (int j = 0; j < {k}; j++) if (!ad[i] && g[(ap[i] + j) % {k}][i]) begin a[i][(ap[i] + j) % {k}] = 1'b1; ad[i] = 1'b1; end end
+always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin for (int i = 0; i < {k}; i++) begin gp[i] <= '0; ap[i] <= '0; end q <= '0; v <= '0; end
+ else begin v <= '0; for (int i = 0; i < {k}; i++) for (int o = 0; o < {k}; o++) if (a[i][o]) begin v[o] <= 1; q[o] <= d[i]; gp[o] <= (i + 1) % {k}; ap[i] <= (o + 1) % {k}; end end
+endmodule
+""")(side(n))),
+    "first free place, an array of bits": (128, lambda n: (lambda k: f"""module t(input clk, input [{k-1}:0] v, input [{k-1}:0][7:0] pref, output logic [{k-1}:0] ok, output logic [{k-1}:0][7:0] slot);
+logic taken [{k}];
+always_comb begin for (int i = 0; i < {k}; i++) taken[i] = 1'b0; ok = '0; slot = '0;
+ for (int i = 0; i < {k}; i++) if (v[i]) for (int j = 0; j < {k}; j++) begin automatic logic [7:0] s = (pref[i] + j) % {k}; if (!taken[s]) begin taken[s] = 1'b1; ok[i] = 1'b1; slot[i] = s; break; end end end
+endmodule
+""")(side(n))),
+    "allocator, two rounds in arrays of bits": (64, lambda n: (lambda k: f"""module t(input clk, rst, input [{k-1}:0][{k-1}:0] rq, output logic [{k-1}:0][{k-1}:0] g);
+logic [7:0] gp [{k}], ap [{k}]; logic mi [{k}], mo [{k}], gr [{k}][{k}]; logic [{k-1}:0][{k-1}:0] acc;
+always_comb begin for (int i = 0; i < {k}; i++) begin mi[i] = 0; mo[i] = 0; end acc = '0;
+ for (int it = 0; it < 2; it++) begin for (int o = 0; o < {k}; o++) for (int i = 0; i < {k}; i++) gr[o][i] = 0;
+  for (int o = 0; o < {k}; o++) if (!mo[o]) for (int j = 0; j < {k}; j++) begin automatic int i = (gp[o] + j) % {k}; if (rq[i][o] && !mi[i]) begin gr[o][i] = 1; break; end end
+  for (int i = 0; i < {k}; i++) if (!mi[i]) for (int j = 0; j < {k}; j++) begin automatic int o = (ap[i] + j) % {k}; if (gr[o][i]) begin acc[i][o] = 1; mi[i] = 1; mo[o] = 1; break; end end end end
+always_ff @(posedge clk) begin g <= acc; for (int i = 0; i < {k}; i++) if (rst) begin gp[i] <= 0; ap[i] <= 0; end else for (int o = 0; o < {k}; o++) if (acc[i][o]) begin ap[i] <= (o + 1) % {k}; gp[o] <= (i + 1) % {k}; end end
+endmodule
+""")(side(n))),
+    "a systolic array, one process for each cell": (256, lambda n: (lambda k: f"""module t #(parameter R = {k}, C = {k}) (input logic clk, rst_n, input logic [R-1:0] ren, input logic clr, drain, input logic signed [7:0] a [R], b [C], output logic signed [31:0] o [C]);
+  logic signed [7:0] ah [R][C+1], bv [R+1][C]; logic signed [31:0] acc [R+1][C]; logic cl [R][C+1], dr [R][C+1];
+  for (genvar r = 0; r < R; r++) begin : gr
+    assign ah[r][0] = a[r], cl[r][0] = clr, dr[r][0] = drain;
+    for (genvar c = 0; c < C; c++) begin : gc
+      logic signed [15:0] m; assign m = ah[r][c] * bv[r][c];
+      always_ff @(posedge clk or negedge rst_n)
+        if (!rst_n) begin ah[r][c+1] <= '0; bv[r+1][c] <= '0; acc[r+1][c] <= '0; cl[r][c+1] <= 0; dr[r][c+1] <= 0; end
+        else if (ren[r]) begin ah[r][c+1] <= ah[r][c]; bv[r+1][c] <= bv[r][c]; cl[r][c+1] <= cl[r][c]; dr[r][c+1] <= dr[r][c];
+          if (dr[r][c]) acc[r+1][c] <= acc[r][c]; else acc[r+1][c] <= (cl[r][c] ? 32'sd0 : acc[r+1][c]) + 32'(m); end
+    end
+  end
+  for (genvar c = 0; c < C; c++) begin : gb assign bv[0][c] = b[c], acc[0][c] = '0, o[c] = acc[R][c]; end
+endmodule
+""")(side(n))),
 }
 
 

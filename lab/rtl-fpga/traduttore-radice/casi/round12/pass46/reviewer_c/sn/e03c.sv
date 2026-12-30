@@ -1,0 +1,2 @@
+package e03p; typedef struct packed { logic clk, rst_n, en; } ck_t; endpackage module e03s(input e03p::ck_t c, input [7:0] d, output logic [7:0] q); always_ff @(posedge c.clk or negedge c.rst_n) if (!c.rst_n) q <= 0; else if (c.en) q <= d; endmodule
+module e03c(input clk, rst_n, en, input [7:0] d, output logic [7:0] q); e03p::ck_t c; assign c = '{clk: clk, rst_n: rst_n, en: en}; e03s u(.c, .d, .q); endmodule

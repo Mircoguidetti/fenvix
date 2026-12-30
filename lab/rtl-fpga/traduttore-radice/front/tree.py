@@ -178,7 +178,7 @@ class Tree:
 
     def __init__(self, root, last=False):
         """last: the tree after the last pass, where other things are together with the processes, and nobody runs them"""
-        self.root, self.at, self.folder, self.schedule, self.controlled, self.fits, self.halves, self.fitting = root, {}, None, None, False, {}, {}, None   # halves: see mixed.py. fits: standard.fitting; fitting: turns.fits. controlled: the circuit turns its assertions on and off ($asserton, $assertoff...). schedule: see Netlist.schedule
+        self.root, self.at, self.folder, self.schedule, self.controlled, self.fits, self.halves, self.fitting, self.joined = root, {}, None, None, False, {}, {}, None, ()   # halves: see mixed.py. fits: standard.fitting; fitting: turns.fits. controlled: the circuit turns its assertions on and off ($asserton, $assertoff...). schedule: see Netlist.schedule
         stack = [root]
         while stack:
             n = stack.pop()

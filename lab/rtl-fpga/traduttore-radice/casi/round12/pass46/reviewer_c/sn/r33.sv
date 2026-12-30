@@ -1,0 +1,1 @@
+module r33(input clk, input [7:0] a, output logic [7:0] y, z); localparam int D = 2.5 * 3; localparam [2:0] P = 13; localparam real K = 0.75; always_ff @(posedge clk) begin y <= a + D; z <= a * int'(K * 10) + P; end endmodule

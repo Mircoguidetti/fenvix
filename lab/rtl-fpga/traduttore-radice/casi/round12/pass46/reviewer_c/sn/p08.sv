@@ -1,0 +1,2 @@
+module p08(input clk, rst_n, input [31:0] n, d, input go, output logic [31:0] q, r, output logic busy); // non restoring divider
+logic [63:0] w; logic [31:0] dv; logic [5:0] c; assign {r, q} = w, busy = c != 0; logic [32:0] s; assign s = {w[62:31]} - {1'b0, dv}; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin c <= 0; w <= 0; dv <= 0; end else if (go && !busy) begin c <= 32; w <= {32'd0, n}; dv <= d; end else if (busy) begin c <= c - 1; w <= s[32] ? {w[62:0], 1'b0} : {s[31:0], w[30:0], 1'b1}; end endmodule

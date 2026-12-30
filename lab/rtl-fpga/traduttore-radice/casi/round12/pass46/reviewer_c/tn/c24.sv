@@ -1,0 +1,1 @@
+module c24(input logic [15:0] x, output logic [15:0] y); logic [8-1:0] f; always_comb begin automatic int n = 8; f = '0;  for (int i = n / 2; i > 0; i = i / 2) for (int j = 0; j < i; j++) f[j + i] = x[j]; end assign y = 16'(f); endmodule

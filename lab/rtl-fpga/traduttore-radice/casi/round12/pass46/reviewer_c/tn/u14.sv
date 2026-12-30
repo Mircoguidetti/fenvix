@@ -1,0 +1,1 @@
+module u14(input logic [15:0] x, output logic [15:0] y); function automatic logic [8-1:0] g(input logic [15:0] x); logic f [8]; for (int q = 0; q < 8; q++) f[q] = 0; for (int i = 0; i < 8; i++) begin if (i == 6) continue; f[i + 2] = x[i]; if (i == 7) break; end for (int q = 0; q < 8; q++) g[q] = f[q]; endfunction assign y = 16'(g(x)); endmodule

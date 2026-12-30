@@ -1,0 +1,1 @@
+module y9(input logic [7:0] x, output logic [3:0] y); always_comb begin int n; n = 0; y = '0; for (int i = 0; i < 8; i++) if ($countones(3'(i)) == 2 || i == 7) begin y[n] = x[i]; n++; end end endmodule

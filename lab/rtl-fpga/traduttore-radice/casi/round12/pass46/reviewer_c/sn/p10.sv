@@ -1,0 +1,2 @@
+module p10 #(parameter int unsigned W [3] = '{4, 9, 13}) (input clk, input [25:0] d, output logic [25:0] q); // widths from a parameter array with an offset by a constant function
+function automatic int off(int k); off = 0; for (int i = 0; i < k; i++) off += W[i]; endfunction for (genvar i = 0; i < 3; i++) begin : g logic [W[i]-1:0] r; always_ff @(posedge clk) r <= d[off(i) +: W[i]] + 1'b1; assign q[off(i) +: W[i]] = r; end endmodule

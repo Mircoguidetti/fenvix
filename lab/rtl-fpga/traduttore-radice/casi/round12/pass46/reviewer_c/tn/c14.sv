@@ -1,0 +1,1 @@
+module c14(input logic [15:0] x, output logic [15:0] y); logic [8-1:0] f; always_comb begin f = '0; for (int i = 0; i < 8; i++) begin if (i == 6) continue; f[i + 2] = x[i]; if (i == 7) break; end end assign y = 16'(f); endmodule

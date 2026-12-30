@@ -10,6 +10,8 @@ import re
 from graph import ones
 from tree import walk
 
+OF_BITS = {"COUNTONES": lambda x, w: x.bit_count(), "ONEHOT": lambda x, w: x.bit_count() == 1, "ONEHOT0": lambda x, w: x.bit_count() < 2, "REDXOR": lambda x, w: x.bit_count() & 1, "REDXNOR": lambda x, w: ~x.bit_count() & 1, "REDAND": lambda x, w: x == ones(w)}   # {operation on all the bits of a number: its value}
+
 SUMS = {"ADD": "+", "SUB": "-", "MUL": "*", "AND": "&", "OR": "|", "XOR": "^"}
 BEYOND = {"FUNCREF", "METHODCALL", "ARRAYSEL"}   # their sign is the one of what they give
 EXHAUSTIVE, ENOUGH = 1 << 14, 1 << 20   # an index is tried with all its values when they are not more than these, until a circuit has tried so many of them: the copies of a `generate` may be thousands

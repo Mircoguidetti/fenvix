@@ -1,0 +1,1 @@
+module r31(input clk, input signed [7:0] a, input [2:0] n, output logic signed [15:0] y, z, output logic c, d, e); always_ff @(posedge clk) begin y <= a * 8'd3; z <= a * 3; c <= a < 8'd5; d <= a < 5; e <= a[7:0] < 5; end endmodule

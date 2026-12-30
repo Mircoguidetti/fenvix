@@ -1,0 +1,1 @@
+module r37(input clk, input [15:0] a, output logic [15:0] y, output logic [4:0] k); typedef enum {X, Y = 5, Z} t; t e; assign e = t'(a[2:0]); always_ff @(posedge clk) begin y <= e == Z ? a : 16'(e); k <= 5'(Y) + 5'(e); end endmodule

@@ -1,0 +1,1 @@
+module i2(input clk, input [2:0] ae, ad, input [69:0] d, e, output logic [69:0] o); logic [69:0] m [8]; task automatic sw(inout logic [69:0] x, y); logic [69:0] z; z = x; x = y; y = z ^ d; endtask always_ff @(posedge clk) begin m[1] = e; sw(m[ad], m[m[1][2:0]]); o <= m[ae]; end endmodule

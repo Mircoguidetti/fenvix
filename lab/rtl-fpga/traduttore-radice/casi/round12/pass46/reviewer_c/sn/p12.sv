@@ -1,0 +1,2 @@
+module p12(input clk, rst_n, start, input [7:0] len, output logic [7:0] ad, output logic last, output logic [1:0] st); // nested case, two processes, `unique0 if`
+enum logic [1:0] {IDLE, RUN, HOLD} s; always_ff @(posedge clk, negedge rst_n) if (!rst_n) begin s <= IDLE; ad <= '0; end else begin unique0 if (s == IDLE && start) begin s <= RUN; ad <= '0; end else if (s == RUN) begin if (last) s <= HOLD; else ad++; end else if (s == HOLD) s <= IDLE; end assign last = ad == len - 1, st = s; endmodule

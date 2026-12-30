@@ -1,0 +1,2 @@
+module c08m(input clk, rst_n, we, input [6:0] w, r, input [7:0] d, output logic [7:0] q, output logic [6:0] st); // memory cleared by a machine after reset, negedge read
+logic [7:0] m [128]; logic [7:0] c; wire go = c[7]; always_ff @(posedge clk or negedge rst_n) if (!rst_n) c <= 0; else if (!go) c <= c + 1; always_ff @(posedge clk) if (!go) m[c[6:0]] <= 0; else if (we) m[w] <= d; always_ff @(negedge clk) q <= m[r]; assign st = c[6:0]; endmodule

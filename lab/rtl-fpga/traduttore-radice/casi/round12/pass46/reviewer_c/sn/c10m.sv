@@ -1,0 +1,2 @@
+module c10m(input clk, we, input [7:0] a, b, input [255:0] d, input [4:0] s, output logic [255:0] q, output logic [7:0] y); // two rows a cycle (unaligned) from odd and even halves
+logic [255:0] e [128], o [128]; logic [6:0] ae, ao; assign ae = a[7:1] + a[0], ao = a[7:1]; always_ff @(posedge clk) begin if (we) if (b[0]) o[b[7:1]] <= d; else e[b[7:1]] <= d; q <= 256'({a[0] ? e[ae] : o[ao], a[0] ? o[ao] : e[ae]} >> (8 * s)); end assign y = q[255 -: 8]; endmodule

@@ -1,0 +1,2 @@
+module p15(input clk, rst_n, input [1:0] bk, input [7:0] d, input w, output logic [7:0] q [4]); // for generate with memory, single port, chip select decode, output or
+logic [7:0] m [4][16]; logic [3:0] a; always_ff @(posedge clk or negedge rst_n) if (!rst_n) a <= 0; else a <= a + 3; for (genvar i = 0; i < 4; i++) always_ff @(posedge clk) if (bk == i) begin if (w) m[i][a] <= d; else q[i] <= m[i][a]; end endmodule

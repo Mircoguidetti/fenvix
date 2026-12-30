@@ -1,0 +1,5 @@
+module t18 #(parameter W = 512) (input logic clk, rst_n, v, input logic [W-1:0] d, output logic [31:0] c, output logic [W-1:0] s, output logic [W-1:0] b); // CRC 32 of 512 bits, a scrambler, a bit reversal by a function
+  function automatic logic [31:0] crc(input logic [31:0] i, input logic [W-1:0] x); logic f; crc = i; for (int k = W - 1; k >= 0; k--) begin f = crc[31] ^ x[k]; for (int j = 31; j > 0; j--) crc[j] = crc[j-1] ^ (f & 32'h04c11db7 >> j); crc[0] = f; end endfunction
+  function automatic logic [W-1:0] scr(input logic [W-1:0] x, input logic [57:0] st); logic [W+57:0] t; t = '0; t[57:0] = st; for (int k = 0; k < W; k++) t[k+58] = x[k] ^ t[k+39] ^ t[k]; return t[W+57:58]; endfunction
+  function automatic logic [W-1:0] rev(input logic [W-1:0] x); for (int k = 0; k < W; k++) rev[W-1-k] = x[k]; endfunction
+  logic [57:0] st; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin c <= '1; st <= '1; s <= '0; b <= '0; end else if (v) begin c <= crc(c, d); s <= scr(d, st); st <= scr(d, st) >> (W - 58); b <= rev(d); end endmodule

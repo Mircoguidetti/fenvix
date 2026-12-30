@@ -1,0 +1,3 @@
+module a03 (input logic clk, rst_n, input logic [3:0] rv, input logic [3:0][1:0] pr, output logic [3:0] g, output logic [1:0] w); // priority with age, sums of comparisons
+logic [3:0][3:0] age; always_comb begin g = '0; w = '0; for (int i = 0; i < 4; i++) begin automatic logic win = rv[i]; for (int j = 0; j < 4; j++) if (j != i && rv[j] && ({pr[j], age[j]} > {pr[i], age[i]} || ({pr[j], age[j]} == {pr[i], age[i]} && j < i))) win = 0; g[i] = win; if (win) w = 2'(i); end end
+always_ff @(posedge clk or negedge rst_n) if (!rst_n) age <= '0; else for (int i = 0; i < 4; i++) if (g[i] || !rv[i]) age[i] <= '0; else if (age[i] != '1) age[i] <= age[i] + 1'b1; endmodule

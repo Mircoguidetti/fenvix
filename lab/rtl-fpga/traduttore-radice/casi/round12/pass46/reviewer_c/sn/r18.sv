@@ -1,0 +1,1 @@
+module r18(input clk, input [7:0] a, b, output logic c, d, output logic signed [11:0] y); typedef struct packed signed {logic [3:0] h, l;} s_t; s_t x, z; assign x = a, z = b; always_ff @(posedge clk) begin c <= x < z; d <= x.h < z.h; y <= x + z; end endmodule

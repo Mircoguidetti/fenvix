@@ -718,3 +718,10 @@ round12/pass41/reviewer_a/a/n5.sv:q6	Icarus: the sign of an element of a packed 
 round12/pass42/reviewer_b/n/wr.sv:w3	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
 round12/pass42/reviewer_b/n/wr.sv:w4	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
 round12/pass42/reviewer_b/n/wr.sv:w6	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
+round12/pass44/reviewer_c/c/b3.sv:b3	start: a reset, or a divided clock, that goes from x to 0 at time 0 is an edge for Icarus, not for Verilator, that starts from 0
+round12/pass31/reviewer_a/q/s/s12.sv:t	start: a process whose list has only signals that never change: for the standard it runs once at time 0, for Verilator and here never
+round12/pass27/rows_c/t16_3.sv:t16_3	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/rows_c/t16_7.sv:t16_7	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass27/rows_c/t16_4.sv:t16_4	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass43/reviewer_c/dd/u.sv:u4	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass43/reviewer_c/e/sg.sv:sg	Icarus: an element of a `logic signed [1:0][3:0]` has no sign for the standard (7.4.1), one of a type that is signed by itself has it: Icarus does the opposite

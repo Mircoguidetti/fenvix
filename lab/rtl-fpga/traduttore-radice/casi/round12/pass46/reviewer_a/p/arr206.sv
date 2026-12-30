@@ -1,0 +1,4 @@
+module arr206(input clk, input [2:0] c, input [1:0] ad, ae, input [69:0] d, e, output logic [69:0] o, o2);
+ logic [69:0] m [3]; logic [69:0] q [3];
+ always_ff @(posedge clk) begin for (int i = 0; i < 3; i++) if (c[2]) q[i] <= m[i] + i; end always_comb begin o2 = '0; for (int i = 0; i < 3; i++) m[i] = d + i; if (c[1]) begin if (c[1]) begin m[0] = e; if (c[0]) begin m[0] = d; m[ae][68:67] = m[ad][63]; m[1][22:5] = m[0]; end else begin m[0] = d; m[ad ^ 1'b1] = e; end o2 = e; end m[ad ^ 1'b1][19:5] = (m[0][40] ^ m[ad][69:53]); if (|m[ae]) begin m[0] = (m[2] + d); if (m[1] > e) begin m[1] = d; m[0] = m[ad + 1'b1]; m[1] = d; end else begin m[ae] = (c[1] ? m[ad + 1'b1] : e); m[ad] = (m[2'(m[1])] ^ m[2][69:65]); end end end else begin m[ad] = m[ad ^ 1'b1]; if (|m[2]) begin case (c[1:0]) 0: begin m[2'(m[1])] = m[1][69:10]; end 2: m[0] = (m[1][69:29] ^ m[2][69:33]);  endcase end else begin m[2] = d; end end  o = m[ad]; end
+endmodule

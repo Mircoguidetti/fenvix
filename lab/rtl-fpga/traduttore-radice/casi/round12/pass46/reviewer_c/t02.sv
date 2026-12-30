@@ -1,0 +1,5 @@
+module lane #(parameter int ID = 0, N = 32) (input logic clk, input logic [N-1:0][7:0] a, w, output logic signed [23:0] s, output logic [4:0] z); // 64 lanes, with functions that have loops
+  function automatic logic signed [23:0] dot(input logic [N-1:0][7:0] x, y); logic signed [23:0] t [N]; for (int i = 0; i < N; i++) t[i] = 24'($signed(x[i]) * $signed(y[i])); for (int k = N / 2; k > 0; k /= 2) for (int i = 0; i < k; i++) t[i] = t[2*i] + t[2*i+1]; return t[0]; endfunction
+  function automatic logic [4:0] lzc(input logic [23:0] x); logic [31:0] v; lzc = '0; v = {x, 8'hff}; for (int i = 4; i >= 0; i--) if (~|(v >> (32 - (1 << i)))) begin lzc[i] = 1; v <<= 1 << i; end endfunction
+  logic signed [23:0] r; always_ff @(posedge clk) begin r <= dot(a, w) + ID; s <= r; z <= lzc(r[23] ? -r : r); end endmodule
+module t02 #(parameter L = 64, N = 32) (input logic clk, input logic [L-1:0][N-1:0][7:0] a, input logic [N-1:0][7:0] w, output logic [L-1:0][23:0] s, output logic [L-1:0][4:0] z); for (genvar i = 0; i < L; i++) begin : g lane #(.ID(i), .N(N)) u (.clk, .a(a[i]), .w, .s(s[i]), .z(z[i])); end endmodule

@@ -1,0 +1,2 @@
+module a09 #(parameter N = 4) (input logic [N-1:0] ck, input logic rst_n, input logic [N-1:0][7:0] d, output logic [N-1:0][7:0] q, output logic [7:0] x); // a clock for each lane, in a vector, and data that crosses
+for (genvar i = 0; i < N; i++) begin : g logic [7:0] m; always_ff @(posedge ck[i] or negedge rst_n) if (!rst_n) {q[i], m} <= '0; else {q[i], m} <= {m, d[i] ^ q[(i + 1) % N]}; end assign x = q[0] ^ q[N-1]; endmodule

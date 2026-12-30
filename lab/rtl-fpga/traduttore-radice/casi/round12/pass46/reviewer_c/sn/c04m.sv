@@ -1,0 +1,1 @@
+module c04m(input clk, we, input [1:0] b, br, input [7:0] a, r, input [31:0] d, output logic [31:0] q); logic [31:0] m [4][256]; logic [7:0] ra; logic [1:0] rb; always_ff @(posedge clk) begin if (we) m[b][a] <= d; ra <= r; rb <= br; end assign q = m[rb][ra]; endmodule

@@ -1,0 +1,1 @@
+module f9(input logic [15:0] x, output logic [15:0] y); function automatic logic [8-1:0] f(input logic [15:0] x); f = '0; for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) if (x[j]) f[i * 3 + j] = x[i]; endfunction assign y = 16'(f(x)); endmodule

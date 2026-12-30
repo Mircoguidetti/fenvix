@@ -1,0 +1,1 @@
+module f3(input clk, input [2:0] ae, ad, input [69:0] d, e, output logic [69:0] o); logic [69:0] m [8]; always_ff @(posedge clk) begin m[1] = d; m[ad][66:2] = m[m[ad][4:2]][64:0]; o <= m[ae]; end endmodule

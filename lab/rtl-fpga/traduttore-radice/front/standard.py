@@ -9,7 +9,7 @@ import operator
 import re
 
 from graph import ones
-from position import ENOUGH, falls, number, path_of, written_as
+from position import ENOUGH, OF_BITS, falls, number, path_of, written_as
 from tree import Shape, place, preprocessed, walk
 
 SELECTS = {"SELBIT", "SELEXTRACT", "SELPLUS", "SELMINUS"}
@@ -1917,7 +1917,6 @@ def clash(s, q):
 def wider(n):
     """a constant expression whose width or sign Verilator may not give to a parameter without a type: '0, '1, or an operation on numbers that are not of 32 bits with a sign"""
     names = [x.get("name", "") for x in walk(n) if x["type"] == "CONST"]
-    if n["type"] == "CONST" and re.match(r"1'", n.get("name", "")): return True   # any other plain number is right
     return any(x.startswith("'") for x in names) or n["type"] != "CONST" and any(not x.lstrip("?").startswith("32") or "'s" not in x and "?s" not in x for x in names)
 
 
@@ -1946,18 +1945,29 @@ def unsigned_(t, every, at, note):
     """V3WidthSel.cpp takes the sign away from the type of a vector of vectors, and not only from the element that is read"""
     cast = {id(x): x for n in every if n["type"].startswith("CAST") for x in parts(n)[:1]}
     if not cast: return
-    cuts(t); _, kind, _ = kinds(t, at); right = {n["lhsp"][0]["loc"] for n in walk(t.wide.root) if n["type"] == "EXTENDS"}
-    todo = [x for n in walk(t.wide.root) if n["type"] in KEEPING for x in parts(n)[:1 if n["type"].startswith(("POW", "SHIFT")) else 2]]   # `32'(w) < 5` with a w of 32 bits: nothing is made wider, and the operator says that the sign is still there
-    while todo: n = todo.pop(); right.add(n["loc"]); todo += parts(n) if n["type"] in SAME_SIGN else []
+    cuts(t); _, kind, _ = kinds(t, at); right, there = {}, {}   # {place: the copies of the module where the sign is still there}, {place: those where the expression is}
+    for m in t.wide.root.get("modulesp", []):
+        for n in walk(m):
+            if "loc" in n and not n["type"].endswith("DTYPE"): there.setdefault(n["loc"], set()).add(m["name"])
+            if n["type"] == "EXTENDS": right.setdefault(n["lhsp"][0]["loc"], set()).add(m["name"])
+            todo = parts(n)[:1 if n["type"].startswith(("POW", "SHIFT")) else 2] if n["type"] in KEEPING else []   # `32'(w) < 5` with a w of 32 bits: nothing is made wider, and the operator says that the sign is still there
+            while todo:   # an EXTEND has made something wider without its sign: `$signed(32'(w)) < 5`
+                x = todo.pop(); todo += parts(x) if x["type"] in SAME_SIGN else []
+                if x["type"] != "EXTEND": right.setdefault(x["loc"], set()).add(m["name"])
     for n in every:   # `t <= 32'(w)`, with a w of 32 bits: nothing is made wider
         if n["type"].startswith("ASSIGN") and n.get("rhsp") and (c := n["rhsp"][0])["type"].startswith("CAST") and (x := next(iter(parts(c)), None)) and None not in (many := kind(x)[0], size := kind(c)[0], into := kind(n["lhsp"][0])[0]) and into <= size <= many: cast.pop(id(x), None)
-    for x in cast.values():
+
+    def forgotten(x):
         d = whole = at["typed"](x)[0]
-        if x["loc"] in right or not isinstance(d, dict) or d["type"] != "PACKARRAYDTYPE": continue
+        if not isinstance(d, dict) or d["type"] != "PACKARRAYDTYPE": return False
         while d["type"] in ("PACKARRAYDTYPE", "REFDTYPE") and (y := t.wide.at.get(d.get("refDTypep"))): d = y
-        if d["type"] == "BASICDTYPE" and not d.get("signed") and (at.get(d["addr"], {}).get("signed") or whole.get("signed")): note(FORGOTTEN, x)   # whole: a parameter, where another one that reads an element of it has already taken the sign away
+        return d["type"] == "BASICDTYPE" and not d.get("signed") and bool(at.get(d["addr"], {}).get("signed") or whole.get("signed"))   # whole: a parameter, where another one that reads an element of it has already taken the sign away
+    for x in cast.values():
+        if (not right.get(x["loc"]) or there[x["loc"]] - right[x["loc"]]) and any(at["copies"]([x], lambda x=x: forgotten(x))): note(FORGOTTEN, x)
 
 
+
+WORKED = {"ADD", "SUB", "MUL", "AND", "OR", "XOR", "EQ", "NEQ", "LOGAND", "LOGOR"}
 KEYWORDS = {"logic": 1, "bit": 1, "byte": 8, "shortint": 16, "int": 32, "integer": 32, "longint": 64, "time": 64}
 
 
@@ -1972,11 +1982,18 @@ def named_sizes(t):
         if op == "CONST": return number(n)
         if op == "VARREF" and (v := at.get(n.get("varp"), {})).get("isParam"): return number_(first(v, "valuep"), deep + 1)
         if op == "ATTROF" and n.get("attrType") == "DIM_BITS" and not n.get("dimp"): return typed(first(n, "fromp"), deep + 1)[0]
+        if op == "COND": c = number_(first(n, "condp"), deep + 1); return None if c is None else number_(first(n, "thenp" if c else "elsep"), deep + 1)
         xs = [number_(x, deep + 1) for x in both]
         if not xs or None in xs: return None
         if op == "CLOG2": return (xs[0] - 1).bit_length() if xs[0] else 0
-        if op in ("ADD", "SUB", "MUL"): return {"ADD": int.__add__, "SUB": int.__sub__, "MUL": int.__mul__}[op](*xs) & ones(32)
-        return xs[0] // xs[1] if op == "DIV" and xs[1] else None
+        op = op.removesuffix("S") if op != "MULS" else "MUL"
+        if op in ("DIV", "MODDIV"): return (xs[0] // xs[1] if op == "DIV" else xs[0] % xs[1]) if xs[1] and max(xs) < 1 << 31 else None
+        if op in ("SHIFTL", "SHIFTR", "POW"): return None if xs[1] > 31 else {"SHIFTL": xs[0] << xs[1], "SHIFTR": xs[0] >> xs[1], "POW": xs[0] ** xs[1]}[op] & ones(32)
+        if op == "NEGATE": return -xs[0] & ones(32)
+        if op == "LOGNOT": return int(not xs[0])
+        a, b = xs if len(xs) == 2 else (None, None); small = b is not None and max(xs) < 1 << 31   # with the highest bit on, who is less than whom depends on the sign
+        if small and op in ("LT", "LTE", "GT", "GTE"): return int({"LT": a < b, "LTE": a <= b, "GT": a > b, "GTE": a >= b}[op])
+        return None if b is None else {"ADD": a + b, "SUB": a - b, "MUL": a * b, "AND": a & b, "OR": a | b, "XOR": a ^ b, "EQ": a == b, "NEQ": a != b, "LOGAND": a and b and 1, "LOGOR": int(bool(a or b))}[op] & ones(32) if op in WORKED else None
 
     def typed(d, deep=0):
         """(bits, sign) of a type, or of a variable; None for what is not known"""
@@ -2027,7 +2044,38 @@ def cuts(t):
             for shape in dict.fromkeys(outline(t.wide, y) for y in all_):
                 if found: t.selects.setdefault(x["loc"], []).extend((*f, shape) for f in found)
                 else: t.outlines.setdefault(x["loc"], set()).add(shape)   # in this copy the index fits
+        t.joined = [{*x} for x in dict.fromkeys(map(frozenset, joined(t.wide)))]   # once, and not for each copy of a cell
+        for group in t.joined:
+            all_ = {(id(f[0]), *map(repr, f[1:])): f for k in sorted(group) for f in t.selects.get(k, ())}
+            for k in group if all_ else (): mine = {(id(f[0]), *map(repr, f[1:])) for f in t.selects.get(k, ())}; t.selects[k] = t.selects.get(k, []) + [f for x, f in all_.items() if x not in mine]
     return t.selects
+
+
+def joined(w):
+    """[{places}]: of `if (c) m[3'(n)] <= a; else m[n] <= b;` Verilator (V3Const.cpp) makes `m[3'(n)] <= c ? a : b`, and what was lost of the index of the second one has the place of the first"""
+    out = []
+
+    def bare(n):
+        while n["type"] == "CASTWRAP" or n["type"] == "SEL" and number(n["lsbp"][0]) == 0: n = n["lhsp" if n["type"] == "CASTWRAP" else "fromp"][0]   # what is left when all the cuts are taken away
+        return n
+
+    def alike(a, b):
+        a, b = bare(a), bare(b); return a["type"] == b["type"] and a.get("name") == b.get("name") and a.get("varp") == b.get("varp") and len(x := parts(a)) == len(y := parts(b)) and all(map(alike, x, y))
+
+    def one(ns):
+        """the assignments that end up as one"""
+        n = ns[0] if len(ns) == 1 else {}; op = n.get("type")
+        if op == "BEGIN": return one(n.get("stmtsp", []))
+        if op in ("ASSIGN", "ASSIGNDLY"): return [n]
+        if op != "IF": return []
+        a, b = one(n.get("thensp", [])), one(n.get("elsesp", [])); return a + b if a and b and a[0]["type"] == b[0]["type"] and alike(a[0]["lhsp"][0], b[0]["lhsp"][0]) else []
+    inside = set()
+    for n in walk(w.root):
+        if n["type"] != "IF" or id(n) in inside: continue
+        inside |= {id(x) for x in walk(n) if x["type"] == "IF"} if (all_ := one([n])) else set()
+        places = [[x["loc"] for x in walk(a["lhsp"][0]) if x["type"] in ("SEL", "ARRAYSEL")] for a in all_]
+        if places and len({len(x) for x in places}) == 1: out += [set(x) for x in zip(*places) if len(set(x)) > 1]
+    return out
 
 
 INNER = {"write": "bits that may be written past the end of a field of a struct, or of an element of a vector with more than one dimension (`r.pend[n] <= 1` with a `logic [4:0] pend`): for the standard nothing is written, for Verilator and here the bits next to it are",
@@ -2434,7 +2482,9 @@ def cut(wide, x, source):
     while inner.get("type") in ("SIGNED", "UNSIGNED") and inner.get("lhsp"): inner = inner["lhsp"][0]   # m[$signed(3'(n))]
     size = inner["dtp"][0] if inner.get("type") == "CASTPARSE" else None
     if moved(k["fromp"][0]) or k["fromp"][0]["type"] == "SUB" and k["fromp"][0]["loc"] in (x["loc"], written.get("loc")) and kind != "SUB": return k["fromp"][0], w   # m[3'(n)] of an array [2:6]: Verilator takes 2 away, and what is left may be less than 0
-    return chosen if size and (size["type"] != "CONST" or (number(size) or 0) <= w) and k["loc"] != x["loc"] else (k["fromp"][0], w)   # m[4'(n)]: the cut is that of the source
+    if size and size["type"] != "CONST":   # a size that nobody can work out here (it is made by a function): Verilator has, and if it is more than w the cast is still there, under the cut
+        under = k["fromp"][0]; return (under, w) if under["type"] == "CASTWRAP" or under["type"] == "SEL" and under["loc"] == k["loc"] and number(under["lsbp"][0]) == 0 else chosen
+    return chosen if size and ((number(size) or 0) <= w) and k["loc"] != x["loc"] else (k["fromp"][0], w)   # m[4'(n)]: the cut is that of the source
 
 
 def fitting(t, place, index, leaf, key, array):
@@ -2489,7 +2539,7 @@ TURNED = "an index made of a sum, or of a difference, in a vector that does not 
 
 
 SIGNLESS = "an index with a sign, in a vector or an array that does not begin at 0 or that goes up (`v[n]` with 3 bits, a sign, and a `logic [7:-8] v`): for the standard it may be less than 0; Verilator, and this circuit, lose its sign when they work out the position, and another place is read or written"
-PART_BELOW = "some bits of a vector that does not begin at 0 or that goes up, partly outside of it on the side of its lowest number (`v[u +: 2]` with u = 0 and a `logic [8:1] v`): for the standard those that are inside are read, or written; Verilator, and this circuit, take none of them"
+PART_BELOW = "some bits of a vector, partly outside of it on the side of its lowest number (`v[u +: 2]` with u = 0 and a `logic [8:1] v`, or with u = -1): for the standard those that are inside are read, or written; Verilator, and this circuit, take none of them"
 
 
 def fallen(t):
@@ -2601,6 +2651,7 @@ def span(t, n, leaf):
     if op == "VARREF":
         d = t.at.get(n.get("varp"), {}); given = (d.get("valuep") or [{}])[0] if d.get("isParam") else {}
         return span(t, given, leaf) if given.get("type") == "CONST" else leaf(n, w, signed) or (t.turns or {}).get(id(n), whole)
+    if op == "SEL" and not signed and hasattr(leaf, "piece") and (found := leaf.piece(n, w)): return found
     if op == "FUNCREF": return leaf(n, w, signed) or whole   # the leaf is what comes out of it
     if op == "ENUMITEMREF": given = (t.at.get(n.get("itemp"), {}).get("valuep") or [{}])[0]; return span(t, given, leaf) if given.get("type") == "CONST" else whole
     if op == "REPLICATE" and (many := number(n["countp"][0])):   # `{x, y}` is one time, and `$signed({x, y})`
@@ -2608,12 +2659,17 @@ def span(t, n, leaf):
         if low == high and many * each == w: x = sum((low & ones(each)) << each * k for k in range(many)); x -= x >> w - 1 << w if signed else 0; return x, x
         if many > 1: return whole
         return (low, high) if not positive(t, n["srcp"][0]) and high <= whole[1] else whole
+    if op == "INSIDE" and n.get("exprp"):   # `v inside {1, [4:7]}`, when all of them are known
+        items = [(y["lhsp"][0], y["rhsp"][0]) if y["type"] == "INSIDERANGE" else (y, y) for y in n.get("itemsp", [])]; every = [n["exprp"][0], *(z for y in items for z in y)]; (x, top), *ends = [span(t, y, leaf) for y in every]
+        return whole if x != top or any(a != b for a, b in ends) or min([x, *(a for a, _ in ends)]) < 0 or any(number(z) is None for z in every if z["type"] == "CONST") else (int(any(a[0] <= x <= b[0] for a, b in zip(ends[::2], ends[1::2]))),) * 2
     known = lambda k: leaf if op != "COND" or k == "condp" else narrowed(t, n["condp"][0], leaf, k == "thenp")   # noqa: E731
     inside = [with_sign(t, n[k][0], span(t, n[k][0], leaf)) if k in ("lhsp", "rhsp") and op in WITH_SIGN else span(t, n[k][0], known(k)) for k in ("condp", "lhsp", "rhsp", "fromp", "thenp", "elsep") if n.get(k)]; chosen = inside.pop(0) if n.get("condp") else (0, 1)
     if not inside: return whole
     a, b = inside[0][0], inside[0][1]; c, d = inside[1] if len(inside) > 1 else (0, 0); low, high = whole
+    op = {"EQWILD": "EQ", "NEQWILD": "NEQ"}.get(op, op)   # `v inside {3, 5}`. With an x the number is not known
     if op in ("SUB", "XOR") and same(n["lhsp"][0], n["rhsp"][0]): return 0, 0
     if op == "ADD": low, high = a + c, b + d
+    elif op in OF_BITS: low, high = (int(OF_BITS[op](a & ones(m), m)),) * 2 if a == b and (m := width(t, n["lhsp"][0])) else whole
     elif op == "CLOG2" and a >= 0: low, high = (max(x - 1, 0).bit_length() for x in (a, b))
     elif op == "SUB": low, high = a - d, b - c
     elif op in ("MUL", "MULS"): low, high = min(a * c, a * d, b * c, b * d), max(a * c, a * d, b * c, b * d)

@@ -1,0 +1,1 @@
+module c03m(input clk, rst, we, clr, input [6:0] a, r, input [15:0] d, output logic [15:0] q, output logic v); typedef struct packed {logic v; logic [15:0] d;} t; t m [128]; always_ff @(posedge clk) if (rst) for (int i = 0; i < 128; i++) m[i] <= '0; else begin if (we) m[a] <= '{v: 1, d: d}; if (clr) m[r].v <= 0; end assign {v, q} = m[r]; endmodule

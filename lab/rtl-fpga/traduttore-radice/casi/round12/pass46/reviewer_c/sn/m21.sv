@@ -1,0 +1,3 @@
+module m21(input clk, rst_n, input logic vld, input logic [3:0][7:0] a, output logic [7:0] mx, output logic [1:0] ix); // comparator tree with structs, functions on arrays of structs
+typedef struct packed { logic [1:0] i; logic [7:0] v; } c_t; function automatic c_t win(c_t l, c_t r); return (r.v > l.v) ? r : l; endfunction c_t [6:0] n; always_comb begin for (int i = 0; i < 4; i++) n[i+3] = '{i: 2'(i), v: a[i]}; for (int i = 2; i >= 0; i--) n[i] = win(n[2*i+1], n[2*i+2]); end
+always_ff @(posedge clk or negedge rst_n) if (!rst_n) {mx, ix} <= '0; else if (vld) begin mx <= n[0].v; ix <= n[0].i; end endmodule

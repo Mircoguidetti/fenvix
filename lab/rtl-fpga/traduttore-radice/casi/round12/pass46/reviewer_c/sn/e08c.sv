@@ -1,0 +1,2 @@
+module e08c(input clk, rst_n, input [7:0] a, output logic [7:0] y); // clear by a counter in the same always, assignment with an intermediate delay #0... and `wait` free code; variable declared in a named block
+always_ff @(posedge clk or negedge rst_n) begin : p logic [7:0] t; if (!rst_n) y <= 0; else begin : k automatic int s = 0; t = a; for (int i = 0; i < 8; i += 2) begin : l s += t[i +: 2]; end y <= 8'(s) + y; end end endmodule

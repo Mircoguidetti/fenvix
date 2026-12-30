@@ -1,0 +1,3 @@
+module t13 #(parameter N = 96, W = 32) (input logic clk, rst_n, input logic [N-1:0] v, input logic [N-1:0][W-1:0] d, output logic [N-1:0] g, output logic [3:0][W-1:0] q, output logic [3:0] qv); // 4 winners of 48 with a pointer that wraps at 48
+  logic [5:0] p, np; logic [3:0][5:0] s; logic [3:0] sv; always_comb begin int j; g = '0; s = '0; sv = '0; np = p; for (int w = 0; w < 4; w++) for (int k = 0; k < N; k++) begin j = (int'(p) + k) % N; if (v[j] && !g[j] && !sv[w]) begin g[j] = 1; s[w] = 6'(j); sv[w] = 1; np = 6'((j + 1) % N); end end end
+  always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin p <= '0; qv <= '0; end else begin p <= np; qv <= sv; end always_ff @(posedge clk) for (int w = 0; w < 4; w++) if (sv[w]) q[w] <= d[s[w]]; endmodule

@@ -1,0 +1,2 @@
+module a12 (input logic clk, rst_n, input logic signed [15:0] x, input logic v, output logic signed [15:0] y); // FIR transposed, 8 taps, symmetric, coefficients in packed parameter
+parameter logic signed [7:0][11:0] H = {12'sd5, -12'sd13, 12'sd200, 12'sd1023, 12'sd1023, 12'sd200, -12'sd13, 12'sd5}; logic signed [31:0] z [8]; always_ff @(posedge clk or negedge rst_n) if (!rst_n) z <= '{default: '0}; else if (v) for (int i = 0; i < 8; i++) z[i] <= (i < 7 ? z[i+1] : 32'sd0) + 32'(x) * 32'($signed(H[i])); assign y = 16'((z[0] + 32'sd1024) >>> 11); endmodule

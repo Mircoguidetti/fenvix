@@ -1,0 +1,1 @@
+module r30(input clk, input [7:0] a, u, input [2:0] n, input s, output logic [15:0] y, z, w, v, output logic signed [15:0] t); always_ff @(posedge clk) begin y <= u + ($signed(a) >>> n); z <= s ? $signed(a) : u; w <= $signed(a) >>> n; v <= {8'h0, $signed(a) >>> n}; t <= ($signed(a) * $signed(u)) >>> n; end endmodule

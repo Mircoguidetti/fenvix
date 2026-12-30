@@ -1,0 +1,1 @@
+module f9(input clk, input [2:0] ae, ad, input [69:0] d, e, output logic [69:0] o); logic [69:0] m [8]; function automatic logic [69:0] g(input [69:0] a, input [2:0] x, y, input [69:0] b); logic [69:0] m [8]; for (int i = 0; i < 8; i++) m[i] = a ^ (70'd1 << i); m[m[x][2:0]] = b; return m[y]; endfunction always_ff @(posedge clk) o <= g(d, ad, ae, e); endmodule

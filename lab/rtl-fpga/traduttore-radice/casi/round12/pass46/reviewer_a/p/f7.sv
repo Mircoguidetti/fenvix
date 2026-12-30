@@ -1,0 +1,1 @@
+module f7(input clk, input [2:0] ae, ad, input [69:0] d, e, output logic [69:0] o); typedef struct packed {logic [66:0] d; logic [2:0] n;} s_t; s_t m [8]; always_ff @(posedge clk) begin m[ae] = d; m[m[ad].n].d = e[66:0]; o <= m[ae]; end endmodule

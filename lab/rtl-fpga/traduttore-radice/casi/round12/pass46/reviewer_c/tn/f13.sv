@@ -1,0 +1,1 @@
+module f13(input logic [15:0] x, output logic [15:0] y); function automatic logic [8-1:0] f(input logic [15:0] x); int k = 0; f = '0;  while (k < 8) begin f[k] = x[k]; k += 1; f[k] = 0; end endfunction assign y = 16'(f(x)); endmodule

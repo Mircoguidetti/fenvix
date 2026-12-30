@@ -1,0 +1,4 @@
+module arr173(input clk, input [2:0] c, input [1:0] ad, ae, input [69:0] d, e, output logic [69:0] o, o3);
+ function automatic logic [139:0] f(input [2:0] c, input [1:0] ad, ae, input [69:0] d, e, input [69:0] z); logic [69:0] m [4]; logic [69:0] q [4]; logic [69:0] o2; for (int i = 0; i < 4; i++) q[i] = z ^ i; o2 = '0; m[0] = q[0]; m[1] = '0; m[2] = e; m[3] = q[3]; m[1][37:18] = (m[ae][69:59] ^ m[3][69:22]); if (c[2]) begin m[ad][69:33] = (m[1] + d); end else begin if (ad == 0) begin for (int i = 0; i < 4; i++) begin  m[i] = (m[3][69:35] ^ m[2'(m[1])][27]); end end m[3][51:48] = m[ad + 1'b1]; if (c[0]) begin m[2'(m[2])] = (c[1] ? m[ad ^ 1'b1] : e); m[ae][58:1] = (m[0][69:46] + d); end end  if (c[0]) return {m[ad], o2}; return {m[ae], o2}; endfunction
+ always_ff @(posedge clk) {o, o3} <= f(c, ad, ae, d, e, o);
+endmodule

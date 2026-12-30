@@ -1,0 +1,2 @@
+module m06(input clk, input signed [8:0] a, input signed [7:0] w, input signed [23:0] ps, output logic signed [23:0] y, output logic [23:0] ys); // rounding to nearest even
+logic signed [16:0] m; logic signed [24:0] s; assign m = a * w; assign s = ps + m; always_ff @(posedge clk) begin y <= (s + 25'sd8 - 25'(s[3:0] == 4'd8 && !s[4])) >>> 4; ys <= s[24] == s[23] ? s[23:0] : {s[24], {23{~s[24]}}}; end endmodule

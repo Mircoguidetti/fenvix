@@ -1,0 +1,1 @@
+module r28(input clk, input [7:0] a, output logic [3:0] y); function logic [3:0] f(input [7:0] x); logic [3:0] k = 0; for (int i = 0; i < 8; i++) if (x[i]) k++; return k; endfunction always_ff @(posedge clk) y <= f(a); endmodule

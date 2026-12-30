@@ -1,0 +1,2 @@
+module e05c(input clk, rst_n, input [2:0] div, input [7:0] d, output logic [7:0] q, output logic co); // programmable divider that makes a clock, enable crossing
+logic [2:0] c; logic ck; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin c <= 0; ck <= 0; end else if (c >= div) begin c <= 0; ck <= ~ck; end else c <= c + 1; always_ff @(posedge ck or negedge rst_n) if (!rst_n) q <= 0; else q <= q + d; assign co = ck; endmodule

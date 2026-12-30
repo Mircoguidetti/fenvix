@@ -1,0 +1,2 @@
+interface e04i; logic clk, rst_n; logic [7:0] d, q; modport s(input clk, rst_n, d, output q); endinterface module e04s(e04i.s x); always_ff @(posedge x.clk or negedge x.rst_n) if (!x.rst_n) x.q <= 0; else x.q <= x.q + x.d; endmodule
+module e04c(input [1:0] ck, input rst_n, input [1:0][7:0] d, output logic [1:0][7:0] q); e04i b [2] (); for (genvar i = 0; i < 2; i++) begin : g assign b[i].clk = ck[i], b[i].rst_n = rst_n, b[i].d = d[i], q[i] = b[i].q; e04s u(b[i]); end endmodule

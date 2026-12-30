@@ -1,0 +1,3 @@
+module t17 #(parameter N = 64) (input logic clk, rst_n, input logic [N-1:0] v, input logic [N-1:0][5:0] dst, src, output logic [N-1:0][N-1:0] m, output logic [N-1:0] row, col, output logic [12:0] pop); // dependency matrix: set, clear by column, or of rows and columns
+  always_ff @(posedge clk or negedge rst_n) if (!rst_n) m <= '0; else begin for (int i = 0; i < N; i++) begin if (v[i]) m[dst[i]][src[i]] <= 1'b1; end for (int i = 0; i < N; i++) if (row[i] == 0) for (int j = 0; j < N; j++) m[j][i] <= 1'b0; end
+  always_comb begin row = '0; col = '0; pop = '0; for (int i = 0; i < N; i++) begin row[i] = |m[i]; col |= m[i]; pop += 13'($countones(m[i])); end end endmodule

@@ -1,0 +1,2 @@
+module z5(input clk, input [7:0] s, output logic [7:0] o); // enum with a base type of a parameter, casts, functions of enums in a package-less module
+parameter W = 3; typedef enum logic [W-1:0] {IDLE, A, B, C, D} st_t; st_t q; function automatic st_t nx(st_t x, logic g); case (x) IDLE: return g ? A : IDLE; A: return B; B: return g ? C : D; C, D: return IDLE; default: return IDLE; endcase endfunction always_ff @(posedge clk) begin q <= nx(q, s[0]); o <= {q == D, 4'(q), s[2:0]}; end endmodule

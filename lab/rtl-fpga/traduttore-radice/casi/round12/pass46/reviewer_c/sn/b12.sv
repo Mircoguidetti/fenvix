@@ -1,0 +1,3 @@
+module b12(input clk, input [63:0] d, input [2:0] n, output logic [71:0] h, output logic [63:0] k); // hamming with a nested function in a loop on 72 bits, and a hold with a mask
+logic [63:0] r; function automatic logic [71:0] enc(input logic [63:0] x); int p; p = 0; enc = '0; for (int i = 1; i < 72; i++) if ((i & (i - 1)) != 0) begin enc[i] = x[p]; p++; end for (int b = 0; b < 7; b++) for (int i = 1; i < 72; i++) if (i[b] && i != (1 << b)) enc[1 << b] ^= enc[i]; enc[0] = ^enc[71:1]; endfunction
+always_ff @(posedge clk) begin h <= enc(d); r <= d; k <= (d & {8{8'h1 << n}}) | (k & ~{8{8'h1 << n}}); end endmodule

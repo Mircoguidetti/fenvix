@@ -1,0 +1,3 @@
+module a11 (input logic clk, rst_n, input logic [63:0] d, input logic v, output logic [7:0] c, output logic par); // CRC8 of 64 bits by a table made in a generate, xor of columns
+function automatic logic [63:0] mask(int b); logic [7:0] s; mask = '0; for (int i = 0; i < 64; i++) begin s = 8'h07; for (int k = 0; k < i; k++) s = {s[6:0], 1'b0} ^ (s[7] ? 8'h07 : 8'h00); mask[i] = s[b]; end endfunction
+logic [7:0] n; for (genvar b = 0; b < 8; b++) begin : g localparam logic [63:0] M = mask(b); assign n[b] = ^(d & M); end always_ff @(posedge clk or negedge rst_n) if (!rst_n) c <= '1; else if (v) c <= n ^ c; assign par = ^c; endmodule

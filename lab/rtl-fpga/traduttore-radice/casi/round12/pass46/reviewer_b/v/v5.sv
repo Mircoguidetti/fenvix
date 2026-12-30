@@ -1,0 +1,3 @@
+module v5 #(parameter real G = 0.8125, parameter int FB = 8, N = 8) (input clk, input signed [15:0] x, output logic signed [15:0] y, output logic [15:0] rom_q, input [N-1:0] a);
+ localparam signed [15:0] C = 16'($rtoi(G * (1 << FB))); function automatic logic signed [15:0] sn(int i); real r; r = $sin(3.14159265 * i / (1 << N)); return 16'($rtoi(r * 32767.0)); endfunction typedef logic signed [15:0] t_t [1 << N]; function automatic t_t mk(); for (int i=0;i<(1<<N);i++) mk[i] = sn(i); endfunction localparam t_t ROM = mk();
+ always_ff @(posedge clk) begin y <= 16'((32'(x) * C) >>> FB); rom_q <= ROM[a]; end endmodule

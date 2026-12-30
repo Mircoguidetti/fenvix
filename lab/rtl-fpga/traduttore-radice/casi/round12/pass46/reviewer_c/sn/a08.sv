@@ -1,0 +1,2 @@
+module a08 (input logic clk, rst_n, input logic [31:0] a, input logic [2:0] f, input logic v, output logic [31:0] o, output logic mis); // load unit: sign extension and misalignment
+logic [31:0] r; always_comb begin mis = 0; unique case (f[1:0]) 2'b00: o = {{24{~f[2] & r[8*a[1:0]+7]}}, r[8*a[1:0] +: 8]}; 2'b01: begin o = {{16{~f[2] & r[16*a[1]+15]}}, r[16*a[1] +: 16]}; mis = a[0]; end 2'b10: begin o = r; mis = |a[1:0]; end default: o = 'x; endcase end always_ff @(posedge clk or negedge rst_n) if (!rst_n) r <= 0; else if (v) r <= {r[15:0], a[31:16]}; endmodule

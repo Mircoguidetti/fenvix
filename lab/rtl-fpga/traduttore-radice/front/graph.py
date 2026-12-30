@@ -55,7 +55,7 @@ class Graph:
     room = None   # how many nodes, besides constants, may still be made: only inside of `inner`
 
     def __init__(self):
-        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps, self.positions = {}, 0, {}, {}, {}; self.leaves, self.ranges, self.known, self.surely, self.abouts = {}, {}, {}, {}, {}
+        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps, self.positions, self.alike = {}, 0, {}, {}, {}, {}; self.leaves, self.ranges, self.known, self.surely, self.abouts = {}, {}, {}, {}, {}
         self.folded = {}   # the comparisons, and the conditions that go together, that turned out to be always the same
         self.holding, self.held = bytearray(), False   # for each node, 1 if one of its leaves is the old value of a latch ("held")
 
@@ -211,11 +211,20 @@ class Graph:
         except Full: return None   # at the second one, not at the end: they may be many
         finally: self.room = None
 
+    def settled(self, amount):
+        """{bit: value} of the lowest bits of a position, when they are always the same: `16 * row + 5`"""
+        n, r = self.steady(amount); w = self.width(amount); return {k: r >> k & 1 for k in range(w if n == 0 else min(w, (n & -n).bit_length() - 1))}
+
+    def reached(self, i, end):
+        """the positions below `end` that this one may have, in order: maybe a few too many, never one missing"""
+        n, r = self.steady(i); some = self.values_of(i); return sorted(k for k in some if k < end) if some is not None else range(r, end, n) if n else [r] if r < end else []
+
     def places(self, amount, wide):
         """for a position made at run time in a node of `wide` bits: (its bits that may change, node that is 1 if it is past the end, [position for each value of
         those bits, the first one is the highest]), None if there are too many"""
-        fixed, bits, past = 0, [], self.const(0, 1)
+        fixed, bits, past = 0, [], self.const(0, 1); known = self.settled(amount)
         for k in range(self.width(amount)):
+            if k in known: fixed |= known[k] << k; continue
             b = self.extract(amount, k, 1); v = self.value(b)
             if v is None and 1 << k < wide: bits.append((k, b))
             elif v is None: past = self.either(past, b)
@@ -230,9 +239,16 @@ class Graph:
         bits, past, at = found; some = self.values_of(amount); element = lambda p: self.extract(x, p + low, w) if p + low < wide else self.const(0, w)   # noqa: E731
         if some and len(some) == 2 < len(at):   # its bits move together, as those of `b * 640 + 60`; with more places than two the tree is smaller
             (p, _), (q, second) = self.which(amount, sorted(some)); return self.op("mux", w, [second, element(q), element(p)])
-        row = [*map(element, at)]
-        for b in bits[::-1]: row = [self.op("mux", w, [b, row[k + 1], row[k]]) for k in range(0, len(row), 2)]
-        r = self.op("mux", w, [past, self.const(0, w), row[0]]); most = 8 + 0.65 * len(at) * min(wide // len(at), w + 4); cost, seen, stack = 0, {x, amount, *bits}, [r]
+        if 8 < len(at) and len(at) * w <= 256 and w & w - 1 == 0 and 1 << len(self.settled(amount)) > w:   # one bit of each row, `rq[p][3]`: the column is made once for all those who read it, and nothing is chosen one by one
+            column = self.concat([element(p) for p in at[::-1]]); place = self.concat([*bits, *([self.const(0, w.bit_length() - 1)] if w > 1 else [])])
+            return self.op("mux", w, [past, self.const(0, w), self.extract(self.op("shru", self.width(column), [column, place]), 0, w)])
+        may = self.reached(amount, max(at) + 1); may = {*may} if len(may) < len(at) else None
+        if may is not None and may.isdisjoint(at): return self.const(0, w)   # always past the end
+        row = [element(p) if may is None or p in may else None for p in at]   # None: never there, as with `22 * row + column`
+        most = 8 + 0.65 * len(at) * min(wide // len(at), w + 4)
+        if (len(at) - 1) * words(w) >= most and len({*row}) == len(at) and all(p is not None and self.value(p) is None for p in row): return None   # all different: the choices would be too many, and they are not even tried
+        for b in bits[::-1]: row = [self.op("mux", w, [b, y, x_]) if None not in (x_, y) else x_ if y is None else y for x_, y in zip(row[::2], row[1::2])]
+        r = self.op("mux", w, [past, self.const(0, w), row[0]]); cost, seen, stack = 0, {x, amount, *bits}, [r]
         while stack:
             if cost >= most: return None
             i = stack.pop()
@@ -262,12 +278,11 @@ class Graph:
     def join(self, runs):
         """the same with rows of parts that already have nothing to be put together inside, as those of a concatenation: only where one row meets the next there may be. A vector written one bit
         at a time has thousands of parts, that are not looked at again at every bit"""
-        out = []
-        for run in runs:
-            if out and run:
-                x = self.joint(out[-1], run[0])
-                if x is not None: out[-1] = x; run = run[1:]
-            out.extend(run)
+        out, todo = [], [*runs][::-1]
+        while todo:
+            run = todo.pop(); x = self.joint(out[-1], run[0]) if out and run else None
+            if x is None: out.extend(run)
+            else: out.pop(); todo += run[1:], self.row(x)   # what they make together may be a number, and go together with the next one, or with the one before
         return out[0] if len(out) == 1 else self.make("concat", sum([self.nodes[x][1] for x in out]), out)
 
     def joint(self, x, y):
@@ -589,7 +604,7 @@ class Graph:
 
     def values_of(self, i):
         """the values that a position can have, None if they are more than MAX_PLACES or not worked out: maybe a few too many, never one missing. The index of an array with more than one dimension has only a few of them"""
-        if i not in self.positions: self.positions[i] = self._values_of(i)
+        if i not in self.positions: found = self._values_of(i); self.positions[i] = self.alike.setdefault(found, found)   # thousands of positions have the same values: they are kept once
         return self.positions[i]
 
     def values_of_chain(self, i):
@@ -615,7 +630,7 @@ class Graph:
             for a, x in zip(args, sets): found = {v << self.width(a) | y for v in found for y in x}
         elif op == "mux" and (x := self.values_of_chain(i)) is not None: found = x
         elif op == "extract" and (x := self.values_of(args[0])) is not None: found = {v >> numbers[0] & (1 << w) - 1 for v in x}
-        elif (top := self.highest(i)) < MAX_PLACES: found = range(self.lowest(i), top + 1)
+        elif (top := self.highest(i)) < MAX_PLACES: (n, r), first = self.steady(i), self.lowest(i); found = range(first + (r - first) % n, top + 1, n) if n else (r,)
         return None if found is None or len(found) > MAX_PLACES else frozenset(found)
 
     def table(self, node, leaves, bits):

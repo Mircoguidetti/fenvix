@@ -1,0 +1,2 @@
+module m02(input clk, input [1:0] m, input [3:0][15:0] a, b, output logic signed [33:0] y); // mode dependent dot product with casts
+always_ff @(posedge clk) begin automatic logic signed [33:0] acc = '0; for (int i = 0; i < 4; i++) case (m) 2'b00: acc += $signed(a[i]) * $signed(b[i]); 2'b01: acc += $signed({1'b0, a[i]}) * $signed(b[i]); 2'b10: acc += 34'(a[i] * b[i]); 2'b11: acc -= 34'(signed'(a[i][7:0]) * signed'(b[i][15:8])); endcase y <= acc; end endmodule

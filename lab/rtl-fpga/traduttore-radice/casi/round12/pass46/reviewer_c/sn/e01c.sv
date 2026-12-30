@@ -1,0 +1,3 @@
+module e01c(input clka, clkb, rst_n, input v, input [15:0] d, output logic r, output logic ov, output logic [15:0] q); // toggle handshake between two clocks
+logic t, a1, a2, a3, b1, b2, k; logic [15:0] h; always_ff @(posedge clka or negedge rst_n) if (!rst_n) begin t <= 0; h <= 0; b1 <= 0; b2 <= 0; end else begin {b2, b1} <= {b1, k}; if (v && r) begin t <= ~t; h <= d; end end assign r = t == b2;
+always_ff @(posedge clkb or negedge rst_n) if (!rst_n) begin {a3, a2, a1} <= 0; k <= 0; ov <= 0; q <= 0; end else begin {a3, a2, a1} <= {a2, a1, t}; ov <= a3 ^ a2; if (a3 ^ a2) begin q <= h; k <= a2; end end endmodule

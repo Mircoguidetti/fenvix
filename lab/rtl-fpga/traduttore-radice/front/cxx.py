@@ -205,7 +205,7 @@ class Reader:
 
     def shift(self, n, t, a, b):
         if "w" in (a[0], b[0]): return self.kind(n)
-        self.need(n, b, 32); k, low, high, right = a; first, last = (max(0, min(x, 63)) for x in (b[1], b[2])); last = min(last, max(self.width(n), 1) - 1); first = min(first, last)
+        self.need(n, b, 32); k, low, high, right = a; first, last = (max(0, min(x, 63)) for x in (b[1], b[2])); last = min(last, max(self.width(n), 1, self.width(n["lhsp"][0]) if n["type"] == "SHIFTR" else 1) - 1); first = min(first, last)   # `(IData)(f >> 32)` has 32 bits, and what it moves has 64
         if t == "SHIFTL": return self.made(n, k, min(low << last, low), high << last, right) if k != "u" or self.width(n) > 32 or high << last <= FULL[k][1] else (k, 0, FULL[k][1], right)
         return k, min(low >> last, low >> first), high >> first, right if right == ALL else max(0, right - last)
 

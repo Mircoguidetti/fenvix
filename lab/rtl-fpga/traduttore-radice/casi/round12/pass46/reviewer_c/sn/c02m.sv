@@ -1,0 +1,1 @@
+module c02m(input clk, w0, w1, input [7:0] a0, a1, input [31:0] d0, d1, output logic [31:0] q0, q1); logic [31:0] m [256]; always_ff @(posedge clk) begin if (w0) m[a0] <= d0; q0 <= m[a0]; end always_ff @(posedge clk) begin if (w1) m[a1] <= d1; q1 <= m[a1]; end endmodule

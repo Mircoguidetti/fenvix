@@ -1,0 +1,1 @@
+module pri #(N=1024)(input clk, input [N-1:0] r, input [N-1:0][7:0] d, output logic [$clog2(N)-1:0] g, output logic [7:0] q, output logic v); always_ff @(posedge clk) begin v <= 0; g <= 'x; q <= 0; for (int i=N-1;i>=0;i--) if (r[i]) begin g <= i; q <= d[i]; v <= 1; end end endmodule

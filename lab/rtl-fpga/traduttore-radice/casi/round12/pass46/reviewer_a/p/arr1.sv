@@ -1,0 +1,4 @@
+module arr1(input clk, input [2:0] c, input [0:0] ad, ae, input [7:0] d, e, output logic [7:0] o, o2);
+ logic [7:0] m [2]; logic [7:0] q [2];
+ always_ff @(posedge clk) begin o2 = '0; m[0] = '0; m[1] = d; if (|m[ad + 1'b1]) begin m[ae][7:6] = (m[0][4] + d); for (int i = 0; i < 2; i++) begin if (c[2] && i == 1) continue; m[i] = m[1]; end m[0] = (c[1] ? m[ae][5] : e); end for (int i = 0; i < 2; i++) begin if (m[i] == d) break; m[i] = e; end if (ad == 0) begin o2 = d; if (c[0]) begin m[ad ^ 1'b1] = (c[1] ? m[0][7:5] : e); m[0][6:5] = (c[1] ? m[ad] : e); m[ad] = m[1'(m[0])][7:6]; end end else begin m[1][7:7] = m[0][2]; case (c[1:0]) 0: begin m[1][7:1] = m[1][3]; m[ad][6:1] = (c[1] ? m[ad][7:0] : e); end 2: m[1] = (m[0][7] + d); default: m[ad + 1'b1][7:2] = e; endcase m[ad] = (m[ae] + d); end for (int i = 0; i < 2; i++) begin if (m[i] == d) break; m[i] = e; end  o <= m[ae]; for (int i = 0; i < 2; i++) if (c[1]) q[i] <= m[i]; end
+endmodule

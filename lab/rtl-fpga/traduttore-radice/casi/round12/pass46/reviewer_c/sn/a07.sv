@@ -1,0 +1,2 @@
+module a07 (input logic clk, input logic [15:0][3:0] x, output logic [3:0][7:0] h, output logic [15:0] eq); // bins with nested functions and `inside` with an array
+localparam logic [3:0] S [4] = '{4'd1, 4'd5, 4'd9, 4'd14}; always_ff @(posedge clk) begin automatic logic [3:0][7:0] t = '0; for (int i = 0; i < 16; i++) begin eq[i] <= x[i] inside {S}; case (x[i]) inside [0:3]: t[0]++; [4:7]: t[1] += 1; [8:11]: t[2] = t[2] + 1; default: t[3]++; endcase end h <= t; end endmodule

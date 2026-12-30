@@ -1,0 +1,7 @@
+// JTAG tap + scan chain with negedge output and clock mux
+module s8 (input tck, trst_n, tms, tdi, output logic tdo, tdo_en, input [7:0] cap, output logic [7:0] upd, output logic [31:0] id);
+ typedef enum logic [3:0] {TLR=4'hF, RTI=4'hC, SDR=4'h7, CDR=4'h6, SHDR=4'h2, E1D=4'h1, PDR=4'h3, E2D=4'h0, UDR=4'h5, SIR=4'h4, CIR=4'hE, SHIR=4'hA, E1I=4'h9, PIR=4'hB, E2I=4'h8, UIR=4'hD} tap_e; tap_e s; logic [3:0] irs, ir; logic [31:0] sr; logic byp; logic [7:0] bs;
+ always_ff @(posedge tck or negedge trst_n) if (!trst_n) s <= TLR; else unique case (s) TLR: s <= tms ? TLR : RTI; RTI, UDR, UIR: s <= tms ? SDR : RTI; SDR: s <= tms ? SIR : CDR; CDR, SHDR: s <= tms ? E1D : SHDR; E1D: s <= tms ? UDR : PDR; PDR: s <= tms ? E2D : PDR; E2D: s <= tms ? UDR : SHDR; SIR: s <= tms ? TLR : CIR; CIR, SHIR: s <= tms ? E1I : SHIR; E1I: s <= tms ? UIR : PIR; PIR: s <= tms ? E2I : PIR; E2I: s <= tms ? UIR : SHIR; endcase
+ always_ff @(posedge tck) case (s) CIR: irs <= 4'b0001; SHIR: irs <= {tdi, irs[3:1]}; CDR: begin sr <= 32'h1234_5679; byp <= 0; bs <= cap; end SHDR: case (ir) 4'h2: sr <= {tdi, sr[31:1]}; 4'h1: bs <= {tdi, bs[7:1]}; default: byp <= tdi; endcase default: ; endcase
+ always_ff @(negedge tck or negedge trst_n) if (!trst_n) begin ir <= 4'h2; tdo <= 0; tdo_en <= 0; upd <= 0; end else begin if (s == TLR) ir <= 4'h2; else if (s == UIR) ir <= irs; if (s == UDR && ir == 1) upd <= bs; tdo_en <= s inside {SHDR, SHIR}; tdo <= s == SHIR ? irs[0] : ir == 2 ? sr[0] : ir == 1 ? bs[0] : byp; end assign id = sr;
+endmodule

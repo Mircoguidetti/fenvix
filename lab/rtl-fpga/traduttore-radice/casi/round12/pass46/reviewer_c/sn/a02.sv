@@ -1,0 +1,3 @@
+module a02 (input logic clk, rst_n, input logic [1:0] mode, input logic signed [7:0][7:0] a, b, output logic signed [31:0] y [4]); // SIMD unit: 8x8, 4x16, with one adder tree, casts to types with names
+typedef logic signed [7:0] s8; typedef logic signed [15:0] s16; logic signed [31:0] p [8]; always_comb foreach (p[i]) case (mode) 0: p[i] = s8'(a[i]) * s8'(b[i]); 1: p[i] = i % 2 ? s16'({a[i], a[i-1]}) * s16'({b[i], b[i-1]}) : '0; default: p[i] = {24'd0, a[i]} * {24'd0, b[i]}; endcase
+always_ff @(posedge clk or negedge rst_n) if (!rst_n) y <= '{default: '0}; else for (int i = 0; i < 4; i++) y[i] <= p[2*i] + p[2*i+1]; endmodule

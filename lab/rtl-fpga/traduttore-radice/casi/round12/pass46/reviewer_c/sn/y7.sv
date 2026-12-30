@@ -1,0 +1,1 @@
+module y7(input logic [7:0] x, output logic [3:0] y); function automatic logic [3:0] f(input logic [7:0] a); int n; n = 0; f = '0; for (int i = 0; i < 8; i++) if ($countones(3'(i)) == 2 || i == 7) begin f[n] = a[i]; n++; end endfunction assign y = f(x); endmodule

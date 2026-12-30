@@ -1,0 +1,9 @@
+// AXI-stream packetiser with interface, modports, params through interface, and an arbiter that locks; `return` in functions
+interface axis #(parameter DW=32) (); logic [DW-1:0] tdata; logic [DW/8-1:0] tkeep; logic tvalid, tready, tlast; modport m(output tdata, tkeep, tvalid, tlast, input tready); modport s(input tdata, tkeep, tvalid, tlast, output tready); endinterface
+module t4_mux (input logic clk, rstn, axis.s s0, axis.s s1, axis.m o); logic sel, lock; wire pick = lock ? sel : s0.tvalid ? 1'b0 : s1.tvalid; always_ff @(posedge clk) if (!rstn) {sel, lock} <= 0; else if (o.tvalid && o.tready) begin lock <= !o.tlast; sel <= pick; end
+ always_comb begin s0.tready = 0; s1.tready = 0; if (pick) begin o.tdata = s1.tdata; o.tkeep = s1.tkeep; o.tvalid = s1.tvalid; o.tlast = s1.tlast; s1.tready = o.tready; end else begin {o.tdata, o.tkeep, o.tvalid, o.tlast} = {s0.tdata, s0.tkeep, s0.tvalid, s0.tlast}; s0.tready = o.tready; end end endmodule
+module t4 (input clk, rstn, input [1:0][31:0] d, input [1:0][3:0] k, input [1:0] v, l, output [1:0] r, output logic [31:0] od, output logic ov, ol, input or_, output logic [15:0] crc, output logic [2:0] bytes);
+ axis a(), b(), c(); assign a.tdata = d[0], a.tkeep = k[0], a.tvalid = v[0], a.tlast = l[0], b.tdata = d[1], b.tkeep = k[1], b.tvalid = v[1], b.tlast = l[1], r = {b.tready, a.tready}, c.tready = or_; t4_mux u(.s0(a), .s1(b), .o(c), .*);
+ function automatic logic [15:0] nx(logic [15:0] x, logic [31:0] w, logic [3:0] ke); for (int i = 0; i < 4; i++) begin if (!ke[i]) return x; x ^= {w[8*i +: 8], 8'h0}; repeat (8) x = {x[14:0], 1'b0} ^ (x[15] ? 16'h1021 : 16'h0); end return x; endfunction
+ always_ff @(posedge clk) if (!rstn) begin crc <= '1; ov <= 0; end else begin ov <= c.tvalid; ol <= c.tlast; od <= c.tdata; bytes <= $countones(c.tkeep); if (c.tvalid & c.tready) crc <= c.tlast ? '1 : nx(crc, c.tdata, c.tkeep); end
+endmodule

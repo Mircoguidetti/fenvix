@@ -1,0 +1,10 @@
+// sdram-like controller fsm with counters, enum with explicit base, timers in struct, `priority if`, nested functions
+module s6 (input clk, input rst_n, input req, we, input [15:0] ad, output logic ack, output logic [3:0] cmd, output logic [7:0] sa, output logic [1:0] ba, output logic refp);
+ typedef enum logic [3:0] {S_INIT, S_PRE, S_REF, S_MRS, S_IDLE, S_ACT, S_RW, S_REC} st_e; typedef struct packed {st_e st; logic [3:0] tmr; logic [1:0] rc; logic [3:0][5:0] row; logic [3:0] open;} s_t; s_t s, n; logic [6:0] rt; localparam logic [3:0] NOP = 4'b0111, PRE = 4'b0010, REF = 4'b0001, MRS = 4'b0000, ACT = 4'b0011, RD = 4'b0101, WR = 4'b0100;
+ function automatic s_t go(s_t c, st_e t, int d); go = c; go.st = t; go.tmr = 4'(d); endfunction
+ always_ff @(posedge clk, negedge rst_n) if (!rst_n) rt <= 0; else if (rt == 100 || cmd == REF) rt <= 0; else rt <= rt + 1; always_ff @(posedge clk, negedge rst_n) if (!rst_n) refp <= 0; else if (rt == 100) refp <= 1; else if (cmd == REF) refp <= 0;
+ wire [1:0] b = ad[7:6]; wire hit = s.open[b] && s.row[b] == ad[15:10];
+ always_comb begin n = s; ack = 0; cmd = NOP; sa = '0; ba = b; if (s.tmr != 0) n.tmr--; else case (s.st) S_INIT: n = go(s, S_PRE, 5); S_PRE: begin cmd = PRE; sa[7] = s.rc != 3; n.open = '0; n = go(n, s.rc != 3 ? S_REF : S_ACT, 2); end S_REF: begin cmd = REF; n = go(s, s.rc == 1 ? S_MRS : s.rc == 2 ? S_IDLE : S_REF, 6); n.rc = s.rc == 2 ? s.rc : s.rc + 1; end S_MRS: begin cmd = MRS; sa = 8'h23; n.rc = 2; n = go(n, S_IDLE, 1); end
+  S_IDLE: priority if (refp) begin n = go(s, S_PRE, 0); n.rc = 2; end else if (req & hit) n = go(s, S_RW, 0); else if (req & s.open[b]) begin cmd = PRE; n = go(s, S_ACT, 1); n.open[b] = 0; end else if (req) n = go(s, S_ACT, 0); else n = s; S_ACT: begin cmd = ACT; sa = ad[15:10]; n.open[b] = 1; n.row[b] = ad[15:10]; n = go(n, S_RW, 2); end S_RW: begin cmd = we ? WR : RD; sa = {2'b0, ad[5:0]}; ack = 1; n = go(s, S_REC, we ? 2 : 0); end S_REC: n = go(s, S_IDLE, 0); default: n = go(s, S_INIT, 0); endcase end
+ always_ff @(posedge clk, negedge rst_n) if (!rst_n) s <= '0; else s <= n;
+endmodule

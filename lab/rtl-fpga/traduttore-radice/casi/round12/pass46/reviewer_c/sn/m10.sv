@@ -1,0 +1,3 @@
+module m10(input clk, rst_n, input push, pop, input [31:0] d, output logic [31:0] q, output logic full, empty, output logic [2:0] cnt); // depth 6 queue with a wrap
+logic [31:0] m [6]; logic [2:0] w, r; function automatic logic [2:0] inc(logic [2:0] p); return p == 5 ? 3'd0 : p + 3'd1; endfunction assign full = cnt == 6, empty = cnt == 0, q = m[r];
+always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin w <= 0; r <= 0; cnt <= 0; end else begin if (push && !full) begin m[w] <= d; w <= inc(w); end if (pop && !empty) r <= inc(r); cnt <= cnt + 3'(push && !full) - 3'(pop && !empty); end endmodule

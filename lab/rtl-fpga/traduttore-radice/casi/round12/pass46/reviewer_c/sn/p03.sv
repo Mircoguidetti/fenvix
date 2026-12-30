@@ -1,0 +1,2 @@
+module p03(input clk, rst_n, input en, input [15:0] d, output logic [31:0] acc, output logic [15:0] q [3]); // enable of a clock from the falling edge register and use of the same clock in data
+logic e; always_ff @(negedge clk or negedge rst_n) if (!rst_n) e <= 0; else e <= en; wire g = clk & e; always_ff @(posedge g or negedge rst_n) if (!rst_n) acc <= 0; else acc <= acc + d; always_ff @(posedge clk) begin q[0] <= acc[15:0]; q[1] <= q[0]; q[2] <= q[1]; end endmodule

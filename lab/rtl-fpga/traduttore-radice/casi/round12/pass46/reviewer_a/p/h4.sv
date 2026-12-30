@@ -1,0 +1,1 @@
+module h4(input clk, input [2:0] ae, ad, input [69:0] d, e, output logic [69:0] o); logic [2:0][69:0] m [2]; always_ff @(posedge clk) begin m[0] = {d, e, d}; m[m[ad[0]][0][0]] = {e, d, e}; o <= m[ae[0]][ad[2:1] % 3]; end endmodule

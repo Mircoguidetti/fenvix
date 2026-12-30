@@ -1,0 +1,1 @@
+module r38 #(parameter N = 1) (input clk, input [N-1:0] r, output logic [N-1:0] g, output logic [(N > 1 ? $clog2(N) : 1)-1:0] i); logic [$clog2(N):0] p; always_ff @(posedge clk) begin p <= p + 1; g <= r & {N{1'b1}}; i <= p; end endmodule

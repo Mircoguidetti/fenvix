@@ -1,0 +1,2 @@
+module a04 (input logic clk, rst_n, input logic [7:0] d, input logic v, l, output logic [31:0] o, output logic ov, output logic [3:0] ok); // width converter with last
+logic [1:0] c; logic [23:0] h; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin c <= '0; ov <= 0; o <= '0; ok <= '0; h <= '0; end else begin ov <= 0; if (v) begin if (c == 3 || l) begin o <= '0; o[31:0] <= 32'({d, h} >> (8 * (3 - c))); ok <= 4'((5'd2 << c) - 1); ov <= 1; c <= 0; end else c <= c + 1; h <= {d, h[23:8]}; end end endmodule

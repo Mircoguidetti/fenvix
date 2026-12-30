@@ -1,0 +1,9 @@
+// multiplier-adder of 24 bits floating mantissas with a LZA and sticky, any widths by parameters; generic normaliser made of stages by generate; packed to a type
+package nm; class n #(int W = 48); localparam int L = $clog2(W + 1); typedef logic [L-1:0] c_t; static function automatic c_t lz(logic [W-1:0] x); lz = c_t'(W); for (int i = W - 1; i >= 0; i--) if (x[i]) begin lz = c_t'(W - 1 - i); break; end endfunction endclass endpackage
+module norm #(parameter int W = 48, localparam int L = $clog2(W)) (input logic [W-1:0] x, output logic [W-1:0] y, output logic [L-1:0] s); logic [W-1:0] t [L+1]; assign t[L] = x, y = t[0]; for (genvar i = L - 1; i >= 0; i--) begin : g localparam int D = 1 << i; if (D < W) begin : a assign s[i] = ~|t[i+1][W-1 -: D]; assign t[i] = s[i] ? t[i+1] << D : t[i+1]; end else begin : b assign s[i] = 0, t[i] = t[i+1]; end end endmodule
+module w04 #(parameter int E = 5, M = 10) (input logic clk, input logic [E+M:0] a, b, output logic [E+M:0] y, output logic [7:0] fl, output logic [5:0] l1); localparam int B = (1 << (E - 1)) - 1; localparam int PW = 2 * M + 2;
+  typedef struct packed { logic s; logic [E-1:0] e; logic [M-1:0] m; } f_t; f_t x, z, o; assign x = a, z = b; logic [PW-1:0] p, n; logic [$clog2(PW)-1:0] sh; logic signed [E+2:0] e; logic up; logic [M:0] r; logic [M+1:0] rr;
+  assign p = {x.e != 0, x.m} * {z.e != 0, z.m}; norm #(PW) u (.x(p), .y(n), .s(sh)); 
+  always_comb begin e = $signed({3'b0, x.e}) + (x.e == 0) + $signed({3'b0, z.e}) + (z.e == 0) - B + 1 - $signed({1'b0, sh}); r = n[PW-1 -: M+1]; up = n[PW-M-2] & (|n[PW-M-3:0] | r[0]); rr = {1'b0, r} + (M+2)'(up); o = '{s: x.s ^ z.s, e: e[E-1:0], m: rr[M-1:0]}; if (rr[M+1]) o.e = e[E-1:0] + 1'b1; if (e <= 0 || p == 0) {o.e, o.m} = '0; if (e >= 2 * B + 1) {o.e, o.m} = {{E{1'b1}}, {M{1'b0}}}; if (&x.e || &z.e) {o.e, o.m} = '1; end
+  always_ff @(posedge clk) begin y <= o; l1 <= 6'(nm::n#(PW)::lz(p)); fl <= {e[E+2], up, r[0], sh}; end
+endmodule

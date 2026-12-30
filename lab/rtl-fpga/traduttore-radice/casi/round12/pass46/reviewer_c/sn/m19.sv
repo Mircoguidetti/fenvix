@@ -1,0 +1,2 @@
+module m19(input clk, input [11:0] x, output logic [7:0] y); // piecewise activation by thresholds in a parameter array, search
+localparam int unsigned TH [7] = '{12, 100, 300, 900, 1500, 2600, 4000}; localparam bit [7:0] VA [8] = '{8'd1, 8'd9, 8'd30, 8'd77, 8'd120, 8'd180, 8'd220, 8'd255}; always_ff @(posedge clk) begin automatic int k = 0; foreach (TH[i]) if (x >= TH[i]) k = i + 1; y <= VA[k]; end endmodule

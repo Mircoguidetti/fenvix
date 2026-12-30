@@ -1,0 +1,2 @@
+module b10(input clk, input [7:0] x, output logic [7:0] y); // logic function in a localparam with casts of enum and struct, nested ternary constants
+typedef enum logic [2:0] {A0 = 3'd1, B0 = 3'd4} e_t; typedef struct packed { e_t e; logic [4:0] n; } t; localparam t TB [2] = '{'{A0, 5'd3}, '{e: B0, n: 5'd30}}; always_ff @(posedge clk) y <= x[7] ? TB[x[0]] : t'{e: e_t'(x[2:0]), n: x[6:2]}; endmodule
